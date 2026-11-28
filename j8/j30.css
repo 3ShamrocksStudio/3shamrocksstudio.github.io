@@ -13,7 +13,7 @@ html.j3 #auth .a2top{padding-top:calc(18px + env(safe-area-inset-top));padding-b
 html.j3 #auth .a2wm{width:120px;filter:brightness(0) invert(1)}
 html.j3 #auth .a2lang{border-color:rgba(191,200,236,.7);color:#FFFFFF;border-radius:22px}
 html.j3 #auth .a2lang:hover{background:rgba(255,255,255,.1)}
-html.j3 #auth main.a2card{padding-inline:16px!important}
+html.j3 #auth main.a2card{padding-inline:16px!important;width:100%!important;max-width:452px!important} /* 16.9: beats j20 max-width:none, so the form never runs wider than the logo column */
 html.j3 #auth .a2tab{display:block;min-height:0;margin:0 0 14px;padding:0;background:none;border-radius:0;color:#FFFFFF;font:800 30px/1.1 var(--a2d);letter-spacing:-.03em}
 html.j3[dir="rtl"] #auth .a2tab{letter-spacing:0}
 html.j3 #auth .a2folder{background:#FFFFFF;border-radius:6px;padding:20px 18px 20px;overflow:hidden;box-shadow:0 1px 2px rgba(12,16,48,.06),0 22px 44px -24px rgba(12,16,48,.45)}
@@ -29,4 +29,5 @@ html.j3 #auth .a2foot{padding-top:28px}
 @media (min-width:700px){html.j3 #auth>.a2::before{height:calc(300px + env(safe-area-inset-top))}html.j3 #auth .a2top{padding-top:calc(40px + env(safe-area-inset-top))}}
 /* 16.6.0 (r-1125-03): privacy link under sign-in */
 html.j3 #auth .a2priv{width:100%;max-width:452px;margin:10px auto 0!important;padding-inline:16px;font:500 14px/1.4 var(--a2b,inherit)}
+html.j3 #auth .a2inv{width:100%;max-width:452px;margin:6px auto 0!important;padding-inline:16px;color:#565E80;font:500 14px/1.4 var(--a2b,inherit)}
 html.j3 #auth .a2priv a{color:#3A4170;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:6px 0;min-height:24px}

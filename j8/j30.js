@@ -21,7 +21,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '16.8.0';
+  var VER = '16.9.0';
   try { localStorage.setItem('j8x:splash', String(Date.now())); } catch (e) {} /* the 14.x black splash stays off under 2.0 */
   var J = function () { return window.J8 || null; };
   var X = function () { return window.j8x || null; };
@@ -83,10 +83,10 @@
   };
   /* 15.5: words for the sign-in card, the sender line and channel names (full Hebrew pass) */
   Object.assign(T.en, { spaces: 'Spaces', aTab: 'Sign in', aOf: 'of 2', aWhy: 'We email you a sign-in link and a 6-digit code. No password.', aSent: 'Sent to', aSpam: 'It can take a minute. Check spam too.',
-    aTag: 'Smart operations OS, only smarter', aLang: 'עברית', aFail: 'Could not send. Try again.', aRate: 'Too many tries. Wait a minute, then try again.',
+    aTag: 'J8NIX drafts your outreach. You approve it. It tracks every reply.', aInv: 'Invite only. Ask your team admin for an invite.', aLang: 'עברית', aFail: 'Could not send. Try again.', aRate: 'Too many tries. Wait a minute, then try again.',
     sPaused: 'Sending is paused', sNone: 'Sending: no sender run recorded yet', sNot: 'Sending: not loaded', sOk: 'Sending works · last send', sOkC: 'Sending works · last check', sBad: 'Sending stopped', tplWhy: 'Saved message: approve once, used many times', fit: 'Fit', posted: 'posted' });
   Object.assign(T.he, { spaces: 'מרחבים', aTab: 'כניסה', aOf: 'מתוך 2', aWhy: 'נשלח אליך במייל קישור כניסה וקוד בן 6 ספרות. בלי סיסמה.', aSent: 'נשלח אל', aSpam: 'זה יכול לקחת דקה. כדאי לבדוק גם בספאם.',
-    aTag: 'מערכת התפעול החכמה, רק חכמה יותר', aLang: 'English', aFail: 'לא נשלח. כדאי לנסות שוב.', aRate: 'יותר מדי ניסיונות. כדאי לחכות דקה ולנסות שוב.',
+    aTag: 'J8NIX מנסח את הפניות שלך, אתם מאשרים, והוא עוקב אחרי כל תשובה.', aInv: 'בהזמנה בלבד. בקשו הזמנה ממנהל הצוות.', aLang: 'English', aFail: 'לא נשלח. כדאי לנסות שוב.', aRate: 'יותר מדי ניסיונות. כדאי לחכות דקה ולנסות שוב.',
     sPaused: 'השליחה מושהית', sNone: 'שליחה: עדיין אין ריצת שליחה', sNot: 'שליחה: לא נטען', sOk: 'השליחה עובדת · שליחה אחרונה', sOkC: 'השליחה עובדת · בדיקה אחרונה', sBad: 'השליחה נעצרה', tplWhy: 'הודעה שמורה: מאשרים פעם אחת, נשלחת הרבה פעמים', fit: 'התאמה', posted: 'פורסם' });
   /* 15.7: the MVP bar (backlog m-1125-00): 10 live gates from public.j8_mvp_gates. Bars and sources: design/MVP-BAR.md */
   Object.assign(T.en, { mvp: 'Ready for testing', mvpSub: 'Ten bars J8NIX must clear before others test it. Counted live from your data.', mvpAll: 'All 10 bars are cleared.',
@@ -2045,6 +2045,7 @@
     var g = function (id) { return document.getElementById(id); }, au = g('auth'); if (!au || !g('a2Tab')) return;
     var he = lang() === 'he', fP = g('fPaste'), am = g('amsg');
     g('a2Tab').textContent = t('aTab'); g('a2Of').textContent = t('aOf'); g('a2Why').textContent = t('aWhy'); g('a2Tag').textContent = t('aTag');
+    var iv = g('a2Inv'); if (iv) { iv.textContent = t('aInv'); iv.hidden = false; }
     var pv = g('a2Priv'); if (pv) pv.textContent = he ? 'איך J8NIX מטפל במידע שלך' : 'How J8NIX handles your data';
     var lb = g('a2Lang'); lb.textContent = t('aLang'); lb.setAttribute('lang', he ? 'en' : 'he');
     lb.addEventListener('click', function () { try { localStorage.setItem('j8-lang', JSON.stringify(he ? 'en' : 'he')); } catch (e) {} location.reload(); });
