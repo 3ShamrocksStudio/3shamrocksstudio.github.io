@@ -21,7 +21,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '16.9.0';
+  var VER = '16.10.0';
   try { localStorage.setItem('j8x:splash', String(Date.now())); } catch (e) {} /* the 14.x black splash stays off under 2.0 */
   var J = function () { return window.J8 || null; };
   var X = function () { return window.j8x || null; };
@@ -54,7 +54,7 @@
       always: 'Always on', alwaysWhy: 'This one cannot be switched off here. Pause sending in Settings stops everything.', whatW: 'What it does', whenW: 'When', lastW: 'Last run', isOn: '{n} is on.', isOff: '{n} is off.',
       rcpts: 'What ran', rcptSub: 'Every run in the last 7 days, newest first.', probOnly: 'Problems only', allRuns: 'All', noRcpt: 'No runs in the last 7 days.', noProb: 'No problems in the last 7 days.', todayW: 'Today', yestW: 'Yesterday',
       startedW: 'Started', tookW: 'took', minW: 'min', proof: 'Open proof', showMore: 'Show more', st_ok: 'OK', st_failed: 'Failed', st_nothing: 'Nothing to do', st_run: 'Running', st_off: 'Off', st_none: 'No run', st_late: 'Quiet', st_missed: 'Missed', missedAt: 'Missed its run', missedW: 'Missed runs', missMore: '{n} more',
-      kDesign: 'Pick a design', pickOne: 'Pick one', seeFull: 'See it full size', goPick: 'Go with {n}', pickFirst: 'Pick one first', noneOf: 'None of these', chose: 'Chosen: {n}.', fresh: 'Up to date.', opened: 'Opened.', noneT: 'None chosen.', sentJ8: 'Sent to J8.' },
+      kDesign: 'Pick a design', fromPush: 'From your phone', pushDone: 'That one is already decided.', pickOne: 'Pick one', seeFull: 'See it full size', goPick: 'Go with {n}', pickFirst: 'Pick one first', noneOf: 'None of these', chose: 'Chosen: {n}.', fresh: 'Up to date.', opened: 'Opened.', noneT: 'None chosen.', sentJ8: 'Sent to J8.' },
     he: { today: 'היום', queue: 'לשליחה', talk: 'הודעות', set: 'הגדרות', waiting: 'מחכים לך', sent7: 'נשלחו · 7 ימים', rep7: 'תשובות · 7 ימים',
       pulse: 'ריצות סוכנים · 24 שעות', now: 'עכשיו', h24: 'לפני 24 שעות', deck: 'אחד בכל פעם', of: 'מתוך', go: 'שלח', hold: 'אחר כך', sentW: 'נשלחו', repW: 'תשובות', repW1: 'תשובה', d7: '7 ימים אחרונים', leftOut: 'נחסמו ולא נכללו', resumed: 'השליחה פועלת.', heldT2: 'הועבר לאחר כך.', tplLine: 'נשלחו', tplRep: 'תשובות', sending: 'שליחה', okW: 'תקינות', failedW: 'נכשלו', stop: 'עצור', tapStop: 'הקש שוב', change: 'שנה',
       save: 'שמור ושלח', cancel: 'ביטול', readAll: 'קרא הכול', goAll: 'שלח הכול', seeAll: 'הצג 3 קודם', done: 'בוצע', copyOpen: 'העתק ופתח', copy: 'העתק', markSent: 'סמן כנשלח',
@@ -79,7 +79,7 @@
       always: 'תמיד פועל', alwaysWhy: 'את הסוכן הזה אי אפשר לכבות כאן. השהיית שליחה בהגדרות עוצרת הכול.', whatW: 'מה הוא עושה', whenW: 'מתי', lastW: 'ריצה אחרונה', isOn: '{n} פועל.', isOff: '{n} כבוי.',
       rcpts: 'מה רץ', rcptSub: 'כל ריצה ב-7 הימים האחרונים, החדשה למעלה.', probOnly: 'רק בעיות', allRuns: 'הכול', noRcpt: 'אין ריצות ב-7 הימים האחרונים.', noProb: 'אין בעיות ב-7 הימים האחרונים.', todayW: 'היום', yestW: 'אתמול',
       startedW: 'התחיל', tookW: 'נמשך', minW: 'דק׳', proof: 'פתח הוכחה', showMore: 'הצג עוד', st_ok: 'תקין', st_failed: 'נכשל', st_nothing: 'לא היה מה לעשות', st_run: 'רץ', st_off: 'כבוי', st_none: 'לא רץ', st_late: 'שקט', st_missed: 'פוספס', missedAt: 'פספס ריצה', missedW: 'ריצות שפוספסו', missMore: 'ועוד {n}',
-      kDesign: 'בחירת עיצוב', pickOne: 'בחר אחד', seeFull: 'לראות בגודל מלא', goPick: 'בחר ב־{n}', pickFirst: 'קודם בוחרים אחד', noneOf: 'אף אחד מאלה', chose: 'נבחר: {n}.', fresh: 'מעודכן.', opened: 'נפתח.', noneT: 'לא נבחר אף אחד.', sentJ8: 'נשלח ל־J8.' }
+      kDesign: 'בחירת עיצוב', fromPush: 'מההתראה בטלפון', pushDone: 'כבר החלטת על זה.', pickOne: 'בחר אחד', seeFull: 'לראות בגודל מלא', goPick: 'בחר ב־{n}', pickFirst: 'קודם בוחרים אחד', noneOf: 'אף אחד מאלה', chose: 'נבחר: {n}.', fresh: 'מעודכן.', opened: 'נפתח.', noneT: 'לא נבחר אף אחד.', sentJ8: 'נשלח ל־J8.' }
   };
   /* 15.5: words for the sign-in card, the sender line and channel names (full Hebrew pass) */
   Object.assign(T.en, { spaces: 'Spaces', aTab: 'Sign in', aOf: 'of 2', aWhy: 'We email you a sign-in link and a 6-digit code. No password.', aSent: 'Sent to', aSpam: 'It can take a minute. Check spam too.',
@@ -216,9 +216,27 @@
     if (restHide()) L = L.filter(function (c) { return !isDMc(c); }); /* 16.8 rest day: nothing that messages a person */
     var isD = function (c) { return c.k === 'ap' && c.a && c.a.kind === 'design'; }, pn = function (a) { var v = Number(a.pin != null ? a.pin : a.priority); return isNaN(v) ? 99 : v; };
     L = L.filter(isD).map(function (c) { return { k: 'design', id: c.id, a: c.a }; }).sort(function (a, b) { return pn(a.a) - pn(b.a) || String(a.a.created || '').localeCompare(String(b.a.created || '')); }).concat(L.filter(function (c) { return !isD(c); })); /* 15.3: design choices first */
+    var fc = faCard(); if (fc && !(restHide() && isDMc(fc))) { delete S.held[fc.id]; L = [fc].concat(L.filter(function (c) { return String(c.id) !== String(fc.id); })); } /* 16.10: opened from the phone push = first */
     var A = L.filter(function (c) { return !S.held[c.id]; });
     return all ? A.concat(L.filter(function (c) { return S.held[c.id]; }).map(function (c) { c.wasHeld = 1; return c; })) : A;
   }
+  /* 16.10 (b-1125-06): a tap on a new-draft push opens ./?approve=<id>. That draft (pending, not an idea) is the first card on Home with its full
+     text and Go / Hold / Stop; Go goes through the signed-in app (J8.approvals.approve, RLS member only) with Undo as always.
+     The id waits in sessionStorage through sign-in; a draft that is already decided gives one toast and is dropped. */
+  function faCard() {
+    var id = S.fa; if (!id) return null; var a = apById(id);
+    if (!a) return null;
+    if ((a.status && a.status !== 'pending') || a.source === 'j8nix-app' || S.gone[a.id]) return null;
+    return { k: a.kind === 'design' ? 'design' : 'ap', id: a.id, a: a, fromPush: 1 };
+  }
+  function faCheck() {
+    var id = S.fa; if (!id || !on()) return; var a = apById(id);
+    if (!a && !aps().length) return; /* not loaded yet */
+    if (faCard()) { /* Go gets focus while nothing else has it (a data refresh redraws the card) */
+      setTimeout(function () { var ae = sr.activeElement; if (ae && ae.id !== 'j2main') return; var q = window.CSS && CSS.escape ? CSS.escape(String(id)) : id, b = sr.querySelector('[data-card="' + q + '"] [data-x="go"],[data-card="' + q + '"] [data-x="dgo"]:not([disabled])'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }, 0); return; }
+    var decided = a && !S.gone[a.id]; faClear(); if (decided || !a) setTimeout(function () { say(t('pushDone')); }, 0);
+  }
+  function faClear() { S.fa = ''; try { sessionStorage.removeItem('j8:fa'); } catch (e) {} }
   function cardTitle(c) {
     if (c.k === 'batch') return cut(c.b.label, 70) + ' · ' + c.b.L.length;
     if (c.k === 'tk') return cut(c.t.title || c.t.id, 110);
@@ -226,7 +244,7 @@
   }
   function kindChip(c) {
     var m = { rep: ['k-rep', t('kReply')], batch: ['', t('kBatch')], ap: ['', isTpl(c.a) ? t('kTpl') : t('kDraft')], tk: ['k-tk', t('kStep')], hand: ['k-tk', t('kHand')], design: ['k-des', t('kDesign')] }[c.k] || ['', ''];
-    return '<span class="kind ' + m[0] + '">' + esc(m[1]) + (c.wasHeld ? ' · ' + esc(t('held')) : '') + '</span>';
+    return '<span class="kind ' + m[0] + '">' + esc(m[1]) + (c.fromPush ? ' · ' + esc(t('fromPush')) : '') + (c.wasHeld ? ' · ' + esc(t('held')) : '') + '</span>';
   }
   /* 15.3: design choice options: [{key,name,image,link}] from extra.options; one short phrase per option from the body line "<key> · <name> - <phrase>" or "<name> - <phrase>" */
   function fill(s, n) { return String(s).split('{n}').join(n); }
@@ -1577,6 +1595,7 @@
     tlTabStop(); if (fk) { var fe = sr.querySelector('[data-fk="' + fk.replace(/["\\]/g, '') + '"]'); if (fe) { fe.tabIndex = 0; [].forEach.call(sr.querySelectorAll('.tlls [data-x="tpick"]'), function (b) { if (b !== fe) b.tabIndex = -1; }); try { fe.focus({ preventScroll: true }); } catch (e) {} } }
     if (S.edit) { var ta = sr.getElementById('j2ed'); if (ta && force === 'edit') { ta.focus(); } }
     if ((S.sp === 'pall' || S.sp === 'pboard') && String(S.pq || '').trim()) pqApply(); /* 16.3: a redraw mid-search keeps the search applied */
+    if (S.fa && (S.sp === 'home' || S.sp === 'today')) faCheck();
   }
   function soon() { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; render(false); }); }
   function go(sp) { if (sp === 'today') sp = 'home'; if (sp === 'status') sp = 'pboard'; if (sp === 'pall' || sp === 'pboard' || sp === 'time') { LAST.plan = sp; try { localStorage.setItem('j8:p3', sp); } catch (e) {} } if (sp === 'score' || sp === 'eng') { LAST.results = sp; try { localStorage.setItem('j8:r3', sp); } catch (e) {} } S.sp = sp; S.edit = null; render(true); window.scrollTo(0, 0); var m = sr.getElementById('j2main'); if (m) try { m.focus({ preventScroll: true }); } catch (e) {} }
@@ -1656,7 +1675,7 @@
     if (x === 'kwhy') { var kw = el.getAttribute('data-w'), ku2 = undoFn; [].forEach.call(sr.querySelectorAll('#j2t .why button'), function (b) { b.disabled = true; });
       J().approvals.reason(id, kw).then(function () { say(t('noted').replace('{n}', t('kr_' + kw)), ku2); }, fail); return; }
     if (x === 'undo') { if (undoFn) { struggle(S.sp, 'undo'); var f = undoFn; undoFn = null; var te = sr.getElementById('j2t'); if (te) te.classList.remove('on'); f(); } return; }
-    if (x === 'hold') { leave(id, 'hold', function () { S.held[id] = 1; render(true); say(t('heldT2'), function () { delete S.held[id]; render(true); }); }); return; }
+    if (x === 'hold') { if (S.fa && String(id) === String(S.fa)) faClear(); leave(id, 'hold', function () { S.held[id] = 1; render(true); say(t('heldT2'), function () { delete S.held[id]; render(true); }); }); return; }
     if (x === 'unhold') { S.held = {}; render(true); return; }
     if (x === 'tz') { S.tz = id === '2m' ? '2m' : '2w'; S.tOff = 0; try { localStorage.setItem('j8:tz', S.tz); } catch (e) {} render(true); return; }
     if (x === 'tsh') { var hs = S.tz === '2m' ? 30 : 7; S.tOff = +id === 0 ? 0 : S.tOff + (+id > 0 ? hs : -hs); render(true); if (+id === 0) { var tb = sr.querySelector('[data-x="tsh"][data-id="1"]'); if (tb) tb.focus(); } return; }
@@ -2066,6 +2085,11 @@
   }
   function boot() {
     try { authDress(); } catch (e) {}
+    try { /* 16.10: ?approve=<id> from the phone push; kept for this tab until it is decided or found decided */
+      var fq = /[?&]approve=([A-Za-z0-9._-]{1,120})(?:&|#|$)/.exec(location.search + location.hash), fv = fq ? fq[1] : (sessionStorage.getItem('j8:fa') || '');
+      if (fv && /^[A-Za-z0-9._-]{1,120}$/.test(fv)) { S.fa = fv; S.sp = 'home'; sessionStorage.setItem('j8:fa', fv); }
+      if (fq) history.replaceState(null, '', location.pathname + location.search.replace(/[?&]approve=[^&#]*/, '').replace(/^&/, '?') + location.hash);
+    } catch (e) {}
     host = document.createElement('div'); host.id = 'j2';
     sr = host.attachShadow ? host.attachShadow({ mode: 'open' }) : host;
     sr.innerHTML = '<link rel="stylesheet" href="j30w.css?v=' + VER + '"><div class="w" id="j2w"><div id="j2c"></div><div class="toast" id="j2t" role="status" aria-live="polite"></div><div class="sr" id="j2live" aria-live="polite"></div></div>';

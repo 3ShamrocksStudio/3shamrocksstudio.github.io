@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gKqSBOz2hoXI7/D/sh/0LBKa2mam4Cu+04erzJgmTTU=' 'sha256-ltX6+hmhnuiQ6Egxr2YE5cAVt3Yv4zhscfHlb5XP7Sg=' 'sha256-tRFgLAbc9wZ78m0vzzrtpLr0qsIfPK+CjCHeohmkAvA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://otkvebgrdiayjnqrytrn.supabase.co wss://otkvebgrdiayjnqrytrn.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gKqSBOz2hoXI7/D/sh/0LBKa2mam4Cu+04erzJgmTTU=' 'sha256-u21zeft3V89tUK/3NK3HhMHsXpZ72sfyFejctoSbpHU=' 'sha256-tRFgLAbc9wZ78m0vzzrtpLr0qsIfPK+CjCHeohmkAvA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://otkvebgrdiayjnqrytrn.supabase.co wss://otkvebgrdiayjnqrytrn.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>J8NIX</title>
@@ -29,6 +29,7 @@
 <link rel="preload" href="j30w.css?v=16.8.0" as="style">
 </head>
 <body>
+<!-- J8NIX 3.0 · 16.10.0 (28 Nov 2026, b-1125-06): approve from the phone push. A new-draft push opens ./?approve=<id> (server: j8private.push_on_change, migration j8_push_approval_deeplink); a single fresh one also has an "Approve…" button. That draft is the first card on Home with its full text and Go / Hold / Stop, chip "From your phone", Go focused; signed out = sign-in first, the id waits in this tab. The service worker never writes data; approving needs the signed-in app (RLS member). Revert: git revert; SQL: push_on_change url back to ./#approve. -->
 <!-- J8NIX 3.0 · 16.9.0 (28 Nov 2026, r-1125-04): sign-in explains itself. The card stays in the 452 px logo column at every width (was 1212 px wide at 1280); the tagline is one plain line on what J8NIX does; "Invite only" note under it; privacy link unchanged; auth flow unchanged. Revert: git revert. -->
 <!-- J8NIX 3.0 · 16.8.0 (28 Nov 2026, rq-1128-restday): Rest day. J8NIX knows the rest day (Settings: Shabbat auto = Fri 13:00 until Sat nightfall at Modi'in, Fri + Sat, Sunday, Off; saved in prefs.rest). On a rest day Home and Outbox hide anything that messages a person (drafts, replies, follow-ups, warm leads, "message X" steps); posts, templates, designs, applications, updates and planning stay. A band says until when and offers Results, Plan next week, Show everything. Revert: git revert. -->
 <!-- J8NIX 3.0 · 16.7.0 (28 Nov 2026, b-1127-01): Workers shows a worker the scheduler paused (j8_schedule.suspension_reason, synced by j8private.schedule_sync) as amber "Paused · your Mac is away" with why + fix on tap; the stall alarm push says "Mac away". Revert: git revert. -->
@@ -274,7 +275,7 @@
 <script src="j11.js?v=12.0.1"></script>
 <script src="shell.js?v=12.0.1"></script>
 <script src="j13.js?v=14.1.0"></script>
-<script>/* J8NIX 3.0 (16.0.0, 27 Nov 2026) is the default (j30.js). ?ui=2 (Settings → Classic view) opens 2.0 (j20.js) for that visit; localStorage j8:ui = 2 keeps 2.0 on this device; ?ui=3 clears that. Revert: load j20.js only. */(function(){var q=/[?&]ui=([23])\b/.exec(location.search),v=q?q[1]:'';try{if(v==='3')localStorage.removeItem('j8:ui');if(!v)v=localStorage.getItem('j8:ui')||'';}catch(e){}if(v==='2')document.write('<script src="j20.js?v=15.14.0"><\/script>');else{document.documentElement.classList.add('j3');document.write('<link rel="stylesheet" href="j30.css?v=16.9.0"><script src="j30.js?v=16.9.0"><\/script>');}})();</script>
+<script>/* J8NIX 3.0 (16.0.0, 27 Nov 2026) is the default (j30.js). ?ui=2 (Settings → Classic view) opens 2.0 (j20.js) for that visit; localStorage j8:ui = 2 keeps 2.0 on this device; ?ui=3 clears that. Revert: load j20.js only. */(function(){var q=/[?&]ui=([23])\b/.exec(location.search),v=q?q[1]:'';try{if(v==='3')localStorage.removeItem('j8:ui');if(!v)v=localStorage.getItem('j8:ui')||'';}catch(e){}if(v==='2')document.write('<script src="j20.js?v=15.14.0"><\/script>');else{document.documentElement.classList.add('j3');document.write('<link rel="stylesheet" href="j30.css?v=16.9.0"><script src="j30.js?v=16.10.0"><\/script>');}})();</script>
 <script>/* Android, not in the app yet: show the app download link (sign-in screen + settings). */(function(){try{if(!/android/i.test(navigator.userAgent))return;if(matchMedia('(display-mode: standalone)').matches||document.referrer.indexOf('android-app://')===0)return;['apkHint','apkRow'].forEach(function(i){var e=document.getElementById(i);if(e)e.hidden=false;});}catch(e){}})();</script>
 </body>
 </html>
