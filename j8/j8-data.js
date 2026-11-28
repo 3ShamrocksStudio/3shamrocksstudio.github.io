@@ -17,6 +17,7 @@
    16.4 adds:      workerDays(days) (rpc j8_worker_days, read-only): results per worker per Israel day, live from runs, items, outcomes
    16.2 adds:      lanes(days) (rpc j8_lanes, read-only) + approvals.reason(id, code) (rpc j8_kill_reason: why Dave stopped it)
    16.5 adds:      lanePauses() (j8_lane_pauses, read-only: lanes the server paused) + laneDecide(lane, 'keep'|'resume'|'pause') (rpc j8_lane_decide)
+   16.11 adds:     receipts(days) (j8_receipts, read-only, immutable: one receipt per send, application, post, change and run)
    14.1 adds:      approvals.setAutopilot(id, 'ask'|'hold'|'off') (j8_template_autopilot: templates only, extra.autopilot only)
    Writes are optimistic and return Promises; on failure they reject with {code}.
    Needs vendor/supabase.js loaded first. Shapes: ops/brain/ARMS-CONTRACT.md.
@@ -34,7 +35,7 @@ var J8 = (function () {
   var DROP = ['org_id', 'extra']; // updated_at stays on docs: the app's "since you last looked" line reads it
   var sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'j8nix-v4-auth' } });
   var data = {}, ver = {}, subs = { status: [], orgs: [], auth: [] }, state = { connected: false, error: null, org: null, role: null, user: null };
-  var orgs = [], channel = null, poll = null, rankC = null, lintC = null, funC = null, gateC = null, laneC = null, wdC = null, lpC = null;
+  var orgs = [], channel = null, poll = null, rankC = null, lintC = null, funC = null, gateC = null, laneC = null, wdC = null, lpC = null, rcC = null;
   COLS.forEach(function (c) { data[c] = {}; ver[c] = {}; subs[c] = []; });
 
   function now() { return new Date().toISOString(); }
@@ -265,6 +266,16 @@ var J8 = (function () {
       if (!fresh && laneC && laneC.org === state.org && laneC.d === d && Date.now() - laneC.t < 6e4) return laneC.v;
       var r = await sb.rpc('j8_lanes', { p_org: state.org, p_days: d }); if (r.error) return null;
       laneC = { org: state.org, d: d, t: Date.now(), v: r.data || [] }; return laneC.v;
+    },
+    /* 16.11 (b-1125-22): receipts (public.j8_receipts, RLS viewer+, read-only, immutable; written only by the j8_approvals_receipt
+       and j8_runs_receipt triggers): newest first, at most 500 rows of the last 1..30 days. Cached for a minute; null when offline or refused. */
+    receipts: async function (days, fresh) {
+      if (!state.org) return null; var d = Math.min(Math.max(parseInt(days, 10) || 7, 1), 30);
+      if (!fresh && rcC && rcC.org === state.org && rcC.d === d && Date.now() - rcC.t < 6e4) return rcC.v;
+      var r = await sb.from('j8_receipts').select('id,at,actor,action,what,target,approval_id,template_id,run_id,proof,proof_url,cost_usd,ok,src,extra')
+        .eq('org_id', state.org).gte('at', new Date(Date.now() - d * 864e5).toISOString()).order('at', { ascending: false }).limit(500);
+      if (r.error) return null;
+      rcC = { org: state.org, d: d, t: Date.now(), v: r.data || [] }; return rcC.v;
     },
     /* 16.5 (r-1125-02 slice 2): paused lanes (public.j8_lane_pauses, RLS viewer+, read-only; written only by pg_cron j8_lane_tick
        and rpc j8_lane_decide): lane, status paused|kept|resumed, why (snapshot of the numbers at pause time), paused_at, decided_at.

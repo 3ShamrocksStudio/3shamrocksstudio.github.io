@@ -21,7 +21,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '16.10.0';
+  var VER = '16.11.0';
   try { localStorage.setItem('j8x:splash', String(Date.now())); } catch (e) {} /* the 14.x black splash stays off under 2.0 */
   var J = function () { return window.J8 || null; };
   var X = function () { return window.j8x || null; };
@@ -818,6 +818,47 @@
       return '<li><span class="wd-d">' + esc(dayName(ts)) + '</span><span dir="auto">' + esc(P.length ? P.join(' · ') : t('wdNoRun')) + (wdN(d.runs) && !res ? ' · ' + esc(t('wdNoRes')) : '') + '</span></li>';
     }).join('') + '</ul>' + (fl ? '<p><b>' + esc(t('wdFailW')) + ' (' + esc(dayName(Date.parse(fl.day + 'T12:00:00Z'))) + '):</b> <span dir="auto">' + esc(cut(clean(fl.fail_note), 160)) + '</span></p>' : '') + '</div>';
   }
+  /* ---------- 16.11 (b-1125-22) Receipts: proof for every action. j8_receipts (immutable; written by database triggers when an item is sent
+     and when a run ends) for the last 7 days, newest first, grouped by Israel day. Filters: All, Sent (send/apply/post), Runs (change/run),
+     Problems (ok false). One short line each; tap = what, to whom, under which approval and template, proof, cost when known. Read only. ---------- */
+  Object.assign(T.en, { rcpts3: 'What was done', rcptSub3: 'Every send, application, post and run in the last 7 days, with its proof.', rfOut: 'Sent', rfRun: 'Runs', rfBad: 'Problems',
+    noRcF: 'Nothing here in the last 7 days.', a_send: 'Sent', a_apply: 'Applied', a_post: 'Posted', a_change: 'Shipped', a_run: 'Ran', toW: 'To', underW: 'Under', tplW: 'template', apprW: 'item', costW: 'Cost', laterW: 'Written later from the record.', rcFilt: 'Show', rcProof: 'Proof' });
+  Object.assign(T.he, { rcpts3: 'מה נעשה', rcptSub3: 'כל שליחה, מועמדות, פוסט וריצה ב-7 הימים האחרונים, עם ההוכחה.', rfOut: 'נשלח', rfRun: 'ריצות', rfBad: 'בעיות',
+    noRcF: 'אין כאן כלום ב-7 הימים האחרונים.', a_send: 'נשלח', a_apply: 'הוגשה מועמדות', a_post: 'פורסם', a_change: 'עודכן', a_run: 'רץ', toW: 'אל', underW: 'לפי', tplW: 'תבנית', apprW: 'פריט', costW: 'עלות', laterW: 'נרשם בדיעבד מהרשומה.', rcFilt: 'הצג', rcProof: 'הוכחה' });
+  var RFS = ['all', 'out', 'run', 'bad'];
+  function pullRc() {
+    var j = J(); if (!j || !j.receipts || !on() || S.rcBusy || Date.now() - (S.rcAt || 0) < 6e4) return;
+    S.rcBusy = true;
+    j.receipts(7).then(function (R) { S.rcBusy = false; S.rcAt = Date.now(); if (Array.isArray(R)) S.rc = R; soon(); }, function () { S.rcBusy = false; S.rcAt = Date.now(); soon(); });
+  }
+  function NMof(RT) { var NM = {}; RT.forEach(function (r) { [r.arm, r.id, r.name].forEach(function (k) { if (nrm(k)) NM[nrm(k)] = r.name || r.id; }); }); return NM; }
+  function rcIn(q, f) { var a = q.action; return f === 'out' ? a === 'send' || a === 'apply' || a === 'post' : f === 'run' ? a === 'change' || a === 'run' : f === 'bad' ? q.ok === false : true; }
+  function rcSection(NM, now, wk) {
+    pullRc();
+    var A = (S.rc || []).filter(function (q) { var v = pd(q.at); return !isNaN(v) && v >= wk && v <= now + 6e4; }), f = RFS.indexOf(S.rf) > -1 ? S.rf : 'all', L = A.filter(function (q) { return rcIn(q, f); });
+    var n = S.rcN || 30, last = '', body = '', lbl = { all: 'allRuns', out: 'rfOut', run: 'rfRun', bad: 'rfBad' };
+    L.slice(0, n).forEach(function (q) {
+      var v = pd(q.at), dk = dayKey(v), st = q.ok === false ? 'failed' : 'ok', k = 'q:' + q.id, op = S.open[k], lk = link(q.proof_url), who = NM[nrm(q.actor)] || q.actor || '…', out = q.action === 'send' || q.action === 'apply' || q.action === 'post';
+      if (dk !== last) { if (last) body += '</div>'; body += '<h3 class="dh">' + esc(dayName(v)) + '</h3><div class="rows">'; last = dk; }
+      var wt = clean(q.what), dup = !q.target || String(q.target).trim() === String(wt).trim(), vb = out && wt.toLowerCase().indexOf(t('a_' + q.action).toLowerCase()) !== 0 ? t('a_' + q.action) : '', line = wt + (out && !dup ? ' · ' + q.target : ''), bd = ''; /* runs say what they did themselves; a sent item gets its verb, kept apart so RTL never trims it */
+      if (op) {
+        var und = [q.approval_id ? t('apprW') + ' ' + q.approval_id : '', q.template_id ? t('tplW') + ' ' + q.template_id : ''].filter(Boolean).join(' · '), c = Number(q.cost_usd);
+        bd = '<div class="bd ag"><p dir="auto" class="full">' + esc(cut(clean(q.what), 600)) + '</p>'
+          + (q.target && !dup ? '<p><b>' + esc(t('toW')) + ':</b> <span dir="auto">' + esc(cut(q.target, 200)) + '</span></p>' : '')
+          + (und ? '<p><b>' + esc(t('underW')) + ':</b> <span dir="auto">' + esc(und) + '</span></p>' : '')
+          + (q.proof ? '<p><b>' + esc(t('rcProof')) + ':</b> <span dir="auto">' + esc(cut(q.proof, 300)) + '</span></p>' : '')
+          + (q.cost_usd != null && isFinite(c) ? '<p><b>' + esc(t('costW')) + ':</b> $' + esc(c.toFixed(2)) + '</p>' : '')
+          + '<p class="meta">' + esc(stWord(st)) + ' · ' + esc(day(v) + ' ' + hm(v)) + (q.extra && q.extra.backfill ? ' · ' + esc(t('laterW')) : '') + '</p>'
+          + (lk ? '<div class="sub"><a class="lnk" href="' + esc(lk) + '" target="_blank" rel="noopener noreferrer">' + esc(t('proof')) + '</a></div>' : '') + '</div>';
+      }
+      body += '<details class="row rc' + (st === 'failed' ? ' is-bad' : '') + '"' + (op ? ' open' : '') + ' data-k="' + esc(k) + '"><summary>' + glyph(st) + '<span class="ph"><span class="sr">' + esc(stWord(st)) + ': </span><b dir="auto">' + esc(cut(who, 40)) + '</b>' + (vb ? '<small class="vb"><span>' + esc(vb) + ' ·</span><span dir="auto">' + esc(cut(line, 100)) + '</span></small>' : '<small dir="auto">' + esc(cut(line, 110)) + '</small>') + '</span><time datetime="' + esc(new Date(v).toISOString()) + '">' + esc(hm(v)) + '</time></summary>' + bd + '</details>';
+    });
+    if (last) body += '</div>';
+    return '<section class="grp"><div class="hd"><h2 class="h2">' + esc(t('rcpts3')) + '</h2><span class="seg win rf" role="group" aria-label="' + esc(t('rcFilt')) + '">' + RFS.map(function (x) {
+      return '<button type="button" class="b sm" data-x="rcf" data-id="' + x + '" aria-pressed="' + (f === x) + '">' + esc(t(lbl[x])) + ' ' + A.filter(function (q) { return rcIn(q, x); }).length + '</button>'; }).join('') + '</span></div>'
+      + '<p class="meta top0">' + esc(t('rcptSub3')) + '</p>' + (L.length ? body : '<p class="empty">' + esc(t('noRcF')) + '</p>')
+      + (L.length > n ? '<div class="sub"><button type="button" class="lnk" data-x="rmore">' + esc(t('showMore')) + ' (' + (L.length - n) + ')</button></div>' : '') + '</section>';
+  }
   function vAgents() {
     var RT = rtnList(), all = runsAll(), now = Date.now(), wk = now - 7 * 864e5;
     pullWd();
@@ -847,6 +888,8 @@
       return '<div class="row rt' + (r.enabled === false ? ' is-off' : '') + '"><div class="rh"><button type="button" class="rx" data-x="aexp" data-id="' + esc(r.id) + '" aria-expanded="' + !!op + '"' + (op ? ' aria-controls="ab-' + nid + '"' : '') + '>' + glyph(s.st)
         + '<span class="ph"><b dir="auto" id="' + nid + '">' + esc(cut(r.name || r.id, 48)) + '</b><small>' + (s.st !== 'ok' ? '' : '<span class="sr">' + esc(stWord(s.st)) + ': </span>') + '<span dir="auto">' + esc(s.ph) + '</span>' + wdLine(r) + '</small></span>' + chev() + '</button>' + sw + '</div>' + bd + '</div>';
     }).join('') + '</div></section>';
+    if (Array.isArray(S.rc)) return h + rcSection(NMof(RT), now, wk); /* 16.11 (b-1125-22): receipts; the run list below stays until they load */
+    pullRc();
     var W7 = all.filter(function (r) { var v = runT(r); return !isNaN(v) && v >= wk && v <= now + 6e4; }), PB = W7.filter(function (r) { return runSt(r) === 'failed'; });
     var L = S.prob ? PB : W7, n = S.rcN || 30, last = '', body = '', NM = {};
     RT.forEach(function (r) { [r.arm, r.id, r.name].forEach(function (k) { if (nrm(k)) NM[nrm(k)] = r.name || r.id; }); }); /* a run shows its agent's plain name when it has one */
@@ -1696,6 +1739,7 @@
     if (x === 'full') { S.full[id] = 1; render(true); return; }
     if (x === 'aexp') { S.open['a:' + id] = !S.open['a:' + id]; render(true); var bx = sr.querySelector('[data-x="aexp"][data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]'); if (bx) bx.focus(); return; }
     if (x === 'prob') { S.prob = id === 'bad'; S.rcN = 30; render(true); return; }
+    if (x === 'rcf') { S.rf = RFS.indexOf(id) > -1 ? id : 'all'; S.rcN = 30; render(true); var fb = sr.querySelector('[data-x="rcf"][data-id="' + S.rf + '"]'); if (fb) fb.focus(); return; }
     if (x === 'rmore') { S.rcN = (S.rcN || 30) + 30; render(true); return; }
     if (x === 'pick') { S.pick[id] = el.getAttribute('data-w') || ''; tone('hold'); render(true); var pb = sr.querySelector('[data-x="pick"][data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"][aria-pressed="true"]'); if (pb) pb.focus(); return; }
     if (x === 'bprev') { S.bprev = id; render(true); return; }
