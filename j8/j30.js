@@ -1639,11 +1639,11 @@
   function tkNextWork(ymd) { var d = ymd; for (var i = 0; i < 4 && tkRest(d); i++) d = restAdd(d, 1); return d; }
   function tkChip(id) { var T0 = tkToday(), w = new Date(T0 + 'T12:00:00Z').getUTCDay();
     if (id === 'tom') return tkNextWork(restAdd(T0, 1)); if (id === '2d') return tkNextWork(restAdd(T0, 2)); if (id === 'sun') return restAdd(T0, ((7 - w) % 7) || 7); if (id === 'nw') return tkNextWork(restAdd(T0, 7)); return null; }
-  function tkEta(at) { /* the Task replies worker runs at :07 every hour, 08:07–23:07 Israel time; answer by that run + 13 min (HH:20) */
+  function tkEta(at) { /* the Task replies worker runs at :07 every hour, 08:07–23:07 Israel time; promise: answered before the next full hour after that run */
     var ms = Date.parse(at) || Date.now(), p = restIl(ms), m = p ? p.h * 60 + p.mi : 0, day = p ? p.ymd : '', h = Math.ceil((m + 2 - 7) / 60);
     if (h < 8) h = 8; if (h > 23) { day = restAdd(day, 1); h = 8; }
-    var slot = h * 60 + 20, hh = String(h).padStart(2, '0') + ':20';
-    return { txt: (p && day !== p.ymd ? dshort(day) + ' ' : '') + hh, ms: restMid(day) + slot * 6e4 };
+    var eh = h + 1, d2 = day; if (eh > 23) { d2 = restAdd(day, 1); eh = 0; }
+    return { txt: (p && d2 !== p.ymd ? dshort(d2) + ' ' : '') + String(eh).padStart(2, '0') + ':00', ms: restMid(d2) + eh * 36e5 };
   }
   function tkThread(id) { return (safe(function () { return J().inbox.list(); }, []) || []).filter(function (c) { return String(c.task_id || '') === String(id); }).sort(function (a, b) { return String(a.at).localeCompare(String(b.at)); }); }
   function tkPlan() { /* Fix plan (R20–R23): late open tasks get new dates; Dave's at most 3 a day, the workers' tomorrow; rest days skipped */
@@ -1686,7 +1686,7 @@
     if (k.action) h += '<details class="tkd"' + (String(k.action).length < 600 ? ' open' : '') + '><summary>' + esc(t('tk_steps')) + '</summary><div class="txt" dir="auto">' + esc(k.action) + '</div>' + (k.why ? '<p class="meta" dir="auto">' + esc(k.why) + '</p>' : '') + '</details>';
     var TH = tkThread(k.id), nowMs = Date.now();
     h += '<section class="tkt" aria-label="' + esc(t('tk_talk')) + '"><h2>' + esc(t('tk_talk')) + '</h2>' + (TH.length ? '<ol>' + TH.map(function (c) {
-      var rep = String(c.reply || '').trim(), done = c.status === 'done', e = tkEta(c.at), stg = done ? 'ans' : c.status === 'routed' ? 'work' : 'seen', lateR = !done && nowMs > e.ms;
+      var rep = String(c.reply || '').trim(), done = c.status === 'done' || !!c.answered_by, e = tkEta(c.at), stg = done ? 'ans' : c.status === 'routed' ? 'work' : 'seen', lateR = !done && nowMs > e.ms;
       return '<li><p class="me" dir="auto">' + esc(c.text) + '</p><span class="tst s-' + stg + (lateR ? ' lt' : '') + '">' + esc(t(stg === 'ans' ? 'tk_ans' : stg === 'work' ? 'tk_work' : 'tk_seen')) + (done ? '' : ' · ' + esc(lateR ? t('tk_lateR') : t('tk_by').replace('{t}', e.txt))) + '</span>'
         + (rep ? '<p class="re" dir="auto">' + esc(rep) + '</p>' : '') + '</li>'; }).join('') + '</ol>' : '<p class="meta">' + esc(t('tk_noMsg')) + '</p>')
       + '<div class="tkc"><textarea id="j8tkm" data-tkm="1" rows="2" dir="auto" placeholder="' + esc(t('tk_ph')) + '" aria-label="' + esc(t('tk_ph')) + '">' + esc(S.tkDraft || '') + '</textarea><button type="button" class="b go" data-x="tksend" data-id="' + esc(k.id) + '">' + esc(t('tk_send')) + '</button></div></section>';

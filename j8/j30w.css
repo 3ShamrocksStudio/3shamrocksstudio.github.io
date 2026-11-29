@@ -998,7 +998,7 @@ details[open]>summary .chev{transform:rotate(90deg)}
 .tkd{margin:0 0 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);padding:10px 14px}.tkd summary{cursor:pointer;font-weight:700;min-height:28px}
 .tkd .txt{white-space:pre-wrap;margin-top:8px;font-size:15px;line-height:1.55}
 .tkt{margin:0 0 14px}.tkt h2{font-size:17px;margin:0 0 8px}.tkt ol{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:12px}
-.tkt .me{margin:0;padding:10px 12px;border-radius:6px;background:var(--sr);color:var(--ink);white-space:pre-wrap;font-size:15px;line-height:1.45}
+.tkt .me{margin:0;padding:10px 12px;border-radius:6px;border-inline-start:3px solid var(--sf);background:var(--sr);color:var(--ink);white-space:pre-wrap;font-size:15px;line-height:1.45}
 .tkt .re{margin:6px 0 0;padding:10px 12px;border-radius:6px;background:var(--card);border:1px solid var(--line);white-space:pre-wrap;font-size:15px;line-height:1.45}
 .tst{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;color:var(--ink-2)}.tst.s-ans{color:var(--sd-on)}.tst.s-work{color:var(--sf)}.tst.lt{color:var(--stop)}
 .tkc{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
@@ -1012,5 +1012,5 @@ details[open]>summary .chev{transform:rotate(90deg)}
 .tkbar:has(.b:only-child){grid-template-columns:1fr}
 .tkpl{text-align:start;font-weight:600}
 @media (min-width:960px){.tkbar{position:sticky;inset-inline:auto;bottom:12px;margin:0 -8px}}
-.w[data-sp="tk"] .toast{bottom:calc(136px + env(safe-area-inset-bottom))} /* 17.0: above the task thumb bar */
+.w[data-sp="tk"] .toast{top:calc(64px + env(safe-area-inset-top));bottom:auto} /* 17.0: above the task thumb bar */
 @media (min-width:960px){.w[data-sp="tk"] .toast{bottom:84px}}
