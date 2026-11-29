@@ -1013,4 +1013,4 @@ details[open]>summary .chev{transform:rotate(90deg)}
 .tkpl{text-align:start;font-weight:600}
 @media (min-width:960px){.tkbar{position:sticky;inset-inline:auto;bottom:12px;margin:0 -8px}}
 .w[data-sp="tk"] .toast{top:calc(64px + env(safe-area-inset-top));bottom:auto} /* 17.0: above the task thumb bar */
-@media (min-width:960px){.w[data-sp="tk"] .toast{bottom:84px}}
+@media (min-width:960px){.w[data-sp="tk"] .toast{top:calc(64px + env(safe-area-inset-top));bottom:auto}}
