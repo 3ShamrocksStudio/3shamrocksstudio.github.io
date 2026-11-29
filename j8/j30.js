@@ -21,7 +21,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '16.12.0';
+  var VER = '17.0.0';
   try { localStorage.setItem('j8x:splash', String(Date.now())); } catch (e) {} /* the 14.x black splash stays off under 2.0 */
   var J = function () { return window.J8 || null; };
   var X = function () { return window.j8x || null; };
@@ -318,7 +318,7 @@
       if (tk.why) h += '<p class="why" dir="auto">' + esc(cut(tk.why, 220)) + '</p>';
       if (tk.action) h += '<div class="txt" dir="auto">' + esc(tk.action) + '</div>';
       h += '<div class="acts"><button type="button" class="b go' + (dk ? ' arm cf' : '') + '" data-x="done" data-id="' + esc(tk.id) + '">' + esc(dk ? t('tapStop') : t('done')) + (inList ? '' : key('G')) + '</button>' + (hold || '')
-        + (tl ? '<a class="b" href="' + esc(tl) + '" target="_blank" rel="noopener noreferrer">' + esc(tk.link_text && tk.link_text.length < 18 ? tk.link_text : t('open')) + '</a>' : '<span></span>') + '</div>';
+        + (tl ? '<a class="b" href="' + esc(tl) + '" target="_blank" rel="noopener noreferrer">' + esc(tk.link_text && tk.link_text.length < 18 ? tk.link_text : t('open')) + '</a>' : '<span></span>') + '<button type="button" class="b" data-x="tkopen" data-id="' + esc(tk.id) + '">' + esc(t('tk_more')) + '</button></div>'; /* 17.0: the task's own screen */
     }
     return h + '</article>';
   }
@@ -1285,14 +1285,14 @@
   var SP = [['status'], ['time'], ['today'], ['queue'], ['eng'], ['score'], ['talk'], ['agents'], ['set']]; /* kept for the guide's space names */
   var DEST = [
     { id: 'home', sp: ['home', 'today'], ic: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>' },
-    { id: 'plan', sp: ['pall', 'pboard', 'time', 'status', 'pj'], ic: '<path d="M4 6h10"/><path d="M8 12h12"/><path d="M4 18h8"/><circle cx="17" cy="6" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="15" cy="18" r="2"/>' },
+    { id: 'plan', sp: ['pall', 'pboard', 'tasks', 'time', 'status', 'pj', 'tk'], ic: '<path d="M4 6h10"/><path d="M8 12h12"/><path d="M4 18h8"/><circle cx="17" cy="6" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="15" cy="18" r="2"/>' },
     { id: 'queue', sp: ['queue'], ic: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>' },
     { id: 'results', sp: ['score', 'eng'], ic: '<path d="M3 20h18"/><path d="M6 16v-4"/><path d="M11 16V8"/><path d="M16 16v-6"/><path d="m4 9 5-4 5 3 6-5"/>' },
     { id: 'more', sp: ['more', 'talk', 'agents', 'set', 'asks'], ic: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>' }
   ];
-  var SUB = { plan: [['pall', 'p_over'], ['pboard', 'p_board'], ['time', 'p_time']], results: [['score', 'r_all'], ['eng', 'r_line']] };
+  var SUB = { plan: [['pall', 'p_over'], ['pboard', 'p_board'], ['tasks', 'p_tasks'], ['time', 'p_time']], results: [['score', 'r_all'], ['eng', 'r_line']] };
   var LAST = { plan: 'pall', results: 'score' };
-  try { var lp = localStorage.getItem('j8:p3'), lr = localStorage.getItem('j8:r3'); if (lp === 'time' || lp === 'pboard' || lp === 'pall') LAST.plan = lp; if (lr === 'eng') LAST.results = 'eng'; } catch (e) {}
+  try { var lp = localStorage.getItem('j8:p3'), lr = localStorage.getItem('j8:r3'); if (lp === 'time' || lp === 'pboard' || lp === 'pall' || lp === 'tasks') LAST.plan = lp; if (lr === 'eng') LAST.results = 'eng'; } catch (e) {}
   function destOf(sp) { for (var i = 0; i < DEST.length; i++) if (DEST[i].sp.indexOf(sp) > -1) return DEST[i].id; return 'home'; }
   function spOf(d) { return d === 'plan' || d === 'results' ? LAST[d] : d; }
   function ico(path, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + path + '</svg>'; }
@@ -1483,7 +1483,7 @@
     main += card('px', t('pNext'), '<p dir="auto">' + esc(p.next || '–') + '</p>' + (String(p.milestone || '').trim() ? '<p class="meta"><b>' + esc(t('pMile')) + ':</b> <span dir="auto">' + esc(p.milestone) + '</span>' + (p.milestone_at ? ' · ' + esc(p.milestone_at) : '') + '</p>' : ''));
     var TK = (safe(function () { return J().tasks.open(); }, []) || []).filter(function (k) { return k.project_id === p.id; });
     main += card('ptk', t('pTasks') + (TK.length ? ' · ' + TK.length : ''), TK.length ? '<ul class="pul">' + TK.slice(0, 8).map(function (k) { var lk = link(k.link);
-      return '<li><span dir="auto">' + esc(cut(k.title || k.action || '', 140)) + '</span>' + (k.due ? ' <small class="meta">' + esc(fill(t('pDue'), k.due)) + '</small>' : '') + (lk ? ' <a class="lnk sm" href="' + esc(lk) + '" target="_blank" rel="noopener">' + esc(t('openW')) + '</a>' : '') + '</li>'; }).join('') + '</ul>' : '<p class="meta top0">' + esc(t('pTasks0')) + '</p>');
+      return '<li><button type="button" class="lnk tkpl" data-x="tkopen" data-id="' + esc(k.id) + '" dir="auto">' + esc(cut(k.title || k.action || '', 140)) + '</button>' + (k.due ? ' <small class="meta">' + esc(fill(t('pDue'), k.due)) + '</small>' : '') + (lk ? ' <a class="lnk sm" href="' + esc(lk) + '" target="_blank" rel="noopener">' + esc(t('openW')) + '</a>' : '') + '</li>'; }).join('') + '</ul>' : '<p class="meta top0">' + esc(t('pTasks0')) + '</p>');
     askLoad();
     var RG = Array.isArray(p.req) ? p.req : p.req ? [p.req] : [], RQ = RG.length && S.ask ? S.ask.filter(function (a) { return RG.indexOf(a.product) > -1 && askOpen(a); }) : [];
     if (RG.length) main += card('prq', t('pReq') + (RQ.length ? ' · ' + RQ.length : ''), S.ask ? (RQ.length ? '<ul class="pul">' + RQ.slice(0, 6).map(function (a) { return '<li dir="auto">' + esc(cut(a.text || a.title || a.summary || '', 160)) + '</li>'; }).join('') + '</ul>'
@@ -1588,6 +1588,153 @@
     var m = restMode();
     return '<div class="row"><div class="rh rw"><span class="ph"><b>' + esc(t('rest')) + '</b><small>' + esc(t('restP')) + '</small></span><span class="seg wr">' + REST_M.map(function (k) { return '<button type="button" class="b sm" data-x="rest" data-id="' + k + '" aria-pressed="' + (m === k) + '">' + esc(t('rs_' + k)) + '</button>'; }).join('') + '</span></div></div>'; /* wraps: label on top, four choices under it on phones */
   }
+  /* ---------- 17.0 Tasks (Dave, 29 Nov 2026, rq-1129-tasks): "limited in communication, control of tasks and response on tasks;
+     can't give insights or re-evaluate timings". Research: research_notes/J8NIX tasks and workflows/patterns.md (rules cited as R#).
+     Plan → Tasks: every open task (yours and the workers'), one state word each (R1), one insight line (R16), filters, and a Fix plan
+     card that re-times late work in one tap with a preview (R7, R20–R23). Tap a task → its own screen: state + next step, who has it,
+     due, insight, the steps, a thread to talk about it (Seen at once with an honest answer time, then the worker's reply: R8–R10),
+     and a thumb bar: Done · Later · Waiting on · Drop (with a reason) · Hand to (R4–R6). Writes go through public.j8_task_act
+     (member-only, version-checked, merges extra); nothing is ever deleted. ---------- */
+  Object.assign(T.en, { tk_more: 'Manage', p_tasks: 'Tasks', tk_all: 'All open', tk_me: 'Yours', tk_wk: 'Workers', tk_wait: 'Waiting', tk_late: 'Late', tk_closed: 'Done & dropped',
+    tks_late: 'Late', tks_wait: 'Waiting', tks_block: 'Blocked', tks_you: 'Needs you', tks_on: 'On track', tks_done: 'Done', tks_drop: 'Dropped',
+    tk_n: '{n} tasks', tk_none: 'Nothing here.', tk_you: 'You', tk_team: 'Team', tk_has: 'Who has it', tk_due: 'Due', tk_dueNo: 'No date', tk_proj: 'Project', tk_age: 'Opened', tk_steps: 'Steps', tk_link: 'Open the link',
+    tk_lateN: 'Late {n} d', tk_slip: 'slipped {n}×', tk_old: '{n} days old', tk_blockN: 'blocked by {n}', tk_waitOn: 'Waiting on {w}', tk_until: 'until {d}',
+    tk_talk: 'Talk about this task', tk_ph: 'Ask, correct or give an instruction…', tk_send: 'Send', tk_seen: 'Seen', tk_by: 'answer by {t}', tk_work: 'Working', tk_ans: 'Answered', tk_lateR: 'Reply is late', tk_noMsg: 'No messages yet. Anything you write here goes to the worker on this task.',
+    tk_done: 'Done', tk_later: 'Later', tk_wait1: 'Waiting', tk_drop: 'Drop', tk_hand: 'Hand to', tk_tom: 'Tomorrow', tk_sun: 'Sunday', tk_nw: 'Next week', tk_pick: 'Pick a date', tk_2d: 'In 2 days', tk_who: 'Who or what?', tk_save: 'Save',
+    tk_r_need: 'Not needed', tk_r_other: 'Done another way', tk_r_worth: 'Not worth it', tk_r_late: 'Too late now', tk_r_note: 'Reason (optional)', tk_dropGo: 'Drop it',
+    tk_moved: 'Moved to {d}.', tk_waitT: 'Waiting on {w}.', tk_dropT: 'Dropped. It stays under Done & dropped.', tk_handT: 'Handed to {w}.', tk_sent: 'Sent. The worker answers by {t}.', tk_reopen: 'Reopen', tk_back: 'Back to tasks',
+    fx_t: 'Fix plan', fx_p: '{n} late tasks. New dates below: yours spread to at most 3 a day, rest days skipped.', fx_go: 'Apply new dates', fx_done: '{n} tasks re-timed.', fx_hide: 'Not now' });
+  Object.assign(T.he, { tk_more: 'לנהל', p_tasks: 'משימות', tk_all: 'כל הפתוחות', tk_me: 'שלך', tk_wk: 'עובדים', tk_wait: 'ממתינות', tk_late: 'באיחור', tk_closed: 'בוצעו ובוטלו',
+    tks_late: 'באיחור', tks_wait: 'ממתינה', tks_block: 'חסומה', tks_you: 'מחכה לך', tks_on: 'בדרך', tks_done: 'בוצעה', tks_drop: 'בוטלה',
+    tk_n: '{n} משימות', tk_none: 'אין כאן כלום.', tk_you: 'אתה', tk_team: 'הצוות', tk_has: 'אצל מי', tk_due: 'עד', tk_dueNo: 'בלי תאריך', tk_proj: 'פרויקט', tk_age: 'נפתחה', tk_steps: 'שלבים', tk_link: 'לפתוח את הקישור',
+    tk_lateN: 'באיחור {n} ימים', tk_slip: 'נדחתה {n}×', tk_old: 'בת {n} ימים', tk_blockN: 'חסומה ע"י {n}', tk_waitOn: 'ממתינה ל־{w}', tk_until: 'עד {d}',
+    tk_talk: 'לדבר על המשימה', tk_ph: 'לשאול, לתקן או לתת הוראה…', tk_send: 'שליחה', tk_seen: 'נראה', tk_by: 'תשובה עד {t}', tk_work: 'בעבודה', tk_ans: 'נענה', tk_lateR: 'התשובה מאחרת', tk_noMsg: 'אין הודעות עדיין. מה שתכתוב כאן מגיע לעובד של המשימה.',
+    tk_done: 'בוצע', tk_later: 'אחר כך', tk_wait1: 'בהמתנה', tk_drop: 'ביטול', tk_hand: 'להעביר', tk_tom: 'מחר', tk_sun: 'ראשון', tk_nw: 'שבוע הבא', tk_pick: 'לבחור תאריך', tk_2d: 'בעוד יומיים', tk_who: 'למי או למה?', tk_save: 'שמירה',
+    tk_r_need: 'לא נחוץ', tk_r_other: 'נעשה בדרך אחרת', tk_r_worth: 'לא שווה', tk_r_late: 'כבר מאוחר', tk_r_note: 'סיבה (לא חובה)', tk_dropGo: 'לבטל',
+    tk_moved: 'הוזז ל-{d}.', tk_waitT: 'ממתינה ל־{w}.', tk_dropT: 'בוטלה. נשארת תחת "בוצעו ובוטלו".', tk_handT: 'הועבר ל־{w}.', tk_sent: 'נשלח. העובד עונה עד {t}.', tk_reopen: 'לפתוח מחדש', tk_back: 'חזרה למשימות',
+    fx_t: 'לתקן את התוכנית', fx_p: '{n} משימות באיחור. תאריכים חדשים למטה: שלך עד 3 ביום, בלי ימי מנוחה.', fx_go: 'להחיל תאריכים', fx_done: '{n} משימות תוזמנו מחדש.', fx_hide: 'לא עכשיו' });
+  var TKF = ['all', 'me', 'wk', 'wait', 'late', 'closed'], TKR = ['need', 'other', 'worth', 'late'];
+  function tkToday() { var p = restIl(Date.now()); return p ? p.ymd : new Date().toISOString().slice(0, 10); }
+  function tkDays(a, b) { return Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5); }
+  function tkAll() { var R = safe(function () { return J().raw('tasks'); }, {}) || {}; return Object.keys(R).map(function (k) { return Object.assign({ id: k }, R[k]); }); }
+  function tkOne(id) { return tkAll().filter(function (k) { return k.id === id; })[0] || null; }
+  function tkOpen(k) { return !k.status || k.status === 'open'; }
+  function tkMine(k) { return String(k.owner || '').toLowerCase() === 'dave'; }
+  function tkWait(k) { return k.waiting && typeof k.waiting === 'object' && k.waiting.on ? k.waiting : null; }
+  function tkLate(k) { var d = String(k.due || '').slice(0, 10); return tkOpen(k) && /^\d{4}-\d\d-\d\d$/.test(d) && d < tkToday() ? tkDays(d, tkToday()) : 0; }
+  function tkState(k) { /* one word, R1 */
+    if (k.status === 'done') return 'done'; if (k.status === 'dropped') return 'drop'; if (tkWait(k)) return 'wait';
+    if (tkLate(k)) return 'late'; if (Array.isArray(k.blocked_by) && k.blocked_by.length) return 'block'; return tkMine(k) ? 'you' : 'on';
+  }
+  function tkWho(k) { var o = String(k.owner || ''); return !o ? t('tk_team') : o.toLowerCase() === 'dave' ? t('tk_you') : o.toLowerCase() === 'team' ? t('tk_team') : o; }
+  function tkInsight(k) { /* one line, by priority R16: late → blocked → slipped → age */
+    var L = [], n = tkLate(k), w = tkWait(k), sl = Number(k.slips || 0), age = k.created_at ? tkDays(String(k.created_at).slice(0, 10), tkToday()) : 0;
+    if (w) L.push(fill(t('tk_waitOn'), '').replace('{w}', w.on) + (w.until ? ' · ' + t('tk_until').replace('{d}', dshort(w.until)) : ''));
+    if (n) L.push(fill(t('tk_lateN'), n)); if (Array.isArray(k.blocked_by) && k.blocked_by.length) L.push(fill(t('tk_blockN'), k.blocked_by.length));
+    if (sl) L.push(fill(t('tk_slip'), sl)); if (age >= 3 && tkOpen(k)) L.push(fill(t('tk_old'), age));
+    return L.slice(0, 2).join(' · ');
+  }
+  function dshort(ymd) { var d = new Date(String(ymd).slice(0, 10) + 'T12:00:00Z'); if (isNaN(d)) return String(ymd); try { return d.toLocaleDateString(lang() === 'he' ? 'he-IL' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }); } catch (e) { return String(ymd).slice(0, 10); } }
+  function tkRest(ymd) { var w = new Date(ymd + 'T12:00:00Z').getUTCDay(), m = restMode(); return (m === 'shabbat' && w === 6) || (m === 'frisat' && (w === 5 || w === 6)) || (m === 'sun' && w === 0); }
+  function tkNextWork(ymd) { var d = ymd; for (var i = 0; i < 4 && tkRest(d); i++) d = restAdd(d, 1); return d; }
+  function tkChip(id) { var T0 = tkToday(), w = new Date(T0 + 'T12:00:00Z').getUTCDay();
+    if (id === 'tom') return tkNextWork(restAdd(T0, 1)); if (id === '2d') return tkNextWork(restAdd(T0, 2)); if (id === 'sun') return restAdd(T0, ((7 - w) % 7) || 7); if (id === 'nw') return tkNextWork(restAdd(T0, 7)); return null; }
+  function tkEta(at) { /* the Task replies worker runs at :07 every hour, 08:07–23:07 Israel time; answer by that run + 13 min (HH:20) */
+    var ms = Date.parse(at) || Date.now(), p = restIl(ms), m = p ? p.h * 60 + p.mi : 0, day = p ? p.ymd : '', h = Math.ceil((m + 2 - 7) / 60);
+    if (h < 8) h = 8; if (h > 23) { day = restAdd(day, 1); h = 8; }
+    var slot = h * 60 + 20, hh = String(h).padStart(2, '0') + ':20';
+    return { txt: (p && day !== p.ymd ? dshort(day) + ' ' : '') + hh, ms: restMid(day) + slot * 6e4 };
+  }
+  function tkThread(id) { return (safe(function () { return J().inbox.list(); }, []) || []).filter(function (c) { return String(c.task_id || '') === String(id); }).sort(function (a, b) { return String(a.at).localeCompare(String(b.at)); }); }
+  function tkPlan() { /* Fix plan (R20–R23): late open tasks get new dates; Dave's at most 3 a day, the workers' tomorrow; rest days skipped */
+    var L = tkAll().filter(function (k) { return tkLate(k) && !tkWait(k); }).sort(function (a, b) { return String(a.due).localeCompare(String(b.due)); }), per = {}, out = [];
+    L.forEach(function (k) { var d = tkNextWork(restAdd(tkToday(), tkMine(k) ? 0 : 1));
+      if (tkMine(k)) { var g = 0; while ((per[d] || 0) >= 3 && g++ < 14) d = tkNextWork(restAdd(d, 1)); per[d] = (per[d] || 0) + 1; }
+      out.push({ k: k, d: d }); });
+    return out;
+  }
+  function tkRow(k) {
+    var st = tkState(k), ins = tkInsight(k);
+    return '<li><button type="button" class="tkr" data-x="tkopen" data-id="' + esc(k.id) + '"><span class="tks s-' + st + '"><i aria-hidden="true"></i>' + esc(t('tks_' + st)) + '</span>'
+      + '<b dir="auto">' + esc(cut(k.title || k.action || k.id, 120)) + '</b><small><span>' + esc(tkWho(k)) + '</span>' + (k.due ? ' · ' + esc(dshort(k.due)) : '') + (ins ? ' · <em>' + esc(ins) + '</em>' : '') + '</small>' + chev() + '</button></li>';
+  }
+  function vTasks() {
+    var f = TKF.indexOf(S.tkf) > -1 ? S.tkf : 'all', A = tkAll(), O = A.filter(tkOpen);
+    var pick = { all: O, me: O.filter(tkMine), wk: O.filter(function (k) { return !tkMine(k); }), wait: O.filter(tkWait), late: O.filter(function (k) { return tkLate(k); }), closed: A.filter(function (k) { return !tkOpen(k); }) };
+    var rank = { late: 0, you: 1, block: 2, on: 3, wait: 4, done: 5, drop: 6 };
+    var L = pick[f].slice().sort(function (a, b) { return (rank[tkState(a)] - rank[tkState(b)]) || String(a.due || '9').localeCompare(String(b.due || '9')) || String(b.updated_at || '').localeCompare(String(a.updated_at || '')); });
+    var h = '<h1 class="sr">' + esc(t('p_tasks')) + '</h1>';
+    var FX = tkPlan(); if (FX.length && f !== 'closed' && !S.fxHide) h += '<section class="fx" aria-label="' + esc(t('fx_t')) + '"><h2>' + esc(t('fx_t')) + '</h2><p>' + esc(fill(t('fx_p'), FX.length)) + '</p><ul>'
+      + FX.slice(0, 6).map(function (x) { return '<li><span dir="auto">' + esc(cut(x.k.title || x.k.id, 70)) + '</span><small>' + esc(dshort(x.k.due)) + ' → <b>' + esc(dshort(x.d)) + '</b></small></li>'; }).join('') + (FX.length > 6 ? '<li><small>+' + (FX.length - 6) + '</small></li>' : '')
+      + '</ul><div class="acts"><button type="button" class="b go" data-x="fxgo">' + esc(t('fx_go')) + '</button><button type="button" class="b" data-x="fxhide">' + esc(t('fx_hide')) + '</button></div></section>';
+    h += '<div class="pchs" role="group" aria-label="' + esc(t('views')) + '">' + TKF.map(function (k) { return '<button type="button" class="pch" data-x="tkf" data-id="' + k + '" aria-pressed="' + (f === k) + '">' + esc(t('tk_' + k)) + ' <span>' + pick[k].length + '</span></button>'; }).join('') + '</div>';
+    h += '<p class="meta">' + esc(fill(t('tk_n'), L.length)) + '</p>';
+    return h + (L.length ? '<ul class="tkl">' + L.slice(0, 120).map(tkRow).join('') + '</ul>' : '<p class="meta">' + esc(t('tk_none')) + '</p>');
+  }
+  function vTk() {
+    var k = tkOne(S.tk); if (!k) return '<p class="meta">' + esc(t('tk_none')) + '</p><button type="button" class="b" data-x="sp" data-id="tasks">' + esc(t('tk_back')) + '</button>';
+    var st = tkState(k), ins = tkInsight(k), lk = link(k.link), P = k.project_id ? safe(function () { return J().raw('projects')[k.project_id]; }, null) : null, open = tkOpen(k);
+    var first = String(k.action || k.why || '').split('\n').filter(function (s) { return s.trim(); })[0] || '';
+    var bk = S.tkBack === 'pj' ? t('plan') : S.tkBack === 'home' || S.tkBack === 'today' ? t('today') : t('p_tasks');
+    var h = '<div class="pjbar"><button type="button" class="back pjb" data-x="tkback">' + ico(IC.back, 'flip') + '<span>' + esc(bk) + '</span></button></div>';
+    h += '<header class="tkh"><span class="tks s-' + st + '"><i aria-hidden="true"></i>' + esc(t('tks_' + st)) + '</span><h1 dir="auto">' + esc(k.title || k.id) + '</h1>'
+      + (first && first !== k.title ? '<p class="tkn" dir="auto">' + esc(cut(first, 200)) + '</p>' : '') + (ins ? '<p class="tki">' + esc(ins) + '</p>' : '') + '</header>';
+    h += '<dl class="tkm"><div><dt>' + esc(t('tk_has')) + '</dt><dd>' + esc(tkWho(k)) + '</dd></div><div><dt>' + esc(t('tk_due')) + '</dt><dd>' + esc(k.due ? dshort(k.due) : t('tk_dueNo')) + '</dd></div>'
+      + (P ? '<div><dt>' + esc(t('tk_proj')) + '</dt><dd><button type="button" class="lnk" data-x="pjopen" data-id="' + esc(k.project_id) + '" dir="auto">' + esc(cut(P.name || k.project_id, 40)) + '</button></dd></div>' : '')
+      + (k.created_at ? '<div><dt>' + esc(t('tk_age')) + '</dt><dd>' + esc(dshort(k.created_at)) + '</dd></div>' : '') + '</dl>';
+    if (lk) h += '<p><a class="b sm go" href="' + esc(lk) + '" target="_blank" rel="noopener noreferrer">' + esc(k.link_text && k.link_text.length < 28 ? k.link_text : t('tk_link')) + '</a></p>';
+    if (k.action) h += '<details class="tkd"' + (String(k.action).length < 600 ? ' open' : '') + '><summary>' + esc(t('tk_steps')) + '</summary><div class="txt" dir="auto">' + esc(k.action) + '</div>' + (k.why ? '<p class="meta" dir="auto">' + esc(k.why) + '</p>' : '') + '</details>';
+    var TH = tkThread(k.id), nowMs = Date.now();
+    h += '<section class="tkt" aria-label="' + esc(t('tk_talk')) + '"><h2>' + esc(t('tk_talk')) + '</h2>' + (TH.length ? '<ol>' + TH.map(function (c) {
+      var rep = String(c.reply || '').trim(), done = c.status === 'done', e = tkEta(c.at), stg = done ? 'ans' : c.status === 'routed' ? 'work' : 'seen', lateR = !done && nowMs > e.ms;
+      return '<li><p class="me" dir="auto">' + esc(c.text) + '</p><span class="tst s-' + stg + (lateR ? ' lt' : '') + '">' + esc(t(stg === 'ans' ? 'tk_ans' : stg === 'work' ? 'tk_work' : 'tk_seen')) + (done ? '' : ' · ' + esc(lateR ? t('tk_lateR') : t('tk_by').replace('{t}', e.txt))) + '</span>'
+        + (rep ? '<p class="re" dir="auto">' + esc(rep) + '</p>' : '') + '</li>'; }).join('') + '</ol>' : '<p class="meta">' + esc(t('tk_noMsg')) + '</p>')
+      + '<div class="tkc"><textarea id="j8tkm" data-tkm="1" rows="2" dir="auto" placeholder="' + esc(t('tk_ph')) + '" aria-label="' + esc(t('tk_ph')) + '">' + esc(S.tkDraft || '') + '</textarea><button type="button" class="b go" data-x="tksend" data-id="' + esc(k.id) + '">' + esc(t('tk_send')) + '</button></div></section>';
+    h += tkSheet(k);
+    h += '<nav class="tkbar" aria-label="' + esc(t('tk_hand')) + '">' + (open
+      ? [['tkdone', 'tk_done'], ['tkl', 'tk_later'], ['tkw', 'tk_wait1'], ['tkd', 'tk_drop'], ['tkh', 'tk_hand']].map(function (b) { var sh = { tkl: 'later', tkw: 'wait', tkd: 'drop', tkh: 'hand' }[b[0]];
+        return '<button type="button" class="b' + (b[0] === 'tkdone' ? ' go' : '') + '" data-x="' + b[0] + '" data-id="' + esc(k.id) + '"' + (sh ? ' aria-expanded="' + (S.tkSheet === sh) + '"' : '') + '>' + esc(t(b[1])) + '</button>'; }).join('')
+      : '<button type="button" class="b go" data-x="tkre" data-id="' + esc(k.id) + '">' + esc(t('tk_reopen')) + '</button>') + '</nav>';
+    return '<div class="tkp">' + h + '</div>';
+  }
+  function tkWorkers() { var A = ['Dave'].concat((rtnList() || []).filter(function (r) { return r.enabled !== false; }).map(function (r) { return r.arm || r.name || r.id; })); return A.filter(function (v, i) { return v && A.indexOf(v) === i; }).slice(0, 12); }
+  function tkSheet(k) {
+    var s = S.tkSheet; if (!s || !tkOpen(k)) return '';
+    var h = '<section class="tksh" aria-label="' + esc(t({ later: 'tk_later', wait: 'tk_wait1', drop: 'tk_drop', hand: 'tk_hand' }[s])) + '">';
+    if (s === 'later') h += '<div class="pchs">' + ['tom', '2d', 'sun', 'nw'].filter(function (c) { return c !== 'sun' || tkChip('sun') !== tkChip('nw'); }).map(function (c) { var d = tkChip(c); return '<button type="button" class="pch" data-x="tklat" data-id="' + esc(k.id) + '" data-w="' + d + '">' + esc(t('tk_' + c)) + ' <span>' + esc(dshort(d)) + '</span></button>'; }).join('') + '</div>'
+      + '<label class="tkf">' + esc(t('tk_pick')) + ' <input type="date" id="j8tkd" min="' + tkToday() + '"></label><button type="button" class="b sm" data-x="tklat" data-id="' + esc(k.id) + '" data-w="pick">' + esc(t('tk_save')) + '</button>';
+    if (s === 'wait') h += '<label class="tkf">' + esc(t('tk_who')) + ' <input type="text" id="j8tkw" dir="auto" maxlength="80"></label><div class="pchs">' + ['2d', 'nw'].map(function (c) { var d = tkChip(c); return '<button type="button" class="pch" data-x="tkwt" data-id="' + esc(k.id) + '" data-w="' + d + '">' + esc(t('tk_' + c)) + ' <span>' + esc(dshort(d)) + '</span></button>'; }).join('') + '</div>';
+    if (s === 'drop') h += '<div class="pchs">' + TKR.map(function (r) { return '<button type="button" class="pch" data-x="tkdr" data-id="' + esc(k.id) + '" data-w="' + r + '" aria-pressed="' + (S.tkWhy === r) + '">' + esc(t('tk_r_' + r)) + '</button>'; }).join('') + '</div>'
+      + '<label class="tkf">' + esc(t('tk_r_note')) + ' <input type="text" id="j8tkr" dir="auto" maxlength="140"></label><button type="button" class="b sm stop" data-x="tkdgo" data-id="' + esc(k.id) + '"' + (S.tkWhy ? '' : ' disabled') + '>' + esc(t('tk_dropGo')) + '</button>';
+    if (s === 'hand') h += '<div class="pchs">' + tkWorkers().map(function (w) { var me = w === 'Dave'; return '<button type="button" class="pch" data-x="tkho" data-id="' + esc(k.id) + '" data-w="' + esc(me ? 'dave' : w) + '" aria-pressed="' + (String(k.owner || '').toLowerCase() === (me ? 'dave' : w.toLowerCase())) + '">' + esc(me ? t('tk_you') : w) + '</button>'; }).join('') + '</div>';
+    return h + '</section>';
+  }
+  function tkAct(x, id, el) { /* returns true when handled */
+    var j = J(); if (!j || !j.tasks) return false; var k = tkOne(id);
+    var run = function (act, args, msg, undo) { return j.tasks.act(id, act, args).then(function () { S.tkSheet = null; S.tkWhy = null; render(true); say(msg, undo || null); }, fail); };
+    if (x === 'tkopen') { S.tkBack = S.sp === 'tk' ? S.tkBack : S.sp; S.tk = id; S.tkSheet = null; S.tkDraft = ''; go('tk'); return true; }
+    if (x === 'tkback') { go(S.tkBack && S.tkBack !== 'tk' ? S.tkBack : 'tasks'); return true; }
+    if (x === 'tkf') { S.tkf = id; render(true); return true; }
+    if (x === 'fxhide') { S.fxHide = 1; render(true); return true; }
+    if (x === 'fxgo') { var FX = tkPlan(); el.disabled = true;
+      Promise.all(FX.map(function (f) { return j.tasks.act(f.k.id, 'later', { due: f.d, why: 'fix plan' }).catch(function () { return null; }); })).then(function (R) { render(true); say(fill(t('fx_done'), R.filter(Boolean).length)); }); return true; }
+    if (!k) return false;
+    if (x === 'tkl' || x === 'tkw' || x === 'tkd' || x === 'tkh') { var sh = { tkl: 'later', tkw: 'wait', tkd: 'drop', tkh: 'hand' }[x]; S.tkSheet = S.tkSheet === sh ? null : sh; S.tkWhy = null; render(true); return true; }
+    if (x === 'tkdone') { el.disabled = true; j.tasks.done(id).then(function () { render(true); say(t('doneT'), function () { j.tasks.undo(id).then(function () { render(true); say(t('back')); }, fail); }); }, fail); return true; }
+    if (x === 'tkre') { j.tasks.undo(id).then(function () { render(true); say(t('back')); }, fail); return true; }
+    if (x === 'tklat') { var d = el.dataset.w === 'pick' ? (sr.getElementById('j8tkd') || {}).value : el.dataset.w; if (!/^\d{4}-\d\d-\d\d$/.test(d || '')) return true; var od = k.due || null;
+      run('later', { due: d }, t('tk_moved').replace('{d}', dshort(d)), function () { j.tasks.act(id, 'later', { due: od, undo: true }).then(function () { render(true); say(t('back')); }, fail); }); return true; }
+    if (x === 'tkwt') { var who = String((sr.getElementById('j8tkw') || {}).value || '').trim(); if (!who) { var wi = sr.getElementById('j8tkw'); if (wi) wi.focus(); return true; }
+      run('wait', { on: who, until: el.dataset.w }, t('tk_waitT').replace('{w}', who), function () { j.tasks.act(id, 'resume', {}).then(function () { render(true); say(t('back')); }, fail); }); return true; }
+    if (x === 'tkdr') { S.tkWhy = el.dataset.w; render(true); return true; }
+    if (x === 'tkdgo') { if (!S.tkWhy) return true; var note = String((sr.getElementById('j8tkr') || {}).value || '').trim();
+      run('drop', { reason: t('tk_r_' + S.tkWhy) + (note ? ': ' + note : ''), code: S.tkWhy }, t('tk_dropT'), function () { j.tasks.undo(id).then(function () { render(true); say(t('back')); }, fail); }); return true; }
+    if (x === 'tkho') { var ow = el.dataset.w, oo = k.owner || 'team';
+      run('hand', { owner: ow }, t('tk_handT').replace('{w}', ow === 'dave' ? t('tk_you') : ow), function () { j.tasks.act(id, 'hand', { owner: oo, undo: true }).then(function () { render(true); say(t('back')); }, fail); }); return true; }
+    if (x === 'tksend') { var ta = sr.getElementById('j8tkm'), tx = String(ta && ta.value || '').trim(); if (!tx) { if (ta) ta.focus(); return true; } el.disabled = true;
+      j.inbox.send(k.project_id || 'p-general', tx, id).then(function () { S.tkDraft = ''; render(true); say(t('tk_sent').replace('{t}', tkEta(new Date().toISOString()).txt)); }, function (e) { el.disabled = false; fail(e); }); return true; }
+    return false;
+  }
   function look() { try { var v = localStorage.getItem('j8:look'); return v === 'dark' || v === 'auto' ? v : 'light'; } catch (e) { return 'light'; } }
   function dark() { var l = look(); return l === 'dark' || (l === 'auto' && !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)); }
   function paint() { var d = dark(); if (W) W.setAttribute('data-look', d ? 'dark' : 'light'); try { document.documentElement.style.background = d ? '#0A0F22' : '#F3F5FA'; var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', d ? '#0A0F22' : '#F3F5FA'); } catch (e) {} }
@@ -1619,8 +1766,8 @@
       + (S.sp === 'talk' ? '' : '<button type="button" class="ib" data-x="sp" data-id="talk" aria-label="' + esc(t('chatOpen')) + '">' + ico(IC.chat) + '</button>') + '</div></header>';
   }
   function subSwitch() {
-    var d = destOf(S.sp), L = SUB[d]; if (!L || S.sp === 'pj') return '';
-    return '<div class="subs' + (L.length === 3 ? ' n3' : '') + '" role="group" aria-label="' + esc(t('views')) + '">' + L.map(function (s) { return '<button type="button" data-x="sp" data-id="' + s[0] + '" aria-pressed="' + (S.sp === s[0]) + '">' + esc(t(s[1])) + '</button>'; }).join('') + '</div>';
+    var d = destOf(S.sp), L = SUB[d]; if (!L || S.sp === 'pj' || S.sp === 'tk') return '';
+    return '<div class="subs' + (L.length === 3 ? ' n3' : L.length === 4 ? ' n4' : '') + '" role="group" aria-label="' + esc(t('views')) + '">' + L.map(function (s) { return '<button type="button" data-x="sp" data-id="' + s[0] + '" aria-pressed="' + (S.sp === s[0]) + '">' + esc(t(s[1])) + '</button>'; }).join('') + '</div>';
   }
   function tabs() { return navItems('bnav'); }
   function kIls(n) { return '₪' + (n >= 1000 ? Math.round(n / 1000) + 'k' : n); }
@@ -1687,10 +1834,10 @@
       W.setAttribute('data-sp', 'start'); if (!GS.start) { GS.start = true; GS.step = 0; idleArm(); }
       C.innerHTML = '<header class="top"><div class="topin"><span class="lock"><img class="mk" src="brand/j8nix-mark-8-2026-11-17.svg" alt="" width="14" height="28"><b>J8NIX</b></span></div></header><main class="pg gsf" id="j2main" tabindex="-1"><div class="in">' + vStart() + '</div></main>'; window.scrollTo(0, y); return;
     }
-    var body = S.sp === 'home' || S.sp === 'today' ? vHome() : S.sp === 'more' ? vMore() : S.sp === 'asks' ? vAsks() : S.sp === 'status' || S.sp === 'pboard' ? vPBoard() : S.sp === 'pall' ? vPAll() : S.sp === 'pj' ? vPj() : S.sp === 'time' ? vTime() : S.sp === 'queue' ? vQueue() : S.sp === 'eng' ? vEng() : S.sp === 'score' ? vScore() : S.sp === 'talk' ? vTalk() : S.sp === 'agents' ? vAgents() : S.sp === 'set' ? vSet() : vHome();
+    var body = S.sp === 'home' || S.sp === 'today' ? vHome() : S.sp === 'more' ? vMore() : S.sp === 'asks' ? vAsks() : S.sp === 'status' || S.sp === 'pboard' ? vPBoard() : S.sp === 'pall' ? vPAll() : S.sp === 'pj' ? vPj() : S.sp === 'tasks' ? vTasks() : S.sp === 'tk' ? vTk() : S.sp === 'time' ? vTime() : S.sp === 'queue' ? vQueue() : S.sp === 'eng' ? vEng() : S.sp === 'score' ? vScore() : S.sp === 'talk' ? vTalk() : S.sp === 'agents' ? vAgents() : S.sp === 'set' ? vSet() : vHome();
     var fae = sr.activeElement, fk = fae && fae.getAttribute ? fae.getAttribute('data-fk') : null; /* 15.12: a re-render keeps focus on the same timeline mark */
     W.setAttribute('data-dest', destOf(S.sp));
-    C.innerHTML = topBar() + '<main class="pg" id="j2main" tabindex="-1"><div class="in">' + subSwitch() + (GS.tour > -1 ? tourSlip() : S.sp === 'status' || S.sp === 'asks' || S.sp === 'more' || S.sp === 'pall' || S.sp === 'pboard' || S.sp === 'pj' ? '' : hintBar(S.sp === 'home' ? 'today' : S.sp)) + (S.sp === 'score' ? goalLine() : '') + body + '</div></main>' + tabs(); /* the toast sits outside C, so a data refresh never wipes an Undo */
+    C.innerHTML = topBar() + '<main class="pg" id="j2main" tabindex="-1"><div class="in">' + subSwitch() + (GS.tour > -1 ? tourSlip() : S.sp === 'status' || S.sp === 'asks' || S.sp === 'more' || S.sp === 'pall' || S.sp === 'pboard' || S.sp === 'pj' || S.sp === 'tasks' || S.sp === 'tk' ? '' : hintBar(S.sp === 'home' ? 'today' : S.sp)) + (S.sp === 'score' ? goalLine() : '') + body + '</div></main>' + tabs(); /* the toast sits outside C, so a data refresh never wipes an Undo */
     window.scrollTo(0, y);
     tlTabStop(); if (fk) { var fe = sr.querySelector('[data-fk="' + fk.replace(/["\\]/g, '') + '"]'); if (fe) { fe.tabIndex = 0; [].forEach.call(sr.querySelectorAll('.tlls [data-x="tpick"]'), function (b) { if (b !== fe) b.tabIndex = -1; }); try { fe.focus({ preventScroll: true }); } catch (e) {} } }
     if (S.edit) { var ta = sr.getElementById('j2ed'); if (ta && force === 'edit') { ta.focus(); } }
@@ -1698,7 +1845,7 @@
     if (S.fa && (S.sp === 'home' || S.sp === 'today')) faCheck();
   }
   function soon() { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; render(false); }); }
-  function go(sp) { if (sp === 'today') sp = 'home'; if (sp === 'status') sp = 'pboard'; if (sp === 'pall' || sp === 'pboard' || sp === 'time') { LAST.plan = sp; try { localStorage.setItem('j8:p3', sp); } catch (e) {} } if (sp === 'score' || sp === 'eng') { LAST.results = sp; try { localStorage.setItem('j8:r3', sp); } catch (e) {} } S.sp = sp; S.edit = null; render(true); window.scrollTo(0, 0); var m = sr.getElementById('j2main'); if (m) try { m.focus({ preventScroll: true }); } catch (e) {} }
+  function go(sp) { if (sp === 'today') sp = 'home'; if (sp === 'status') sp = 'pboard'; if (sp === 'pall' || sp === 'pboard' || sp === 'time' || sp === 'tasks') { LAST.plan = sp; try { localStorage.setItem('j8:p3', sp); } catch (e) {} } if (sp === 'score' || sp === 'eng') { LAST.results = sp; try { localStorage.setItem('j8:r3', sp); } catch (e) {} } S.sp = sp; S.edit = null; render(true); window.scrollTo(0, 0); var m = sr.getElementById('j2main'); if (m) try { m.focus({ preventScroll: true }); } catch (e) {} }
   function say(msg, undo, why) {
     undoFn = undo || null; var el = sr.getElementById('j2t'); if (!el) return;
     el.setAttribute('dir', lang() === 'he' ? 'rtl' : 'ltr'); el.innerHTML = '<span dir="' + (lang() === 'he' ? 'rtl' : 'ltr') + '">' + esc(msg) + '</span>' + (undo ? '<button type="button" data-x="undo">' + esc(t('undo')) + '</button>' : '')
@@ -1763,6 +1910,7 @@
     if (gAct(x, el)) return;
     if (x === 'dest') { if (GS.tour > -1) { GS.tour = -1; var g3 = gLoad(); if (g3) { g3.tour = 'ended'; gSave(); } } go(spOf(id)); return; }
     if (x === 'skip') { var mm = sr.getElementById('j2main'); if (mm) try { mm.focus(); } catch (e) {} return; }
+    if (/^(tk|fx)/.test(x) && tkAct(x, id, el)) return; /* 17.0 tasks */
     if (x === 'pjopen' || x === 'pj') { if (!id) return; S.pj = id; go('pj'); return; }
     if (x === 'pf') { S.pf = id === 'need' || PST.indexOf(id) > -1 ? id : 'all'; try { localStorage.setItem('j8:pf', S.pf); } catch (e) {} if (el.getAttribute('data-w') === 'go') { go(LAST.plan === 'pboard' ? 'pboard' : 'pall'); return; } render(true); var pc = sr.querySelector('[data-x="pf"][aria-pressed="true"]'); if (pc) pc.focus(); return; }
     if (x === 'pgt') { S.open['pg:' + id] = !pGroupOpen(id); render(true); var pg = sr.querySelector('[data-x="pgt"][data-id="' + id + '"]'); if (pg) pg.focus(); return; }
@@ -2136,6 +2284,7 @@
     if (GS.start || GS.fin) return; /* the guided start owns the screen: no space keys */
     if (/^[1-9]$/.test(e.key)) { if (GS.tour > -1) { GS.tour = -1; var gk = gLoad(); if (gk) { gk.tour = 'ended'; gSave(); } } if (+e.key <= DEST.length) { go(spOf(DEST[+e.key - 1].id)); e.preventDefault(); } return; }
     if (S.sp === 'pj' && e.key === 'Escape') { e.preventDefault(); go(LAST.plan); return; }
+    if (S.sp === 'tk' && e.key === 'Escape') { e.preventDefault(); if (S.tkSheet) { S.tkSheet = null; render(true); } else go(S.tkBack && S.tkBack !== 'tk' ? S.tkBack : 'tasks'); return; }
     if (S.sp === 'time') { if (tgt && tgt.getAttribute && tgt.getAttribute('data-x') === 'tpick' && tlRove(tgt, e.key)) e.preventDefault(); if (e.key === 'Escape' && S.tSel) { var was = S.tSel; S.tSel = ''; render(true); var mk = sr.querySelector('[data-fk="t:' + was.replace(/["\\]/g, '') + '"]'); if (mk) { [].forEach.call(sr.querySelectorAll('.tlls [data-x="tpick"]'), function (b) { b.tabIndex = -1; }); mk.tabIndex = 0; try { mk.focus({ preventScroll: true }); } catch (x) {} } } /* Escape from anywhere (even the ×) returns focus to the mark */ return; }
     if (S.sp !== 'home' && S.sp !== 'today') return;
     var c = sr.querySelector('.deck .card'); if (!c) return;
@@ -2200,7 +2349,7 @@
     try { if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { paint(); }); } catch (e) {}
     document.body.appendChild(host);
     sr.addEventListener('click', function (e) { var el = e.target.closest && e.target.closest('[data-x]'); if (!el) { var sm = e.target.closest && e.target.closest('summary'); if (sm) { var d = sm.parentNode, k = d.getAttribute('data-k'); if (k) { e.preventDefault(); S.open[k] = !S.open[k]; render(true); } } return; } e.preventDefault(); act(el.getAttribute('data-x'), el); });
-    sr.addEventListener('input', function (e) { var tg = e.target; if (tg.dataset.say) { S.talk = tg.value; tg.style.height = 'auto'; tg.style.height = Math.min(160, tg.scrollHeight) + 'px'; } else if (tg.dataset.ed) S.editTx = tg.value; else if (tg.dataset.g) gField(tg.dataset.g, tg.value); else if (tg.dataset.dl && S.dEd) S.dEd[tg.dataset.dl] = tg.value; else if (tg.dataset.pq) { S.pq = tg.value; pqApply(); } });
+    sr.addEventListener('input', function (e) { var tg = e.target; if (tg.dataset.say) { S.talk = tg.value; tg.style.height = 'auto'; tg.style.height = Math.min(160, tg.scrollHeight) + 'px'; } else if (tg.dataset.ed) S.editTx = tg.value; else if (tg.dataset.g) gField(tg.dataset.g, tg.value); else if (tg.dataset.dl && S.dEd) S.dEd[tg.dataset.dl] = tg.value; else if (tg.dataset.pq) { S.pq = tg.value; pqApply(); } else if (tg.dataset.tkm) S.tkDraft = tg.value; });
     var rzT = 0, rzW = window.innerWidth; window.addEventListener('resize', function () { if (S.sp !== 'time' || window.innerWidth === rzW) return; clearTimeout(rzT); rzT = setTimeout(function () { rzW = window.innerWidth; render(false); }, 150); }); /* 15.12: timeline marks regroup for the new width */
     sr.addEventListener('focusout', function () { setTimeout(function () { if (pend && !busyTyping()) render(false); }, 0); });
     swipe();

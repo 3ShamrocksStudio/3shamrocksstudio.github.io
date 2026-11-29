@@ -513,6 +513,14 @@ var J8 = (function () {
       /* 11.1: starter steps from the J8 interview (members, RLS j8_tasks_ins) and edits to them (title, minutes) */
       add: function (id, doc) { if (data.tasks[id]) return rej('exists'); return insert('tasks', id, Object.assign({ owner: 'dave', status: 'open', blocked_by: [] }, doc)); },
       edit: function (id, patch) { var p = {}; ['title', 'action', 'minutes', 'due', 'blocked_by', 'project_id'].forEach(function (k) { if (k in patch) p[k] = patch[k]; }); if (p.title != null && !String(p.title).trim()) return rej('empty'); return update('tasks', id, p); },
+      /* 17.0 task controls (rq-1129-tasks): later {due}, wait {on, until}, resume, drop {reason, code}, hand {owner}. public.j8_task_act is
+         member-only (RLS), version-checked, merges extra (slips, waiting, drop_reason, handed_by…) and never deletes; returns the new version */
+      act: async function (id, action, args) {
+        var before = data.tasks[id]; if (!before) return rej('not_found'); if (!state.org) return rej('offline');
+        var r = await sb.rpc('j8_task_act', { p_org: state.org, p_id: id, p_version: ver.tasks[id], p_action: action, p_args: args || {} });
+        if (r.error) { loadCol('tasks').catch(function () {}); return rej(r.error.code === '40001' ? 'conflict' : 'denied', { message: r.error.message }); }
+        if (typeof r.data === 'number') ver.tasks[id] = r.data; await loadCol('tasks').catch(function () {}); return true;
+      },
       /* 11.6 "Do it for me": hands Dave's 'tap' step to the Mac sender arm. public.j8_task_tap sets extra.mac_chrome,
          tapped_at and tapped_by for the signed-in owner only, with a version check (the database guard refuses any automated session) */
       tap: async function (id) {
