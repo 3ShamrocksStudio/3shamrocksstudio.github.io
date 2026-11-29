@@ -5,7 +5,7 @@ Schedule: Sun 6 Dec 2026, 09:30 IL (workday morning; 3rd day of Hanukkah). Takes
 Image: linkedin/command-hanukkah-1200x1500.png. Screen: the real Command dashboard in demo mode, taken fresh 29 Nov 2026 18:25 IL from https://www.shomer-app.co.il/shomer-command/?demo=1&terr=yavne (src/dash-live-yavne.png, src/capture_demo.py), labelled "הדגמה · נתונים לדוגמה" above the frame. No rewrite: the live demo row itself now reads "אדם נעדר · אישה" (J8NIX task t-cmd-demo-noname, shomer-app 4bbfead).
 
 ## Post text
-שמונה ערבי חנוכה זה הרבה אור, הרבה אנשים ברחוב ולפחות סופגנייה אחת יותר מדי 🍩 ובכל אחד מהערבים האלה, קב״טים / רבש״צים צריכים לדעת דבר אחד, ומהר: מי צריך עזרה, ואיפה...
+שמונה ערבי חנוכה זה הרבה אור, הרבה אנשים ברחוב ולפחות סופגנייה אחת יותר מדי 😅 ובכל אחד מהערבים האלה, קב״טים / רבש״צים צריכים לדעת דבר אחד, ומהר: מי צריך עזרה, ואיפה...
 
 בדיוק בשביל זה בניתי את SH✡MER Command. תושב לוחץ SOS באפליקציה, השומרים שבחר במעגל שלו מקבלים התראה עם מיקום חי, והאירוע קופץ אצלכם על המפה בלי לחשוף שמות. מסמנים "טופל", והכל נשמר ביומן עם דוח מסודר למועצה או להנהלת היישוב.
 
@@ -19,7 +19,7 @@ https://3shamrocks.com/shomer-command/
 #חנוכה #ביטחוןקהילתי #רבשצ #קבט #רשויותמקומיות
 
 ## Alt text
-לוח הבקרה של SH✡MER Command במצב הדגמה: קריאת SOS פתוחה על מפת יבנה, כרטיס אירוע חי עם שעה ומיקום, ורשימת אירועים בלי שמות. כותרת: שמונה ערבים של הדלקות. תמונה אחת ברורה לרבש"צ. תווית: הדגמה, נתונים לדוגמה. בתחתית: בחירום חייגו 100, 101, 102.
+לוח הבקרה של SH✡MER Command במצב הדגמה: קריאת SOS פתוחה על מפת יבנה, כרטיס אירוע חי עם שעה ומיקום, ורשימת אירועים בלי שמות. כותרת: שמונה ערבים של הדלקות. תמונה אחת ברורה לרבש"צ. תווית: הדגמה, נתונים לדוגמה. בתחתית: להדגמה מודרכת, 90 שניות; בחירום חייגו 100, 101, 102.
 
 ## Fact map (all from https://3shamrocks.com/shomer-command/, read live 29 Nov 2026)
 | Claim | Live text |
