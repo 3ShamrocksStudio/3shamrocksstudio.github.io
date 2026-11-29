@@ -21,7 +21,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '16.11.0';
+  var VER = '16.12.0';
   try { localStorage.setItem('j8x:splash', String(Date.now())); } catch (e) {} /* the 14.x black splash stays off under 2.0 */
   var J = function () { return window.J8 || null; };
   var X = function () { return window.j8x || null; };
@@ -449,6 +449,61 @@
     h += '</div>' + (max && F.length > max ? '<div class="sub"><button type="button" class="lnk sm" data-x="sp" data-id="queue">' + esc(fill(t('fuMore'), F.length - max)) + '</button></div>' : '');
     return h + '</section>';
   }
+  /* ---------- 16.12 Graduated autopilot (backlog b-1125-05). Read-only from rpc j8_autopilot_ready (J8.autopilotReady): a saved message
+     shows here only when the server says ready (approved, still "Ask me", 10+ sent, 0 complaints, 80%+ sent as written). One card, the
+     real numbers, tap for why. Turn on = J8.approvals.setAutopilot(id, 'hold') (rpc j8_template_autopilot, member only) with Undo back to
+     'ask'; Not now hides it for 14 days (j8_members.prefs.apl_snooze, own row only). Nothing changes until Dave taps. ---------- */
+  Object.assign(T.en, { aprW: 'Ready to send on its own', aprLine: '{s} sent · {c} complaints · {p} approved unchanged',
+    aprWhy: 'You approved {a} of {r} drafts from this message without changing a word, and nobody asked to be removed.',
+    aprHow: 'Turn on: new drafts from it wait 6 h, then go out unless you stop them. You can switch it back in Settings.',
+    aprOn: 'Turn on', aprNo: 'Not now', aprOnT: 'Auto-send on, with a 6 h wait.', aprNoT: 'Hidden for 14 days.', aprBackT: 'Back to Ask me.',
+    aprMore: '{n} more ready in Settings', aprPct: '{p} unchanged' });
+  Object.assign(T.he, { aprW: 'מוכנה להישלח לבד', aprLine: '{s} נשלחו · {c} תלונות · {p} אושרו בלי שינוי',
+    aprWhy: 'אישרת {a} מתוך {r} טיוטות מההודעה הזו בלי לשנות מילה, ואף נמען לא ביקש שיסירו אותו מהרשימה.',
+    aprHow: 'הפעלה: טיוטות חדשות ממנה ממתינות 6 שעות ואז יוצאות, אלא אם עצרת. אפשר להחזיר בהגדרות.',
+    aprOn: 'להפעיל', aprNo: 'לא עכשיו', aprOnT: 'שליחה לבד פועלת, עם המתנה של 6 שעות.', aprNoT: 'מוסתר ל־14 יום.', aprBackT: 'חזר ל"שאל אותי".',
+    aprMore: 'עוד {n} מוכנות בהגדרות', aprPct: '{p} בלי שינוי' });
+  S.apr = null; S.aprAt = 0; S.aprBusy = false;
+  function pullApr(fresh) {
+    var j = J(); if (!j || !j.autopilotReady || !on() || S.aprBusy || (!fresh && Date.now() - S.aprAt < 6e4)) return;
+    S.aprBusy = true;
+    j.autopilotReady(fresh).then(function (R) { S.aprBusy = false; S.aprAt = Date.now(); if (Array.isArray(R)) S.apr = R; soon(); }, function () { S.aprBusy = false; S.aprAt = Date.now(); soon(); });
+  }
+  function aprSnz() { var v = safe(function () { return J().prefs.get().apl_snooze; }, null); return v && typeof v === 'object' ? v : {}; }
+  function aprReady() {
+    var Z = aprSnz();
+    return (S.apr || []).filter(function (r) {
+      var a = r && r.ready === true ? apById(r.id) : null, z = a ? pd(Z[r.id]) : NaN;
+      return a && (!a.autopilot || a.autopilot === 'ask') && !(Date.now() - z < 14 * 864e5);
+    });
+  }
+  function aprPctOf(r) { return r && r.rate != null ? Math.round(Number(r.rate) * 100) + '%' : ''; }
+  function vApr() {
+    pullApr(); if (restHide()) return '';
+    var R = aprReady(); if (!R.length) return '';
+    var r = R[0], a = apById(r.id), k = String(r.id), op = !!S.open['apr:' + k], nid = 'an-' + k.replace(/[^a-z0-9_-]/gi, ''), id = esc(k);
+    var line = t('aprLine').replace('{s}', r.sends).replace('{c}', Number(r.complaints) || 0).replace('{p}', aprPctOf(r));
+    var bd = op ? '<div class="bd ag" id="ab-' + nid + '"><p>' + esc(t('aprWhy').replace('{a}', r.as_written).replace('{r}', r.reviewed)) + '</p><p class="meta">' + esc(t('aprHow')) + '</p>'
+      + '<div class="acts two"><button type="button" class="b go" data-x="apr" data-w="on" data-id="' + id + '">' + esc(t('aprOn')) + '</button><button type="button" class="b" data-x="apr" data-w="no" data-id="' + id + '">' + esc(t('aprNo')) + '</button></div></div>' : '';
+    return '<section class="grp apr" aria-labelledby="aprh"><h2 id="aprh">' + esc(t('aprW')) + '</h2><div class="rows"><div class="row rt"><div class="rh"><button type="button" class="rx" data-x="aexp" data-id="' + id + '" aria-expanded="' + op + '"' + (op ? ' aria-controls="ab-' + nid + '"' : '') + '>' + glyph('ok')
+      + '<span class="ph"><b id="' + nid + '" dir="auto">' + esc(cut(tplName(a.label === a.id ? Object.assign({}, a, { label: '' }) : a), 60)) + '</b><small>' + esc(line) + '</small></span>' + chev() + '</button></div>' + bd + '</div></div>'
+      + (R.length > 1 ? '<div class="sub"><button type="button" class="lnk sm" data-x="sp" data-id="set">' + esc(fill(t('aprMore'), R.length - 1)) + '</button></div>' : '') + '</section>';
+  }
+  function aprAct(id, w, el) {
+    var j = J(), a = apById(id); if (!j || !a || !on()) { say(t('notConn')); return; }
+    if (w === 'on') {
+      if (!j.approvals.setAutopilot) return; el.disabled = true; tone('go');
+      j.approvals.setAutopilot(id, 'hold').then(function () { S.open['apr:' + id] = false; pullApr(true); render(true);
+        say(t('aprOnT'), function () { j.approvals.setAutopilot(id, 'ask').then(function () { pullApr(true); render(true); say(t('aprBackT')); }, fail); }); }, function (e) { el.disabled = false; fail(e); });
+      return;
+    }
+    if (w === 'no') {
+      if (!j.prefs) return; el.disabled = true; tone('hold');
+      var Z = aprSnz(), prev = Z[id], z1 = Object.assign({}, Z); z1[id] = new Date().toISOString();
+      j.prefs.set({ apl_snooze: z1 }).then(function () { S.open['apr:' + id] = false; render(true);
+        say(t('aprNoT'), function () { var z2 = Object.assign({}, aprSnz()); if (prev) z2[id] = prev; else delete z2[id]; j.prefs.set({ apl_snooze: z2 }).then(function () { render(true); say(t('back')); }, fail); }); }, function (e) { el.disabled = false; fail(e); });
+    }
+  }
   function fuAct(id, w, el) {
     var j = J(), a = apById(id); if (!j || !a || !j.approvals.followup) return;
     el.disabled = true; tone(w === 'none' || w === 'snooze' ? 'hold' : 'done');
@@ -712,9 +767,10 @@
       + row(esc(t('refresh')), '', '<button type="button" class="b sm" data-x="refresh">' + esc(t('refresh')) + '</button>')
       + row(esc(t('signout')), esc((u ? u.email : '') + (o && o.name ? ' · ' + o.name : '')), '<button type="button" class="b sm" data-x="signout">' + esc(t('signout')) + '</button>')
       + row(esc(t('version')), 'J8NIX ' + VER, '') + '</div></section>' + guideSet();
+    if (TP.length) pullApr();
     if (TP.length) h += '<section class="grp"><h2>' + esc(t('autopilot')) + '</h2><div class="rows">' + TP.map(function (a) {
-      var m = a.autopilot && APW[a.autopilot] ? a.autopilot : 'ask', st = a.status || 'pending', ok = st === 'approved' || st === 'edited', s = safe(function () { return x.tplStats(a); }, { sent: 0, rep: 0 }), ak = armed('apl-' + a.id);
-      return '<div class="row"><div class="rh" style="flex-wrap:wrap"><span class="ph" style="min-width:55%"><b dir="auto">' + esc(cut(tplName(a), 60)) + '</b><small>' + s.sent + ' ' + esc(t('tplLine')) + ' · ' + s.rep + ' ' + esc(t('tplRep')) + ' · ' + esc(ok ? t('tplOk') : t('tplWait')) + '</small></span><span class="seg">'
+      var m = a.autopilot && APW[a.autopilot] ? a.autopilot : 'ask', st = a.status || 'pending', ok = st === 'approved' || st === 'edited', s = safe(function () { return x.tplStats(a); }, { sent: 0, rep: 0 }), ak = armed('apl-' + a.id), ar = (S.apr || []).filter(function (q) { return q && String(q.id) === String(a.id); })[0];
+      return '<div class="row"><div class="rh" style="flex-wrap:wrap"><span class="ph" style="min-width:55%"><b dir="auto">' + esc(cut(tplName(a), 60)) + '</b><small>' + s.sent + ' ' + esc(t('tplLine')) + ' · ' + s.rep + ' ' + esc(t('tplRep')) + (ar && aprPctOf(ar) ? ' · ' + esc(t('aprPct').replace('{p}', aprPctOf(ar))) : '') + ' · ' + esc(ok ? t('tplOk') : t('tplWait')) + '</small></span><span class="seg">'
         + ['ask', 'hold', 'off'].map(function (w) { return '<button type="button" class="b sm' + (w === 'hold' && ak ? ' arm' : '') + '" data-x="apl" data-w="' + w + '" data-id="' + esc(a.id) + '" aria-pressed="' + (m === w) + '">' + esc(w === 'hold' && ak ? t('tapStop') : t(APW[w])) + '</button>'; }).join('') + '</span></div></div>'; }).join('') + '</div></section>';
     return h;
   }
@@ -1605,6 +1661,7 @@
       return '<button type="button" class="li" data-x="sp" data-id="queue"><span class="lid o" aria-hidden="true"></span><span class="lit"><b dir="auto">' + esc(cardTitle(c)) + '</b><small>' + kindChip(c).replace(/<[^>]+>/g, '') + '</small></span>' + chev() + '</button>'; }).join('')
       + '</div><div class="sub"><button type="button" class="lnk" data-x="sp" data-id="queue">' + esc(t('seeAll')) + ' (' + (L.length - 1) + ')</button></div></section>';
     main += vFollow(5);
+    main += vApr();
     var side = stepsBlock() + pHomeBlock() + (none ? '' : '<section class="blk glance"><h2 class="hh">' + esc(t('glanceW')) + '</h2><p class="glx"><span><b>' + (sc ? sc.sent : 0) + '</b> ' + esc(t('sentW')) + '</span><span><b>' + (sc ? sc.rep : 0) + '</b> ' + esc((sc && sc.rep === 1) ? t('repW1') : t('repW')) + '</span><span>' + esc(t('d7')) + '</span></p>' + stallLine() + pulse() + '</section>') + askEntry();
     return '<h1 class="sr">' + esc(t('home')) + '</h1>' + h + '<div class="hm"><div class="hmain">' + main + '</div><aside class="hside" aria-label="' + esc(t('glanceW')) + '">' + side + '</aside></div>';
   }
@@ -1731,6 +1788,8 @@
     if (x === 'dcancel') { S.dEd = null; render(true); return; }
     if (x === 'fexp') { S.open['f:' + id] = !S.open['f:' + id]; render(true); var fx = sr.querySelector('[data-x="fexp"][data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]'); if (fx) fx.focus(); return; }
     if (x === 'fu') { fuAct(id, el.getAttribute('data-w'), el); return; }
+    if (x === 'aexp') { S.open['apr:' + id] = !S.open['apr:' + id]; render(true); var ax = sr.querySelector('[data-x="aexp"][data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]'); if (ax) ax.focus(); return; }
+    if (x === 'apr') { aprAct(id, el.getAttribute('data-w'), el); return; }
     if (x === 'dsave' || x === 'dstage' || x === 'dproof') { dealAct(x, id, el); return; }
     if (x === 'funretry') { S.funAt = 0; S.funErr = false; render(true); return; }
     if (x === 'askretry') { S.askAt = 0; S.askErr = false; askLoad(true); render(true); return; }
@@ -1827,7 +1886,7 @@
       var aw = el.getAttribute('data-w'), at = apById(id); if (!at || !APW[aw]) return;
       if (aw === 'hold') { var ak = 'apl-' + id; if (!armed(ak)) { arm(ak); return; } delete S.arm[ak]; }
       if (!j.approvals.setAutopilot) return; el.disabled = true;
-      j.approvals.setAutopilot(id, aw).then(function () { render(true); say(t('saved')); }, fail); return;
+      j.approvals.setAutopilot(id, aw).then(function () { pullApr(true); render(true); say(t('saved')); }, fail); return;
     }
   }
 
