@@ -1515,14 +1515,14 @@
   var PLOGO = { 'p-nature': 'brand/nature.png' };
   PFAM.forEach(function (f) { if (f[2]) f[3].forEach(function (id) { if (!PLOGO[id]) PLOGO[id] = f[2]; }); });
   function pFam(p) { for (var i = 0; i < PFAM.length; i++) if (PFAM[i][3].indexOf(p.id) > -1) return PFAM[i]; return null; }
-  Object.assign(T.en, { hb_t: 'Your projects', hb_s: '{a} live · {b} need you', hb_more: '{n} quieter projects (low flame, paused, ideas, done, stopped)', hb_tk: '{n} open tasks', hb_late: '{n} late', hb_you: 'Needs you', hb_plus: '+{n} more running', hb_less: 'Show less' });
-  Object.assign(T.he, { hb_t: 'הפרויקטים שלך', hb_s: '{a} פעילים · {b} מחכים לך', hb_more: '{n} פרויקטים שקטים (להבה נמוכה, מושהים, רעיונות, הושלמו, הופסקו)', hb_tk: '{n} משימות פתוחות', hb_late: '{n} באיחור', hb_you: 'מחכה לך', hb_plus: '+{n} פעילים נוספים', hb_less: 'להציג פחות' });
+  Object.assign(T.en, { hb_t: 'Your projects', hb_s: '{a} live', hb_more: '{n} quieter projects (low flame, paused, ideas, done, stopped)', hb_tk: '{n} open tasks', hb_tk1: '1 open task', hb_late: '{n} late', hb_you: 'Needs you', hb_plus: '+{n} more running', hb_less: 'Show less' });
+  Object.assign(T.he, { hb_t: 'הפרויקטים שלך', hb_s: '{a} פעילים', hb_more: '{n} פרויקטים שקטים (להבה נמוכה, מושהים, רעיונות, הושלמו, הופסקו)', hb_tk: '{n} משימות פתוחות', hb_tk1: 'משימה פתוחה אחת', hb_late: '{n} באיחור', hb_you: 'מחכה לך', hb_plus: '+{n} פעילים נוספים', hb_less: 'להציג פחות' });
   function hbLogo(src, p) { return src ? '<span class="pic lg"><img src="' + esc(src) + '" alt="" width="40" height="40" loading="lazy" decoding="async"></span>' : pIcon(p); }
   function hbRow(p, solo, tk) {
     var st = pState(p), o = tk[p.id] || { n: 0, late: 0 }, you = pToday(p), line = you ? String(p.you).replace(/^\s*NEEDS YOUR EYES\s*[,:–—-]?\s*/, '') : (p.now || p.tag || '');
     return '<li><button type="button" class="hbr' + (solo ? ' solo' : '') + '" data-x="pjopen" data-id="' + esc(p.id) + '">' + (solo ? hbLogo(PLOGO[p.id], p) : '') + '<span class="hbn"><b dir="auto">' + esc(p.name) + '</b>' + pBadge(st) + '</span>'
-      + '<span class="hbs' + (you ? ' you' : '') + '" dir="auto">' + (you ? '<em>' + esc(t('hb_you')) + ':</em> ' : '') + esc(cut(line, 160)) + '</span>'
-      + '<span class="hbm">' + (o.n ? '<span>' + esc(fill(t('hb_tk'), o.n)) + '</span>' : '') + (o.late ? '<span class="hbl">' + esc(fill(t('hb_late'), o.late)) + '</span>' : '') + pTrack(pLife(p)) + '</span>'
+      + '<span class="hbs' + (you ? ' you' : '') + '">' + (you ? '<em>' + esc(t('hb_you')) + ':</em> ' : '') + '<bdi dir="auto">' + esc(cut(String(line).replace(/[.\s]+$/, ''), 160)) + '</bdi></span>'
+      + '<span class="hbm">' + (o.n ? '<span>' + esc(fill(t(o.n === 1 ? 'hb_tk1' : 'hb_tk'), o.n)) + '</span>' : '') + (o.late ? '<span class="hbl">' + esc(fill(t('hb_late'), o.late)) + '</span>' : '') + pTrack(pLife(p)) + '</span>'
       + chev() + '</button></li>';
   }
   function vPort() {
@@ -1792,31 +1792,33 @@
      (2) every live project without a goal yet gets "What result do you want, and by when?". Answers go into that project's (or task's)
      thread; the Task replies worker writes the goal into the project and plans the next steps from it. Skip hides a question for a day. */
   Object.assign(T.en, { aq_t: 'J8 asks', aq_n: '{i} of {n}', aq_goal: 'What result do you want from {p}, and by when?', aq_g1: 'Money in this month', aq_g2: 'A steady monthly income', aq_g3: 'Keep it running, no push', aq_g4: 'Stop it',
-    aq_own: 'Or write it in your words…', aq_send: 'Answer', aq_skip: 'Skip for now', aq_done: 'Got it. The team plans the next steps from your answer.' });
+    aq_own: 'Or write it in your words…', aq_send: 'Answer', aq_ownB: 'Write my own', aq_skip: 'Skip for now', aq_done: 'Got it. The team plans the next steps from your answer.' });
   Object.assign(T.he, { aq_t: 'J8 שואל', aq_n: '{i} מתוך {n}', aq_goal: 'איזו תוצאה אתה רוצה מ־{p}, ועד מתי?', aq_g1: 'כסף נכנס החודש', aq_g2: 'הכנסה חודשית קבועה', aq_g3: 'להמשיך לרוץ, בלי דחיפה', aq_g4: 'לעצור',
-    aq_own: 'או לכתוב במילים שלך…', aq_send: 'לענות', aq_skip: 'לא עכשיו', aq_done: 'קיבלתי. הצוות מתכנן את הצעדים הבאים לפי התשובה.' });
+    aq_own: 'או לכתוב במילים שלך…', aq_send: 'לענות', aq_ownB: 'לכתוב בעצמי', aq_skip: 'לא עכשיו', aq_done: 'קיבלתי. הצוות מתכנן את הצעדים הבאים לפי התשובה.' });
   function aqSeen() { var o = {}; try { o = JSON.parse(localStorage.getItem('j8:aq') || '{}') || {}; } catch (e) {} return o; }
   function aqMark(k, ms) { var o = aqSeen(); o[k] = Date.now() + ms; try { localStorage.setItem('j8:aq', JSON.stringify(o)); } catch (e) {} }
   function aqList() {
     var seen = aqSeen(), now = Date.now(), L = [];
     (safe(function () { return J().tasks.open(); }, []) || []).forEach(function (k) { var a = k.ask; if (!tkMine(k) || !a || typeof a !== 'object' || !a.q) return;
-      L.push({ key: 'tk:' + k.id, q: String(a.q), opts: Array.isArray(a.options) ? a.options.slice(0, 4).map(String) : [], p: k.project_id || 'p-general', task: k.id }); });
+      var pp = k.project_id ? safe(function () { return J().raw('projects')[k.project_id]; }, null) : null;
+      L.push({ key: 'tk:' + k.id, q: String(a.q), opts: Array.isArray(a.options) ? a.options.slice(0, 4).map(String) : [], p: k.project_id || 'p-general', task: k.id, logo: PLOGO[k.project_id], pr: pp ? Object.assign({ id: k.project_id }, pp) : null }); });
     pList().forEach(function (p) { var s = pState(p); if ((s === 'focus' || s === 'running') && !String(p.goal || '').trim())
-      L.push({ key: 'goal:' + p.id, q: t('aq_goal').replace('{p}', p.name), opts: [t('aq_g1'), t('aq_g2'), t('aq_g3'), t('aq_g4')], p: p.id, goal: 1, logo: PLOGO[p.id], pr: p }); });
+      L.push({ key: 'goal:' + p.id, q: t('aq_goal'), name: p.name, opts: [t('aq_g1'), t('aq_g2'), t('aq_g3'), t('aq_g4')], p: p.id, goal: 1, logo: PLOGO[p.id], pr: p }); });
     return L.filter(function (x) { return !(seen[x.key] > now); }).sort(function (a, b) { var r = function (x) { return x.task ? 0 : x.pr && pState(x.pr) === 'focus' ? 1 : 2; }; return r(a) - r(b); });
   }
   function aqCard() {
     var L = aqList(); if (!L.length) return '';
     var x = L[0], lg = x.pr ? hbLogo(x.logo, x.pr) : '';
     return '<section class="aq" aria-labelledby="j8aq"><p class="aqh"><b id="j8aq">' + esc(t('aq_t')) + '</b> <span>' + esc(t('aq_n').replace('{i}', 1).replace('{n}', L.length)) + '</span></p>'
-      + '<div class="aqq">' + lg + '<p dir="auto">' + esc(x.q) + '</p></div>'
+      + '<div class="aqq">' + lg + '<p dir="auto">' + (x.name ? esc(x.q.split('{p}')[0]) + '<bdi dir="auto">' + esc(x.name) + '</bdi>' + esc(x.q.split('{p}')[1] || '') : esc(x.q)) + '</p></div>'
       + (x.opts.length ? '<div class="pchs aqo">' + x.opts.map(function (o, i) { return '<button type="button" class="pch" data-x="aqpick" data-id="' + esc(x.key) + '" data-w="' + i + '" dir="auto">' + esc(o) + '</button>'; }).join('') + '</div>' : '')
-      + '<div class="aqf"><input type="text" id="j8aqt" dir="auto" maxlength="300" placeholder="' + esc(t('aq_own')) + '" aria-label="' + esc(t('aq_own')) + '"><button type="button" class="b go" data-x="aqsend" data-id="' + esc(x.key) + '">' + esc(t('aq_send')) + '</button></div>'
+      + (S.aqOwn !== x.key ? '<button type="button" class="lnk aqs" data-x="aqown" data-id="' + esc(x.key) + '">' + esc(t('aq_ownB')) + '</button> · ' : '<div class="aqf"><input type="text" id="j8aqt" dir="auto" maxlength="300" placeholder="' + esc(t('aq_own')) + '" aria-label="' + esc(t('aq_own')) + '"><button type="button" class="b go" data-x="aqsend" data-id="' + esc(x.key) + '">' + esc(t('aq_send')) + '</button></div>')
       + '<button type="button" class="lnk aqs" data-x="aqskip" data-id="' + esc(x.key) + '">' + esc(t('aq_skip')) + '</button></section>';
   }
   function aqAct(x, id, el) {
     var it = aqList().filter(function (q) { return q.key === id; })[0]; if (!it) return false; var j = J();
-    if (x === 'aqskip') { aqMark(id, 864e5); render(true); return true; }
+    if (x === 'aqskip') { aqMark(id, 864e5); S.aqOwn = null; render(true); return true; }
+    if (x === 'aqown') { S.aqOwn = id; render(true); var f0 = sr.getElementById('j8aqt'); if (f0) f0.focus(); return true; }
     var ans = x === 'aqpick' ? it.opts[Number(el.dataset.w)] : String((sr.getElementById('j8aqt') || {}).value || '').trim();
     if (!ans) { var f = sr.getElementById('j8aqt'); if (f) f.focus(); return true; }
     el.disabled = true;
@@ -1898,7 +1900,7 @@
       + '</div><div class="sub"><button type="button" class="lnk" data-x="sp" data-id="queue">' + esc(t('seeAll')) + ' (' + (L.length - 1) + ')</button></div></section>';
     main += vFollow(5);
     main += vApr();
-    var side = stepsBlock() + pHomeBlock() + (none ? '' : '<section class="blk glance"><h2 class="hh">' + esc(t('glanceW')) + '</h2><p class="glx"><span><b>' + (sc ? sc.sent : 0) + '</b> ' + esc(t('sentW')) + '</span><span><b>' + (sc ? sc.rep : 0) + '</b> ' + esc((sc && sc.rep === 1) ? t('repW1') : t('repW')) + '</span><span>' + esc(t('d7')) + '</span></p>' + stallLine() + pulse() + '</section>') + askEntry();
+    var side = (none ? '' : '<section class="blk glance"><h2 class="hh">' + esc(t('glanceW')) + '</h2><p class="glx"><span><b>' + (sc ? sc.sent : 0) + '</b> ' + esc(t('sentW')) + '</span><span><b>' + (sc ? sc.rep : 0) + '</b> ' + esc((sc && sc.rep === 1) ? t('repW1') : t('repW')) + '</span><span>' + esc(t('d7')) + '</span></p>' + stallLine() + pulse() + '</section>') + askEntry();
     return '<h1 class="sr">' + esc(t('home')) + '</h1>' + h + '<div class="hm"><div class="hmain">' + main + '</div><aside class="hside" aria-label="' + esc(t('glanceW')) + '">' + side + '</aside></div>';
   }
   function vMore() {
