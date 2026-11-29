@@ -1,5 +1,5 @@
 # SH✡MER Command · Hanukkah 2026 · LinkedIn post (Hebrew)
-Status: NOT scheduled. Name fix live (shomer-app 4bbfead, checked 29 Nov 18:25 IL). Screen recaptured with no rewrite; image rebuilt. Waiting on an independent verifier PASS, then schedule.
+Status: Scheduled Sun 6 Dec 09:30.
 Account: the SHOMER.app LinkedIn page (linkedin.com/company/sh%E2%9C%A1mer/). Audience: רבש"צים, קב"טים, מזכירויות יישובים and council security staff.
 Schedule: Sun 6 Dec 2026, 09:30 IL (workday morning; 3rd day of Hanukkah). Takes the slot of the Volunteer Day Command brief (mkt-261205-command), which said the same thing; one post, not two.
 Image: linkedin/command-hanukkah-1200x1500.png. Screen: the real Command dashboard in demo mode, taken fresh 29 Nov 2026 18:25 IL from https://www.shomer-app.co.il/shomer-command/?demo=1&terr=yavne (src/dash-live-yavne.png, src/capture_demo.py), labelled "הדגמה · נתונים לדוגמה" above the frame. No rewrite: the live demo row itself now reads "אדם נעדר · אישה" (J8NIX task t-cmd-demo-noname, shomer-app 4bbfead).
