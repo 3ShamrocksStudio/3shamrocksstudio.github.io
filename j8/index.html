@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gKqSBOz2hoXI7/D/sh/0LBKa2mam4Cu+04erzJgmTTU=' 'sha256-Q9t364n+aKE/CSQUu70DxbyDR9drF1VGroZB5lk/hVQ=' 'sha256-tRFgLAbc9wZ78m0vzzrtpLr0qsIfPK+CjCHeohmkAvA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://otkvebgrdiayjnqrytrn.supabase.co wss://otkvebgrdiayjnqrytrn.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gKqSBOz2hoXI7/D/sh/0LBKa2mam4Cu+04erzJgmTTU=' 'sha256-Da3kyTBDh18APlJ/TOBr949a6IKoRzytPnD7gPvE6BU=' 'sha256-tRFgLAbc9wZ78m0vzzrtpLr0qsIfPK+CjCHeohmkAvA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://otkvebgrdiayjnqrytrn.supabase.co wss://otkvebgrdiayjnqrytrn.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>J8NIX</title>
 <meta name="description" content="J8NIX · Smart Operations OS, only smarter">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0A0F22" media="(prefers-color-scheme: dark)">
 <script>(function(d){function g(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}d.dataset.theme='light';var s=g('j8-size');d.dataset.size=s==='large'||s==='xl'?s:'std';if(g('j8-lang')==='he'){d.lang='he';d.dir='rtl';}})(document.documentElement);</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -26,9 +26,10 @@
 <link rel="stylesheet" href="j13.css?v=14.0.0">
 <link rel="preload" href="j13w.css?v=14.1.0" as="style">
 <link rel="stylesheet" href="j20.css?v=15.5.0">
-<link rel="preload" href="j30w.css?v=17.0.0" as="style">
+<link rel="preload" href="j30w.css?v=17.2.0" as="style">
 </head>
 <body>
+<!-- J8NIX 3.0 · 17.2.0 (29 Nov 2026, rq-1129-brand + rq-1129-home): one brand (screens follow the app icon: white, the 8's indigo-to-sky gradient; status bar matches); Home opens with J8 asks (one question at a time; goals and worker questions) and the projects board (live projects grouped under their real product logos, one status line each, extra running projects folded); logos replace initials everywhere. Revert: git revert. -->
 <!-- J8NIX 3.0 · 17.0.0 (29 Nov 2026, rq-1129-tasks): Tasks. Plan → Tasks lists every open task (yours and the workers') with one state word and one insight line, filters, and a Fix plan card that re-times late work in one tap. Each task has its own screen: next step, who has it, due, steps, a thread to talk about it (answered hourly by the Task replies worker), and Done · Later · Waiting · Drop (with reason) · Hand to. Writes: public.j8_task_act. Revert: git revert. -->
 <!-- J8NIX 3.0 · 16.12.0 (29 Nov 2026, b-1125-05): graduated autopilot. Home shows "Ready to send on its own" only for a saved message the server calls ready (rpc j8_autopilot_ready: approved, still Ask me, 10+ sent, 0 complaints, 80%+ approved unchanged); tap for why; Turn on = auto after 6 h (j8_template_autopilot) with Undo; Not now hides it 14 days (prefs.apl_snooze). Settings adds "% unchanged". Revert: git revert; SQL: drop function public.j8_autopilot_ready(uuid). -->
 <!-- J8NIX 3.0 · 16.11.0 (28 Nov 2026, b-1125-22): receipts. Workers → "What was done" lists j8_receipts (last 7 days; All / Sent / Runs / Problems; tap = to whom, item + template, proof, cost when known). Receipts are immutable and written by database triggers when an item is sent and when a run ends (migration j8_receipts, design/sql/j8_receipts.sql). Revert: git revert; SQL rollback in that file. -->
@@ -278,7 +279,7 @@
 <script src="j11.js?v=12.0.1"></script>
 <script src="shell.js?v=12.0.1"></script>
 <script src="j13.js?v=14.1.0"></script>
-<script>/* J8NIX 3.0 (16.0.0, 27 Nov 2026) is the default (j30.js). ?ui=2 (Settings → Classic view) opens 2.0 (j20.js) for that visit; localStorage j8:ui = 2 keeps 2.0 on this device; ?ui=3 clears that. Revert: load j20.js only. */(function(){var q=/[?&]ui=([23])\b/.exec(location.search),v=q?q[1]:'';try{if(v==='3')localStorage.removeItem('j8:ui');if(!v)v=localStorage.getItem('j8:ui')||'';}catch(e){}if(v==='2')document.write('<script src="j20.js?v=15.14.0"><\/script>');else{document.documentElement.classList.add('j3');document.write('<link rel="stylesheet" href="j30.css?v=16.9.0"><script src="j30.js?v=17.0.0"><\/script>');}})();</script>
+<script>/* J8NIX 3.0 (16.0.0, 27 Nov 2026) is the default (j30.js). ?ui=2 (Settings → Classic view) opens 2.0 (j20.js) for that visit; localStorage j8:ui = 2 keeps 2.0 on this device; ?ui=3 clears that. Revert: load j20.js only. */(function(){var q=/[?&]ui=([23])\b/.exec(location.search),v=q?q[1]:'';try{if(v==='3')localStorage.removeItem('j8:ui');if(!v)v=localStorage.getItem('j8:ui')||'';}catch(e){}if(v==='2')document.write('<script src="j20.js?v=15.14.0"><\/script>');else{document.documentElement.classList.add('j3');document.write('<link rel="stylesheet" href="j30.css?v=16.9.0"><script src="j30.js?v=17.2.0"><\/script>');}})();</script>
 <script>/* Android, not in the app yet: show the app download link (sign-in screen + settings). */(function(){try{if(!/android/i.test(navigator.userAgent))return;if(matchMedia('(display-mode: standalone)').matches||document.referrer.indexOf('android-app://')===0)return;['apkHint','apkRow'].forEach(function(i){var e=document.getElementById(i);if(e)e.hidden=false;});}catch(e){}})();</script>
 </body>
 </html>

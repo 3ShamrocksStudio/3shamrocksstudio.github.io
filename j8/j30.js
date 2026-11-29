@@ -21,7 +21,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '17.0.0';
+  var VER = '17.2.0';
   try { localStorage.setItem('j8x:splash', String(Date.now())); } catch (e) {} /* the 14.x black splash stays off under 2.0 */
   var J = function () { return window.J8 || null; };
   var X = function () { return window.j8x || null; };
@@ -1378,7 +1378,7 @@
   var PCOL = ['#3249C2', '#0F766E', '#9D174D', '#B45309', '#4D7C0F', '#6D28D9', '#0E7490', '#BE123C'];
   function pColor(p) { var c = String(p.color || ''); if (/^#[0-9a-f]{6}$/i.test(c)) return c; var h = 0, s = String(p.id || p.name || ''); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return PCOL[h % PCOL.length]; }
   function pInk(hex) { var r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16); return (0.299 * r + 0.587 * g + 0.114 * b) > 165 ? '#0C1030' : '#FFFFFF'; }
-  function pIcon(p, big) { var c = pColor(p); return '<span class="pic' + (big ? ' big' : '') + '" style="background:' + c + ';color:' + pInk(c) + '" aria-hidden="true">' + esc(pIni(p.name || p.id)) + '</span>'; }
+  function pIcon(p, big) { var lg = PLOGO[p.id]; if (lg) return '<span class="pic lg' + (big ? ' big' : '') + '" aria-hidden="true"><img src="' + esc(lg) + '" alt="" loading="lazy" decoding="async"></span>'; var c = pColor(p); return '<span class="pic' + (big ? ' big' : '') + '" style="background:' + c + ';color:' + pInk(c) + '" aria-hidden="true">' + esc(pIni(p.name || p.id)) + '</span>'; }
   function pBadge(s) { return '<span class="pb pb-' + s + '"><svg viewBox="0 0 16 16" aria-hidden="true">' + PGL[s] + '</svg>' + esc(t('ps_' + s)) + '</span>'; }
   function pTrack(l, wide) {
     if (l == null) return '';
@@ -1495,6 +1495,57 @@
       return '<li><span class="rt"><bdi>' + esc(isNaN(tt) ? '' : dayName(tt) + ' ' + hm(tt)) + '</bdi> · <span dir="auto">' + esc(cut(r.arm || '', 40)) + '</span></span><span class="rs" dir="auto">' + esc(cut(r.summary || '', 160)) + '</span>' + (rk ? '<a class="lnk" href="' + esc(rk) + '" target="_blank" rel="noopener">' + esc(t('proof')) + '</a>' : '') + '</li>'; }).join('') + '</ul>' : '<p class="meta top0">' + esc(t('noRunsP')) + '</p>');
     if (String(p.kill_rule || '').trim() || String(p.revisit || '').trim()) side += card('prl', t('pRules'), (p.kill_rule ? '<p><b>' + esc(t('pKill')) + ':</b> <span dir="auto">' + esc(p.kill_rule) + '</span></p>' : '') + (p.revisit ? '<p><b>' + esc(t('pRev')) + ':</b> <span dir="auto">' + esc(p.revisit) + '</span></p>' : ''));
     return h + '<div class="pjg"><div class="pjm">' + main + '</div><div class="pjs">' + side + '</div></div>';
+  }
+  /* ---------- 17.2 Home project board (Dave, 29 Nov 2026, rq-1129-home): "status insights on all projects, separated by the product's
+     icon/logo… modern minimal, a complex system made simple". Live projects (focus, running) are grouped by product, each product shown by
+     its real logo (j8/brand/*.png). A product with several projects gets a header (logo, name, count) and indented rows; a single-project
+     product is one row led by its logo. Each row: name + state, one clamped line (what you must do when it needs you, else its real
+     status), open/late task counts and the stage track. Quieter projects fold into one line that opens Overview. The same logos replace
+     the initials tiles in Overview, Board and the project screen. ---------- */
+  var PFAM = [ /* family id, name, logo, project ids */
+    ['shomer', 'SH✡MER', 'brand/shomer.png', ['p-command', 'p-shomer', 'p-tnufa', 'p-ios', 'p-nature']],
+    ['studio', '3Shamrocks Studio', 'brand/studio.png', ['p-services', 'p-site', 'p-joe', 'p-gumroad', 'p-a11y', 'p-payments', 'p-3sds', 'p-tldb', 'p-brandos', 'p-vibrant', 'p-vicky', 'p-healthtech', 'p-past-clients', 'p-elpida']],
+    ['career', 'Career', null, ['p-jobs']],
+    ['j8nix', 'J8NIX', 'brand/j8nix-2026-11-17.png', ['p-j8nix', 'p-jen-e', 'p-axis']],
+    ['media', 'Media & posts', 'brand/media.png', ['p-ig', 'p-linkedin']],
+    ['lickpick', 'LickPick', 'brand/lickpick.png', ['p-lickpick']],
+    ['th', 'Trashure Hunters', 'brand/th.png', ['p-th']],
+    ['chore', 'Chore Royale', 'brand/chore.png', ['p-chore']],
+    ['milo', 'Milo', 'brand/milo.png', ['p-milo']]];
+  var PLOGO = { 'p-nature': 'brand/nature.png' };
+  PFAM.forEach(function (f) { if (f[2]) f[3].forEach(function (id) { if (!PLOGO[id]) PLOGO[id] = f[2]; }); });
+  function pFam(p) { for (var i = 0; i < PFAM.length; i++) if (PFAM[i][3].indexOf(p.id) > -1) return PFAM[i]; return null; }
+  Object.assign(T.en, { hb_t: 'Your projects', hb_s: '{a} live · {b} need you', hb_more: '{n} quieter projects (low flame, paused, ideas, done, stopped)', hb_tk: '{n} open tasks', hb_late: '{n} late', hb_you: 'Needs you', hb_plus: '+{n} more running', hb_less: 'Show less' });
+  Object.assign(T.he, { hb_t: 'הפרויקטים שלך', hb_s: '{a} פעילים · {b} מחכים לך', hb_more: '{n} פרויקטים שקטים (להבה נמוכה, מושהים, רעיונות, הושלמו, הופסקו)', hb_tk: '{n} משימות פתוחות', hb_late: '{n} באיחור', hb_you: 'מחכה לך', hb_plus: '+{n} פעילים נוספים', hb_less: 'להציג פחות' });
+  function hbLogo(src, p) { return src ? '<span class="pic lg"><img src="' + esc(src) + '" alt="" width="40" height="40" loading="lazy" decoding="async"></span>' : pIcon(p); }
+  function hbRow(p, solo, tk) {
+    var st = pState(p), o = tk[p.id] || { n: 0, late: 0 }, you = pToday(p), line = you ? String(p.you).replace(/^\s*NEEDS YOUR EYES\s*[,:–—-]?\s*/, '') : (p.now || p.tag || '');
+    return '<li><button type="button" class="hbr' + (solo ? ' solo' : '') + '" data-x="pjopen" data-id="' + esc(p.id) + '">' + (solo ? hbLogo(PLOGO[p.id], p) : '') + '<span class="hbn"><b dir="auto">' + esc(p.name) + '</b>' + pBadge(st) + '</span>'
+      + '<span class="hbs' + (you ? ' you' : '') + '" dir="auto">' + (you ? '<em>' + esc(t('hb_you')) + ':</em> ' : '') + esc(cut(line, 160)) + '</span>'
+      + '<span class="hbm">' + (o.n ? '<span>' + esc(fill(t('hb_tk'), o.n)) + '</span>' : '') + (o.late ? '<span class="hbl">' + esc(fill(t('hb_late'), o.late)) + '</span>' : '') + pTrack(pLife(p)) + '</span>'
+      + chev() + '</button></li>';
+  }
+  function vPort() {
+    var L = pList(); if (!L.length) return '';
+    var live = function (p) { var s = pState(p); return s === 'focus' || s === 'running'; };
+    var TK = safe(function () { return J().tasks.open(); }, []) || [], tk = {};
+    TK.forEach(function (k) { if (!k.project_id) return; var o = tk[k.project_id] || (tk[k.project_id] = { n: 0, late: 0 }); o.n++; if (tkLate(k)) o.late++; });
+    var fams = {}, solo = [], quiet = 0, needN = 0, liveN = 0;
+    L.forEach(function (p) { if (!live(p)) { quiet++; return; } liveN++; if (pToday(p)) needN++; var f = pFam(p); if (f) (fams[f[0]] || (fams[f[0]] = { f: f, L: [] })).L.push(p); else solo.push(p); });
+    var G = Object.keys(fams).map(function (k) { return fams[k]; });
+    solo.forEach(function (p) { G.push({ f: [p.id, p.name, PLOGO[p.id] || null, [p.id]], L: [p] }); });
+    var rank = function (g) { return g.L.some(pToday) ? 0 : g.L.some(function (p) { return pState(p) === 'focus'; }) ? 1 : 2; };
+    G.sort(function (a, b) { return (rank(a) - rank(b)) || ((PFAM.indexOf(a.f) + 1 || 99) - (PFAM.indexOf(b.f) + 1 || 99)); });
+    G.forEach(function (g) { g.L.sort(function (a, b) { return (pToday(b) - pToday(a)) || (pState(a) === 'focus' ? -1 : 0) - (pState(b) === 'focus' ? -1 : 0); }); });
+    var h = '<section class="blk hb" aria-labelledby="j8hb"><h2 class="hh" id="j8hb">' + esc(t('hb_t')) + ' <span class="cn">' + esc(t('hb_s').replace('{a}', liveN).replace('{b}', needN)) + '</span></h2>';
+    h += G.map(function (g) {
+      if (g.L.length === 1) return '<ul class="hbf one">' + hbRow(g.L[0], true, tk) + '</ul>';
+      var op = S.hbOpen && S.hbOpen[g.f[0]], top = g.L.filter(function (p) { return pToday(p) || pState(p) === 'focus'; }); if (!top.length) top = g.L.slice(0, 1);
+      var show = op ? g.L : top, more = g.L.length - top.length; /* the rest of a product's live projects fold behind "+N more" */
+      return '<div class="hbf"><div class="hbh">' + hbLogo(g.f[2], { id: g.f[0], name: g.f[1] }) + '<h3 dir="auto">' + esc(g.f[1]) + '</h3><span class="cn">' + g.L.length + '</span></div><ul>' + show.map(function (p) { return hbRow(p, false, tk); }).join('')
+        + (more ? '<li><button type="button" class="hbmore" data-x="hbx" data-id="' + esc(g.f[0]) + '" aria-expanded="' + !!op + '">' + esc(op ? t('hb_less') : fill(t('hb_plus'), more)) + '</button></li>' : '') + '</ul></div>'; }).join('');
+    if (quiet) h += '<button type="button" class="hbq" data-x="sp" data-id="pall">' + esc(fill(t('hb_more'), quiet)) + chev() + '</button>';
+    return h + '</section>';
   }
   function pHomeBlock() { /* Home: every project in one line of state counts; a tap opens Overview filtered to that state */
     var L = pList(); if (!L.length) return '';
@@ -1735,9 +1786,47 @@
       j.inbox.send(k.project_id || 'p-general', tx, id).then(function () { S.tkDraft = ''; render(true); say(t('tk_sent').replace('{t}', tkEta(new Date().toISOString()).txt)); }, function (e) { el.disabled = false; fail(e); }); return true; }
     return false;
   }
+  /* ---------- 17.3 J8 asks (Dave, 29 Nov 2026, rq-1129-home: "must always ask and obtain and collect all info, data, questions and
+     answers, to get the best complete goal and details and drive processes start to finish"). One question at a time on Home, answered
+     by a chip or a few words. Two sources: (1) any open task a worker gave Dave with extra.ask = {q, options[]} when it was unsure;
+     (2) every live project without a goal yet gets "What result do you want, and by when?". Answers go into that project's (or task's)
+     thread; the Task replies worker writes the goal into the project and plans the next steps from it. Skip hides a question for a day. */
+  Object.assign(T.en, { aq_t: 'J8 asks', aq_n: '{i} of {n}', aq_goal: 'What result do you want from {p}, and by when?', aq_g1: 'Money in this month', aq_g2: 'A steady monthly income', aq_g3: 'Keep it running, no push', aq_g4: 'Stop it',
+    aq_own: 'Or write it in your words…', aq_send: 'Answer', aq_skip: 'Skip for now', aq_done: 'Got it. The team plans the next steps from your answer.' });
+  Object.assign(T.he, { aq_t: 'J8 שואל', aq_n: '{i} מתוך {n}', aq_goal: 'איזו תוצאה אתה רוצה מ־{p}, ועד מתי?', aq_g1: 'כסף נכנס החודש', aq_g2: 'הכנסה חודשית קבועה', aq_g3: 'להמשיך לרוץ, בלי דחיפה', aq_g4: 'לעצור',
+    aq_own: 'או לכתוב במילים שלך…', aq_send: 'לענות', aq_skip: 'לא עכשיו', aq_done: 'קיבלתי. הצוות מתכנן את הצעדים הבאים לפי התשובה.' });
+  function aqSeen() { var o = {}; try { o = JSON.parse(localStorage.getItem('j8:aq') || '{}') || {}; } catch (e) {} return o; }
+  function aqMark(k, ms) { var o = aqSeen(); o[k] = Date.now() + ms; try { localStorage.setItem('j8:aq', JSON.stringify(o)); } catch (e) {} }
+  function aqList() {
+    var seen = aqSeen(), now = Date.now(), L = [];
+    (safe(function () { return J().tasks.open(); }, []) || []).forEach(function (k) { var a = k.ask; if (!tkMine(k) || !a || typeof a !== 'object' || !a.q) return;
+      L.push({ key: 'tk:' + k.id, q: String(a.q), opts: Array.isArray(a.options) ? a.options.slice(0, 4).map(String) : [], p: k.project_id || 'p-general', task: k.id }); });
+    pList().forEach(function (p) { var s = pState(p); if ((s === 'focus' || s === 'running') && !String(p.goal || '').trim())
+      L.push({ key: 'goal:' + p.id, q: t('aq_goal').replace('{p}', p.name), opts: [t('aq_g1'), t('aq_g2'), t('aq_g3'), t('aq_g4')], p: p.id, goal: 1, logo: PLOGO[p.id], pr: p }); });
+    return L.filter(function (x) { return !(seen[x.key] > now); }).sort(function (a, b) { var r = function (x) { return x.task ? 0 : x.pr && pState(x.pr) === 'focus' ? 1 : 2; }; return r(a) - r(b); });
+  }
+  function aqCard() {
+    var L = aqList(); if (!L.length) return '';
+    var x = L[0], lg = x.pr ? hbLogo(x.logo, x.pr) : '';
+    return '<section class="aq" aria-labelledby="j8aq"><p class="aqh"><b id="j8aq">' + esc(t('aq_t')) + '</b> <span>' + esc(t('aq_n').replace('{i}', 1).replace('{n}', L.length)) + '</span></p>'
+      + '<div class="aqq">' + lg + '<p dir="auto">' + esc(x.q) + '</p></div>'
+      + (x.opts.length ? '<div class="pchs aqo">' + x.opts.map(function (o, i) { return '<button type="button" class="pch" data-x="aqpick" data-id="' + esc(x.key) + '" data-w="' + i + '" dir="auto">' + esc(o) + '</button>'; }).join('') + '</div>' : '')
+      + '<div class="aqf"><input type="text" id="j8aqt" dir="auto" maxlength="300" placeholder="' + esc(t('aq_own')) + '" aria-label="' + esc(t('aq_own')) + '"><button type="button" class="b go" data-x="aqsend" data-id="' + esc(x.key) + '">' + esc(t('aq_send')) + '</button></div>'
+      + '<button type="button" class="lnk aqs" data-x="aqskip" data-id="' + esc(x.key) + '">' + esc(t('aq_skip')) + '</button></section>';
+  }
+  function aqAct(x, id, el) {
+    var it = aqList().filter(function (q) { return q.key === id; })[0]; if (!it) return false; var j = J();
+    if (x === 'aqskip') { aqMark(id, 864e5); render(true); return true; }
+    var ans = x === 'aqpick' ? it.opts[Number(el.dataset.w)] : String((sr.getElementById('j8aqt') || {}).value || '').trim();
+    if (!ans) { var f = sr.getElementById('j8aqt'); if (f) f.focus(); return true; }
+    el.disabled = true;
+    var txt = (it.goal ? 'Goal: ' : 'Answer: ') + ans + (it.goal ? '' : ' (to: ' + it.q + ')');
+    j.inbox.send(it.p, txt, it.task || undefined).then(function () { aqMark(id, it.goal ? 30 * 864e5 : 365 * 864e5); if (it.task) j.tasks.done(it.task).catch(function () {}); render(true); say(t('aq_done')); }, function (e) { el.disabled = false; fail(e); });
+    return true;
+  }
   function look() { try { var v = localStorage.getItem('j8:look'); return v === 'dark' || v === 'auto' ? v : 'light'; } catch (e) { return 'light'; } }
   function dark() { var l = look(); return l === 'dark' || (l === 'auto' && !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)); }
-  function paint() { var d = dark(); if (W) W.setAttribute('data-look', d ? 'dark' : 'light'); try { document.documentElement.style.background = d ? '#0A0F22' : '#F3F5FA'; var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', d ? '#0A0F22' : '#F3F5FA'); } catch (e) {} }
+  function paint() { var d = dark(); if (W) W.setAttribute('data-look', d ? 'dark' : 'light'); try { document.documentElement.style.background = d ? '#0A0F22' : '#F3F5FA'; [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) { m.setAttribute('content', d ? '#0A0F22' : '#FFFFFF'); }); } catch (e) {} } /* 17.1: every theme-color tag follows the in-app look; light = the white bar */
   function needCount() { /* the one number on Home: decisions + follow-ups due + late warm leads + project steps for you */
     var n = deck().length + fuDue().length + (restHide() ? 0 : dealsOpen().filter(dLate).length);
     pList().forEach(function (p) { if (pToday(p)) n++; }); /* 16.8: rest day drops message steps */ /* 16.2: same rule as the Projects screens */
@@ -1796,7 +1885,7 @@
     var L = deck(), first = L[0], none = !on() && !aps().length, n = none ? -1 : needCount(), x = X(), sc = x ? safe(function () { return x.score(); }, null) : null;
     var d = new Date(), dt = ''; try { dt = d.toLocaleDateString(lang() === 'he' ? 'he-IL' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Asia/Jerusalem' }); } catch (e) {}
     var h = heroBlock(n, dt) + restBand();
-    var main = restHide() ? '' : vDeals();
+    var main = aqCard() + vPort() + (restHide() ? '' : vDeals()); /* 17.2: the projects board leads Home; 17.3: one J8 question above it */
     main += '<section class="blk first"><h2 class="hh">' + esc(t('doFirst')) + (L.length ? ' <span class="cn">1 ' + esc(t('of')) + ' ' + L.length + '</span>' : '') + '</h2>';
     if (!first) {
       if (none) main += failed() ? '<button type="button" class="fail" data-x="retry">' + esc(t('fail')) + '</button>' : '<div class="skel" aria-label="' + esc(t('loading')) + '"></div>';
@@ -1911,6 +2000,8 @@
     if (x === 'dest') { if (GS.tour > -1) { GS.tour = -1; var g3 = gLoad(); if (g3) { g3.tour = 'ended'; gSave(); } } go(spOf(id)); return; }
     if (x === 'skip') { var mm = sr.getElementById('j2main'); if (mm) try { mm.focus(); } catch (e) {} return; }
     if (/^(tk|fx)/.test(x) && tkAct(x, id, el)) return; /* 17.0 tasks */
+    if (/^aq/.test(x) && aqAct(x, id, el)) return; /* 17.3 J8 asks */
+    if (x === 'hbx') { S.hbOpen = S.hbOpen || {}; S.hbOpen[id] = !S.hbOpen[id]; render(true); return; } /* 17.2 */
     if (x === 'pjopen' || x === 'pj') { if (!id) return; S.pj = id; go('pj'); return; }
     if (x === 'pf') { S.pf = id === 'need' || PST.indexOf(id) > -1 ? id : 'all'; try { localStorage.setItem('j8:pf', S.pf); } catch (e) {} if (el.getAttribute('data-w') === 'go') { go(LAST.plan === 'pboard' ? 'pboard' : 'pall'); return; } render(true); var pc = sr.querySelector('[data-x="pf"][aria-pressed="true"]'); if (pc) pc.focus(); return; }
     if (x === 'pgt') { S.open['pg:' + id] = !pGroupOpen(id); render(true); var pg = sr.querySelector('[data-x="pgt"][data-id="' + id + '"]'); if (pg) pg.focus(); return; }
