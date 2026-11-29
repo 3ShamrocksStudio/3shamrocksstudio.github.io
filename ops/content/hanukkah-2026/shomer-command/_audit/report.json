@@ -1,0 +1,19 @@
+{
+ "account": "shomer.app",
+ "ocr_langs": "eng+heb",
+ "items": [
+  {
+   "type": "carousel",
+   "slides": 1
+  }
+ ],
+ "fails": [
+  "carousel 01: text \"בחירום\" outside the safe zone at x357 y1365",
+  "carousel 01: text \"חייגו\" outside the safe zone at x290 y1365",
+  "carousel must have 2-20 slides, has 1"
+ ],
+ "warns": [
+  "unusual size (1200, 1500)"
+ ],
+ "result": "FAIL"
+}
