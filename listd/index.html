@@ -193,6 +193,87 @@ summary{cursor:pointer;color:var(--velvet);font-weight:800;min-height:32px}
 .notes ul{padding:0 20px 0 0}
 .notes li{margin-bottom:10px}
 
+/* site door check: the doorman's 5-line clipboard, one stamp per line */
+#site{background:var(--brass-tint)}
+#site form{grid-template-columns:1fr;gap:10px}
+#site .row{display:flex;gap:10px;flex-wrap:wrap}
+#site .row input{flex:1 1 260px;border-color:#CDBB8E}
+#site .row .btn{flex:0 0 auto}
+#site .loading{border-color:#CDBB8E}
+#site .spin{border-color:#E6D7B0;border-top-color:var(--velvet)}
+.door-res{margin-top:30px}
+.door-top{display:grid;gap:26px;align-items:start}
+@media(min-width:860px){.door-top{grid-template-columns:minmax(0,1fr) 240px}}
+.door-top .board{margin:16px 0 0;max-width:none}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{border-bottom:1px solid var(--rule)}
+.checks li:last-child{border-bottom:0}
+.checks a{display:flex;align-items:center;gap:12px;min-height:74px;text-decoration:none;color:#1F2A6B;padding:6px 0}
+.checks a:hover .what{text-decoration:underline;text-decoration-thickness:2px}
+.checks .what{font-family:"Amatic SC",cursive;font-size:31px;line-height:1;flex:1}
+.checks .what small{display:block;font-family:"Assistant",sans-serif;font-size:14px;font-weight:700;color:var(--muted);margin-top:4px}
+.checks .stamp{font-size:36px;flex:none;min-width:84px;text-align:center}
+.checks .stamp small{font-size:.5em}
+.checks .stamp .n{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.checks li:nth-child(2) .stamp{transform:rotate(3deg)}
+.checks li:nth-child(3) .stamp{transform:rotate(-6deg)}
+.checks li:nth-child(4) .stamp{transform:rotate(4deg)}
+.checks li:nth-child(5) .stamp{transform:rotate(-2deg)}
+.stamp.in{color:var(--uv)}
+.stamp.edge{color:var(--brass)}
+.stamp.out{color:var(--velvet)}
+.stamp.none{color:#8A8496;border-style:dashed;font-size:26px}
+.verdict-word{display:block;font-family:"Assistant",sans-serif;font-size:13px;font-weight:800;letter-spacing:0;margin-top:3px}
+@media(prefers-reduced-motion:no-preference){
+  .door-res.fresh .checks .stamp{animation:thump2 .45s cubic-bezier(.2,1.6,.4,1) both}
+  .door-res.fresh .checks li:nth-child(2) .stamp{animation-delay:.15s}
+  .door-res.fresh .checks li:nth-child(3) .stamp{animation-delay:.3s}
+  .door-res.fresh .checks li:nth-child(4) .stamp{animation-delay:.45s}
+  .door-res.fresh .checks li:nth-child(5) .stamp{animation-delay:.6s}
+}
+@keyframes thump2{from{opacity:0;scale:1.8}to{opacity:1;scale:1}}
+.phone{margin:0}
+.phone .frame{border:9px solid var(--ink);border-radius:26px;overflow:hidden;background:#fff;max-width:240px;margin:0 auto}
+.phone img{display:block;width:100%;height:auto}
+.phone figcaption{font-size:14px;color:var(--muted);text-align:center;margin-top:8px}
+@media(max-width:859px){.phone .frame{max-width:200px}}
+.meter-sec{background:#fff;border-radius:6px;padding:22px 20px;margin-top:22px;border-top:6px solid var(--brass-2)}
+.meter-sec h3{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-family:"Karantina",sans-serif;font-size:40px;line-height:1;font-weight:700;margin:0 0 12px}
+.meter-sec h3 .chip{font-family:"Assistant",sans-serif;font-size:15px;line-height:1.5}
+.chip.edge{color:var(--brass)}
+.figs{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 12px;padding:0;list-style:none}
+.figs li{font-size:16px;display:inline-flex;gap:7px;align-items:baseline}
+.figs b{font-family:"Karantina",sans-serif;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+.fixes{margin:14px 0 0;padding:0 22px 0 0}
+.fixes li{margin-bottom:14px;padding-inline-start:2px}
+.fixes li::marker{font-family:"Karantina",sans-serif;font-weight:700;font-size:24px;color:var(--velvet)}
+.fixes b{display:block;font-size:18px}
+.fixes p{margin:2px 0 0;font-size:17px}
+.fixes .where{display:inline-block;font-size:14px;font-weight:800;color:var(--uv);background:var(--uv-tint);border-radius:3px;padding:0 8px;margin-bottom:3px}
+.rubric{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.rubric li{display:grid;grid-template-columns:62px 1fr;gap:4px 12px;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:10px}
+.rubric .pts{direction:ltr;unicode-bidi:isolate;text-align:right;font-family:"Karantina",sans-serif;font-size:32px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;grid-row:span 2}
+.rubric .pts small{font-size:18px;color:var(--muted)}
+.rubric b{font-size:17px}
+.rubric span{font-size:16px;color:var(--ink-2)}
+.list-check{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+@media(min-width:700px){.list-check{grid-template-columns:1fr 1fr;gap:6px 26px}}
+.list-check li{display:flex;gap:10px;align-items:baseline;font-size:17px}
+.list-check .mk{font-family:"Karantina",sans-serif;font-weight:700;font-size:26px;line-height:1;width:18px;flex:none;text-align:center}
+.list-check .found .mk{color:var(--uv)}
+.list-check .missing .mk{color:var(--velvet)}
+.list-check .unsure .mk{color:var(--brass)}
+.list-check q{display:block;font-size:15px;color:var(--muted);quotes:"\"" "\""}
+.rewrite{margin-top:16px;border-right:4px solid var(--uv);background:var(--uv-tint);border-radius:4px;padding:14px 16px}
+.rewrite .h{font-size:22px;font-weight:800;line-height:1.3;margin:2px 0 8px}
+.rewrite p{margin:0 0 6px}
+.next{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;margin-top:18px;padding-top:16px;border-top:2px solid var(--velvet)}
+.next p{margin:0;font-weight:700;max-width:34em}
+.next .btn{min-height:48px;font-size:17px}
+.why-not{color:var(--ink-2);margin:0}
+.ai-note{font-size:15px;color:var(--muted);margin:0 0 10px}
+.meter-sec>p,.meter-sec>ul,.fixes,.rubric,.list-check,.rewrite{max-width:46em}
+
 footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
 footer a{color:var(--ink-2)}
@@ -220,6 +301,7 @@ footer a{color:var(--ink-2)}
       <p class="lede">כשמישהו מבקש מ-ChatGPT או מ-Gemini המלצה על בעל מקצוע בעיר שלו, ה-AI עומד בכניסה עם רשימה קצרה. מי שלא עליה, נשאר בחוץ. והלקוח אפילו לא יודע שהוא קיים.</p>
       <a class="btn" href="#check">בדקו אם אתם ברשימה</a>
       <span class="under">חינם. בערך חצי דקה. בלי אימייל.</span>
+      <a class="under" href="#site">יש לכם אתר? עשו לו בדיקת דלת</a>
     </div>
     <div class="board" aria-hidden="true">
       <span class="clip"></span>
@@ -328,6 +410,30 @@ footer a{color:var(--ink-2)}
   </div>
 </section>
 
+<section id="site" aria-labelledby="site-h" tabindex="-1">
+  <div class="wrap narrow">
+    <h2 id="site-h">בדיקת דלת לאתר שלכם</h2>
+    <p>לפני שהסלקטור מכניס מישהו, הוא בודק 5 דברים. אותו דבר עם האתר שלכם: מהירות, נגישות, עיצוב, תוכן, ואם ה-AI מכיר אתכם. כל ציון מגיע עם תיקונים שאפשר לעשות כבר השבוע.</p>
+    <form id="sf" novalidate>
+      <label for="site-url" style="font-weight:800">כתובת האתר</label>
+      <div class="row">
+        <input id="site-url" name="url" type="url" inputmode="url" autocomplete="url" maxlength="300" dir="ltr" required placeholder="example.co.il" aria-describedby="site-url-err site-hint">
+        <button class="btn" id="site-go" type="submit">בדקו את האתר</button>
+      </div>
+      <div class="err" id="site-url-err" hidden></div>
+      <p class="small muted" id="site-hint" style="margin:0">חינם, עד 3 בדיקות ביום. לוקח עד דקה. הכתובת והתוכן של הדף נשלחים ל-Google (<a href="#privacy">פרטים</a>).</p>
+    </form>
+    <div id="site-status" role="status" aria-live="polite">
+      <div class="loading" id="site-loading" hidden><span class="spin" aria-hidden="true"></span><span>הסלקטור עובר על 5 דברים. זה לוקח עד דקה<span id="site-secs"></span>.</span></div>
+      <p class="notice bad" id="site-fail" hidden></p>
+      <span class="sr-only" id="site-done"></span>
+    </div>
+  </div>
+  <div class="wrap" style="max-width:940px">
+    <div id="site-res" class="door-res" hidden tabindex="-1" aria-labelledby="site-res-h"></div>
+  </div>
+</section>
+
 <section id="plans" aria-labelledby="plans-h">
   <div class="wrap">
     <h2 id="plans-h">רוצים להיכנס?</h2>
@@ -370,10 +476,12 @@ footer a{color:var(--ink-2)}
       <li>ChatGPT, במיוחד כשהחיפוש שלו פעיל, יכול לענות אחרת. הבדיקה מראה איך מודל AI מכיר אתכם, ולא את התשובה של כל צ'אט.</li>
       <li>מודל בלי חיפוש יכול גם להמציא שמות. לכן השמות שהוא מציע מסומנים כלא מאומתים.</li>
       <li>כל הרצה יכולה לצאת קצת אחרת. ככה מודלים כאלה עובדים.</li>
+      <li>בבדיקת הדלת לאתר, המהירות וה-SEO מגיעים מ-Google PageSpeed Insights, והנגישות מבדיקה אוטומטית שלנו לפי WCAG. ציוני העיצוב והתוכן הם חוות דעת של AI (Gemini), לא מדידה. בדיקה אוטומטית לא מחליפה עין של אדם.</li>
     </ul>
 
     <h3 id="privacy" style="margin-top:28px">פרטיות</h3>
     <p class="small">מה שאתם מקלידים נשלח ל-Gemini API של Google. בשימוש החינמי, Google עשויה להשתמש בזה כדי לשפר את המודלים שלה. אנחנו שומרים רק את מה שצריך כדי להציג לכם את התוצאה ואת החבילה: שם העסק, העיר, התחום, כתובת האתר, התוצאה, וגיבוב (hash) של כתובת ה-IP כדי להגביל שימוש לרעה. הכול נמחק 90 יום אחרי השימוש האחרון. אנחנו לא מבקשים אימייל. התשלום מתבצע ב-Gumroad.</p>
+    <p class="small">בבדיקת הדלת לאתר, כתובת האתר נשלחת ל-Google PageSpeed Insights, ו-Google טוענת את הדף ומצלמת אותו. צילום המסך והטקסט הגלוי של הדף נשלחים ל-Gemini API של Google לבדיקת העיצוב והתוכן. אנחנו שומרים את הכתובת, את התוצאה (כולל צילום המסך הראשון) וגיבוב של כתובת ה-IP, ומוחקים אחרי 90 יום. אל תבדקו כאן דפים עם מידע פרטי.</p>
 
     <h3 id="a11y" style="margin-top:28px">הצהרת נגישות</h3>
     <p class="small">בנינו את הדף כך שאפשר להשתמש בו במקלדת בלבד, עם ניגודיות צבעים מספקת, תוויות לכל שדה, והודעות שמוקראות בקורא מסך כשהתוצאה מוכנה (aria-live). הדף נבדק בדפדפן Chrome, ברוחב מסך של מחשב ושל נייד. נתקלתם בבעיה? כתבו ל-<a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a>. עדכון אחרון: 30 בנובמבר 2026.</p>
@@ -502,6 +610,167 @@ function render(j){
   $("copy").addEventListener("click",function(){var i=$("mylink");i.select();var done=function(){$("copy").textContent="הועתק";};
     if(navigator.clipboard)navigator.clipboard.writeText(i.value).then(done,function(){document.execCommand("copy");done();});else{document.execCommand("copy");done();}});
 }
+})();
+</script>
+<script>
+/* the door check for a website: listd-site edge function, 5 meters */
+(function(){
+"use strict";
+var API="https://otkvebgrdiayjnqrytrn.supabase.co/functions/v1/listd-site";
+var BOOK="https://calendar.google.com/calendar/appointments/schedules/AcZssZ082tbTMiwsAj5xoI3Y_H-md2nrQuqJFtpCaqk_5RIBLkznaqUv_up2mvCzU0ah2wFCivR1Beo1";
+var $=function(id){return document.getElementById(id);};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});};
+var NEW=' <span class="sr-only">(נפתח בחלון חדש)</span>';
+
+var MSG={invalid:"הכתובת לא נראית כמו אתר. נסו בצורה כמו example.co.il.",blocked:"את הכתובת הזו אי אפשר לבדוק. בודקים רק אתרים ציבוריים.",dns_failed:"לא מצאנו אתר בכתובת הזו. בדקו את האיות ונסו שוב.",rate_limited:"הגעתם ל-3 בדיקות אתר היום. אפשר לבדוק שוב מחר.",busy:"היום כבר רצו הרבה בדיקות. נסו שוב מחר.",origin:"הבדיקה עובדת רק מהדף הזה.",server_error:"משהו נשבר אצלנו. נסו שוב בעוד דקה.",network:"אין חיבור לשרת, או שהבדיקה לקחה יותר מדי זמן. בדקו את האינטרנט ונסו שוב."};
+var WHY={not_ready:"הבדיקה הזו עוד לא פתוחה. היא תיפתח בקרוב.",psi_quota:"Google PageSpeed לא ענה הפעם: מכסת הבדיקות היומית שלו נגמרה. נסו שוב מחר.",psi_api_off:"Google PageSpeed לא זמין כרגע. נסו שוב מחר.",psi_cannot_load:"Google לא הצליח לטעון את הדף. ודאו שהכתובת נכונה ושהאתר פתוח לכולם.",psi_error:"Google PageSpeed החזיר שגיאה. נסו שוב מאוחר יותר.",psi_unreachable:"לא הצלחנו להגיע ל-Google PageSpeed. נסו שוב מאוחר יותר.",psi_no_scores:"Google לא החזיר ציונים לדף הזה.",timeout:"הבדיקה לקחה יותר מדי זמן, אז עצרנו אותה.",a11y_rate_limited:"הגעתם למכסת בדיקות הנגישות לשעה. נסו שוב בעוד שעה.",a11y_blocked_by_site:"האתר חוסם בדיקות אוטומטיות.",a11y_js_or_blocked:"האתר נטען רק עם JavaScript או חוסם בדיקות אוטומטיות, אז אין מה לבדוק בקוד שלו.",a11y_empty_page:"הדף ריק.",no_screenshot:"בלי צילום מסך מ-Google אין לנו על מה לחוות דעה על העיצוב.",page_unreadable:"לא הצלחנו לקרוא את הטקסט של הדף.",page_text_too_short:"בדף כמעט אין טקסט שאפשר לקרוא. אולי הוא נטען רק עם JavaScript.",ai_unavailable:"ה-AI לא ענה הפעם. נסו שוב מאוחר יותר.",ai_bad_answer:"התשובה של ה-AI לא הייתה שלמה, אז לא הצגנו אותה."};
+function why(m){var r=m&&m.status==="not_ready"?"not_ready":(m&&m.reason)||"";return WHY[r]||(/^a11y_/.test(r)?"בדיקת הנגישות לא הצליחה לקרוא את הדף.":"הבדיקה הזו לא הצליחה הפעם.");}
+
+// verdicts: the doorman's three answers
+function band(p){return p>=80?["in","נכנס"]:p>=50?["edge","על הגבול"]:["out","נשאר בחוץ"];}
+function stampHtml(m,kind){
+  if(!m||m.status!=="ok"||(kind==="a11y"&&m.score==null))return {cls:"none",html:"לא נבדק",word:"",pct:null};
+  var p,txt;
+  if(kind==="content"){p=Math.round(100*m.found/m.total);txt='<span class="n">'+esc(m.found)+"<small>/"+esc(m.total)+"</small></span>";}
+  else{p=m.score;txt=esc(m.score);}
+  var b=band(p);return {cls:b[0],html:txt,word:b[1],pct:p};
+}
+function next(text,href,label,ext){
+  return '<div class="next"><p>'+text+'</p><a class="btn" href="'+href+'"'+(ext?' target="_blank" rel="noopener"':"")+">"+label+(ext?NEW:"")+"</a></div>";
+}
+var CALL=function(m){if(!m||m.status!=="ok")return "";return next("רוצים שדייב יתקן את זה? 30 דקות שיחה, בלי התחייבות.",BOOK,"קבעו שיחה",true);};
+function notRun(m){return '<p class="why-not">'+esc(why(m))+"</p>";}
+
+var DESIGN_HE={offer:"מה אתם מציעים, כבר במסך הראשון",hierarchy:"סדר וחשיבות: לאן העין הולכת",trust:"סיבות לסמוך עליכם",cta:"הצעד הבא ללקוח",distinct:"עקביות ואופי (או תבנית?)"};
+var CONTENT_HE={headline:"כותרת ברורה",phone:"טלפון",whatsapp:"וואטסאפ",area:"כתובת או אזור שירות",hours:"שעות פעילות",prices:"מחירים או טווח מחירים",reviews:"ביקורות או המלצות",about:"אודות: מי מאחורי העסק",services:"רשימת שירותים",person_photo:"תמונה של אדם אמיתי מהעסק",faq:"שאלות נפוצות"};
+var KIND_HE={wcag:"",advisory:"המלצה",legal:"דרישה חוקית"};
+
+function render(j){
+  var r=j.result||{},M=r.meters||{},h="";
+  var host="";try{host=new URL(r.final_url||r.url).hostname;}catch(e){host=r.url||"";}
+  var rows=[["speed","מהירות ו-SEO","לפי Google PageSpeed"],["a11y","נגישות","בדיקה אוטומטית לפי WCAG"],["design","רמה מקצועית ועיצוב","חוות דעת של AI"],["content","תוכן ומה חסר","מה לקוח מקומי מחפש"],["ai","נראות ב-AI","בדיקה נפרדת"]];
+  var st={};rows.forEach(function(x){st[x[0]]=x[0]==="ai"?{cls:"none",html:"?",word:"",pct:null}:stampHtml(M[x[0]],x[0]);});
+
+  h+='<div class="door-top"><div class="board"><span class="clip" aria-hidden="true"></span><div class="sheet" style="background-image:none">';
+  h+='<div class="head"><span id="site-res-h">בדיקת דלת</span><bdi dir="ltr">'+esc(host)+"</bdi></div>";
+  h+='<ol class="checks">';
+  rows.forEach(function(x){
+    var s=st[x[0]],sr=x[0]==="ai"?"בדיקה נפרדת, למטה":s.pct==null?"לא נבדק":(x[0]==="content"?M.content.found+" מתוך "+M.content.total:s.pct+" מתוך 100")+", "+s.word;
+    h+='<li><a href="#m-'+x[0]+'"><span class="what">'+x[1]+"<small>"+x[2]+'</small></span><span class="stamp '+s.cls+'" aria-hidden="true">'+s.html+(s.word?'<span class="verdict-word">'+s.word+"</span>":"")+'</span><span class="sr-only">: '+esc(sr)+"</span></a></li>";
+  });
+  h+="</ol></div></div>";
+  if(r.screenshot&&/^data:image\/(jpeg|png|webp);base64,/.test(r.screenshot))h+='<figure class="phone"><div class="frame"><img src="'+r.screenshot+'" alt="צילום של המסך הראשון של '+esc(host)+' בנייד"></div><figcaption>המסך הראשון בנייד, כמו ש-Google ראה אותו</figcaption></figure>';
+  h+="</div>";
+
+  // 1. speed and SEO
+  var s1=M.speed||{};
+  h+='<div class="meter-sec" id="m-speed" tabindex="-1"><h3>מהירות ו-SEO'+chip(st.speed)+"</h3>";
+  if(s1.status!=="ok")h+=notRun(s1);
+  else{
+    var sc=s1.scores||{};
+    h+='<p class="small muted" style="margin-bottom:6px">הציונים של Google PageSpeed לנייד, כמו שהם. בחותמת: הממוצע של מהירות ו-SEO.</p><ul class="figs">';
+    [["performance","מהירות"],["seo","SEO"],["best_practices","תקינות"],["accessibility","נגישות"]].forEach(function(x){if(sc[x[0]]!=null)h+="<li>"+x[1]+"<b>"+esc(sc[x[0]])+"</b></li>";});
+    h+="</ul>";
+    if((s1.metrics||[]).length){h+='<ul class="small" style="margin:0 0 8px;padding:0 20px 0 0">';s1.metrics.forEach(function(m){h+="<li>"+esc(m.label)+": <bdi>"+esc(m.value)+"</bdi>"+(m.good===false?" (איטי)":"")+"</li>";});h+="</ul>";}
+    if((s1.fixes||[]).length){h+='<ol class="fixes">';s1.fixes.forEach(function(f){h+="<li><b>"+esc(f.title)+"</b><p>"+esc(f.fix)+"</p>"+(f.google?'<p class="small muted">לפי Google: <bdi>'+esc(f.google)+"</bdi></p>":"")+"</li>";});h+="</ol>";}
+    else h+="<p>Google לא מצא כאן בעיות משמעותיות.</p>";
+  }
+  h+=CALL(s1)+"</div>";
+
+  // 2. accessibility
+  var a=M.a11y||{};
+  h+='<div class="meter-sec" id="m-a11y" tabindex="-1"><h3>נגישות'+chip(st.a11y)+"</h3>";
+  if(a.status!=="ok")h+=notRun(a);
+  else{
+    if(a.score==null)h+='<p>האתר בנוי כך שרוב התוכן מופיע רק אחרי שקוד JavaScript רץ, ולכן הבדיקה שלנו לא נותנת לו ציון. הבעיות שמצאנו בקוד שכן נטען מופיעות למטה.</p>';
+    var c=a.counts||{},nw=(c.critical||0)+(c.serious||0)+(c.moderate||0)+(c.minor||0);
+    h+="<p>"+(nw?"מצאנו "+nw+" בעיות לפי WCAG ("+[["critical","קריטיות"],["serious","חמורות"],["moderate","בינוניות"],["minor","קלות"]].filter(function(x){return c[x[0]];}).map(function(x){return c[x[0]]+" "+x[1];}).join(", ")+")":"לא מצאנו בעיות לפי WCAG בבדיקות האוטומטיות")+(a.advisory_count?", ועוד "+a.advisory_count+" המלצות":"")+"."+(a.checks_run?" הרצנו "+esc(a.checks_run)+" בדיקות על הקוד של הדף.":"")+"</p>";
+    h+="<p>"+(a.statement_found?"מצאנו בדף קישור להצהרת נגישות.":"לא מצאנו בדף קישור להצהרת נגישות.")+"</p>";
+    if(M.speed&&M.speed.status==="ok"&&M.speed.scores&&M.speed.scores.accessibility!=null)h+='<p class="small muted">Google Lighthouse נתן לנגישות '+esc(M.speed.scores.accessibility)+". כל כלי אוטומטי בודק דברים קצת אחרים, ואף אחד מהם לא מחליף בדיקה ידנית.</p>";
+    if((a.issues||[]).length){h+='<ol class="fixes">';a.issues.forEach(function(f){h+="<li><b>"+esc(f.title)+(KIND_HE[f.kind]?" ("+KIND_HE[f.kind]+")":"")+"</b><p>"+esc(f.why)+"</p>"+(f.fix?"<p><strong>איך מתקנים:</strong> "+esc(f.fix)+"</p>":"")+(f.count?'<p class="small muted">נמצא ב-'+esc(f.count)+(f.count===1?" מקום":" מקומות")+"</p>":"")+"</li>";});h+="</ol>";}
+  }
+  h+='<p class="small" style="margin-top:12px">בישראל, עסק שנותן שירות לציבור חייב, ברוב המקרים, שהאתר שלו יעמוד בתקן הישראלי 5568 (ברמה AA), ושיפרסם הצהרת נגישות. יש פטורים, למשל לעסקים קטנים מאוד לפי מחזור. <a href="https://3shamrocks.com/a11y/website-accessibility-law-israel.html">מי חייב ומי פטור</a>. מידע כללי, לא ייעוץ משפטי.</p>';
+  if(a.status==="ok")h+=next("רוצים שהאתר יהיה נגיש תוך שבוע, בלי תוסף? 3,900 ₪ + מע״מ, תשלום אחד.","https://3shamrocks.com/a11y/fix/","לפרטים על התיקון",false);
+  h+="</div>";
+
+  // 3. design (AI opinion)
+  var d=M.design||{};
+  h+='<div class="meter-sec" id="m-design" tabindex="-1"><h3>רמה מקצועית ועיצוב'+chip(st.design)+"</h3>";
+  if(d.status!=="ok")h+=notRun(d);
+  else{
+    h+='<p class="ai-note">זו חוות דעת של AI (<bdi dir="ltr">'+esc(d.model||"Gemini")+'</bdi>), לפי צילום המסך והטקסט של הדף. היא לא מדידה, ומודל אחר יכול לחשוב קצת אחרת.</p><ul class="rubric">';
+    (d.items||[]).forEach(function(x){h+='<li><span class="pts">'+esc(x.score)+"<small>/20</small></span><b>"+esc(DESIGN_HE[x.key]||x.key)+"</b><span>"+esc(x.seen)+"</span></li>";});
+    h+="</ul>";
+    if((d.top_fixes||[]).length){h+='<h4 style="margin:18px 0 0">3 התיקונים ששווים הכי הרבה</h4><ol class="fixes">';d.top_fixes.forEach(function(f){h+='<li><span class="where">'+esc(f.section)+"</span><b>"+esc(f.problem)+"</b><p>"+esc(f.fix)+"</p></li>";});h+="</ol>";}
+  }
+  h+=CALL(d)+"</div>";
+
+  // 4. content and what's missing
+  var t=M.content||{};
+  h+='<div class="meter-sec" id="m-content" tabindex="-1"><h3>תוכן ומה חסר'+chip(st.content)+"</h3>";
+  if(t.status!=="ok")h+=notRun(t);
+  else{
+    h+="<p>מצאנו בדף "+esc(t.found)+" מתוך "+esc(t.total)+" דברים שלקוח של עסק מקומי מחפש לפני שהוא פונה.</p>";
+    h+='<p class="ai-note">את הרשימה בדק AI (<bdi dir="ltr">'+esc(t.model||"Gemini")+"</bdi>). כל מה שסומן כ\"נמצא\" אימתנו מול הטקסט של הדף. סימן שאלה אומר שה-AI חשב שזה קיים, אבל לא מצאנו את זה כתוב.</p>";
+    h+='<ul class="list-check">';
+    (t.items||[]).forEach(function(x){var mk=x.state==="found"?"✓":x.state==="unsure"?"?":"✗",w=x.state==="found"?"נמצא":x.state==="unsure"?"לא בטוח":"חסר";
+      h+='<li class="'+esc(x.state)+'"><span class="mk" aria-hidden="true">'+mk+'</span><span><span class="sr-only">'+w+": </span>"+esc(CONTENT_HE[x.key]||x.key)+(x.quote?"<q><bdi>"+esc(x.quote)+"</bdi></q>":"")+"</span></li>";});
+    h+="</ul>";
+    if(t.headline_new||t.opening_new){
+      h+='<div class="rewrite"><p class="small muted">הצעה לכותרת ולפסקה הראשונה. כתב אותן AI, מתוך מה שכתוב באתר שלכם. קראו ובדקו כל עובדה לפני שאתם משתמשים.</p>';
+      if(t.headline_new)h+='<p class="h">'+esc(t.headline_new)+"</p>";
+      if(t.opening_new)h+="<p>"+esc(t.opening_new)+"</p>";
+      h+="</div>";
+    }
+  }
+  h+=CALL(t)+"</div>";
+
+  // 5. AI visibility: a separate check, prefilled, never run automatically
+  var pf=(M.ai&&M.ai.prefill)||{};
+  h+='<div class="meter-sec" id="m-ai" tabindex="-1"><h3>נראות ב-AI<span class="chip">בדיקה נפרדת</span></h3>';
+  h+="<p>כאן אנחנו לא מנחשים. יש בדיקה נפרדת ששואלת את Gemini מה שלקוח היה שואל, ומראה אם אתם ברשימה. מילאנו בשבילכם מה שמצאנו באתר. בדקו את השדות ולחצו על הכפתור.</p>";
+  h+='<p><button class="btn ghost" type="button" id="to-ai">לבדיקת הנראות ב-AI</button></p>';
+  h+=next("רוצים שה-AI יבין מי אתם? חבילת תיקון ב-490 ₪, או מעקב חודשי ב-149 ₪.","#plans","לחבילות",false)+"</div>";
+
+  h+='<p class="small muted" style="margin-top:14px">נבדק ב-'+esc(new Date(r.checked_at||Date.now()).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"}))+'. <a href="#privacy">מה נשלח ולאן</a>.</p>';
+
+  var box=$("site-res");box.innerHTML=h;box.hidden=false;
+  box.classList.remove("fresh");void box.offsetWidth;box.classList.add("fresh");
+  $("site-done").textContent="בדיקת הדלת מוכנה. "+rows.slice(0,4).map(function(x){var s=st[x[0]];return x[1]+": "+(s.pct==null?"לא נבדק":s.word);}).join(". ")+".";
+  box.focus();
+  $("to-ai").addEventListener("click",function(){prefill(pf);});
+}
+function chip(s){return s.pct==null?'<span class="chip">לא נבדק</span>':'<span class="chip '+(s.cls==="in"?"good":s.cls==="out"?"bad":"edge")+'">'+s.word+"</span>";}
+function prefill(pf){
+  var set=function(id,v){var i=$(id);if(i&&v&&!i.value)i.value=v;};
+  set("business",pf.business);set("city",pf.city);set("category",pf.category);
+  if(pf.website&&$("website")&&!$("website").value)$("website").value=String(pf.website).replace(/^https?:\/\//,"").replace(/\/$/,"");
+  var sec=$("check");sec.scrollIntoView({behavior:"smooth",block:"start"});
+  var first=["business","city","category"].filter(function(k){return !$(k).value;})[0];
+  setTimeout(function(){($(first||"go")).focus({preventScroll:true});},350);
+}
+
+var timer=null;
+$("sf").addEventListener("submit",function(e){
+  e.preventDefault();
+  var v=$("site-url").value.trim(),err=$("site-url-err");
+  err.hidden=true;$("site-url").setAttribute("aria-invalid","false");
+  if(!/^(https?:\/\/)?[^\s\/]+\.[^\s\/]{2,}(\/\S*)?$/i.test(v)){err.textContent=MSG.invalid;err.hidden=false;$("site-url").setAttribute("aria-invalid","true");$("site-url").focus();return;}
+  $("site-fail").hidden=true;$("site-res").hidden=true;$("site-done").textContent="";$("site-go").disabled=true;$("site-loading").hidden=false;
+  var t0=Date.now();$("site-secs").textContent="";
+  timer=setInterval(function(){var s=Math.round((Date.now()-t0)/1000);if(s>=5)$("site-secs").textContent=" ("+s+" שניות)";},1000);
+  var ctrl=window.AbortController?new AbortController():null;var kill=setTimeout(function(){if(ctrl)ctrl.abort();},100000);
+  fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({url:v}),signal:ctrl?ctrl.signal:undefined})
+  .then(function(r){return r.json().catch(function(){return {ok:false,reason:"server_error"};});})
+  .then(function(j){
+    if(!j||!j.ok){var m=MSG[(j&&j.reason)||"server_error"]||MSG.server_error;
+      if(j&&(j.reason==="invalid"||j.reason==="blocked"||j.reason==="dns_failed")){err.textContent=m;err.hidden=false;$("site-url").setAttribute("aria-invalid","true");$("site-url").focus();}
+      else{$("site-fail").textContent=m;$("site-fail").hidden=false;}
+      return;}
+    render(j);
+  }).catch(function(){$("site-fail").textContent=MSG.network;$("site-fail").hidden=false;})
+  .then(function(){clearInterval(timer);clearTimeout(kill);$("site-loading").hidden=true;$("site-go").disabled=false;});
+});
 })();
 </script>
 </body>
