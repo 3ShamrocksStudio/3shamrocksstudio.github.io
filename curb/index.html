@@ -320,6 +320,13 @@ section.blk{padding-block:84px}
 .mock figcaption{padding:10px 20px 14px;border-top:1px dashed #ECE4F7;font-size:.78rem;color:var(--muted)}
 .mock-tag{position:relative;margin-top:-16px;justify-self:end;margin-right:4%;z-index:2;background:var(--yellow);color:var(--ink);font:800 .85rem/1 var(--sans);border-radius:999px;padding:10px 14px;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);transform:rotate(3deg)}
 @media (max-width:560px){.mock-body{grid-template-columns:1fr;gap:14px}.mock{transform:none}}
+
+/* v6: 3SDS clean slate: no eyebrows, no pill tag, no numbered circles, no accented word */
+.sign,.hero .tag{display:none}
+.steps li::before{display:none}
+.steps li{border-top:6px solid var(--coral)}
+.steps li:nth-child(2){border-top-color:var(--blue)}.steps li:nth-child(3){border-top-color:var(--mint)}
+.hero h1{margin-top:0}
 </style>
 <script>if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
 </head>
@@ -341,7 +348,7 @@ section.blk{padding-block:84px}
   <div class="wrap">
     <div>
       <p class="tag">Free accessibility check · WCAG 2.1 · IS 5568</p>
-      <h1 id="h1">Can <span>everyone</span> use your website?</h1>
+      <h1 id="h1">Can everyone use your website?</h1>
       <p class="lede">Paste a URL. In about 20 seconds you get a score, clear charts of what works and what doesn't, and what to fix first.</p>
       <form class="scan" id="scanform" novalidate>
         <label for="u" class="sr" style="position:absolute;left:-9999px">Website address</label>
@@ -442,7 +449,7 @@ section.blk{padding-block:84px}
 <section class="blk checks-sec" id="checks" aria-labelledby="h-checks">
   <div class="wrap">
     <p class="sign rv">What Curb checks</p>
-    <h2 id="h-checks" class="rv">Six things that lock people out.</h2>
+    <h2 id="h-checks" class="rv">What Curb checks on every page</h2>
     <p class="intro rv">Every scan runs the same checks, grouped the way people actually get stuck.</p>
     <div class="chk-grid">
       <article class="chk rv" style="--ci:var(--coral)"><span class="ci"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="3"/><circle cx="11.5" cy="13" r="2.5"/><path d="M5 23l7-7 5 5 4-4 6 6"/></svg></span><h3>Images</h3><p>Pictures without a text description are invisible to screen readers.</p><p class="ids">img-alt · image links · icon buttons</p></article>
@@ -460,7 +467,7 @@ section.blk{padding-block:84px}
 <section class="blk" id="how" aria-labelledby="h-how" style="background:var(--concrete)">
   <div class="wrap">
     <p class="sign rv">How it works</p>
-    <h2 id="h-how" class="rv">Three steps. No account.</h2>
+    <h2 id="h-how" class="rv">How a scan works</h2>
     <ol class="steps">
       <li class="rv"><h3>Paste your URL</h3><p>Curb loads your homepage the way a browser does and runs 45 checks based on WCAG 2.1 and the Israeli standard IS 5568.</p></li>
       <li class="rv"><h3>See the picture</h3><p>A score, issues by severity, which WCAG principles fail, and quick signals like your accessibility statement and overlay widgets.</p></li>
@@ -472,7 +479,7 @@ section.blk{padding-block:84px}
 <section class="blk why" id="why" aria-labelledby="h-why">
   <div class="wrap">
     <p class="sign rv">Why it matters</p>
-    <h2 id="h-why" class="rv">If people can't use your site, they leave. In more and more places, it's also the law.</h2>
+    <h2 id="h-why" class="rv">When people can't use a site, they leave, and in many places the law steps in</h2>
     <p class="intro rv">Screen readers, keyboard-only users, people who zoom, people with colour blindness, older users on small phones. A few fixes in the code open the door to all of them.</p>
     <div class="laws">
       <article class="law rv" style="--c:var(--yellow)"><p class="where">Israel</p><h3>IS 5568</h3><p>Websites that serve the public must meet the Israeli standard, which is based on WCAG, and publish an accessibility statement. Courts can award up to ₪50,000 per claim without proof of damage.</p></article>
@@ -485,7 +492,7 @@ section.blk{padding-block:84px}
 <section class="blk" id="pricing" aria-labelledby="h-price">
   <div class="wrap">
     <p class="sign rv">Pricing</p>
-    <h2 id="h-price" class="rv">Start free. Pay only for the fixes.</h2>
+    <h2 id="h-price" class="rv">What it costs</h2>
     <p class="intro rv">The scan is free forever. Buy the full report once, keep your site fixed with the monitor, or have it fixed for you.</p>
     <div class="price-grid">
       <article class="plan rv" style="--pc:var(--mint)"><div class="pt"><h3>Free scan</h3></div><p class="pr">$0</p><p class="pd">See where you stand.</p><ul><li>Score and charts</li><li>Top 5 issues, explained</li><li>Statement and widget signals</li></ul><a class="btn o" href="#top" data-focus>Scan a site</a></article>
@@ -499,7 +506,7 @@ section.blk{padding-block:84px}
 <section class="blk" id="faq" aria-labelledby="h-faq" style="padding-top:0">
   <div class="wrap">
     <p class="sign rv">FAQ</p>
-    <h2 id="h-faq" class="rv">Good questions.</h2>
+    <h2 id="h-faq" class="rv">Questions people ask</h2>
     <div class="faq">
       <details class="rv"><summary>Does a passing score mean my site is compliant?</summary><p>No. Automated checks find part of the problems, not all of them. Curb tells you what a machine can see. A full audit also needs a person to test with a keyboard and a screen reader. This isn't legal advice.</p></details>
       <details class="rv"><summary>I have an accessibility widget. Am I covered?</summary><p>Widgets add a menu on top of your site. They don't fix the code underneath, so the issues Curb finds stay there. Curb tells you if it sees a widget.</p></details>
