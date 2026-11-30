@@ -16,6 +16,7 @@
 5. **MANDATORY QA GATE**: before reporting any task complete — syntax-validate JS, grep for corruption, verify live deployed state, map every line of request to shipped change, report PASS/FAIL evidence.
 6. **Never call a staged product "launched" or "live".**
 7. **go ahead e2e autonomous proceed** = confirmed authorisation to run to completion without check-ins.
+8. **IP: everything we make is protected.** Every page, file, doc, sheet, design, asset, logo and concept carries "© <year> 3Shamrocks Studio (Dave Markovich). All rights reserved." (visible where there is a footer, `<meta name="copyright">` on every HTML page, LICENSE in every repo). Products may have their own brand, but the IP stays with 3Shamrocks Studio. Client-supplied logos, photos and content stay their owner's and are credited as such. (Dave, 30 Nov 2026)
 
 ## Multi-agent execution rules
 These govern how Claude operates inside this repo:
