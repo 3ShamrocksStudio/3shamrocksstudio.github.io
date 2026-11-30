@@ -2,7 +2,7 @@
 // Pure: takes a parsed Document (deno-dom) and returns findings. No network.
 // deno-lint-ignore-file no-explicit-any
 
-export const ENGINE_VERSION = "1.2.0";
+export const ENGINE_VERSION = "1.3.0";
 
 /** Best-practice, AAA or heuristic checks: reported as "advisory", never scored. */
 export const ADVISORY = new Set([
@@ -1062,9 +1062,11 @@ export function runChecks(doc: any, rawHtml: string, pageUrl: string, lang: "he"
         if (!/new (window|tab)|opens in|external|חלון חדש|לשונית חדשה|כרטיסייה חדשה|נפתח ב|ייפתח|פתיחה ב/.test(all2)) hit("new-window", el);
       }
     }
-    if (ancestor(el, INTERACTIVE)) {
+    // count the outer control once (as axe-core does), not every control nested inside it
+    const outer = ancestor(el, INTERACTIVE);
+    if (outer) {
       app("nested-interactive");
-      hit("nested-interactive", el);
+      hit("nested-interactive", outer);
     }
   }
 
@@ -1164,6 +1166,7 @@ export function runChecks(doc: any, rawHtml: string, pageUrl: string, lang: "he"
   for (const el of vis) {
     if (attr(el, "aria-hidden") !== "true") continue;
     if (has(el, "inert")) continue;
+    if (el.parentElement && ariaHiddenAncestor(el.parentElement)) continue; // count the outermost hidden region once (as axe-core does)
     app("aria-hidden-focus");
     const cands = [el, ...Array.from(el.querySelectorAll("a[href],button,input,select,textarea,iframe,[tabindex],summary"))];
     const f = cands.find((c: any) => isFocusable(c) && !notRendered(c) && !ancestor(c, (e) => has(e, "inert")));
