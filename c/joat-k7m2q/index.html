@@ -8,13 +8,13 @@
 <meta name="description" content="Website concept for Joe of All Trades, prepared by 3Shamrocks Studio. Not live.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Barlow:wght@400;500;600;700;800&family=Kalam:wght@700&display=swap">
 <link rel="stylesheet" href="joe.css">
-<script>if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
+<script>if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js")}else{document.documentElement.classList.add("no-js")}</script>
 <!--
   © 2026 3Shamrocks Studio. Concept for Joe of All Trades (joeofalltrades.co.il). Not for reuse without written agreement.
-  Brand system: brand/ (tokens in joe.css). Prices, reviews, captions, values and photos are Joe's own, from joeofalltrades.co.il
-  and instagram.com/joeofalltradesil (read 30 Nov 2026).
+  Brand system v4 "Coat of many colours": brand/. Prices, reviews, captions, values, videos and photos are Joe's own,
+  from joeofalltrades.co.il and instagram.com/joeofalltradesil (read 30 Nov 2026).
 -->
 </head>
 <body>
@@ -23,14 +23,14 @@
 
 <header class="hd">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Joe of All Trades home"><img src="logo-hat.svg" alt="Joe of All Trades" width="58" height="46"></a>
+    <a class="logo" href="#top" aria-label="Joe of All Trades home"><img src="logo-hat.svg" alt="Joe of All Trades" width="60" height="48"></a>
     <nav aria-label="Main">
-      <a href="#problem">What's wrong?</a><a href="#how">How Joe works</a><a href="#work">His work</a><a href="#cases">Reviews</a><a href="#rates">Rates</a><a href="#managers">Property managers</a>
+      <a href="#house">Find your problem</a><a href="#how">How Joe works</a><a href="#trades">Trades</a><a href="#cases">Reviews</a><a href="#rates">Rates</a><a href="#managers">Property managers</a><a href="#dough">Gift</a>
     </nav>
     <div class="act">
       <a class="lang" href="https://joeofalltrades.co.il/?lang=he" lang="he">עברית</a>
-      <a class="tel" href="tel:+972587478830">058-747-8830</a>
-      <a class="btn sm primary" href="#request">Request a visit</a>
+      <a class="tel" href="tel:+972587478830"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>058-747-8830</a>
+      <a class="btn sm amber" href="#request">Request a visit</a>
     </div>
   </div>
 </header>
@@ -41,12 +41,19 @@
   <div class="wrap">
     <div class="hero-copy">
       <p class="pill"><span class="dot"></span>English-speaking handyman · Modi'in-Maccabim-Re'ut</p>
-      <h1 id="h1">Joe finds the <em>real</em> cause. Then he fixes it there.</h1>
-      <div class="ticker" aria-label="Real jobs from Joe's reviews">
+      <h1 id="h1">Joe finds the <span class="u">real</span> cause. Then he fixes it there.</h1>
+      <div class="trades" aria-label="Trades">
+        <a href="#trades"><i style="background:var(--water)"></i>Leaks</a>
+        <a href="#trades"><i style="background:var(--damp)"></i>Damp &amp; mould</a>
+        <a href="#trades"><i style="background:var(--repair)"></i>Repairs</a>
+        <a href="#trades"><i style="background:var(--wood)"></i>Carpentry</a>
+        <a href="#trades"><i style="background:var(--out)"></i>Outdoor</a>
+      </div>
+      <div class="ticker">
         <p class="t-head">From real jobs</p>
         <div class="t-row" aria-live="polite">
           <span class="t-sym" id="t-sym">Leak in the sunroom every time it rained</span>
-          <svg class="t-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M0 8h36M30 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+          <svg class="t-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M0 8h36M30 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
           <span class="t-cause" id="t-cause">Found it: where the roof met the wall</span>
         </div>
       </div>
@@ -54,58 +61,122 @@
         <a class="btn amber lg" href="#request">Request a visit</a>
         <a class="btn wa lg" href="https://wa.me/972587478830?text=Hi%20Joe%2C%20I%20found%20you%20on%20your%20website." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.4A9.9 9.9 0 1 0 12.04 2zm4.5 12c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp Joe</a>
       </div>
-      <div class="zero-line">
-        <span class="zero-badge"><b>0</b><small>NIS</small></span>
-        <p><strong>to check out a problem.</strong> You pay only if work gets done: 250 NIS/hour + VAT, 30-minute minimum.</p>
-      </div>
+      <p class="zero"><b>0</b><span><strong>NIS to check out a problem.</strong><br>You pay only if work gets done.</span></p>
     </div>
     <div class="hero-art">
-      <figure class="photo-card">
-        <img src="cupboard.jpg" alt="Joe at work with a drill, resurfacing a water-damaged cupboard" width="640" height="716">
-        <figcaption><b>That's Joe.</b>Resurfacing a water-damaged cupboard, from his Instagram.</figcaption>
+      <div class="coat-v" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <figure class="photo">
+        <img src="hero-joe.jpg" alt="Joe at work with a drill, resurfacing a water-damaged cupboard" width="480" height="562">
+        <figcaption><span class="hand">That's Joe, on the job.</span>Resurfacing a water-damaged cupboard.</figcaption>
       </figure>
-      <blockquote class="float-quote">
-        <p>He showed up on the minute he promised, and came back twice more, also exactly on time.</p>
+      <blockquote class="sticker">
+        <span class="stars" aria-label="Five stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z"/></svg></span>
+        <p>"He showed up on the minute he promised, and came back twice more, also exactly on time."</p>
         <cite>R. Michelson · sunroom leak</cite>
       </blockquote>
     </div>
   </div>
 </section>
 
-<div class="tape" aria-hidden="true"></div>
+<div class="coat anim" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
 <div class="trust">
   <ul class="wrap">
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>On time</b>Shows up on the minute he promised</span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span><b>Native English</b>Explains everything clearly</span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h12"/></svg><span><b>Options first</b>Costs explained before work starts</span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span><b>Honest</b>Not his job? He'll say who to call</span></li>
+    <li><span class="ico water"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>On the minute</b>Turns up exactly when he said</span></li>
+    <li><span class="ico damp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span><b>Native English</b>Explains everything clearly</span></li>
+    <li><span class="ico repair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h12"/></svg></span><span><b>Options first</b>Costs explained before work starts</span></li>
+    <li><span class="ico out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Honest</b>Not his job? He'll say who to call</span></li>
   </ul>
 </div>
 
-<section class="blk" id="problem" aria-labelledby="h-problem">
+<section class="blk house-sec" id="house" aria-labelledby="h-house">
   <div class="wrap">
     <div class="head rv">
-      <p class="kicker">Start here</p>
-      <h2 id="h-problem">What's going on at your place?</h2>
-      <p class="intro">Pick the closest one. You'll see how Joe handles it, and you can ask him to come and look.</p>
+      <p class="kicker"><span class="coat" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>Start here</p>
+      <h2 id="h-house">Where's the problem? Tap it.</h2>
+      <p class="intro">What you see is usually the symptom. Tap a spot in the house to see where Joe looks for the real cause.</p>
     </div>
-    <div class="picker">
-      <div class="chips" role="group" aria-label="Choose your problem">
-        <button class="chip" type="button" aria-pressed="true" data-k="leak"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2.7l5.7 5.6a8 8 0 1 1-11.3 0z"/></svg>A stain or drip on the ceiling</button>
-        <button class="chip" type="button" aria-pressed="false" data-k="mold"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="9" r="2"/><circle cx="15" cy="7" r="1.5"/><circle cx="14" cy="14" r="2.5"/><circle cx="7" cy="16" r="1.5"/></svg>Mould in the shower or on a wall</button>
-        <button class="chip" type="button" aria-pressed="false" data-k="repair"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Something broken or worn</button>
-        <button class="chip" type="button" aria-pressed="false" data-k="carp"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M6 6v12M18 6v12"/></svg>Shelves, beds or IKEA</button>
-        <button class="chip" type="button" aria-pressed="false" data-k="out"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Pergola, shed or screens</button>
-        <button class="chip" type="button" aria-pressed="false" data-k="unsure"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Not sure what it is</button>
+    <div class="house-grid">
+      <div class="house rv">
+        <svg viewBox="0 0 800 520" role="group" aria-label="A house cutaway with six problem spots">
+          <!-- ground -->
+          <rect x="0" y="468" width="800" height="52" fill="#D3C7AB"/>
+          <rect x="0" y="464" width="800" height="6" fill="#56733A"/>
+          <!-- pergola (outdoor) -->
+          <g stroke="#9C6B32" stroke-width="7" stroke-linecap="square">
+            <line x1="52" y1="336" x2="52" y2="464"/><line x1="176" y1="336" x2="176" y2="464"/>
+          </g>
+          <rect x="34" y="326" width="164" height="12" fill="#9C6B32"/>
+          <g stroke="#B88A55" stroke-width="5"><line x1="50" y1="318" x2="50" y2="328"/><line x1="78" y1="318" x2="78" y2="328"/><line x1="106" y1="318" x2="106" y2="328"/><line x1="134" y1="318" x2="134" y2="328"/><line x1="162" y1="318" x2="162" y2="328"/><line x1="190" y1="318" x2="190" y2="328"/></g>
+          <rect x="72" y="430" width="70" height="8" rx="2" fill="#46555B"/><rect x="78" y="438" width="6" height="26" fill="#46555B"/><rect x="130" y="438" width="6" height="26" fill="#46555B"/>
+          <path d="M20 464c6-26 20-30 26-30s10 12 12 30z" fill="#56733A"/>
+          <!-- building -->
+          <rect x="218" y="110" width="404" height="356" fill="#F7F4EC" stroke="#2E3A3F" stroke-width="4"/>
+          <rect x="206" y="96" width="428" height="18" fill="#2E3A3F"/>
+          <rect x="218" y="284" width="404" height="12" fill="#46555B"/>
+          <line x1="360" y1="114" x2="360" y2="284" stroke="#2E3A3F" stroke-width="4"/>
+          <line x1="422" y1="296" x2="422" y2="466" stroke="#2E3A3F" stroke-width="4"/>
+          <!-- roof crack (cause 1) -->
+          <path class="cause" id="c-roof" d="M486 96l6 7-5 4 7 6" fill="none" stroke="#2F6A92" stroke-width="3"/>
+          <!-- bathroom: shower -->
+          <rect x="236" y="148" width="74" height="136" fill="#E1EBF3"/>
+          <g stroke="#c9d6df" stroke-width="1.5"><line x1="236" y1="170" x2="310" y2="170"/><line x1="236" y1="192" x2="310" y2="192"/><line x1="236" y1="214" x2="310" y2="214"/><line x1="236" y1="236" x2="310" y2="236"/><line x1="236" y1="258" x2="310" y2="258"/><line x1="260" y1="148" x2="260" y2="284"/><line x1="285" y1="148" x2="285" y2="284"/></g>
+          <path d="M296 140v16h-14" fill="none" stroke="#46555B" stroke-width="4"/><rect x="270" y="154" width="18" height="6" rx="2" fill="#46555B"/>
+          <g fill="#2E7D76" opacity=".55"><circle cx="246" cy="262" r="5"/><circle cx="256" cy="270" r="7"/><circle cx="244" cy="276" r="4"/><circle cx="262" cy="258" r="3"/></g>
+          <line class="cause" id="c-seal" x1="236" y1="281" x2="310" y2="281" stroke="#2E7D76" stroke-width="4"/>
+          <rect x="322" y="232" width="28" height="52" rx="4" fill="#fff" stroke="#46555B" stroke-width="3"/>
+          <!-- living: ceiling stain -->
+          <ellipse cx="470" cy="124" rx="26" ry="8" fill="#a88a5c" opacity=".55"/>
+          <path d="M470 132c-3 6-3 9 0 11 3-2 3-5 0-11z" fill="#2F6A92"/>
+          <rect x="430" y="236" width="120" height="34" rx="6" fill="#2E3A3F"/><rect x="430" y="226" width="22" height="44" rx="5" fill="#2E3A3F"/><rect x="528" y="226" width="22" height="44" rx="5" fill="#2E3A3F"/>
+          <rect x="578" y="160" width="30" height="60" fill="#E1EBF3" stroke="#46555B" stroke-width="3"/>
+          <!-- sunroom / mirpeset -->
+          <path d="M622 228l128 16v6l-128-14z" fill="#46555B"/>
+          <rect x="622" y="284" width="128" height="12" fill="#46555B"/>
+          <g stroke="#2E3A3F" stroke-width="3"><line x1="640" y1="250" x2="640" y2="284"/><line x1="664" y1="252" x2="664" y2="284"/><line x1="688" y1="254" x2="688" y2="284"/><line x1="712" y1="256" x2="712" y2="284"/><line x1="736" y1="258" x2="736" y2="284"/><line x1="632" y1="250" x2="746" y2="258"/></g>
+          <path d="M690 262c-3 6-3 9 0 11 3-2 3-5 0-11z" fill="#2F6A92"/>
+          <line class="cause" id="c-joint" x1="622" y1="222" x2="622" y2="244" stroke="#2F6A92" stroke-width="6"/>
+          <!-- kitchen -->
+          <rect x="236" y="410" width="168" height="56" fill="#E6DECB" stroke="#46555B" stroke-width="3"/>
+          <line x1="292" y1="410" x2="292" y2="466" stroke="#46555B" stroke-width="2"/><line x1="348" y1="410" x2="348" y2="466" stroke="#46555B" stroke-width="2"/>
+          <rect x="236" y="404" width="168" height="8" fill="#2E3A3F"/>
+          <rect x="250" y="320" width="92" height="44" fill="#E6DECB" stroke="#46555B" stroke-width="3"/><line x1="296" y1="320" x2="296" y2="364" stroke="#46555B" stroke-width="2"/>
+          <path d="M240 414q8 6 16 0t16 0t16 0" fill="none" stroke="#C1602B" stroke-width="3"/>
+          <path class="cause" id="c-pipe" d="M318 466v-30h22" fill="none" stroke="#C1602B" stroke-width="5"/>
+          <!-- bedroom: bunk bed -->
+          <g fill="#9C6B32"><rect x="456" y="326" width="8" height="140"/><rect x="590" y="326" width="8" height="140"/><rect x="456" y="370" width="142" height="10"/><rect x="456" y="440" width="142" height="10"/></g>
+          <rect x="464" y="358" width="126" height="12" rx="3" fill="#E1EBF3"/><rect x="464" y="428" width="126" height="12" rx="3" fill="#F6E3D8"/>
+          <g stroke="#9C6B32" stroke-width="4"><line x1="572" y1="380" x2="572" y2="440"/><line x1="586" y1="380" x2="586" y2="440"/><line x1="572" y1="398" x2="586" y2="398"/><line x1="572" y1="418" x2="586" y2="418"/></g>
+          <!-- traces (symptom to cause) -->
+          <path class="trace" id="tr-roof" d="M470 140 C480 128 486 116 490 104" stroke="#2F6A92"/>
+          <path class="trace" id="tr-sun" d="M690 262 C670 250 645 238 624 234" stroke="#2F6A92"/>
+          <path class="trace" id="tr-mould" d="M254 266 C258 272 262 278 270 281" stroke="#2E7D76"/>
+          <path class="trace" id="tr-pipe" d="M282 420 C292 440 305 452 318 452" stroke="#C1602B"/>
+          <!-- hotspots -->
+          <g class="hs" data-k="ceiling" tabindex="0" role="button" aria-label="Stain on the ceiling"><circle class="ring" cx="470" cy="150" r="18" stroke="#2F6A92"/><circle class="dot" cx="470" cy="150" r="13" fill="#2F6A92"/><rect class="lblbg" x="378" y="168" width="104" height="26" rx="5"/><text class="lbl" x="388" y="186">Ceiling stain</text></g>
+          <g class="hs" data-k="sunroom" tabindex="0" role="button" aria-label="Leak in the sunroom or mirpeset"><circle class="ring" cx="690" cy="276" r="18" stroke="#2F6A92"/><circle class="dot" cx="690" cy="276" r="13" fill="#2F6A92"/><rect class="lblbg" x="652" y="300" width="112" height="26" rx="5"/><text class="lbl" x="662" y="318">Mirpeset leak</text></g>
+          <g class="hs" data-k="mould" tabindex="0" role="button" aria-label="Mould in the shower"><circle class="ring" cx="252" cy="246" r="18" stroke="#2E7D76"/><circle class="dot" cx="252" cy="246" r="13" fill="#2E7D76"/><rect class="lblbg" x="226" y="196" width="122" height="26" rx="5"/><text class="lbl" x="236" y="214">Shower mould</text></g>
+          <g class="hs" data-k="cupboard" tabindex="0" role="button" aria-label="Swollen, water-damaged cupboard"><circle class="ring" cx="276" cy="428" r="18" stroke="#C1602B"/><circle class="dot" cx="276" cy="428" r="13" fill="#C1602B"/><rect class="lblbg" x="246" y="374" width="146" height="26" rx="5"/><text class="lbl" x="256" y="392">Swollen cupboard</text></g>
+          <g class="hs" data-k="bed" tabindex="0" role="button" aria-label="Beds, shelves and carpentry"><circle class="ring" cx="526" cy="404" r="18" stroke="#9C6B32"/><circle class="dot" cx="526" cy="404" r="13" fill="#9C6B32"/><rect class="lblbg" x="466" y="306" width="116" height="26" rx="5"/><text class="lbl" x="476" y="324">Bunk bed, built</text></g>
+          <g class="hs" data-k="pergola" tabindex="0" role="button" aria-label="Pergola, shed or screens"><circle class="ring" cx="114" cy="372" r="18" stroke="#56733A"/><circle class="dot" cx="114" cy="372" r="13" fill="#56733A"/><rect class="lblbg" x="64" y="282" width="100" height="26" rx="5"/><text class="lbl" x="74" y="300">New pergola</text></g>
+        </svg>
+        <div class="spots" role="group" aria-label="Problem spots">
+          <button type="button" data-k="ceiling" aria-pressed="true"><i style="background:var(--water)"></i>Ceiling stain</button>
+          <button type="button" data-k="sunroom" aria-pressed="false"><i style="background:var(--water)"></i>Mirpeset leak</button>
+          <button type="button" data-k="mould" aria-pressed="false"><i style="background:var(--damp)"></i>Shower mould</button>
+          <button type="button" data-k="cupboard" aria-pressed="false"><i style="background:var(--repair)"></i>Swollen cupboard</button>
+          <button type="button" data-k="bed" aria-pressed="false"><i style="background:var(--wood)"></i>Beds &amp; shelves</button>
+          <button type="button" data-k="pergola" aria-pressed="false"><i style="background:var(--out)"></i>Pergola &amp; outdoor</button>
+        </div>
       </div>
-      <article class="answer" id="answer" aria-live="polite">
-        <figure><img id="a-img" src="roof.jpg" alt="A ledge Joe sealed against leaks" width="1024" height="986"><figcaption id="a-cap">A ledge Joe sealed. "Prettier than the liquid rubber, and pretty good too!"</figcaption></figure>
-        <div class="txt">
-          <h3 id="a-h">Joe traces the water back to where it gets in.</h3>
-          <p id="a-p">A ceiling stain is only the symptom. Joe checks the roof, window, shower or mirpeset, finds where the water actually comes in, and seals it there.</p>
-          <p class="note" id="a-n">If the job needs leak-detection equipment, he'll tell you, and bring in a certified pro.</p>
-          <a class="btn primary" id="a-btn" href="#request">Ask Joe to look at it</a>
+      <article class="panel rv" id="panel" aria-live="polite">
+        <figure><img id="p-img" src="roof.jpg" alt="A ledge Joe sealed against leaks" width="1024" height="986"><span class="trade-tag" id="p-tag">Leaks</span></figure>
+        <div class="pbody">
+          <p class="sym" id="p-sym">What you see</p>
+          <h3 id="p-h">A stain on the ceiling after rain</h3>
+          <p class="cause-line" id="p-cause"><b>Joe looks at:</b><span>the roof above it, the window frames and the mirpeset. He finds where the water actually gets in, and seals it there.</span></p>
+          <p class="note" id="p-note">"He successfully located the cause of the problem and solved it." D. Baskin</p>
+          <a class="btn amber" id="p-btn" href="#request">Ask Joe about this</a>
         </div>
       </article>
     </div>
@@ -115,7 +186,7 @@
 <section class="blk how" id="how" aria-labelledby="h-how">
   <div class="wrap">
     <div class="head rv">
-      <p class="kicker">How Joe works</p>
+      <p class="kicker"><span class="coat" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>How Joe works</p>
       <h2 id="h-how">No guessing. No upselling. No surprises.</h2>
     </div>
     <ol class="steps">
@@ -127,20 +198,21 @@
   </div>
 </section>
 
-<section class="blk" id="work" aria-labelledby="h-work">
+<section class="blk" id="trades" aria-labelledby="h-trades">
   <div class="wrap">
     <div class="head split rv">
       <div>
-        <p class="kicker">His work</p>
-        <h2 id="h-work">Water first. Then everything else.</h2>
+        <p class="kicker"><span class="coat" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>One handyman. All trades.</p>
+        <h2 id="h-trades">A coat of many colours.</h2>
       </div>
-      <p class="intro">Every photo here is a job Joe did himself.</p>
+      <p class="intro">Every photo is a job Joe did himself.</p>
     </div>
-    <div class="svc">
-      <article class="rv card lead"><figure><img src="roof.jpg" alt="A ledge Joe sealed with white waterproofing" width="1024" height="986" loading="lazy"><figcaption>A ledge Joe sealed</figcaption></figure><div class="t"><span class="tag">Most of Joe's reviews</span><h3>Leaks &amp; water</h3><p>Roofs, showers, windows, mirpesets. Finding the source, sealing it, and cost-effective leak and mould prevention.</p></div></article>
-      <article class="rv card"><figure><img src="cupboard.jpg" alt="Joe resurfacing a water-damaged cupboard" width="640" height="716" loading="lazy"><figcaption>Resurfacing a water-damaged cupboard</figcaption></figure><div class="t"><h3>Repairs &amp; finishing</h3><p>Plastering, tiling, painting, screen doors, fixtures and mechanical systems.</p></div></article>
-      <article class="rv card"><figure><img src="bed.jpg" alt="A wooden bunk bed Joe built" width="1024" height="879" loading="lazy"><figcaption>A bunk bed Joe built</figcaption></figure><div class="t"><h3>Carpentry</h3><p>Beds, shelves, chair carts, IKEA assembly and vinyl resurfacing of cabinetry.</p></div></article>
-      <article class="rv card"><figure><img src="shed.jpg" alt="A pergola over a mirpeset that Joe built" width="1024" height="872" loading="lazy"><figcaption>A pergola Joe built</figcaption></figure><div class="t"><h3>Pergolas &amp; outdoor</h3><p>Sheds, pergolas, window screens and covers.</p></div></article>
+    <div class="tr-grid">
+      <article class="tr rv" style="--c:var(--water)"><span class="top"></span><figure><img src="roof.jpg" alt="A ledge Joe sealed with white waterproofing" width="1024" height="986" loading="lazy"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2.7l5.7 5.6a8 8 0 1 1-11.3 0z"/></svg></span></figure><div class="t"><span class="flag">Most of Joe's reviews</span><h3>Leaks</h3><p>Roofs, windows, mirpesets and showers. Finds where the water gets in, and seals it there.</p><p class="cap">"Prettier than the liquid rubber, and pretty good too!"</p></div></article>
+      <article class="tr rv" style="--c:var(--damp)"><span class="top"></span><figure><img src="foundation.jpg" alt="Liquid rubber waterproofing on a house foundation" width="1024" height="1024" loading="lazy"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 14a8 8 0 0 0 16 0"/><path d="M8 10h.01M12 7h.01M16 10h.01"/></svg></span></figure><div class="t"><h3>Damp &amp; mould</h3><p>Cost-effective leak and mould prevention. Stops what feeds the mould, not just the stain.</p><p class="cap">"Kept the water out 4 years, and counting."</p></div></article>
+      <article class="tr rv" style="--c:var(--repair)"><span class="top"></span><figure><img src="cupboard.jpg" alt="Joe resurfacing a water-damaged cupboard" width="640" height="716" loading="lazy"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span></figure><div class="t"><h3>Repairs</h3><p>Plastering, tiling, painting, screen doors, fixtures and mechanical systems.</p><p class="cap">Resurfacing a water-damaged cupboard.</p></div></article>
+      <article class="tr rv" style="--c:var(--wood)"><span class="top"></span><figure><img src="bed.jpg" alt="A wooden bunk bed Joe built" width="1024" height="879" loading="lazy"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M6 6v12M18 6v12"/></svg></span></figure><div class="t"><h3>Carpentry</h3><p>Beds, shelves, chair carts, IKEA assembly and vinyl resurfacing of cabinetry.</p><p class="cap">"Joe built this."</p></div></article>
+      <article class="tr rv" style="--c:var(--out)"><span class="top"></span><figure><img src="shed.jpg" alt="A pergola over a mirpeset that Joe built" width="1024" height="872" loading="lazy"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span></figure><div class="t"><h3>Outdoor</h3><p>Sheds, pergolas, animal-resistant window screens and covers.</p><p class="cap">"Joe built this too."</p></div></article>
     </div>
   </div>
 </section>
@@ -149,15 +221,15 @@
   <div class="wrap">
     <div class="head split rv">
       <div>
-        <p class="kicker">Watch Joe work</p>
+        <p class="kicker"><span class="coat" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>Watch Joe work</p>
         <h2 id="h-reels">Short videos from real jobs.</h2>
       </div>
       <a class="btn ghost" href="https://www.instagram.com/joeofalltradesil/" target="_blank" rel="noopener">Follow @joeofalltradesil</a>
     </div>
     <div class="reel-row">
-      <a class="rv reel" href="https://www.instagram.com/reel/DUBVAiHDMiJ/" target="_blank" rel="noopener"><span class="frame"><img src="reel-cupboard.jpg" alt="Joe resurfacing a water-damaged cupboard, video still" width="516" height="930" loading="lazy"><span class="play" aria-hidden="true"></span></span><span class="cap">Resurfacing a water-damaged cupboard</span></a>
-      <a class="rv reel" href="https://www.instagram.com/reel/DT1Dv62jLjJ/" target="_blank" rel="noopener"><span class="frame"><img src="reel-education.jpg" alt="Joe explaining a home-maintenance tip, video still" width="516" height="930" loading="lazy"><span class="play" aria-hidden="true"></span></span><span class="cap">Homeowner education</span></a>
-      <a class="rv reel" href="https://www.instagram.com/reel/DTuX-lPDLRz/" target="_blank" rel="noopener"><span class="frame"><img src="reel-screen.jpg" alt="Joe installing an animal-resistant window screen, video still" width="516" height="930" loading="lazy"><span class="play" aria-hidden="true"></span></span><span class="cap">Installing an animal-resistant screen</span></a>
+      <a class="rv reel" href="https://www.instagram.com/reel/DUBVAiHDMiJ/" target="_blank" rel="noopener"><span class="frame"><img src="reel-cupboard.jpg" alt="Video: Joe resurfacing a water-damaged cupboard" width="480" height="852" loading="lazy"><span class="play" aria-hidden="true"></span></span><span class="cap"><i style="background:var(--repair)"></i>Resurfacing a water-damaged cupboard</span></a>
+      <a class="rv reel" href="https://www.instagram.com/reel/DT1Dv62jLjJ/" target="_blank" rel="noopener"><span class="frame"><img src="reel-education.jpg" alt="Video: Joe's homeowner education" width="480" height="852" loading="lazy"><span class="play" aria-hidden="true"></span></span><span class="cap"><i style="background:var(--damp)"></i>Homeowner education</span></a>
+      <a class="rv reel" href="https://www.instagram.com/reel/DTuX-lPDLRz/" target="_blank" rel="noopener"><span class="frame"><img src="reel-screen.jpg" alt="Video: Joe installing an animal-resistant screen" width="480" height="852" loading="lazy"><span class="play" aria-hidden="true"></span></span><span class="cap"><i style="background:var(--out)"></i>Installing an animal-resistant screen</span></a>
     </div>
   </div>
 </section>
@@ -165,30 +237,59 @@
 <section class="blk cases" id="cases" aria-labelledby="h-cases">
   <div class="wrap">
     <div class="head rv">
-      <p class="kicker">Case files</p>
+      <p class="kicker"><span class="coat" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>Case files</p>
       <h2 id="h-cases">Every review is a problem someone else couldn't solve.</h2>
     </div>
     <div class="case-grid">
-      <article class="rv case big"><p class="case-no">Case: roof leak</p><h3>Creative Solutions</h3><blockquote>"He really took the time to analyze the problem, doing investigative work in the apartment and on the roof. He successfully located the cause of the problem and solved it, using sealants to stop the leak at its source."</blockquote><p class="who">D. Baskin <span class="solved">Solved</span></p></article>
-      <article class="rv case big"><p class="case-no">Case: sunroom leak</p><h3>Rain on my Mirpeset</h3><blockquote>"I was pleasantly surprised that he showed up on the minute he promised (and he came back twice more, also exactly on time). I would highly recommend as not only a handyman, but a kind and pleasant person to work with."</blockquote><p class="who">R. Michelson <span class="solved">Solved</span></p></article>
-      <article class="rv case"><p class="case-no">Case: mould</p><h3>The Case of a Moldy Shower</h3><blockquote>"Joseph got to the root cause of the problem rather than a quick cosmetic fix. He is friendly, helpful and very reasonably priced."</blockquote><p class="who">Y. Franklin <span class="solved">Solved</span></p></article>
-      <article class="rv case"><p class="case-no">Case: shower + window</p><h3>Dogged Determination</h3><blockquote>"He was persistent in finding the actual source of the problem and didn't give up until it was properly fixed."</blockquote><p class="who">L. Adler <span class="solved">Solved</span></p></article>
-      <article class="rv case"><p class="case-no">Case: carpentry, tiling</p><h3>All Around Joe</h3><blockquote>"Joseph talks through projects very clearly, explaining what the options are and their cost, without pushing the customer to select the most expensive."</blockquote><p class="who">D. Harris <span class="solved">Coming back for more</span></p></article>
+      <article class="rv case big" style="--c:var(--water)"><p class="case-no">Roof leak <span class="stamp">Solved</span></p><h3>Creative Solutions</h3><blockquote>"He really took the time to analyze the problem, doing investigative work in the apartment and on the roof. He successfully located the cause of the problem and solved it, using sealants to stop the leak at its source."</blockquote><p class="who">D. Baskin</p></article>
+      <article class="rv case big" style="--c:var(--water)"><p class="case-no">Sunroom leak <span class="stamp">Solved</span></p><h3>Rain on my Mirpeset</h3><blockquote>"I was pleasantly surprised that he showed up on the minute he promised (and he came back twice more, also exactly on time). I would highly recommend as not only a handyman, but a kind and pleasant person to work with."</blockquote><p class="who">R. Michelson</p></article>
+      <article class="rv case" style="--c:var(--damp)"><p class="case-no">Mould <span class="stamp">Solved</span></p><h3>The Case of a Moldy Shower</h3><blockquote>"Joseph got to the root cause of the problem rather than a quick cosmetic fix. He is friendly, helpful and very reasonably priced."</blockquote><p class="who">Y. Franklin</p></article>
+      <article class="rv case" style="--c:var(--water)"><p class="case-no">Shower + window <span class="stamp">Solved</span></p><h3>Dogged Determination</h3><blockquote>"He was persistent in finding the actual source of the problem and didn't give up until it was properly fixed."</blockquote><p class="who">L. Adler</p></article>
+      <article class="rv case" style="--c:var(--wood)"><p class="case-no">Carpentry, tiling <span class="stamp">Coming back</span></p><h3>All Around Joe</h3><blockquote>"Joseph talks through projects very clearly, explaining what the options are and their cost, without pushing the customer to select the most expensive."</blockquote><p class="who">D. Harris</p></article>
     </div>
     <p class="more">More reviews on <a href="https://modiinapp.com/en/page/8122" target="_blank" rel="noopener">ModiinApp</a>.</p>
   </div>
 </section>
 
+<section class="blk" id="rates" aria-labelledby="h-rates">
+  <div class="wrap rates">
+    <div class="rv">
+      <p class="kicker"><span class="coat" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>Rates</p>
+      <h2 id="h-rates" style="font-size:clamp(2.6rem,4.6vw,3.8rem);font-weight:800;margin-top:12px">Simple, and written down.</h2>
+      <div class="rate-list">
+        <div><b style="color:var(--amber-d)">0 NIS</b><span>to check out a problem</span></div>
+        <div><b>250 NIS</b><span>per hour, plus VAT</span></div>
+        <div><b>30 min</b><span>minimum if work is done, then 15-minute blocks</span></div>
+        <div><b>At cost</b><span>for supplies, plus a 50 NIS shopping fee</span></div>
+      </div>
+    </div>
+    <div class="calc rv" aria-labelledby="h-calc">
+      <h3 id="h-calc">What would it cost?</h3>
+      <p class="sub">A quick estimate from Joe's published rates. Joe confirms the real time after he's looked.</p>
+      <label class="rng" for="hrs">Time on the job <output id="hrs-out" for="hrs">1 hour</output></label>
+      <input id="hrs" type="range" min="0.5" max="8" step="0.25" value="1">
+      <div class="ticks" aria-hidden="true"><span>30 min</span><span>4 h</span><span>8 h</span></div>
+      <label class="tg"><input id="shop" type="checkbox">Joe buys the supplies (50 NIS shopping fee, supplies at cost)</label>
+      <div class="sum" aria-live="polite">
+        <span>Labour</span><span id="c-lab">250 NIS</span>
+        <span>Shopping fee</span><span id="c-shop">0 NIS</span>
+        <span>VAT (18%)</span><span id="c-vat">45 NIS</span>
+        <span><b>Estimated total</b></span><span class="tot" id="c-tot">295 NIS</span>
+      </div>
+      <p class="fine">Supplies are extra, at cost. Checking out the problem first costs 0 NIS.</p>
+    </div>
+  </div>
+</section>
+
 <section class="blk request" id="request" aria-labelledby="h-req">
   <div class="wrap req-grid">
-    <div class="req-side">
-      <p class="kicker">Request a visit</p>
+    <div class="req-side rv">
+      <p class="kicker"><span class="coat" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>Request a visit</p>
       <h2 id="h-req">Tell Joe what's wrong. He'll get back to you.</h2>
-      <p class="intro">Three quick questions. Then send it to Joe on WhatsApp with a photo, or pick a time on his calendar.</p>
       <ul class="req-points">
-        <li><b>0 NIS</b> to check out a problem</li>
-        <li><b>English</b> from first message to final fix</li>
-        <li><b>Every day</b> except Shabbat and Chagim</li>
+        <li><span class="ico amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>0 NIS to check out a problem</li>
+        <li><span class="ico damp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>English from first message to final fix</li>
+        <li><span class="ico water"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>Every day except Shabbat and Chagim</li>
       </ul>
       <div class="next">
         <p class="next-h">What happens next</p>
@@ -200,20 +301,20 @@
       </div>
       <p class="or">Prefer to talk? <a href="tel:+972587478830">058-747-8830</a></p>
     </div>
-    <form class="req" id="req" novalidate>
-      <ol class="req-prog" aria-hidden="true"><li class="on">Problem</li><li>Place</li><li>You</li></ol>
+    <form class="req rv" id="req" novalidate>
+      <ol class="req-prog" aria-hidden="true"><li class="on">1 · Problem</li><li>2 · Place</li><li>3 · You</li></ol>
       <fieldset class="st" data-step="1">
         <legend>What needs fixing?</legend>
         <div class="opts" id="opt-problem">
-          <label><input type="radio" name="problem" value="A stain or drip on the ceiling" checked><span>A stain or drip on the ceiling</span></label>
-          <label><input type="radio" name="problem" value="Mould in the shower or on a wall"><span>Mould in the shower or on a wall</span></label>
-          <label><input type="radio" name="problem" value="Something broken or worn"><span>Something broken or worn</span></label>
-          <label><input type="radio" name="problem" value="Shelves, beds or IKEA"><span>Shelves, beds or IKEA</span></label>
-          <label><input type="radio" name="problem" value="Pergola, shed or screens"><span>Pergola, shed or screens</span></label>
-          <label><input type="radio" name="problem" value="Not sure what it is"><span>Not sure what it is</span></label>
+          <label><input type="radio" name="problem" value="A leak or a stain after rain" data-t="water" checked><span><i style="background:var(--water)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 2.7l5.7 5.6a8 8 0 1 1-11.3 0z"/></svg></i>A leak or a stain after rain</span></label>
+          <label><input type="radio" name="problem" value="Damp or mould" data-t="damp"><span><i style="background:var(--damp)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 14a8 8 0 0 0 16 0"/><path d="M8 10h.01M12 7h.01M16 10h.01"/></svg></i>Damp or mould</span></label>
+          <label><input type="radio" name="problem" value="Something broken or worn" data-t="repair"><span><i style="background:var(--repair)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></i>Something broken or worn</span></label>
+          <label><input type="radio" name="problem" value="Shelves, beds or IKEA" data-t="wood"><span><i style="background:var(--wood)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M6 6v12M18 6v12"/></svg></i>Shelves, beds or IKEA</span></label>
+          <label><input type="radio" name="problem" value="Pergola, shed or screens" data-t="out"><span><i style="background:var(--out)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></i>Pergola, shed or screens</span></label>
+          <label><input type="radio" name="problem" value="Not sure what it is" data-t="amber"><span><i style="background:var(--slate)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></i>Not sure what it is</span></label>
         </div>
         <label class="field">A few words about it <span class="opt">(optional)</span><textarea id="f-note" name="note" rows="2" placeholder="e.g. brown stain on the bedroom ceiling, worse after rain"></textarea></label>
-        <div class="nav-row"><span></span><button class="btn primary" type="button" data-next>Next</button></div>
+        <div class="nav-row"><span></span><button class="btn dark" type="button" data-next>Next</button></div>
       </fieldset>
       <fieldset class="st" data-step="2" hidden>
         <legend>Where, and how soon?</legend>
@@ -231,95 +332,98 @@
           <label><input type="radio" name="who" value="Property manager"><span>Property manager</span></label>
         </div>
         <p class="err" id="e-area" hidden>Add your neighbourhood or street so Joe knows where to come.</p>
-        <div class="nav-row"><button class="btn ghost" type="button" data-back>Back</button><button class="btn primary" type="button" data-next>Next</button></div>
+        <div class="nav-row"><button class="btn ghost" type="button" data-back>Back</button><button class="btn dark" type="button" data-next>Next</button></div>
       </fieldset>
       <fieldset class="st" data-step="3" hidden>
         <legend>Who should Joe ask for?</legend>
         <label class="field">Your name<input id="f-name" name="name" type="text" autocomplete="name" placeholder="First name is fine"></label>
         <p class="err" id="e-name" hidden>Add your name so Joe knows who's writing.</p>
-        <div class="preview" aria-live="polite"><p class="pv-label">Your message to Joe</p><p id="pv"></p></div>
+        <div class="preview" aria-live="polite"><p id="pv"></p></div>
         <div class="send-row">
-          <a class="btn wa" id="send-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.4A9.9 9.9 0 1 0 12.04 2zm4.5 12c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>Send on WhatsApp</a>
+          <a class="btn wa lg" id="send-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.4A9.9 9.9 0 1 0 12.04 2zm4.5 12c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>Send to Joe on WhatsApp</a>
           <a class="btn ghost" href="https://calendly.com/joseph-jcox/joe-of-all-trades" target="_blank" rel="noopener">Pick a time instead</a>
         </div>
-        <p class="tip">Tip: add a photo in WhatsApp. It helps Joe tell you if it's worth a visit.</p>
+        <p class="done" id="done">WhatsApp should be open now. Add a photo of the problem before you hit send.</p>
         <div class="nav-row"><button class="btn ghost" type="button" data-back>Back</button><span></span></div>
       </fieldset>
     </form>
   </div>
 </section>
 
-<section class="blk" id="rates" aria-labelledby="h-rates">
-  <div class="wrap rates">
-    <div class="rate-card">
-      <p class="kicker">Rates</p>
-      <h2 id="h-rates">Simple, and written down.</h2>
-      <p class="big">250 <small>NIS / hour + VAT</small></p>
-      <dl>
-        <dt>Check-out visit</dt><dd><span class="hl">0 NIS</span> to check out a problem</dd>
-        <dt>Minimum</dt><dd>30 minutes if work is done, then 15-minute blocks</dd>
-        <dt>Supplies</dt><dd>At cost, plus a 50 NIS shopping fee</dd>
-        <dt>VAT</dt><dd>Charged on all goods and services</dd>
-      </dl>
-    </div>
-    <div class="values">
-      <p class="kicker">Joe's values</p>
-      <blockquote>"More customers is better than more from each customer."</blockquote>
-      <p>If cost is the main issue, Joe finds the lower-cost fix that still does the job. If looks matter most, he goes the other way. Past customers will tell you this question comes up on every job.</p>
-      <figure class="mini"><img src="shelf.jpg" alt="A small wall shelf with a plant, built from leftover wood" width="771" height="1024" loading="lazy"><figcaption>"Joe built the little shelf with leftovers from the Harris job."</figcaption></figure>
-    </div>
-  </div>
-</section>
-
 <section class="blk managers" id="managers" aria-labelledby="h-mgr">
   <div class="wrap mgr">
-    <div>
-      <p class="kicker">For property managers</p>
+    <div class="rv">
+      <p class="kicker"><span class="coat" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>For property managers</p>
       <h2 id="h-mgr">Less wear and tear. Less back-and-forth.</h2>
       <p class="intro">Tenants report issues early in Joe's portal, with a photo. You decide what happens next, Joe fixes it, and everyone sees the status. Tenants earn Joe's Dough for routine upkeep and for reporting problems while they're still cheap.</p>
-      <div class="ctas"><a class="btn light" href="https://joeofalltrades.co.il/property-managers" target="_blank" rel="noopener">How it works</a><a class="btn outline-light" href="https://joeofalltrades.co.il/portal" target="_blank" rel="noopener">Open the client portal</a></div>
+      <div class="ctas"><a class="btn amber" href="https://joeofalltrades.co.il/property-managers" target="_blank" rel="noopener">How it works</a><a class="btn ghost-light" href="https://joeofalltrades.co.il/portal" target="_blank" rel="noopener">Open the client portal</a></div>
     </div>
-    <ol class="flow" aria-label="From tenant report to finished repair">
-      <li><b>Tenant reports</b>In the portal, with a photo if they like</li>
-      <li><b>You decide</b>Review it and approve the next step</li>
-      <li><b>Joe resolves it</b>Everyone can see the status</li>
-      <li><b>Tenant earns Dough</b>You keep a tidy history of every job</li>
+    <ol class="flow rv" aria-label="From tenant report to finished repair">
+      <li style="--c:var(--water)"><b>Tenant reports</b>In the portal, with a photo if they like</li>
+      <li style="--c:var(--damp)"><b>You decide</b>Review it and approve the next step</li>
+      <li style="--c:var(--repair)"><b>Joe resolves it</b>Everyone can see the status</li>
+      <li style="--c:var(--amber)"><b>Tenant earns Dough</b>You keep a tidy history of every job</li>
     </ol>
   </div>
 </section>
 
 <section class="blk dough" id="dough" aria-labelledby="h-dough">
   <div class="wrap dough-grid">
-    <div>
-      <p class="kicker">A gift that gets used</p>
-      <h2 id="h-dough">Give Joe's Dough</h2>
-      <p>Credit toward Joe's work. A great housewarming, new baby or wedding gift. The code arrives by email in minutes, with a WhatsApp image to pass on.</p>
-      <a class="btn primary" href="https://joeofalltrades.co.il/gift" target="_blank" rel="noopener">Give Joe's Dough</a>
+    <div class="rv">
+      <p class="kicker"><span class="coat" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>A gift that gets used</p>
+      <h2 id="h-dough">Give Joe's Dough.</h2>
+      <p>Credit toward Joe's work. A great housewarming, new baby or wedding gift. The code arrives by email in minutes, with a WhatsApp image to pass on. Every gift gets a 10% bonus.</p>
     </div>
-    <div class="tiers">
-      <a class="tier" href="https://joeofalltrades.co.il/gift?pack=50" target="_blank" rel="noopener"><span>Give</span><b>50</b><i>They get 55 Dough</i><em>₪59</em></a>
-      <a class="tier" href="https://joeofalltrades.co.il/gift?pack=100" target="_blank" rel="noopener"><span>Give</span><b>100</b><i>They get 110 Dough</i><em>₪118</em></a>
-      <a class="tier" href="https://joeofalltrades.co.il/gift?pack=200" target="_blank" rel="noopener"><span>Give</span><b>200</b><i>They get 220 Dough</i><em>₪236</em></a>
-      <a class="tier" href="https://joeofalltrades.co.il/gift?pack=500" target="_blank" rel="noopener"><span>Give</span><b>500</b><i>They get 550 Dough</i><em>₪590</em></a>
-      <p class="tier-note">10% bonus on every gift.</p>
+    <div class="gift rv">
+      <div class="amts" role="group" aria-label="Gift amount">
+        <button type="button" data-a="50" data-p="59" aria-pressed="false">50<small>Dough</small></button>
+        <button type="button" data-a="100" data-p="118" aria-pressed="true">100<small>Dough</small></button>
+        <button type="button" data-a="200" data-p="236" aria-pressed="false">200<small>Dough</small></button>
+        <button type="button" data-a="500" data-p="590" aria-pressed="false">500<small>Dough</small></button>
+      </div>
+      <div class="card-dough" aria-live="polite">
+        <img src="logo-hat.svg" alt="" width="46" height="37">
+        <div><span class="hand" style="font-size:1.05rem">Joe's Dough gift card</span><p class="gets"><span id="g-gets">110</span><small>Dough to spend</small></p></div>
+        <div class="coat" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="pay"><span>You pay <b id="g-pay">₪118</b> · they get <b id="g-bonus">10</b> Dough extra</span><a class="btn amber" id="g-btn" href="https://joeofalltrades.co.il/gift?pack=100" target="_blank" rel="noopener">Give this gift</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk meet" aria-labelledby="h-meet">
+  <div class="wrap meet-grid">
+    <figure class="rv"><img src="joe-face.jpg" alt="Joseph Cox, Joe of All Trades" width="480" height="552" loading="lazy"><span class="coat" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></figure>
+    <div class="rv">
+      <p class="kicker"><span class="coat" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>Meet Joe</p>
+      <h2 id="h-meet" style="font-size:clamp(2.6rem,5vw,4.2rem);font-weight:800;margin-top:12px">Joseph Cox. Your neighbour with the toolbox.</h2>
+      <blockquote>"More customers is better than more from each customer."</blockquote>
+      <div class="facts">
+        <div><span class="ico water"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span><span><b>Lives in Modi'in</b><br>Works across Modi'in-Maccabim-Re'ut</span></div>
+        <div><span class="ico damp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span><b>Native English</b><br>No lost-in-translation</span></div>
+        <div><span class="ico repair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Thinks before he bills</b><br>Cheaper fix if cost matters most</span></div>
+        <div><span class="ico wood"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></svg></span><span><b>Wrote a book</b><br>About his life, of course</span></div>
+      </div>
+      <p class="book">His book: <a href="https://www.amazon.com/Multi-Colored-Coat-autobiography-sorts/dp/1733280162" target="_blank" rel="noopener">A Multi-Colored Coat</a>. Yes, that's where the colours on this site come from.</p>
     </div>
   </div>
 </section>
 
 <section class="blk final" aria-labelledby="h-final">
   <div class="wrap">
-    <img src="logo-hat.svg" alt="" width="84" height="68">
+    <img src="logo-hat.svg" alt="" width="96" height="77">
     <h2 id="h-final">Something not right at home?</h2>
     <p>Send Joe a photo. He'll tell you whether it needs a visit, and checking it out costs 0 NIS.</p>
-    <div class="ctas"><a class="btn primary lg" href="#request">Request a visit</a><a class="btn ghost lg" href="tel:+972587478830">Call 058-747-8830</a></div>
+    <div class="ctas"><a class="btn amber lg" href="#request">Request a visit</a><a class="btn ghost-light lg" href="tel:+972587478830">Call 058-747-8830</a></div>
   </div>
 </section>
 
 </main>
 
+<div class="coat" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <footer class="ft">
   <div class="wrap">
-    <img src="logo-hat.svg" alt="Joe of All Trades" width="50" height="40">
+    <img src="logo-hat.svg" alt="Joe of All Trades" width="52" height="42">
     <p>Joe of All Trades · Joseph Cox · Modi'in-Maccabim-Re'ut<br>Every day except Shabbat and Chagim · admin@joeofalltrades.co.il</p>
     <p class="ft-links"><a href="https://www.instagram.com/joeofalltradesil/" target="_blank" rel="noopener">Instagram</a><a href="https://modiinapp.com/en/page/8122" target="_blank" rel="noopener">ModiinApp</a><a href="https://joeofalltrades.co.il/client-area" target="_blank" rel="noopener">Client area</a><a href="https://joeofalltrades.co.il/pay" target="_blank" rel="noopener">Payments</a></p>
   </div>
@@ -328,14 +432,14 @@
 <div class="legal" id="concept">
   <div class="wrap">
     <img src="3s-white.png" alt="3Shamrocks Studio" width="122" height="18">
-    <p>Concept by 3Shamrocks Studio for Joe of All Trades. Not live, and not indexed by search engines. The prices, reviews, values, captions, videos and photos are Joe's own, from joeofalltrades.co.il and his Instagram (30 November 2026). The design, brand system, structure, interaction and new copy are © 2026 3Shamrocks Studio, shared with Joe of All Trades for evaluation only, and may not be copied or used without written agreement. Questions: dave@3shamrocks.com</p>
+    <p>Concept by 3Shamrocks Studio for Joe of All Trades. Not live, and not indexed by search engines. The prices, reviews, values, captions, videos and photos are Joe's own, from joeofalltrades.co.il and his Instagram (30 November 2026). The design, brand system, illustrations, structure, interaction and new copy are © 2026 3Shamrocks Studio, shared with Joe of All Trades for evaluation only, and may not be copied or used without written agreement. Questions: dave@3shamrocks.com</p>
   </div>
 </div>
 
 <nav class="bar" aria-label="Contact Joe">
   <a class="btn wa" href="https://wa.me/972587478830?text=Hi%20Joe%2C%20I%20found%20you%20on%20your%20website." target="_blank" rel="noopener">WhatsApp</a>
   <a class="btn dark" href="tel:+972587478830">Call</a>
-  <a class="btn primary" href="#request">Request</a>
+  <a class="btn amber" href="#request">Request</a>
 </nav>
 
 <script src="joe.js"></script>
