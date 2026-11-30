@@ -4,152 +4,191 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Listd · לקוח שואל את ה-AI. אתם ברשימה?</title>
-<meta name="description" content="כשלקוח מבקש מ-ChatGPT או מ-Gemini המלצה, הוא מקבל רשימה קצרה. בדיקה חינם: האם העסק שלכם ברשימה, מה ה-AI יודע עליכם, ואיפה הוא טועה.">
+<meta name="description" content="כשלקוח מבקש מ-ChatGPT או מ-Gemini המלצה, ה-AI עומד בכניסה עם רשימה קצרה. בדיקה חינם: האם העסק שלכם ברשימה, מה ה-AI יודע עליכם, ואיפה הוא טועה.">
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://otkvebgrdiayjnqrytrn.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#0E1A2B">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D3FD8'/%3E%3Crect x='7' y='8' width='13' height='3' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='7' y='14.5' width='13' height='3' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Cpath d='M8 23.5l3 3 6-6.5' stroke='%23FFD23F' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#8E0F33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='3' fill='none' stroke='%235B2BD9' stroke-width='3'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-size='17' fill='%235B2BD9'%3EL%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=Amatic+SC:wght@700&family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
+/* Listd brand world: the AI is the doorman, the answer is the guest list.
+   velvet = the rope, brass = the posts, uv = the door stamp ink, ink = marker on the clipboard. */
 :root{
-  --ink:#0E1A2B; --ink-2:#2E3A4D; --muted:#566273; --paper:#FFFFFF; --wash:#F2F4F7; --line:#D6DCE4;
-  --brand:#1D3FD8; --brand-dark:#142C9E; --brand-tint:#E8ECFC;
-  --mark:#FFD23F; --mark-tint:#FFF6D6; --miss:#B42318; --miss-tint:#FCECEA;
-  --r:10px; --gutter:16px;
-  color-scheme:light;
+  --ink:#16131C; --ink-2:#3C3646; --muted:#6B6478; --paper:#FFFFFF; --rule:#DCE3EE; --line:#E6E2EC;
+  --velvet:#8E0F33; --velvet-2:#B3173F; --velvet-tint:#FBEAEF;
+  --brass:#A77A22; --brass-2:#D4A743; --brass-tint:#FBF3E1;
+  --uv:#5B2BD9; --uv-tint:#EFE9FD;
+  --gutter:16px; color-scheme:light;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Hebrew",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.6}
-a{color:var(--brand)}
-a:hover{color:var(--brand-dark)}
-:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:4px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 var(--gutter)}
-.narrow{max-width:720px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.6}
+a{color:var(--velvet)}
+a:hover{color:var(--velvet-2)}
+:focus-visible{outline:3px solid var(--uv);outline-offset:2px;border-radius:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 var(--gutter)}
+.narrow{max-width:700px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;top:-60px;right:16px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:6px;z-index:10}
+.skip{position:absolute;top:-60px;right:16px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:4px;z-index:10}
 .skip:focus{top:12px}
+[hidden]{display:none!important}
+
+/* stamp: the logo and every verdict use the same rubber-stamp construction */
+.stamp{display:inline-block;font-family:"Karantina",sans-serif;font-weight:700;line-height:.9;color:var(--uv);border:3px solid currentColor;border-radius:4px;padding:.12em .28em .02em;letter-spacing:.04em;transform:rotate(-4deg);filter:url(#ink)}
 
 /* header */
-.top{border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
-.mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:20px;letter-spacing:-.01em}
-.mark svg{flex:none}
-.top small{color:var(--muted);font-size:14px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:12px}
+.mark{text-decoration:none;font-size:34px}
+.mark .stamp{font-size:34px}
+.top .door{font-size:15px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.top .door i{width:9px;height:9px;border-radius:50%;background:var(--velvet);display:inline-block}
 
 /* hero */
-.hero{padding:56px 0 40px}
-.hero .wrap{display:grid;gap:40px;align-items:center}
-@media(min-width:900px){.hero .wrap{grid-template-columns:1.1fr .9fr}}
-h1{font-size:clamp(34px,6vw,56px);line-height:1.12;margin:0 0 18px;font-weight:700;letter-spacing:-.02em}
-.lede{font-size:19px;color:var(--ink-2);margin:0 0 28px;max-width:34em}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:8px;border:0;background:var(--brand);color:#fff;font:inherit;font-weight:600;font-size:17px;text-decoration:none;cursor:pointer}
-.btn:hover{background:var(--brand-dark);color:#fff}
-.btn[disabled],.btn[aria-disabled="true"]{background:#9AA3B2;cursor:not-allowed}
-.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
-.btn.ghost:hover{background:var(--brand-tint);color:var(--brand-dark)}
-.under{display:block;margin-top:12px;color:var(--muted);font-size:15px}
+.hero{position:relative;padding:28px 0 0;overflow:hidden}
+.hero .wrap>div:first-child{padding-bottom:8px}
+.hero .wrap{display:grid;gap:36px;align-items:end}
+@media(min-width:900px){.hero .wrap{grid-template-columns:1.05fr .95fr}}
+.kicker{font-size:20px;font-weight:700;color:var(--ink-2);margin:0 0 4px}
+h1{font-family:"Karantina",sans-serif;font-weight:700;font-size:clamp(84px,17vw,168px);line-height:.82;margin:0 0 22px;color:var(--ink);letter-spacing:-.005em}
+h1 .q{color:var(--velvet)}
+.lede{font-size:20px;color:var(--ink-2);margin:0 0 26px;max-width:30em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;border:0;background:var(--velvet);color:#fff;font:inherit;font-weight:800;font-size:18px;text-decoration:none;cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.btn:hover{background:var(--velvet-2);color:#fff}
+.btn[disabled],.btn[aria-disabled="true"]{background:#B9B3C2;box-shadow:none;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);box-shadow:none}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.under{display:block;margin-top:12px;color:var(--muted);font-size:16px}
 
-/* the shortlist visual */
-.list{background:var(--wash);border:1px solid var(--line);border-radius:14px;padding:20px}
-.ask{display:flex;gap:10px;align-items:flex-start;margin-bottom:16px}
-.ask .who{flex:none;height:30px;padding:0 10px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center}
-.ask p{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:500}
-.rows{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:r}
-.rows li{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-height:48px}
-.rows li::before{counter-increment:r;content:counter(r);flex:none;width:24px;height:24px;border-radius:50%;background:var(--wash);color:var(--muted);font-size:13px;font-weight:600;display:grid;place-items:center}
-.bar{height:10px;border-radius:5px;background:#C9D0DB}
-.rows li.slot{border:1.5px dashed var(--brand);background:var(--brand-tint);color:var(--brand-dark);font-weight:600}
-.rows li.slot::before{background:var(--brand);color:#fff}
+/* clipboard */
+.board{position:relative;margin:0 auto 40px;max-width:430px;width:100%;background:#7B5A3A;border-radius:14px;padding:30px 16px 16px;box-shadow:0 18px 30px -18px rgba(40,20,30,.55)}
+.board .clip{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:130px;height:42px;border-radius:8px 8px 14px 14px;background:linear-gradient(#E6E8EC,#A9AFB9);box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+.board .clip:after{content:"";position:absolute;left:50%;top:9px;transform:translateX(-50%);width:44px;height:12px;border-radius:6px;background:#7E8592}
+.sheet{position:relative;background:#fff;border-radius:3px;padding:20px 22px 22px;background-image:repeating-linear-gradient(#fff 0 39px,var(--rule) 39px 40px);background-position:0 54px}
+.sheet .head{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:13px;letter-spacing:.06em;color:var(--muted);border-bottom:2px solid var(--velvet);padding-bottom:6px;margin-bottom:6px}
+.sheet .asked{font-family:"Amatic SC",cursive;font-size:27px;line-height:40px;color:var(--ink-2);margin:0}
+.hand{list-style:none;margin:0;padding:0;font-family:"Amatic SC",cursive;font-size:30px;line-height:40px;color:#1F2A6B}
+.hand li{display:flex;gap:10px;align-items:center;min-height:40px}
+.hand li .n{font-family:"Assistant",sans-serif;font-size:14px;font-weight:800;color:var(--muted);width:16px}
+.hand li .blur{display:inline-block;height:12px;border-radius:6px;background:#C8CDE0;opacity:.8}
+.hand li.you{color:var(--velvet)}
+.hand li.you .blank{flex:1;border-bottom:2px dashed var(--velvet);height:26px}
+.board .verdict{position:absolute;left:10px;bottom:52px;font-size:46px;color:var(--uv);transform:rotate(-12deg)}
+@media(prefers-reduced-motion:no-preference){.board .verdict{animation:thump .5s cubic-bezier(.2,1.6,.4,1) .9s both}}
+@keyframes thump{from{opacity:0;transform:rotate(-12deg) scale(1.9)}to{opacity:1;transform:rotate(-12deg) scale(1)}}
+
+/* velvet rope across the bottom of the hero */
+.rope{display:block;width:100%;height:90px;margin-top:-10px;position:relative}
 
 /* sections */
-section{padding:48px 0;border-top:1px solid var(--line)}
-h2{font-size:clamp(26px,4vw,34px);line-height:1.2;margin:0 0 14px;letter-spacing:-.01em}
-h3{font-size:20px;margin:0 0 6px}
+section{padding:56px 0}
+section+section{border-top:1px solid var(--line)}
+h2{font-family:"Karantina",sans-serif;font-weight:700;font-size:clamp(48px,8vw,72px);line-height:.92;margin:0 0 16px;letter-spacing:.005em}
+h3{font-size:21px;margin:0 0 6px;font-weight:800}
 p{margin:0 0 14px}
 .muted{color:var(--muted)}
-.small{font-size:15px}
+.small{font-size:16px}
 
-.checks{display:grid;gap:20px;margin-top:24px}
-@media(min-width:760px){.checks{grid-template-columns:repeat(3,1fr)}}
-.checks div{border-top:3px solid var(--ink);padding-top:14px}
-.checks div:first-child{border-top-color:var(--brand)}
+.rules{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
+@media(min-width:760px){.rules{grid-template-columns:repeat(3,1fr)}}
+.rules li{border-top:6px solid var(--brass);padding-top:14px}
+.rules li b{display:block;font-family:"Karantina",sans-serif;font-size:38px;line-height:1;font-weight:700;margin-bottom:4px}
 
-/* example */
-.case{border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.case-head{background:var(--ink);color:#fff;padding:18px 20px}
-.case-head p{margin:0;font-size:18px;font-weight:500}
-.case-head .tag{display:inline-block;background:var(--mark);color:var(--ink);font-size:13px;font-weight:700;border-radius:4px;padding:2px 8px;margin-bottom:8px}
+/* example: a torn page from the doorman's clipboard */
+.case{border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.case-head{background:var(--ink);color:#fff;padding:18px 20px;display:flex;gap:16px;align-items:center}
+.case-head p{margin:0;font-size:19px;font-weight:600}
+.case-head .stamp{color:#C9B5FF;font-size:30px;flex:none}
 .case-body{padding:20px}
 .diff{display:grid;gap:8px;margin:0 0 14px}
-@media(min-width:640px){.diff{grid-template-columns:110px 1fr 1fr;align-items:stretch}}
-.diff .f{font-weight:600;padding-top:10px}
-.claim,.truth{border-radius:8px;padding:10px 12px;font-size:16px}
-.claim{background:var(--miss-tint);border-right:3px solid var(--miss)}
-.truth{background:var(--wash);border-right:3px solid var(--ink-2)}
-.claim b,.truth b{display:block;font-size:13px;font-weight:600;color:var(--muted)}
+@media(min-width:640px){.diff{grid-template-columns:120px 1fr 1fr;align-items:stretch}}
+.diff .f{font-weight:800;padding-top:10px}
+.claim,.truth{border-radius:4px;padding:10px 12px;font-size:17px}
+.claim{background:var(--velvet-tint);border-right:4px solid var(--velvet)}
+.truth{background:var(--uv-tint);border-right:4px solid var(--uv)}
+.claim b,.truth b{display:block;font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.02em}
 
-/* form */
-form{display:grid;gap:18px;margin-top:20px}
-.field label{display:block;font-weight:600;margin-bottom:6px}
-.field .hint{display:block;color:var(--muted);font-size:14px;margin-top:4px}
-input[type=text],input[type=url]{width:100%;min-height:50px;border:1.5px solid #8C96A6;border-radius:8px;padding:10px 14px;font:inherit;color:var(--ink);background:#fff}
-input:focus{border-color:var(--brand);outline:3px solid var(--brand-tint);outline-offset:0}
-input[aria-invalid="true"]{border-color:var(--miss)}
-.err{color:var(--miss);font-size:15px;font-weight:500;margin-top:6px}
+/* form: the door */
+#check{background:var(--ink);color:#fff}
+#check h2{color:#fff}
+#check .muted{color:#BDB6C9}
+#check a{color:#E7B9C7}
+form{display:grid;gap:18px;margin-top:22px}
+.field label{display:block;font-weight:800;margin-bottom:6px}
+.field .hint{display:block;color:#BDB6C9;font-size:15px;margin-top:5px}
+input[type=text],input[type=url]{width:100%;min-height:54px;border:2px solid #4A4356;border-radius:6px;padding:10px 14px;font:inherit;color:var(--ink);background:#fff}
+input:focus{border-color:var(--brass-2);outline:3px solid rgba(212,167,67,.45);outline-offset:0}
+input[aria-invalid="true"]{border-color:#FF6B8A}
+.err{color:#FF9AB0;font-size:16px;font-weight:700;margin-top:6px}
 .two{display:grid;gap:18px}
 @media(min-width:640px){.two{grid-template-columns:1fr 1fr}}
-.notice{border-radius:10px;padding:14px 16px;background:var(--mark-tint);border:1px solid #F0D27A;font-weight:500}
-.notice.bad{background:var(--miss-tint);border-color:#F1B8B1}
+.notice{border-radius:6px;padding:14px 16px;background:var(--brass-tint);color:var(--ink);font-weight:700}
+.notice.bad{background:var(--velvet-tint);color:var(--velvet)}
+#check .btn{background:var(--brass-2);color:var(--ink)}
+#check .btn:hover{background:#E6BC5C}
+#check .btn[disabled]{background:#5C566A;color:#BDB6C9}
 
 /* loading */
-.loading{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid var(--line);border-radius:10px;margin-top:20px}
-.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--brand-tint);border-top-color:var(--brand);animation:sp 1s linear infinite;flex:none}
+.loading{display:flex;align-items:center;gap:14px;padding:18px;border:2px dashed #4A4356;border-radius:6px;margin-top:20px}
+.spin{width:24px;height:24px;border-radius:50%;border:3px solid #4A4356;border-top-color:var(--brass-2);animation:sp 1s linear infinite;flex:none}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
 
-/* results */
-.result{margin-top:28px}
-.score{display:grid;gap:20px;padding:24px;border-radius:14px;background:var(--ink);color:#fff}
-@media(min-width:700px){.score{grid-template-columns:200px 1fr;align-items:center}}
-.num{font-size:72px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
-.num small{font-size:22px;font-weight:500;opacity:.7}
-.meter{height:8px;border-radius:4px;background:rgba(255,255,255,.18);margin-top:12px;overflow:hidden}
-.meter i{display:block;height:100%;background:var(--mark)}
-.band{font-size:20px;font-weight:600;margin:0 0 8px}
+/* results: a clipboard sheet handed back at the door */
+.result{margin-top:28px;background:#fff;color:var(--ink);border-radius:6px;padding:22px;outline-offset:4px}
+.result a{color:var(--velvet)}
+.result .muted{color:var(--muted)}
+.score{display:grid;gap:18px;padding-bottom:20px;border-bottom:2px solid var(--ink)}
+@media(min-width:700px){.score{grid-template-columns:210px 1fr;align-items:center}}
+.num{font-family:"Karantina",sans-serif;font-weight:700;font-size:110px;line-height:.8;font-variant-numeric:tabular-nums}
+.num small{font-size:34px;color:var(--muted)}
+.meter{height:10px;border-radius:5px;background:var(--line);margin-top:12px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--velvet)}
+.band{font-family:"Karantina",sans-serif;font-size:44px;line-height:1;font-weight:700;margin:0 0 10px;color:var(--uv)}
 .reasons{margin:0;padding:0 20px 0 0}
 .reasons li{margin-bottom:6px}
-.test{padding:24px 0;border-bottom:1px solid var(--line)}
+.test{padding:22px 0;border-bottom:1px solid var(--line)}
 .test:last-of-type{border-bottom:0}
 .test h3{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.chip{font-size:14px;font-weight:600;border-radius:999px;padding:2px 12px;background:var(--wash);color:var(--ink-2)}
-.chip.good{background:var(--brand-tint);color:var(--brand-dark)}
-.chip.bad{background:var(--miss-tint);color:var(--miss)}
-.names-label{font-size:14px;color:var(--muted);margin:14px 0 8px;font-weight:600}
-.rows li.you{border:1.5px solid #E0B300;background:var(--mark-tint);font-weight:600}
-.rows li.you::before{background:var(--mark);color:var(--ink)}
-.rows li.out{border:1.5px dashed var(--miss);background:var(--miss-tint);color:var(--miss);font-weight:600}
-.rows li.out::before{content:"\00D7";background:var(--miss);color:#fff}
-.rows .you-tag{margin-inline-start:auto;font-size:13px;background:var(--ink);color:#fff;border-radius:4px;padding:1px 8px}
+.chip{font-size:15px;font-weight:800;border:2px solid currentColor;border-radius:4px;padding:0 10px;color:var(--ink-2);transform:rotate(-2deg)}
+.chip.good{color:var(--uv)}
+.chip.bad{color:var(--velvet)}
+.names-label{font-size:15px;color:var(--muted);margin:14px 0 6px;font-weight:800}
+.rows{list-style:none;margin:0;padding:4px 18px 8px;counter-reset:r;background-image:repeating-linear-gradient(#fff 0 39px,var(--rule) 39px 40px);border:1px solid var(--line);border-radius:3px}
+.rows li{display:flex;align-items:center;gap:12px;min-height:40px;font-family:"Amatic SC",cursive;font-size:28px;color:#1F2A6B}
+.rows li::before{counter-increment:r;content:counter(r);font-family:"Assistant",sans-serif;font-size:14px;font-weight:800;color:var(--muted);width:16px;flex:none}
+.rows li.you{color:var(--uv)}
+.rows li.out{color:var(--velvet);text-decoration:line-through;text-decoration-thickness:3px}
+.rows li.out::before{content:"\00D7";color:var(--velvet)}
+.rows .you-tag{margin-inline-start:auto;font-family:"Karantina",sans-serif;font-size:24px;font-weight:700;color:var(--uv);border:2px solid currentColor;border-radius:3px;padding:0 8px;transform:rotate(-5deg)}
 details{margin-top:12px}
-summary{cursor:pointer;color:var(--brand);font-weight:600;min-height:32px}
-.raw{white-space:pre-wrap;background:var(--wash);border-radius:8px;padding:14px;font-size:15px;margin-top:8px;max-height:420px;overflow:auto}
+summary{cursor:pointer;color:var(--velvet);font-weight:800;min-height:32px}
+.raw{white-space:pre-wrap;background:#F6F5F8;border-radius:4px;padding:14px;font-size:16px;margin-top:8px;max-height:420px;overflow:auto}
 .link-box{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
-.link-box input{flex:1 1 260px;font-size:14px;direction:ltr;text-align:left;min-height:44px}
-.link-box .btn{min-height:44px;font-size:15px;padding:0 16px}
+.link-box input{flex:1 1 260px;font-size:15px;direction:ltr;text-align:left;min-height:46px;border-color:var(--line)}
+.link-box .btn{min-height:46px;font-size:16px;padding:0 18px}
 
-/* pricing */
-.plans{display:grid;gap:18px;margin-top:24px}
-@media(min-width:760px){.plans{grid-template-columns:1fr 1fr}}
-.plan{border:1.5px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column}
-.plan.main{border-color:var(--ink)}
-.price{font-size:36px;font-weight:700;margin:6px 0 2px;font-variant-numeric:tabular-nums}
-.price small{font-size:16px;font-weight:500;color:var(--muted)}
-.plan ul{padding:0 20px 0 0;margin:14px 0 20px;flex:1}
-.plan li{margin-bottom:8px}
+/* pricing: wristbands */
+.bands{display:grid;gap:22px;margin-top:28px}
+.band-card{position:relative;border-radius:10px;padding:26px 26px 24px 40px;display:flex;flex-direction:column;color:#fff;overflow:hidden}
+.band-card:before{content:"";position:absolute;left:14px;top:18px;bottom:18px;width:10px;background-image:radial-gradient(circle,rgba(255,255,255,.55) 3px,transparent 3.5px);background-size:10px 22px}
+.band-card.pack{background:var(--velvet)}
+.band-card.watch{background:linear-gradient(115deg,#E2B957,#F3D990 45%,#D9AE4C);color:var(--ink)}
+.band-card.watch:before{background-image:radial-gradient(circle,rgba(22,19,28,.35) 3px,transparent 3.5px)}
+.band-card.watch .btn[aria-disabled="true"]{background:rgba(22,19,28,.18);color:var(--ink)}
+.band-card h3{font-family:"Karantina",sans-serif;font-size:46px;line-height:.95;font-weight:700;margin:0}
+.price{font-family:"Karantina",sans-serif;font-size:68px;line-height:1;font-weight:700;margin:8px 0 0;font-variant-numeric:tabular-nums}
+.price .cur{font-family:"Assistant",sans-serif;font-size:40px;font-weight:800}
+.price small{font-family:"Assistant",sans-serif;font-size:17px;font-weight:700;opacity:.85}
+.band-card ul{padding:0 20px 0 0;margin:14px 0 18px;flex:1}
+.band-card li{margin-bottom:8px}
+.band-card .small{opacity:.9}
+.band-card .btn{background:#fff;color:var(--ink);align-self:flex-start}
+.band-card .btn:hover{background:var(--ink);color:#fff}
+.band-card .btn[aria-disabled="true"]{background:rgba(255,255,255,.35);color:#fff}
+@media(min-width:860px){.bands{grid-template-columns:1fr 1fr}}
 
 .notes ul{padding:0 20px 0 0}
 .notes li{margin-bottom:10px}
@@ -157,19 +196,18 @@ summary{cursor:pointer;color:var(--brand);font-weight:600;min-height:32px}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
 footer a{color:var(--ink-2)}
-[hidden]{display:none!important}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.85 1.2" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+</svg>
 <a class="skip" href="#check">דלגו לבדיקה</a>
 
 <header class="top">
   <div class="wrap">
-    <a class="mark" href="./" aria-label="Listd, דף הבית">
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1D3FD8"/><rect x="7" y="8" width="13" height="3" rx="1.5" fill="#fff" opacity=".55"/><rect x="7" y="14.5" width="13" height="3" rx="1.5" fill="#fff" opacity=".55"/><path d="M8 23.5l3 3 6-6.5" stroke="#FFD23F" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span lang="en">Listd</span>
-    </a>
-    <small>בדיקה חינם, בלי הרשמה</small>
+    <a class="mark" href="./" aria-label="Listd, דף הבית"><span class="stamp" lang="en" dir="ltr">LISTD</span></a>
+    <span class="door"><i aria-hidden="true"></i>בדיקה חינם, בלי הרשמה</span>
   </div>
 </header>
 
@@ -177,46 +215,59 @@ footer a{color:var(--ink-2)}
 <div class="hero">
   <div class="wrap">
     <div>
-      <h1>לקוח שואל את ה-AI. אתם ברשימה?</h1>
-      <p class="lede">כשמישהו מבקש מ-ChatGPT או מ-Gemini המלצה על בעל מקצוע בעיר שלו, הוא מקבל רשימה קצרה של כמה שמות. מי שלא ברשימה, הלקוח פשוט לא שומע עליו.</p>
-      <a class="btn" href="#check">בדקו את העסק שלכם</a>
+      <p class="kicker">לקוח שואל את ה-AI.</p>
+      <h1>אתם<br>ברשימה<span class="q">?</span></h1>
+      <p class="lede">כשמישהו מבקש מ-ChatGPT או מ-Gemini המלצה על בעל מקצוע בעיר שלו, ה-AI עומד בכניסה עם רשימה קצרה. מי שלא עליה, נשאר בחוץ. והלקוח אפילו לא יודע שהוא קיים.</p>
+      <a class="btn" href="#check">בדקו אם אתם ברשימה</a>
       <span class="under">חינם. בערך חצי דקה. בלי אימייל.</span>
     </div>
-    <div class="list" aria-hidden="true">
-      <div class="ask"><span class="who">לקוח</span><p>מי רופאי שיניים מומלצים במודיעין?</p></div>
-      <ol class="rows">
-        <li><span class="bar" style="width:58%"></span></li>
-        <li><span class="bar" style="width:44%"></span></li>
-        <li><span class="bar" style="width:51%"></span></li>
-        <li class="slot">העסק שלכם?</li>
-      </ol>
+    <div class="board" aria-hidden="true">
+      <span class="clip"></span>
+      <div class="sheet">
+        <div class="head"><span>הרשימה של הערב</span><span>מודיעין</span></div>
+        <p class="asked">"מי רופא שיניים טוב במודיעין?"</p>
+        <ol class="hand">
+          <li><span class="n">1</span><span class="blur" style="width:62%"></span></li>
+          <li><span class="n">2</span><span class="blur" style="width:48%"></span></li>
+          <li><span class="n">3</span><span class="blur" style="width:55%"></span></li>
+          <li class="you"><span class="n">4</span>אתם?<span class="blank"></span></li>
+        </ol>
+      </div>
+      <span class="verdict stamp" lang="en" dir="ltr">LISTD?</span>
     </div>
   </div>
+  <svg class="rope" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="vel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B3173F"/><stop offset=".55" stop-color="#8E0F33"/><stop offset="1" stop-color="#5E0820"/></linearGradient>
+    <linearGradient id="brs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7F5A15"/><stop offset=".5" stop-color="#E9C46A"/><stop offset="1" stop-color="#8C6519"/></linearGradient></defs>
+    <path d="M40 30 C 330 92, 870 92, 1160 30" fill="none" stroke="url(#vel)" stroke-width="16" stroke-linecap="round"/>
+    <rect x="28" y="14" width="24" height="76" rx="5" fill="url(#brs)"/><circle cx="40" cy="14" r="14" fill="url(#brs)"/>
+    <rect x="1148" y="14" width="24" height="76" rx="5" fill="url(#brs)"/><circle cx="1160" cy="14" r="14" fill="url(#brs)"/>
+  </svg>
 </div>
 
 <section aria-labelledby="why-h">
   <div class="wrap narrow">
-    <h2 id="why-h">גם עסקים טובים נשארים מחוץ לרשימה</h2>
-    <p>ה-AI לא בוחר את מי שהכי טוב. הוא בוחר את מי שהוא מצליח לקרוא ולהבין. גם כש-ChatGPT מחפש ברשת, הוא שולף שמות מרישומים בגוגל ומביקורות. בבדיקות שלנו ראינו עסקים חזקים, עם יותר ביקורות מהמתחרים, שנשארו בחוץ.</p>
+    <h2 id="why-h">גם עסקים טובים נשארים בחוץ</h2>
+    <p>ה-AI לא מכניס את מי שהכי טוב. הוא מכניס את מי שהוא מצליח לקרוא ולהבין. גם כש-ChatGPT מחפש ברשת, הוא שולף שמות מרישומים בגוגל ומביקורות. בבדיקות שעשינו ראינו עסקים חזקים, עם יותר ביקורות מהמתחרים, שנשארו מחוץ לחבל.</p>
     <p>ויש בעיה שנייה: גם כשה-AI מכיר אתכם, הוא לפעמים טועה בפרטים. עיר אחרת, שירות אחר, טלפון ישן.</p>
-    <div class="checks">
-      <div><h3>הרשימה</h3><p class="small">שואלים את ה-AI מה שלקוח שואל: מי מומלץ בתחום שלכם בעיר שלכם. בודקים אם אתם שם, ובאיזה מקום.</p></div>
-      <div><h3>ההיכרות</h3><p class="small">שואלים מה הוא יודע על העסק שלכם, לפי השם.</p></div>
-      <div><h3>הדיוק</h3><p class="small">משווים את מה שהוא אמר לדף הבית שלכם: עיר, שירותים, טלפון ושם.</p></div>
-    </div>
+    <ul class="rules">
+      <li><b>הרשימה</b><span class="small">שואלים את ה-AI מה שלקוח שואל: מי מומלץ בתחום שלכם בעיר שלכם. בודקים אם אתם עליה, ובאיזה מקום.</span></li>
+      <li><b>ההיכרות</b><span class="small">שואלים מה הוא יודע על העסק שלכם, לפי השם.</span></li>
+      <li><b>הדיוק</b><span class="small">משווים את מה שהוא אמר לדף הבית שלכם: עיר, שירותים, טלפון ושם.</span></li>
+    </ul>
   </div>
 </section>
 
 <section aria-labelledby="case-h">
   <div class="wrap narrow">
-    <h2 id="case-h">דוגמה: זה קרה לנו</h2>
+    <h2 id="case-h">זה קרה גם לנו</h2>
     <div class="case">
       <div class="case-head">
-        <span class="tag">דוגמה</span>
+        <span class="stamp" aria-hidden="true">טעות</span>
         <p>ChatGPT טען שהסטודיו שלנו נמצא בלפיד ושהוא סטודיו לגרפיקה. מצאנו מאיפה זה הגיע ותיקנו.</p>
       </div>
       <div class="case-body">
-        <p class="small muted">כך נראית השוואה לאתר בתוצאת הבדיקה:</p>
+        <p class="small muted">כך נראית ההשוואה לאתר בתוצאת הבדיקה:</p>
         <div class="diff">
           <div class="f">עיר</div>
           <div class="claim"><b>ה-AI אמר</b>לפיד</div>
@@ -235,7 +286,7 @@ footer a{color:var(--ink-2)}
 
 <section id="check" aria-labelledby="check-h" tabindex="-1">
   <div class="wrap narrow">
-    <h2 id="check-h">בדקו את העסק שלכם</h2>
+    <h2 id="check-h">גשו לכניסה</h2>
     <p class="muted">אנחנו שואלים את Gemini של Google בדיוק את מה שלקוח היה שואל, ומראים לכם את התשובה כמו שהיא.</p>
     <p id="not-ready" class="notice" hidden>הבדיקה נפתחת בקרוב. אפשר לחזור לכאן בעוד כמה ימים.</p>
     <form id="f" novalidate>
@@ -268,7 +319,7 @@ footer a{color:var(--ink-2)}
     </form>
 
     <div id="status" role="status" aria-live="polite">
-      <div class="loading" id="loading" hidden><span class="spin" aria-hidden="true"></span><span>בודקים. זה לוקח בערך חצי דקה<span id="secs"></span>.</span></div>
+      <div class="loading" id="loading" hidden><span class="spin" aria-hidden="true"></span><span>הסלקטור בודק את הרשימה. זה לוקח בערך חצי דקה<span id="secs"></span>.</span></div>
       <p class="notice bad" id="fail" hidden></p>
       <span class="sr-only" id="done-msg"></span>
     </div>
@@ -279,32 +330,32 @@ footer a{color:var(--ink-2)}
 
 <section id="plans" aria-labelledby="plans-h">
   <div class="wrap">
-    <h2 id="plans-h">רוצים להיכנס לרשימה?</h2>
-    <p class="muted narrow">אנחנו לא יכולים להבטיח שה-AI ימליץ עליכם. אנחנו נותנים לכם את המידע הנכון, בצורה שמודלים יודעים לקרוא, ואתם מעדכנים אותו בעצמכם.</p>
-    <div class="plans">
-      <div class="plan main">
+    <h2 id="plans-h">רוצים להיכנס?</h2>
+    <p class="muted narrow">אף אחד לא יכול להבטיח שה-AI ימליץ עליכם. אנחנו נותנים לכם את המידע הנכון, בצורה שמודלים יודעים לקרוא, ואתם מעדכנים אותו בעצמכם.</p>
+    <div class="bands">
+      <div class="band-card pack">
         <h3>חבילת תיקון</h3>
-        <p class="price">490 ₪ <small>תשלום אחד</small></p>
+        <p class="price">490 <span class="cur">₪</span> <small>תשלום אחד</small></p>
         <ul>
           <li>קוד נתונים מובנים (schema.org) עם פרטי העסק, מוכן להדבקה, והוראות ל-Wix, ל-WordPress ולאתרים אחרים.</li>
           <li>טקסט "אודות" ו-5 שאלות נפוצות בעברית, כתובים כך ש-AI יבין מי אתם, מה אתם עושים ואיפה.</li>
           <li>רשימת בדיקה לשם, כתובת וטלפון ב-7 מקומות, עם קישורים.</li>
           <li>חמשת התיקונים החשובים ביותר, לפי הבדיקה שלכם.</li>
         </ul>
-        <p class="small muted">החבילה נוצרת אוטומטית מיד אחרי התשלום, לפי הבדיקה שהרצתם כאן.</p>
+        <p class="small">החבילה נוצרת אוטומטית מיד אחרי התשלום, לפי הבדיקה שהרצתם כאן.</p>
         <a class="btn" id="buy-pack" href="#plans" aria-disabled="true">התשלום נפתח בקרוב</a>
       </div>
-      <div class="plan">
+      <div class="band-card watch">
         <h3>מעקב חודשי</h3>
-        <p class="price">149 ₪ <small>לחודש</small></p>
+        <p class="price">149 <span class="cur">₪</span> <small>לחודש</small></p>
         <ul>
           <li>כל מה שיש בחבילת התיקון.</li>
           <li>קישור אישי שבו מריצים את הבדיקה מחדש, מתי שרוצים.</li>
           <li>החבילה מתעדכנת פעם בחודש לפי הבדיקה האחרונה שלכם.</li>
           <li>ביטול בכל רגע.</li>
         </ul>
-        <p class="small muted">בלי דוחות במייל ובלי עבודה ידנית מצדנו. הכול בקישור שלכם.</p>
-        <a class="btn ghost" id="buy-watch" href="#plans" aria-disabled="true">התשלום נפתח בקרוב</a>
+        <p class="small">בלי דוחות במייל ובלי עבודה ידנית מצדנו. הכול בקישור שלכם.</p>
+        <a class="btn" id="buy-watch" href="#plans" aria-disabled="true">התשלום נפתח בקרוב</a>
       </div>
     </div>
     <p class="small" style="margin-top:18px">כבר קניתם? <a href="pack/">פתחו את החבילה שלכם</a>.</p>
@@ -313,7 +364,7 @@ footer a{color:var(--ink-2)}
 
 <section class="notes" aria-labelledby="notes-h">
   <div class="wrap narrow">
-    <h2 id="notes-h">כדאי לדעת</h2>
+    <h2 id="notes-h">האותיות הקטנות</h2>
     <ul>
       <li>הבדיקה משתמשת במודל Gemini של Google. הוא עונה ממה שלמד, בלי חיפוש חי ברשת, ולכן הוא לא תמיד מכיר עסקים חדשים או קטנים.</li>
       <li>ChatGPT, במיוחד כשהחיפוש שלו פעיל, יכול לענות אחרת. הבדיקה מראה איך מודל AI מכיר אתכם, ולא את התשובה של כל צ'אט.</li>
