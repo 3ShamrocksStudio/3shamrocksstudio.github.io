@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Overpass+Mono:wght@500;600&display=swap">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%231E2125'/%3E%3Crect x='5' y='6' width='30' height='20' rx='2' fill='%23ECEAE4'/%3E%3Cpath d='M12 26h16l-3.5-11h-9z' fill='%23CFCAC0'/%3E%3Cg fill='%23F2C230'%3E%3Ccircle cx='15.5' cy='22.6' r='1.4'/%3E%3Ccircle cx='20' cy='22.6' r='1.4'/%3E%3Ccircle cx='24.5' cy='22.6' r='1.4'/%3E%3C/g%3E%3Crect x='5' y='26' width='30' height='2.2' fill='%23F2C230'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232B59FF'/%3E%3Cpath d='M0 26H8L13 33H27L32 26H40V33H0Z' fill='%23FF5A4E'/%3E%3Cpath d='M12 12h5v11a3 3 0 0 0 6 0V12h5v19h-5v-2a6 6 0 0 1-11-3z' fill='%23FFC930'/%3E%3C/svg%3E">
 <!--
   Curb · self-serve website accessibility checker · concept by 3Shamrocks Studio · © 2026
   Brand: the curb cut. A small ramp in the kerb, made for wheelchairs, that ended up helping everyone (strollers, suitcases, bikes).
@@ -19,11 +19,11 @@
 -->
 <style>
 :root{
-  --asphalt:#1E2125; --asphalt-2:#2B2F34; --asphalt-3:#3A3F45;
-  --concrete:#ECEAE4; --concrete-2:#DEDBD2; --paper:#F7F6F2; --line:#CFCAC0; --line-2:rgba(30,33,37,.14);
-  --ink:#15171A; --ink-2:#3B4046; --muted:#6A6F75;
-  --yellow:#F2C230; --yellow-d:#B98D0C; --blue:#1F5FBF; --blue-d:#174A96; --blue-l:#E3ECF9;
-  --crit:#D9412B; --serious:#E8892A; --moderate:#6D7FA3; --minor:#A3A8AE; --pass:#2E8B57; --na:#D7D3C9;
+  --asphalt:#15153A; --asphalt-2:#22225A; --asphalt-3:#33337A;
+  --concrete:#FFEBD6; --concrete-2:#FFD9BD; --paper:#FFF8EC; --line:#F0D9BF; --line-2:rgba(21,21,58,.12);
+  --ink:#15153A; --ink-2:#3B3B66; --muted:#6E6E92; --coral:#FF5A4E; --coral-d:#C9392F; --mint:#22C98B; --lilac:#9B7BFF; --pink:#FF8FC7;
+  --yellow:#FFC930; --yellow-d:#D39A00; --blue:#2B59FF; --blue-d:#1A3BC2; --blue-l:#E4EAFF;
+  --crit:#E8343B; --serious:#FF9A1F; --moderate:#9B7BFF; --minor:#A7A7C4; --pass:#1FB37E; --na:#F0DFC8;
   --sans:"Overpass",-apple-system,"Segoe UI",Roboto,Arial,sans-serif; --mono:"Overpass Mono",ui-monospace,Menlo,monospace;
   --r:8px; --gl:max(20px,env(safe-area-inset-left,0px)); --gr:max(20px,env(safe-area-inset-right,0px)); --max:1200px;
   color-scheme:light;
@@ -54,7 +54,7 @@ h1,h2,h3,h4{font-weight:900;line-height:1;letter-spacing:-.02em;text-wrap:balanc
 .hd{position:sticky;top:0;z-index:30;background:rgba(247,246,242,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hd .wrap{display:flex;align-items:center;gap:28px;height:68px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.logo svg{width:38px;height:38px}
+.logo .wm{width:104px;height:auto}
 .logo b{font:900 1.7rem/1 var(--sans);letter-spacing:-.04em}
 .hd nav{display:flex;gap:22px;font-weight:700;font-size:.95rem}
 .hd nav a{text-decoration:none;color:var(--ink-2)}
@@ -62,24 +62,26 @@ h1,h2,h3,h4{font-weight:900;line-height:1;letter-spacing:-.02em;text-wrap:balanc
 .hd .btn{margin-left:auto;padding:11px 16px;font-size:.92rem}
 
 /* hero */
-.hero{position:relative;background:var(--asphalt);color:#fff;overflow:hidden}
-.hero .road{position:absolute;inset:auto 0 0 0;height:10px;background:repeating-linear-gradient(90deg,var(--yellow) 0 60px,transparent 60px 100px)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding-block:64px 80px}
-.tag{display:inline-flex;align-items:center;gap:10px;font:700 .88rem/1 var(--sans);color:var(--yellow);border:1.5px solid rgba(242,194,48,.5);border-radius:999px;padding:8px 12px}
+.hero{position:relative;background:var(--blue);color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:var(--pink);opacity:.35;filter:blur(2px)}
+.hero::after{content:"";position:absolute;left:-80px;bottom:-140px;width:360px;height:360px;border-radius:50%;background:var(--yellow);opacity:.22}
+.hero .road{position:absolute;inset:auto 0 0 0;height:12px;z-index:2;background:repeating-linear-gradient(90deg,var(--yellow) 0 60px,var(--coral) 60px 100px)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding-block:64px 80px}
+.tag{display:inline-flex;align-items:center;gap:10px;font:800 .88rem/1 var(--sans);color:var(--ink);background:var(--yellow);border:0;border-radius:999px;padding:8px 12px}
 .hero h1{font-size:clamp(3rem,6.6vw,5.6rem);margin-top:20px}
 .hero h1 span{color:var(--yellow)}
-.hero .lede{font-size:1.15rem;color:#c9ccd0;margin-top:20px;max-width:34em}
+.hero .lede{font-size:1.15rem;color:#E4EAFF;margin-top:20px;max-width:34em}
 .scan{margin-top:30px;display:flex;gap:10px;background:#fff;border-radius:calc(var(--r) + 4px);padding:6px;max-width:600px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
 .scan input{flex:1;min-width:0;border:0;outline:0;font:600 1.08rem/1 var(--sans);color:var(--ink);padding:14px 12px;background:transparent}
 .scan input::placeholder{color:#9aa0a6}
 .scan .btn{padding:14px 20px}
-.micro{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:.88rem;color:#aeb3b8}
+.micro{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:.9rem;color:#E4EAFF}
 .micro span::before{content:"✓ ";color:var(--yellow);font-weight:800}
 .status{margin-top:14px;font-weight:700;min-height:1.6em}
 .status.bad{color:#ffb4a6}
 .hero-art{position:relative}
 .curbcut{width:100%;height:auto}
-.hero-art .cap{margin-top:14px;font-size:.88rem;color:#aeb3b8;max-width:34em}
+.hero-art .cap{margin-top:14px;font-size:.9rem;color:#E4EAFF;max-width:34em}
 
 /* report */
 .report{padding-block:64px 80px}
@@ -89,7 +91,7 @@ h1,h2,h3,h4{font-weight:900;line-height:1;letter-spacing:-.02em;text-wrap:balanc
 .rep-head .meta b{color:var(--ink)}
 .sample{display:inline-flex;gap:8px;align-items:center;background:var(--yellow);color:var(--ink);font:800 .78rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:6px 9px}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:28px}
-.tile{background:#fff;border:1px solid var(--line-2);border-radius:12px;padding:22px;min-width:0}
+.tile{background:#fff;border:1px solid var(--line-2);border-radius:18px;padding:22px;min-width:0}
 .tile h3{font-size:1.15rem;font-weight:800;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .tile h3 small{font:600 .8rem/1 var(--mono);color:var(--muted);letter-spacing:0}
 .t-score{grid-column:span 4;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;background:var(--asphalt);color:#fff;border:0}
@@ -146,7 +148,7 @@ h1,h2,h3,h4{font-weight:900;line-height:1;letter-spacing:-.02em;text-wrap:balanc
 .locked svg{width:16px;height:16px}
 .more-locked{border:2px dashed var(--blue);border-radius:10px;padding:16px 18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:var(--blue-l)}
 .more-locked b{font-size:1.05rem}
-.t-cta{grid-column:span 12;background:var(--blue);color:#fff;border:0;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+.t-cta{grid-column:span 12;background:var(--blue) radial-gradient(circle at 0 100%,rgba(255,143,199,.45),transparent 50%);color:#fff;border:0;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
 .t-cta h3{font-size:1.9rem;font-weight:900}
 .t-cta p{color:#dbe6f7;margin-top:8px}
 .t-cta .acts{display:flex;flex-direction:column;gap:10px}
@@ -165,21 +167,24 @@ section.blk{padding-block:84px}
 .intro{font-size:1.08rem;color:var(--ink-2);max-width:40em;margin-top:14px}
 .steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;counter-reset:s}
 .steps li{counter-increment:s;background:#fff;border:1px solid var(--line-2);border-radius:12px;padding:24px}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:8px;background:var(--asphalt);color:var(--yellow);font:900 1.5rem/1 var(--sans);margin-bottom:16px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:var(--coral);color:#fff;font:900 1.5rem/1 var(--sans);margin-bottom:16px}
 .steps h3{font-size:1.4rem;font-weight:800}
 .steps p{color:var(--ink-2);margin-top:6px;font-size:.96rem}
-.why{background:var(--asphalt);color:#fff}
+.why{background:var(--asphalt);color:#fff;position:relative;overflow:hidden}
+.why::after{content:"";position:absolute;right:-100px;bottom:-100px;width:320px;height:320px;border-radius:50%;background:var(--coral);opacity:.25}
 .why .k{color:var(--yellow)}
 .why .k.dk::before{background-image:radial-gradient(circle,var(--yellow) 2px,transparent 2.2px)}
-.why .intro{color:#c9ccd0}
+.why .intro{color:#D6D6F0}
 .laws{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
-.law{background:var(--asphalt-2);border-radius:12px;padding:24px;border-top:6px solid var(--yellow)}
+.law{position:relative;z-index:1;background:var(--asphalt-2);border-radius:14px;padding:24px;border-top:6px solid var(--c,var(--yellow))}
 .law h3{font-size:1.5rem;font-weight:800}
 .law .where{font:600 .8rem/1 var(--mono);color:var(--yellow);margin-bottom:10px}
-.law p{color:#c9ccd0;font-size:.95rem;margin-top:8px}
-.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;align-items:stretch}
+.law p{color:#D6D6F0;font-size:.95rem;margin-top:8px}
+.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px;align-items:stretch}
+.plan{border-top:8px solid var(--pc,var(--line))}
+.plan .pd{font-weight:700;color:var(--ink)}
 .plan{background:#fff;border:1px solid var(--line-2);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:14px}
-.plan.pro{border:3px solid var(--blue);box-shadow:0 24px 50px -30px rgba(31,95,191,.6)}
+.plan.pro{border:3px solid var(--blue);border-top-width:8px;transform:translateY(-8px);box-shadow:0 24px 50px -30px rgba(31,95,191,.6)}
 .plan .pt{display:flex;justify-content:space-between;align-items:center}
 .plan h3{font-size:1.5rem;font-weight:900}
 .plan .pick{font:800 .72rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;background:var(--blue);color:#fff;border-radius:4px;padding:5px 8px}
@@ -195,7 +200,7 @@ section.blk{padding-block:84px}
 .faq summary::after{content:"+";font-weight:900;color:var(--blue)}
 .faq details[open] summary::after{content:"–"}
 .faq p{margin-top:10px;color:var(--ink-2);font-size:.95rem}
-.ft{background:var(--asphalt);color:#aeb3b8;padding-block:36px;font-size:.88rem}
+.ft{background:var(--asphalt);color:#C9C9E6;padding-block:36px;font-size:.88rem}
 .ft .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:flex-start}
 .ft .logo b{color:#fff}
 .ft p{max-width:52em}
@@ -208,8 +213,8 @@ section.blk{padding-block:84px}
 
 /* v2: deeper brand */
 .logo b{position:relative}
-.dotmark{display:inline-block;width:.22em;height:.22em;border-radius:50%;background:var(--yellow);margin-left:.04em;vertical-align:baseline;box-shadow:0 0 0 .05em var(--asphalt) inset}
-.sign{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;font:800 .82rem/1 var(--sans);letter-spacing:.02em;border-radius:6px;padding:8px 12px 6px;box-shadow:inset 0 0 0 2px var(--blue),inset 0 0 0 3.5px #fff}
+.dotmark-old{display:inline-block;width:.22em;height:.22em;border-radius:50%;background:var(--yellow);margin-left:.04em;vertical-align:baseline;box-shadow:0 0 0 .05em var(--asphalt) inset}
+.sign{display:inline-flex;align-items:center;gap:8px;background:var(--blue);transform:rotate(-1.5deg);color:#fff;font:800 .82rem/1 var(--sans);letter-spacing:.02em;border-radius:6px;padding:8px 12px 6px;box-shadow:inset 0 0 0 2px var(--blue),inset 0 0 0 3.5px #fff}
 .sign::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--yellow)}
 .why .sign{background:var(--yellow);color:var(--ink);box-shadow:inset 0 0 0 2px var(--yellow),inset 0 0 0 3.5px var(--ink)}
 .why .sign::before{background:var(--ink)}
@@ -227,21 +232,22 @@ section.blk{padding-block:84px}
 .checks-sec{background:var(--paper)}
 .chk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
 .chk{background:#fff;border:1px solid var(--line-2);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
-.chk::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;background-image:radial-gradient(circle,var(--yellow) 3px,transparent 3.3px);background-size:14px 14px;opacity:.55}
-.ci{width:54px;height:54px;border-radius:12px;background:var(--asphalt);display:grid;place-items:center}
-.ci svg{width:30px;height:30px;fill:none;stroke:var(--yellow);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
-.ci svg .fill{fill:var(--yellow)}
+.chk::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;background-image:radial-gradient(circle,var(--ci,var(--yellow)) 3px,transparent 3.3px);background-size:14px 14px;opacity:.5}
+.ci{width:56px;height:56px;border-radius:16px;background:var(--ci,var(--asphalt));display:grid;place-items:center;transform:rotate(-4deg)}
+.ci svg{width:30px;height:30px;fill:none;stroke:var(--ink);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.ci svg .fill{fill:var(--ink)}
 .chk h3{font-size:1.55rem}
 .chk p{color:var(--ink-2);font-size:.96rem}
 .chk .ids{font:600 .76rem/1.4 var(--mono);color:var(--muted);margin-top:auto;padding-top:8px;border-top:1px dashed var(--line)}
-.zebra{height:46px;background:repeating-linear-gradient(90deg,#F7F6F2 0 34px,var(--asphalt) 34px 68px)}
+.zebra{height:46px;background:repeating-linear-gradient(90deg,var(--paper) 0 34px,var(--blue) 34px 68px)}
 .hero h1{letter-spacing:-.035em}
 .hero h1 span{position:relative;display:inline-block}
 .hero h1 span::after{content:"";position:absolute;left:0;right:0;bottom:-.04em;height:.12em;background-image:radial-gradient(circle,var(--yellow) .035em,transparent .04em);background-size:.16em .12em;opacity:.9}
-.t-score{background:var(--asphalt) radial-gradient(circle at 100% 0,rgba(242,194,48,.14),transparent 50%)}
+.t-score{background:var(--asphalt) radial-gradient(circle at 100% 0,rgba(255,143,199,.35),transparent 55%)}
 @media (max-width:1000px){.chk-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.chk-grid{grid-template-columns:1fr}.pin{font-size:.72rem}.zebra{height:30px}}
 
+@media (max-width:1100px){.price-grid{grid-template-columns:1fr 1fr}.plan.pro{transform:none}}
 @media (max-width:1000px){
   .hd nav{display:none}
   .hero .wrap{grid-template-columns:1fr;padding-block:44px 64px}
@@ -268,10 +274,7 @@ section.blk{padding-block:84px}
 
 <header class="hd">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Curb home">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#1E2125"/><rect x="5" y="6" width="30" height="20" rx="2" fill="#ECEAE4"/><path d="M12 26h16l-3.5-11h-9z" fill="#CFCAC0"/><g fill="#F2C230"><circle cx="15.5" cy="22.6" r="1.25"/><circle cx="20" cy="22.6" r="1.25"/><circle cx="24.5" cy="22.6" r="1.25"/><circle cx="17.7" cy="19" r="1.25"/><circle cx="22.3" cy="19" r="1.25"/></g><rect x="5" y="26" width="30" height="2.2" fill="#F2C230"/><g fill="#F7F6F2"><rect x="12" y="30.5" width="3" height="4.5" rx=".6"/><rect x="18.5" y="30.5" width="3" height="4.5" rx=".6"/><rect x="25" y="30.5" width="3" height="4.5" rx=".6"/></g></svg>
-      <b>curb<i class="dotmark" aria-hidden="true"></i></b>
-    </a>
+    <a class="logo" href="#top" aria-label="Curb home"><svg class="wm" viewBox="-4 2 172 96" width="108" role="img" aria-label="curb"><path d="M-4 70H36L50 86H84L98 70H168V86H-4Z" fill="#FF5A4E"/><g fill="#FFC930"><circle cx="56" cy="93" r="2.6"/><circle cx="63" cy="93" r="2.6"/><circle cx="70" cy="93" r="2.6"/><circle cx="77" cy="93" r="2.6"/></g><text font-family="Overpass,Arial,sans-serif" font-weight="900" font-size="80" letter-spacing="-3" fill="#14141F"><tspan x="0" y="70">c</tspan><tspan x="44" y="86" fill="#2B59FF">u</tspan><tspan x="92" y="70">rb</tspan></text></svg></a>
     <nav aria-label="Main"><a href="#report">Sample report</a><a href="#checks">What it checks</a><a href="#how">How it works</a><a href="#why">Why it matters</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
     <a class="btn y" href="#top" data-focus>Scan a site</a>
   </div>
@@ -297,21 +300,21 @@ section.blk{padding-block:84px}
       <div class="street" role="img" aria-label="Top view of a street corner with a curb cut, tactile paving and a zebra crossing, being scanned">
         <svg viewBox="0 0 560 440" aria-hidden="true">
           <defs>
-            <pattern id="pave" width="56" height="56" patternUnits="userSpaceOnUse"><rect width="56" height="56" fill="#ECEAE4"/><path d="M0 .5h56M.5 0v56" stroke="#D3CFC5" stroke-width="1.5"/></pattern>
-            <pattern id="dome" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#F2C230"/><circle cx="8" cy="8" r="4.2" fill="#D9AA1C"/><circle cx="7" cy="7" r="1.6" fill="#F8DB7A"/></pattern>
-            <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2C230" stop-opacity="0"/><stop offset=".85" stop-color="#F2C230" stop-opacity=".22"/><stop offset="1" stop-color="#F2C230" stop-opacity=".9"/></linearGradient>
+            <pattern id="pave" width="56" height="56" patternUnits="userSpaceOnUse"><rect width="56" height="56" fill="#FFF1DA"/><path d="M0 .5h56M.5 0v56" stroke="#F4D9B4" stroke-width="1.5"/></pattern>
+            <pattern id="dome" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#FFC930"/><circle cx="8" cy="8" r="4.2" fill="#E5A800"/><circle cx="7" cy="7" r="1.6" fill="#FFE38A"/></pattern>
+            <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC930" stop-opacity="0"/><stop offset=".85" stop-color="#FFC930" stop-opacity=".22"/><stop offset="1" stop-color="#FFC930" stop-opacity=".9"/></linearGradient>
           </defs>
-          <rect width="560" height="440" fill="#2B2F34"/>
+          <rect width="560" height="440" fill="#1E1E5C"/>
           <rect width="560" height="236" fill="url(#pave)"/>
-          <path d="M196 236h168l-34-96h-100z" fill="#DEDBD2"/>
-          <path d="M196 236l34-96h-14l-34 96zM364 236l-34-96h14l34 96z" fill="#CFCAC0"/>
+          <path d="M196 236h168l-34-96h-100z" fill="#FFD3C2"/>
+          <path d="M196 236l34-96h-14l-34 96zM364 236l-34-96h14l34 96z" fill="#FFB8A3"/>
           <rect x="204" y="198" width="152" height="34" fill="url(#dome)"/>
-          <rect x="0" y="236" width="560" height="12" fill="#BDB8AC"/>
-          <rect x="196" y="236" width="168" height="12" fill="#D3CFC5"/>
-          <g fill="#F7F6F2"><rect x="200" y="268" width="24" height="150" rx="2"/><rect x="244" y="268" width="24" height="150" rx="2"/><rect x="288" y="268" width="24" height="150" rx="2"/><rect x="332" y="268" width="24" height="150" rx="2"/></g>
-          <g fill="#F2C230"><rect x="20" y="340" width="54" height="7" rx="2"/><rect x="104" y="340" width="54" height="7" rx="2"/><rect x="404" y="340" width="54" height="7" rx="2"/><rect x="488" y="340" width="54" height="7" rx="2"/></g>
-          <g transform="translate(436 70)"><circle r="38" fill="#1F5FBF"/><circle cx="0" cy="-17" r="6.5" fill="#fff"/><path d="M-7-8h9l1 13h13l6 15" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 2a15 15 0 1 0 18 20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
-          <g class="scanline"><rect x="0" y="-120" width="560" height="120" fill="url(#beam)"/><rect x="0" y="-3" width="560" height="3" fill="#F2C230"/></g>
+          <rect x="0" y="236" width="560" height="12" fill="#FF5A4E"/>
+          <rect x="196" y="236" width="168" height="12" fill="#F4D9B4"/>
+          <g fill="#FFFFFF"><rect x="200" y="268" width="24" height="150" rx="2"/><rect x="244" y="268" width="24" height="150" rx="2"/><rect x="288" y="268" width="24" height="150" rx="2"/><rect x="332" y="268" width="24" height="150" rx="2"/></g>
+          <g fill="#FFC930"><rect x="20" y="340" width="54" height="7" rx="2"/><rect x="104" y="340" width="54" height="7" rx="2"/><rect x="404" y="340" width="54" height="7" rx="2"/><rect x="488" y="340" width="54" height="7" rx="2"/></g>
+          <g transform="translate(436 70)"><circle r="38" fill="#2B59FF"/><circle cx="0" cy="-17" r="6.5" fill="#fff"/><path d="M-7-8h9l1 13h13l6 15" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 2a15 15 0 1 0 18 20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+          <g class="scanline"><rect x="0" y="-120" width="560" height="120" fill="url(#beam)"/><rect x="0" y="-3" width="560" height="3" fill="#FFC930"/></g>
         </svg>
         <span class="pin p1"><i class="ok">✓</i>Contrast</span>
         <span class="pin p2"><i class="no">!</i>Alt text</span>
@@ -336,7 +339,7 @@ section.blk{padding-block:84px}
       <div class="tile t-score rv">
         <h3>Accessibility score</h3>
         <div class="gauge" aria-hidden="true">
-          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#3A3F45" stroke-width="12"/><circle cx="60" cy="60" r="44" fill="none" stroke="#565C63" stroke-width="3" stroke-dasharray="1.2 5.71"/><circle id="g-arc" cx="60" cy="60" r="52" fill="none" stroke="#F2C230" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 327"/></svg>
+          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#33337A" stroke-width="12"/><circle cx="60" cy="60" r="44" fill="none" stroke="#4B4B99" stroke-width="3" stroke-dasharray="1.2 5.71"/><circle id="g-arc" cx="60" cy="60" r="52" fill="none" stroke="#F2C230" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 327"/></svg>
           <div class="num"><div><b id="g-num">0</b><small>out of 100</small></div></div>
         </div>
         <p class="verdict" id="g-verdict">Needs work</p>
@@ -373,6 +376,7 @@ section.blk{padding-block:84px}
         </div>
         <div class="acts">
           <a class="btn y" id="buy" href="https://markodave.gumroad.com/l/accessibility-report-pro" target="_blank" rel="noopener">Get the full report · $29</a>
+          <a class="btn o" style="color:#fff;box-shadow:inset 0 0 0 2px #fff" href="https://markodave.gumroad.com/l/accessibility-monitor" target="_blank" rel="noopener">Or monitor it weekly · $12/mo</a>
           <form class="lic" id="licform" novalidate><label for="lic" style="position:absolute;left:-9999px">License key</label><input id="lic" placeholder="Already bought? Paste your key"><button class="btn k" type="submit">Unlock</button></form>
           <p class="lic-msg" id="lic-msg" aria-live="polite"></p>
         </div>
@@ -387,12 +391,12 @@ section.blk{padding-block:84px}
     <h2 id="h-checks" class="rv">Six things that lock people out.</h2>
     <p class="intro rv">Every scan runs the same checks, grouped the way people actually get stuck.</p>
     <div class="chk-grid">
-      <article class="chk rv"><span class="ci"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="3"/><circle cx="11.5" cy="13" r="2.5"/><path d="M5 23l7-7 5 5 4-4 6 6"/></svg></span><h3>Images</h3><p>Pictures without a text description are invisible to screen readers.</p><p class="ids">img-alt · image links · icon buttons</p></article>
-      <article class="chk rv"><span class="ci"><svg viewBox="0 0 32 32"><rect x="3" y="9" width="26" height="15" rx="3"/><path d="M8 14h2M13 14h2M18 14h2M23 14h1M9 19h14"/></svg></span><h3>Keyboard</h3><p>Everything must work without a mouse, and focus must never land on something hidden.</p><p class="ids">aria-hidden focus · nested controls · tab order</p></article>
-      <article class="chk rv"><span class="ci"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 5a11 11 0 0 1 0 22z" class="fill"/></svg></span><h3>Contrast</h3><p>Light grey on white looks elegant and can't be read in sunlight or with low vision.</p><p class="ids">text contrast 4.5:1 · large text 3:1</p></article>
-      <article class="chk rv"><span class="ci"><svg viewBox="0 0 32 32"><circle cx="14" cy="14" r="8"/><path d="M20 20l7 7M14 10v8M10 14h8"/></svg></span><h3>Zoom &amp; mobile</h3><p>People who zoom in to read must be allowed to.</p><p class="ids">pinch-zoom · viewport · text resize</p></article>
-      <article class="chk rv"><span class="ci"><svg viewBox="0 0 32 32"><path d="M6 7h20M6 13h14M6 19h20M6 25h10"/></svg></span><h3>Structure</h3><p>Headings, lists and labels tell assistive tech how the page is built.</p><p class="ids">headings · lists · duplicate ids · page language</p></article>
-      <article class="chk rv"><span class="ci"><svg viewBox="0 0 32 32"><path d="M13 19l6-6M11 15l-3 3a4 4 0 0 0 6 6l3-3M21 17l3-3a4 4 0 0 0-6-6l-3 3"/></svg></span><h3>Links &amp; media</h3><p>"Click here" says nothing. Videos that play forever with no pause button are hard to escape.</p><p class="ids">link text · button names · new windows · autoplay</p></article>
+      <article class="chk rv" style="--ci:var(--coral)"><span class="ci"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="3"/><circle cx="11.5" cy="13" r="2.5"/><path d="M5 23l7-7 5 5 4-4 6 6"/></svg></span><h3>Images</h3><p>Pictures without a text description are invisible to screen readers.</p><p class="ids">img-alt · image links · icon buttons</p></article>
+      <article class="chk rv" style="--ci:var(--blue)"><span class="ci"><svg viewBox="0 0 32 32"><rect x="3" y="9" width="26" height="15" rx="3"/><path d="M8 14h2M13 14h2M18 14h2M23 14h1M9 19h14"/></svg></span><h3>Keyboard</h3><p>Everything must work without a mouse, and focus must never land on something hidden.</p><p class="ids">aria-hidden focus · nested controls · tab order</p></article>
+      <article class="chk rv" style="--ci:var(--yellow)"><span class="ci"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 5a11 11 0 0 1 0 22z" class="fill"/></svg></span><h3>Contrast</h3><p>Light grey on white looks elegant and can't be read in sunlight or with low vision.</p><p class="ids">text contrast 4.5:1 · large text 3:1</p></article>
+      <article class="chk rv" style="--ci:var(--mint)"><span class="ci"><svg viewBox="0 0 32 32"><circle cx="14" cy="14" r="8"/><path d="M20 20l7 7M14 10v8M10 14h8"/></svg></span><h3>Zoom &amp; mobile</h3><p>People who zoom in to read must be allowed to.</p><p class="ids">pinch-zoom · viewport · text resize</p></article>
+      <article class="chk rv" style="--ci:var(--lilac)"><span class="ci"><svg viewBox="0 0 32 32"><path d="M6 7h20M6 13h14M6 19h20M6 25h10"/></svg></span><h3>Structure</h3><p>Headings, lists and labels tell assistive tech how the page is built.</p><p class="ids">headings · lists · duplicate ids · page language</p></article>
+      <article class="chk rv" style="--ci:var(--pink)"><span class="ci"><svg viewBox="0 0 32 32"><path d="M13 19l6-6M11 15l-3 3a4 4 0 0 0 6 6l3-3M21 17l3-3a4 4 0 0 0-6-6l-3 3"/></svg></span><h3>Links &amp; media</h3><p>"Click here" says nothing. Videos that play forever with no pause button are hard to escape.</p><p class="ids">link text · button names · new windows · autoplay</p></article>
     </div>
   </div>
 </section>
@@ -417,9 +421,9 @@ section.blk{padding-block:84px}
     <h2 id="h-why" class="rv">If people can't use your site, they leave. In more and more places, it's also the law.</h2>
     <p class="intro rv">Screen readers, keyboard-only users, people who zoom, people with colour blindness, older users on small phones. A few fixes in the code open the door to all of them.</p>
     <div class="laws">
-      <article class="law rv"><p class="where">Israel</p><h3>IS 5568</h3><p>Websites that serve the public must meet the Israeli standard, which is based on WCAG, and publish an accessibility statement.</p></article>
-      <article class="law rv"><p class="where">European Union</p><h3>European Accessibility Act</h3><p>Since 28 June 2025, many online shops and services sold in the EU must be accessible.</p></article>
-      <article class="law rv"><p class="where">United States</p><h3>ADA</h3><p>Businesses are regularly sued over websites that people with disabilities can't use.</p></article>
+      <article class="law rv" style="--c:var(--yellow)"><p class="where">Israel</p><h3>IS 5568</h3><p>Websites that serve the public must meet the Israeli standard, which is based on WCAG, and publish an accessibility statement.</p></article>
+      <article class="law rv" style="--c:var(--pink)"><p class="where">European Union</p><h3>European Accessibility Act</h3><p>Since 28 June 2025, many online shops and services sold in the EU must be accessible.</p></article>
+      <article class="law rv" style="--c:var(--mint)"><p class="where">United States</p><h3>ADA</h3><p>Businesses are regularly sued over websites that people with disabilities can't use.</p></article>
     </div>
   </div>
 </section>
@@ -428,10 +432,12 @@ section.blk{padding-block:84px}
   <div class="wrap">
     <p class="sign rv">Pricing</p>
     <h2 id="h-price" class="rv">Start free. Pay only for the fixes.</h2>
+    <p class="intro rv">The scan is free forever. Buy the full report once, keep your site fixed with the monitor, or have it fixed for you.</p>
     <div class="price-grid">
-      <article class="plan rv"><div class="pt"><h3>Free scan</h3></div><p class="pr">$0</p><ul><li>Score and charts</li><li>Top issues, explained</li><li>Statement and overlay signals</li></ul><a class="btn o" href="#top" data-focus>Scan a site</a></article>
-      <article class="plan pro rv"><div class="pt"><h3>Full report</h3><span class="pick">Most useful</span></div><p class="pr">$29<small> one site</small></p><ul><li>Every issue, with where it is</li><li>The exact code fix for each</li><li>Accessibility statement draft</li><li>Up to 10 full re-checks a day</li></ul><a class="btn b" href="https://markodave.gumroad.com/l/accessibility-report-pro" target="_blank" rel="noopener">Get the full report</a></article>
-      <article class="plan rv"><div class="pt"><h3>Monitor</h3></div><p class="pr">$12<small> / month</small></p><ul><li>Everything in the full report</li><li>A new check every week</li><li>Score history, so you see it improve</li><li>Cancel any time</li></ul><a class="btn o" href="https://markodave.gumroad.com/l/accessibility-monitor" target="_blank" rel="noopener">Start monitoring</a></article>
+      <article class="plan rv" style="--pc:var(--mint)"><div class="pt"><h3>Free scan</h3></div><p class="pr">$0</p><p class="pd">See where you stand.</p><ul><li>Score and charts</li><li>Top 5 issues, explained</li><li>Statement and widget signals</li></ul><a class="btn o" href="#top" data-focus>Scan a site</a></article>
+      <article class="plan rv" style="--pc:var(--yellow)"><div class="pt"><h3>Full report</h3></div><p class="pr">$29<small> once, one site</small></p><p class="pd">Everything wrong, and how to fix it.</p><ul><li>Every issue, with where it is</li><li>The exact code fix for each</li><li>Accessibility statement draft</li><li>Up to 10 full re-checks a day</li></ul><a class="btn y" href="https://markodave.gumroad.com/l/accessibility-report-pro" target="_blank" rel="noopener">Get the full report</a></article>
+      <article class="plan pro rv" style="--pc:var(--blue)"><div class="pt"><h3>Monitor</h3><span class="pick">Best value</span></div><p class="pr">$12<small> / month</small></p><p class="pd">Stay fixed as your site changes.</p><ul><li>The full report, every week</li><li>Score history, so you see progress</li><li>Know when a new change breaks something</li><li>Cancel any time</li></ul><a class="btn b" href="https://markodave.gumroad.com/l/accessibility-monitor" target="_blank" rel="noopener">Start monitoring</a></article>
+      <article class="plan rv" style="--pc:var(--coral)"><div class="pt"><h3>Fix it for me</h3></div><p class="pr" style="font-size:2.2rem">Quote</p><p class="pd">No developer? I fix it in your code.</p><ul><li>Every issue from the full report, fixed</li><li>Accessibility statement written and published</li><li>Monitor included afterwards</li></ul><a class="btn k" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ082tbTMiwsAj5xoI3Y_H-md2nrQuqJFtpCaqk_5RIBLkznaqUv_up2mvCzU0ah2wFCivR1Beo1" target="_blank" rel="noopener">Book a 15-min call</a></article>
     </div>
   </div>
 </section>
@@ -452,7 +458,7 @@ section.blk{padding-block:84px}
 
 <footer class="ft">
   <div class="wrap">
-    <a class="logo" href="#top"><svg style="width:34px;height:34px" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#ECEAE4"/><rect x="5" y="6" width="30" height="20" rx="2" fill="#F7F6F2"/><path d="M12 26h16l-3.5-11h-9z" fill="#CFCAC0"/><g fill="#F2C230"><circle cx="15.5" cy="22.6" r="1.25"/><circle cx="20" cy="22.6" r="1.25"/><circle cx="24.5" cy="22.6" r="1.25"/><circle cx="17.7" cy="19" r="1.25"/><circle cx="22.3" cy="19" r="1.25"/></g><rect x="5" y="26" width="30" height="2.2" fill="#F2C230"/><g fill="#F7F6F2"><rect x="12" y="30.5" width="3" height="4.5" rx=".6"/><rect x="18.5" y="30.5" width="3" height="4.5" rx=".6"/><rect x="25" y="30.5" width="3" height="4.5" rx=".6"/></g></svg><b>curb<i class="dotmark" aria-hidden="true"></i></b></a>
+    <a class="logo" href="#top" aria-label="Curb home"><svg class="wm" viewBox="-4 2 172 96" width="96" role="img" aria-label="curb"><path d="M-4 70H36L50 86H84L98 70H168V86H-4Z" fill="#FF5A4E"/><g fill="#FFC930"><circle cx="56" cy="93" r="2.6"/><circle cx="63" cy="93" r="2.6"/><circle cx="70" cy="93" r="2.6"/><circle cx="77" cy="93" r="2.6"/></g><text font-family="Overpass,Arial,sans-serif" font-weight="900" font-size="80" letter-spacing="-3" fill="#FFF8EC"><tspan x="0" y="70">c</tspan><tspan x="44" y="86" fill="#FFC930">u</tspan><tspan x="92" y="70">rb</tspan></text></svg></a>
     <p>Curb is a product of 3Shamrocks Studio, Modi'in, Israel. Payments by Gumroad. Questions: <a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a>. © 2026 3Shamrocks Studio.</p>
   </div>
 </footer>

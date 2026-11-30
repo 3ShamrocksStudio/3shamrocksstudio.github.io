@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Overpass+Mono:wght@500;600&display=swap">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%231E2125'/%3E%3Crect x='5' y='6' width='30' height='20' rx='2' fill='%23ECEAE4'/%3E%3Cpath d='M12 26h16l-3.5-11h-9z' fill='%23CFCAC0'/%3E%3Cg fill='%23F2C230'%3E%3Ccircle cx='15.5' cy='22.6' r='1.4'/%3E%3Ccircle cx='20' cy='22.6' r='1.4'/%3E%3Ccircle cx='24.5' cy='22.6' r='1.4'/%3E%3C/g%3E%3Crect x='5' y='26' width='30' height='2.2' fill='%23F2C230'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232B59FF'/%3E%3Cpath d='M0 26H8L13 33H27L32 26H40V33H0Z' fill='%23FF5A4E'/%3E%3Cpath d='M12 12h5v11a3 3 0 0 0 6 0V12h5v19h-5v-2a6 6 0 0 1-11-3z' fill='%23FFC930'/%3E%3C/svg%3E">
 <!--
   Curb · self-serve website accessibility checker · concept by 3Shamrocks Studio · © 2026
   Brand: the curb cut. A small ramp in the kerb, made for wheelchairs, that ended up helping everyone (strollers, suitcases, bikes).
@@ -19,11 +19,11 @@
 -->
 <style>
 :root{
-  --asphalt:#1E2125; --asphalt-2:#2B2F34; --asphalt-3:#3A3F45;
-  --concrete:#ECEAE4; --concrete-2:#DEDBD2; --paper:#F7F6F2; --line:#CFCAC0; --line-2:rgba(30,33,37,.14);
-  --ink:#15171A; --ink-2:#3B4046; --muted:#6A6F75;
-  --yellow:#F2C230; --yellow-d:#B98D0C; --blue:#1F5FBF; --blue-d:#174A96; --blue-l:#E3ECF9;
-  --crit:#D9412B; --serious:#E8892A; --moderate:#6D7FA3; --minor:#A3A8AE; --pass:#2E8B57; --na:#D7D3C9;
+  --asphalt:#15153A; --asphalt-2:#22225A; --asphalt-3:#33337A;
+  --concrete:#FFEBD6; --concrete-2:#FFD9BD; --paper:#FFF8EC; --line:#F0D9BF; --line-2:rgba(21,21,58,.12);
+  --ink:#15153A; --ink-2:#3B3B66; --muted:#6E6E92; --coral:#FF5A4E; --coral-d:#C9392F; --mint:#22C98B; --lilac:#9B7BFF; --pink:#FF8FC7;
+  --yellow:#FFC930; --yellow-d:#D39A00; --blue:#2B59FF; --blue-d:#1A3BC2; --blue-l:#E4EAFF;
+  --crit:#E8343B; --serious:#FF9A1F; --moderate:#9B7BFF; --minor:#A7A7C4; --pass:#1FB37E; --na:#F0DFC8;
   --sans:"Overpass",-apple-system,"Segoe UI",Roboto,Arial,sans-serif; --mono:"Overpass Mono",ui-monospace,Menlo,monospace;
   --r:8px; --gl:max(20px,env(safe-area-inset-left,0px)); --gr:max(20px,env(safe-area-inset-right,0px)); --max:1200px;
   color-scheme:light;
@@ -228,9 +228,9 @@ section.blk{padding-block:84px}
 .chk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
 .chk{background:#fff;border:1px solid var(--line-2);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
 .chk::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;background-image:radial-gradient(circle,var(--yellow) 3px,transparent 3.3px);background-size:14px 14px;opacity:.55}
-.ci{width:54px;height:54px;border-radius:12px;background:var(--asphalt);display:grid;place-items:center}
-.ci svg{width:30px;height:30px;fill:none;stroke:var(--yellow);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
-.ci svg .fill{fill:var(--yellow)}
+.ci{width:56px;height:56px;border-radius:16px;background:var(--ci,var(--asphalt));display:grid;place-items:center;transform:rotate(-4deg)}
+.ci svg{width:30px;height:30px;fill:none;stroke:var(--ink);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.ci svg .fill{fill:var(--ink)}
 .chk h3{font-size:1.55rem}
 .chk p{color:var(--ink-2);font-size:.96rem}
 .chk .ids{font:600 .76rem/1.4 var(--mono);color:var(--muted);margin-top:auto;padding-top:8px;border-top:1px dashed var(--line)}
@@ -266,7 +266,7 @@ section.blk{padding-block:84px}
 .bp .sub{color:var(--ink-2);max-width:44em;margin-top:12px}
 .logos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
 .lg{border-radius:16px;padding:48px 32px;display:flex;align-items:center;gap:18px;justify-content:center}
-.lg svg{width:96px;height:96px}
+.lg svg{width:min(320px,80%);height:auto}
 .lg b{font:900 5rem/1 var(--sans);letter-spacing:-.05em}
 .lg.dk{background:var(--asphalt);color:#fff}
 .lg.lt{background:#fff;border:1px solid var(--line-2)}
@@ -304,37 +304,39 @@ section.blk{padding-block:84px}
 
   <section>
     <h2>Logo</h2>
-    <p class="sub">The mark is a curb cut seen from above: the sidewalk, the ramp, the tactile paving where it meets the road, and the start of a zebra crossing. The yellow dot after the wordmark is one tactile dome.</p>
+    <p class="sub">The wordmark is the idea. The letters stand on a kerb, and the "u" drops into a curb cut. No separate symbol needed. For a square icon, use the "u" in its cut.</p>
     <div class="logos">
-      <div class="lg dk"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#1E2125"/><rect x="5" y="6" width="30" height="20" rx="2" fill="#ECEAE4"/><path d="M12 26h16l-3.5-11h-9z" fill="#CFCAC0"/><g fill="#F2C230"><circle cx="15.5" cy="22.6" r="1.25"/><circle cx="20" cy="22.6" r="1.25"/><circle cx="24.5" cy="22.6" r="1.25"/><circle cx="17.7" cy="19" r="1.25"/><circle cx="22.3" cy="19" r="1.25"/></g><rect x="5" y="26" width="30" height="2.2" fill="#F2C230"/><g fill="#F7F6F2"><rect x="12" y="30.5" width="3" height="4.5" rx=".6"/><rect x="18.5" y="30.5" width="3" height="4.5" rx=".6"/><rect x="25" y="30.5" width="3" height="4.5" rx=".6"/></g></svg><b>curb<i class="dotmark" aria-hidden="true"></i></b></div>
-      <div class="lg lt"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#ECEAE4"/><rect x="5" y="6" width="30" height="20" rx="2" fill="#F7F6F2"/><path d="M12 26h16l-3.5-11h-9z" fill="#CFCAC0"/><g fill="#F2C230"><circle cx="15.5" cy="22.6" r="1.25"/><circle cx="20" cy="22.6" r="1.25"/><circle cx="24.5" cy="22.6" r="1.25"/><circle cx="17.7" cy="19" r="1.25"/><circle cx="22.3" cy="19" r="1.25"/></g><rect x="5" y="26" width="30" height="2.2" fill="#F2C230"/><g fill="#F7F6F2"><rect x="12" y="30.5" width="3" height="4.5" rx=".6"/><rect x="18.5" y="30.5" width="3" height="4.5" rx=".6"/><rect x="25" y="30.5" width="3" height="4.5" rx=".6"/></g></svg><b>curb<i class="dotmark" aria-hidden="true"></i></b></div>
+      <div class="lg lt"><svg class="wm" viewBox="-4 2 172 96" width="320" role="img" aria-label="curb"><path d="M-4 70H36L50 86H84L98 70H168V86H-4Z" fill="#FF5A4E"/><g fill="#FFC930"><circle cx="56" cy="93" r="2.6"/><circle cx="63" cy="93" r="2.6"/><circle cx="70" cy="93" r="2.6"/><circle cx="77" cy="93" r="2.6"/></g><text font-family="Overpass,Arial,sans-serif" font-weight="900" font-size="80" letter-spacing="-3" fill="#14141F"><tspan x="0" y="70">c</tspan><tspan x="44" y="86" fill="#2B59FF">u</tspan><tspan x="92" y="70">rb</tspan></text></svg></div>
+      <div class="lg dk" style="background:var(--blue)"><svg class="wm" viewBox="-4 2 172 96" width="320" role="img" aria-label="curb"><path d="M-4 70H36L50 86H84L98 70H168V86H-4Z" fill="#FF5A4E"/><g fill="#FFC930"><circle cx="56" cy="93" r="2.6"/><circle cx="63" cy="93" r="2.6"/><circle cx="70" cy="93" r="2.6"/><circle cx="77" cy="93" r="2.6"/></g><text font-family="Overpass,Arial,sans-serif" font-weight="900" font-size="80" letter-spacing="-3" fill="#FFF8EC"><tspan x="0" y="70">c</tspan><tspan x="44" y="86" fill="#FFC930">u</tspan><tspan x="92" y="70">rb</tspan></text></svg></div>
     </div>
     <div class="anat">
-      <div><b>Sidewalk</b>Concrete slab. The site as it is.</div>
-      <div><b>Ramp</b>The way in. What Curb helps you build.</div>
-      <div><b>Tactile dots</b>The signal you can feel. Yellow means "act here".</div>
-      <div><b>Crossing</b>Three white bars. The road everyone can cross.</div>
+      <div><b>The kerb</b>The coral bar the letters stand on. The web as most sites build it.</div>
+      <div><b>The cut</b>A ramp dips into the kerb. That's what Curb helps you build.</div>
+      <div><b>The "u"</b>Drops into the cut, down at street level. <i>u</i> as in <i>you</i>: everyone gets in.</div>
+      <div><b>The dots</b>Tactile paving at the bottom of the ramp. Yellow means "act here".</div>
     </div>
   </section>
 
   <section>
     <h2>Colour</h2>
-    <p class="sub">Street colours carry the brand. Yellow is for action, blue is for the paid report and signage, and the severity colours are only ever used for data.</p>
+    <p class="sub">Bright, warm and friendly, like a street on a sunny day. Each colour has one job. The severity colours appear only in charts.</p>
     <div class="sw">
-      <div><i style="background:#1E2125"></i><p><b>Asphalt</b>#1E2125 · dark surfaces</p></div>
-      <div><i style="background:#ECEAE4"></i><p><b>Concrete</b>#ECEAE4 · light surfaces</p></div>
-      <div><i style="background:#F7F6F2"></i><p><b>Paper</b>#F7F6F2 · page</p></div>
-      <div><i style="background:#F2C230"></i><p><b>Tactile yellow</b>#F2C230 · action</p></div>
-      <div><i style="background:#1F5FBF"></i><p><b>Access blue</b>#1F5FBF · signs, paid</p></div>
-      <div><i style="background:#15171A"></i><p><b>Ink</b>#15171A · text</p></div>
+      <div><i style="background:#2B59FF"></i><p><b>Cobalt</b>#2B59FF · brand, paid, signs</p></div>
+      <div><i style="background:#FFC930"></i><p><b>Sunny yellow</b>#FFC930 · action, tactile dots</p></div>
+      <div><i style="background:#FF5A4E"></i><p><b>Coral</b>#FF5A4E · the kerb, highlights</p></div>
+      <div><i style="background:#FF8FC7"></i><p><b>Bubblegum</b>#FF8FC7 · glow and play</p></div>
+      <div><i style="background:#22C98B"></i><p><b>Mint</b>#22C98B · passed, good news</p></div>
+      <div><i style="background:#9B7BFF"></i><p><b>Lilac</b>#9B7BFF · structure, calm</p></div>
+      <div><i style="background:#15153A"></i><p><b>Night ink</b>#15153A · text, dark bands</p></div>
+      <div><i style="background:#FFF8EC"></i><p><b>Warm paper</b>#FFF8EC · page</p></div>
     </div>
     <p class="sign" style="margin-top:28px">Data only</p>
     <div class="sw">
-      <div><i style="background:#D9412B"></i><p><b>Critical</b>#D9412B</p></div>
-      <div><i style="background:#E8892A"></i><p><b>Serious</b>#E8892A</p></div>
-      <div><i style="background:#6D7FA3"></i><p><b>Moderate</b>#6D7FA3</p></div>
-      <div><i style="background:#A3A8AE"></i><p><b>Minor</b>#A3A8AE</p></div>
-      <div><i style="background:#2E8B57"></i><p><b>Passed</b>#2E8B57</p></div>
+      <div><i style="background:#E8343B"></i><p><b>Critical</b>#E8343B</p></div>
+      <div><i style="background:#FF9A1F"></i><p><b>Serious</b>#FF9A1F</p></div>
+      <div><i style="background:#9B7BFF"></i><p><b>Moderate</b>#9B7BFF</p></div>
+      <div><i style="background:#A7A7C4"></i><p><b>Minor</b>#A7A7C4</p></div>
+      <div><i style="background:#1FB37E"></i><p><b>Passed</b>#1FB37E</p></div>
     </div>
   </section>
 
@@ -351,16 +353,16 @@ section.blk{padding-block:84px}
   <section>
     <h2>Patterns from the street</h2>
     <div class="pats">
-      <div class="pat"><i style="background:#F2C230 radial-gradient(circle,#D9AA1C 5px,transparent 5.5px) 0 0/18px 18px"></i><p><b>Tactile paving</b>Corners, highlights, the underline on key words.</p></div>
-      <div class="pat"><i style="background:repeating-linear-gradient(90deg,#F2C230 0 60px,#1E2125 60px 100px)"></i><p><b>Road dash</b>The edge between dark and light sections.</p></div>
-      <div class="pat"><i style="background:repeating-linear-gradient(90deg,#F7F6F2 0 34px,#1E2125 34px 68px)"></i><p><b>Zebra crossing</b>Marks a crossing into a new part of the page.</p></div>
+      <div class="pat"><i style="background:#FFC930 radial-gradient(circle,#E5A800 5px,transparent 5.5px) 0 0/18px 18px"></i><p><b>Tactile paving</b>Corners, highlights, the underline on key words.</p></div>
+      <div class="pat"><i style="background:repeating-linear-gradient(90deg,#FFC930 0 60px,#FF5A4E 60px 100px)"></i><p><b>Road dash</b>The edge between dark and light sections.</p></div>
+      <div class="pat"><i style="background:repeating-linear-gradient(90deg,#FFF8EC 0 34px,#2B59FF 34px 68px)"></i><p><b>Zebra crossing</b>Marks a crossing into a new part of the page.</p></div>
     </div>
   </section>
 
   <section>
     <h2>Icons</h2>
-    <p class="sub">One per thing that locks people out. Yellow line on asphalt, rounded ends, 2.3px stroke.</p>
-    <div class="icons"><figure class="ico-cell"><span class="ci"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="3"/><circle cx="11.5" cy="13" r="2.5"/><path d="M5 23l7-7 5 5 4-4 6 6"/></svg></span><figcaption>Images</figcaption></figure><figure class="ico-cell"><span class="ci"><svg viewBox="0 0 32 32"><rect x="3" y="9" width="26" height="15" rx="3"/><path d="M8 14h2M13 14h2M18 14h2M23 14h1M9 19h14"/></svg></span><figcaption>Keyboard</figcaption></figure><figure class="ico-cell"><span class="ci"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 5a11 11 0 0 1 0 22z" class="fill"/></svg></span><figcaption>Contrast</figcaption></figure><figure class="ico-cell"><span class="ci"><svg viewBox="0 0 32 32"><circle cx="14" cy="14" r="8"/><path d="M20 20l7 7M14 10v8M10 14h8"/></svg></span><figcaption>Zoom &amp; mobile</figcaption></figure><figure class="ico-cell"><span class="ci"><svg viewBox="0 0 32 32"><path d="M6 7h20M6 13h14M6 19h20M6 25h10"/></svg></span><figcaption>Structure</figcaption></figure><figure class="ico-cell"><span class="ci"><svg viewBox="0 0 32 32"><path d="M13 19l6-6M11 15l-3 3a4 4 0 0 0 6 6l3-3M21 17l3-3a4 4 0 0 0-6-6l-3 3"/></svg></span><figcaption>Links &amp; media</figcaption></figure></div>
+    <p class="sub">One per thing that locks people out. Ink line on a bright tile, each check its own colour, rounded ends, 2.3px stroke.</p>
+    <div class="icons"><figure class="ico-cell"><span class="ci" style="--ci:var(--coral)"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="3"/><circle cx="11.5" cy="13" r="2.5"/><path d="M5 23l7-7 5 5 4-4 6 6"/></svg></span><figcaption>Images</figcaption></figure><figure class="ico-cell"><span class="ci" style="--ci:var(--blue)"><svg viewBox="0 0 32 32"><rect x="3" y="9" width="26" height="15" rx="3"/><path d="M8 14h2M13 14h2M18 14h2M23 14h1M9 19h14"/></svg></span><figcaption>Keyboard</figcaption></figure><figure class="ico-cell"><span class="ci" style="--ci:var(--yellow)"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 5a11 11 0 0 1 0 22z" class="fill"/></svg></span><figcaption>Contrast</figcaption></figure><figure class="ico-cell"><span class="ci" style="--ci:var(--mint)"><svg viewBox="0 0 32 32"><circle cx="14" cy="14" r="8"/><path d="M20 20l7 7M14 10v8M10 14h8"/></svg></span><figcaption>Zoom &amp; mobile</figcaption></figure><figure class="ico-cell"><span class="ci" style="--ci:var(--lilac)"><svg viewBox="0 0 32 32"><path d="M6 7h20M6 13h14M6 19h20M6 25h10"/></svg></span><figcaption>Structure</figcaption></figure><figure class="ico-cell"><span class="ci" style="--ci:var(--pink)"><svg viewBox="0 0 32 32"><path d="M13 19l6-6M11 15l-3 3a4 4 0 0 0 6 6l3-3M21 17l3-3a4 4 0 0 0-6-6l-3 3"/></svg></span><figcaption>Links &amp; media</figcaption></figure></div>
   </section>
 
   <section>
