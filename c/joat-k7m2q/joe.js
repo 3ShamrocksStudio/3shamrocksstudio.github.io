@@ -39,7 +39,7 @@
   sb.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.k)})});
   document.getElementById('p-btn').addEventListener('click',function(){
     var r=document.querySelector('#opt-problem input[value="'+H[cur].f+'"]'); if(r){r.checked=true; setTrade();}
-    go(1);
+    go(1); calFor();
   });
 
   /* ---------- request funnel ---------- */
@@ -123,5 +123,54 @@
     setTimeout(function(){[].forEach.call(document.querySelectorAll('.rv:not(.in)'),function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in');});},1200);
   }
 
+  /* ---------- seasons: the site's focus follows Joe's year (his words, 30 Nov 2026) ---------- */
+  var CAL='https://calendly.com/joseph-jcox/joe-of-all-trades';
+  var S={
+    winter:{pill:'Rain season',t:'water',k:'leaks',h1:'Joe finds the <span class="u">real</span> cause. Then he fixes it there.',sub:'',cta:'Book a leak check',f:'A leak or a stain after rain',house:'ceiling'},
+    spring:{pill:'Early summer',t:'amber',k:'fans',h1:'Fans up <span class="u">before</span> the heat.',sub:'Ceiling fans fitted by Joe, before the first hamsin.',cta:'Book a fan installation',f:'Ceiling fan',house:'bed'},
+    summer:{pill:'Summer',t:'repair',k:'paint',h1:'Fresh walls, done <span class="u">properly</span>.',sub:'Walls, ceilings and rooms, painted by Joe.',cta:'Book a painting visit',f:'Painting',house:'mould'},
+    chagim:{pill:'Before the chagim',t:'wood',k:'wood',h1:'Ready for the <span class="u">chagim</span>.',sub:'Shelves, beds, IKEA and the jobs you meant to do, done before the holidays.',cta:'Book a carpentry visit',f:'Shelves, beds or IKEA',house:'bed'}
+  };
+  function seasonFor(d){var m=d.getMonth(),day=d.getDate();if(m>=10||m<=2)return 'winter';if(m<=5)return 'spring';if(m===6||(m===7&&day<16))return 'summer';return 'chagim';}
+  var calOn=false,curS='winter';
+  function calUrl(){return CAL+'?hide_event_type_details=1&hide_gdpr_banner=1&primary_color=e0a02e&a1='+encodeURIComponent(val('problem')||S[curS].f);}
+  function loadCal(){
+    var box=document.getElementById('cal');
+    function init(){box.innerHTML='';window.Calendly.initInlineWidget({url:calUrl(),parentElement:box});calOn=true;}
+    if(window.Calendly){init();return;}
+    if(document.getElementById('cal-js'))return;
+    var sc=document.createElement('script');sc.id='cal-js';sc.src='https://assets.calendly.com/assets/external/widget.js';sc.async=true;sc.onload=init;document.head.appendChild(sc);
+  }
+  function calFor(){var v=val('problem')||S[curS].f;document.getElementById('cal-for').textContent=v.charAt(0).toLowerCase()+v.slice(1);if(calOn)loadCal();}
+  function applySeason(k){
+    var d=S[k]; if(!d) return; curS=k;
+    root.dataset.season=k;
+    document.getElementById('season-pill').textContent=d.pill+" · English-speaking handyman · Modi'in-Maccabim-Re'ut";
+    document.getElementById('h1').innerHTML=d.h1;
+    var sub=document.getElementById('season-sub'); sub.textContent=d.sub; sub.hidden=!d.sub;
+    document.getElementById('hero-cta').textContent=d.cta;
+    var tr=document.querySelector('.hero .trades');
+    [].forEach.call(tr.children,function(a){a.classList.toggle('in',a.dataset.k===d.k)});
+    var first=tr.querySelector('[data-k="'+d.k+'"]'); if(first) tr.insertBefore(first,tr.firstChild);
+    [].forEach.call(document.querySelectorAll('.tr[data-k]'),function(c){c.classList.toggle('in',c.dataset.k.split(' ').indexOf(d.k)>-1)});
+    var r=document.querySelector('#opt-problem input[value="'+d.f+'"]'); if(r){r.checked=true;setTrade();refresh();}
+    accent(root,d.t);
+    [].forEach.call(document.querySelectorAll('.seas button'),function(b){b.setAttribute('aria-pressed',b.dataset.season===k?'true':'false')});
+    if(H[d.house]) show(d.house);
+    calFor();
+  }
+  [].forEach.call(document.querySelectorAll('.seas button'),function(b){b.addEventListener('click',function(){applySeason(b.dataset.season);window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});})});
+  form.addEventListener('change',function(e){if(e.target.name==='problem')calFor();});
+
+  /* ---------- booking tabs: direct scheduling first ---------- */
+  var tabCal=document.getElementById('tab-cal'),tabReq=document.getElementById('tab-req'),calP=document.getElementById('cal-panel');
+  function tab(which){var c=which==='cal';tabCal.setAttribute('aria-selected',c);tabReq.setAttribute('aria-selected',!c);calP.hidden=!c;form.hidden=c;if(c)loadCal();}
+  tabCal.addEventListener('click',function(){tab('cal')});
+  tabReq.addEventListener('click',function(){tab('req')});
+  document.getElementById('to-cal').addEventListener('click',function(){tab('cal');});
+  if('IntersectionObserver' in window){var co=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!calP.hidden)loadCal();co.disconnect();}},{rootMargin:'600px 0px'});co.observe(reqSec);}else loadCal();
+
   show('ceiling'); setTrade(); go(1);
+  var q=null;try{q=new URLSearchParams(location.search).get('season')}catch(x){}
+  applySeason(S[q]?q:seasonFor(new Date()));
 })();
