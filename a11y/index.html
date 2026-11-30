@@ -408,6 +408,7 @@ function errText(j){
 }
 function scan(url,license,cb){
   var body={url:url,lang:lang}; if(license) body.license=license;
+  if(window.s3hit) s3hit("scan");
   fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)})
     .then(function(r){return r.json().catch(function(){return {ok:false,error:"generic"};});})
     .then(cb).catch(function(){cb({ok:false,error:"network"});});
@@ -547,5 +548,6 @@ var pref=store("a11y-lang"); if(pref==="en") applyLang("en");
 var qs=new URLSearchParams(location.search); if(qs.get("lang")==="en") applyLang("en"); if(qs.get("url")){ $("url").value=qs.get("url"); }
 })();
 </script>
+<script src="/js/hits.js?v=h2" defer></script>
 </body>
 </html>

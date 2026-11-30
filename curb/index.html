@@ -265,17 +265,42 @@ section.blk{padding-block:84px}
   .ribbon .wrap{flex-direction:column}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+
+/* v4: share, PDF, Israel door */
+.rb-l{display:flex;gap:16px}
+.rep-side{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.rep-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.btn.sm{padding:10px 14px;font-size:.88rem}
+.share-msg{font-size:.86rem;font-weight:700;color:var(--pass);min-height:1.2em}
+.plan .il{font-size:.88rem;color:var(--ink-2);background:var(--concrete);border-radius:8px;padding:10px 12px}
+.plan .il a{font-weight:800;color:var(--blue-d)}
+.print-head{display:none}
+@media (max-width:560px){.rep-side{align-items:flex-start}.rep-acts{justify-content:flex-start}}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;font-size:12pt}
+  .ribbon,.hd,.hero,.blk,.zebra,.ft,.t-cta,.rep-acts,.share-msg,.more-locked .btn{display:none!important}
+  .print-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #15153A;padding-bottom:8px;margin-bottom:12px}
+  .report{padding:0}.wrap{max-width:none;padding:0}
+  .js .rv{opacity:1!important;transform:none!important}
+  .tile{break-inside:avoid;border:1px solid #ccc}
+  .t-score,.t-sev,.t-checks{grid-column:span 4!important}.t-pour,.t-sig{grid-column:span 6!important}
+  .t-score{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .t-find{break-inside:auto}.find{break-inside:avoid}.find code{white-space:normal}
+  .donut-wrap{grid-template-columns:1fr;justify-items:center}.donut{width:110px;height:110px}.gauge{width:170px;height:170px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 <script>if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
-<div class="ribbon"><div class="wrap"><span>Curb is a 3Shamrocks Studio product. Staging preview.</span><a href="https://3shamrocks.com/">3shamrocks.com</a></div></div>
+<div class="ribbon"><div class="wrap"><span>Curb is a 3Shamrocks Studio product. Staging preview.</span><span class="rb-l"><a href="/a11y/" lang="he" hreflang="he">בדיקה בעברית</a><a href="https://3shamrocks.com/">3shamrocks.com</a></span></div></div>
 
 <header class="hd">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Curb home"><svg class="wm" viewBox="-4 2 172 96" width="108" role="img" aria-label="curb"><path d="M-4 70H36L50 86H84L98 70H168V86H-4Z" fill="#FF5A4E"/><g fill="#FFC930"><circle cx="56" cy="93" r="2.6"/><circle cx="63" cy="93" r="2.6"/><circle cx="70" cy="93" r="2.6"/><circle cx="77" cy="93" r="2.6"/></g><text font-family="Overpass,Arial,sans-serif" font-weight="900" font-size="80" letter-spacing="-3" fill="#14141F"><tspan x="0" y="70">c</tspan><tspan x="44" y="86" fill="#2B59FF">u</tspan><tspan x="92" y="70">rb</tspan></text></svg></a>
-    <nav aria-label="Main"><a href="#report">Sample report</a><a href="#checks">What it checks</a><a href="#how">How it works</a><a href="#why">Why it matters</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+    <nav aria-label="Main"><a href="#report">Sample report</a><a href="#checks">What it checks</a><a href="#how">How it works</a><a href="#why">Why it matters</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="/a11y/" lang="he" hreflang="he">עברית</a></nav>
     <a class="btn y" href="#top" data-focus>Scan a site</a>
   </div>
 </header>
@@ -328,12 +353,17 @@ section.blk{padding-block:84px}
 
 <section class="report" id="report" aria-labelledby="h-rep">
   <div class="wrap">
+    <div class="print-head"><svg viewBox="-4 2 172 96" width="96" aria-hidden="true"><path d="M-4 70H36L50 86H84L98 70H168V86H-4Z" fill="#FF5A4E"/><text font-family="Overpass,Arial,sans-serif" font-weight="900" font-size="80" letter-spacing="-3" fill="#14141F"><tspan x="0" y="70">c</tspan><tspan x="44" y="86" fill="#2B59FF">u</tspan><tspan x="92" y="70">rb</tspan></text></svg><span>Accessibility report · 3shamrocks.com/curb</span></div>
     <div class="rep-head rv">
       <div>
         <p class="sample" id="rep-label">Sample report</p>
         <h2 id="h-rep" style="margin-top:12px">Report for <span id="r-host">an Israeli online store</span></h2>
       </div>
-      <p class="meta" id="r-meta">Homepage scanned <b>30 Nov 2026</b></p>
+      <div class="rep-side">
+        <p class="meta" id="r-meta">Homepage scanned <b>30 Nov 2026</b></p>
+        <div class="rep-acts"><button class="btn o sm" type="button" id="share" hidden>Copy link to this report</button><button class="btn o sm" type="button" id="pdf">Save as PDF</button></div>
+        <p class="share-msg" id="share-msg" aria-live="polite"></p>
+      </div>
     </div>
     <div class="grid">
       <div class="tile t-score rv">
@@ -421,7 +451,7 @@ section.blk{padding-block:84px}
     <h2 id="h-why" class="rv">If people can't use your site, they leave. In more and more places, it's also the law.</h2>
     <p class="intro rv">Screen readers, keyboard-only users, people who zoom, people with colour blindness, older users on small phones. A few fixes in the code open the door to all of them.</p>
     <div class="laws">
-      <article class="law rv" style="--c:var(--yellow)"><p class="where">Israel</p><h3>IS 5568</h3><p>Websites that serve the public must meet the Israeli standard, which is based on WCAG, and publish an accessibility statement.</p></article>
+      <article class="law rv" style="--c:var(--yellow)"><p class="where">Israel</p><h3>IS 5568</h3><p>Websites that serve the public must meet the Israeli standard, which is based on WCAG, and publish an accessibility statement. Courts can award up to ₪50,000 per claim without proof of damage.</p></article>
       <article class="law rv" style="--c:var(--pink)"><p class="where">European Union</p><h3>European Accessibility Act</h3><p>Since 28 June 2025, many online shops and services sold in the EU must be accessible.</p></article>
       <article class="law rv" style="--c:var(--mint)"><p class="where">United States</p><h3>ADA</h3><p>Businesses are regularly sued over websites that people with disabilities can't use.</p></article>
     </div>
@@ -437,7 +467,7 @@ section.blk{padding-block:84px}
       <article class="plan rv" style="--pc:var(--mint)"><div class="pt"><h3>Free scan</h3></div><p class="pr">$0</p><p class="pd">See where you stand.</p><ul><li>Score and charts</li><li>Top 5 issues, explained</li><li>Statement and widget signals</li></ul><a class="btn o" href="#top" data-focus>Scan a site</a></article>
       <article class="plan rv" style="--pc:var(--yellow)"><div class="pt"><h3>Full report</h3></div><p class="pr">$29<small> once, one site</small></p><p class="pd">Everything wrong, and how to fix it.</p><ul><li>Every issue, with where it is</li><li>The exact code fix for each</li><li>Accessibility statement draft</li><li>Up to 10 full re-checks a day</li></ul><a class="btn y" href="https://markodave.gumroad.com/l/accessibility-report-pro" target="_blank" rel="noopener">Get the full report</a></article>
       <article class="plan pro rv" style="--pc:var(--blue)"><div class="pt"><h3>Monitor</h3><span class="pick">Best value</span></div><p class="pr">$12<small> / month</small></p><p class="pd">Stay fixed as your site changes.</p><ul><li>The full report, every week</li><li>Score history, so you see progress</li><li>Know when a new change breaks something</li><li>Cancel any time</li></ul><a class="btn b" href="https://markodave.gumroad.com/l/accessibility-monitor" target="_blank" rel="noopener">Start monitoring</a></article>
-      <article class="plan rv" style="--pc:var(--coral)"><div class="pt"><h3>Fix it for me</h3></div><p class="pr" style="font-size:2.2rem">Quote</p><p class="pd">No developer? I fix it in your code.</p><ul><li>Every issue from the full report, fixed</li><li>Accessibility statement written and published</li><li>Monitor included afterwards</li></ul><a class="btn k" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ082tbTMiwsAj5xoI3Y_H-md2nrQuqJFtpCaqk_5RIBLkznaqUv_up2mvCzU0ah2wFCivR1Beo1" target="_blank" rel="noopener">Book a 15-min call</a></article>
+      <article class="plan rv" style="--pc:var(--coral)"><div class="pt"><h3>Fix it for me</h3></div><p class="pr" style="font-size:2.2rem">Quote</p><p class="pd">No developer? I fix it in your code.</p><ul><li>Every issue from the full report, fixed</li><li>Accessibility statement written and published</li><li>Optional monitoring afterwards</li></ul><p class="il">In Israel: a fixed ₪3,900 + VAT, done in a week. <a href="/a11y/fix/" lang="en">See what's included</a></p><a class="btn k" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ082tbTMiwsAj5xoI3Y_H-md2nrQuqJFtpCaqk_5RIBLkznaqUv_up2mvCzU0ah2wFCivR1Beo1" target="_blank" rel="noopener">Book a 15-min call</a></article>
     </div>
   </div>
 </section>
@@ -527,11 +557,15 @@ section.blk{padding-block:84px}
     var s=$('status'); s.className='status'; s.innerHTML='<span class="spin"></span>'+(license?'Checking your key and running the full check…':'Scanning '+esc(url)+'… this takes about 20 seconds.');
     $('go').disabled=true;
     var body={url:url,lang:'en'}; if(license) body.license=license;
+    if(!license) ev('scan');
     fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){
       $('go').disabled=false;
-      if(!j.ok){var m=ERR[j.error]||ERR.generic;if(j.error==='license_other_domain'&&j.bound_domain)m+=j.bound_domain;if(j.error==='http_error'&&j.status)m+=' ('+j.status+')';
+      if(!j.ok){ev('scan_fail');var m=ERR[j.error]||ERR.generic;if(j.error==='license_other_domain'&&j.bound_domain)m+=j.bound_domain;if(j.error==='http_error'&&j.status)m+=' ('+j.status+')';
         if(license){$('lic-msg').textContent=m;s.textContent='';}else{s.className='status bad';s.textContent=m;}return;}
       last=url; s.textContent=''; $('lic-msg').textContent=license?'Full report unlocked.':'';
+      ev(license?'unlock_ok':'scan_ok');
+      try{history.replaceState(null,'','?url='+encodeURIComponent(j.host||url)+'#report')}catch(x){}
+      $('share').hidden=false;
       render(j,false); document.getElementById('report').scrollIntoView({behavior:'smooth'});
     }).catch(function(){ $('go').disabled=false; s.className='status bad'; s.textContent=ERR.network; });
   }
@@ -543,8 +577,19 @@ section.blk{padding-block:84px}
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
     [].forEach.call(document.querySelectorAll('.rv'),function(el){io.observe(el)});
   }
+  function ev(e){try{if(window.s3hit)window.s3hit(e)}catch(x){}}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
+    if(/accessibility-report-pro/.test(h))ev('buy_click');else if(/accessibility-monitor/.test(h))ev('monitor_click');else if(/appointments|a11y\/fix/.test(h))ev('fix_click');},true);
+  $('pdf').addEventListener('click',function(){ev('pdf');window.print();});
+  $('share').addEventListener('click',function(){var u=location.href,m=$('share-msg');ev('share');
+    function ok(){m.textContent='Link copied. Anyone with it sees a fresh scan of this site.';}
+    if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:'Accessibility report · Curb',url:u}).catch(function(){});return;}
+    if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){m.textContent=u;});else m.textContent=u;});
   render(SAMPLE,true);
+  var q=null;try{q=new URLSearchParams(location.search).get('url')}catch(x){}
+  if(q&&/^[\w.-]+(\.[a-z]{2,})(\/[^\s]*)?$|^https?:\/\//i.test(q)&&q.length<300){$('u').value=q;scan(q,'');}
 })();
 </script>
+<script src="/js/hits.js?v=h2" defer></script>
 </body>
 </html>
