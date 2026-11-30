@@ -291,6 +291,35 @@ section.blk{padding-block:84px}
   .donut-wrap{grid-template-columns:1fr;justify-items:center}.donut{width:110px;height:110px}.gauge{width:170px;height:170px}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* v5: hero report preview (replaces the street drawing) */
+.hero-art{display:grid;justify-items:center}
+.mock{position:relative;margin:0;width:min(100%,500px);background:#fff;color:var(--ink);border-radius:18px;box-shadow:0 50px 90px -40px rgba(10,10,60,.75),0 0 0 1px rgba(255,255,255,.4);overflow:hidden;transform:rotate(-1.5deg)}
+.mock-bar{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#F6F3FF;border-bottom:1px solid #ECE4F7}
+.mock-bar .dots{display:flex;gap:6px}.mock-bar .dots i{width:10px;height:10px;border-radius:50%;background:#D9D2EA}
+.mock-bar .url{flex:1;font:600 .8rem/1 var(--mono);color:var(--muted);background:#fff;border-radius:999px;padding:7px 12px}
+.mock-bar .done{font:800 .72rem/1 var(--sans);color:#0B6B47;background:#D9F6EA;border-radius:999px;padding:6px 9px}
+.mock-body{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;padding:22px 20px 16px}
+.mock-score{position:relative;text-align:center}
+.mock-score svg{width:130px;height:130px;display:block;margin:0 auto}
+.mock-score .n{position:absolute;left:0;right:0;top:34px;text-align:center}
+.mock-score .n b{display:block;font:900 2.7rem/1 var(--sans);letter-spacing:-.04em}
+.mock-score .n small{font:600 .75rem/1 var(--mono);color:var(--muted)}
+.mock-score .v{font:800 .9rem/1 var(--sans);color:var(--crit);margin-top:8px}
+.js .mock .arc{stroke-dashoffset:169.6;animation:arcin 1.4s .3s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes arcin{to{stroke-dashoffset:0}}
+.mock-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.mock-list li{display:grid;grid-template-columns:8px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--paper)}
+.mock-list i{width:8px;align-self:stretch;border-radius:4px}
+.mock-list i.crit{background:var(--crit)}.mock-list i.ser{background:var(--serious)}.mock-list i.ok{background:var(--pass)}
+.mock-list b{display:block;font-size:.86rem;line-height:1.2}
+.mock-list small{font:600 .7rem/1.3 var(--mono);color:var(--muted)}
+.mock-list em{font:800 1rem/1 var(--mono);font-style:normal}
+.mock-foot{display:flex;align-items:center;gap:12px;padding:0 20px 16px;font:600 .76rem/1 var(--mono);color:var(--muted)}
+.mock-foot .stack{flex:1;display:flex;height:10px;border-radius:5px;overflow:hidden;margin:0}
+.mock figcaption{padding:10px 20px 14px;border-top:1px dashed #ECE4F7;font-size:.78rem;color:var(--muted)}
+.mock-tag{position:relative;margin-top:-16px;justify-self:end;margin-right:4%;z-index:2;background:var(--yellow);color:var(--ink);font:800 .85rem/1 var(--sans);border-radius:999px;padding:10px 14px;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);transform:rotate(3deg)}
+@media (max-width:560px){.mock-body{grid-template-columns:1fr;gap:14px}.mock{transform:none}}
 </style>
 <script>if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
 </head>
@@ -323,31 +352,25 @@ section.blk{padding-block:84px}
       <p class="micro"><span>No sign-up</span><span>Homepage checked in seconds</span><span>English and Hebrew sites</span></p>
     </div>
     <div class="hero-art">
-      <div class="street" role="img" aria-label="Top view of a street corner with a curb cut, tactile paving and a zebra crossing, being scanned">
-        <svg viewBox="0 0 560 440" aria-hidden="true">
-          <defs>
-            <pattern id="pave" width="56" height="56" patternUnits="userSpaceOnUse"><rect width="56" height="56" fill="#FFF1DA"/><path d="M0 .5h56M.5 0v56" stroke="#F4D9B4" stroke-width="1.5"/></pattern>
-            <pattern id="dome" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#FFC930"/><circle cx="8" cy="8" r="4.2" fill="#E5A800"/><circle cx="7" cy="7" r="1.6" fill="#FFE38A"/></pattern>
-            <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC930" stop-opacity="0"/><stop offset=".85" stop-color="#FFC930" stop-opacity=".22"/><stop offset="1" stop-color="#FFC930" stop-opacity=".9"/></linearGradient>
-          </defs>
-          <rect width="560" height="440" fill="#1E1E5C"/>
-          <rect width="560" height="236" fill="url(#pave)"/>
-          <path d="M196 236h168l-34-96h-100z" fill="#FFD3C2"/>
-          <path d="M196 236l34-96h-14l-34 96zM364 236l-34-96h14l34 96z" fill="#FFB8A3"/>
-          <rect x="204" y="198" width="152" height="34" fill="url(#dome)"/>
-          <rect x="0" y="236" width="560" height="12" fill="#FF5A4E"/>
-          <rect x="196" y="236" width="168" height="12" fill="#F4D9B4"/>
-          <g fill="#FFFFFF"><rect x="200" y="268" width="24" height="150" rx="2"/><rect x="244" y="268" width="24" height="150" rx="2"/><rect x="288" y="268" width="24" height="150" rx="2"/><rect x="332" y="268" width="24" height="150" rx="2"/></g>
-          <g fill="#FFC930"><rect x="20" y="340" width="54" height="7" rx="2"/><rect x="104" y="340" width="54" height="7" rx="2"/><rect x="404" y="340" width="54" height="7" rx="2"/><rect x="488" y="340" width="54" height="7" rx="2"/></g>
-          <g transform="translate(436 70)"><circle r="38" fill="#2B59FF"/><circle cx="0" cy="-17" r="6.5" fill="#fff"/><path d="M-7-8h9l1 13h13l6 15" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 2a15 15 0 1 0 18 20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
-          <g class="scanline"><rect x="0" y="-120" width="560" height="120" fill="url(#beam)"/><rect x="0" y="-3" width="560" height="3" fill="#FFC930"/></g>
-        </svg>
-        <span class="pin p1"><i class="ok">✓</i>Contrast</span>
-        <span class="pin p2"><i class="no">!</i>Alt text</span>
-        <span class="pin p3"><i class="ok">✓</i>Zoom</span>
-        <span class="pin p4"><i class="no">!</i>Keyboard</span>
-      </div>
-      <p class="cap">A curb cut is the small ramp in the kerb. It was made for wheelchairs, and now strollers, suitcases and bikes use it too. An accessible website works the same way: better for everyone.</p>
+      <figure class="mock" aria-label="Preview of a Curb report. Real sample: an Israeli online store's homepage, scored 54 out of 100.">
+        <div class="mock-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">curb · report</span><span class="done">Scan done</span></div>
+        <div class="mock-body">
+          <div class="mock-score">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#ECE4F7" stroke-width="12"/><circle class="arc" cx="60" cy="60" r="50" fill="none" stroke="#E8343B" stroke-width="12" stroke-linecap="round" stroke-dasharray="169.6 314.2" transform="rotate(-90 60 60)"/></svg>
+            <div class="n"><b>54</b><small>/100</small></div>
+            <p class="v">Needs work</p>
+          </div>
+          <ul class="mock-list">
+            <li><i class="crit"></i><span><b>Images without alt text</b><small>Critical · WCAG 1.1.1</small></span><em>34</em></li>
+            <li><i class="ser"></i><span><b>Keyboard lands on hidden items</b><small>Serious · WCAG 4.1.2</small></span><em>50</em></li>
+            <li><i class="ser"></i><span><b>Pinch-zoom blocked on mobile</b><small>Serious · WCAG 1.4.4</small></span><em>1</em></li>
+            <li><i class="ok"></i><span><b>Page language set</b><small>Passed</small></span><em>✓</em></li>
+          </ul>
+        </div>
+        <div class="mock-foot"><span class="stack" aria-hidden="true"><i style="flex:21;background:var(--pass)"></i><i style="flex:10;background:var(--crit)"></i><i style="flex:14;background:var(--na)"></i></span><span>21 passed · 10 failed</span></div>
+        <figcaption>Real sample: an Israeli online store's homepage.</figcaption>
+      </figure>
+      <span class="mock-tag" aria-hidden="true">Free, in about 20 seconds</span>
     </div>
   </div>
 </section>
