@@ -337,7 +337,7 @@ footer a{color:var(--ink-2)}
 <section aria-labelledby="why-h">
   <div class="wrap narrow">
     <h2 id="why-h">גם עסקים טובים נשארים בחוץ</h2>
-    <p>ה-AI לא מכניס את מי שהכי טוב. הוא מכניס את מי שהוא מצליח לקרוא ולהבין. גם כש-ChatGPT מחפש ברשת, הוא שולף שמות מרישומים בגוגל ומביקורות. בבדיקות שעשינו ראינו עסקים חזקים, עם יותר ביקורות מהמתחרים, שנשארו מחוץ לחבל.</p>
+    <p>ה-AI לא מכניס את מי שהכי טוב. הוא מכניס את מי שהוא מצליח לקרוא ולהבין. גם כש-ChatGPT מחפש ברשת, הוא שולף שמות מרישומים בגוגל ומביקורות. לכן גם עסק טוב, עם ביקורות טובות, יכול להישאר מחוץ לחבל.</p>
     <p>ויש בעיה שנייה: גם כשה-AI מכיר אתכם, הוא לפעמים טועה בפרטים. עיר אחרת, שירות אחר, טלפון ישן.</p>
     <ul class="rules">
       <li><b>הרשימה</b><span class="small">שואלים את ה-AI מה שלקוח שואל: מי מומלץ בתחום שלכם בעיר שלכם. בודקים אם אתם עליה, ובאיזה מקום.</span></li>
@@ -645,7 +645,6 @@ function stampHtml(m,kind){
 function next(text,href,label,ext){
   return '<div class="next"><p>'+text+'</p><a class="btn" href="'+href+'"'+(ext?' target="_blank" rel="noopener"':"")+">"+label+(ext?NEW:"")+"</a></div>";
 }
-var CALL=function(m){if(!m||m.status!=="ok")return "";return next("רוצים שדייב יתקן את זה? 30 דקות שיחה, בלי התחייבות.",BOOK,"קבעו שיחה",true);};
 function notRun(m){return '<p class="why-not">'+esc(why(m))+"</p>";}
 
 var DESIGN_HE={offer:"מה אתם מציעים, כבר במסך הראשון",hierarchy:"סדר וחשיבות: לאן העין הולכת",trust:"סיבות לסמוך עליכם",cta:"הצעד הבא ללקוח",distinct:"עקביות ואופי (או תבנית?)"};
@@ -682,7 +681,7 @@ function render(j){
     if((s1.fixes||[]).length){h+='<ol class="fixes">';s1.fixes.forEach(function(f){h+="<li><b>"+esc(f.title)+"</b><p>"+esc(f.fix)+"</p>"+(f.google?'<p class="small muted">לפי Google: <bdi>'+esc(f.google)+"</bdi></p>":"")+"</li>";});h+="</ol>";}
     else h+="<p>Google לא מצא כאן בעיות משמעותיות.</p>";
   }
-  h+=CALL(s1)+"</div>";
+  h+="</div>";
 
   // 2. accessibility
   var a=M.a11y||{};
@@ -694,10 +693,10 @@ function render(j){
     h+="<p>"+(nw?"מצאנו "+nw+" בעיות לפי WCAG ("+[["critical","קריטיות"],["serious","חמורות"],["moderate","בינוניות"],["minor","קלות"]].filter(function(x){return c[x[0]];}).map(function(x){return c[x[0]]+" "+x[1];}).join(", ")+")":"לא מצאנו בעיות לפי WCAG בבדיקות האוטומטיות")+(a.advisory_count?", ועוד "+a.advisory_count+" המלצות":"")+"."+(a.checks_run?" הרצנו "+esc(a.checks_run)+" בדיקות על הקוד של הדף.":"")+"</p>";
     h+="<p>"+(a.statement_found?"מצאנו בדף קישור להצהרת נגישות.":"לא מצאנו בדף קישור להצהרת נגישות.")+"</p>";
     if(M.speed&&M.speed.status==="ok"&&M.speed.scores&&M.speed.scores.accessibility!=null)h+='<p class="small muted">Google Lighthouse נתן לנגישות '+esc(M.speed.scores.accessibility)+". כל כלי אוטומטי בודק דברים קצת אחרים, ואף אחד מהם לא מחליף בדיקה ידנית.</p>";
-    if((a.issues||[]).length){h+='<ol class="fixes">';a.issues.forEach(function(f){h+="<li><b>"+esc(f.title)+(KIND_HE[f.kind]?" ("+KIND_HE[f.kind]+")":"")+"</b><p>"+esc(f.why)+"</p>"+(f.fix?"<p><strong>איך מתקנים:</strong> "+esc(f.fix)+"</p>":"")+(f.count?'<p class="small muted">נמצא ב-'+esc(f.count)+(f.count===1?" מקום":" מקומות")+"</p>":"")+"</li>";});h+="</ol>";}
+    if((a.issues||[]).length){h+='<ol class="fixes">';a.issues.forEach(function(f){h+="<li><b>"+esc(f.title)+(KIND_HE[f.kind]?" ("+KIND_HE[f.kind]+")":"")+"</b><p>"+esc(f.why)+"</p>"+(f.fix?"<p><strong>איך מתקנים:</strong> "+esc(f.fix)+"</p>":"")+(f.count?'<p class="small muted">נמצא ב-'+esc(f.count)+(f.count===1?" מקום":" מקומות")+" בקוד העמוד</p>":"")+"</li>";});h+="</ol>";}
   }
   h+='<p class="small" style="margin-top:12px">בישראל, עסק שנותן שירות לציבור חייב, ברוב המקרים, שהאתר שלו יעמוד בתקן הישראלי 5568 (ברמה AA), ושיפרסם הצהרת נגישות. יש פטורים, למשל לעסקים קטנים מאוד לפי מחזור. <a href="https://3shamrocks.com/a11y/website-accessibility-law-israel.html">מי חייב ומי פטור</a>. מידע כללי, לא ייעוץ משפטי.</p>';
-  if(a.status==="ok")h+=next("רוצים שהאתר יהיה נגיש תוך שבוע, בלי תוסף? 3,900 ₪ + מע״מ, תשלום אחד.","https://3shamrocks.com/a11y/fix/","לפרטים על התיקון",false);
+  if(a.status==="ok")h+='<p class="small">רוצים שדייב יתקן את הנגישות בשבילכם? <a href="https://3shamrocks.com/a11y/fix/">נגיש בשבוע</a>.</p>';
   h+="</div>";
 
   // 3. design (AI opinion)
@@ -710,7 +709,7 @@ function render(j){
     h+="</ul>";
     if((d.top_fixes||[]).length){h+='<h4 style="margin:18px 0 0">3 התיקונים ששווים הכי הרבה</h4><ol class="fixes">';d.top_fixes.forEach(function(f){h+='<li><span class="where">'+esc(f.section)+"</span><b>"+esc(f.problem)+"</b><p>"+esc(f.fix)+"</p></li>";});h+="</ol>";}
   }
-  h+=CALL(d)+"</div>";
+  h+="</div>";
 
   // 4. content and what's missing
   var t=M.content||{};
@@ -730,14 +729,16 @@ function render(j){
       h+="</div>";
     }
   }
-  h+=CALL(t)+"</div>";
+  h+="</div>";
 
   // 5. AI visibility: a separate check, prefilled, never run automatically
   var pf=(M.ai&&M.ai.prefill)||{};
   h+='<div class="meter-sec" id="m-ai" tabindex="-1"><h3>נראות ב-AI<span class="chip">בדיקה נפרדת</span></h3>';
   h+="<p>כאן אנחנו לא מנחשים. יש בדיקה נפרדת ששואלת את Gemini מה שלקוח היה שואל, ומראה אם אתם ברשימה. מילאנו בשבילכם מה שמצאנו באתר. בדקו את השדות ולחצו על הכפתור.</p>";
   h+='<p><button class="btn ghost" type="button" id="to-ai">לבדיקת הנראות ב-AI</button></p>';
-  h+=next("רוצים שה-AI יבין מי אתם? חבילת תיקון ב-490 ₪, או מעקב חודשי ב-149 ₪.","#plans","לחבילות",false)+"</div>";
+  h+="</div>";
+  h+=next("הצעד הבא: חבילת תיקון ב-490 ₪, או מעקב חודשי ב-149 ₪.","#plans","לחבילות",false);
+  h+='<p class="small">מעדיפים לדבר? <a href="'+BOOK+'" target="_blank" rel="noopener">קבעו שיחה של 30 דקות עם דייב'+NEW+"</a></p>";
 
   h+='<p class="small muted" style="margin-top:14px">נבדק ב-'+esc(new Date(r.checked_at||Date.now()).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"}))+'. <a href="#privacy">מה נשלח ולאן</a>.</p>';
 
