@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shortlisted · לקוח שואל את ה-AI. אתם ברשימה?</title>
+<meta name="description" content="כשלקוח מבקש מ-ChatGPT או מ-Gemini המלצה, הוא מקבל רשימה קצרה. בדיקה חינם: האם העסק שלכם ברשימה, מה ה-AI יודע עליכם, ואיפה הוא טועה.">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://otkvebgrdiayjnqrytrn.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0E1A2B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D3FD8'/%3E%3Crect x='7' y='8' width='13' height='3' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='7' y='14.5' width='13' height='3' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Cpath d='M8 23.5l3 3 6-6.5' stroke='%23FFD23F' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1A2B; --ink-2:#2E3A4D; --muted:#566273; --paper:#FFFFFF; --wash:#F2F4F7; --line:#D6DCE4;
+  --brand:#1D3FD8; --brand-dark:#142C9E; --brand-tint:#E8ECFC;
+  --mark:#FFD23F; --mark-tint:#FFF6D6; --miss:#B42318; --miss-tint:#FCECEA;
+  --r:10px; --gutter:16px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Hebrew",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.6}
+a{color:var(--brand)}
+a:hover{color:var(--brand-dark)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 var(--gutter)}
+.narrow{max-width:720px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;top:-60px;right:16px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:6px;z-index:10}
+.skip:focus{top:12px}
+
+/* header */
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:20px;letter-spacing:-.01em}
+.mark svg{flex:none}
+.top small{color:var(--muted);font-size:14px}
+
+/* hero */
+.hero{padding:56px 0 40px}
+.hero .wrap{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.hero .wrap{grid-template-columns:1.1fr .9fr}}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.12;margin:0 0 18px;font-weight:700;letter-spacing:-.02em}
+.lede{font-size:19px;color:var(--ink-2);margin:0 0 28px;max-width:34em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:8px;border:0;background:var(--brand);color:#fff;font:inherit;font-weight:600;font-size:17px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--brand-dark);color:#fff}
+.btn[disabled],.btn[aria-disabled="true"]{background:#9AA3B2;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.ghost:hover{background:var(--brand-tint);color:var(--brand-dark)}
+.under{display:block;margin-top:12px;color:var(--muted);font-size:15px}
+
+/* the shortlist visual */
+.list{background:var(--wash);border:1px solid var(--line);border-radius:14px;padding:20px}
+.ask{display:flex;gap:10px;align-items:flex-start;margin-bottom:16px}
+.ask .who{flex:none;height:30px;padding:0 10px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center}
+.ask p{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:500}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:r}
+.rows li{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-height:48px}
+.rows li::before{counter-increment:r;content:counter(r);flex:none;width:24px;height:24px;border-radius:50%;background:var(--wash);color:var(--muted);font-size:13px;font-weight:600;display:grid;place-items:center}
+.bar{height:10px;border-radius:5px;background:#C9D0DB}
+.rows li.slot{border:1.5px dashed var(--brand);background:var(--brand-tint);color:var(--brand-dark);font-weight:600}
+.rows li.slot::before{background:var(--brand);color:#fff}
+
+/* sections */
+section{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.2;margin:0 0 14px;letter-spacing:-.01em}
+h3{font-size:20px;margin:0 0 6px}
+p{margin:0 0 14px}
+.muted{color:var(--muted)}
+.small{font-size:15px}
+
+.checks{display:grid;gap:20px;margin-top:24px}
+@media(min-width:760px){.checks{grid-template-columns:repeat(3,1fr)}}
+.checks div{border-top:3px solid var(--ink);padding-top:14px}
+.checks div:first-child{border-top-color:var(--brand)}
+
+/* example */
+.case{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.case-head{background:var(--ink);color:#fff;padding:18px 20px}
+.case-head p{margin:0;font-size:18px;font-weight:500}
+.case-head .tag{display:inline-block;background:var(--mark);color:var(--ink);font-size:13px;font-weight:700;border-radius:4px;padding:2px 8px;margin-bottom:8px}
+.case-body{padding:20px}
+.diff{display:grid;gap:8px;margin:0 0 14px}
+@media(min-width:640px){.diff{grid-template-columns:110px 1fr 1fr;align-items:stretch}}
+.diff .f{font-weight:600;padding-top:10px}
+.claim,.truth{border-radius:8px;padding:10px 12px;font-size:16px}
+.claim{background:var(--miss-tint);border-right:3px solid var(--miss)}
+.truth{background:var(--wash);border-right:3px solid var(--ink-2)}
+.claim b,.truth b{display:block;font-size:13px;font-weight:600;color:var(--muted)}
+
+/* form */
+form{display:grid;gap:18px;margin-top:20px}
+.field label{display:block;font-weight:600;margin-bottom:6px}
+.field .hint{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+input[type=text],input[type=url]{width:100%;min-height:50px;border:1.5px solid #8C96A6;border-radius:8px;padding:10px 14px;font:inherit;color:var(--ink);background:#fff}
+input:focus{border-color:var(--brand);outline:3px solid var(--brand-tint);outline-offset:0}
+input[aria-invalid="true"]{border-color:var(--miss)}
+.err{color:var(--miss);font-size:15px;font-weight:500;margin-top:6px}
+.two{display:grid;gap:18px}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}}
+.notice{border-radius:10px;padding:14px 16px;background:var(--mark-tint);border:1px solid #F0D27A;font-weight:500}
+.notice.bad{background:var(--miss-tint);border-color:#F1B8B1}
+
+/* loading */
+.loading{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid var(--line);border-radius:10px;margin-top:20px}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--brand-tint);border-top-color:var(--brand);animation:sp 1s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+
+/* results */
+.result{margin-top:28px}
+.score{display:grid;gap:20px;padding:24px;border-radius:14px;background:var(--ink);color:#fff}
+@media(min-width:700px){.score{grid-template-columns:200px 1fr;align-items:center}}
+.num{font-size:72px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.num small{font-size:22px;font-weight:500;opacity:.7}
+.meter{height:8px;border-radius:4px;background:rgba(255,255,255,.18);margin-top:12px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--mark)}
+.band{font-size:20px;font-weight:600;margin:0 0 8px}
+.reasons{margin:0;padding:0 20px 0 0}
+.reasons li{margin-bottom:6px}
+.test{padding:24px 0;border-bottom:1px solid var(--line)}
+.test:last-of-type{border-bottom:0}
+.test h3{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{font-size:14px;font-weight:600;border-radius:999px;padding:2px 12px;background:var(--wash);color:var(--ink-2)}
+.chip.good{background:var(--brand-tint);color:var(--brand-dark)}
+.chip.bad{background:var(--miss-tint);color:var(--miss)}
+.names-label{font-size:14px;color:var(--muted);margin:14px 0 8px;font-weight:600}
+.rows li.you{border:1.5px solid #E0B300;background:var(--mark-tint);font-weight:600}
+.rows li.you::before{background:var(--mark);color:var(--ink)}
+.rows li.out{border:1.5px dashed var(--miss);background:var(--miss-tint);color:var(--miss);font-weight:600}
+.rows li.out::before{content:"\00D7";background:var(--miss);color:#fff}
+.rows .you-tag{margin-inline-start:auto;font-size:13px;background:var(--ink);color:#fff;border-radius:4px;padding:1px 8px}
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--brand);font-weight:600;min-height:32px}
+.raw{white-space:pre-wrap;background:var(--wash);border-radius:8px;padding:14px;font-size:15px;margin-top:8px;max-height:420px;overflow:auto}
+.link-box{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.link-box input{flex:1 1 260px;font-size:14px;direction:ltr;text-align:left;min-height:44px}
+.link-box .btn{min-height:44px;font-size:15px;padding:0 16px}
+
+/* pricing */
+.plans{display:grid;gap:18px;margin-top:24px}
+@media(min-width:760px){.plans{grid-template-columns:1fr 1fr}}
+.plan{border:1.5px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.plan.main{border-color:var(--ink)}
+.price{font-size:36px;font-weight:700;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.price small{font-size:16px;font-weight:500;color:var(--muted)}
+.plan ul{padding:0 20px 0 0;margin:14px 0 20px;flex:1}
+.plan li{margin-bottom:8px}
+
+.notes ul{padding:0 20px 0 0}
+.notes li{margin-bottom:10px}
+
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+footer a{color:var(--ink-2)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#check">דלגו לבדיקה</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="./" aria-label="Shortlisted, דף הבית">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1D3FD8"/><rect x="7" y="8" width="13" height="3" rx="1.5" fill="#fff" opacity=".55"/><rect x="7" y="14.5" width="13" height="3" rx="1.5" fill="#fff" opacity=".55"/><path d="M8 23.5l3 3 6-6.5" stroke="#FFD23F" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span lang="en">Shortlisted</span>
+    </a>
+    <small>בדיקה חינם, בלי הרשמה</small>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>לקוח שואל את ה-AI. אתם ברשימה?</h1>
+      <p class="lede">כשמישהו מבקש מ-ChatGPT או מ-Gemini המלצה על בעל מקצוע בעיר שלו, הוא מקבל רשימה קצרה של כמה שמות. מי שלא ברשימה, הלקוח פשוט לא שומע עליו.</p>
+      <a class="btn" href="#check">בדקו את העסק שלכם</a>
+      <span class="under">חינם. בערך חצי דקה. בלי אימייל.</span>
+    </div>
+    <div class="list" aria-hidden="true">
+      <div class="ask"><span class="who">לקוח</span><p>מי רופאי שיניים מומלצים במודיעין?</p></div>
+      <ol class="rows">
+        <li><span class="bar" style="width:58%"></span></li>
+        <li><span class="bar" style="width:44%"></span></li>
+        <li><span class="bar" style="width:51%"></span></li>
+        <li class="slot">העסק שלכם?</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<section aria-labelledby="why-h">
+  <div class="wrap narrow">
+    <h2 id="why-h">גם עסקים טובים נשארים מחוץ לרשימה</h2>
+    <p>ה-AI לא בוחר את מי שהכי טוב. הוא בוחר את מי שהוא מצליח לקרוא ולהבין. גם כש-ChatGPT מחפש ברשת, הוא שולף שמות מרישומים בגוגל ומביקורות. בבדיקות שלנו ראינו עסקים חזקים, עם יותר ביקורות מהמתחרים, שנשארו בחוץ.</p>
+    <p>ויש בעיה שנייה: גם כשה-AI מכיר אתכם, הוא לפעמים טועה בפרטים. עיר אחרת, שירות אחר, טלפון ישן.</p>
+    <div class="checks">
+      <div><h3>הרשימה</h3><p class="small">שואלים את ה-AI מה שלקוח שואל: מי מומלץ בתחום שלכם בעיר שלכם. בודקים אם אתם שם, ובאיזה מקום.</p></div>
+      <div><h3>ההיכרות</h3><p class="small">שואלים מה הוא יודע על העסק שלכם, לפי השם.</p></div>
+      <div><h3>הדיוק</h3><p class="small">משווים את מה שהוא אמר לדף הבית שלכם: עיר, שירותים, טלפון ושם.</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="case-h">
+  <div class="wrap narrow">
+    <h2 id="case-h">דוגמה: זה קרה לנו</h2>
+    <div class="case">
+      <div class="case-head">
+        <span class="tag">דוגמה</span>
+        <p>ChatGPT טען שהסטודיו שלנו נמצא בלפיד ושהוא סטודיו לגרפיקה. מצאנו מאיפה זה הגיע ותיקנו.</p>
+      </div>
+      <div class="case-body">
+        <p class="small muted">כך נראית השוואה לאתר בתוצאת הבדיקה:</p>
+        <div class="diff">
+          <div class="f">עיר</div>
+          <div class="claim"><b>ה-AI אמר</b>לפיד</div>
+          <div class="truth"><b>באתר כתוב</b>מודיעין</div>
+        </div>
+        <div class="diff">
+          <div class="f">סוג העסק</div>
+          <div class="claim"><b>ה-AI אמר</b>סטודיו לגרפיקה</div>
+          <div class="truth"><b>באתר כתוב</b>מעצב מותג ומוצר שבונה אפליקציות עובדות עם AI</div>
+        </div>
+        <p class="small muted">הדוגמה מסכמת את מה ש-ChatGPT אמר עלינו, ולא מעתיקה את התשובה המלאה.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="check" aria-labelledby="check-h" tabindex="-1">
+  <div class="wrap narrow">
+    <h2 id="check-h">בדקו את העסק שלכם</h2>
+    <p class="muted">אנחנו שואלים את Gemini של Google בדיוק את מה שלקוח היה שואל, ומראים לכם את התשובה כמו שהיא.</p>
+    <p id="not-ready" class="notice" hidden>הבדיקה נפתחת בקרוב. אפשר לחזור לכאן בעוד כמה ימים.</p>
+    <form id="f" novalidate>
+      <div class="field">
+        <label for="business">שם העסק</label>
+        <input id="business" name="business" type="text" autocomplete="organization" maxlength="80" required placeholder="למשל: מרפאת שיניים כהן" aria-describedby="business-err">
+        <div class="err" id="business-err" hidden></div>
+      </div>
+      <div class="two">
+        <div class="field">
+          <label for="city">עיר</label>
+          <input id="city" name="city" type="text" autocomplete="address-level2" maxlength="40" required placeholder="למשל: מודיעין" aria-describedby="city-err">
+          <div class="err" id="city-err" hidden></div>
+        </div>
+        <div class="field">
+          <label for="category">תחום, ברבים</label>
+          <input id="category" name="category" type="text" maxlength="40" required placeholder="למשל: רופאי שיניים" aria-describedby="category-hint category-err">
+          <span class="hint" id="category-hint">כמו שלקוח היה שואל: חשמלאים, קוסמטיקאיות, עורכי דין</span>
+          <div class="err" id="category-err" hidden></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="website">אתר <span class="muted">(לא חובה)</span></label>
+        <input id="website" name="website" type="url" inputmode="url" autocomplete="url" maxlength="300" dir="ltr" placeholder="example.co.il" aria-describedby="website-hint website-err">
+        <span class="hint" id="website-hint">אם תזינו אתר, נשווה את מה שה-AI אומר למה שכתוב בדף הבית שלכם.</span>
+        <div class="err" id="website-err" hidden></div>
+      </div>
+      <div><button class="btn" id="go" type="submit">בדקו אותי</button></div>
+      <p class="small muted">אל תקלידו מידע פרטי. מה שתקלידו נשלח ל-Google (<a href="#privacy">פרטים</a>).</p>
+    </form>
+
+    <div id="status" role="status" aria-live="polite">
+      <div class="loading" id="loading" hidden><span class="spin" aria-hidden="true"></span><span>בודקים. זה לוקח בערך חצי דקה<span id="secs"></span>.</span></div>
+      <p class="notice bad" id="fail" hidden></p>
+      <span class="sr-only" id="done-msg"></span>
+    </div>
+
+    <div id="result" class="result" hidden tabindex="-1" aria-labelledby="res-h"></div>
+  </div>
+</section>
+
+<section id="plans" aria-labelledby="plans-h">
+  <div class="wrap">
+    <h2 id="plans-h">רוצים להיכנס לרשימה?</h2>
+    <p class="muted narrow">אנחנו לא יכולים להבטיח שה-AI ימליץ עליכם. אנחנו נותנים לכם את המידע הנכון, בצורה שמודלים יודעים לקרוא, ואתם מעדכנים אותו בעצמכם.</p>
+    <div class="plans">
+      <div class="plan main">
+        <h3>חבילת תיקון</h3>
+        <p class="price">490 ₪ <small>+ מע״מ, תשלום אחד</small></p>
+        <ul>
+          <li>קוד נתונים מובנים (schema.org) עם פרטי העסק, מוכן להדבקה, והוראות ל-Wix, ל-WordPress ולאתרים אחרים.</li>
+          <li>טקסט "אודות" ו-5 שאלות נפוצות בעברית, כתובים כך ש-AI יבין מי אתם, מה אתם עושים ואיפה.</li>
+          <li>רשימת בדיקה לשם, כתובת וטלפון ב-7 מקומות, עם קישורים.</li>
+          <li>חמשת התיקונים החשובים ביותר, לפי הבדיקה שלכם.</li>
+        </ul>
+        <p class="small muted">החבילה נוצרת אוטומטית מיד אחרי התשלום, לפי הבדיקה שהרצתם כאן.</p>
+        <a class="btn" id="buy-pack" href="#plans" aria-disabled="true">התשלום נפתח בקרוב</a>
+      </div>
+      <div class="plan">
+        <h3>מעקב חודשי</h3>
+        <p class="price">149 ₪ <small>לחודש + מע״מ</small></p>
+        <ul>
+          <li>כל מה שיש בחבילת התיקון.</li>
+          <li>קישור אישי שבו מריצים את הבדיקה מחדש, מתי שרוצים.</li>
+          <li>החבילה מתעדכנת פעם בחודש לפי הבדיקה האחרונה שלכם.</li>
+          <li>ביטול בכל רגע.</li>
+        </ul>
+        <p class="small muted">בלי דוחות במייל ובלי עבודה ידנית מצדנו. הכול בקישור שלכם.</p>
+        <a class="btn ghost" id="buy-watch" href="#plans" aria-disabled="true">התשלום נפתח בקרוב</a>
+      </div>
+    </div>
+    <p class="small" style="margin-top:18px">כבר קניתם? <a href="pack/">פתחו את החבילה שלכם</a>.</p>
+  </div>
+</section>
+
+<section class="notes" aria-labelledby="notes-h">
+  <div class="wrap narrow">
+    <h2 id="notes-h">כדאי לדעת</h2>
+    <ul>
+      <li>הבדיקה משתמשת במודל Gemini של Google. הוא עונה ממה שלמד, בלי חיפוש חי ברשת, ולכן הוא לא תמיד מכיר עסקים חדשים או קטנים.</li>
+      <li>ChatGPT, במיוחד כשהחיפוש שלו פעיל, יכול לענות אחרת. הבדיקה מראה איך מודל AI מכיר אתכם, ולא את התשובה של כל צ'אט.</li>
+      <li>מודל בלי חיפוש יכול גם להמציא שמות. לכן השמות שהוא מציע מסומנים כלא מאומתים.</li>
+      <li>כל הרצה יכולה לצאת קצת אחרת. ככה מודלים כאלה עובדים.</li>
+    </ul>
+
+    <h3 id="privacy" style="margin-top:28px">פרטיות</h3>
+    <p class="small">מה שאתם מקלידים נשלח ל-Gemini API של Google. בשימוש החינמי, Google עשויה להשתמש בזה כדי לשפר את המודלים שלה. אנחנו שומרים רק את מה שצריך כדי להציג לכם את התוצאה ואת החבילה: שם העסק, העיר, התחום, כתובת האתר, התוצאה, וגיבוב (hash) של כתובת ה-IP כדי להגביל שימוש לרעה. הכול נמחק 90 יום אחרי השימוש האחרון. אנחנו לא מבקשים אימייל. התשלום מתבצע ב-Gumroad.</p>
+
+    <h3 id="a11y" style="margin-top:28px">הצהרת נגישות</h3>
+    <p class="small">בנינו את הדף כך שאפשר להשתמש בו במקלדת בלבד, עם ניגודיות צבעים מספקת, תוויות לכל שדה, והודעות שמוקראות בקורא מסך כשהתוצאה מוכנה (aria-live). הדף נבדק בדפדפן Chrome, ברוחב מסך של מחשב ושל נייד. נתקלתם בבעיה? כתבו ל-<a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a>. עדכון אחרון: 30 בנובמבר 2026.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>נבנה על ידי <a href="https://3shamrocks.com/">3Shamrocks Studio</a></span>
+    <span><a href="#privacy">פרטיות</a> · <a href="#a11y">נגישות</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var API="https://otkvebgrdiayjnqrytrn.supabase.co/functions/v1/mamlitz-check";
+var $=function(id){return document.getElementById(id);};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});};
+var store={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+var ready=true;
+
+function setBuy(id,url,label){
+  var a=$(id);
+  if(url&&/^https:\/\/[\w.-]*gumroad\.com\//.test(url)){a.href=url;a.removeAttribute("aria-disabled");a.textContent=label;a.target="_blank";a.rel="noopener";
+    var s=document.createElement("span");s.className="sr-only";s.textContent=" (נפתח בחלון חדש)";a.appendChild(s);}
+}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[aria-disabled="true"]');if(a)e.preventDefault();});
+
+fetch(API,{method:"GET"}).then(function(r){return r.json();}).then(function(j){
+  if(!j||!j.ok)return;
+  if(!j.ready){ready=false;$("not-ready").hidden=false;$("go").disabled=true;$("go").textContent="הבדיקה נפתחת בקרוב";}
+  setBuy("buy-pack",j.pack_url,"לקנות את חבילת התיקון");
+  setBuy("buy-watch",j.watch_url,"להירשם למעקב החודשי");
+}).catch(function(){});
+
+var FIELDS={business:"כתבו את שם העסק (2 עד 80 תווים).",city:"כתבו את העיר (2 עד 40 תווים).",category:"כתבו את התחום, למשל רופאי שיניים.",website:"הכתובת לא נראית כמו אתר. נסו בצורה כמו example.co.il, או השאירו ריק."};
+function showErr(name,msg){var i=$(name),e=$(name+"-err");if(!i)return;i.setAttribute("aria-invalid",msg?"true":"false");e.hidden=!msg;e.textContent=msg||"";}
+function validate(v){
+  var bad=null;
+  ["business","city","category","website"].forEach(function(k){showErr(k,"");});
+  if(v.business.length<2||v.business.length>80)bad=bad||"business",showErr("business",FIELDS.business);
+  if(v.city.length<2||v.city.length>40)bad=bad||"city",showErr("city",FIELDS.city);
+  if(v.category.length<2||v.category.length>40)bad=bad||"category",showErr("category",FIELDS.category);
+  if(v.website&&(!/^(https?:\/\/)?[^\s\/]+\.[^\s\/]{2,}(\/\S*)?$/i.test(v.website)))bad=bad||"website",showErr("website",FIELDS.website);
+  return bad;
+}
+var MSG={not_ready:"הבדיקה נפתחת בקרוב. אפשר לחזור לכאן בעוד כמה ימים.",rate_limited:"הגעתם ל-5 בדיקות היום. אפשר לבדוק שוב מחר.",busy:"היום כבר רצו הרבה בדיקות. נסו שוב מחר.",ai_unavailable:"ה-AI לא ענה הפעם. נסו שוב בעוד דקה.",origin:"הבדיקה עובדת רק מהדף הזה.",server_error:"משהו נשבר אצלנו. נסו שוב בעוד דקה.",network:"אין חיבור לשרת. בדקו את האינטרנט ונסו שוב."};
+
+var timer=null;
+$("f").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!ready)return;
+  var v={business:$("business").value.trim(),city:$("city").value.trim(),category:$("category").value.trim(),website:$("website").value.trim()};
+  var bad=validate(v);
+  if(bad){$(bad).focus();return;}
+  $("fail").hidden=true;$("result").hidden=true;$("done-msg").textContent="";$("go").disabled=true;$("loading").hidden=false;
+  var t0=Date.now();$("secs").textContent="";
+  timer=setInterval(function(){var s=Math.round((Date.now()-t0)/1000);if(s>=5)$("secs").textContent=" ("+s+" שניות)";},1000);
+  var ctrl=window.AbortController?new AbortController():null;var kill=setTimeout(function(){if(ctrl)ctrl.abort();},90000);
+  fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(v),signal:ctrl?ctrl.signal:undefined})
+  .then(function(r){return r.json().catch(function(){return {ok:false,reason:"server_error"};});})
+  .then(function(j){
+    if(typeof j==="string"){try{j=JSON.parse(j);}catch(x){j={ok:false,reason:"server_error"};}}
+    if(!j.ok){
+      if(j.reason==="invalid"&&j.field&&FIELDS[j.field]){showErr(j.field,FIELDS[j.field]);$(j.field).focus();return;}
+      fail(MSG[j.reason]||MSG.server_error);return;
+    }
+    render(j);
+  }).catch(function(){fail(MSG.network);})
+  .then(function(){clearInterval(timer);clearTimeout(kill);$("loading").hidden=true;if(ready)$("go").disabled=false;});
+});
+function fail(m){$("fail").textContent=m;$("fail").hidden=false;}
+
+function band(s){return s>=70?"ה-AI ממליץ עליכם":s>=40?"ה-AI מכיר אתכם, אבל לא מספיק":"ה-AI כמעט לא ממליץ עליכם";}
+var FIELD_HE={city:"עיר או כתובת",address:"כתובת",services:"סוג העסק ושירותים",phone:"טלפון",name:"שם",other:"פרט אחר"};
+function render(j){
+  var r=j.result||{},h="";
+  var link=location.origin+location.pathname.replace(/[^\/]*$/,"")+"pack/#t="+j.token;
+  store.set("sl_last_token",j.token);
+  h+='<div class="score"><div><div class="num">'+esc(r.score)+'<small>/100</small></div><div class="meter" aria-hidden="true"><i style="width:'+Math.max(0,Math.min(100,+r.score||0))+'%"></i></div></div>';
+  h+='<div><h3 id="res-h" class="band">'+esc(band(r.score))+'</h3><ul class="reasons">';
+  (r.reasons||[]).forEach(function(x){h+="<li>"+esc(x)+"</li>";});
+  h+="</ul></div></div>";
+
+  // 1. the list
+  var pos=r.rec_position;
+  h+='<div class="test"><h3>הרשימה <span class="chip '+(pos?"good":"bad")+'">'+(pos?"אתם במקום "+esc(pos):(r.rec_mentioned?"הוזכרתם, לא ברשימה":"לא ברשימה"))+"</span></h3>";
+  h+='<p>שאלנו את ה-AI: <strong>"'+esc(r.question_rec)+'"</strong></p>';
+  if((r.rec_names||[]).length){
+    h+='<p class="names-label">שמות שה-AI הציע (לא אומתו)</p><ol class="rows">';
+    r.rec_names.forEach(function(n){h+="<li"+(n.you?' class="you"':"")+"><span>"+esc(n.name)+"</span>"+(n.you?'<span class="you-tag">זה אתם</span>':"")+"</li>";});
+    if(!pos)h+='<li class="out">'+esc(j.business)+": לא ברשימה</li>";
+    h+="</ol>";
+  } else h+='<p class="muted">ה-AI לא נתן רשימה של שמות.</p>';
+  h+='<details><summary>התשובה המלאה של ה-AI</summary><div class="raw">'+esc(r.answer_rec)+"</div></details></div>";
+
+  // 2. knowledge
+  var k=r.knows, kl={yes:["מכיר אתכם","good"],partial:["מכיר חלקית",""],no:["לא מכיר אתכם","bad"],unknown:["לא ברור",""]}[k]||["לא ברור",""];
+  h+='<div class="test"><h3>ההיכרות <span class="chip '+kl[1]+'">'+kl[0]+"</span></h3>";
+  h+='<p>שאלנו: <strong>"'+esc(r.question_know)+'"</strong></p>';
+  if(r.knowledge_summary)h+="<p>"+esc(r.knowledge_summary)+"</p>";
+  h+='<details><summary>התשובה המלאה של ה-AI</summary><div class="raw">'+esc(r.answer_know)+"</div></details></div>";
+
+  // 3. accuracy vs site
+  var s=r.site||{},d=r.differences||[];
+  h+='<div class="test"><h3>הדיוק מול האתר';
+  if(!s.given)h+='</h3><p class="muted">לא הזנתם אתר, אז לא השווינו. אפשר להריץ שוב עם כתובת.</p>';
+  else if(!s.ok)h+=' <span class="chip">לא נבדק</span></h3><p class="muted">לא הצלחנו לקרוא את דף הבית. אולי האתר חוסם סורקים, או נטען רק עם JavaScript.</p>';
+  else if(k==="no")h+=' <span class="chip">אין מה להשוות</span></h3><p class="muted">ה-AI לא אמר עליכם פרטים, אז אין מה להשוות לאתר.</p>';
+  else if(!d.length)h+=' <span class="chip good">אין סתירות</span></h3><p>מה שה-AI אמר עליכם לא סותר את מה שכתוב בדף הבית שלכם.</p>';
+  else{
+    h+=' <span class="chip bad">'+(d.length===1?"פרט אחד שגוי":esc(d.length)+" פרטים שגויים")+"</span></h3>";
+    d.forEach(function(x){h+='<div class="diff"><div class="f">'+esc(FIELD_HE[x.field]||"פרט")+'</div><div class="claim"><b>ה-AI אמר</b>'+esc(x.ai_claim)+'</div><div class="truth"><b>באתר כתוב</b>'+esc(x.site_text)+"</div></div>";});
+  }
+  if(s.given&&s.ok&&s.has_jsonld===false)h+='<p class="small muted">עוד דבר שמצאנו: בדף הבית שלכם אין נתונים מובנים (JSON-LD), שעוזרים למנועים ולמודלים להבין מי אתם.</p>';
+  h+="</div>";
+
+  h+='<div class="test"><h3>הקישור האישי שלכם</h3><p class="small">דרכו פותחים את חבילת התיקון אחרי הרכישה. שמרו אותו: הוא לא מופיע בשום מקום אחר.</p>';
+  h+='<div class="link-box"><label class="sr-only" for="mylink">הקישור האישי</label><input id="mylink" type="text" readonly value="'+esc(link)+'"><button class="btn ghost" type="button" id="copy">העתיקו</button></div>';
+  h+='<p class="small muted" style="margin-top:10px">נבדק ב-'+esc(new Date(r.checked_at||Date.now()).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"}))+" עם "+esc(r.model||"Gemini")+'. <a href="#plans">מה עושים עם זה?</a></p></div>';
+
+  $("done-msg").textContent="התוצאה מוכנה: ציון "+(r.score)+" מתוך 100. "+band(r.score)+".";
+  var box=$("result");box.innerHTML=h;box.hidden=false;box.focus();
+  $("copy").addEventListener("click",function(){var i=$("mylink");i.select();var done=function(){$("copy").textContent="הועתק";};
+    if(navigator.clipboard)navigator.clipboard.writeText(i.value).then(done,function(){document.execCommand("copy");done();});else{document.execCommand("copy");done();}});
+}
+})();
+</script>
+</body>
+</html>
