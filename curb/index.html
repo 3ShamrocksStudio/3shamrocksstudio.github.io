@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Overpass+Mono:wght@500;600&display=swap">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231E2125'/%3E%3Cpath d='M6 24h20v-6H17l-5-6H6z' fill='%23ECEAE4'/%3E%3Cpath d='M12 12l5 6H12z' fill='%23F2C230'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%231E2125'/%3E%3Crect x='5' y='6' width='30' height='20' rx='2' fill='%23ECEAE4'/%3E%3Cpath d='M12 26h16l-3.5-11h-9z' fill='%23CFCAC0'/%3E%3Cg fill='%23F2C230'%3E%3Ccircle cx='15.5' cy='22.6' r='1.4'/%3E%3Ccircle cx='20' cy='22.6' r='1.4'/%3E%3Ccircle cx='24.5' cy='22.6' r='1.4'/%3E%3C/g%3E%3Crect x='5' y='26' width='30' height='2.2' fill='%23F2C230'/%3E%3C/svg%3E">
 <!--
   Curb · self-serve website accessibility checker · concept by 3Shamrocks Studio · © 2026
   Brand: the curb cut. A small ramp in the kerb, made for wheelchairs, that ended up helping everyone (strollers, suitcases, bikes).
@@ -79,7 +79,7 @@ h1,h2,h3,h4{font-weight:900;line-height:1;letter-spacing:-.02em;text-wrap:balanc
 .status.bad{color:#ffb4a6}
 .hero-art{position:relative}
 .curbcut{width:100%;height:auto}
-.hero-art .cap{margin-top:14px;font-size:.88rem;color:#aeb3b8;max-width:30em}
+.hero-art .cap{margin-top:14px;font-size:.88rem;color:#aeb3b8;max-width:34em}
 
 /* report */
 .report{padding-block:64px 80px}
@@ -206,6 +206,42 @@ section.blk{padding-block:84px}
 .spin{display:inline-block;width:16px;height:16px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px;margin-right:8px}
 @keyframes sp{to{transform:rotate(360deg)}}
 
+/* v2: deeper brand */
+.logo b{position:relative}
+.dotmark{display:inline-block;width:.22em;height:.22em;border-radius:50%;background:var(--yellow);margin-left:.04em;vertical-align:baseline;box-shadow:0 0 0 .05em var(--asphalt) inset}
+.sign{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;font:800 .82rem/1 var(--sans);letter-spacing:.02em;border-radius:6px;padding:8px 12px 6px;box-shadow:inset 0 0 0 2px var(--blue),inset 0 0 0 3.5px #fff}
+.sign::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--yellow)}
+.why .sign{background:var(--yellow);color:var(--ink);box-shadow:inset 0 0 0 2px var(--yellow),inset 0 0 0 3.5px var(--ink)}
+.why .sign::before{background:var(--ink)}
+.street{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.08)}
+.street svg{width:100%;height:auto}
+.js .scanline{animation:scan 4.2s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes scan{0%{transform:translateY(0)}60%{transform:translateY(560px)}100%{transform:translateY(560px)}}
+.pin{position:absolute;display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--ink);font:800 .82rem/1 var(--sans);border-radius:999px;padding:6px 11px 5px 6px;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+.pin i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.78rem}
+.pin i.ok{background:var(--pass)}.pin i.no{background:var(--crit)}
+.p1{left:6%;top:12%}.p2{left:44%;top:28%}.p3{right:4%;top:44%}.p4{left:10%;top:60%}
+.js .pin{opacity:0;animation:pinin 4.2s ease infinite}
+.js .p1{animation-delay:.3s}.js .p2{animation-delay:.9s}.js .p3{animation-delay:1.5s}.js .p4{animation-delay:2.1s}
+@keyframes pinin{0%{opacity:0;transform:translateY(6px) scale(.96)}12%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
+.checks-sec{background:var(--paper)}
+.chk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.chk{background:#fff;border:1px solid var(--line-2);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.chk::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;background-image:radial-gradient(circle,var(--yellow) 3px,transparent 3.3px);background-size:14px 14px;opacity:.55}
+.ci{width:54px;height:54px;border-radius:12px;background:var(--asphalt);display:grid;place-items:center}
+.ci svg{width:30px;height:30px;fill:none;stroke:var(--yellow);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.ci svg .fill{fill:var(--yellow)}
+.chk h3{font-size:1.55rem}
+.chk p{color:var(--ink-2);font-size:.96rem}
+.chk .ids{font:600 .76rem/1.4 var(--mono);color:var(--muted);margin-top:auto;padding-top:8px;border-top:1px dashed var(--line)}
+.zebra{height:46px;background:repeating-linear-gradient(90deg,#F7F6F2 0 34px,var(--asphalt) 34px 68px)}
+.hero h1{letter-spacing:-.035em}
+.hero h1 span{position:relative;display:inline-block}
+.hero h1 span::after{content:"";position:absolute;left:0;right:0;bottom:-.04em;height:.12em;background-image:radial-gradient(circle,var(--yellow) .035em,transparent .04em);background-size:.16em .12em;opacity:.9}
+.t-score{background:var(--asphalt) radial-gradient(circle at 100% 0,rgba(242,194,48,.14),transparent 50%)}
+@media (max-width:1000px){.chk-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.chk-grid{grid-template-columns:1fr}.pin{font-size:.72rem}.zebra{height:30px}}
+
 @media (max-width:1000px){
   .hd nav{display:none}
   .hero .wrap{grid-template-columns:1fr;padding-block:44px 64px}
@@ -233,10 +269,10 @@ section.blk{padding-block:84px}
 <header class="hd">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Curb home">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#1E2125"/><path d="M7 30h26v-8H21l-6-8H7z" fill="#ECEAE4"/><path d="M15 14l6 8h-6z" fill="#F2C230"/><g fill="#F2C230"><circle cx="9.5" cy="34.5" r="1.4"/><circle cx="14" cy="34.5" r="1.4"/><circle cx="18.5" cy="34.5" r="1.4"/></g></svg>
-      <b>curb</b>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#1E2125"/><rect x="5" y="6" width="30" height="20" rx="2" fill="#ECEAE4"/><path d="M12 26h16l-3.5-11h-9z" fill="#CFCAC0"/><g fill="#F2C230"><circle cx="15.5" cy="22.6" r="1.25"/><circle cx="20" cy="22.6" r="1.25"/><circle cx="24.5" cy="22.6" r="1.25"/><circle cx="17.7" cy="19" r="1.25"/><circle cx="22.3" cy="19" r="1.25"/></g><rect x="5" y="26" width="30" height="2.2" fill="#F2C230"/><g fill="#F7F6F2"><rect x="12" y="30.5" width="3" height="4.5" rx=".6"/><rect x="18.5" y="30.5" width="3" height="4.5" rx=".6"/><rect x="25" y="30.5" width="3" height="4.5" rx=".6"/></g></svg>
+      <b>curb<i class="dotmark" aria-hidden="true"></i></b>
     </a>
-    <nav aria-label="Main"><a href="#report">Sample report</a><a href="#how">How it works</a><a href="#why">Why it matters</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+    <nav aria-label="Main"><a href="#report">Sample report</a><a href="#checks">What it checks</a><a href="#how">How it works</a><a href="#why">Why it matters</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
     <a class="btn y" href="#top" data-focus>Scan a site</a>
   </div>
 </header>
@@ -258,25 +294,31 @@ section.blk{padding-block:84px}
       <p class="micro"><span>No sign-up</span><span>Homepage checked in seconds</span><span>English and Hebrew sites</span></p>
     </div>
     <div class="hero-art">
-      <svg class="curbcut" viewBox="0 0 520 360" role="img" aria-label="Illustration of a curb cut: a small ramp in the kerb with yellow tactile paving">
-        <rect x="0" y="250" width="520" height="110" fill="#2B2F34"/>
-        <g fill="#F2C230"><rect x="40" y="300" width="60" height="6"/><rect x="160" y="300" width="60" height="6"/><rect x="280" y="300" width="60" height="6"/><rect x="400" y="300" width="60" height="6"/></g>
-        <path d="M0 150h200l70 100H0z" fill="#ECEAE4"/>
-        <path d="M330 150h190v100H260z" fill="#ECEAE4"/>
-        <path d="M200 150h130l-70 100z" fill="#DEDBD2"/>
-        <path d="M0 250h520v8H0z" fill="#C9C5BA"/>
-        <path d="M200 150l70 100h-10l-70-100z" fill="#BDB8AC"/>
-        <g fill="#F2C230">
-          <circle cx="226" cy="176" r="5"/><circle cx="246" cy="176" r="5"/><circle cx="266" cy="176" r="5"/><circle cx="286" cy="176" r="5"/><circle cx="306" cy="176" r="5"/>
-          <circle cx="236" cy="196" r="5"/><circle cx="256" cy="196" r="5"/><circle cx="276" cy="196" r="5"/><circle cx="296" cy="196" r="5"/>
-          <circle cx="246" cy="216" r="5"/><circle cx="266" cy="216" r="5"/><circle cx="286" cy="216" r="5"/>
-          <circle cx="256" cy="236" r="5"/><circle cx="276" cy="236" r="5"/>
-        </g>
-        <rect x="0" y="0" width="520" height="150" fill="none"/>
-        <g transform="translate(372 60)"><circle cx="40" cy="40" r="40" fill="#1F5FBF"/><circle cx="40" cy="20" r="7" fill="#fff"/><path d="M32 30h10l1 14h14l7 16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 40a16 16 0 1 0 20 22" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
-        <g transform="translate(70 70)"><rect width="60" height="44" rx="8" fill="#ECEAE4" stroke="#1E2125" stroke-width="4"/><path d="M8 14h44M8 26h30" stroke="#1E2125" stroke-width="4"/></g>
-      </svg>
-      <p class="cap">A curb cut is a small ramp in the kerb. It was made for wheelchairs, and now strollers, suitcases and bikes use it too. Accessible websites work the same way: better for everyone.</p>
+      <div class="street" role="img" aria-label="Top view of a street corner with a curb cut, tactile paving and a zebra crossing, being scanned">
+        <svg viewBox="0 0 560 440" aria-hidden="true">
+          <defs>
+            <pattern id="pave" width="56" height="56" patternUnits="userSpaceOnUse"><rect width="56" height="56" fill="#ECEAE4"/><path d="M0 .5h56M.5 0v56" stroke="#D3CFC5" stroke-width="1.5"/></pattern>
+            <pattern id="dome" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#F2C230"/><circle cx="8" cy="8" r="4.2" fill="#D9AA1C"/><circle cx="7" cy="7" r="1.6" fill="#F8DB7A"/></pattern>
+            <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2C230" stop-opacity="0"/><stop offset=".85" stop-color="#F2C230" stop-opacity=".22"/><stop offset="1" stop-color="#F2C230" stop-opacity=".9"/></linearGradient>
+          </defs>
+          <rect width="560" height="440" fill="#2B2F34"/>
+          <rect width="560" height="236" fill="url(#pave)"/>
+          <path d="M196 236h168l-34-96h-100z" fill="#DEDBD2"/>
+          <path d="M196 236l34-96h-14l-34 96zM364 236l-34-96h14l34 96z" fill="#CFCAC0"/>
+          <rect x="204" y="198" width="152" height="34" fill="url(#dome)"/>
+          <rect x="0" y="236" width="560" height="12" fill="#BDB8AC"/>
+          <rect x="196" y="236" width="168" height="12" fill="#D3CFC5"/>
+          <g fill="#F7F6F2"><rect x="200" y="268" width="24" height="150" rx="2"/><rect x="244" y="268" width="24" height="150" rx="2"/><rect x="288" y="268" width="24" height="150" rx="2"/><rect x="332" y="268" width="24" height="150" rx="2"/></g>
+          <g fill="#F2C230"><rect x="20" y="340" width="54" height="7" rx="2"/><rect x="104" y="340" width="54" height="7" rx="2"/><rect x="404" y="340" width="54" height="7" rx="2"/><rect x="488" y="340" width="54" height="7" rx="2"/></g>
+          <g transform="translate(436 70)"><circle r="38" fill="#1F5FBF"/><circle cx="0" cy="-17" r="6.5" fill="#fff"/><path d="M-7-8h9l1 13h13l6 15" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 2a15 15 0 1 0 18 20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+          <g class="scanline"><rect x="0" y="-120" width="560" height="120" fill="url(#beam)"/><rect x="0" y="-3" width="560" height="3" fill="#F2C230"/></g>
+        </svg>
+        <span class="pin p1"><i class="ok">✓</i>Contrast</span>
+        <span class="pin p2"><i class="no">!</i>Alt text</span>
+        <span class="pin p3"><i class="ok">✓</i>Zoom</span>
+        <span class="pin p4"><i class="no">!</i>Keyboard</span>
+      </div>
+      <p class="cap">A curb cut is the small ramp in the kerb. It was made for wheelchairs, and now strollers, suitcases and bikes use it too. An accessible website works the same way: better for everyone.</p>
     </div>
   </div>
 </section>
@@ -294,7 +336,7 @@ section.blk{padding-block:84px}
       <div class="tile t-score rv">
         <h3>Accessibility score</h3>
         <div class="gauge" aria-hidden="true">
-          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#3A3F45" stroke-width="12"/><circle id="g-arc" cx="60" cy="60" r="52" fill="none" stroke="#F2C230" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 327"/></svg>
+          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#3A3F45" stroke-width="12"/><circle cx="60" cy="60" r="44" fill="none" stroke="#565C63" stroke-width="3" stroke-dasharray="1.2 5.71"/><circle id="g-arc" cx="60" cy="60" r="52" fill="none" stroke="#F2C230" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 327"/></svg>
           <div class="num"><div><b id="g-num">0</b><small>out of 100</small></div></div>
         </div>
         <p class="verdict" id="g-verdict">Needs work</p>
@@ -339,9 +381,27 @@ section.blk{padding-block:84px}
   </div>
 </section>
 
+<section class="blk checks-sec" id="checks" aria-labelledby="h-checks">
+  <div class="wrap">
+    <p class="sign rv">What Curb checks</p>
+    <h2 id="h-checks" class="rv">Six things that lock people out.</h2>
+    <p class="intro rv">Every scan runs the same checks, grouped the way people actually get stuck.</p>
+    <div class="chk-grid">
+      <article class="chk rv"><span class="ci"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="3"/><circle cx="11.5" cy="13" r="2.5"/><path d="M5 23l7-7 5 5 4-4 6 6"/></svg></span><h3>Images</h3><p>Pictures without a text description are invisible to screen readers.</p><p class="ids">img-alt · image links · icon buttons</p></article>
+      <article class="chk rv"><span class="ci"><svg viewBox="0 0 32 32"><rect x="3" y="9" width="26" height="15" rx="3"/><path d="M8 14h2M13 14h2M18 14h2M23 14h1M9 19h14"/></svg></span><h3>Keyboard</h3><p>Everything must work without a mouse, and focus must never land on something hidden.</p><p class="ids">aria-hidden focus · nested controls · tab order</p></article>
+      <article class="chk rv"><span class="ci"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 5a11 11 0 0 1 0 22z" class="fill"/></svg></span><h3>Contrast</h3><p>Light grey on white looks elegant and can't be read in sunlight or with low vision.</p><p class="ids">text contrast 4.5:1 · large text 3:1</p></article>
+      <article class="chk rv"><span class="ci"><svg viewBox="0 0 32 32"><circle cx="14" cy="14" r="8"/><path d="M20 20l7 7M14 10v8M10 14h8"/></svg></span><h3>Zoom &amp; mobile</h3><p>People who zoom in to read must be allowed to.</p><p class="ids">pinch-zoom · viewport · text resize</p></article>
+      <article class="chk rv"><span class="ci"><svg viewBox="0 0 32 32"><path d="M6 7h20M6 13h14M6 19h20M6 25h10"/></svg></span><h3>Structure</h3><p>Headings, lists and labels tell assistive tech how the page is built.</p><p class="ids">headings · lists · duplicate ids · page language</p></article>
+      <article class="chk rv"><span class="ci"><svg viewBox="0 0 32 32"><path d="M13 19l6-6M11 15l-3 3a4 4 0 0 0 6 6l3-3M21 17l3-3a4 4 0 0 0-6-6l-3 3"/></svg></span><h3>Links &amp; media</h3><p>"Click here" says nothing. Videos that play forever with no pause button are hard to escape.</p><p class="ids">link text · button names · new windows · autoplay</p></article>
+    </div>
+  </div>
+</section>
+
+<div class="zebra" aria-hidden="true"></div>
+
 <section class="blk" id="how" aria-labelledby="h-how" style="background:var(--concrete)">
   <div class="wrap">
-    <p class="k dk rv">How it works</p>
+    <p class="sign rv">How it works</p>
     <h2 id="h-how" class="rv">Three steps. No account.</h2>
     <ol class="steps">
       <li class="rv"><h3>Paste your URL</h3><p>Curb loads your homepage the way a browser does and runs 45 checks based on WCAG 2.1 and the Israeli standard IS 5568.</p></li>
@@ -353,7 +413,7 @@ section.blk{padding-block:84px}
 
 <section class="blk why" id="why" aria-labelledby="h-why">
   <div class="wrap">
-    <p class="k dk rv">Why it matters</p>
+    <p class="sign rv">Why it matters</p>
     <h2 id="h-why" class="rv">If people can't use your site, they leave. In more and more places, it's also the law.</h2>
     <p class="intro rv">Screen readers, keyboard-only users, people who zoom, people with colour blindness, older users on small phones. A few fixes in the code open the door to all of them.</p>
     <div class="laws">
@@ -366,7 +426,7 @@ section.blk{padding-block:84px}
 
 <section class="blk" id="pricing" aria-labelledby="h-price">
   <div class="wrap">
-    <p class="k dk rv">Pricing</p>
+    <p class="sign rv">Pricing</p>
     <h2 id="h-price" class="rv">Start free. Pay only for the fixes.</h2>
     <div class="price-grid">
       <article class="plan rv"><div class="pt"><h3>Free scan</h3></div><p class="pr">$0</p><ul><li>Score and charts</li><li>Top issues, explained</li><li>Statement and overlay signals</li></ul><a class="btn o" href="#top" data-focus>Scan a site</a></article>
@@ -378,7 +438,7 @@ section.blk{padding-block:84px}
 
 <section class="blk" id="faq" aria-labelledby="h-faq" style="padding-top:0">
   <div class="wrap">
-    <p class="k dk rv">FAQ</p>
+    <p class="sign rv">FAQ</p>
     <h2 id="h-faq" class="rv">Good questions.</h2>
     <div class="faq">
       <details class="rv"><summary>Does a passing score mean my site is compliant?</summary><p>No. Automated checks find part of the problems, not all of them. Curb tells you what a machine can see. A full audit also needs a person to test with a keyboard and a screen reader. This isn't legal advice.</p></details>
@@ -392,7 +452,7 @@ section.blk{padding-block:84px}
 
 <footer class="ft">
   <div class="wrap">
-    <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true" style="width:34px;height:34px"><rect width="40" height="40" rx="8" fill="#ECEAE4"/><path d="M7 30h26v-8H21l-6-8H7z" fill="#1E2125"/><path d="M15 14l6 8h-6z" fill="#F2C230"/></svg><b>curb</b></a>
+    <a class="logo" href="#top"><svg style="width:34px;height:34px" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#ECEAE4"/><rect x="5" y="6" width="30" height="20" rx="2" fill="#F7F6F2"/><path d="M12 26h16l-3.5-11h-9z" fill="#CFCAC0"/><g fill="#F2C230"><circle cx="15.5" cy="22.6" r="1.25"/><circle cx="20" cy="22.6" r="1.25"/><circle cx="24.5" cy="22.6" r="1.25"/><circle cx="17.7" cy="19" r="1.25"/><circle cx="22.3" cy="19" r="1.25"/></g><rect x="5" y="26" width="30" height="2.2" fill="#F2C230"/><g fill="#F7F6F2"><rect x="12" y="30.5" width="3" height="4.5" rx=".6"/><rect x="18.5" y="30.5" width="3" height="4.5" rx=".6"/><rect x="25" y="30.5" width="3" height="4.5" rx=".6"/></g></svg><b>curb<i class="dotmark" aria-hidden="true"></i></b></a>
     <p>Curb is a product of 3Shamrocks Studio, Modi'in, Israel. Payments by Gumroad. Questions: <a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a>. © 2026 3Shamrocks Studio.</p>
   </div>
 </footer>
