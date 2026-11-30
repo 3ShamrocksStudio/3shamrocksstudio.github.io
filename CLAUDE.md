@@ -17,6 +17,7 @@
 6. **Never call a staged product "launched" or "live".**
 7. **go ahead e2e autonomous proceed** = confirmed authorisation to run to completion without check-ins.
 8. **IP: everything we make is protected.** Every page, file, doc, sheet, design, asset, logo and concept carries "© <year> 3Shamrocks Studio (Dave Markovich). All rights reserved." (visible where there is a footer, `<meta name="copyright">` on every HTML page, LICENSE in every repo). Products may have their own brand, but the IP stays with 3Shamrocks Studio. Client-supplied logos, photos and content stay their owner's and are credited as such. (Dave, 30 Nov 2026)
+9. **Design: 3SDS only, never Claude/house defaults.** No eyebrow labels over headings, no slogan triads ("No X. No Y. No Z."), no fragment headlines, no single accented headline word, no numbered step rows, no big-number stat blocks, no identical card grids, no pills/badges everywhere, no middle-dot meta strings, no fade-up on every section. Build each layout from a real object in the brand's world and use the client's own words for headings. Full list: the 3s-brand-world skill. (Dave, 30 Nov 2026)
 
 ## Multi-agent execution rules
 These govern how Claude operates inside this repo:
