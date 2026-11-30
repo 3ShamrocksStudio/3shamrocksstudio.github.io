@@ -77,4 +77,22 @@
     if(!ok){e.preventDefault();document.getElementById('f-name').focus();}
   });
   pick('leak'); go(1);
+
+  /* hero ticker: real jobs from Joe's reviews */
+  var T=[
+    ["Leak in the sunroom every time it rained","Found it: where the roof met the wall"],
+    ["Water in the apartment after every rain","Found it on the building's roof, sealed at the source"],
+    ["A moldy shower","Got to the root cause, not a cosmetic fix"],
+    ["A leaky shower and a stubborn window","Kept going until the real source was fixed"],
+    ["A balcony cover nobody could close","Figured it out"]
+  ];
+  var row=document.querySelector('.t-row'),ti=0,sym=document.getElementById('t-sym'),cau=document.getElementById('t-cause');
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(row&&!still){setInterval(function(){if(document.hidden)return;ti=(ti+1)%T.length;sym.textContent=T[ti][0];cau.textContent=T[ti][1];row.classList.remove('flip');void row.offsetWidth;row.classList.add('flip');},4200);}
+
+  /* reveal on scroll, and the How-Joe-works progress line */
+  if(document.documentElement.classList.contains('js')){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
+    [].forEach.call(document.querySelectorAll('.rv,.steps'),function(el,i){el.style.transitionDelay=(el.classList.contains('card')||el.classList.contains('case')||el.classList.contains('reel'))?((i%4)*80)+'ms':'0ms';io.observe(el);});
+  } else {document.documentElement.classList.add('no-js-steps');}
 })();
