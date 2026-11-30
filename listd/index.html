@@ -60,6 +60,10 @@ h1 .q{color:var(--velvet)}
 .btn[disabled],.btn[aria-disabled="true"]{background:#B9B3C2;box-shadow:none;cursor:not-allowed}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);box-shadow:none}
 .btn.ghost:hover{background:var(--ink);color:#fff}
+.quick{display:flex;gap:8px;flex-wrap:wrap;max-width:560px;margin:0 0 4px}
+.quick input{flex:1 1 260px;min-height:58px;border:2px solid var(--ink);border-radius:999px;padding:0 22px;font:inherit;font-size:19px;color:var(--ink);background:#fff;text-align:left}
+.quick input:focus{outline:3px solid rgba(212,167,67,.55);outline-offset:1px}
+.quick .btn{min-height:58px;padding:0 30px;font-size:19px}
 .under{display:block;margin-top:12px;color:var(--muted);font-size:16px}
 
 /* clipboard */
@@ -298,10 +302,13 @@ footer a{color:var(--ink-2)}
     <div>
       <p class="kicker">לקוח שואל את ה-AI.</p>
       <h1>אתם<br>ברשימה<span class="q">?</span></h1>
-      <p class="lede">כשמישהו מבקש מ-ChatGPT או מ-Gemini המלצה על בעל מקצוע בעיר שלו, ה-AI עומד בכניסה עם רשימה קצרה. מי שלא עליה, נשאר בחוץ. והלקוח אפילו לא יודע שהוא קיים.</p>
-      <a class="btn" href="#check">בדקו אם אתם ברשימה</a>
-      <span class="under">חינם. בערך חצי דקה. בלי אימייל.</span>
-      <a class="under" href="#site">יש לכם אתר? עשו לו בדיקת דלת</a>
+      <p class="lede">ה-AI ממליץ ללקוחות שלכם על רשימה קצרה של עסקים. הדביקו את כתובת האתר ותראו תוך דקה מה עוצר אתכם בכניסה, ואיך לתקן.</p>
+      <form class="quick" id="qf" novalidate>
+        <label for="q-url" class="sr-only">כתובת האתר שלכם</label>
+        <input id="q-url" type="url" inputmode="url" autocomplete="url" dir="ltr" maxlength="300" placeholder="your-site.co.il" required>
+        <button class="btn" type="submit">בדקו אותי</button>
+      </form>
+      <span class="under">חינם. בלי הרשמה. <a href="#check">אין אתר? בדקו לפי שם העסק</a></span>
     </div>
     <div class="board" aria-hidden="true">
       <span class="clip"></span>
@@ -772,6 +779,9 @@ $("sf").addEventListener("submit",function(e){
   .then(function(){clearInterval(timer);clearTimeout(kill);$("site-loading").hidden=true;$("site-go").disabled=false;});
 });
 })();
+
+/* hero quick check: hand the URL to the door check below and run it */
+(function(){var qf=document.getElementById("qf");if(!qf)return;qf.addEventListener("submit",function(e){e.preventDefault();var v=document.getElementById("q-url").value.trim();var t=document.getElementById("site-url");if(!t)return;t.value=v;var sec=document.getElementById("site");if(sec){sec.scrollIntoView({behavior:"smooth",block:"start"});}var f=document.getElementById("sf");if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event("submit",{cancelable:true}));});})();
 </script>
 </body>
 </html>
