@@ -21,7 +21,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '17.2.0';
+  var VER = '17.3.0';
   try { localStorage.setItem('j8x:splash', String(Date.now())); } catch (e) {} /* the 14.x black splash stays off under 2.0 */
   var J = function () { return window.J8 || null; };
   var X = function () { return window.j8x || null; };
@@ -1882,26 +1882,43 @@
       return '<button type="button" class="li" data-x="pjopen" data-id="' + esc(p.id) + '"><span class="lid" aria-hidden="true"></span><span class="lit"><b dir="auto">' + esc(youShort(p.you)) + '</b><small dir="auto">' + esc(cut(p.name || p.id, 50)) + '</small></span>' + chev() + '</button>';
     }).join('') + '</div>' + (L.length > 5 ? '<div class="sub"><button type="button" class="lnk" data-x="sp" data-id="status">+ ' + (L.length - 5) + '</button></div>' : '') + '</section>';
   }
+  /* 17.3 (Dave, 30 Nov 2026): Home opens on three lines: what went out, what came back, his one step. The rest sits behind "Show everything" (remembered per device). */
+  var TDO = { interest: ['interested', 'מעוניין'], interested: ['interested', 'מעוניין'], replied: ['replied', 'ענה'], reply: ['replied', 'ענה'], optout: ['asked to stop', 'ביקש להפסיק'], rejection: ['said no', 'אמר לא'], declined: ['said no', 'אמר לא'], redirect: ['sent us to someone else', 'הפנה למישהו אחר'], call: ['wants a call', 'רוצה שיחה'], won: ['said yes', 'אמר כן'] };
+  function tdWho(a) { return String(a.company || a.contact_name || a.domain || a.to || a.label || '').replace(/^mailto:/, ''); }
+  function tdAll() { try { return localStorage.getItem('j8:tdall') === '1'; } catch (e) { return false; } }
+  function todayBlock() {
+    var he = lang() === 'he', now = Date.now(), A = aps() || [];
+    var out = A.filter(function (a) { var v = pd(a.sent_at); return a.status === 'sent' && !isNaN(v) && now - v < 864e5; });
+    var back = A.filter(function (a) { var v = pd(a.replied_at); return !isNaN(v) && now - v < 1728e5 && v <= now + 6e4; }).sort(function (a, b) { return pd(b.replied_at) - pd(a.replied_at); });
+    var u = []; out.forEach(function (a) { var w = tdWho(a); if (w && u.indexOf(w) < 0) u.push(w); });
+    var more = function (n) { return he ? ' ועוד ' + n : ' and ' + n + ' more'; };
+    var o1 = out.length ? (he ? out.length + ' הודעות ב-24 השעות האחרונות' : out.length + (out.length === 1 ? ' message' : ' messages') + ' in the last 24 hours') + (u.length ? ': ' + u.slice(0, 3).join(', ') + (u.length > 3 ? more(u.length - 3) : '') : '') : (he ? 'שום דבר לא יצא ב-24 השעות האחרונות.' : 'Nothing went out in the last 24 hours.');
+    var b1 = back.length ? back.slice(0, 3).map(function (a) { var k = String(outcomeOf(a) || 'replied').toLowerCase(), m = TDO[k]; return tdWho(a) + ' ' + (m ? m[he ? 1 : 0] : k); }).join('; ') + (back.length > 3 ? ';' + more(back.length - 3) : '') : (he ? 'אין תשובות ביומיים האחרונים.' : 'No replies in the last 2 days.');
+    var row = function (k, v) { return '<li><b>' + esc(k) + '</b><span dir="auto">' + esc(v) + '</span></li>'; };
+    return '<section class="blk td"><ul class="tdl">' + row(he ? 'יצא' : 'Went out', o1) + row(he ? 'חזר' : 'Came back', b1) + '</ul></section>';
+  }
   function vHome() {
     pull();
     var L = deck(), first = L[0], none = !on() && !aps().length, n = none ? -1 : needCount(), x = X(), sc = x ? safe(function () { return x.score(); }, null) : null;
     var d = new Date(), dt = ''; try { dt = d.toLocaleDateString(lang() === 'he' ? 'he-IL' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Asia/Jerusalem' }); } catch (e) {}
     var h = heroBlock(n, dt) + restBand();
-    var main = aqCard() + vPort() + (restHide() ? '' : vDeals()); /* 17.2: the projects board leads Home; 17.3: one J8 question above it */
-    main += '<section class="blk first"><h2 class="hh">' + esc(t('doFirst')) + (L.length ? ' <span class="cn">1 ' + esc(t('of')) + ' ' + L.length + '</span>' : '') + '</h2>';
+    var top = todayBlock(), main = aqCard() + vPort() + (restHide() ? '' : vDeals()); /* 17.2: the projects board leads Home; 17.3: one J8 question above it */
+    top += '<section class="blk first"><h2 class="hh">' + esc(lang() === 'he' ? 'הצעד שלך' : 'Your one step') + (L.length ? ' <span class="cn">1 ' + esc(t('of')) + ' ' + L.length + '</span>' : '') + '</h2>';
     if (!first) {
-      if (none) main += failed() ? '<button type="button" class="fail" data-x="retry">' + esc(t('fail')) + '</button>' : '<div class="skel" aria-label="' + esc(t('loading')) + '"></div>';
-      else main += '<div class="clear"><img class="eight" src="brand/j8nix-mark-8-2026-11-17.svg" alt=""><p class="big">' + esc(t('clearT')) + '</p><p>' + esc(t('clearP')) + '</p>'
+      if (none) top += failed() ? '<button type="button" class="fail" data-x="retry">' + esc(t('fail')) + '</button>' : '<div class="skel" aria-label="' + esc(t('loading')) + '"></div>';
+      else top += '<div class="clear"><img class="eight" src="brand/j8nix-mark-8-2026-11-17.svg" alt=""><p class="big">' + esc(t('clearT')) + '</p><p>' + esc(t('clearP')) + '</p>'
         + (Object.keys(S.held).length ? '<div class="sub" style="justify-content:center"><button type="button" class="lnk" data-x="unhold">' + esc(t('heldBack')) + ' (' + Object.keys(S.held).length + ')</button></div>' : '') + '</div>';
-    } else main += '<div class="deck">' + cardHtml(first, false, L.length) + '</div>';
-    main += '</section>';
+    } else top += '<div class="deck">' + cardHtml(first, false, L.length) + '</div>';
+    top += '</section>';
     if (L.length > 1) main += '<section class="blk also"><h2 class="hh">' + esc(t('alsoW')) + ' <span class="cn">' + (L.length - 1) + '</span></h2><div class="lst">' + L.slice(1, 5).map(function (c) {
       return '<button type="button" class="li" data-x="sp" data-id="queue"><span class="lid o" aria-hidden="true"></span><span class="lit"><b dir="auto">' + esc(cardTitle(c)) + '</b><small>' + kindChip(c).replace(/<[^>]+>/g, '') + '</small></span>' + chev() + '</button>'; }).join('')
       + '</div><div class="sub"><button type="button" class="lnk" data-x="sp" data-id="queue">' + esc(t('seeAll')) + ' (' + (L.length - 1) + ')</button></div></section>';
     main += vFollow(5);
     main += vApr();
     var side = (none ? '' : '<section class="blk glance"><h2 class="hh">' + esc(t('glanceW')) + '</h2><p class="glx"><span><b>' + (sc ? sc.sent : 0) + '</b> ' + esc(t('sentW')) + '</span><span><b>' + (sc ? sc.rep : 0) + '</b> ' + esc((sc && sc.rep === 1) ? t('repW1') : t('repW')) + '</span><span>' + esc(t('d7')) + '</span></p>' + stallLine() + pulse() + '</section>') + askEntry();
-    return '<h1 class="sr">' + esc(t('home')) + '</h1>' + h + '<div class="hm"><div class="hmain">' + main + '</div><aside class="hside" aria-label="' + esc(t('glanceW')) + '">' + side + '</aside></div>';
+    var all = tdAll(), he = lang() === 'he';
+    return '<h1 class="sr">' + esc(t('home')) + '</h1>' + top + '<div class="tdt"><button type="button" class="lnk" data-x="tdall" aria-expanded="' + all + '">' + esc(all ? (he ? 'הסתר את השאר' : 'Hide the rest') : (he ? 'הצג הכול' : 'Show everything')) + '</button></div>'
+      + (all ? h + '<div class="hm"><div class="hmain">' + main + '</div><aside class="hside" aria-label="' + esc(t('glanceW')) + '">' + side + '</aside></div>' : '');
   }
   function vMore() {
     var j = J(), RT = rtnList(), bad = RT.map(function (r) { return agState(r); }).filter(function (s) { return s.bad; }).length, M = safe(function () { return j.inbox.list(30); }, []) || [], c = S.ask ? askCounts() : null; askLoad();
@@ -2018,6 +2035,7 @@
     if (x === 'undo') { if (undoFn) { struggle(S.sp, 'undo'); var f = undoFn; undoFn = null; var te = sr.getElementById('j2t'); if (te) te.classList.remove('on'); f(); } return; }
     if (x === 'hold') { if (S.fa && String(id) === String(S.fa)) faClear(); leave(id, 'hold', function () { S.held[id] = 1; render(true); say(t('heldT2'), function () { delete S.held[id]; render(true); }); }); return; }
     if (x === 'unhold') { S.held = {}; render(true); return; }
+    if (x === 'tdall') { try { localStorage.setItem('j8:tdall', tdAll() ? '0' : '1'); } catch (e) {} render(true); return; }
     if (x === 'tz') { S.tz = id === '2m' ? '2m' : '2w'; S.tOff = 0; try { localStorage.setItem('j8:tz', S.tz); } catch (e) {} render(true); return; }
     if (x === 'tsh') { var hs = S.tz === '2m' ? 30 : 7; S.tOff = +id === 0 ? 0 : S.tOff + (+id > 0 ? hs : -hs); render(true); if (+id === 0) { var tb = sr.querySelector('[data-x="tsh"][data-id="1"]'); if (tb) tb.focus(); } return; }
     if (x === 'tpick') { var cx = el.classList.contains('tlcx'); S.tSel = S.tSel === id ? '' : id; render(true); if (cx) { var mk = sr.querySelector('[data-fk="t:' + id.replace(/["\\]/g, '') + '"]'); if (mk) { mk.tabIndex = 0; try { mk.focus({ preventScroll: true }); } catch (e) {} } } return; } /* × hands focus back to the mark it came from */
