@@ -39,6 +39,7 @@
 <main id="top">
 
 <section class="hero" aria-labelledby="h1">
+  <div class="motif" id="motif" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-copy">
       <p class="pill"><span class="dot"></span><span id="season-pill">Rain season · English-speaking handyman · Modi'in-Maccabim-Re'ut</span></p>
@@ -61,6 +62,11 @@
           <span class="t-cause" id="t-cause">Found it: where the roof met the wall</span>
         </div>
       </div>
+      <fieldset class="todo" id="todo">
+        <legend id="todo-h">Before the next rain</legend>
+        <div class="todo-items" id="todo-items"></div>
+        <p class="todo-note">Tick what you need. It goes straight into your booking.</p>
+      </fieldset>
       <div class="ctas">
         <a class="btn amber lg" href="#request" data-book id="hero-cta">Book a time</a>
         <a class="btn wa lg" href="https://wa.me/972587478830?text=Hi%20Joe%2C%20I%20found%20you%20on%20your%20website." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.4A9.9 9.9 0 1 0 12.04 2zm4.5 12c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp Joe</a>
@@ -70,13 +76,13 @@
     <div class="hero-art">
       <div class="coat-v" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <figure class="photo">
-        <img src="hero-joe.jpg" alt="Joe at work with a drill, resurfacing a water-damaged cupboard" width="480" height="562">
-        <figcaption><span class="hand">That's Joe, on the job.</span>Resurfacing a water-damaged cupboard.</figcaption>
+        <img id="s-img" src="hero-joe.jpg" alt="Joe at work with a drill, resurfacing a water-damaged cupboard" width="480" height="562">
+        <figcaption><span class="hand" id="s-hand">That's Joe, on the job.</span><span id="s-cap">Resurfacing a water-damaged cupboard.</span></figcaption>
       </figure>
       <blockquote class="sticker">
         <span class="stars" aria-label="Five stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z"/></svg></span>
-        <p>"He showed up on the minute he promised, and came back twice more, also exactly on time."</p>
-        <cite>R. Michelson · sunroom leak</cite>
+        <p id="s-quote">"He showed up on the minute he promised, and came back twice more, also exactly on time."</p>
+        <cite id="s-cite">R. Michelson · sunroom leak</cite>
       </blockquote>
     </div>
   </div>

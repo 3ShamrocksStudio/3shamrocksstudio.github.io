@@ -125,6 +125,36 @@
 
   /* ---------- seasons: the site's focus follows Joe's year (his words, 30 Nov 2026) ---------- */
   var CAL='https://calendly.com/joseph-jcox/joe-of-all-trades';
+  var LOOK={
+    winter:{img:'roof.jpg',alt:'A ledge Joe sealed against leaks',hand:'Sealed before the rain.',cap:'A ledge Joe sealed against leaks.',q:'"He showed up on the minute he promised, and came back twice more, also exactly on time."',c:'R. Michelson · sunroom leak',todoH:'Before the next rain',todo:['Stain on a ceiling','Window frames','Mirpeset or roof joint','Shower seals']},
+    spring:{img:'reel-screen.jpg',alt:'Joe installing an animal-resistant window screen',hand:'Getting homes ready for summer.',cap:'Installing an animal-resistant screen.',q:'"I would highly recommend as not only a handyman, but a kind and pleasant person to work with."',c:'R. Michelson',todoH:'Before the heat',todo:['Ceiling fans','Window screens','Pergola or shade','Something else']},
+    summer:{img:'hero-joe.jpg',alt:'Joe at work with a drill',hand:"That's Joe, on the job.",cap:'Resurfacing a water-damaged cupboard.',q:'"He is friendly, helpful and very reasonably priced."',c:'Y. Franklin',todoH:'Summer jobs',todo:['Paint a room','Ceilings','Plaster cracks','Doors and frames']},
+    chagim:{img:'bed.jpg',alt:'A wooden bunk bed Joe built',hand:'Built by Joe.',cap:'A bunk bed, made to fit the room.',q:'"Joseph talks through projects very clearly, explaining what the options are and their cost, without pushing the customer to select the most expensive."',c:'D. Harris · carpentry',todoH:'Before the chagim',todo:['Shelves','Beds','IKEA assembly','Cabinet resurfacing']}
+  };
+  function motif(k){
+    var m=document.getElementById('motif'),h='';
+    if(k==='winter'){for(var i=0;i<46;i++)h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;animation-delay:-'+(Math.random()*2).toFixed(2)+'s;animation-duration:'+(0.9+Math.random()*0.9).toFixed(2)+'s;height:'+(40+Math.random()*60|0)+'px"></i>';}
+    if(k==='spring')h='<svg class="fan" viewBox="-100 -100 200 200"><g>'+[0,72,144,216,288].map(function(a){return '<path transform="rotate('+a+')" d="M6-8C20-60 70-80 88-62 96-52 60-20 10 4Z"/>'}).join('')+'</g><circle r="16"/><circle r="6" class="hub"/></svg>';
+    if(k==='summer')h='<svg class="stroke" viewBox="0 0 1200 400" preserveAspectRatio="none"><path d="M-40 300C200 250 380 330 600 280S980 230 1240 270"/><path class="s2" d="M-40 350C240 320 420 380 660 340S1000 300 1240 330"/></svg><span class="sun"></span>';
+    if(k==='chagim'){h='<svg class="lights" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 10Q300 110 600 30T1200 20"/></svg>';for(var j=0;j<18;j++){var x=j/17,y=x<.5?10+100*Math.sin(x*Math.PI*2)*.8:20+40*Math.sin((x-.5)*Math.PI*2)*.6;h+='<b class="bulb" style="left:'+(x*100).toFixed(1)+'%;top:'+(Math.max(6,y)|0)+'px;animation-delay:-'+(Math.random()*3).toFixed(2)+'s"></b>';}}
+    m.innerHTML=h;
+  }
+  function todo(k){
+    var L=LOOK[k],box=document.getElementById('todo-items');
+    document.getElementById('todo-h').textContent=L.todoH;
+    box.innerHTML=L.todo.map(function(t,i){return '<label><input type="checkbox" value="'+t+'" id="td-'+i+'"><span>'+t+'</span></label>'}).join('');
+  }
+  function picked(){return [].map.call(document.querySelectorAll('#todo-items input:checked'),function(x){return x.value});}
+  function look(k){
+    var L=LOOK[k],im=document.getElementById('s-img');
+    im.src=L.img;im.alt=L.alt;
+    document.getElementById('s-hand').textContent=L.hand;document.getElementById('s-cap').textContent=L.cap;
+    document.getElementById('s-quote').textContent=L.q;document.getElementById('s-cite').textContent=L.c;
+    var fig=im.closest('.photo');fig.classList.remove('swap');void fig.offsetWidth;fig.classList.add('swap');
+    if(!reduce)motif(k);else document.getElementById('motif').innerHTML='';
+    todo(k);
+  }
+  document.getElementById('todo-items').addEventListener('change',function(){calFor();});
   var S={
     winter:{pill:'Rain season',t:'water',k:'leaks',h1:'Joe finds the <span class="u">real</span> cause. Then he fixes it there.',sub:'',cta:'Book a leak check',f:'A leak or a stain after rain',house:'ceiling'},
     spring:{pill:'Early summer',t:'amber',k:'fans',h1:'Fans up <span class="u">before</span> the heat.',sub:'Ceiling fans fitted by Joe, before the first hamsin.',cta:'Book a fan installation',f:'Ceiling fan',house:'bed'},
@@ -133,7 +163,8 @@
   };
   function seasonFor(d){var m=d.getMonth(),day=d.getDate();if(m>=10||m<=2)return 'winter';if(m<=5)return 'spring';if(m===6||(m===7&&day<16))return 'summer';return 'chagim';}
   var calOn=false,curS='winter';
-  function calUrl(){return CAL+'?hide_event_type_details=1&hide_gdpr_banner=1&primary_color=e0a02e&a1='+encodeURIComponent(val('problem')||S[curS].f);}
+  function forText(){var p=picked();return p.length?p.join(', '):(val('problem')||S[curS].f);}
+  function calUrl(){return CAL+'?hide_event_type_details=1&hide_gdpr_banner=1&primary_color=e0a02e&a1='+encodeURIComponent(forText());}
   function loadCal(){
     var box=document.getElementById('cal');
     function init(){box.innerHTML='';window.Calendly.initInlineWidget({url:calUrl(),parentElement:box});calOn=true;}
@@ -141,7 +172,7 @@
     if(document.getElementById('cal-js'))return;
     var sc=document.createElement('script');sc.id='cal-js';sc.src='https://assets.calendly.com/assets/external/widget.js';sc.async=true;sc.onload=init;document.head.appendChild(sc);
   }
-  function calFor(){var v=val('problem')||S[curS].f;document.getElementById('cal-for').textContent=v.charAt(0).toLowerCase()+v.slice(1);if(calOn)loadCal();}
+  function calFor(){var v=forText();document.getElementById('cal-for').textContent=v.toLowerCase();if(calOn)loadCal();}
   function applySeason(k){
     var d=S[k]; if(!d) return; curS=k;
     root.dataset.season=k;
@@ -157,6 +188,7 @@
     accent(root,d.t);
     [].forEach.call(document.querySelectorAll('.seas button'),function(b){b.setAttribute('aria-pressed',b.dataset.season===k?'true':'false')});
     if(H[d.house]) show(d.house);
+    look(k);
     calFor();
   }
   [].forEach.call(document.querySelectorAll('.seas button'),function(b){b.addEventListener('click',function(){applySeason(b.dataset.season);window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});})});
