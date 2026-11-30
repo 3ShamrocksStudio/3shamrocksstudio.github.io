@@ -427,28 +427,28 @@ section.blk{padding-block:92px}
 .hero .wrap{z-index:1}
 .motif{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .ticker{display:none}
-html[data-season="winter"] .hero::before{background:radial-gradient(70% 90% at 85% 0%,rgba(47,106,146,.55),transparent 62%),radial-gradient(50% 70% at 0% 100%,rgba(46,125,118,.3),transparent 60%)}
-html[data-season="spring"] .hero::before{background:radial-gradient(60% 80% at 88% 8%,rgba(224,160,46,.42),transparent 60%),radial-gradient(55% 70% at 0% 100%,rgba(86,115,58,.38),transparent 62%)}
-html[data-season="summer"] .hero::before{background:radial-gradient(60% 80% at 90% 0%,rgba(224,160,46,.38),transparent 58%),radial-gradient(60% 80% at 10% 100%,rgba(193,96,43,.42),transparent 62%)}
-html[data-season="chagim"] .hero::before{background:radial-gradient(60% 80% at 80% 0%,rgba(156,107,50,.55),transparent 62%),radial-gradient(50% 70% at 0% 100%,rgba(224,160,46,.25),transparent 60%)}
+html[data-season="winter"] .hero::before{background:radial-gradient(70% 90% at 85% 0%,rgba(47,106,146,.36),transparent 62%),radial-gradient(50% 70% at 0% 100%,rgba(46,125,118,.2),transparent 60%)}
+html[data-season="spring"] .hero::before{background:radial-gradient(60% 80% at 88% 8%,rgba(224,160,46,.24),transparent 60%),radial-gradient(55% 70% at 0% 100%,rgba(86,115,58,.22),transparent 62%)}
+html[data-season="summer"] .hero::before{background:radial-gradient(60% 80% at 90% 0%,rgba(224,160,46,.22),transparent 58%),radial-gradient(60% 80% at 10% 100%,rgba(193,96,43,.24),transparent 62%)}
+html[data-season="chagim"] .hero::before{background:radial-gradient(60% 80% at 80% 0%,rgba(156,107,50,.34),transparent 62%),radial-gradient(50% 70% at 0% 100%,rgba(224,160,46,.14),transparent 60%)}
 /* winter: rain */
-.motif>i{position:absolute;top:-120px;width:2px;border-radius:2px;background:linear-gradient(rgba(225,235,243,0),rgba(225,235,243,.45));animation:rain linear infinite}
+.motif>i{position:absolute;top:-120px;width:2px;border-radius:2px;background:linear-gradient(rgba(225,235,243,0),rgba(225,235,243,.16));animation:rain linear infinite}
 @keyframes rain{to{transform:translateY(1100px)}}
 /* spring: ceiling fan */
-.motif .fan{position:absolute;right:30%;top:-220px;width:min(560px,80vw);height:auto;opacity:.13;animation:spin 9s linear infinite;transform-origin:50% 50%}
+.motif .fan{position:absolute;right:30%;top:-220px;width:min(560px,80vw);height:auto;opacity:.05;animation:spin 30s linear infinite;transform-origin:50% 50%}
 .motif .fan path{fill:var(--amber)}.motif .fan circle{fill:var(--paper)}.motif .fan .hub{fill:var(--amber)}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* summer: paint strokes + sun */
 .motif .stroke{position:absolute;left:0;right:0;bottom:0;width:100%;height:55%}
-.motif .stroke path{fill:none;stroke:var(--repair);stroke-width:46;stroke-linecap:round;opacity:.22;stroke-dasharray:1600;stroke-dashoffset:1600;animation:paint 2.4s cubic-bezier(.4,0,.2,1) forwards}
-.motif .stroke .s2{stroke:var(--amber);opacity:.16;animation-delay:.5s}
+.motif .stroke path{fill:none;stroke:var(--repair);stroke-width:40;stroke-linecap:round;opacity:.09;stroke-dasharray:1600;stroke-dashoffset:1600;animation:paint 2.4s cubic-bezier(.4,0,.2,1) forwards}
+.motif .stroke .s2{stroke:var(--amber);opacity:.06;animation-delay:.5s}
 @keyframes paint{to{stroke-dashoffset:0}}
-.motif .sun{position:absolute;right:6%;top:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(224,160,46,.35),transparent 65%)}
+.motif .sun{position:absolute;right:6%;top:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(224,160,46,.14),transparent 65%)}
 /* chagim: warm string lights */
 .motif .lights{position:absolute;left:0;top:0;width:100%;height:130px}
-.motif .lights path{fill:none;stroke:rgba(247,244,236,.28);stroke-width:2}
-.motif .bulb{position:absolute;width:12px;height:16px;margin-left:-6px;border-radius:50% 50% 45% 45%;background:var(--amber);box-shadow:0 0 18px 6px rgba(224,160,46,.45);animation:twinkle 2.6s ease-in-out infinite}
-@keyframes twinkle{50%{opacity:.35;box-shadow:0 0 6px 2px rgba(224,160,46,.2)}}
+.motif .lights path{fill:none;stroke:rgba(247,244,236,.12);stroke-width:1.5}
+.motif .bulb{position:absolute;width:7px;height:9px;margin-left:-3px;border-radius:50% 50% 45% 45%;background:var(--amber);opacity:.55;box-shadow:0 0 8px 2px rgba(224,160,46,.2);animation:twinkle 5s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.3}}
 /* coat: the season's colour runs wider */
 html[data-season="winter"] .coat i:nth-child(1),html[data-season="winter"] .coat-v i:nth-child(1){flex:2.6}
 html[data-season="spring"] .coat i:nth-child(6),html[data-season="spring"] .coat-v i:nth-child(6){flex:2.6}
@@ -474,3 +474,8 @@ html[data-season="chagim"] .coat i:nth-child(4),html[data-season="chagim"] .coat
 .todo-note{font-size:.82rem;color:#b9b6ab;margin-top:10px}
 @media (prefers-reduced-motion:reduce){.motif{display:none}}
 @media (max-width:1000px){.motif .fan{right:-30%;top:-120px}}
+
+/* v7: calmer hero */
+.hero .trades{display:none}
+.todo-note{display:none}
+.zero{margin-top:18px}
