@@ -67,3 +67,23 @@ GRANT EXECUTE ON FUNCTION public.mamlitz_hit(text) TO service_role;
 SELECT cron.schedule('mamlitz_cleanup', '17 3 * * *',
   $c$DELETE FROM public.mamlitz_checks WHERE updated_at < now() - interval '90 days';
      DELETE FROM public.mamlitz_hits WHERE day < (now() AT TIME ZONE 'Asia/Jerusalem')::date - 3;$c$);
+
+-- ---------- listd-site: the door check for a website (site.ts + site-he.ts + shared.ts) ----------
+-- Applied as migration listd_sites (30 Nov 2026). Deployed edge function: listd-site, verify_jwt=false.
+--   listd_sites: the checked URL, the result (scores, fixes, first-screen screenshot), a SHA-256 of
+--     (salt + IP) and a random token. Rate limits reuse mamlitz_hits (buckets site:ip:<hash>, site:global).
+-- Retention: pg_cron job listd_sites_cleanup (03:27 UTC daily) deletes rows 90 days after created_at.
+-- Access: RLS on, no policies, all grants revoked from anon/authenticated; the function uses the service role.
+CREATE TABLE IF NOT EXISTS public.listd_sites (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  url text NOT NULL CHECK (length(url) <= 600),
+  result jsonb NOT NULL DEFAULT '{}'::jsonb,
+  ip_hash text CHECK (ip_hash IS NULL OR ip_hash ~ '^[0-9a-f]{64}$'),
+  token text NOT NULL UNIQUE CHECK (token ~ '^[0-9a-f]{48}$')
+);
+ALTER TABLE public.listd_sites ENABLE ROW LEVEL SECURITY;
+CREATE INDEX IF NOT EXISTS listd_sites_created ON public.listd_sites (created_at);
+REVOKE ALL ON public.listd_sites FROM anon, authenticated;
+SELECT cron.schedule('listd_sites_cleanup', '27 3 * * *',
+  $c$DELETE FROM public.listd_sites WHERE created_at < now() - interval '90 days';$c$);

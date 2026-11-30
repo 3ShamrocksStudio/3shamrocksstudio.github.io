@@ -1,4 +1,4 @@
-// Shared helpers for the Mamlitz edge functions (mamlitz-check, mamlitz-pack).
+// Shared helpers for the Listd edge functions (mamlitz-check, mamlitz-pack, listd-site).
 // Supabase project otkvebgrdiayjnqrytrn. No secrets in this file: GEMINI_API_KEY and the
 // service role key come from the function environment.
 // deno-lint-ignore-file no-explicit-any
@@ -83,7 +83,7 @@ export function clean(v: unknown, max: number): string {
 export const noDash = (s: string) => s.replace(/\s*[\u2014\u2013]\s*/g, ", ").replace(/,\s*,/g, ",");
 
 // ---------- Gemini (no tools: search grounding is not on the free tier) ----------
-export type GemOpts = { system?: string; schema?: any; maxTokens?: number; temperature?: number; timeoutMs?: number };
+export type GemOpts = { system?: string; schema?: any; maxTokens?: number; temperature?: number; timeoutMs?: number; fallbackMs?: number; images?: { mime: string; data: string }[] };
 export async function gemini(prompt: string, o: GemOpts = {}): Promise<{ text: string; model: string }> {
   const key = geminiKey();
   if (!key) throw new Error("not_ready");
@@ -93,7 +93,9 @@ export async function gemini(prompt: string, o: GemOpts = {}): Promise<{ text: s
     generationConfig.responseMimeType = "application/json";
     generationConfig.responseSchema = o.schema;
   }
-  const body: any = { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig };
+  const input: any[] = (o.images || []).map((im) => ({ inline_data: { mime_type: im.mime, data: im.data } }));
+  input.push({ text: prompt });
+  const body: any = { contents: [{ role: "user", parts: input }], generationConfig };
   if (o.system) body.systemInstruction = { parts: [{ text: o.system }] };
   let last = "";
   for (const [i, model] of [PRIMARY_MODEL, FALLBACK_MODEL].entries()) {
@@ -102,7 +104,7 @@ export async function gemini(prompt: string, o: GemOpts = {}): Promise<{ text: s
         method: "POST",
         headers: { "content-type": "application/json", "x-goog-api-key": key },
         body: JSON.stringify(body),
-        signal: AbortSignal.timeout(i === 0 ? (o.timeoutMs ?? 20_000) : 15_000),
+        signal: AbortSignal.timeout(i === 0 ? (o.timeoutMs ?? 20_000) : (o.fallbackMs ?? 15_000)),
       });
       if (!r.ok) {
         last = `${model}:${r.status}`;
