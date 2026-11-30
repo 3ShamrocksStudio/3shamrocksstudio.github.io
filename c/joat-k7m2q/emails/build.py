@@ -49,7 +49,7 @@ def shell(title, pre, hello, headline, inner):
  <tr><td>{coat(8)}</td></tr>
  <tr><td class="px" style="background:{C['char']};padding:22px 36px">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-   <td width="78"><img src="{BASE}logo-dark.png" width="72" height="58" alt="Joe of All Trades" style="display:block;border:0"></td>
+   <td width="104"><img src="{BASE}logo-plate.png" width="96" height="74" alt="Joe of All Trades" style="display:block;border:0"></td>
    <td style="font-family:{HEAD};color:#fff;font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-align:right">Finds the cause.<br><span style="color:{C['amber']}">Fixes it there.</span></td>
   </tr></table>
  </td></tr>
