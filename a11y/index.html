@@ -321,7 +321,7 @@ score:"ציון",of100:"/100",noScore:"אין ציון",noScoreWhy:"העמוד �
 found:"נמצאו",issuesKinds:"סוגי בעיות",checksRun:"בדיקות הורצו",passed:"עברו",sev:{critical:"קריטי",serious:"חמור",moderate:"בינוני",minor:"קל"},
 overlayYes:"זוהה תוסף נגישות: ",overlayNote:"תוסף משנה את התצוגה אבל לא מתקן את הקוד. הבעיות למטה נמצאו בקוד עצמו, גם עם התוסף.",overlayNo:"לא זוהה תוסף נגישות",overlayNoNote:"וזה בסדר: תיקון בקוד עדיף על תוסף.",overlayNoJs:"לא נמצא תפריט נגישות ב-HTML של העמוד",jsCheck:"ייתכן שהוא מתווסף ב-JavaScript. בדקו ידנית.",
 stmtYes:"נמצא קישור להצהרת נגישות",stmtNo:"לא נמצא קישור להצהרת נגישות",stmtNoNote:"בישראל זו דרישה לאתר שנותן שירות לציבור. הדוח המלא כולל טיוטה מוכנה.",stmtNoJs:"לא נמצא קישור להצהרת נגישות ב-HTML של העמוד",
-times:"מופעים",times1:"מופע אחד",wcag:"WCAG",examples:"דוגמאות מהעמוד:",howFix:"איך מתקנים:",noIssues:"הבדיקות האוטומטיות לא מצאו בעיות בעמוד הזה. זה סימן טוב, אבל לא אישור: עדיין כדאי בדיקה ידנית.",
+times:"מופעים בקוד העמוד",times1:"מופע אחד בקוד העמוד",countNote:"המספרים סופרים את מה שיש בקוד ה-HTML שהאתר שולח. בעמוד הזה סקריפטים משנים חלקים אחרי הטעינה, אז בדיקה בדפדפן יכולה לספור יותר או פחות.",wcag:"WCAG",examples:"דוגמאות מהעמוד:",howFix:"איך מתקנים:",noIssues:"הבדיקות האוטומטיות לא מצאו בעיות בעמוד הזה. זה סימן טוב, אבל לא אישור: עדיין כדאי בדיקה ידנית.",
 topIssues:"הבעיות החמורות ביותר",allIssues:"כל הבעיות שנמצאו",moreHidden:function(n){return "ועוד "+n+" סוגי בעיות בדוח המלא.";},
 ctaTitle:"הדוח המלא",ctaPrice:"29 דולר לאתר, תשלום חד-פעמי",ctaL1:"כל הבעיות שנמצאו, עם דוגמאות מהעמוד שלכם",ctaL2:"איך לתקן כל בעיה, עם קוד לדוגמה",ctaL3:"טיוטת הצהרת נגישות בעברית ובאנגלית, ממולאת מהבדיקה",ctaL4:"הדפסה או שמירה כ-PDF, ובדיקות חוזרות לאותו אתר (עד 10 ביום)",
 ctaBtn:"לרכישת הדוח המלא",ctaSoon:"הדוח המלא יהיה זמין לרכישה בקרוב.",licLabel:"כבר קניתם? הדביקו את מפתח הרישיון",licBtn:"פתיחת הדוח המלא",licHint:"המפתח נשלח אליכם במייל מ-Gumroad אחרי הרכישה. מפתח אחד מתאים לאתר אחד.",
@@ -363,7 +363,7 @@ score:"Score",of100:"/100",noScore:"No score",noScoreWhy:"The page is built almo
 found:"Found",issuesKinds:"issue types",checksRun:"checks run",passed:"passed",sev:{critical:"Critical",serious:"Serious",moderate:"Moderate",minor:"Minor"},
 overlayYes:"Overlay widget detected: ",overlayNote:"A widget changes the display but doesn't fix the code. The issues below were found in the code itself, widget or not.",overlayNo:"No overlay widget detected",overlayNoNote:"That's fine: fixing the code beats a widget.",overlayNoJs:"No accessibility menu found in the page's HTML",jsCheck:"It may be added by JavaScript. Check manually.",
 stmtYes:"Accessibility statement link found",stmtNo:"No accessibility statement link found",stmtNoNote:"In Israel it's required for sites serving the public; the EAA requires accessibility information too. The full report includes a ready draft.",stmtNoJs:"Accessibility statement link not found in the page's HTML",
-times:"occurrences",times1:"1 occurrence",wcag:"WCAG",examples:"Examples from the page:",howFix:"How to fix:",noIssues:"The automated checks found no issues on this page. That's a good sign, not proof: a manual review is still worth it.",
+times:"occurrences in the page's HTML",times1:"1 occurrence in the page's HTML",countNote:"Counts are what's in the HTML the site sends. Scripts on this page change parts of it after it loads, so a browser-based check may count more or fewer.",wcag:"WCAG",examples:"Examples from the page:",howFix:"How to fix:",noIssues:"The automated checks found no issues on this page. That's a good sign, not proof: a manual review is still worth it.",
 topIssues:"Most serious issues",allIssues:"All issues found",moreHidden:function(n){return "Plus "+n+" more issue types in the full report.";},
 ctaTitle:"The full report",ctaPrice:"US$29 per site, one-time",ctaL1:"Every issue found, with examples from your page",ctaL2:"How to fix each issue, with example code",ctaL3:"Accessibility statement draft in Hebrew and English, pre-filled from the check",ctaL4:"Print or save as PDF, and re-checks of the same site (up to 10 a day)",
 ctaBtn:"Get the full report",ctaSoon:"The full report will be available to buy soon.",licLabel:"Already bought? Paste your license key",licBtn:"Open the full report",licHint:"Gumroad emails you the key after purchase. One key covers one site.",
@@ -448,7 +448,7 @@ function render(j, relang){
   if(j.paid&&j.monitor) h+=renderHistory(j.monitor);
   if(!j.findings.length){h+='<p class="panel" style="margin-top:16px">'+esc(L.noIssues)+'</p>';}
   else{
-    h+='<h3 style="margin-top:28px">'+esc(j.paid?L.allIssues:L.topIssues)+'</h3><ol class="issues">';
+    h+='<h3 style="margin-top:28px">'+esc(j.paid?L.allIssues:L.topIssues)+'</h3>'+(jsH?'<p class="hint">'+esc(L.countNote)+'</p>':'')+'<ol class="issues">';
     j.findings.forEach(function(f){
       var k=f.kind||"wcag", badge=k==="advisory"?'<span class="sev adv">'+esc(L.advisory)+'</span>':k==="legal"?'<span class="sev legal">'+esc(L.legal)+'</span>':'<span class="sev '+esc(f.severity)+'">'+esc(sevLabel(f.severity))+'</span>';
       var ref=k==="legal"||f.id==="a11y-statement-unverified"?'<bdi dir="ltr">'+esc(f.wcag)+'</bdi>':k==="advisory"?esc(L.related)+' <bdi dir="ltr">WCAG '+esc(f.wcag)+'</bdi>':'<bdi dir="ltr">WCAG '+esc(f.wcag)+' ('+esc(f.level)+')</bdi>';
