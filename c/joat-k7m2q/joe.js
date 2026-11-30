@@ -156,10 +156,10 @@
   }
   document.getElementById('todo-items').addEventListener('change',function(){calFor();});
   var S={
-    winter:{pill:'Rain season',t:'water',k:'leaks',h1:'Joe finds the <span class="u">real</span> cause. Then he fixes it there.',sub:'',cta:'Book a leak check',f:'A leak or a stain after rain',house:'ceiling'},
-    spring:{pill:'Early summer',t:'amber',k:'fans',h1:'Fans up <span class="u">before</span> the heat.',sub:'Ceiling fans fitted by Joe, before the first hamsin.',cta:'Book a fan installation',f:'Ceiling fan',house:'bed'},
-    summer:{pill:'Summer',t:'repair',k:'paint',h1:'Fresh walls, done <span class="u">properly</span>.',sub:'Walls, ceilings and rooms, painted by Joe.',cta:'Book a painting visit',f:'Painting',house:'mould'},
-    chagim:{pill:'Before the chagim',t:'wood',k:'wood',h1:'Ready for the <span class="u">chagim</span>.',sub:'Shelves, beds, IKEA and the jobs you meant to do, done before the holidays.',cta:'Book a carpentry visit',f:'Shelves, beds or IKEA',house:'bed'}
+    winter:{pill:'Rain season',t:'water',k:'leaks',h1:'Joe finds the real cause, and fixes it there',sub:'',cta:'Book a leak check',f:'A leak or a stain after rain',house:'ceiling'},
+    spring:{pill:'Early summer',t:'amber',k:'fans',h1:'Fans up before the heat',sub:'Ceiling fans fitted by Joe, before the first hamsin.',cta:'Book a fan installation',f:'Ceiling fan',house:'bed'},
+    summer:{pill:'Summer',t:'repair',k:'paint',h1:'Fresh walls, done properly',sub:'Walls, ceilings and rooms, painted by Joe.',cta:'Book a painting visit',f:'Painting',house:'mould'},
+    chagim:{pill:'Before the chagim',t:'wood',k:'wood',h1:'Ready for the chagim',sub:'Shelves, beds, IKEA and the jobs you meant to do, done before the holidays.',cta:'Book a carpentry visit',f:'Shelves, beds or IKEA',house:'bed'}
   };
   function seasonFor(d){var m=d.getMonth(),day=d.getDate();if(m>=10||m<=2)return 'winter';if(m<=5)return 'spring';if(m===6||(m===7&&day<16))return 'summer';return 'chagim';}
   var calOn=false,curS='winter';

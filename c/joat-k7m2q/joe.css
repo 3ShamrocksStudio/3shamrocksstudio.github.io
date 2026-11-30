@@ -479,3 +479,27 @@ html[data-season="chagim"] .coat i:nth-child(4),html[data-season="chagim"] .coat
 .hero .trades{display:none}
 .todo-note{display:none}
 .zero{margin-top:18px}
+
+/* v8: 3SDS clean slate. No eyebrows, no accented headline words, Joe's own voice */
+.kicker{display:none}
+.hero h1 .u{color:inherit}.hero h1 .u::after{display:none}
+.how-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.values h2{font-size:clamp(2.6rem,5vw,4.4rem);line-height:.95}
+.values .by{font-family:var(--hand);font-size:1.5rem;color:var(--amber);margin-top:10px}
+.values .q{font-size:1.12rem;color:#d9dedb;max-width:34em;margin-top:14px}
+.values h3{font-size:1.7rem;color:var(--paper);margin-top:34px;line-height:1.05}
+.ticket{position:relative;background:#FFFDF6;color:var(--ink);border-radius:4px;padding:30px 30px 26px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);transform:rotate(-1.2deg);
+  background-image:repeating-linear-gradient(transparent 0 35px,rgba(47,106,146,.16) 35px 36px);background-position:0 112px}
+.ticket::before{content:"";position:absolute;left:0;right:0;top:-8px;height:16px;background:radial-gradient(circle at 8px 8px,var(--char) 5px,transparent 5.5px) 0 0/22px 16px repeat-x}
+.t-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px double var(--ink);padding-bottom:8px}
+.t-co{font:800 .95rem/1 var(--disp);letter-spacing:.06em;text-transform:uppercase}
+.t-no{font:700 .9rem/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--repair)}
+.ticket h3{font-family:var(--hand);font-weight:700;font-size:1.7rem;line-height:1.15;color:var(--water);margin-top:16px}
+.ticket dl{margin:14px 0 0;display:flex;flex-direction:column}
+.ticket dl div{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:baseline;min-height:36px}
+.ticket dt{font:700 .78rem/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ticket dd{margin:0;font-family:var(--hand);font-size:1.22rem;line-height:1.45;color:var(--ink)}
+.t-said{margin-top:16px;font-family:var(--hand);font-size:1.15rem;color:var(--slate)}
+.t-said span{display:block;font:600 .8rem/1 var(--sans);color:var(--muted);margin-top:4px}
+.stamp{position:absolute;right:22px;bottom:26px;font:800 1.5rem/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--repair);border:3px solid var(--repair);border-radius:6px;padding:6px 12px;transform:rotate(-12deg);opacity:.85}
+@media (max-width:900px){.how-grid{grid-template-columns:1fr;gap:40px}.ticket{transform:none}.ticket dl div{grid-template-columns:1fr;gap:2px}.stamp{position:static;display:inline-block;margin-top:14px}}
