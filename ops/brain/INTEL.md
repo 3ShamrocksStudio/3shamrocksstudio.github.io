@@ -1,0 +1,37 @@
+# INTEL: what Dave sends, and what we do with it
+
+Dave (1 Dec 2026, 18:06): every link, post or article he sends is knowledge for the studio. Claude reviews it, decides how to use it, and turns it into skills, workflows, tests, marketing and business models. No need to ask him what to do with it.
+
+**How to use this file:** every team reads the newest entries before planning marketing, lead gen or product work. Each entry is one source, then the lesson, then where it went. Newest first.
+
+© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
+
+---
+
+## 2026-12-01: Google Ads "Creator Partnerships" (LinkedIn post, Google Israel)
+- **What:** Google Ads finds YouTube creators whose viewers match yours (Gemini-matched, US creators only today). You run their organic videos as partnership ads inside Demand Gen with Smart Bidding. Google claims +20% conversions and up to 5x ROI; these are Google's figures.
+- **Lesson:** creator-led ads are the strongest paid channel for consumer apps that need trust and "in use" proof. It's paid, so zero spend until Dave OKs a budget.
+- **Where it went:**
+  - LickPick launch plan: test with US guitar/music creators once the MVP is worth paying for.
+  - SH✡MER US launch, after iPhone: creators the audience already follows, e.g. self-defence teachers in the US.
+  - Not for Listd, Curb, Command or services (Israeli or B2B buyers).
+- **Sources:** support.google.com/google-ads/answer/15471603, answer/15223349.
+
+## 2026-12-01: "Comment and get the guide" LinkedIn method (Hebrew post by a stealth founder)
+- **What:** connection approval rose from 1–2% to 20–35%. The post offers a free guide to anyone who comments "אני רוצה", sent by DM. It's personal story, real numbers, then the ask.
+- **Lesson:** inbound lead magnets beat cold outreach. People who comment raise their own hand, and LinkedIn boosts posts with many comments. It fits Dave's rules: no cold DMs; he only replies to people who asked.
+- **Where it went:**
+  - Listd AI guide (9 pages, 22 sources, independently checked) at 3shamrocks.com/listd/guide/listd-ai-guide-2026.pdf.
+  - The Hebrew story post is scheduled for Wed 2 Dec 08:30 on Dave's profile.
+  - The DM text for commenters is in ops/clients/listd-guide-dm.md; Dave sends these by hand.
+  - **Rule for every product:** each product gets one real-value lead magnet (guide, free check, template) plus a story post in Dave's voice.
+
+## 2026-12-01: what attracts the wrong crowd on LinkedIn (from the Ümit Doğan / Yahya Benbouhia contacts)
+- **What:** AI-SDR "founders" pitching free communities, and far-away networkers, came from posts about building with AI, an English-only freelancer headline and a "48-hour quick fix" offer.
+- **Lesson:** the profile and posts choose the crowd. Speak Hebrew-first to Israeli funded founders and growing businesses; show proof (VIBRANT 68% vs 34%), not tricks.
+- **Where it went:** profile rewrite ready in ops/clients/linkedin-profile-2026-12-01.md (needs Dave's "put it in"). Content plan: no more AI-gimmick posts as Featured.
+
+## 2026-12-01: Joe of All Trades meeting insights
+- **What:** most of Joe's work comes from word of mouth. His Modi'in listing fell from about 120 views a month to 26, with no taps in November. He had two phone numbers, no share picture and reviews in one place only.
+- **Lesson:** small businesses think referrals "just work". The person they were referred to checks them first and leaks away. That's a must-have need they don't know they have.
+- **Where it went:** new tool concept, a "referral path" check (sibling of Listd): scan, score, auto-fixes (share image, one WhatsApp link, matching listings, QR card), then a live preview of the improved site via the meeting-mode configurator. Build after the Joe meeting.
