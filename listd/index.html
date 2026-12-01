@@ -390,6 +390,8 @@ summary.f-row::-webkit-details-marker{display:none}
 .verdicts{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin:8px 0 14px}
 .verdicts .mark{font-size:22px}
 .fine-c{font-size:14px;color:var(--muted)}
+/* the verdict stamp sits top-left on the result sheet, clear of the struck-out row and the score */
+@media(min-width:600px){.result .sheet .stamp.big{top:18px;bottom:auto}.result .sheet .asked{padding-left:250px}}
 </style>
 </head>
 <body>
@@ -730,7 +732,7 @@ function render(j){
   h+='<p class="asked">שאלתי את Gemini:<q>'+esc(sh.q)+"</q></p>";
   if(names.length){
     h+='<ol class="list">';
-    names.forEach(function(n){h+="<li"+(n.you?' class="you"':"")+'><span class="nm">'+esc(n.name)+"</span>"+(n.you?"<em>זה אתם</em>":"")+"</li>";});
+    names.forEach(function(n){var nm=String(n.name||"");if(nm.length>=78)nm=nm.replace(/[\s,;:(\/-]+\S*$/,"")+"…";h+="<li"+(n.you?' class="you"':"")+'><span class="nm">'+esc(nm)+"</span>"+(n.you?"<em>זה אתם</em>":"")+"</li>";});
     if(!names.some(function(n){return n.you;}))h+='<li class="out"><span class="nm">'+esc(j.business)+"</span><em>"+(j.verdict==="edge"?"הוזכרתם, לא ברשימה":"לא ברשימה")+"</em></li>";
     h+='</ol><p class="unver">השמות כמו שה-AI כתב אותם. לא בדקתי אותם. שאלתי עוד שני ניסוחים, והם בדוח למטה.</p>';
   } else h+='<p>על הניסוח הזה ה-AI לא נתן רשימת שמות. שני ניסוחים נוספים בדוח למטה.</p>';
