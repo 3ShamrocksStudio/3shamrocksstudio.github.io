@@ -48,7 +48,7 @@ Status marks: ✅ matches (checked, date) · ⚠️ mismatch (see the note) · �
 | J8NIX badge / PCOL | `j8/brand/studio.png` · `j8/app.js` PCOL `p-site` `['#8239EA','#3DCC6E']` | ⚠️ PCOL still violet; change to `['#8BE36A','#2FB7C9']` in the next J8NIX deploy (J8NIX team) |
 
 ## 2 · J8NIX
-- **Owner seat:** CPO (Products lab) / CTO for the app · **Last synced:** 15 Nov 2026 · **UPDATED: brand identity v5** (from Dave's new `J8NIX.ai`)
+- **Owner seat:** CPO (Products lab) / CTO for the app · **Last synced:** 1 Dec 2026 (palette v6 cleanup + Royal tile app icons, round-1 sheet OK'd by Dave 1 Dec) · **Brand identity v6** (from Dave's `J8NIX.ai`)
 - **Source of truth:** `assets/brand-v3/j8nix/BRAND.md` + `palette.json` (v5). Board: `assets/brand-v3/j8nix/brand-card.png` (= `/mnt/user-data/outputs/j8nix-v8/brand-v5/brand-board.png`). Mac original: `~/Desktop/3S Projects/J8NIX/Brand/J8NIX.ai`. Live app look = `j8/app.css` 8.1.0 tokens.
 - **Logo PNGs (from the .ai, drawing unchanged):** `assets/brand-v3/j8nix/logo-royal-1024.png` (Royal tile, light surfaces; also `logo-on-light.png`), `logo-midnight-1024.png` (midnight lockup, dark surfaces; also `logo.png`), `wordmark.png` / `wordmark-midnight.svg` (dark grounds only), `mark-1024.png` (white 8 on Royal; also `logo-mark.png`), `mark-white-1024.png`, `mark-midnight-1024.png`. App `j8/icons/icon.svg`, `icon-192.png`, `icon-512.png`, `maskable-512.png`, `apple-touch-icon.png`, `badge-96.png`, `wm-midnight.svg`; studio copy `assets/studio/logos/j8nix.png`.
 - **Colour / type:** Midnight `#060833`, Royal `#2A44C6`, Sky `#2AB9FF`. Roles: You Orange `#FF9700`, J8 Indigo `#202663` + white 8, Alarm Red `#DD0E3F`, Done/Paying Green `#32CC00`. Stages: Idea Violet `#9500FF`, Build Royal, Beta Teal `#00C2A8`, Validate Fuchsia `#E23FD0`, Launch Sky, Paying Green. Heebo (HE + EN), display 500–600, sentence case. Peach/slate is legacy.
@@ -57,9 +57,9 @@ Status marks: ✅ matches (checked, date) · ⚠️ mismatch (see the note) · �
 |---|---|---|
 | Portfolio case page | none. `work/j8nix.html`, `j8nix-case.html`, `products/j8nix.html` redirect home; no home card (Dave took J8NIX off the site in Nov, then said it is to be added to the portfolio later) | ⚠️ no page. Leftover `.bp-j8` CSS in `index.html` / `home-staging.html` now carries v5 (Midnight, Sky name, Heebo), unused. Build the case page from v5 and real screens |
 | The app (PWA) | https://3shamrocks.com/j8/ (`j8/index.html`, 8.1.0) | ✅ v5, 15 Nov (revert: `index-8.0.1.html`) |
-| App manifest / icons | `j8/manifest.webmanifest` (theme + background `#060833`), `j8/icons/*` | ✅ v5, 15 Nov |
-| Android APK | `j8/app/J8NIX-1.0.0.apk`, `j8-android/` | ⚠️ launcher icon is still the old slate/peach 8; rebuild with `mark-1024.png` in the next APK |
-| Brand file | `assets/brand-v3/j8nix/BRAND.md`, `palette.json` | ✅ v5, 15 Nov |
+| App manifest / icons | `j8/manifest.webmanifest`, `j8/icons/j8-{192,512,maskable-512,touch-180}-2026-12-01.png`, favicon `j8-icon-2026-12-01.svg` | ✅ 1 Dec: the mark (white 8 on Royal) replaces the white-ground gradient 8; SW cache `j8nix-v17.2.0-3` |
+| Android APK | `j8/app/J8NIX-1.0.0.apk`, `j8-android/` | ⚠️ 1 Dec: source fixed (`j8-android/app/src/main/res/` launcher, adaptive foreground, splash = Royal mark; `iconBackground` `#2A44C6`). The published APK still shows the peach 8 until it is rebuilt: needs the Android SDK and the release keystore (kept outside the repo, `-PJ8_KEYSTORE`); neither is in the cloud workspace |
+| Brand file | `assets/brand-v3/j8nix/BRAND.md`, `palette.json` | ✅ v6, 1 Dec (contrast pairs for retired Teal, Fuchsia, Ice and Violet-stage removed). Rail wordmark colourway still waits on Dave |
 | OG image | `assets/og/og-j8nix.jpg` (midnight lockup, v5; used by no page yet) | ✅ v5, 15 Nov |
 | Timeline dashboard | https://3shamrocks.com/ops/ | 🔍 J8NIX naming/badge (uses ops tokens, not the J8NIX palette) |
 | Product badges + colours inside J8NIX (PCOL / PBADGE) | `j8/brand/j8nix.png` (white 8 on Royal, v5), `j8/app.js` PCOL `p-j8nix` `['#2A44C6','#2AB9FF']` | ✅ J8NIX v5, 15 Nov. ✅ 17 Nov (5a6c7c8, cache 11.1.2): `p-fairent` `['#1A1633','#FFE53D']` (FaiRent v5), `p-chore` `['#5B23C8','#F5B92E']` (Chore Royale v4). ⚠️ no FaiRent badge |

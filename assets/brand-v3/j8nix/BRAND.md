@@ -1,6 +1,6 @@
 # J8NIX · Brand v6
 
-Updated 15 Nov 2026 (v6 with J8NIX 9.0.0). Source: Dave's `3S Projects/J8NIX/Brand/J8NIX.ai` (three lockups, main and supporting swatches). Tokens: `palette.json` (v5). Live in the app from J8NIX 8.1.0 (`j8/app.css`).
+Updated 15 Nov 2026 (v6 with J8NIX 9.0.0). Source: Dave's `3S Projects/J8NIX/Brand/J8NIX.ai` (three lockups, main and supporting swatches). Tokens: `palette.json` (v6, retired colours removed 1 Dec 2026). Live in the app from J8NIX 8.1.0 (`j8/app.css`).
 
 **The logo drawing is Dave's and never changes** (the letterforms and the hourglass 8). Only colourways and grounds follow the palette.
 
@@ -62,4 +62,4 @@ Rules:
 
 ## Where it lives
 
-App: `j8/app.css` tokens, `j8/app.js` (stage spectrum, PCOL `p-j8nix`), `j8/icons/*`, `j8/manifest.webmanifest` (theme and background `#060833`). Badge `j8/brand/j8nix.png`. Studio copy `assets/studio/logos/j8nix.png`. Share image `assets/og/og-j8nix.jpg`. Board: `brand-card.png`.
+App: `j8/app.css` tokens, `j8/app.js` (stage spectrum, PCOL `p-j8nix`), `j8/icons/*`, `j8/manifest.webmanifest`. App icons from 1 Dec 2026: the mark (white 8 on Royal) as `j8/icons/j8-192-2026-12-01.png`, `j8-512-2026-12-01.png`, `j8-maskable-512-2026-12-01.png`, `j8-touch-180-2026-12-01.png`, favicon `j8-icon-2026-12-01.svg`; Android launcher source `j8-android/app/src/main/res/mipmap-*` (icon background Royal). Badge `j8/brand/j8nix.png`. Studio copy `assets/studio/logos/j8nix.png`. Share image `assets/og/og-j8nix.jpg`. Board: `brand-card.png`.
