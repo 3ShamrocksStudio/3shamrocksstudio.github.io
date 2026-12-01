@@ -2,18 +2,20 @@
    Brand world = shomer-pilot.html (BRAND.md / brand.css, 3SDS layer 1). Navy base, gold authority, red = SOS only. */
 :root{
   /* brand source of truth: www.shomer-app.co.il (index.html). Navy bar #0C1B3A, navy band #1F315F,
-     orange #FC9918 CTA, star #FAAC22, light band #F3F4F8, footer #141C27, Alef + Marion wordmark. */
+     gold #E0A828 CTA and star (app gold, BRAND.md), light band #F3F4F8, footer #141C27.
+     Type: Heebo for all interface text, Frank Ruhl Libre 700/900 for headlines and the wordmark. */
   --n0:#08152F; --n1:#0C1B3A; --n2:#13234A; --n3:#1A2B55; --n4:#1F315F; --n5:#283C70; --n6:#33487E;
-  --g1:#B86A08; --g2:#E8850F; --g3:#FC9918; --g4:#FAAC22;
+  --g1:#9A6C1A; --g2:#C09020; --g3:#E0A828; --g4:#F5C840;
   --p1:#5C6B82; --p2:#8392AB; --p3:#B6C2D6; --p4:#E6ECF6;
   --r2:#B01220; --r3:#CC1426; --r4:#E8182C; --grn:#0E8840;
   --tx0:#FFFFFF; --tx1:#CDD6EC; --tx2:#93A0BD;
   --paper:#F3F4F8; --card:#FFFFFF; --ink:#16202E; --ink2:#44506A; --ink3:#6B7387;
   --hair:rgba(22,32,46,.11); --hair2:rgba(22,32,46,.2); --hair-n:rgba(205,214,236,.18);
-  --grad-gold:linear-gradient(135deg,#FC9918 0%,#FC9918 100%);
-  --font:'Alef',system-ui,-apple-system,Arial,sans-serif;
+  --grad-gold:linear-gradient(135deg,#E0A828 0%,#E0A828 100%);
+  --font:'Heebo',system-ui,-apple-system,Arial,sans-serif;
+  --font-head:'Frank Ruhl Libre','Heebo',serif;
   --wrap:1240px; --gut:32px;
-  --focus:0 0 0 3px rgba(252,153,24,.6);
+  --focus:0 0 0 3px rgba(224,168,40,.6);
   --sh-card:0 1px 0 rgba(22,32,46,.04),0 18px 40px -24px rgba(22,32,46,.28);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -79,7 +81,7 @@ bdi{unicode-bidi:isolate;direction:ltr} /* numbers, prices, dates: one LTR rende
 /* top bar */
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
 .topbar .brand,.dbar .brand{display:flex;align-items:center;gap:14px;min-height:44px}
-.wordmark{font-family:'Marion','Alef',serif;font-weight:700;letter-spacing:.04em;white-space:nowrap;direction:ltr;unicode-bidi:isolate;color:#fff;font-size:22px;line-height:1}
+.wordmark{font-family:'Frank Ruhl Libre',serif;font-weight:700;letter-spacing:.04em;white-space:nowrap;direction:ltr;unicode-bidi:isolate;color:#fff;font-size:22px;line-height:1}
 .wordmark .star{color:var(--g4)}
 .wordmark .wm-app{color:var(--g4);font-size:.6em;margin-inline-start:1px;letter-spacing:.02em}
 .brand-badge{width:46px;height:46px;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
@@ -93,7 +95,7 @@ bdi{unicode-bidi:isolate;direction:ltr} /* numbers, prices, dates: one LTR rende
 .frame{position:relative;border-radius:16px;background:linear-gradient(180deg,#1A2844,#0B1528);border:1px solid rgba(182,194,214,.2);box-shadow:0 60px 100px -50px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.03) inset;overflow:hidden}
 .frame-bar{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-bottom:1px solid rgba(182,194,214,.12);direction:ltr}
 .frame-bar i{width:10px;height:10px;border-radius:50%;background:#2E4070}
-.frame-bar span{margin-inline-start:12px;font-size:12px;color:var(--tx2);font-family:Inter,system-ui,sans-serif;letter-spacing:.02em}
+.frame-bar span{margin-inline-start:12px;font-size:12px;color:var(--tx2);font-family:var(--font);letter-spacing:.02em}
 .frame img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
 .frame{overflow:visible}
 .frame>picture,.frame>img{display:block;border-radius:0 0 15px 15px;overflow:hidden}
@@ -160,9 +162,9 @@ footer.foot{background:var(--n0);color:var(--tx2);font-size:14px}
 
 
 /* ═══ SH✡MER brand layer (live site parity) ═══ */
-@font-face{font-family:'Marion';src:local('Marion Bold'),local('Marion-Bold'),local('Marion');font-weight:700;font-display:swap}
 body{background:#fff}
 h1,h2,h3,.h1,.h2{font-weight:700;letter-spacing:0}
+h1,h2,.h1,.h2{font-family:var(--font-head)}
 .h1{line-height:1.12}
 .lead{font-weight:400}
 .navy{background:var(--n4);background-image:linear-gradient(180deg,rgba(12,27,58,0) 55%,var(--n0) 100%);color:var(--tx0)}
@@ -170,9 +172,9 @@ h1,h2,h3,.h1,.h2{font-weight:700;letter-spacing:0}
 .band>.ground{display:none}
 .on-paper{background:#fff}
 .on-paper.alt,.paper{background:var(--paper)}
-.ic{--duo:rgba(252,153,24,.22);--hexf:none;--hexs:var(--g3);color:var(--g3)}
-.navy .ic,.deep .ic{color:var(--g3);--duo:rgba(252,153,24,.28);--hexf:none;--hexs:var(--g3)}
-.btn{background:var(--g3);color:#fff;font-weight:700;border-radius:999px;box-shadow:0 6px 18px rgba(252,153,24,.28);transition:background .18s,transform .12s}
+.ic{--duo:rgba(224,168,40,.22);--hexf:none;--hexs:var(--g3);color:var(--g3)}
+.navy .ic,.deep .ic{color:var(--g3);--duo:rgba(224,168,40,.28);--hexf:none;--hexs:var(--g3)}
+.btn{background:var(--g3);color:var(--n1);font-weight:700;border-radius:999px;box-shadow:0 6px 18px rgba(224,168,40,.28);transition:background .18s,transform .12s}
 .btn:hover{background:var(--g2)}
 .btn-ghost{border:1.5px solid rgba(255,255,255,.55);color:#fff;font-weight:700}
 .btn-ghost:hover{background:rgba(255,255,255,.08)}
@@ -181,7 +183,7 @@ h1,h2,h3,.h1,.h2{font-weight:700;letter-spacing:0}
 .tap{text-decoration-color:var(--g3);text-decoration-thickness:2px;text-underline-offset:6px}
 .sh i{color:var(--g4)}
 .paper .sh i,.on-paper .sh i{color:var(--g3)}
-.stage-chip{color:var(--g4);border-color:rgba(250,172,34,.5)}
+.stage-chip{color:var(--g4);border-color:rgba(245,200,64,.5)}
 .frame{background:#0a1628;border-color:rgba(205,214,236,.18)}
 .cap::before{background:var(--g3)}
 .faq summary::after{border-color:var(--g3)}
