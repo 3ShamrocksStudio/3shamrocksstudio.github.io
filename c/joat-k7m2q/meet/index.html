@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Joe and 3Shamrocks, 2 December</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Kalam:wght@700&display=swap">
+<!--
+  © 2026 3Shamrocks Studio. Meeting deck for Joe of All Trades, 2 Dec 2026. Not for reuse without written agreement.
+  Layout: every slide is one of Joe's own work orders (looked at, found, options, next), the object from his concept site.
+  Part 1 uses Joe's brand system v4 (his logo and colours stay his). Part 2 is a joint idea, shown in plain slate.
+-->
+<style>
+:root{
+  --paper:#F7F4EC; --paper-2:#EFEADD; --khaki:#E6DECB; --ink:#0B0D0E; --ink-2:#262B2D; --muted:#4F5552;
+  --line:rgba(11,13,14,.14); --char:#1A2225; --slate:#2E3A3F;
+  --water:#2F6A92; --damp:#2E7D76; --repair:#C1602B; --wood:#9C6B32; --out:#56733A; --amber:#E0A02E; --amber-d:#8A5E10;
+  --disp:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --sans:"Barlow",-apple-system,"Segoe UI",Arial,sans-serif; --hand:"Kalam","Segoe Print",cursive;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--char);color:var(--ink);font-family:var(--sans)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+.deck{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+.slide{position:absolute;width:1280px;height:720px;background:var(--paper);display:none;transform-origin:center;padding:44px 56px 40px;flex-direction:column;gap:22px}
+.slide.on{display:flex}
+/* the coat stripe along the top of every sheet */
+.slide::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,var(--water) 0 20%,var(--damp) 20% 40%,var(--repair) 40% 60%,var(--wood) 60% 80%,var(--out) 80% 100%)}
+.slide.joint::before{background:var(--slate)}
+.wo{display:flex;justify-content:space-between;align-items:center;font:600 15px/1 var(--sans);color:var(--muted);border-bottom:1.5px solid var(--line);padding-bottom:14px}
+.wo img{height:34px}
+.wo .who{display:flex;align-items:center;gap:12px;color:var(--ink-2);font-weight:700}
+h1{font:800 76px/.95 var(--disp);letter-spacing:-.005em;max-width:16ch}
+h2{font:700 50px/1 var(--disp);max-width:24ch}
+h3{font:700 26px/1.05 var(--disp)}
+p,li,dd{font-size:21px;line-height:1.42}
+.lede{font-size:24px;color:var(--ink-2);max-width:52ch}
+.note{font:700 24px/1.25 var(--hand);color:var(--water)}
+.joint .note{color:var(--slate)}
+.foot{margin-top:auto;display:flex;justify-content:space-between;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+/* work-order fields */
+dl.fields{display:grid;grid-template-columns:170px 1fr;border-top:1.5px solid var(--ink)}
+dl.fields dt{font:700 20px/1.2 var(--disp);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:14px 0;border-bottom:1px solid var(--line)}
+dl.fields dd{padding:12px 0;border-bottom:1px solid var(--line)}
+dl.fields dd b{font-weight:700}
+.two{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:start;flex:1;min-height:0}
+.shot{border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(26,34,37,.6);background:#fff}
+.shot img{display:block;width:100%}
+.shot figcaption{font-size:15px;padding:8px 12px;border-top:1px solid var(--line);background:var(--paper-2)}
+.stack{display:grid;gap:14px}
+.ticks{list-style:none;padding:0;display:grid;gap:8px}
+.ticks li{padding-left:28px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:8px;border-left:3px solid var(--out);border-bottom:3px solid var(--out);transform:rotate(-45deg) translateY(-4px)}
+.gaps li::before{border:0;width:12px;height:12px;border-radius:50%;background:var(--repair);transform:none;top:.42em}
+/* options table: one row per package, not cards */
+table.opts{width:100%;border-collapse:collapse;font-size:19px;line-height:1.35}
+table.opts th{font:700 22px/1.1 var(--disp);text-align:left;padding:12px 14px 12px 0;vertical-align:top;width:210px}
+table.opts td{padding:12px 14px 12px 0;vertical-align:top;border-top:1px solid var(--line)}
+table.opts tr:first-child td,table.opts tr:first-child th{border-top:1.5px solid var(--ink)}
+table.opts th{border-top:1px solid var(--line)}
+table.opts .how{color:var(--muted);width:190px}
+table.opts tr.mid th{color:var(--water)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1.5px solid var(--ink)}
+.split > div{padding:18px 28px 0 0}
+.split > div + div{padding-left:28px;border-left:1px solid var(--line)}
+.ledger{width:100%;border-collapse:collapse;font-size:20px}
+.ledger td{padding:10px 0;border-bottom:1px solid var(--line)}
+.ledger td:first-child{font:700 22px/1.1 var(--disp);width:220px}
+.src{font-size:14px;color:var(--muted);line-height:1.4}
+.src a{color:inherit}
+.cover{justify-content:center;gap:28px}
+.cover .jobs{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid var(--ink);margin-top:10px}
+.cover .jobs div{padding:18px 26px 0 0}
+.cover .jobs div+div{padding-left:26px;border-left:1px solid var(--line)}
+.cover .jobs b{display:block;font:700 30px/1.05 var(--disp);margin-bottom:6px}
+.divider{background:var(--slate);color:var(--paper);justify-content:center}
+.divider h1{color:var(--paper)}
+.divider .lede{color:#D6DDDE}
+.divider .wo{color:#B8C2C4;border-color:rgba(255,255,255,.2)}
+.divider .wo .who{color:var(--paper)}
+.divider .foot{color:#B8C2C4;border-color:rgba(255,255,255,.2)}
+.divider.p1{background:var(--water)}
+/* controls */
+.nav{position:fixed;bottom:6px;left:50%;transform:translateX(-50%);opacity:.55;display:flex;gap:8px;align-items:center;font:600 14px var(--sans);color:#D6DDDE;z-index:2}
+.nav button{font:700 15px var(--sans);background:var(--paper);color:var(--ink);border:0;border-radius:6px;padding:8px 14px;cursor:pointer}
+.nav:hover,.nav:focus-within{opacity:1}
+.nav button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{background:#fff;height:auto}
+  .deck{position:static;display:block}
+  .slide{position:relative;display:flex!important;transform:none!important;page-break-after:always;break-after:page}
+  .nav{display:none}
+}
+</style>
+</head>
+<body>
+<main class="deck" id="deck" aria-roledescription="slide deck">
+
+<!-- 1 cover -->
+<section class="slide cover" aria-label="Cover">
+  <div class="wo"><span class="who"><img src="../logo-joat.svg?v=3" alt="Joe of All Trades">Joe of All Trades and 3Shamrocks Studio</span><span>Work order for Wednesday 2 December 2026, Modi'in</span></div>
+  <h1>Two jobs on today's list</h1>
+  <p class="lede">Following Tuesday's visit. First your website and brand, then the idea of building a payments and paperwork tool for small businesses, together.</p>
+  <div class="jobs">
+    <div><b>Job 1: Your site and brand</b><p>What we built from your own pages and reviews, three ways to work together, and what we need to decide.</p></div>
+    <div><b>Job 2: A tool we could build together</b><p>Payments and business paperwork, shaped to each trade's own way of working. What exists, what the law asks, and how a partnership could look.</p></div>
+  </div>
+  <div class="foot"><span>Dave Markovich, 3Shamrocks Studio. dave@3shamrocks.com</span><span>© 2026 3Shamrocks Studio. Your logo, name and colours belong to Joe of All Trades.</span></div>
+</section>
+
+<!-- 2 part 1 divider -->
+<section class="slide divider p1" aria-label="Job 1">
+  <div class="wo"><span class="who">Job 1</span><span>About 20 minutes</span></div>
+  <h1>Your site and brand</h1>
+  <p class="lede">"Joe finds the real cause, and fixes it there." We tried to do the same for your website.</p>
+  <div class="foot"><span>Concept site: 3shamrocksstudio.github.io/c/joat-k7m2q/ (private link, not indexed)</span><span>© 2026 3Shamrocks Studio</span></div>
+</section>
+
+<!-- 3 looked at / found -->
+<section class="slide" aria-label="What we found">
+  <div class="wo"><span class="who"><img src="../logo-joat.svg?v=3" alt="">Looked at</span><span>joeofalltrades.co.il, your ModiinApp listing, your Instagram. Read 18 Nov to 30 Nov 2026</span></div>
+  <h2>You already have more than most trades in Modi'in</h2>
+  <div class="split">
+    <div class="stack"><h3>Working well</h3>
+      <ul class="ticks">
+        <li>A client area with invoices, receipts, visit booking and home upkeep</li>
+        <li>Joe's Dough rewards and a landlord program</li>
+        <li>About 17 written reviews on ModiinApp: on time, clean work, fair prices</li>
+        <li>Leak, damp and mold work, right when the rain starts</li>
+      </ul></div>
+    <div class="stack"><h3>Where people get lost</h3>
+      <ul class="ticks gaps">
+        <li>Two phone numbers: the listing shows 055, its WhatsApp button opens 058</li>
+        <li>The site's social icons don't lead to your real pages</li>
+        <li>A shared link shows no picture or offer, just an address</li>
+        <li>Reviews sit in one place; Google and Facebook have few</li>
+        <li>Booking emails carry no logo and bury the date in a paragraph</li>
+      </ul></div>
+  </div>
+  <div class="foot"><span>Facts from your public pages. Nothing here is from your client area.</span><span>© 2026 3Shamrocks Studio</span></div>
+</section>
+
+<!-- 4 what we built -->
+<section class="slide" aria-label="What we built">
+  <div class="wo"><span class="who"><img src="../logo-joat.svg?v=3" alt="">Found and sketched</span><span>Concept, not live. Built with your own photos, prices and reviews</span></div>
+  <div class="two">
+    <figure class="shot"><img src="site.jpg" alt="Concept homepage: Joe finds the real cause, and fixes it there, with Joe's ID card"><figcaption>The site concept. One button everywhere: Book Joe. It changes with the season.</figcaption></figure>
+    <div class="stack">
+      <h2>A coat of many colours</h2>
+      <p>Your book is <i>A Multi-Colored Coat</i>, and your business is all trades. So each trade gets its own colour: blue for leaks, teal for damp, rust for repairs, timber for carpentry, olive for outdoor work.</p>
+      <dl class="fields">
+        <dt>Site</dt><dd>Your words first, your real jobs as the photos, rates and the 0 NIS look-over up front</dd>
+        <dt>Brand</dt><dd>Your logo, name, slate and olive kept exactly; the coat colours added around them</dd>
+        <dt>Emails</dt><dd>Booking, reminder and job-done emails in your colours, with the date you can see at a glance</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="foot"><span>Brand system: /c/joat-k7m2q/brand/. Emails: /c/joat-k7m2q/emails/</span><span>© 2026 3Shamrocks Studio. Photos, prices and reviews are Joe's own.</span></div>
+</section>
+
+<!-- 5 options -->
+<section class="slide" aria-label="Options">
+  <div class="wo"><span class="who"><img src="../logo-joat.svg?v=3" alt="">Options</span><span>Like your own quotes: what each one covers, before any work starts</span></div>
+  <h2>Three ways to work together</h2>
+  <table class="opts">
+    <tr><th>Quick fix pack</th><td>One number everywhere. Social icons to your real pages. A share picture for every page. A short WhatsApp "how did we do?" with a review link after each job. A QR card for the fridge and the toolbox.</td><td class="how">One-off, fixed price</td></tr>
+    <tr class="mid"><th>Rain season</th><td>The quick fix pack, plus the new site and brand, the booking emails, a dry-home winter check page booked into your client area, a landlord sheet in English and Hebrew, and posts for local groups.</td><td class="how">One project, fixed price</td></tr>
+    <tr><th>Joe's care, monthly</th><td>We keep it running all year: a campaign each season (rain, Pesach, summer screens), review asks, small client-area updates, and a website accessibility check.</td><td class="how">Monthly</td></tr>
+  </table>
+  <p class="note">Any of the three can be mixed. The price is agreed together, in writing, before we start.</p>
+  <div class="foot"><span>Packages first shown 22 Nov 2026, updated for this meeting</span><span>© 2026 3Shamrocks Studio</span></div>
+</section>
+
+<!-- 6 decide job 1 -->
+<section class="slide" aria-label="To decide on job 1">
+  <div class="wo"><span class="who"><img src="../logo-joat.svg?v=3" alt="">Next</span><span>What we'd like to settle before we move to job 2</span></div>
+  <h2>To settle today on your site</h2>
+  <dl class="fields">
+    <dt>Which option</dt><dd>Quick fix, Rain season, monthly care, or a mix</dd>
+    <dt>Your changes</dt><dd>What in the concept is not you, and what's missing</dd>
+    <dt>Your number</dt><dd>055 or 058 as the one number everywhere</dd>
+    <dt>Access</dt><dd>Who edits joeofalltrades.co.il today, and where the domain is held</dd>
+    <dt>Timing</dt><dd>Rain season is now: we can start the week you say yes</dd>
+  </dl>
+  <div class="foot"><span>Nothing goes on your real site without your OK on the exact version</span><span>© 2026 3Shamrocks Studio</span></div>
+</section>
+
+<!-- 7 part 2 divider -->
+<section class="slide divider joint" aria-label="Job 2">
+  <div class="wo"><span class="who">Job 2</span><span>About 30 minutes. An idea to explore, nothing agreed</span></div>
+  <h1>Customisable payment solutions for small businesses</h1>
+  <p class="lede">One place where a small or medium business handles its money and paperwork digitally, set up around how that trade really works.</p>
+  <div class="foot"><span>Shared in confidence between Joe Cox and 3Shamrocks Studio</span><span>© 2026 3Shamrocks Studio</span></div>
+</section>
+
+<!-- 8 what Joe runs -->
+<section class="slide joint" aria-label="What you already run">
+  <div class="wo"><span class="who">Looked at</span><span>What a working version already looks like</span></div>
+  <h2>You already run it for one business: yours</h2>
+  <div class="split">
+    <div class="stack"><h3>What your clients can do today</h3>
+      <ul class="ticks">
+        <li>Book a visit and see it in their own client area</li>
+        <li>Get invoices and receipts, and pay online</li>
+        <li>Keep a home upkeep record</li>
+        <li>Earn and give Joe's Dough</li>
+        <li>Landlords set up tenant rewards</li>
+      </ul></div>
+    <div class="stack"><h3>What most small businesses juggle instead</h3>
+      <ul class="ticks gaps">
+        <li>An invoicing app, a payment page and a calendar that don't talk</li>
+        <li>WhatsApp threads as the job record</li>
+        <li>Chasing payments by hand</li>
+        <li>No simple way to reward the clients who send work</li>
+      </ul></div>
+  </div>
+  <p class="note">The question: is what you built for yourself something other trades would pay for?</p>
+  <div class="foot"><span>From your public site. How it's built is a question for today.</span><span>© 2026 3Shamrocks Studio</span></div>
+</section>
+
+<!-- 9 why now -->
+<section class="slide joint" aria-label="Why now">
+  <div class="wo"><span class="who">Found</span><span>Why small businesses are moving to digital tools now</span></div>
+  <h2>The tax authority is pushing businesses online</h2>
+  <p class="lede">Under "Israel Invoices", a B2B tax invoice needs an allocation number from the tax authority, or the customer can't deduct the VAT. The line keeps coming down:</p>
+  <table class="ledger">
+    <tr><td>2025</td><td>Invoices above 20,000 NIS before VAT</td></tr>
+    <tr><td>1 January 2026</td><td>Above 10,000 NIS</td></tr>
+    <tr><td>1 June 2026</td><td>Above 5,000 NIS</td></tr>
+  </table>
+  <p>Businesses that adopt invoicing software tend to look next at booking, client records and WhatsApp tools. That is one consultant's view, not a measured number, but it matches what you already built.</p>
+  <p class="src">Sources: <a href="https://kpmg.com/us/en/taxnewsflash/news/2025/12/tnf-israel-expansion-of-mandatory-e-invoicing-model.html">KPMG, 12 Dec 2025</a>; <a href="https://blogs.timesofisrael.com/israels-e-invoice-revolution-is-accidentally-creating-a-digital-business-sector/">Times of Israel blog, A. Cohen, 18 Mar 2026</a> (author sells automation services).</p>
+  <div class="foot"><span>Not legal or tax advice</span><span>© 2026 3Shamrocks Studio</span></div>
+</section>
+
+<!-- 10 who is there / the rule on money -->
+<section class="slide joint" aria-label="What exists and the money rule">
+  <div class="wo"><span class="who">Found</span><span>What's already out there, and the one rule that shapes the build</span></div>
+  <div class="split">
+    <div class="stack"><h3>Already out there</h3>
+      <p>Invoicing apps such as Morning (Green Invoice) and iCount. Card and payment-page providers such as Cardcom and Grow. Most small businesses glue two or three of these together.</p>
+      <p><b>Our angle:</b> not another invoicing app. The layer on top, set up per trade: booking, the job, the quote, the invoice, the payment and the reward, in one client area, using the licensed providers underneath.</p>
+    </div>
+    <div class="stack"><h3>The rule on money</h3>
+      <p>Israel's Payment Services Law has been in force since June 2024. A business that receives or holds other people's money on the way to a merchant can need a licence from the Israel Securities Authority. In one published case, holding funds for about one business day before paying merchants was treated as needing one.</p>
+      <p><b>So:</b> our tool never touches the money. Payments go straight through a licensed provider to the business. A lawyer checks the design before anyone pays for it.</p>
+    </div>
+  </div>
+  <p class="src">Sources: <a href="https://barlaw.co.il/practice_areas/regulation/capital-markets-regulation/client_updates/israel-regulation-of-payment-services-law-comes-into-effect/">Barnea Jaffa Lande, Payment Services Law in effect</a>; <a href="https://www.shibolet.com/en/payment-services-when-does-collecting-payments-from-customers-require-a-license/">Shibolet, 26 Oct 2026</a>. Not legal advice.</p>
+  <div class="foot"><span>Product features of the providers named still to be checked one by one</span><span>© 2026 3Shamrocks Studio</span></div>
+</section>
+
+<!-- 11 how we could work together -->
+<section class="slide joint" aria-label="How we could work together">
+  <div class="wo"><span class="who">Options</span><span>Three shapes a partnership could take. Nothing here is an offer yet</span></div>
+  <h2>Three ways to build it</h2>
+  <table class="opts">
+    <tr><th>Your system as the base</th><td>What you built becomes the core. 3Shamrocks designs it for other trades, brands it and sells it. You keep building the engine.</td><td class="how">Fastest, if the code is ready to share</td></tr>
+    <tr><th>A new build, you as first client</th><td>3Shamrocks builds it new, around your way of working. You shape it, test it first and help sell it to other trades.</td><td class="how">Clean start, slower</td></tr>
+    <tr><th>A Modi'in pilot first</th><td>Before building more: a handful of local trades (electricians, plumbers, cleaners) try a simple version for a month, and we see who would pay.</td><td class="how">Least risk, answers "will they pay?"</td></tr>
+  </table>
+  <p class="note">Shares, roles and money are for a later meeting, once we know which shape fits.</p>
+  <div class="foot"><span>Ideas in this deck are shared in confidence</span><span>© 2026 3Shamrocks Studio</span></div>
+</section>
+
+<!-- 12 questions for Joe -->
+<section class="slide joint" aria-label="Questions for Joe">
+  <div class="wo"><span class="who">Next</span><span>What we'd like to learn from you today</span></div>
+  <h2>Questions for you</h2>
+  <dl class="fields">
+    <dt>The build</dt><dd>Who built your client area and payments, on what, and who owns the code?</dd>
+    <dt>The money</dt><dd>Which provider takes your card payments today? Does money ever pass through your own system?</dd>
+    <dt>The use</dt><dd>How many clients use the client area, and what do they use most?</dd>
+    <dt>The market</dt><dd>Which trades you know would pay for this, and what do they use now?</dd>
+    <dt>Your part</dt><dd>Partner, advisor or first client? How many hours a week could you give it?</dd>
+  </dl>
+  <p class="note">If we go on: a short mutual confidentiality letter first, then a one-page plan for the shape we pick.</p>
+  <div class="foot"><span>Dave Markovich, 3Shamrocks Studio. dave@3shamrocks.com</span><span>© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</span></div>
+</section>
+
+</main>
+<nav class="nav" aria-label="Slides"><button type="button" id="prev" aria-label="Previous slide">‹</button><span id="pos" aria-live="polite"></span><button type="button" id="next" aria-label="Next slide">›</button></nav>
+<script>
+(function(){
+  var s=[].slice.call(document.querySelectorAll('.slide')),i=0,pos=document.getElementById('pos');
+  var h=parseInt(location.hash.slice(1),10); if(h>0&&h<=s.length) i=h-1;
+  function fit(){var k=Math.min(innerWidth/1280,innerHeight/720);s.forEach(function(el){el.style.transform='scale('+k+')'})}
+  function show(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach(function(el,j){el.classList.toggle('on',j===i);el.setAttribute('aria-hidden',j===i?'false':'true')});pos.textContent=(i+1)+' / '+s.length;history.replaceState(null,'','#'+(i+1))}
+  document.getElementById('prev').onclick=function(){show(i-1)};
+  document.getElementById('next').onclick=function(){show(i+1)};
+  addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();show(i+1)}if(['ArrowLeft','PageUp'].indexOf(e.key)>-1){e.preventDefault();show(i-1)}});
+  var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)show(d<0?i+1:i-1);x0=null});
+  addEventListener('resize',fit);fit();show(i);
+})();
+</script>
+</body>
+</html>
