@@ -675,7 +675,7 @@ function renderQ(){
   opts.forEach(function(o,i){
     var sel=ans[step]&&ans[step].id===o.id;
     h+='<button type="button" class="opt" data-i="'+i+'" aria-pressed="'+sel+'" style="--i:'+i+'">'+
-      '<span class="opt-px" aria-hidden="true"></span><span class="opt-tx"><b>'+t(o.he,o.en)+'</b>'+(o.sHe?'<small>'+t(o.sHe,o.sEn)+'</small>':'')+'</span><kbd aria-hidden="true">'+(i+1)+'</kbd></button>';
+      '<span class="opt-px" aria-hidden="true"></span><span class="opt-tx"><b>'+t(o.he,o.en)+'</b>'+(o.sHe?'<small>'+t(o.sHe,o.sEn)+'</small>':'')+'</span></button>';
   });
   h+='</div><div class="q-foot"><button type="button" class="q-link" data-act="back"'+(step===0?' hidden':'')+'>'+t('→ חזרה','← Back')+'</button><a class="q-link" href="#packages"><u>'+t('לראות את כל החבילות','See all packages')+'</u></a></div></div>';
   stage.innerHTML=h;

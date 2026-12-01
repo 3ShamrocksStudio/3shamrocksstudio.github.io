@@ -183,7 +183,8 @@
 
   /* step aside while the contact forest is on screen, so the bubble never covers its text */
   /* same for the portfolio (#work) and in-house devices (#experience), so it never covers a device screen */
-  var awaySecs = ['work', 'experience', 'contact'].map(function (id) { return D.getElementById(id); }).filter(Boolean), awayVis = new Set();
+  /* and the hero, so it never covers the first-screen text */
+  var awaySecs = ['work', 'experience', 'contact'].map(function (id) { return D.getElementById(id); }).concat([D.querySelector('.hero')]).filter(Boolean), awayVis = new Set();
   if (awaySecs.length && 'IntersectionObserver' in W) {
     var awayIo = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) awayVis.add(e.target); else awayVis.delete(e.target); });
