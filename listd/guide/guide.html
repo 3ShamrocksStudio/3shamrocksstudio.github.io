@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listd AI Guide</title>
+<meta name="description" content="מדריך לעסקים קטנים ובינוניים בישראל: 7 תיקונים שמקרבים את העסק להמלצות של ChatGPT ו-Gemini.">
+<meta name="author" content="Dave Markovich, 3Shamrocks Studio">
+<meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Listd v3 (3SDS). The AI's answer is a printed list. Yellow highlighter = on the list.
+   Blue stamp = verdict. Black marker = crossed out. Handjet = machine voice, Plex Hebrew = human voice.
+   © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved. */
+:root{
+  --hi:#FFE500; --ink:#121110; --paper:#FFFFFF; --grey:#EFEFEA; --stamp:#1F2BE0; --out:#C8102E;
+  --muted:#55554F; --line:#D5D5CE;
+  --dot:"ELSH" 2,"ELGR" 1;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink)}
+body{font-family:"IBM Plex Sans Hebrew",sans-serif;font-size:12.6px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media screen{body{background:#D5D5CE}.page{margin:16px auto}}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;padding:15mm 17mm 22mm;background:var(--paper);page-break-after:always;break-after:page}
+.page:last-child{page-break-after:auto;break-after:auto}
+.dot,h1,h2,h3.d,.fx,.stamp,.list,.pn{font-family:"Handjet","IBM Plex Sans Hebrew",sans-serif;font-variation-settings:var(--dot)}
+p{margin:0 0 7px}
+a{color:inherit;text-decoration:none}
+sup{font-size:.68em;line-height:0;vertical-align:.55em;color:var(--stamp);font-weight:700;margin-inline-start:1px}
+sup bdi{unicode-bidi:isolate}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.nw{white-space:nowrap}
+p,li,.why,.test div{text-wrap:pretty}
+h1,h2,h3,.fx span{text-wrap:balance}
+.z2>:not(.foot){zoom:1.2}
+.z6>:not(.foot){zoom:1.22}
+.z3>:not(.foot){zoom:1.1}
+.z4>:not(.foot){zoom:1.1}
+.z56>:not(.foot){zoom:1.19}
+.z56 .fix{padding-bottom:7mm;margin-bottom:9mm}
+.z56.z6>:not(.foot){zoom:1.24}
+code,.code{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:.9em;direction:ltr;unicode-bidi:isolate}
+
+/* footer */
+.foot{position:absolute;bottom:9mm;left:17mm;right:17mm;display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px solid var(--ink);padding-top:2.4mm;font-size:8.6px;color:var(--muted)}
+.foot .pn{font-size:14px;font-weight:700;color:var(--ink);line-height:1}
+.foot .c{direction:ltr;unicode-bidi:isolate}
+
+/* highlighter swipe */
+.hl{position:relative;isolation:isolate;white-space:nowrap}
+.hl::before{content:"";position:absolute;z-index:-1;inset:.1em -.12em .02em;background:var(--hi);transform:skewX(-12deg) rotate(-1.2deg)}
+/* marker strike */
+.strike{position:relative;color:var(--muted)}
+.strike::after{content:"";position:absolute;right:-.12em;left:-.12em;top:50%;height:.12em;background:var(--ink);transform:rotate(-2deg)}
+.noise .strike::after{height:2px;top:55%;transform:rotate(-1deg)}
+/* stamp */
+.stamp{display:inline-block;font-weight:800;line-height:1;color:var(--stamp);border:3px solid currentColor;outline:1.5px solid currentColor;outline-offset:-7px;padding:.18em .45em .12em;transform:rotate(-7deg);white-space:nowrap;mix-blend-mode:multiply}
+.stamp.out{color:var(--out)}
+.stamp.edge{color:var(--ink)}
+
+/* type */
+h1{font-weight:800;line-height:.9;margin:0}
+h2{font-weight:800;font-size:44px;line-height:.95;margin:0 0 10px}
+h3.d{font-weight:800;font-size:25px;line-height:1;margin:0 0 6px}
+.lead{font-size:14.5px;line-height:1.5}
+.muted{color:var(--muted)}
+.small{font-size:10.6px;line-height:1.45}
+
+/* ---------- cover ---------- */
+.cover{background:var(--hi);padding:16mm 17mm 22mm}
+.cover .logo{position:absolute;top:13mm;right:15mm;width:44mm}
+.cover h1{font-size:76px;margin-top:40mm;max-width:172mm}
+.cover .sub{font-size:17px;line-height:1.45;margin-top:9mm;max-width:132mm}
+.sheet{background:var(--paper);border:2px solid var(--ink)}
+.cover .sheet{position:absolute;left:17mm;bottom:40mm;width:104mm;padding:6mm 7mm 5mm;transform:rotate(1.6deg)}
+.sheet .q{font-size:13px;color:var(--muted);margin-bottom:1mm}
+.sheet .qq{font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:800;font-size:24px;line-height:1.05;margin-bottom:3mm}
+.list{list-style:none;margin:0;padding:0;font-weight:700;font-size:25px;line-height:1}
+.list li{display:flex;align-items:center;gap:3mm;padding:2.6mm 0;border-bottom:1.5px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.list .n{width:7mm;flex:none}
+.list .bar{height:3.2mm;background:var(--grey);flex:1}
+.list li:nth-child(2) .bar{flex:.72}
+.list li:nth-child(3) .bar{flex:.86}
+.cover .sheet .stamp{position:absolute;left:5mm;bottom:5mm;font-size:30px}
+.cover .by{position:absolute;right:17mm;bottom:40mm;font-size:14px;line-height:1.5}
+.cover .by b{font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:800;font-size:26px;display:block;line-height:1}
+.cover .foot{border-top-color:var(--ink);color:var(--ink)}
+
+/* ---------- story page ---------- */
+.intro{font-size:15px;line-height:1.55;max-width:150mm}
+.claims{margin:6mm 0 3mm;border-top:2px solid var(--ink)}
+.claim{display:grid;grid-template-columns:30mm 1fr 1fr;gap:5mm;align-items:baseline;padding:4mm 0;border-bottom:1.5px solid var(--line)}
+.claim .k{font-size:11px;color:var(--muted);font-weight:500}
+.claim .said,.claim .true{font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:700;font-size:25px;line-height:1.1}
+.claim .lab{display:block;font-family:"IBM Plex Sans Hebrew",sans-serif;font-size:10px;font-weight:500;color:var(--muted);margin-bottom:1.5mm;line-height:1}
+.hlm{background:var(--hi);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .12em}
+.claim .true.long{font-size:20px}
+.cap{font-size:10.4px;color:var(--muted);margin-top:1.5mm}
+.slip{margin:7mm 0 2mm;padding:6mm 7mm 5mm}
+.slip .row{display:flex;align-items:center;gap:7mm;border-top:1.5px solid var(--line);padding-top:4mm;margin-top:3mm}
+.slip .nm{white-space:nowrap;font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:700;font-size:30px;line-height:1;direction:ltr;unicode-bidi:isolate}
+.slip .stamp{font-size:30px}
+.slip .score{margin-inline-start:auto;font-weight:700;font-size:20px;white-space:nowrap}
+.num{font-family:"IBM Plex Sans Hebrew",sans-serif;font-variation-settings:normal;font-weight:700;font-size:.82em}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:9mm;margin-top:8mm}
+.rule-top{border-top:2px solid var(--ink);padding-top:4mm}
+.honest{background:var(--grey);padding:5mm 6mm;margin-top:8mm}
+.honest p:last-child{margin-bottom:0}
+
+/* ---------- how it picks ---------- */
+.src-rows{margin:2mm 0 0;padding:0;list-style:none}
+.src-rows li{padding:3mm 0;border-bottom:1.5px solid var(--line)}
+.src-rows li b{font-weight:700}
+.noise{list-style:none;margin:0;padding:0}
+.noise li{padding:2.4mm 0;border-bottom:1.5px solid var(--line)}
+.noise li .w{font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:700;font-size:19px;line-height:1.05;display:block;margin-bottom:.8mm}
+.noise li .w .strike{color:var(--ink)}
+
+/* ---------- self check ---------- */
+.prompts{list-style:none;margin:4mm 0 0;padding:0}
+.prompts li{display:grid;grid-template-columns:1fr 50mm;gap:6mm;padding:3.2mm 0;border-bottom:1.5px solid var(--line);align-items:baseline}
+.prompts .say{font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:700;font-size:21px;line-height:1.1;color:var(--stamp)}
+.prompts .say i{font-style:normal;color:var(--ink);border-bottom:2px solid var(--ink);padding:0 .5mm}
+.prompts .why{font-size:10.8px;color:var(--muted);line-height:1.4}
+.how-run{display:grid;grid-template-columns:1fr 1fr;gap:9mm;margin-top:6mm}
+ol.heb{list-style:hebrew;margin:0;padding:0 5.2mm 0 0}
+ol.heb li{padding-inline-start:1mm;margin-bottom:1.6mm}
+ol.heb li::marker{font-weight:700}
+table.score{width:100%;border-collapse:collapse;margin-top:2mm;font-size:11.4px}
+table.score th{font-weight:700;text-align:right;padding:1.8mm 1.5mm;border-bottom:2px solid var(--ink);font-size:10.6px}
+table.score td{padding:2.3mm 1.5mm;border-bottom:1.5px solid var(--line)}
+table.score td.b{width:19mm;text-align:center;white-space:nowrap}
+table.score td.b .box{margin:0 .3mm}
+.box{display:inline-block;width:3.6mm;height:3.6mm;border:1.5px solid var(--ink);vertical-align:-.5mm}
+.verdict{display:flex;gap:4mm 7mm;align-items:center;margin-top:5mm;flex-wrap:wrap}
+.verdict>.small{flex-basis:100%}
+.verdict div{display:flex;align-items:center;gap:2.5mm;font-size:11px}
+.verdict .stamp{font-size:19px;outline-offset:-5px;border-width:2.5px}
+
+/* ---------- fixes ---------- */
+.fix{padding:0 0 5mm;margin-bottom:5mm;border-bottom:2px solid var(--ink)}
+.fix:last-of-type{border-bottom:0;margin-bottom:0}
+.fx{font-weight:800;font-size:33px;line-height:.98;margin:0 0 3mm;display:flex;gap:3.5mm;align-items:baseline}
+.fx .no{flex:none;color:var(--muted)}
+.why{font-size:12.4px;margin:0 0 3mm;padding-inline-start:0}
+.why b{font-weight:700}
+.how{display:grid;gap:7mm;margin-bottom:3.5mm}
+.how.two{grid-template-columns:1fr 1fr}
+.how h4{margin:0 0 1.6mm;font-size:11.4px;font-weight:700;border-bottom:1.5px solid var(--ink);padding-bottom:1mm}
+.how p,.how li{font-size:11.6px;line-height:1.45}
+.path{white-space:nowrap}
+.path bdi{font-weight:500;white-space:nowrap}
+.path .ar{margin:0 .9mm;color:var(--muted)}
+.test{position:relative;isolation:isolate;display:flex;gap:3mm;align-items:flex-start;padding:2.4mm 4mm 2.4mm 3mm;font-size:12px;line-height:1.45}
+.test::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--hi);transform:skewX(-8deg) rotate(-.5deg)}
+.test .box{flex:none;margin-top:.9mm;background:var(--paper)}
+.test b{font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:800;font-size:17px;line-height:1;margin-inline-end:1.5mm}
+pre.snip{direction:ltr;text-align:left;background:var(--grey);margin:1.5mm 0 0;padding:2.4mm 3mm;font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:9.4px;line-height:1.42;white-space:pre;overflow:hidden}
+.checks{list-style:none;margin:1mm 0 0;padding:0;columns:2;column-gap:7mm}
+.checks li{display:flex;gap:2.4mm;align-items:baseline;font-size:11.6px;padding:1mm 0;break-inside:avoid}
+.checks li .box{flex:none}
+
+/* ---------- week plan ---------- */
+.week{display:grid;grid-template-columns:repeat(6,1fr);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);margin-top:3mm}
+.week .d{padding:3mm 2.4mm 3.4mm;border-inline-start:1.5px solid var(--line);font-size:10.8px;line-height:1.38}
+.week .d:first-child{border-inline-start:0}
+.week .d b{display:block;font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:800;font-size:19px;line-height:1;margin-bottom:2mm}
+.week .d.later{background:var(--grey)}
+.cta{background:var(--ink);color:var(--paper);padding:8mm 9mm 8mm;margin-top:7mm;position:relative}
+.cta h2{color:var(--hi);font-size:40px;margin-bottom:4mm}
+.cta p{font-size:13.4px;line-height:1.5;max-width:118mm}
+.cta .go{display:inline-flex;align-items:center;gap:5mm;margin-top:3mm}
+.cta .btn{background:var(--hi);color:var(--ink);font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:800;font-size:26px;line-height:1;padding:2.6mm 6mm 2.2mm}
+.cta .url{font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:700;font-size:24px;direction:ltr;unicode-bidi:isolate}
+.cta .logo{position:absolute;left:8mm;top:7mm;width:30mm}
+.cta h2{max-width:128mm}
+.cta .fine{font-size:10px;color:#D9D9D3;margin-top:5mm;max-width:none}
+.sign{margin-top:6mm;font-size:13.4px;line-height:1.5}
+
+/* ---------- sources ---------- */
+ol.srcs{list-style:none;margin:2mm 0 0;padding:0;counter-reset:s}
+ol.srcs li{display:grid;grid-template-columns:7mm 1fr;gap:2mm;padding:1.7mm 0;border-bottom:1px solid var(--line);font-size:9.7px;line-height:1.38}
+ol.srcs li .n{font-family:"IBM Plex Sans Hebrew",sans-serif;font-weight:700;font-size:11px;line-height:1.3;color:var(--stamp)}
+ol.srcs li .t{direction:ltr;unicode-bidi:isolate;text-align:left}
+ol.srcs li .t i{font-style:normal;font-weight:700}
+ol.srcs li .t u{text-decoration:none;color:var(--muted);word-break:break-all}
+</style>
+</head>
+<body>
+
+<!-- ======================= 1. COVER ======================= -->
+<section class="page cover">
+  <img class="logo" src="img/logo-on-yellow.png" alt="Listd">
+  <h1>איך גורמים <span class="nw">ל-<bdi dir="ltr">ChatGPT</bdi></span><br>וגם <span class="nw">ל-<bdi dir="ltr">Gemini</bdi></span> להמליץ<br>על העסק שלכם</h1>
+  <p class="sub">7 תיקונים שאפשר לעשות כבר השבוע, עם בדיקה של 30 שניות לכל אחד.<br>מדריך לעסקים קטנים ובינוניים בישראל.</p>
+
+  <div class="by"><b>דייב מרקוביץ'</b>3Shamrocks Studio, מודיעין<br>דצמבר 2026</div>
+
+  <div class="sheet" aria-hidden="true">
+    <div class="q">לקוח שואל את <span class="nw">ה-AI</span>:</div>
+    <div class="qq">"מי חשמלאים מומלצים במודיעין?"</div>
+    <ol class="list">
+      <li><span class="n">1.</span><span class="bar"></span></li>
+      <li><span class="n">2.</span><span class="bar"></span></li>
+      <li><span class="n">3.</span><span class="bar"></span></li>
+      <li><span class="n">4.</span><span class="hl">העסק שלכם</span></li>
+    </ol>
+    <span class="stamp">ברשימה?</span>
+  </div>
+
+  <footer class="foot"><span class="pn">עמוד 1 מתוך 9</span><span class="c">© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</span></footer>
+</section>
+
+<!-- ======================= 2. STORY ======================= -->
+<section class="page z2">
+  <h2>הרצתי את Listd על הסטודיו שלי</h2>
+  <div class="intro">
+    <p>אני דייב. אני מעצב מותג ומוצר, ובונה אפליקציות עובדות עם AI.</p>
+    <p>ב-1 בדצמבר 2026 הרצתי את Listd על הסטודיו שלי, 3Shamrocks Studio. התחום: מעצבי מותגים. העיר: מודיעין.</p>
+    <p>התוצאה: לא ברשימה. <span class="nw">31 מתוך 100.</span><br>כנראה שגם לי יש עבודה עם המדריך הזה.</p>
+  </div>
+
+  <div class="sheet slip">
+    <div class="q">Listd שאל את Gemini:</div>
+    <div class="qq">"מי מעצבי מותגים מומלצים במודיעין?"</div>
+    <div class="row"><span class="nm">3Shamrocks Studio</span><span class="stamp out">לא ברשימה</span><span class="score">31 מתוך 100</span></div>
+  </div>
+  <p class="cap">התוצאה האמיתית שלי ב-Listd, 1 בדצמבר 2026. כל הרצה יכולה לצאת קצת אחרת.</p>
+
+  <div class="split">
+    <div class="rule-top">
+      <h3 class="d">למה זה שווה שבוע עבודה</h3>
+      <p>בארה"ב, 45% מהצרכנים ביקשו מכלי AI המלצה על עסק מקומי בשנה האחרונה. שנה קודם זה היה 6%.<sup><bdi>1</bdi></sup></p>
+      <p>בין מי שכבר משתמשים <span class="nw">ב-AI</span> כדי למצוא עסק, 88% בודקים בעצמם את הביקורות <span class="nw">שה-AI</span> מצטט.<sup><bdi>1</bdi></sup> כלומר, גם <span class="nw">כשה-AI</span> ממליץ עליכם, הלקוח הולך לקרוא ביקורות.</p>
+      <p class="muted">על ישראל לא מצאתי נתון מדויק, אז אני לא ממציא אחד.</p>
+    </div>
+    <div class="rule-top">
+      <h3 class="d">מה תמצאו כאן</h3>
+      <p>איך <span class="nw">ה-AI</span> בוחר את מי להמליץ, ומה מזה אפשר למדוד.</p>
+      <p>5 שאלות בעברית לבדוק את עצמכם, לפני ואחרי.</p>
+      <p>7 תיקונים, כל אחד עם הוראות <span class="nw">ל-Wix</span>, <span class="nw">ל-WordPress</span> או לגוגל, ובדיקה של 30 שניות.</p>
+      <p>תוכנית לשבוע, ומקורות לכל מספר.</p>
+    </div>
+  </div>
+
+  <div class="honest">
+    <p><b>לפני הכול, משהו כן:</b> אף אחד לא יכול להבטיח <span class="nw">שה-AI</span> ימליץ עליכם. גם לא אני.</p>
+    <p>מה שכן אפשר: לתת לו מידע נכון, עקבי וקל לקריאה, בכמה שיותר מקומות. זה מה שהמדריך עושה.</p>
+  </div>
+
+  <footer class="foot"><span class="pn">עמוד 2 מתוך 9</span><span class="c">© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</span></footer>
+</section>
+
+<!-- ======================= 3. HOW IT PICKS ======================= -->
+<section class="page z3">
+  <h2>ככה <span class="nw">ה-AI</span> בוחר את מי להמליץ</h2>
+  <p class="lead"><span class="nw">ל-ChatGPT</span> <span class="nw">ול-Gemini</span> יש שני מקורות. מה שהמודל למד מראש, וחיפוש חי ברשת. כשהוא מחפש, הוא קורא את מה שהחיפוש מחזיר ובונה מזה רשימה.</p>
+
+  <ul class="src-rows">
+    <li><b>Gemini</b> מחליט לבד אם חיפוש בגוגל ישפר את התשובה. אם כן, הוא מריץ חיפוש אחד או יותר ומציג את המקורות.<sup><bdi>2</bdi></sup></li>
+    <li><b>החיפוש של גוגל</b> (AI Overviews <span class="nw">ו-AI</span> Mode) בונה תשובה מכמה חיפושים קשורים במקביל. גוגל מבקשת לבדוק שפרופיל העסק שלכם מעודכן.<sup><bdi>3</bdi></sup></li>
+    <li><b>ChatGPT</b> מחפש ברשת עם רובוט בשם OAI-SearchBot. כדי להופיע בחיפוש של ChatGPT, OpenAI ממליצה לא לחסום אותו.<sup><bdi>4</bdi></sup> לפי בדיקות של אנשי מקצוע, החיפוש של ChatGPT משתמש בתוצאות של Bing.<sup><bdi>5,6</bdi></sup></li>
+    <li><b>האתר שלכם חשוב.</b> <span class="nw">ב-800</span> חיפושים מקומיים <span class="nw">ב-ChatGPT</span> (ארה"ב, נובמבר 2024), 58% מהמקורות היו האתרים של העסקים עצמם.<sup><bdi>7</bdi></sup></li>
+    <li><b>מה שאחרים כותבים עליכם חשוב עוד יותר.</b> מחקר מאוניברסיטת טורונטו מצא שמנועי AI מצטטים הרבה יותר כתבות, ביקורות והשוואות של אחרים מאשר את האתר של המותג. בתחום מוצרי האלקטרוניקה בארה"ב, 92% מהמקורות של ChatGPT היו כאלה.<sup><bdi>8</bdi></sup></li>
+  </ul>
+
+  <div class="split" style="margin-top:7mm">
+    <div class="rule-top">
+      <h3 class="d">מה אפשר למדוד</h3>
+      <p>במחקר של SparkToro <span class="nw">ו-Gumshoe</span>, 600 מתנדבים הריצו את אותן 12 שאלות כמעט 3,000 פעמים. הסיכוי לקבל את אותה רשימה פעמיים היה נמוך <span class="nw">מ-1</span> <span class="nw">ל-100.</span><sup><bdi>9</bdi></sup></p>
+      <p>המקום ברשימה קופץ כל הזמן, ולכן אין בו הרבה משמעות. מה שכן מחזיק: <b>באיזה אחוז מהתשובות אתם מופיעים</b>.<sup><bdi>9</bdi></sup></p>
+      <p>ודבר שני שאפשר למדוד: <b>אם הפרטים עליכם נכונים</b>. עיר, שירות, טלפון.</p>
+    </div>
+    <div class="rule-top">
+      <h3 class="d">מה זה רעש</h3>
+      <ul class="noise">
+        <li><span class="w"><span class="strike">קובץ llms.txt</span></span>גוגל כותבת שהחיפוש שלה מתעלם ממנו. הוא לא עוזר ולא מזיק.<sup><bdi>10</bdi></sup></li>
+        <li><span class="w"><span class="strike">לפרק את האתר לחתיכות בשביל <span class="nw">ה-AI</span></span></span>לפי גוגל, אין בזה צורך.<sup><bdi>10</bdi></sup></li>
+        <li><span class="w"><span class="strike">לרדוף אחרי אזכורים לא אותנטיים</span></span>גוגל כותבת שחיפוש אזכורים לא אותנטיים ברשת עוזר פחות ממה שנראה.<sup><bdi>10</bdi></sup></li>
+        <li><span class="w"><span class="strike">קוד FAQ שיקפיץ אתכם בגוגל</span></span>מאז 2023 גוגל מציגה שאלות נפוצות בעיקר לאתרי ממשלה ובריאות מוכרים.<sup><bdi>11</bdi></sup></li>
+        <li><span class="w"><span class="strike">"מקום ראשון <span class="nw">ב-ChatGPT</span>, מובטח"</span></span>אף אחד לא שולט ברשימה. מי שמבטיח, מוכר לכם אוויר.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer class="foot"><span class="pn">עמוד 3 מתוך 9</span><span class="c">© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</span></footer>
+</section>
+
+<!-- ======================= 4. CHECK YOURSELF ======================= -->
+<section class="page z4">
+  <h2>שאלו את <span class="nw">ה-AI</span> את מה שהלקוח שלכם שואל</h2>
+  <p class="lead">לפני שמתקנים משהו, כדאי לדעת איפה אתם עומדים. אלה 5 שאלות לבדיקה. החליפו את המילים עם הקו בתחום, בעיר ובשם שלכם.</p>
+
+  <ol class="prompts">
+    <li><span class="say">"מי <i>חשמלאים</i> מומלצים ב<i>מודיעין</i>?"</span><span class="why">השאלה הכי נפוצה. התחום ברבים, כמו שלקוח שואל.</span></li>
+    <li><span class="say">"אני צריך <i>חשמלאי</i> ב<i>מודיעין</i> שיגיע מחר בבוקר. את מי כדאי להזמין, ולמה?"</span><span class="why">שאלה עם צורך אמיתי. כאן רואים מה <span class="nw">ה-AI</span> חושב שמבדיל אתכם.</span></li>
+    <li><span class="say">"מה אתה יודע על <i>שם העסק</i> ב<i>העיר</i>? מה הוא עושה, איפה הוא נמצא ואיך יוצרים קשר?"</span><span class="why">בודקת אם הפרטים עליכם נכונים.</span></li>
+    <li><span class="say">"תן לי 3 <i>קוסמטיקאיות</i> טובות באזור <i>העיר</i>, עם קישור למקור לכל המלצה."</span><span class="why">הקישורים מראים מאיפה <span class="nw">ה-AI</span> לוקח את המידע. ככה יודעים מה לתקן.</span></li>
+    <li><span class="say">"מה לקוחות אומרים על <i>שם העסק</i>?"</span><span class="why">בודקת אם הוא מכיר את הביקורות שלכם.</span></li>
+  </ol>
+
+  <div class="how-run">
+    <div>
+      <h3 class="d">איך מריצים</h3>
+      <ol class="heb">
+        <li>צ'אט חדש, או חלון גלישה בסתר. ככה התשובה לא מושפעת ממה <span class="nw">שה-AI</span> כבר יודע עליכם מהשיחות שלכם.</li>
+        <li>שאלו <span class="nw">ב-ChatGPT</span>, <span class="nw">ב-Gemini</span>, ובחיפוש של גוגל <span class="nw">(AI Overviews או AI Mode)</span>.</li>
+        <li>כל שאלה 3 פעמים. רשמו אם הופעתם, לא באיזה מקום.</li>
+        <li>אותה בדיקה שוב אחרי התיקונים, ופעם בחודש.</li>
+      </ol>
+    </div>
+    <div>
+      <h3 class="d">דף ציון</h3>
+      <table class="score">
+        <thead><tr><th>שאלה 1, שלוש הרצות</th><th class="b">ChatGPT</th><th class="b">Gemini</th><th class="b">גוגל</th></tr></thead>
+        <tbody>
+          <tr><td>הופעתי ברשימה</td><td class="b"><span class="box"></span> <span class="box"></span> <span class="box"></span></td><td class="b"><span class="box"></span> <span class="box"></span> <span class="box"></span></td><td class="b"><span class="box"></span> <span class="box"></span> <span class="box"></span></td></tr>
+          <tr><td>העיר נכונה</td><td class="b"><span class="box"></span></td><td class="b"><span class="box"></span></td><td class="b"><span class="box"></span></td></tr>
+          <tr><td>השירות נכון</td><td class="b"><span class="box"></span></td><td class="b"><span class="box"></span></td><td class="b"><span class="box"></span></td></tr>
+          <tr><td>הטלפון נכון</td><td class="b"><span class="box"></span></td><td class="b"><span class="box"></span></td><td class="b"><span class="box"></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <span class="small muted">ככה אני קורא את השורה הראשונה:</span>
+    <div><span class="stamp">ברשימה</span>הופעתם ברוב ההרצות</div>
+    <div><span class="stamp edge">על הגבול</span>פעם כן, פעם לא</div>
+    <div><span class="stamp out">לא ברשימה</span>אף פעם</div>
+  </div>
+
+  <footer class="foot"><span class="pn">עמוד 4 מתוך 9</span><span class="c">© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</span></footer>
+</section>
+
+<!-- ======================= 5. FIX 1 + 2 ======================= -->
+<section class="page z56">
+  <article class="fix">
+    <h2 class="fx"><span class="no">1.</span><span>פרופיל עסק בגוגל, מלא ומאומת</span></h2>
+    <p class="why"><b>למה:</b> גוגל כותבת שעסקים עם מידע מלא ומדויק נוטים יותר להופיע בחיפוש מקומי, ושפרופיל מאומת מופיע יותר.<sup><bdi>12</bdi></sup> היא גם מבקשת לעדכן אותו בשביל תשובות <span class="nw">ה-AI</span> שלה.<sup><bdi>3</bdi></sup></p>
+    <div class="how two">
+      <div>
+        <h4>Google Business Profile</h4>
+        <ol class="heb">
+          <li>היכנסו ל-<span class="ltr">business.google.com</span> עם החשבון של העסק.</li>
+          <li>קטגוריה ראשית: הכי מדויקת שיש. "חשמלאי", לא "שירותים".</li>
+          <li>שעות פתיחה, כולל שעות לחגים.</li>
+          <li>תיאור של 2-3 משפטים: מה אתם עושים, למי, ובאיזה אזור.</li>
+          <li>רשימת שירותים, ותמונות אמיתיות מהעבודה.</li>
+          <li>הפרופיל לא מאומת? השלימו את האימות.</li>
+        </ol>
+      </div>
+      <div>
+        <h4>Bing Places</h4>
+        <p>פתחו גם פרופיל ב-<span class="ltr">bingplaces.com</span>. אפשר לייבא אותו ישר מגוגל.<sup><bdi>13</bdi></sup></p>
+        <p>זה צעד נוסף סביר, לא גורם מוכח. החיפוש של ChatGPT משתמש בתוצאות של Bing, אבל לפי אותה בדיקה הוא לא קורא את פרופיל Bing Places ישירות.<sup><bdi>5</bdi></sup></p>
+      </div>
+    </div>
+    <div class="test"><span class="box"></span><div><b>בדיקה של <span class="num">30</span> שניות</b>חפשו בגוגל את שם העסק. בצד מופיע הפרופיל, עם הקטגוריה הנכונה, שעות מעודכנות ותמונה מהחודשים האחרונים.</div></div>
+  </article>
+
+  <article class="fix">
+    <h2 class="fx"><span class="no">2.</span><span>פרטי העסק זהים בכל מקום ברשת</span></h2>
+    <p class="why"><b>למה:</b> גוגל מבקשת ששם העסק יהיה כמו בשלט, באתר ובניירת, וכמו שהלקוחות מכירים אותו.<sup><bdi>14</bdi></sup> <span class="nw">וכשה-AI</span> טועה בפרטים, לקוח מקבל עיר אחרת, שירות אחר או טלפון ישן.</p>
+    <div class="how two" style="grid-template-columns:1fr 1.35fr">
+      <div>
+        <h4>איך</h4>
+        <ol class="heb">
+          <li>כתבו שורה אחת "רשמית": שם העסק, כתובת או אזור שירות, טלפון.</li>
+          <li>העתיקו-הדביקו אותה בדיוק כך לכל מקום ברשימה. אותו איות, אותו פורמט טלפון.</li>
+          <li>עברתם דירה או החלפתם מספר? חפשו את הפרטים הישנים ועדכנו גם אותם. רישום ישן ממשיך לדבר בשמכם.</li>
+        </ol>
+      </div>
+      <div>
+        <h4>איפה לבדוק</h4>
+        <ul class="checks">
+          <li><span class="box"></span><span>האתר, בתחתית כל עמוד</span></li>
+          <li><span class="box"></span><span>עמוד "צור קשר"</span></li>
+          <li><span class="box"></span><span>פרופיל העסק בגוגל</span></li>
+          <li><span class="box"></span><span>Bing Places</span></li>
+          <li><span class="box"></span><span>עמוד הפייסבוק</span></li>
+          <li><span class="box"></span><span>הביו באינסטגרם</span></li>
+          <li><span class="box"></span><span>WhatsApp Business</span></li>
+          <li><span class="box"></span><span>עמוד העסק <span class="nw">ב-LinkedIn</span></span></li>
+          <li><span class="box"></span><span>אינדקסים: easy, דפי זהב, B144</span></li>
+          <li><span class="box"></span><span>אתר הדירוג של התחום שלכם</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="test"><span class="box"></span><div><b>בדיקה של <span class="num">30</span> שניות</b>חפשו בגוגל את מספר הטלפון שלכם בתוך מירכאות. בכל התוצאות מופיעים אותו שם עסק ואותה עיר.</div></div>
+  </article>
+
+  <footer class="foot"><span class="pn">עמוד 5 מתוך 9</span><span class="c">© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</span></footer>
+</section>
+
+<!-- ======================= 6. FIX 3 + 4 ======================= -->
+<section class="page z56 z6">
+  <article class="fix">
+    <h2 class="fx"><span class="no">3.</span><span>ביקורות אמיתיות, ותשובה לכל אחת</span></h2>
+    <p class="why"><b>למה:</b> לפי גוגל, יותר ביקורות ודירוגים חיוביים יכולים לעזור לדירוג המקומי, ותשובה לביקורת מראה שאכפת לכם.<sup><bdi>12</bdi></sup> ובסקר בארה"ב, 88% ממי שמשתמשים <span class="nw">ב-AI</span> כדי למצוא עסק בודקים בעצמם את הביקורות שהוא מצטט.<sup><bdi>1</bdi></sup></p>
+    <div class="how two">
+      <div>
+        <h4>Google Business Profile</h4>
+        <ol class="heb">
+          <li>בפרופיל העסק יש אפשרות לבקש ביקורות. היא נותנת קישור קצר.</li>
+          <li>שלחו את הקישור בוואטסאפ, אחרי עבודה שהסתיימה טוב. משפט אחד אישי מספיק.</li>
+          <li>ענו לכל ביקורת, גם לשלילית. בשם שלכם, בעברית, תוך כמה ימים.</li>
+        </ol>
+      </div>
+      <div>
+        <h4>מה אסור</h4>
+        <p>הטבה, הנחה או מתנה תמורת ביקורת. גם לא לכתוב ללקוח מה לכתוב או כמה כוכבים לתת. זה נגד הכללים של גוגל.<sup><bdi>15</bdi></sup></p>
+        <p>מותר ורצוי: לבקש מכל לקוח מרוצה. פשוט לבקש.</p>
+      </div>
+    </div>
+    <div class="test"><span class="box"></span><div><b>בדיקה של <span class="num">30</span> שניות</b>פתחו את הפרופיל שלכם. הביקורת האחרונה היא מהחודשיים האחרונים, ויש מתחתיה תשובה שלכם.</div></div>
+  </article>
+
+  <article class="fix">
+    <h2 class="fx"><span class="no">4.</span><span>טקסט "אודות" <span class="nw">שה-AI</span> יכול לצטט</span></h2>
+    <p class="why"><b>למה:</b> גוגל מבקשת שהתוכן החשוב יהיה כתוב כטקסט.<sup><bdi>3</bdi></sup> במחקר GEO (כנס KDD 2024, על טקסטים כלליים מהרשת), הוספת ציטוטים, נתונים ומקורות לטקסט הגדילה את הנראות שלו בתשובות של מנועי AI בעד 40%. דחיסת מילות מפתח לא עזרה.<sup><bdi>16</bdi></sup></p>
+    <div class="how two">
+      <div>
+        <h4>4 משפטים לעמוד הבית או "אודות"</h4>
+        <ol class="heb">
+          <li>מי אתם: שם העסק, ומי עומד מאחוריו.</li>
+          <li>מה אתם עושים, במילים של הלקוח. "חשמלאי לבתים פרטיים", לא "פתרונות אנרגיה".</li>
+          <li>איפה: העיר, והאזורים שאתם מגיעים אליהם.</li>
+          <li>הוכחה אחת אמיתית: שנים בתחום, מספר עבודות, או ציטוט של לקוח (עם שם, ברשותו).</li>
+        </ol>
+      </div>
+      <div>
+        <h4>ועוד 5 שאלות נפוצות</h4>
+        <p>כמו שלקוחות שואלים בטלפון: "אתם מגיעים גם לשוהם?", "כמה זמן זה לוקח?". תשובה של 2-3 משפטים לכל אחת.</p>
+        <p>כתבו בעברית, כי הלקוחות שואלים בעברית. במחקר מטורונטו, ChatGPT ציטט יותר מקורות בשפה של השאלה.<sup><bdi>8</bdi></sup></p>
+        <p><span class="nw">ב-Wix</span> <span class="nw">וב-WordPress</span> זה פשוט טקסט בעמוד. לא צריך תוסף.</p>
+      </div>
+    </div>
+    <div class="test"><span class="box"></span><div><b>בדיקה של <span class="num">30</span> שניות</b>נסו לסמן את הטקסט בעמוד עם העכבר. הוא מסתמן, כלומר הוא טקסט ולא תמונה. ואדם זר שקורא אותו יודע מה אתם עושים ובאיזו עיר.</div></div>
+  </article>
+
+  <footer class="foot"><span class="pn">עמוד 6 מתוך 9</span><span class="c">© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</span></footer>
+</section>
+
+<!-- ======================= 7. FIX 5 + 6 ======================= -->
+<section class="page">
+  <article class="fix">
+    <h2 class="fx"><span class="no">5.</span><span>קוד LocalBusiness שמסביר למכונות מי אתם</span></h2>
+    <p class="why"><b>למה:</b> גוגל כותבת שאין קוד מיוחד שחייבים בשביל <span class="nw">ה-AI</span>, וממליצה להמשיך להשתמש בנתונים מובנים כחלק מקידום האתר.<sup><bdi>10</bdi></sup> העיקר שהקוד יתאים למה שכתוב בעמוד.<sup><bdi>3</bdi></sup></p>
+    <div class="how two">
+      <div>
+        <h4>Wix</h4>
+        <p>כמעט אוטומטי. מלאו שם עסק ומיקום בפרטי העסק, <span class="nw">ו-Wix</span> יוצר קוד Local Business לעמוד הבית.<sup><bdi>18</bdi></sup></p>
+        <p>קוד משלכם, בעורך: <span class="path nw"><bdi>Pages &amp; Menu</bdi><span class="ar">←</span><bdi>⋯</bdi><span class="ar">←</span><bdi>SEO Basics</bdi></span><br>ואז: <span class="path nw"><bdi>Advanced SEO</bdi><span class="ar">←</span><bdi>Structured Data Markup</bdi></span>.<sup><bdi>18</bdi></sup> בממשק העברי השמות מתורגמים.</p>
+        <h4 style="margin-top:2.6mm">WordPress</h4>
+        <p>בתוסף Rank Math (יש גרסה חינמית): <span class="path"><bdi>Rank Math SEO</bdi><span class="nw"><span class="ar">←</span><bdi>Titles &amp; Meta</bdi></span><span class="nw"><span class="ar">←</span><bdi>Local SEO</bdi></span></span>. מלאו שם, כתובת, טלפון ושעות.<sup><bdi>19</bdi></sup></p>
+      </div>
+      <div>
+        <h4>אתר אחר: להדביק בתוך &lt;head&gt;</h4>
+        <p>בחרו את הסוג הכי מדויק (חשמלאי, רופא שיניים).<sup><bdi>17</bdi></sup> החליפו את הפרטים בשלכם:</p>
+<pre class="snip">&lt;script type="application/ld+json"&gt;
+{
+ "@context": "https://schema.org",
+ "@type": "Electrician",
+ "name": "שם העסק",
+ "url": "https://yoursite.co.il",
+ "telephone": "+972-...",
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "רחוב ומספר",
+  "addressLocality": "מודיעין",
+  "addressCountry": "IL"
+ }
+}
+&lt;/script&gt;</pre>
+      </div>
+    </div>
+    <div class="test"><span class="box"></span><div><b>בדיקה של <span class="num">30</span> שניות</b>הדביקו את כתובת האתר ב-<span class="ltr">search.google.com/test/rich-results</span>. מופיע Local business, בלי שגיאות קריטיות.<sup><bdi>17</bdi></sup></div></div>
+  </article>
+
+  <article class="fix">
+    <h2 class="fx"><span class="no">6.</span><span>לתת לרובוטים של החיפוש להיכנס</span></h2>
+    <p class="why"><b>למה:</b> כדי להופיע בחיפוש של ChatGPT, OpenAI ממליצה לאפשר <span class="nw">ל-OAI-SearchBot</span> להיכנס לאתר.<sup><bdi>4</bdi></sup> גוגל מבקשת לוודא שהסריקה מותרת <span class="nw">ב-robots.txt</span>, וגם אצל חברת האחסון <span class="nw">וה-CDN.</span><sup><bdi>3</bdi></sup></p>
+    <div class="how two">
+      <div>
+        <h4>איך בודקים</h4>
+        <ol class="heb">
+          <li>פתחו בדפדפן את <span class="ltr">yoursite.co.il/robots.txt</span>.</li>
+          <li>חפשו שתי שורות כאלה, אחת מתחת לשנייה:<pre class="snip">User-agent: *
+Disallow: /</pre>אותו דבר עם Googlebot או OAI-SearchBot במקום הכוכבית. אם יש, האתר חסום להם.</li>
+          <li>האתר מאחורי Cloudflare או שירות דומה? בדקו שאין שם הגדרה שחוסמת בוטים.</li>
+        </ol>
+        <p class="small muted" style="margin-top:1.6mm">GPTBot זה נושא נפרד. הוא אוסף מידע לאימון מודלים, וחסימה שלו לא משפיעה על החיפוש של ChatGPT.<sup><bdi>4</bdi></sup> ההחלטה שלכם.</p>
+      </div>
+      <div>
+        <h4>איפה עורכים</h4>
+        <p><b>Wix:</b> <span class="path"><bdi>SEO &amp; GEO</bdi><span class="nw"><span class="ar">←</span><bdi>Tools and settings</bdi></span><span class="nw"><span class="ar">←</span><bdi>Robots.txt Editor</bdi></span></span>.<sup><bdi>20</bdi></sup></p>
+        <p><b>WordPress:</b> <span class="nw">ב-Rank</span> Math, <span class="path"><bdi>General Settings</bdi><span class="nw"><span class="ar">←</span><bdi>Edit robots.txt</bdi></span></span>. <span class="nw">ב-Yoast</span>, <span class="path"><bdi>Tools</bdi><span class="nw"><span class="ar">←</span><bdi>File editor</bdi></span></span>.</p>
+        <p>שורה שפותחת את הדלת:</p>
+<pre class="snip">User-agent: OAI-SearchBot
+Allow: /</pre>
+      </div>
+    </div>
+    <div class="test"><span class="box"></span><div><b>בדיקה של <span class="num">30</span> שניות</b>פתחו את <span class="ltr">yoursite.co.il/robots.txt</span>. השורה <code>Disallow: /</code> לא מופיעה מתחת לכוכבית, <span class="nw">ל-Googlebot</span> או <span class="nw">ל-OAI-SearchBot.</span></div></div>
+  </article>
+
+  <footer class="foot"><span class="pn">עמוד 7 מתוך 9</span><span class="c">© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</span></footer>
+</section>
+
+<!-- ======================= 8. FIX 7 + WEEK + CTA ======================= -->
+<section class="page">
+  <article class="fix">
+    <h2 class="fx"><span class="no">7.</span><span>שיכתבו עליכם גם באתרים אחרים</span></h2>
+    <p class="why"><b>למה:</b> מנועי AI מצטטים בעיקר מה שאחרים כותבים.<sup><bdi>8</bdi></sup> בניתוח של 75 אלף מותגים, אזכורים של המותג ברשת היו, מבין הגורמים שנבדקו, הקשורים ביותר להופעה בסקירות <span class="nw">ה-AI</span> של גוגל (קשר, לא הוכחה לסיבה).<sup><bdi>21</bdi></sup> ובסקר של 47 מומחי חיפוש מקומי, 3 <span class="nw">מ-5</span> הגורמים החשובים לנראות <span class="nw">ב-AI</span> הם רישומים של העסק באתרים אחרים.<sup><bdi>22</bdi></sup></p>
+    <div class="how two">
+      <div>
+        <h4>איפה להופיע</h4>
+        <ol class="heb">
+          <li>אינדקסים: easy, דפי זהב, B144, ואתר הדירוג של התחום (מדרג לבעלי מקצוע, Rest למסעדות). אותם פרטים כמו בתיקון 2.</li>
+          <li>איגוד מקצועי, ספקים ושותפים. בקשו שיופיע קישור אליכם בעמוד השותפים או ההמלצות שלהם.</li>
+          <li>עיתון מקומי, אתר העירייה, קבוצות קהילה. לדעתי, סיפור אמיתי אחד שווה יותר מעשר מודעות.</li>
+        </ol>
+      </div>
+      <div>
+        <h4>מה לא</h4>
+        <p>אזכורים לא אותנטיים, כמו "חבילות קישורים". גוגל כותבת שחיפוש אזכורים כאלה עוזר פחות ממה שנראה.<sup><bdi>10</bdi></sup></p>
+      </div>
+    </div>
+    <div class="test"><span class="box"></span><div><b>בדיקה של <span class="num">30</span> שניות</b>חפשו בגוגל: <span class="ltr"><code>"שם העסק" -site:yoursite.co.il</code></span>. יש לפחות 5 אתרים אחרים, עם הפרטים הנכונים.</div></div>
+  </article>
+
+  <h3 class="d" style="margin-top:4mm">התוכנית לשבוע</h3>
+  <div class="week">
+    <div class="d"><b>ראשון</b>5 השאלות מעמוד 4, ודף ציון. אחר כך תיקון 1.</div>
+    <div class="d"><b>שני</b>תיקון 2, כל הרשימה. תיקון 3: שלוש בקשות ביקורת.</div>
+    <div class="d"><b>שלישי</b>תיקון 4: ארבעה משפטים וחמש שאלות.</div>
+    <div class="d"><b>רביעי</b>תיקונים 5 <span class="nw">ו-6.</span> שתי בדיקות של 30 שניות.</div>
+    <div class="d"><b>חמישי</b>תיקון 7: שלושה מקומות חדשים.</div>
+    <div class="d later"><b>בעוד חודש</b>אותן 5 שאלות שוב. משווים לדף הציון.</div>
+  </div>
+
+  <div class="cta">
+    <img class="logo" src="img/logo.png" alt="Listd">
+    <h2>את הבדיקה הראשונה אפשר לעשות אצלי</h2>
+    <p><span class="nw">ב-Listd</span> אני שואל את Gemini בדיוק את השאלה של הלקוח שלכם, ומראה לכם אם אתם ברשימה. חינם ובלי הרשמה, לוקח בערך חצי דקה.</p>
+    <p>רוצים שאכין לכם את הקוד והטקסטים מהמדריך? יש שם גם חבילת תיקון.</p>
+    <div class="go"><span class="btn">בדקו אותי</span><span class="url">3shamrocks.com/listd</span></div>
+    <p class="fine">הבדיקה משתמשת במודל Gemini של Google. היא מראה איך מודל AI מכיר אתכם, ולא את התשובה של כל צ'אט.</p>
+  </div>
+  <p class="sign">בהצלחה השבוע,<br>דייב</p>
+
+  <footer class="foot"><span class="pn">עמוד 8 מתוך 9</span><span class="c">© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</span></footer>
+</section>
+
+<!-- ======================= 9. SOURCES ======================= -->
+<section class="page">
+  <h2>מקורות</h2>
+  <p class="small muted">כל מספר במדריך מגיע ממקור. כל הקישורים נבדקו <span class="nw">ב-1</span> בדצמבר 2026. מחקרים מחו"ל נעשו על שאלות באנגלית או בשפות אחרות, לא בעברית.</p>
+  <ol class="srcs">
+    <li><span class="n">1</span><span class="t">BrightLocal. <i>Nearly Half of Consumers are Asking AI for Business Recommendations</i> (Local Consumer Review Survey 2026, 1,002 US adults). <u>brightlocal.com/?p=132601</u></span></li>
+    <li><span class="n">2</span><span class="t">Google AI for Developers. <i>Grounding with Google Search</i> (Gemini API docs). <u>ai.google.dev/gemini-api/docs/google-search</u></span></li>
+    <li><span class="n">3</span><span class="t">Google Search Central. <i>AI features and your website</i>. <u>developers.google.com/search/docs/appearance/ai-features</u></span></li>
+    <li><span class="n">4</span><span class="t">OpenAI. <i>Overview of OpenAI Crawlers</i> (OAI-SearchBot, GPTBot, ChatGPT-User). <u>developers.openai.com/api/docs/bots</u></span></li>
+    <li><span class="n">5</span><span class="t">D. Rollison (SOCi). <i>How does ChatGPT conduct local searches?</i> Search Engine Land. <u>searchengineland.com/how-does-chatgpt-conduct-local-searches-454894</u></span></li>
+    <li><span class="n">6</span><span class="t">M. Ellis. <i>Want to Rank in ChatGPT? Focus on These Review Sites</i>. Whitespark, Aug 2025. <u>whitespark.ca/blog/want-to-rank-in-chatgpt-focus-on-these-review-sites-new-research/</u></span></li>
+    <li><span class="n">7</span><span class="t">BrightLocal. <i>Uncovering ChatGPT Search Sources</i>, Dec 2024 (800 local searches, 20 US cities). <u>brightlocal.com/research/uncovering-chatgpt-search-sources/</u></span></li>
+    <li><span class="n">8</span><span class="t">M. Chen, X. Wang, K. Chen, N. Koudas (University of Toronto). <i>Generative Engine Optimization: How to Dominate AI Search</i>. arXiv:2509.08919, Sep 2025. <u>arxiv.org/abs/2509.08919</u></span></li>
+    <li><span class="n">9</span><span class="t">SparkToro and Gumshoe (R. Fishkin, P. O'Donnell), as reported in <i>AI recommendation lists rarely repeat: Study</i>. Search Engine Land, 2026. <u>searchengineland.com/ai-recommendation-lists-rarely-repeat-study-468076</u></span></li>
+    <li><span class="n">10</span><span class="t">Google Search Central. <i>Optimizing your website for generative AI features on Google Search</i>, updated 10 Jul 2026. <u>developers.google.com/search/docs/fundamentals/ai-optimization-guide</u></span></li>
+    <li><span class="n">11</span><span class="t">Google Search Central Blog. <i>Changes to HowTo and FAQ rich results</i>, Aug 2023. <u>developers.google.com/search/blog/2023/08/howto-faq-changes</u></span></li>
+    <li><span class="n">12</span><span class="t">Google Business Profile Help. <i>How to improve your local ranking on Google</i>. <u>support.google.com/business/answer/7091</u></span></li>
+    <li><span class="n">13</span><span class="t">Microsoft Bing Blog. <i>Introducing the New Bing Places for Business</i>, Oct 2025. <u>blogs.bing.com/search/October-2025/Introducing-the-New-Bing-Places-for-Business-Built-for-Business-Owners,-Powered-by-Research</u></span></li>
+    <li><span class="n">14</span><span class="t">Google Business Profile Help. <i>Guidelines for representing your business on Google</i>. <u>support.google.com/business/answer/3038177</u></span></li>
+    <li><span class="n">15</span><span class="t">Google Maps User Contributed Content Policy. <i>Prohibited &amp; restricted content</i>. <u>support.google.com/contributionpolicy/answer/7400114</u></span></li>
+    <li><span class="n">16</span><span class="t">P. Aggarwal, V. Murahari, T. Rajpurohit, A. Kalyan, K. Narasimhan, A. Deshpande. <i>GEO: Generative Engine Optimization</i>. KDD 2024. <u>arxiv.org/abs/2311.09735</u></span></li>
+    <li><span class="n">17</span><span class="t">Google Search Central. <i>Local business (LocalBusiness) structured data</i>. <u>developers.google.com/search/docs/appearance/structured-data/local-business</u></span></li>
+    <li><span class="n">18</span><span class="t">Wix Help Center. <i>Adding Structured Data Markup to Your Site's Pages</i>. <u>support.wix.com/en/article/adding-structured-data-markup-to-your-sites-pages-2546962</u></span></li>
+    <li><span class="n">19</span><span class="t">Rank Math Knowledge Base. <i>Using Rank Math's Local SEO Module</i>. <u>rankmath.com/kb/local-seo/</u></span></li>
+    <li><span class="n">20</span><span class="t">Wix Help Center. <i>Editing Your Site's Robots.txt File</i>. <u>support.wix.com/en/article/editing-your-sites-robotstxt-file</u></span></li>
+    <li><span class="n">21</span><span class="t">L. Linehan, X. Guan (Ahrefs). <i>An Analysis of AI Overview Brand Visibility Factors (75K Brands Studied)</i>, May 2025. Spearman correlation; correlation is not causation. <u>ahrefs.com/blog/ai-overview-brand-correlation/</u></span></li>
+    <li><span class="n">22</span><span class="t">D. Shaw (Whitespark). <i>Local Search Ranking Factors</i>, 2026 edition, published Nov 2025, 47 experts. <u>whitespark.ca/local-search-ranking-factors/</u></span></li>
+  </ol>
+  <p class="small muted" style="margin-top:4mm">המדריך הוא מידע כללי, לא ייעוץ אישי. שמות המוצרים והחברות שייכים לבעליהם. Listd הוא מוצר של 3Shamrocks Studio.</p>
+
+  <footer class="foot"><span class="pn">עמוד 9 מתוך 9</span><span class="c">© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</span></footer>
+</section>
+
+</body>
+</html>
