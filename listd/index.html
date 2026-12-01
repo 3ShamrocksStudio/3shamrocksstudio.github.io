@@ -7,7 +7,7 @@
 <title>Listd | בדקו אם ה-AI ממליץ עליכם</title>
 <meta name="description" content="לקוחות שואלים את ChatGPT ואת Gemini את מי להזמין. בדיקה חינם: האם ה-AI ממליץ על העסק שלכם, מה הוא יודע עליכם, ואיפה הוא טועה.">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://otkvebgrdiayjnqrytrn.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://otkvebgrdiayjnqrytrn.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#FFE500">
 <meta property="og:type" content="website">
@@ -497,7 +497,7 @@ footer img{height:32px;width:auto;display:block}
 <footer>
   <div class="wrap">
     <img src="/assets/brand-v3/listd/logo-on-dark.png" alt="Listd" width="56" height="32">
-    <span>© 2026 3Shamrocks Studio (Dave Markovich). כל הזכויות שמורות.</span>
+    <span>כל הזכויות שמורות. <bdi dir="ltr">© 2026 3Shamrocks Studio (Dave Markovich)</bdi></span>
     <span><a href="https://3shamrocks.com/">3Shamrocks Studio</a> | <a href="#privacy">פרטיות</a> | <a href="#a11y">נגישות</a></span>
   </div>
 </footer>
@@ -568,6 +568,8 @@ function fail(m){$("fail").textContent=m;$("fail").hidden=false;}
 
 // the verdict is a stamp: on the list, mentioned, or not on the list
 function verdict(r){return r.rec_position?["in","ברשימה"]:r.rec_mentioned?["edge","על הגבול"]:["out","לא ברשימה"];}
+// model answers come as markdown: drop the markers, keep plain text (escaped later, never HTML)
+function plain(t){return String(t==null?"":t).replace(/\*\*|__/g,"").replace(/^[ \t]*#{1,6}[ \t]+/gm,"").replace(/^([ \t]*)[*-][ \t]+/gm,"$1• ");}
 var FIELD_HE={city:"עיר",address:"כתובת",services:"שירותים",phone:"טלפון",name:"שם",other:"פרט"};
 function check(title,status,sub,body){
   return '<li><details><summary><span class="t">'+title+'</span><span class="s">'+status+(sub?"<small>"+sub+"</small>":"")+'</span><span class="more" aria-hidden="true">עוד</span></summary><div class="body">'+body+"</div></details></li>";
@@ -594,11 +596,11 @@ function render(j){
   var others=names.filter(function(n){return !n.you;}).length;
   var s1=pos?"אתם במקום "+esc(pos):r.rec_mentioned?"הוזכרתם, לא ברשימה":"לא הופעתם";
   var sub1=names.length?(pos?"מתוך "+esc(names.length)+" שמות":"ה-AI המליץ על "+(others===1?"עסק אחר":esc(others)+" אחרים")):"ה-AI לא נתן רשימה";
-  h+=check("הרשימה",s1,sub1,'<p>שאלתי בדיוק מה שלקוח היה שואל: <strong>"'+esc(r.question_rec)+'"</strong></p><p class="small muted">התשובה המלאה של ה-AI:</p><div class="raw" tabindex="0" role="region" aria-label="התשובה המלאה של ה-AI">'+esc(r.answer_rec)+"</div>");
+  h+=check("הרשימה",s1,sub1,'<p>שאלתי בדיוק מה שלקוח היה שואל: <strong>"'+esc(r.question_rec)+'"</strong></p><p class="small muted">התשובה המלאה של ה-AI:</p><div class="raw" tabindex="0" role="region" aria-label="התשובה המלאה של ה-AI">'+esc(plain(r.answer_rec))+"</div>");
 
   var k=r.knows,kl={yes:"מכיר אתכם",partial:"מכיר חלקית",no:"לא מכיר אתכם"}[k]||"לא ברור";
   var ksub=k==="yes"?"יודע לספר עליכם פרטים":k==="partial"?"מכיר במעורפל, בלי פרטים ברורים":k==="no"?"לא הכיר את העסק לפי השם":"לא הצלחתי לנתח את התשובה";
-  h+=check("ההיכרות",kl,ksub,'<p>שאלתי: <strong>"'+esc(r.question_know)+'"</strong></p>'+(r.knowledge_summary?"<p>"+esc(r.knowledge_summary)+"</p>":"")+'<p class="small muted">התשובה המלאה של ה-AI:</p><div class="raw" tabindex="0" role="region" aria-label="התשובה המלאה של ה-AI">'+esc(r.answer_know)+"</div>");
+  h+=check("ההיכרות",kl,ksub,'<p>שאלתי: <strong>"'+esc(r.question_know)+'"</strong></p>'+(r.knowledge_summary?"<p>"+esc(plain(r.knowledge_summary))+"</p>":"")+'<p class="small muted">התשובה המלאה של ה-AI:</p><div class="raw" tabindex="0" role="region" aria-label="התשובה המלאה של ה-AI">'+esc(plain(r.answer_know))+"</div>");
 
   var s=r.site||{},d=r.differences||[],s3,sub3,b3="";
   if(!s.given){s3="לא נבדק";sub3="לא הזנתם אתר";b3="<p>בלי כתובת אתר אין למה להשוות. אפשר להריץ שוב עם האתר שלכם.</p>";}
