@@ -112,10 +112,10 @@
   var AV = '<span class="gd-av" aria-hidden="true"></span>';
   var bub = el('div', 'gd-bub',
     '<button type="button" class="gd-open" aria-expanded="false" aria-controls="gd-panel">' + AV +
-    '<span class="gd-bub-tx"><b>Need a guide?</b><small>Mini-Dave · scripted guide</small></span></button>' +
+    '<span class="gd-bub-tx"><b>Need a guide?</b><small>Mini-Dave, a scripted guide</small></span></button>' +
     '<button type="button" class="gd-x gd-bub-x" aria-label="Dismiss Mini-Dave guide"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2 2 10"/></svg></button>');
   var panel = el('section', 'gd-panel',
-    '<header class="gd-head">' + AV + '<span class="gd-name"><b>Mini-Dave</b><small> · scripted guide</small></span>' +
+    '<header class="gd-head">' + AV + '<span class="gd-name"><b>Mini-Dave</b><small>a scripted guide</small></span>' +
     '<button type="button" class="gd-x gd-close" aria-label="Close guide (Esc)"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2 2 10"/></svg></button></header>' +
     '<p class="gd-say" aria-live="polite"></p><div class="gd-opts"></div>');
   panel.id = 'gd-panel'; panel.setAttribute('aria-label', 'Mini-Dave, scripted guide'); panel.hidden = true;
