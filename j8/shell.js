@@ -99,7 +99,7 @@
      update bar while Dave is typing. One reload try per version per session, so a slow phone cache can never loop. */
   (function () {
     function mine() { var sc = document.querySelector('script[src*="j30.js?v="],script[src*="j20.js?v="]'), m = sc && /(j[23]0)\.js\?v=([0-9.]+)/.exec(sc.src); return m ? { f: m[1], v: m[2] } : null; }
-    function busyNow() { var ae = document.activeElement; return (ae && /^(TEXTAREA|INPUT)$/.test(ae.tagName)) || [].some.call(document.querySelectorAll('textarea, input[type=email], input[type=text], input:not([type])'), function (t) { return String(t.value || '').trim(); }); }
+    function busyNow() { var ae = document.activeElement; return (ae && /^(TEXTAREA|INPUT)$/.test(ae.tagName)) || [].some.call(document.querySelectorAll('textarea, input[type=email], input[type=text], input[type=search], input[type=password], input:not([type])'), function (t) { return String(t.value || '').trim(); }); }
     function bar() { if (document.getElementById('updbar')) return; var b = document.createElement('div'); b.id = 'updbar'; b.className = 'updbar'; b.setAttribute('role', 'status');
       b.innerHTML = '<span>New version of J8NIX</span><button type="button">Tap to update</button>'; b.querySelector('button').addEventListener('click', function () { location.reload(); }); document.body.appendChild(b); }
     var last = 0;
