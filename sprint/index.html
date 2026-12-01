@@ -11,9 +11,8 @@
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="canonical" href="https://3shamrocks.com/sprint/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "@id": "https://3shamrocks.com/sprint/#service", "name": "AI-Ready Brand Sprint", "serviceType": "Brand identity and design system sprint", "url": "https://3shamrocks.com/sprint/", "description": "In 7 working days Dave Markovich audits and refines a startup's identity, turns it into a colour, type and token system, writes the rulebook that keeps Claude and Figma on brand, and delivers 20 launch assets made with it.", "provider": {"@type": "ProfessionalService", "@id": "https://3shamrocks.com/#studio", "name": "3Shamrocks Studio", "url": "https://3shamrocks.com/"}, "areaServed": ["IL", "Worldwide"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Sprint deliverables", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Brand audit"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Refined identity"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Token system"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI rulebook"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "20 launch assets"}}]}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600;700&family=Heebo:wght@400;500;700;800&display=swap">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/clg6guu.css">
 <!--
   PAYMENTS CONFIG (staged). Both stay "" until Dave has the real link.
   bookingUrl: a scheduling link (e.g. a free Google Calendar booking page). Empty = the "Pick a time" button stays hidden.
@@ -25,16 +24,18 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#000;--surface:#0d0a17;--surface-2:#151024;
+  --bg:#000;--surface:#0d0d0d;--surface-2:#161616;
   --ink:#f6f4ff;--ink-2:rgba(236,232,255,.76);--ink-3:rgba(236,232,255,.56);
-  --violet:#8239ea;--violet-2:#b07cff;--grape:#9b59f7;--teal:#2fb7c9;--green:#8be36a;
+  /* 1 Dec 2026 launch set: violet retired, one action colour */
+  --act:#8be36a;--act-2:#8be36a;--press:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='152' height='24' viewBox='0 0 152 24'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Ccircle cx='12' cy='12' r='7'/%3E%3Cpath d='M12 1v22M1 12h22'/%3E%3C/g%3E%3Cpath fill='%238be36a' d='M32 6h30v12H32z'/%3E%3Cpath fill='%232fb7c9' d='M62 6h30v12H62z'/%3E%3Cpath fill='%239b59f7' d='M92 6h30v12H92z'/%3E%3Cpath fill='%23fff' d='M122 6h30v12h-30z'/%3E%3C/svg%3E");
+  --grape:#9b59f7;--teal:#2fb7c9;--green:#8be36a;
   --line:rgba(255,255,255,.12);--rad:3px;
-  --font-d:'Bricolage Grotesque',system-ui,sans-serif;
-  --font-b:'Instrument Sans',system-ui,sans-serif;
+  --font-d:"neutronic-rounded-black","neutronic-rounded","omnes-hebrew",system-ui,sans-serif;
+  --font-b:"forma-djr-hebrew-text",system-ui,sans-serif;
   --ease:cubic-bezier(.2,.8,.2,1);
   color-scheme:dark;
 }
-html[lang="he"]{--font-d:'Heebo','Bricolage Grotesque',system-ui,sans-serif;--font-b:'Heebo','Instrument Sans',system-ui,sans-serif}
+html[lang="he"]{--font-d:"omnes-hebrew","neutronic-rounded-black",system-ui,sans-serif;--font-b:"forma-djr-hebrew-text",system-ui,sans-serif}
 html:not([lang="he"]) [data-he]{display:none!important}
 html[lang="he"] [data-en]{display:none!important}
 html,body{background:var(--bg);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -42,17 +43,15 @@ body{font-family:var(--font-b);font-size:16px;line-height:1.6}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 [hidden]{display:none!important}
-:focus-visible{outline:2px solid var(--violet-2);outline-offset:3px;border-radius:2px}
+:focus-visible{outline:2px solid var(--act-2);outline-offset:3px;border-radius:2px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 max(24px,env(safe-area-inset-left,0px))}
 @media(max-width:600px){.wrap{padding:0 16px}}
-h1,h2,h3{font-family:var(--font-d);font-weight:800;letter-spacing:-.04em;line-height:1.02;text-wrap:balance}
+h1,h2,h3{font-family:var(--font-d);font-weight:800;letter-spacing:-.01em;line-height:1.04;text-wrap:balance}
+h1,h2{text-transform:uppercase}
 html[lang="he"] h1,html[lang="he"] h2,html[lang="he"] h3{letter-spacing:-.015em;line-height:1.1}
 h2{font-size:clamp(30px,4.6vw,52px)}
 .lede{font-size:18px;line-height:1.65;color:var(--ink-2);max-width:60ch;margin-top:16px;text-wrap:pretty}
-.dots{display:inline-flex;gap:5px;flex:none}
-.dots i{width:8px;height:8px;border-radius:50%;background:var(--green)}
-.dots i:nth-child(2){background:var(--teal)}
-.dots i:nth-child(3){background:var(--grape)}
+.press{display:inline-block;flex:none;width:152px;height:24px;background:var(--press) no-repeat}
 .eyebrow{display:flex;align-items:center;gap:12px;font:600 13px/1 var(--font-b);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:20px}
 html[lang="he"] .eyebrow{letter-spacing:.02em;font-size:15px}
 
@@ -62,24 +61,23 @@ html[lang="he"] .eyebrow{letter-spacing:.02em;font-size:15px}
 .logo img{height:24px;width:auto}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:var(--rad);padding:3px;gap:2px}
 .lang button{all:unset;box-sizing:border-box;cursor:pointer;min-width:44px;min-height:36px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;font:600 14px/1 var(--font-b);color:var(--ink-3);border-radius:2px}
-.lang button[data-l="he"]{font-family:'Heebo',system-ui,sans-serif}
+.lang button[data-l="he"]{font-family:"forma-djr-hebrew-text",system-ui,sans-serif}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 
 /* hero */
-.hero{padding:clamp(56px,9vw,112px) 0 clamp(56px,8vw,96px);border-bottom:1px solid var(--line);background:radial-gradient(70% 90% at 92% 0%,rgba(130,57,234,.30),transparent 70%)}
-html[dir="rtl"] .hero{background:radial-gradient(70% 90% at 8% 0%,rgba(130,57,234,.30),transparent 70%)}
-.tag{display:inline-flex;align-items:center;gap:10px;font:600 14px/1 var(--font-b);color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;margin-bottom:28px}
-h1{font-size:clamp(42px,8.4vw,92px);letter-spacing:-.045em;line-height:.95;max-width:17ch}
+.hero{padding:clamp(56px,9vw,112px) 0 clamp(56px,8vw,96px);border-bottom:1px solid var(--line)}
+.tag{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font:500 15px/1.3 var(--font-b);color:var(--ink-2);margin-bottom:28px}
+h1{font-size:clamp(36px,6.6vw,76px);letter-spacing:-.01em;line-height:1;max-width:18ch}
 html[lang="he"] h1{font-size:clamp(40px,7.6vw,82px);line-height:1.04;letter-spacing:-.02em}
-h1 .l2{display:block;color:var(--violet-2)}
+h1 .l2{display:block}
 .sub{font-size:clamp(17px,2vw,20px);color:var(--ink-2);max-width:56ch;margin-top:24px;text-wrap:pretty}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:34px}
 .btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 28px;border-radius:var(--rad);font:700 16px/1 var(--font-b);letter-spacing:.01em;transition:transform .25s var(--ease),background .2s,box-shadow .25s,border-color .2s;text-align:center}
-.btn-primary{background:#fff;color:#14102a;box-shadow:0 10px 30px -12px rgba(176,124,255,.55)}
-.btn-primary:hover{background:#e6ffe0;transform:translateY(-2px);box-shadow:0 16px 36px -14px rgba(176,124,255,.8)}
-.btn-ghost{border:2px solid rgba(255,255,255,.34);color:var(--ink)}
+.btn-primary{background:var(--green);color:#000}
+.btn-primary:hover{background:#a6ee8a;transform:translateY(-2px)}
+.btn-ghost{border:2px solid #fff;color:var(--ink)}
 .btn-ghost:hover{border-color:#fff;transform:translateY(-2px)}
-.btn:focus-visible{outline:2px solid var(--violet-2);outline-offset:3px}
+.btn:focus-visible{outline:2px solid var(--act-2);outline-offset:3px}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
 .facts span{font:600 14px/1 var(--font-b);color:var(--ink-2);border:1px solid var(--line);border-radius:var(--rad);padding:10px 12px;background:rgba(255,255,255,.03)}
 
@@ -88,7 +86,7 @@ h1 .l2{display:block;color:var(--violet-2)}
 .deliv{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
 .deliv div{background:var(--bg);padding:24px 22px;display:grid;gap:8px;align-content:start;transition:background .25s}
 .deliv div:hover{background:var(--surface)}
-.deliv b{font:800 30px/1 var(--font-d);letter-spacing:-.04em;color:var(--violet-2)}
+.deliv b{font:800 30px/1 var(--font-d);letter-spacing:-.04em;color:var(--act-2)}
 .deliv h3{font-size:19px;letter-spacing:-.02em;line-height:1.2}
 .deliv p{font-size:15px;color:var(--ink-2)}
 
@@ -99,9 +97,9 @@ h1 .l2{display:block;color:var(--violet-2)}
 .day:nth-child(n+5) i{background:var(--grape)}
 .day:nth-child(7) i{background:#fff}
 .day span{font:800 22px/1 var(--font-d);color:var(--ink-3)}
-.day[aria-pressed="true"]{border-color:var(--violet-2);background:var(--surface)}
+.day[aria-pressed="true"]{border-color:var(--act-2);background:var(--surface)}
 .day[aria-pressed="true"] span{color:var(--ink)}
-.day:focus-visible{outline:2px solid var(--violet-2);outline-offset:2px}
+.day:focus-visible{outline:2px solid var(--act-2);outline-offset:2px}
 .day-out{margin-top:18px;min-height:96px;padding:22px 24px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
 .day-out h3{font-size:22px;letter-spacing:-.02em}
 .day-out p{color:var(--ink-2);margin-top:6px;max-width:62ch}
@@ -119,23 +117,23 @@ label{display:grid;gap:8px;font:600 14px/1.3 var(--font-b);color:var(--ink-2)}
 label small{font-weight:500;color:var(--ink-3)}
 input,textarea,select{font:500 16px/1.4 var(--font-b);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--rad);padding:13px 14px;width:100%;min-height:48px}
 textarea{min-height:110px;resize:vertical}
-input:focus,textarea:focus,select:focus{outline:none;border-color:var(--violet-2);box-shadow:0 0 0 3px rgba(176,124,255,.2)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--act-2);box-shadow:0 0 0 3px rgba(139,227,106,.2)}
 .when{display:flex;flex-wrap:wrap;gap:8px}
 .when label{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--rad);font:600 14px/1 var(--font-b);color:var(--ink-2);transition:border-color .2s,background .2s,color .2s}
 .when input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
-.when label:has(input:checked){border-color:var(--violet-2);background:rgba(176,124,255,.12);color:var(--ink)}
-.when label:has(input:focus-visible){outline:2px solid var(--violet-2);outline-offset:2px}
+.when label:has(input:checked){border-color:var(--act-2);background:rgba(139,227,106,.12);color:var(--ink)}
+.when label:has(input:focus-visible){outline:2px solid var(--act-2);outline-offset:2px}
 .form-foot{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
 .form-foot p{font-size:14px;color:var(--ink-3)}
 .err{font:600 14px var(--font-b);color:#ffb4c8}
-.sent{display:grid;gap:14px;background:var(--surface);border:1px solid var(--violet-2);border-radius:6px;padding:clamp(20px,3vw,32px)}
+.sent{display:grid;gap:14px;background:var(--surface);border:1px solid var(--act-2);border-radius:6px;padding:clamp(20px,3vw,32px)}
 .sent h3{font-size:26px}
 .sent p{color:var(--ink-2)}
 .sent pre{white-space:pre-wrap;font:500 14px/1.6 var(--font-b);color:var(--ink-2);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:14px;max-height:220px;overflow:auto;direction:ltr;text-align:left}
 html[lang="he"] .sent pre{direction:rtl;text-align:right}
 
 /* deposit (only on #deposit with a real link) */
-.deposit{padding:clamp(56px,7vw,88px) 0;border-bottom:1px solid var(--line);background:radial-gradient(60% 120% at 50% 0%,rgba(139,227,106,.12),transparent 70%)}
+.deposit{padding:clamp(56px,7vw,88px) 0;border-bottom:1px solid var(--line)}
 .deposit .card{max-width:640px;display:grid;gap:16px}
 
 /* person */
@@ -148,7 +146,7 @@ html[lang="he"] .sent pre{direction:rtl;text-align:right}
 .foot{padding:40px 0 56px;font:500 14px var(--font-b);color:var(--ink-3)}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
 .foot a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
-.note a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--violet);text-underline-offset:3px}
+.note a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--act);text-underline-offset:3px}
 
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -171,7 +169,7 @@ html[lang="he"] .sent pre{direction:rtl;text-align:right}
 <main>
 <section class="hero">
   <div class="wrap">
-    <span class="tag"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-en>AI-Ready Brand Sprint</span><span data-he>ספרינט מותג מוכן ל-AI</span></span>
+    <span class="tag"><span class="press" aria-hidden="true"></span><span data-en>AI-Ready Brand Sprint</span><span data-he>ספרינט מותג מוכן ל-AI</span></span>
     <h1><span data-en>Sharpen the brand.<span class="l2">Teach the AI to keep it.</span></span><span data-he>מותג חד.<span class="l2">ו-AI שיודע לשמור עליו.</span></span></h1>
     <p class="sub"><span data-en>Rebrand projects typically take 12 to 18 months or more, says Cervest's CMO (tech.eu, 2021). In 7 working days I audit and refine your identity, turn it into a colour, type and token system, write the rulebook that keeps Claude and Figma on brand, and deliver 20 launch assets made with it.</span><span data-he>פרויקטי ריברנד נמשכים בדרך כלל 12 עד 18 חודשים ויותר, לדברי מנהלת השיווק של Cervest (tech.eu, 2021). ב-7 ימי עבודה אני בודק ומחדד את הזהות שלכם, הופך אותה למערכת צבע, טיפוגרפיה וטוקנים, כותב את ספר החוקים שמשאיר את Claude ו-Figma בתוך המותג, ומספק 20 נכסי השקה שנבנו עליה.</span></p>
     <div class="actions">
@@ -190,7 +188,7 @@ html[lang="he"] .sent pre{direction:rtl;text-align:right}
 <section class="deposit" id="deposit-sec" hidden>
   <div class="wrap">
     <div class="card">
-      <div class="eyebrow"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-en>Book your sprint</span><span data-he>שריון הספרינט</span></div>
+      <div class="eyebrow" aria-hidden="true"><span class="press"></span></div>
       <h2><span data-en>Pay the 50% deposit</span><span data-he>תשלום מקדמה של 50%</span></h2>
       <p class="lede"><span data-en>The amount is the one we agreed on our call. Secure payment by card or Bit through Morning; the invoice reaches your inbox right after you pay. The other 50% is due on delivery, day 7.</span><span data-he>הסכום הוא מה שסיכמנו בשיחה. תשלום מאובטח באשראי או ב-Bit דרך מורנינג, והחשבונית מגיעה למייל מיד אחרי התשלום. 50% הנותרים במסירה, ביום 7.</span></p>
       <div class="actions"><a class="btn btn-primary" id="pay" href="#" target="_blank" rel="noopener"><span data-en>Pay the deposit</span><span data-he>לתשלום המקדמה</span></a></div>
@@ -200,7 +198,7 @@ html[lang="he"] .sent pre{direction:rtl;text-align:right}
 
 <section class="sec">
   <div class="wrap">
-    <div class="eyebrow rv"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-en>What you get</span><span data-he>מה מקבלים</span></div>
+    <div class="eyebrow rv" aria-hidden="true"><span class="press"></span></div>
     <h2 class="rv"><span data-en>Five deliverables. One system behind all of them.</span><span data-he>חמישה תוצרים. מערכת אחת מאחורי כולם.</span></h2>
     <div class="deliv rv">
       <div><b>01</b><h3><span data-en>Brand audit</span><span data-he>אודיט מותג</span></h3><p><span data-en>Where the brand holds and where it breaks, with priorities.</span><span data-he>איפה המותג מחזיק ואיפה נשבר, עם סדרי עדיפויות.</span></p></div>
@@ -214,7 +212,7 @@ html[lang="he"] .sent pre{direction:rtl;text-align:right}
 
 <section class="sec">
   <div class="wrap">
-    <div class="eyebrow rv"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-en>The plan</span><span data-he>התוכנית</span></div>
+    <div class="eyebrow rv" aria-hidden="true"><span class="press"></span></div>
     <h2 class="rv"><span data-en>Seven working days. Tap a day.</span><span data-he>שבעה ימי עבודה. לחצו על יום.</span></h2>
     <div class="track rv" role="group" aria-label="Sprint days">
       <button type="button" class="day" data-d="0" aria-pressed="true"><i></i><span>1</span></button>
@@ -233,7 +231,7 @@ html[lang="he"] .sent pre{direction:rtl;text-align:right}
 <section class="sec start" id="start">
   <div class="wrap">
     <div class="rv">
-      <div class="eyebrow"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-en>Start</span><span data-he>מתחילים</span></div>
+      <div class="eyebrow" aria-hidden="true"><span class="press"></span></div>
       <h2><span data-en>Tell me about the launch.</span><span data-he>ספרו לי על ההשקה.</span></h2>
       <ol class="steps">
         <li><span data-en><b>You write.</b> Four short answers, sent from your own email.</span><span data-he><b>אתם כותבים.</b> ארבע תשובות קצרות, נשלחות מהמייל שלכם.</span></li>
