@@ -71,7 +71,7 @@
       greet:'Happy Yom Ha\'atzmaut from Joe.',say:'Mangal on the mirpeset? Make it ready for summer',jobs:['Pergolas and mirpeset','Outdoor wood','Ceiling fans']},
     lagbaomer:{lead:2,fx:'glow',t:'repair',img:'hol/lagbaomer.webp',name:'Lag BaOmer',d:[['2026-05-05','2026-05-05'],['2027-05-25','2027-05-25'],['2028-05-14','2028-05-14'],['2029-05-03','2029-05-03']],
       greet:'Happy Lag BaOmer from Joe.',say:'Long evenings outside start now',jobs:['Pergolas and mirpeset','Sheds','Window screens']},
-    shavuot:{lead:5,fx:'sun',t:'amber',name:'Shavuot',d:[['2026-05-21','2026-05-22'],['2027-06-10','2027-06-11'],['2028-05-30','2028-05-31'],['2029-05-19','2029-05-20']],
+    shavuot:{lead:5,fx:'sun',t:'amber',img:'hol/shavuot.webp',name:'Shavuot',d:[['2026-05-21','2026-05-22'],['2027-06-10','2027-06-11'],['2028-05-30','2028-05-31'],['2029-05-19','2029-05-20']],
       greet:'Chag Shavuot sameach from Joe.',say:'Summer is next. Fans and screens before the heat',jobs:['Ceiling fans','Window screens','Painting and plaster']}
   };
   var HK=['roshhashana','sukkot','hanukkah','tubishvat','purim','pesach','yomhaatzmaut','lagbaomer','shavuot'];
