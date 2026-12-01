@@ -125,7 +125,7 @@ Status marks: ✅ matches (checked, date) · ⚠️ mismatch (see the note) · �
 | J8NIX badge / PCOL | `j8/brand/th.png`; `p-th` `['#FF6C00','#0A0A2E']` | ✅ |
 
 ## 6 · Chore Royale
-- **Owner seat:** CPO (Products lab) · **Last synced:** 14 Nov 2026
+- **Owner seat:** CPO (Products lab) · **Last synced:** 1 Dec 2026
 - **Source of truth:** `assets/brand-v3/chore-royale/BRAND.md` + `palette.json` (brand v4, icons v6, 12 Nov). `/mnt/user-data/outputs/ds/chore-royale.md` (v1.1, 2 Nov) is **outdated** (violet `#6a21c4`/Fredoka and an open name question that Dave settled: always Chore Royale).
 - **Logo PNGs:** `assets/brand-v3/chore-royale/logo-stacked.png` (final), `logo.png`, `wordmark.png`, `logo-mark.png`, `app-icon.png`; web `logo-stacked-600.webp`, `logo-mark-512.webp`; J8NIX badge `j8/brand/chore.png` (Dave's final raster).
 - **Colour / type:** Night Court `#1A0B3B`, Royal Purple `#5B23C8`, Purple Deep `#3A1590`, Amethyst `#8B4DFF`, Crown Gold `#F5B92E`, Spell Teal `#22E0C0`, Royal Ink `#14072E`. Bevan (display), Nunito (body), Bungee (marquee).
@@ -133,9 +133,9 @@ Status marks: ✅ matches (checked, date) · ⚠️ mismatch (see the note) · �
 | Surface | Where | Status |
 |---|---|---|
 | Portfolio case page | `work/chore-royale.html` | ✅ |
-| Home card | `index.html` (`#work`, row 2) | ⚠️ tile glow and splash are teal (`#14C2B0`), the brand leads with purple + gold; teal is an accent. Possibly deliberate (Dave wants tiles distinct). Decide on next home pass |
+| Home card | `index.html` (`#work`, row 2) | ✅ 1 Dec: splash Royal Purple (`#8B4DFF` → `#5B23C8` → `#3A1590`), glow Crown Gold `#F5B92E` (was teal `#14C2B0`) |
 | OG image | `assets/og/og-chore-royale-v2.jpg` | ✅ 14 Nov (new: v4 logo, "Spin it. Steal it. Rule the house.", current screens). Old `og-chore-royale.jpg` had the old tagline |
-| Playable demo (linked from the case page) | https://3shamrocks.com/lab/chore-wars/ (`lab/chore-wars/`; URL kept so links don't break) | ✅ 14 Nov: manifest name "Chore Royale", real PNG icons from `app-icon.png` (192/512/maskable/apple-touch), PNG page icon, in-app logos and share title from Chore Wars to Royale v4, `brand.html` redirects to the case page. ⚠️ old Chore Wars SVGs remain in `lab/chore-wars/brand/` (now unused) |
+| Playable demo (linked from the case page) | https://3shamrocks.com/lab/chore-wars/ (`lab/chore-wars/`; URL kept so links don't break) | ✅ 14 Nov: manifest name "Chore Royale", real PNG icons from `app-icon.png` (192/512/maskable/apple-touch), PNG page icon, in-app logos and share title from Chore Wars to Royale v4, `brand.html` redirects to the case page. ✅ 1 Dec: the 7 unused Chore Wars SVGs removed from `lab/chore-wars/brand/` (app-icon, app-icon-maskable, icons, lockup, lockup-stacked, mark, wordmark; nothing loaded them) |
 | App (staging) | Mac `3S Projects/Chore-Wars/` (`data-brand="choreroyale"`) | — |
 | Logo proposals page | `work/chore-royale-logo-proposals.html` (internal) | — |
 | J8NIX badge / PCOL | `j8/brand/chore.png`; `p-chore` `['#5B23C8','#F5B92E']` | ✅ 17 Nov (5a6c7c8) |
