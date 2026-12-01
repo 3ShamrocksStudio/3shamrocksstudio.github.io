@@ -1,0 +1,24 @@
+{
+  "brand": "Listd",
+  "version": "v3",
+  "date": "2026-12-01",
+  "world": "The doorman's desk: the AI's answer is a printed list, the highlighter marks who is on it, the stamp gives the verdict, the black marker crosses out.",
+  "palette": [
+    {"name": "Highlighter Yellow", "hex": "#FFE500", "role": "hero: first screen, logo block, 'you are on the list' swipe", "ratio": "45%"},
+    {"name": "Marker Ink", "hex": "#121110", "role": "type, buttons, strike-through, footer and pay block", "ratio": "15%"},
+    {"name": "Paper", "hex": "#FFFFFF", "role": "the printed list, result sheets, body sections", "ratio": "33%"},
+    {"name": "Receipt Grey", "hex": "#EFEFEA", "role": "second neutral: site-check and fine-print sections, raw AI answers", "ratio": "5%"},
+    {"name": "Stamp-pad Blue", "hex": "#1F2BE0", "role": "clash: verdict stamp, typed answers, focus ring, hover", "ratio": "2%"},
+    {"name": "Out Red", "hex": "#C8102E", "role": "functional only: 'not on the list' stamp, errors", "ratio": "<1%"}
+  ],
+  "support": {"muted_text": "#55554F", "rule": "#D5D5CE"},
+  "contrast_wcag": {
+    "ink_on_yellow": 14.78, "ink_on_paper": 18.86, "stamp_on_paper": 8.47, "stamp_on_yellow": 6.64,
+    "muted_on_paper": 7.5, "muted_on_yellow": 5.88, "red_on_paper": 5.88, "yellow_on_ink": 14.78
+  },
+  "type": {
+    "display": {"family": "Handjet", "source": "Google Fonts", "axes": "ELSH 2, ELGR 1, wght 700-850", "use": "logo, headlines, the AI's list, stamps, prices, numbers"},
+    "text": {"family": "IBM Plex Sans Hebrew", "source": "Google Fonts", "weights": [400, 500, 700], "use": "body, labels, buttons, fine print"}
+  },
+  "copyright": "© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved."
+}
