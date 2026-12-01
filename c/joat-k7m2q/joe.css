@@ -809,3 +809,6 @@ html[data-acc="joat"] .sb-go{background:var(--ink);color:var(--joat-y)}
 @media (max-width:720px){.final::before{width:100%;opacity:.22}}
 /* footer: THE JOAT in negative, no box around it */
 .ft .ft-logo{height:48px;width:auto;background:none;border-radius:0;padding:0}
+/* Joe's real headshot on the ID card: whole face, nothing cut */
+.b-photo{object-position:50% 0}
+.h2-by img{object-position:62% 18%}
