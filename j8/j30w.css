@@ -563,7 +563,7 @@ details[open]>summary .chev{transform:rotate(90deg)}
 
 /* destinations */
 .hnav{display:none}
-.bnav{position:fixed;z-index:20;inset-inline:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bar);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);
+.bnav{position:fixed;z-index:20;inset-inline:0;bottom:0;display:grid;grid-template-columns:repeat(6,1fr);background:var(--bar);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);
   border-top:1px solid var(--line);padding:0 max(4px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px,env(safe-area-inset-left))}
 .nv{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;padding:6px 2px 7px;border:0;background:none;color:var(--ink-3);font:600 12px/1.1 var(--fb);min-width:0}
 .nvi{position:relative;display:grid;place-items:center;width:44px;height:28px;border-radius:14px;transition:background .18s var(--std)}
@@ -1097,3 +1097,116 @@ details[open]>summary .chev{transform:rotate(90deg)}
 .tkit{padding:10px 0;border-bottom:1px solid var(--line)}
 .tkit:last-of-type{border-bottom:0}
 .tkit .lnk{min-height:36px}
+
+/* 17.6 Departments (Dave, 1 Dec 2026). Source object: an office filing cabinet. Each product is a manila-style folder (tab on top,
+   the product's real logo on the face); inside, each department is a door plate. Open doors carry the Royal rail and a progress line;
+   locked doors are muted, grouped below, with a drawn padlock; an early door (locked, but with open tasks) is the You amber.
+   Colours from BRAND v6 only: Midnight #060833, Royal #2A44C6, Sky #2AB9FF, You #FF9700 (rail) / #9A5200 on #FFF1DC (text),
+   Alarm ink #B80A33, Done #32CC00 / ink #237A00, Haze #838EB7. Heebo. Motion: the padlock opens once when a door unlocks. */
+.w{--dk-royal:#2A44C6;--dk-sky:#2AB9FF;--dk-you:#FF9700;--dk-you-ink:#9A5200;--dk-you-bg:#FFF1DC;--dk-alarm:#B80A33;--dk-done:#32CC00;--dk-done-ink:#237A00;--dk-haze:#838EB7;--dk-mist:#E4E8F3}
+.w[data-look="dark"]{--dk-royal:#9FB0FF;--dk-you-ink:#F6C46E;--dk-you-bg:rgba(255,151,0,.14);--dk-alarm:#FF97A6;--dk-done-ink:#8FE36A;--dk-haze:#9AA3CC;--dk-mist:#2E3577}
+.w[data-sp="depts"] .pg,.w[data-sp="dp"] .pg{font-family:"Heebo",var(--fb)}
+.w[data-sp="depts"] .hh,.w[data-sp="dp"] .hh,.w[data-sp="dp"] .pjt h1{font-family:"Heebo",var(--fd);letter-spacing:0;font-weight:700}
+@media (min-width:960px){.w[data-dest="depts"] .in{max-width:1040px}}
+.dks{margin-top:26px}
+.dks:first-of-type{margin-top:6px}
+.dks .pgh .hh{margin:0}
+/* the cabinet: folders */
+.dkg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+.dkg>li{min-width:0}
+.dkf{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;width:100%;min-height:176px;margin-top:9px;padding:16px 12px 12px;border:1px solid var(--line);border-radius:0 6px 6px 6px;background:var(--card);color:var(--ink);text-align:start}
+.w[dir="rtl"] .dkf{border-radius:6px 0 6px 6px}
+.dkft{position:absolute;top:-10px;inset-inline-start:-1px;width:48%;height:11px;border:1px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0;background:var(--card)}
+.dkf.fo .dkft{background:var(--dk-royal);border-color:var(--dk-royal)}
+.dkf:hover{border-color:var(--edge)}
+.dkf:hover .dkft{border-color:var(--edge)}
+.dkf.fo:hover .dkft{border-color:var(--dk-royal)}
+.dkf .pic{width:44px;height:44px}
+.dkfn{font:700 15px/1.25 "Heebo",var(--fb);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dkfs{display:flex;align-items:baseline;justify-content:space-between;gap:6px;width:100%;margin-top:auto;font-size:13px;font-weight:600;color:var(--ink-2)}
+.dkfd{font-weight:500;color:var(--ink-3)}
+.dkfp{display:flex;flex-wrap:wrap;gap:2px 8px;font-size:13px;color:var(--ink-3)}
+.dkfp em{font-style:normal;font-weight:700;color:var(--dk-you-ink)}
+.dkbar{display:block;width:100%;height:6px;border-radius:3px;background:var(--sunk);overflow:hidden}
+.dkbar i{display:block;height:100%;border-radius:3px;background:var(--dk-royal)}
+.dkbar.full i{background:var(--dk-done)}
+@media (min-width:600px){.dkg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:960px){.dkg{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 16px}}
+/* inside a folder */
+.dkhd .pmeta .lnk{min-height:36px}
+.dksum{padding:14px 16px;border-radius:6px;background:var(--card);border:1px solid var(--line);display:grid;gap:8px}
+.dksum p{margin:0;font-size:15px;color:var(--ink)}
+.dksum b{font-weight:700;color:var(--ink-3);margin-inline-end:6px}
+.dksum small{font-size:13px;color:var(--ink-3)}
+.dkcl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.dkc.on{border-radius:6px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--dk-royal)}
+.dkr{display:grid;grid-template-columns:auto minmax(0,1fr) 18px;grid-template-areas:"l n ch" "l p ch" "b b b";align-items:center;gap:4px 10px;width:100%;min-height:56px;padding:12px 14px;border:0;background:none;color:inherit;text-align:start;font:inherit}
+.dkr.nl{grid-template-columns:minmax(0,1fr) 18px;grid-template-areas:"n ch" "p ch" "b b"}
+.dkr .dkl{grid-area:l}.dkr .dkn{grid-area:n}.dkr .dkp{grid-area:p}.dkr .dkbar{grid-area:b;margin-top:6px}.dkr .chev{grid-area:ch}
+.dkr[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.w[dir="rtl"] .dkr[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.dkn{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0}
+.dkn b{font-weight:700;font-size:17px;color:var(--ink)}
+.dkv{flex:none;font-weight:700;font-size:14px;color:var(--dk-royal)}
+.dkp{min-width:0;font-size:14px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dkl{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:var(--dk-haze)}
+/* locked doors: quiet rows on one plate */
+.dks.lk .hh .dkl{width:18px;height:18px;align-self:center}
+.dks.lk .dkcl{gap:0;border-radius:6px;border:1px solid var(--line);background:var(--sunk);overflow:hidden}
+.dks.lk .dkc{border-top:1px solid var(--line)}
+.dks.lk .dkc:first-child{border-top:0}
+.dkc.off .dkr{min-height:50px;padding-block:9px}
+.dkc.off .dkn b{font-weight:600;font-size:16px;color:var(--ink-2)}
+.dkc.off .dkp{color:var(--ink-3);font-size:13px}
+.dkc.early{background:var(--dk-you-bg)}
+.dkc.early .dkl{color:var(--dk-you-ink)}
+.dkc.early .dkp{color:var(--dk-you-ink);font-weight:700}
+/* a door that just unlocked: the shackle lifts and swings open, once */
+.dkl.un{color:var(--dk-royal)}
+@media (prefers-reduced-motion:no-preference){
+  .dkl.un .sh{transform-box:fill-box;transform-origin:100% 100%;animation:dkun .9s var(--std) .15s both}
+  .dkc.fresh{animation:dkgl 1.1s var(--std) both}
+  @keyframes dkun{0%{transform:none}35%{transform:translateY(-3px)}100%{transform:translateY(-3px) rotate(-38deg)}}
+  @keyframes dkgl{0%{box-shadow:0 0 0 0 rgba(42,68,198,.35)}100%{box-shadow:0 0 0 10px rgba(42,68,198,0)}}
+  .dkf{transition:border-color .15s var(--std)}
+}
+@media (prefers-reduced-motion:reduce){.dkl.un .sh{transform:translateY(-3px) rotate(-38deg);transform-box:fill-box;transform-origin:100% 100%}}
+/* the open door */
+.dkb{padding:0 14px 14px}
+.dkb h3{display:flex;gap:8px;align-items:baseline;margin:6px 0 4px;font:700 14px/1.3 "Heebo",var(--fb);color:var(--ink-3)}
+.dkb .meta{margin:4px 0 8px;font-size:14px}
+.dkof{margin:0 0 6px;font-size:14px;color:var(--ink-2)}
+.dktl{list-style:none;margin:0 0 8px;padding:0}
+.dktl li{border-top:1px solid var(--line)}
+.dktl li:first-child{border-top:0}
+.dkt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:44px;padding:8px 0;border:0;background:none;color:var(--ink);text-align:start;font-size:15px;line-height:1.35}
+.dkt span{overflow-wrap:anywhere}
+.dkt small{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13px;color:var(--ink-3)}
+.dkt .lt{color:var(--dk-alarm);font-weight:700}
+.dkt .bk{color:var(--ink-2);font-weight:700}
+.dkt:hover span{text-decoration:underline;text-underline-offset:3px}
+.dkx{margin:4px 0 10px;padding:8px 10px;border-radius:6px;background:var(--sunk);font-size:14px}
+.dkx b{display:block;font-size:13px;color:var(--ink-3)}
+.dkdl{display:grid;gap:6px;margin:8px 0 10px}
+.dkdl div{display:grid;grid-template-columns:116px minmax(0,1fr);gap:8px;font-size:14px}
+.dkdl dt{color:var(--ink-3);font-weight:600}
+.dkdl dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
+.dkact{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.dkact .b.sm{min-height:44px;padding:0 14px;border-radius:6px}
+.dkact .b.q{border-color:var(--line-2);color:var(--ink-2)}
+@media (max-width:420px){.dkdl div{grid-template-columns:1fr;gap:0}}
+/* You: Dave's own tasks for this product, on the orange rail */
+.dks.you{padding:12px 14px 6px;border-radius:6px;background:var(--card);border:1px solid var(--line);box-shadow:inset 4px 0 0 var(--dk-you)}
+.w[dir="rtl"] .dks.you{box-shadow:inset -4px 0 0 var(--dk-you)}
+.dks.you .hh{margin-bottom:4px}
+.dks.tm .pgh{min-height:44px}
+/* open doors with no tasks yet: one quiet plate of short lines, so the doors with work stand out */
+.dkih{margin:16px 0 6px;font:600 14px/1.3 "Heebo",var(--fb);color:var(--ink-3)}
+.dkcl.idle{gap:0;border-radius:6px;border:1px solid var(--line);border-inline-start:4px solid var(--dk-mist);background:var(--card);overflow:hidden}
+.dkcl.idle .dkc{border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+.dkcl.idle .dkc:first-child{border-top:0}
+.dkc.idle .dkr{min-height:48px;padding-block:8px}
+.dkc.idle .dkr.nl{grid-template-areas:"n ch" "n ch" "b b"}
+.dkc.idle .dkr:not(.nl){grid-template-areas:"l n ch" "l n ch" "b b b"}
+.dkc.idle .dkn b{font-weight:600;font-size:16px}
+.dkc.idle .dkp{display:none}

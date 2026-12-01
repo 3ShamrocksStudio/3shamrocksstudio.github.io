@@ -498,6 +498,20 @@ var J8 = (function () {
       },
       /* 11.1: the member's own plan from the J8 interview (admins only, RLS j8_projects_admin_ins/upd); never deletes */
       add: function (id, doc) { if (data.projects[id]) return rej('exists'); return insert('projects', id, Object.assign({ links: [], hidden: false, blocked_by: [], extra: {} }, doc)); },
+      /* 17.6 Departments: Dave's per-product override, extra.depts {CODE: 'on'|'off'}; val null = back to the stage rule. extra is not kept on
+         the client, so the row is read fresh and written back with the version check (no lost update). Admins only (RLS j8_projects_admin_upd). */
+      setDepts: async function (id, code, val) {
+        if (['CPO', 'RES', 'CDO', 'CTO', 'QA', 'CLO', 'CMO', 'CRO', 'CFO', 'COO', 'GRANTS'].indexOf(code) < 0 || (val !== null && val !== 'on' && val !== 'off')) return rej('bad_value');
+        if (!state.org) return rej('offline');
+        var r = await sb.from('j8_projects').select('extra,version').eq('org_id', state.org).eq('id', String(id)).maybeSingle();
+        if (r.error) return rej('denied', { message: r.error.message }); if (!r.data) return rej('not_found');
+        var ex = Object.assign({}, r.data.extra && typeof r.data.extra === 'object' ? r.data.extra : {}), dp = Object.assign({}, ex.depts && typeof ex.depts === 'object' ? ex.depts : {});
+        if (val === null) delete dp[code]; else dp[code] = val; ex.depts = dp;
+        var u = await sb.from('j8_projects').update({ extra: ex }).eq('org_id', state.org).eq('id', String(id)).eq('version', r.data.version).select('id,version');
+        if (u.error) return rej('denied', { message: u.error.message });
+        if (!u.data || !u.data.length) { loadCol('projects').catch(function () {}); return rej('conflict'); }
+        await loadCol('projects').catch(function () {}); return true;
+      },
       edit: function (id, patch) { var p = {}; ['name', 'milestone', 'milestone_at', 'now', 'hidden'].forEach(function (k) { if (k in patch) p[k] = patch[k]; }); if (p.name != null && !String(p.name).trim()) return rej('empty'); return update('projects', id, p); }
     },
 

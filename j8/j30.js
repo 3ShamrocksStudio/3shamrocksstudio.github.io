@@ -17,11 +17,14 @@
    16.2.0 (r-1125-02): after Stop, the toast asks why (five one-tap reasons, saved by public.j8_kill_reason); Results > Overall
    gets "Lanes": per template or kind + project, how many get stopped and why, good replies, last 14 days vs the 14 before,
    losing lanes first (public.j8_lanes). Revert: git revert.
+   17.6.0 (Dave, 1 Dec 2026): Departments, a new destination. Every product is a folder (real logo); inside, its departments open
+   by the product's stage (DK_AT), with real task % per department, You, Team, workers and last run. Override: extra.depts via
+   J8.projects.setDepts. Revert: git revert.
    ---- 2.0 history (j20.js) is kept in that file. ----
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '17.5.0';
+  var VER = '17.6.0';
   try { localStorage.setItem('j8x:splash', String(Date.now())); } catch (e) {} /* the 14.x black splash stays off under 2.0 */
   var J = function () { return window.J8 || null; };
   var X = function () { return window.j8x || null; };
@@ -1292,6 +1295,7 @@
   var DEST = [
     { id: 'home', sp: ['home', 'today'], ic: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>' },
     { id: 'plan', sp: ['pall', 'pboard', 'tasks', 'time', 'status', 'pj', 'tk'], ic: '<path d="M4 6h10"/><path d="M8 12h12"/><path d="M4 18h8"/><circle cx="17" cy="6" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="15" cy="18" r="2"/>' },
+    { id: 'depts', sp: ['depts', 'dp'], ic: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 13h3"/><rect x="13" y="11.5" width="5" height="4" rx="1"/><path d="M14 11.5v-1a1.5 1.5 0 0 1 3 0v1"/>' }, /* 17.6 */
     { id: 'queue', sp: ['queue'], ic: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>' },
     { id: 'results', sp: ['score', 'eng'], ic: '<path d="M3 20h18"/><path d="M6 16v-4"/><path d="M11 16V8"/><path d="M16 16v-6"/><path d="m4 9 5-4 5 3 6-5"/>' },
     { id: 'more', sp: ['more', 'talk', 'agents', 'set', 'asks'], ic: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>' }
@@ -1567,6 +1571,169 @@
       g.hidden = !g.querySelector('[data-x="pj"][data-q]:not([hidden])'); });
     var c = sr.getElementById('j8pqn'); if (c) c.textContent = k === 1 ? t('pCount1') : fill(t('pCountN'), k);
   }
+  /* ---------- 17.6 Departments (Dave, 1 Dec 2026): "a core management center: product icons, each icon is a folder; inside are all
+     departments for that product, locked or unlocked by the product's stage; tap an active department for a clear status".
+     Folder = one j8_projects row, drawn with its real product logo; live projects first, quieter ones folded.
+     Stage = extra.life 0–6 (the value every other J8NIX screen uses), else the stage column.
+     A department's % = done / (done + open) of that project's j8_tasks with that owner, dropped left out; no tasks = "No tasks yet".
+     Dave's own tasks (owner dave) sit under "You"; team / Main chat / anything unmapped under "Team".
+     Last activity = newest j8_runs row touching the project whose worker maps to the department (DK_RT / DK_ARM below).
+     Override: extra.depts {CODE: 'on'|'off'} through J8.projects.setDepts (re-reads the row, version-checked, admin RLS). Read only otherwise. ---------- */
+  var DK_AT = [ /* the unlock table: department code, the stage it opens at (0 Idea, 1 Research, 2 Design, 3 Build, 4 Testing, 5 Live, 6 Paying); -1 = only when the project has Grants tasks */
+    ['CPO', 0], ['RES', 0], ['CDO', 1], ['CTO', 2], ['QA', 3], ['CLO', 3], ['CMO', 4], ['CRO', 4], ['CFO', 4], ['COO', 5], ['GRANTS', -1]];
+  var DK_OWN = { CPO: 'CPO', PRODUCT: 'CPO', RES: 'RES', RESEARCH: 'RES', CDO: 'CDO', DESIGN: 'CDO', CTO: 'CTO', TECH: 'CTO', QA: 'QA', 'QA DEPT': 'QA', CLO: 'CLO', LEGAL: 'CLO',
+    CMO: 'CMO', MARKETING: 'CMO', CRO: 'CRO', REVENUE: 'CRO', CFO: 'CFO', FINANCE: 'CFO', COO: 'COO', OPERATIONS: 'COO', GRANTS: 'GRANTS' };
+  var DK_RT = { /* j8_routines id → department (the always-on teams) */
+    'client-hunter': 'CRO', 'income-hunter': 'CRO', 'startup-hunter': 'CRO', 'a11y-prospector': 'CRO', 'sender': 'CRO', 'email-sender': 'CRO',
+    'social-desk': 'CMO', 'builder': 'CTO', 'health': 'CTO', 'rating-panel': 'QA', 'learn-study': 'RES', 'focus': 'COO', 'inbox': 'COO', 'inbox-keeper': 'COO', 'task-replies': 'COO' };
+  var DK_ARM = {}; /* older arm names in j8_runs (j8_run_arms aliases and retired pods) → department */
+  [['J8NIX build', 'CTO'], ['Council hunter', 'CRO'], ['Sender (Mac)', 'CRO'], ['Reply desk', 'CRO'], ['lead-gen', 'CRO'], ['CRO pod', 'CRO'], ['3s revenue desk', 'CRO'],
+    ['Marketing team', 'CMO'], ['CMO pod', 'CMO'], ['Media pod', 'CMO'], ['Content pod', 'CMO'], ['Product pod', 'CPO'], ['QA pod', 'QA'], ['QA night', 'QA'], ['QA v6', 'QA'], ['QA silent', 'QA'], ['Payments', 'CFO']]
+    .forEach(function (a) { DK_ARM[nrm(a[0])] = a[1]; });
+  Object.assign(T.en, { depts: 'Departments', dk_CPO: 'Product', dk_RES: 'Research', dk_CDO: 'Design', dk_CTO: 'Tech', dk_QA: 'QA', dk_CLO: 'Legal', dk_CMO: 'Marketing', dk_CRO: 'Revenue', dk_CFO: 'Finance', dk_COO: 'Operations', dk_GRANTS: 'Grants',
+    dk_lead: 'Each product is a folder. Inside, its departments open as the product moves through its stages.', dk_live: 'Live products', dk_quiet: '{n} quieter products', dk_quiet1: '1 quieter product',
+    dk_pct: '{n}% done', dk_none: 'No tasks yet', dk_of: '{a} of {b} done', dk_opens: 'Opens at {s}', dk_grants: 'Opens when it has grant tasks', dk_early: 'Early: {n} open tasks', dk_early1: 'Early: 1 open task',
+    dk_lockedH: 'Locked for now', dk_youH: 'You', dk_teamH: 'Team, no department', dk_open: 'Open tasks', dk_open0: 'Nothing open.', dk_late: 'late', dk_block: 'blocked', dk_due: 'due {d}',
+    dk_last: 'Last activity', dk_noW: 'No worker assigned', dk_noRun: 'No run on this product yet', dk_next: 'Next step', dk_head: 'Head', dk_workers: 'Workers', dk_why: 'Locked because the product is at {s}. It opens at {o}.',
+    dk_unlock: 'Unlock now', dk_lock: 'Lock it', dk_auto: 'Back to automatic', dk_byYou: 'Unlocked by you', dk_lockYou: 'Locked by you', dk_saved: '{d} unlocked.', dk_savedL: '{d} locked.', dk_savedA: '{d} follows the stage again.',
+    dk_stage: 'Stage', dk_overall: 'All tasks', dk_plan: 'Goal', dk_planBy: 'by {d}', dk_now: 'now', dk_pnext: 'Product next step', dk_proj: 'Open the project', dk_back: 'Departments', dk_gone: 'This product is not in the list any more.',
+    dk_noStage: 'Stage not set, treated as Idea', dk_earlyN: '{n} early', dk_openN: '{n}/{b} open', dk_idleH: 'Open, no tasks yet', nav_depts: 'Depts' });
+  Object.assign(T.he, { depts: 'מחלקות', dk_CPO: 'מוצר', dk_RES: 'מחקר', dk_CDO: 'עיצוב', dk_CTO: 'טכנולוגיה', dk_QA: 'בקרת איכות', dk_CLO: 'משפטי', dk_CMO: 'שיווק', dk_CRO: 'הכנסות', dk_CFO: 'כספים', dk_COO: 'תפעול', dk_GRANTS: 'מענקים',
+    dk_lead: 'כל מוצר הוא תיקייה. בפנים, המחלקות שלו נפתחות ככל שהמוצר מתקדם בשלבים.', dk_live: 'מוצרים פעילים', dk_quiet: '{n} מוצרים שקטים', dk_quiet1: 'מוצר שקט אחד',
+    dk_pct: '{n}% הושלם', dk_none: 'עוד אין משימות', dk_of: '{a} מתוך {b} הושלמו', dk_opens: 'נפתחת בשלב {s}', dk_grants: 'נפתחת כשיש משימות מענקים', dk_early: 'מוקדם: {n} משימות פתוחות', dk_early1: 'מוקדם: משימה פתוחה אחת',
+    dk_lockedH: 'נעולות בינתיים', dk_youH: 'אתה', dk_teamH: 'צוות, בלי מחלקה', dk_open: 'משימות פתוחות', dk_open0: 'אין משימות פתוחות.', dk_late: 'באיחור', dk_block: 'חסומה', dk_due: 'עד {d}',
+    dk_last: 'פעילות אחרונה', dk_noW: 'אין עובד משויך', dk_noRun: 'עוד אין ריצה על המוצר הזה', dk_next: 'הצעד הבא', dk_head: 'ראש המחלקה', dk_workers: 'עובדים', dk_why: 'נעולה כי המוצר בשלב {s}. היא נפתחת בשלב {o}.',
+    dk_unlock: 'לפתוח עכשיו', dk_lock: 'לנעול', dk_auto: 'לחזור לאוטומטי', dk_byYou: 'נפתחה על ידך', dk_lockYou: 'ננעלה על ידך', dk_saved: '{d} נפתחה.', dk_savedL: '{d} ננעלה.', dk_savedA: '{d} חוזרת לפי השלב.',
+    dk_stage: 'שלב', dk_overall: 'כל המשימות', dk_plan: 'יעד', dk_planBy: 'עד {d}', dk_now: 'עכשיו', dk_pnext: 'הצעד הבא של המוצר', dk_proj: 'לפתוח את הפרויקט', dk_back: 'מחלקות', dk_gone: 'המוצר הזה כבר לא ברשימה.',
+    dk_noStage: 'השלב לא הוגדר, נחשב רעיון', dk_earlyN: '{n} מוקדם', dk_openN: '{n}/{b} פתוחות', dk_idleH: 'פתוחות, עוד בלי משימות', nav_depts: 'מחלקות' });
+  S.dp = '';
+  function dkLife(p) { var l = pLife(p); if (l != null) return l; var n = Number(p.stage); return p.stage == null || p.stage === '' || isNaN(n) ? null : Math.max(0, Math.min(6, Math.round(n))); }
+  function dkOwner(k) { var o = String(k.owner || '').trim(), u = o.toUpperCase(); if (u === 'DAVE') return 'YOU'; return DK_OWN[u] || 'TEAM'; }
+  function dkStats(pid) { /* every task of the project, dropped left out, grouped by department / You / Team */
+    var G = {}, all = { done: 0, open: [] };
+    tkAll().forEach(function (k) {
+      if (k.project_id !== pid || k.status === 'dropped') return; var c = dkOwner(k), g = G[c] || (G[c] = { done: 0, open: [], any: 0 }); g.any++;
+      if (k.status === 'done') { g.done++; all.done++; } else if (tkOpen(k)) { g.open.push(k); all.open.push(k); }
+    });
+    var by = function (a, b) { var x = String(a.due || '9999').slice(0, 10), y = String(b.due || '9999').slice(0, 10); return x < y ? -1 : x > y ? 1 : String(a.created_at || '').localeCompare(String(b.created_at || '')); };
+    Object.keys(G).forEach(function (c) { G[c].open.sort(by); }); all.open.sort(by);
+    return { G: G, all: all };
+  }
+  function dkG(st, c) { return st.G[c] || { done: 0, open: [], any: 0 }; }
+  function dkPct(g) { var n = g.done + g.open.length; return n ? Math.round(g.done / n * 100) : null; }
+  function dkList(p) { var st = dkStats(p.id); return DK_AT.filter(function (d) { return d[1] >= 0 || dkG(st, d[0]).any > 0; }); } /* Grants shows only with grant tasks */
+  function dkOv(p, c) { var m = p.depts && typeof p.depts === 'object' ? p.depts : {}; return m[c] === 'on' || m[c] === 'off' ? m[c] : ''; }
+  function dkState(p, d, life, g) { var auto = d[1] < 0 ? true : (life == null ? 0 : life) >= d[1], ov = dkOv(p, d[0]), on1 = ov === 'on' ? true : ov === 'off' ? false : auto;
+    return { on: on1, auto: auto, ov: ov, early: !on1 && g.open.length > 0 }; }
+  function dkRunDept(r, RT) { /* worker → department: the run's routine id, else its arm matched to a routine, else an older arm name */
+    if (r.routine_id && DK_RT[r.routine_id]) return DK_RT[r.routine_id]; var a = nrm(r.arm); if (!a) return '';
+    for (var i = 0; i < RT.length; i++) if (DK_RT[RT[i].id] && (nrm(RT[i].arm) === a || nrm(RT[i].name) === a)) return DK_RT[RT[i].id];
+    return DK_ARM[a] || '';
+  }
+  function dkWorkers(c, RT) { return RT.filter(function (r) { return r.enabled !== false && DK_RT[r.id] === c; }).map(function (r) { return r.name || r.arm || r.id; }); }
+  function dkLast(pid, c, RT) { var L = runsAll(); for (var i = 0; i < L.length; i++) { var r = L[i]; if ((r.project === pid || (Array.isArray(r.projects) && r.projects.indexOf(pid) > -1)) && dkRunDept(r, RT) === c) return r; } return null; }
+  function dkSeen() { var o = {}; try { o = JSON.parse(localStorage.getItem('j8:dku') || 'null'); } catch (e) {} return o && typeof o === 'object' ? o : null; }
+  function dkLockSvg(open1) { return '<svg class="dkl' + (open1 ? ' o' : '') + '" viewBox="0 0 24 24" aria-hidden="true"><path class="sh" d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M12 15v2"/></svg>'; }
+  function dkBar(pc, cls) { return '<span class="dkbar' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><i style="width:' + (pc == null ? 0 : pc) + '%"></i></span>'; }
+  function dkPctTx(g) { var pc = dkPct(g); return pc == null ? t('dk_none') : fill(t('dk_pct'), pc); }
+  function dkLive(p) { var s = pState(p); return s === 'focus' || s === 'running'; }
+  function dkFolder(p) {
+    var life = dkLife(p), st = dkStats(p.id), pc = dkPct(st.all), L = dkList(p), nOn = 0, nEarly = 0;
+    L.forEach(function (d) { var s = dkState(p, d, life, dkG(st, d[0])); if (s.on) nOn++; else if (s.early) nEarly++; });
+    return '<li><button type="button" class="dkf' + (pState(p) === 'focus' ? ' fo' : '') + '" data-x="dkp" data-id="' + esc(p.id) + '"><span class="dkft" aria-hidden="true"></span>' + pIcon(p)
+      + '<b class="dkfn" dir="auto">' + esc(cut(p.name || p.id, 42)) + '</b>'
+      + '<span class="dkfs">' + esc(life == null ? t('pl0') : t('pl' + life)) + '<span class="dkfd">' + esc(fill(t('dk_openN'), nOn).replace('{b}', L.length)) + '</span></span>'
+      + (pc == null ? '' : dkBar(pc)) + '<span class="dkfp">' + esc(pc == null ? t('dk_none') : fill(t('dk_pct'), pc)) + (nEarly ? '<em>' + esc(fill(t('dk_earlyN'), nEarly)) + '</em>' : '') + '</span></button></li>';
+  }
+  function vDepts() {
+    var all = pList(), h = '<h1 class="sr">' + esc(t('depts')) + '</h1><p class="lead">' + esc(t('dk_lead')) + '</p>';
+    if (!all.length) return h + (on() ? '<p class="empty">' + esc(t('noProj')) + '</p>' : failed() ? '<button type="button" class="fail" data-x="retry">' + esc(t('stLoad')) + '</button>' : '<div class="skel" aria-label="' + esc(t('loading')) + '"></div>');
+    var ord = function (a, b) { return (pState(a) === 'focus' ? 0 : 1) - (pState(b) === 'focus' ? 0 : 1) || (dkLife(b) || 0) - (dkLife(a) || 0) || pOrd(a, b); };
+    var live = all.filter(dkLive).sort(ord), quiet = all.filter(function (p) { var s = pState(p); return !dkLive(p) && s !== 'stopped' && s !== 'done'; }).sort(ord);
+    h += '<section class="dks"><h2 class="hh">' + esc(t('dk_live')) + ' <span class="cn">' + live.length + '</span></h2><ul class="dkg">' + live.map(dkFolder).join('') + '</ul></section>';
+    if (quiet.length) { var op = !!S.open['dk:quiet'];
+      h += '<section class="dks q"><h2><button type="button" class="pgh" data-x="dkq" aria-expanded="' + op + '"><span class="hh">' + esc(quiet.length === 1 ? t('dk_quiet1') : fill(t('dk_quiet'), quiet.length)) + '</span>' + chev() + '</button></h2>'
+        + (op ? '<ul class="dkg">' + quiet.map(dkFolder).join('') + '</ul>' : '') + '</section>'; }
+    return h;
+  }
+  function dkTaskLi(k) {
+    var late = tkLate(k), bl = Array.isArray(k.blocked_by) && k.blocked_by.length;
+    return '<li><button type="button" class="dkt" data-x="tkopen" data-id="' + esc(k.id) + '"><span dir="auto">' + esc(cut(k.title || k.action || '', 120)) + '</span>'
+      + '<small>' + (k.due ? '<bdi>' + esc(t('dk_due').replace('{d}', dshort(k.due))) + '</bdi>' : '') + (late ? '<b class="lt">' + esc(t('dk_late')) + '</b>' : '') + (bl ? '<b class="bk">' + esc(t('dk_block')) + '</b>' : '') + '</small></button></li>';
+  }
+  function dkCard(p, d, life, st, RT, seen) {
+    var c = d[0], g = dkG(st, c), s = dkState(p, d, life, g), key = 'dk:' + p.id + ':' + c, op = !!S.open[key], pc = dkPct(g), nm = t('dk_' + c);
+    S.dkAn = S.dkAn || {}; if (s.on && seen && !(seen[p.id] && seen[p.id][c]) && !S.dkAn[key]) S.dkAn[key] = Date.now();
+    var anim = s.on && !!S.dkAn[key] && Date.now() - S.dkAn[key] < 1200; /* plays once; a redraw inside the same second keeps it */
+    var phrase1 = s.on ? (g.open.length ? cut(g.open[0].title || g.open[0].action || '', 80) : g.any ? t('dk_open0') : t('dk_none'))
+      : s.early ? (g.open.length === 1 ? t('dk_early1') : fill(t('dk_early'), g.open.length)) : s.ov === 'off' ? t('dk_lockYou') : d[1] < 0 ? t('dk_grants') : t('dk_opens').replace('{s}', t('pl' + d[1]));
+    var idle = s.on && !g.any, cls = s.on ? (idle ? 'on idle' : 'on') : s.early ? 'early' : 'off';
+    var head = '<button type="button" class="dkr' + (s.on && !anim ? ' nl' : '') + '" data-x="dkd" data-id="' + esc(key) + '" aria-expanded="' + op + '" aria-controls="' + esc(key) + '">'
+      + (s.on ? (anim ? dkLockSvg(false).replace('class="dkl"', 'class="dkl un"') : '') : dkLockSvg(false))
+      + '<span class="dkn"><b>' + esc(nm) + '</b>' + (s.on && !idle ? '<span class="dkv">' + esc(dkPctTx(g)) + '</span>' : '') + '</span>'
+      + '<span class="dkp" dir="auto">' + esc(phrase1) + '</span>' + (s.on && !idle ? dkBar(pc, pc === 100 ? 'full' : '') : '') + chev() + '</button>';
+    var body = '';
+    if (op) {
+      body = '<div class="dkb" id="' + esc(key) + '">';
+      if (!s.on && !s.early && s.ov !== 'off' && d[1] >= 0) body += '<p class="meta">' + esc(t('dk_why').replace('{s}', t('pl' + (life == null ? 0 : life))).replace('{o}', t('pl' + d[1]))) + '</p>';
+      if (s.on || s.early) {
+        if (g.any) body += '<p class="dkof">' + esc(t('dk_of').replace('{a}', g.done).replace('{b}', g.done + g.open.length)) + '</p>';
+        body += '<h3>' + esc(t('dk_open')) + (g.open.length ? ' <span class="cn">' + g.open.length + '</span>' : '') + '</h3>' + (g.open.length ? '<ul class="dktl">' + g.open.slice(0, 12).map(dkTaskLi).join('') + '</ul>' + (g.open.length > 12 ? '<p class="meta">+ ' + (g.open.length - 12) + '</p>' : '') : '<p class="meta">' + esc(g.any ? t('dk_open0') : t('dk_none')) + '</p>');
+        if (g.open.length) body += '<p class="dkx"><b>' + esc(t('dk_next')) + '</b> <span dir="auto">' + esc(cut(g.open[0].title || g.open[0].action || '', 160)) + '</span></p>';
+      }
+      var W2 = dkWorkers(c, RT), r = dkLast(p.id, c, RT), rt = r ? runT(r) : NaN;
+      body += '<dl class="dkdl"><div><dt>' + esc(t('dk_head')) + '</dt><dd>' + esc(c === 'RES' || c === 'GRANTS' || c === 'QA' ? nm : c) + '</dd></div>'
+        + '<div><dt>' + esc(t('dk_workers')) + '</dt><dd dir="auto">' + esc(W2.length ? W2.join(', ') : t('dk_noW')) + '</dd></div>'
+        + '<div><dt>' + esc(t('dk_last')) + '</dt><dd>' + (r ? '<bdi>' + esc(isNaN(rt) ? '' : dayName(rt) + ' ' + hm(rt)) + '</bdi> <span dir="auto">' + esc(cut(clean(r.summary || r.arm || ''), 140)) + '</span>' : esc(W2.length ? t('dk_noRun') : t('dk_noW'))) + '</dd></div></dl>';
+      var btn = function (w, lab, cl) { return '<button type="button" class="b sm' + (cl ? ' ' + cl : '') + '" data-x="dkset" data-id="' + esc(p.id) + '" data-c="' + c + '" data-w="' + w + '">' + esc(lab) + '</button>'; };
+      body += '<div class="dkact">' + (s.ov ? '<span class="meta">' + esc(t(s.ov === 'on' ? 'dk_byYou' : 'dk_lockYou')) + '</span>' + btn('auto', t('dk_auto')) : s.on ? btn('off', t('dk_lock'), 'q') : btn('on', t('dk_unlock'), 'go')) + '</div></div>';
+    }
+    return '<li class="dkc ' + cls + (anim ? ' fresh' : '') + '" data-c="' + c + '">' + head + body + '</li>';
+  }
+  function vDp() {
+    var p = pById(S.dp), back = '<div class="pjbar"><button type="button" class="back pjb" data-x="sp" data-id="depts">' + ico(IC.back, 'flip') + '<span>' + esc(t('dk_back')) + '</span></button></div>';
+    if (!p) return back + '<p class="empty">' + esc(t(pList().length || !on() ? (pList().length ? 'dk_gone' : 'loading') : 'dk_gone')) + '</p>';
+    var life = dkLife(p), st = dkStats(p.id), RT = rtnList(), seen = dkSeen(), L = dkList(p), pc = dkPct(st.all); /* seen null = first visit on this device: nothing animates, today's state becomes the baseline */
+    var h = back + '<header class="pjh dkhd">' + pIcon(p, true) + '<div class="pjt"><h1 dir="auto">' + esc(p.name || p.id) + '</h1>' + (p.tag ? '<p class="ptg" dir="auto">' + esc(p.tag) + '</p>' : '')
+      + '<p class="pmeta">' + pBadge(pState(p)) + '<button type="button" class="lnk sm" data-x="pjopen" data-id="' + esc(p.id) + '">' + esc(t('dk_proj')) + '</button></p></div></header>';
+    var lv = life == null ? 0 : life;
+    h += '<ol class="plife" aria-label="' + esc(t('dk_stage')) + '">' + [0, 1, 2, 3, 4, 5, 6].map(function (k) { return '<li class="' + (k < lv ? 'd' : k === lv ? 'c' : '') + '"' + (k === lv ? ' aria-current="step"' : '') + '><i aria-hidden="true"></i><span>' + esc(t('pl' + k)) + '</span></li>'; }).join('') + '</ol>';
+    if (life == null) h += '<p class="meta">' + esc(t('dk_noStage')) + '</p>';
+    var PL = (safe(function () { return J().plans.list(); }, []) || []).filter(function (x) { return x.project_id === p.id; })[0], m = safe(function () { return J().money.summary(); }, null);
+    var bk = PL && /^(ils|₪|nis)$/i.test(String(PL.unit || '')) && m && m.booked_ils != null && !isNaN(Number(m.booked_ils)) ? Number(m.booked_ils) : null;
+    var tg = PL ? (/^(ils|₪|nis)$/i.test(String(PL.unit || '')) ? ils(PL.target) : Number(PL.target).toLocaleString('en-US') + ' ' + (PL.unit || '')) : '';
+    h += '<div class="dksum"><p><b>' + esc(t('dk_overall')) + '</b> <span>' + esc(pc == null ? t('dk_none') : fill(t('dk_pct'), pc)) + '</span>' + (pc == null ? '' : ' <small>' + esc(t('dk_of').replace('{a}', st.all.done).replace('{b}', st.all.done + st.all.open.length)) + '</small>') + '</p>' + dkBar(pc)
+      + (PL ? '<p><b>' + esc(t('dk_plan')) + '</b> <span dir="auto">' + esc(PL.goal || '') + ': ' + (bk != null ? '<bdi>' + esc(ils(bk)) + '</bdi> ' + esc(t('dk_now')) + ', ' : '') + '<bdi>' + esc(tg) + '</bdi>' + (PL.deadline ? ' ' + esc(t('dk_planBy').replace('{d}', dshort(PL.deadline))) : '') + '</span></p>' : '')
+      + (String(p.next || '').trim() ? '<p><b>' + esc(t('dk_pnext')) + '</b> <span dir="auto">' + esc(phrase(p.next, 160)) + '</span></p>' : '') + '</div>';
+    var A = [], E = [], O = [];
+    L.forEach(function (d) { var s = dkState(p, d, life, dkG(st, d[0])); (s.on ? A : s.early ? E : O).push(d); });
+    var A1 = A.filter(function (d) { return dkG(st, d[0]).any; }), A0 = A.filter(function (d) { return !dkG(st, d[0]).any; }), card = function (d) { return dkCard(p, d, life, st, RT, seen); };
+    h += '<section class="dks"><h2 class="hh">' + esc(t('depts')) + ' <span class="cn">' + esc(fill(t('dk_openN'), A.length).replace('{b}', L.length)) + '</span></h2>' + (A1.length ? '<ul class="dkcl">' + A1.map(card).join('') + '</ul>' : '')
+      + (A0.length ? '<h3 class="dkih">' + esc(t('dk_idleH')) + '</h3><ul class="dkcl idle">' + A0.map(card).join('') + '</ul>' : '') + '</section>';
+    var you = dkG(st, 'YOU'), team = dkG(st, 'TEAM');
+    if (you.any) h += '<section class="dks you"><h2 class="hh">' + esc(t('dk_youH')) + ' <span class="cn">' + esc(dkPctTx(you)) + '</span></h2>' + (you.open.length ? '<ul class="dktl">' + you.open.slice(0, 8).map(dkTaskLi).join('') + '</ul>' + (you.open.length > 8 ? '<p class="meta">+ ' + (you.open.length - 8) + '</p>' : '') : '<p class="meta">' + esc(t('dk_open0')) + '</p>') + '</section>';
+    if (E.length || O.length) h += '<section class="dks lk"><h2 class="hh">' + dkLockSvg(false) + esc(t('dk_lockedH')) + ' <span class="cn">' + (E.length + O.length) + '</span></h2><ul class="dkcl">' + E.concat(O).map(function (d) { return dkCard(p, d, life, st, RT, seen); }).join('') + '</ul></section>';
+    if (team.any) { var tk2 = 'dk:' + p.id + ':TEAM', top = !!S.open[tk2];
+      h += '<section class="dks tm"><h2><button type="button" class="pgh" data-x="dkd" data-id="' + esc(tk2) + '" aria-expanded="' + top + '"><span class="hh">' + esc(t('dk_teamH')) + ' <span class="cn">' + esc(dkPctTx(team)) + '</span></span>' + chev() + '</button></h2>'
+        + (top ? (team.open.length ? '<ul class="dktl">' + team.open.slice(0, 12).map(dkTaskLi).join('') + '</ul>' : '<p class="meta">' + esc(t('dk_open0')) + '</p>') : '') + '</section>'; }
+    /* remember what is unlocked now, so a later unlock animates once */
+    var sv = dkSeen() || {}; sv[p.id] = sv[p.id] || {}; A.forEach(function (d) { sv[p.id][d[0]] = 1; }); O.concat(E).forEach(function (d) { delete sv[p.id][d[0]]; }); try { localStorage.setItem('j8:dku', JSON.stringify(sv)); } catch (e) {}
+    return h;
+  }
+  function dkAct(x, id, el) { /* returns true when handled */
+    if (x === 'dkp') { if (!id) return true; S.dp = id; go('dp'); return true; }
+    if (x === 'dkq') { S.open['dk:quiet'] = !S.open['dk:quiet']; render(true); return true; }
+    if (x === 'dkd') { S.open[id] = !S.open[id]; render(true); var b = sr.querySelector('[data-x="dkd"][data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} return true; }
+    if (x === 'dkset') {
+      var j = J(), c = el.getAttribute('data-c') || '', w = el.getAttribute('data-w') || '', p = pById(id); if (!p || !j || !j.projects || !j.projects.setDepts) { say(t('notConn')); return true; }
+      if (!on()) { say(t('notConn')); return true; }
+      var was = dkOv(p, c) || 'auto', nm = t('dk_' + c), msg = function (v) { return (v === 'on' ? t('dk_saved') : v === 'off' ? t('dk_savedL') : t('dk_savedA')).replace('{d}', nm); };
+      el.disabled = true; tone(w === 'off' ? 'hold' : 'go');
+      j.projects.setDepts(id, c, w === 'auto' ? null : w).then(function () { render(true); say(msg(w), function () { j.projects.setDepts(id, c, was === 'auto' ? null : was).then(function () { render(true); say(msg(was)); }, fail); }); }, function (e) { el.disabled = false; fail(e); });
+      return true;
+    }
+    return false;
+  }
   /* ---------- 16.8 Rest day (Dave, 28 Nov 2026, rq-1128-restday): J8NIX knows the user's rest day and shows only the work that fits it.
      On a rest day nothing that contacts a person directly is shown (drafts to send, replies, follow-ups, warm leads, "message X" steps);
      reading updates, approving posts / templates / automations, planning next week and hands-free income steps stay.
@@ -1732,7 +1899,7 @@
     var k = tkOne(S.tk); if (!k) return '<p class="meta">' + esc(t('tk_none')) + '</p><button type="button" class="b" data-x="sp" data-id="tasks">' + esc(t('tk_back')) + '</button>';
     var st = tkState(k), ins = tkInsight(k), lk = link(k.link), P = k.project_id ? safe(function () { return J().raw('projects')[k.project_id]; }, null) : null, open = tkOpen(k);
     var first = String(k.action || k.why || '').split('\n').filter(function (s) { return s.trim(); })[0] || '';
-    var bk = S.tkBack === 'pj' ? t('plan') : S.tkBack === 'home' || S.tkBack === 'today' ? t('today') : t('p_tasks');
+    var bk = S.tkBack === 'pj' ? t('plan') : S.tkBack === 'dp' || S.tkBack === 'depts' ? t('depts') : S.tkBack === 'home' || S.tkBack === 'today' ? t('today') : t('p_tasks');
     var h = '<div class="pjbar"><button type="button" class="back pjb" data-x="tkback">' + ico(IC.back, 'flip') + '<span>' + esc(bk) + '</span></button></div>';
     h += '<header class="tkh"><span class="tks s-' + st + '"><i aria-hidden="true"></i>' + esc(t('tks_' + st)) + '</span><h1 dir="auto">' + esc(k.title || k.id) + '</h1>'
       + (first && first !== k.title ? '<p class="tkn" dir="auto">' + esc(cut(first, 200)) + '</p>' : '') + (ins ? '<p class="tki">' + esc(ins) + '</p>' : '') + '</header>';
@@ -1859,7 +2026,7 @@
       var on1 = d.id === cur, badge = d.id === 'queue' && n ? '<em aria-hidden="true">' + (n > 99 ? '99+' : n) + '</em>' : '';
       var lift = GS.tour > -1 && TOUR[GS.tour] && TOUR[GS.tour].lift.indexOf(d.id) > -1;
       return '<button type="button" class="nv' + (lift ? ' lift' : '') + '" data-x="dest" data-id="' + d.id + '"' + (on1 ? ' aria-current="page"' : '') + ' aria-keyshortcuts="' + (i + 1) + '">'
-        + '<span class="nvi">' + ico(d.ic) + badge + '</span><span class="nvl">' + esc(t(d.id)) + '</span>' + (d.id === 'queue' && n ? '<span class="sr"> (' + n + ' ' + esc(t('waiting')) + ')</span>' : '') + '</button>';
+        + '<span class="nvi">' + ico(d.ic) + badge + '</span>' + (cls === 'bnav' && d.id === 'depts' ? '<span class="nvl" aria-hidden="true">' + esc(t('nav_depts')) + '</span><span class="sr">' + esc(t('depts')) + '</span>' : '<span class="nvl">' + esc(t(d.id)) + '</span>') + (d.id === 'queue' && n ? '<span class="sr"> (' + n + ' ' + esc(t('waiting')) + ')</span>' : '') + '</button>';
     }).join('') + '</nav>';
   }
   function topBar() {
@@ -1955,10 +2122,10 @@
       W.setAttribute('data-sp', 'start'); if (!GS.start) { GS.start = true; GS.step = 0; idleArm(); }
       C.innerHTML = '<header class="top"><div class="topin"><span class="lock"><img class="mk" src="brand/j8nix-mark-8-2026-11-17.svg" alt="" width="14" height="28"><b>J8NIX</b></span></div></header><main class="pg gsf" id="j2main" tabindex="-1"><div class="in">' + vStart() + '</div></main>'; window.scrollTo(0, y); return;
     }
-    var body = S.sp === 'home' || S.sp === 'today' ? vHome() : S.sp === 'more' ? vMore() : S.sp === 'asks' ? vAsks() : S.sp === 'status' || S.sp === 'pboard' ? vPBoard() : S.sp === 'pall' ? vPAll() : S.sp === 'pj' ? vPj() : S.sp === 'tasks' ? vTasks() : S.sp === 'tk' ? vTk() : S.sp === 'time' ? vTime() : S.sp === 'queue' ? vQueue() : S.sp === 'eng' ? vEng() : S.sp === 'score' ? vScore() : S.sp === 'talk' ? vTalk() : S.sp === 'agents' ? vAgents() : S.sp === 'set' ? vSet() : vHome();
+    var body = S.sp === 'home' || S.sp === 'today' ? vHome() : S.sp === 'more' ? vMore() : S.sp === 'asks' ? vAsks() : S.sp === 'status' || S.sp === 'pboard' ? vPBoard() : S.sp === 'pall' ? vPAll() : S.sp === 'pj' ? vPj() : S.sp === 'depts' ? vDepts() : S.sp === 'dp' ? vDp() : S.sp === 'tasks' ? vTasks() : S.sp === 'tk' ? vTk() : S.sp === 'time' ? vTime() : S.sp === 'queue' ? vQueue() : S.sp === 'eng' ? vEng() : S.sp === 'score' ? vScore() : S.sp === 'talk' ? vTalk() : S.sp === 'agents' ? vAgents() : S.sp === 'set' ? vSet() : vHome();
     var fae = sr.activeElement, fk = fae && fae.getAttribute ? fae.getAttribute('data-fk') : null; /* 15.12: a re-render keeps focus on the same timeline mark */
     W.setAttribute('data-dest', destOf(S.sp));
-    C.innerHTML = topBar() + '<main class="pg" id="j2main" tabindex="-1"><div class="in">' + subSwitch() + (GS.tour > -1 ? tourSlip() : S.sp === 'status' || S.sp === 'asks' || S.sp === 'more' || S.sp === 'pall' || S.sp === 'pboard' || S.sp === 'pj' || S.sp === 'tasks' || S.sp === 'tk' ? '' : hintBar(S.sp === 'home' ? 'today' : S.sp)) + (S.sp === 'score' ? goalLine() : '') + body + '</div></main>' + tabs(); /* the toast sits outside C, so a data refresh never wipes an Undo */
+    C.innerHTML = topBar() + '<main class="pg" id="j2main" tabindex="-1"><div class="in">' + subSwitch() + (GS.tour > -1 ? tourSlip() : S.sp === 'status' || S.sp === 'asks' || S.sp === 'more' || S.sp === 'pall' || S.sp === 'pboard' || S.sp === 'pj' || S.sp === 'tasks' || S.sp === 'tk' || S.sp === 'depts' || S.sp === 'dp' ? '' : hintBar(S.sp === 'home' ? 'today' : S.sp)) + (S.sp === 'score' ? goalLine() : '') + body + '</div></main>' + tabs(); /* the toast sits outside C, so a data refresh never wipes an Undo */
     window.scrollTo(0, y);
     tlTabStop(); if (fk) { var fe = sr.querySelector('[data-fk="' + fk.replace(/["\\]/g, '') + '"]'); if (fe) { fe.tabIndex = 0; [].forEach.call(sr.querySelectorAll('.tlls [data-x="tpick"]'), function (b) { if (b !== fe) b.tabIndex = -1; }); try { fe.focus({ preventScroll: true }); } catch (e) {} } }
     if (S.edit) { var ta = sr.getElementById('j2ed'); if (ta && force === 'edit') { ta.focus(); } }
@@ -2033,6 +2200,7 @@
     if (x === 'skip') { var mm = sr.getElementById('j2main'); if (mm) try { mm.focus(); } catch (e) {} return; }
     if (/^(tk|fx)/.test(x) && tkAct(x, id, el)) return; /* 17.0 tasks */
     if (/^aq/.test(x) && aqAct(x, id, el)) return; /* 17.3 J8 asks */
+    if (/^dk/.test(x) && dkAct(x, id, el)) return; /* 17.6 departments */
     if (x === 'hbx') { S.hbOpen = S.hbOpen || {}; S.hbOpen[id] = !S.hbOpen[id]; render(true); return; } /* 17.2 */
     if (x === 'pjopen' || x === 'pj') { if (!id) return; S.pj = id; go('pj'); return; }
     if (x === 'pf') { S.pf = id === 'need' || PST.indexOf(id) > -1 ? id : 'all'; try { localStorage.setItem('j8:pf', S.pf); } catch (e) {} if (el.getAttribute('data-w') === 'go') { go(LAST.plan === 'pboard' ? 'pboard' : 'pall'); return; } render(true); var pc = sr.querySelector('[data-x="pf"][aria-pressed="true"]'); if (pc) pc.focus(); return; }
@@ -2418,6 +2586,7 @@
     if (GS.start || GS.fin) return; /* the guided start owns the screen: no space keys */
     if (/^[1-9]$/.test(e.key)) { if (GS.tour > -1) { GS.tour = -1; var gk = gLoad(); if (gk) { gk.tour = 'ended'; gSave(); } } if (+e.key <= DEST.length) { go(spOf(DEST[+e.key - 1].id)); e.preventDefault(); } return; }
     if (S.sp === 'pj' && e.key === 'Escape') { e.preventDefault(); go(LAST.plan); return; }
+    if (S.sp === 'dp' && e.key === 'Escape') { e.preventDefault(); go('depts'); return; }
     if (S.sp === 'tk' && e.key === 'Escape') { e.preventDefault(); if (S.tkSheet) { S.tkSheet = null; render(true); } else go(S.tkBack && S.tkBack !== 'tk' ? S.tkBack : 'tasks'); return; }
     if (S.sp === 'time') { if (tgt && tgt.getAttribute && tgt.getAttribute('data-x') === 'tpick' && tlRove(tgt, e.key)) e.preventDefault(); if (e.key === 'Escape' && S.tSel) { var was = S.tSel; S.tSel = ''; render(true); var mk = sr.querySelector('[data-fk="t:' + was.replace(/["\\]/g, '') + '"]'); if (mk) { [].forEach.call(sr.querySelectorAll('.tlls [data-x="tpick"]'), function (b) { b.tabIndex = -1; }); mk.tabIndex = 0; try { mk.focus({ preventScroll: true }); } catch (x) {} } } /* Escape from anywhere (even the ×) returns focus to the mark */ return; }
     if (S.sp !== 'home' && S.sp !== 'today') return;
