@@ -8,7 +8,7 @@ Listd | Israeli small-business owners (30-60, on the phone, Hebrew) | run the fr
 ## 2. Research (short)
 - Audience: owners of local services (dentists, electricians, cosmeticians, lawyers). They already ask ChatGPT things. Their fear: a customer asks the AI and gets three other names.
 - Sea test, 1 Dec 2026 (screenshots of Profound, Otterly, Peec AI, AthenaHQ, Scrunch): black tech hero (Profound), hot magenta on white (Otterly), grey minimal + dashboard screenshot (Peec), indigo/lavender gradient (Athena), cream + serif + blue button (Scrunch). All centred heroes, dashboards, "Enter your website" pill. None uses yellow, none uses a dot-matrix face, none speaks Hebrew.
-- Proof: Dave's own case. ChatGPT said his studio is in Lapid and is a graphics studio. Both wrong.
+- Proof: Dave's own run, 1 Dec 2026. 3Shamrocks Studio, מעצבי מותגים, מודיעין: verdict "לא ברשימה", 31 out of 100. Gemini named two other businesses (names not shown).
 
 ## 3. Strategy
 - Enemy: being left off the AI's short list without knowing it.
@@ -30,8 +30,8 @@ Listd | Israeli small-business owners (30-60, on the phone, Hebrew) | run the fr
 - Colour: see palette.json. Yellow 45 / paper 33 / ink 15 / grey 5 / blue 2. Red is functional only.
 - Type: Handjet (ELSH 2, ELGR 1, 700-850) is the machine's voice: logo, headlines, the printed list, stamps, prices. Chosen because the AI's answer is machine print, it covers Hebrew and Latin in one face, and nobody in the category uses it. IBM Plex Sans Hebrew is the human voice for reading: crisp Hebrew, not the Heebo/Assistant default of Israeli sites.
 - Layout: the first screen is the list itself. The customer's question is a sentence with two blanks (category, city), lines 1-3 are grey bars, line 4 is your business. Hard corners (2px max), no shadows, no pills, no cards on grey.
-- Logo: "Listd" in Handjet 850 on the skewed block. Ink on yellow on white or dark backgrounds (logo.png, logo-on-dark.png); yellow on ink when the background is yellow (logo-on-yellow.png). PNG only in use, never cropped, no line under it.
-- App icon: yellow tile, ink block, yellow "L" (app-icon-512.png, app-icon-180.png, favicon-32.png).
+- Logo: "Listd" in Handjet set to separated round dots (ELSH 11, ELGR 1, wght 380), like a lit door sign, on the skewed block. The gaps between dots are part of the look. Reads at 32 px. Ink on yellow on white or dark backgrounds (logo.png, logo-on-dark.png); yellow on ink when the background is yellow (logo-on-yellow.png). PNG only in use, never cropped, no line under it.
+- App icon: yellow tile, ink block, yellow round-dot "L" (app-icon-512.png, app-icon-180.png, favicon-32.png).
 
 ## 6. Motion
 - One principle: print, then stamp. Loading is a dot-matrix line printing; the result stamp lands once (0.4s overshoot). Reduced motion turns both off.
@@ -43,7 +43,7 @@ Listd | Israeli small-business owners (30-60, on the phone, Hebrew) | run the fr
 4. Source object PASS: the AI's printed list with a highlighter and a stamp.
 5. Audience test PASS: headline says what it does; the form is in the first screen on a 390x844 phone.
 6. Money test PASS: result ends in two pay rows (₪490, ₪149/month) to the live Gumroad products.
-7. Truth test PASS: sample result labelled "דוגמה"; Dave's case is his real story; no invented numbers.
+7. Truth test PASS: sample result labelled "דוגמה" (its accuracy row is an invented dental example); the story is Dave's real 1 Dec 2026 run; no invented numbers.
 8. Craft test PASS: 390 and 1440, no horizontal scroll, axe WCAG A/AA clean.
 
 ## Files
