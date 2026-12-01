@@ -811,7 +811,7 @@ html[data-acc="joat"] .sb-go{background:var(--ink);color:var(--joat-y)}
 .ft .ft-logo{height:48px;width:auto;background:none;border-radius:0;padding:0}
 /* Joe's real headshot on the ID card: whole face, nothing cut */
 .b-photo{object-position:50% 0}
-.h2-by img{object-position:62% 18%}
+.h2-by img{object-position:50% 0;height:auto;aspect-ratio:700/783}
 /* hero copy stays readable over any season or holiday photo (WCAG AA), phones and tablets */
 @media (max-width:1080px){
   .hero2 .lede{color:#F4F1EA}
