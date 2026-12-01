@@ -87,3 +87,35 @@ CREATE INDEX IF NOT EXISTS listd_sites_created ON public.listd_sites (created_at
 REVOKE ALL ON public.listd_sites FROM anon, authenticated;
 SELECT cron.schedule('listd_sites_cleanup', '27 3 * * *',
   $c$DELETE FROM public.listd_sites WHERE created_at < now() - interval '90 days';$c$);
+
+-- ---------- listd-guestlist: The Guest List Method™ check (guestlist.ts + method.ts + net.ts + shared.ts + match.ts) ----------
+-- Applied as migration listd_checks (1 Dec 2026). Deployed edge function: listd-guestlist, verify_jwt=false.
+-- The deployed index.ts imports guestlist.ts from raw GitHub at a pinned commit.
+--   listd_checks: domain, business, city, field, score, the full check list (jsonb), the link to the fix-pack row
+--     (pack_token), and lead_email only with explicit consent (consent + consent_at, enforced by a CHECK).
+--   The function also writes a v1-shaped row to mamlitz_checks so the existing fix pack works from the same link.
+--   Weights: mamlitz_config key 'glm_weights' (JSON), read by the function; never in this public repo.
+-- Retention: pg_cron job listd_checks_cleanup (03:37 UTC daily): rows without an email after 90 days, all rows after 365.
+-- Access: RLS on, no policies, all grants revoked from anon/authenticated/PUBLIC; only the function (service role) writes.
+CREATE TABLE IF NOT EXISTS public.listd_checks (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  domain text NOT NULL CHECK (length(domain) BETWEEN 3 AND 253),
+  business text NOT NULL CHECK (length(business) BETWEEN 2 AND 80),
+  city text NOT NULL CHECK (length(city) BETWEEN 2 AND 40),
+  field text NOT NULL CHECK (length(field) BETWEEN 2 AND 40),
+  score smallint NOT NULL CHECK (score BETWEEN 0 AND 100),
+  checks jsonb NOT NULL DEFAULT '{}'::jsonb,
+  lead_email text CHECK (lead_email IS NULL OR (length(lead_email) <= 254 AND lead_email ~ '^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$')),
+  consent boolean NOT NULL DEFAULT false,
+  consent_at timestamptz,
+  pack_token text CHECK (pack_token IS NULL OR pack_token ~ '^[0-9a-f]{48}$'),
+  method_v text NOT NULL DEFAULT 'glm-1' CHECK (length(method_v) <= 20),
+  CONSTRAINT listd_checks_email_needs_consent CHECK (lead_email IS NULL OR (consent AND consent_at IS NOT NULL))
+);
+ALTER TABLE public.listd_checks ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.listd_checks FROM anon, authenticated, PUBLIC;
+CREATE INDEX IF NOT EXISTS listd_checks_created ON public.listd_checks (created_at);
+CREATE INDEX IF NOT EXISTS listd_checks_domain ON public.listd_checks (domain);
+SELECT cron.schedule('listd_checks_cleanup', '37 3 * * *',
+  $c$DELETE FROM public.listd_checks WHERE (lead_email IS NULL AND created_at < now() - interval '90 days') OR created_at < now() - interval '365 days';$c$);
