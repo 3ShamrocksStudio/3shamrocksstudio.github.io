@@ -5,57 +5,48 @@
 <meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#08080f">
+<meta name="theme-color" content="#000000">
 <title>Dave Markovich · Links</title>
 <meta name="description" content="Dave Markovich, Product Design Director, 3Shamrocks Studio. Work with me, SH✡MER, LickPick, Trashure Hunters.">
 <link rel="icon" type="image/png" href="../assets/studio/3S_logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Syne:wght@700;800&family=Inter:wght@400;500;600&family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/clg6guu.css">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#f4f4fc;--card:#ffffff;--card-2:#eaeaf6;--ink:#0d0d1a;--muted:rgba(40,40,80,.68);
-  --line:rgba(130,57,234,.16);--purple:#8239ea;--purple-2:#6d28d9;--glow:rgba(130,57,234,.10);
-  --font-head:'Syne','Heebo',sans-serif;--font-body:'Inter','Heebo',sans-serif;--font-mono:'Space Grotesk','Heebo',sans-serif;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#08080f;--card:#111120;--card-2:#0d0d1a;--ink:#f4f4fc;--muted:rgba(200,200,225,.62);
-    --line:rgba(130,57,234,.24);--purple:#9b59f7;--purple-2:#b07cff;--glow:rgba(130,57,234,.18);color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#08080f;--card:#111120;--card-2:#0d0d1a;--ink:#f4f4fc;--muted:rgba(200,200,225,.62);
-  --line:rgba(130,57,234,.24);--purple:#9b59f7;--purple-2:#b07cff;--glow:rgba(130,57,234,.18);color-scheme:dark;
+  /* 1 Dec 2026 launch set: flat black ground, one action colour (shamrock green), Adobe Fonts kit clg6guu */
+  --bg:#000;--card:#0d0d0d;--card-2:#161616;--ink:#f6f4ff;--muted:rgba(236,232,255,.7);
+  --line:rgba(255,255,255,.14);--purple:#8be36a;--purple-2:#8be36a;
+  --press:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='152' height='24' viewBox='0 0 152 24'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Ccircle cx='12' cy='12' r='7'/%3E%3Cpath d='M12 1v22M1 12h22'/%3E%3C/g%3E%3Cpath fill='%238be36a' d='M32 6h30v12H32z'/%3E%3Cpath fill='%232fb7c9' d='M62 6h30v12H62z'/%3E%3Cpath fill='%239b59f7' d='M92 6h30v12H92z'/%3E%3Cpath fill='%23fff' d='M122 6h30v12h-30z'/%3E%3C/svg%3E");
+  --font-head:"neutronic-rounded-black","neutronic-rounded","omnes-hebrew",system-ui,sans-serif;--font-body:"forma-djr-hebrew-text",system-ui,sans-serif;--font-mono:"forma-djr-hebrew-text",system-ui,sans-serif;
+  color-scheme:dark;
 }
 html,body{background:var(--bg);color:var(--ink)}
 body{font-family:var(--font-body);-webkit-font-smoothing:antialiased;min-height:100vh;
-  background:radial-gradient(900px 420px at 50% -120px,var(--glow),transparent 70%),var(--bg)}
-html[lang="he"] body{font-family:'Heebo',sans-serif}
+  background:var(--bg)}
+html[lang="he"] body{font-family:var(--font-body)}
 html:not([lang="he"]) [data-he]{display:none!important}
 html[lang="he"] [data-en]{display:none!important}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:480px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px 40px}
 .top{display:flex;justify-content:flex-end}
 .lang{font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--ink);background:var(--card);
-  border:1px solid var(--line);border-radius:100px;padding:8px 14px;cursor:pointer;min-height:36px}
+  border:1px solid var(--line);border-radius:3px;padding:8px 14px;cursor:pointer;min-height:36px}
 .lang:focus-visible,.link:focus-visible,.foot a:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
 header{text-align:center;padding:18px 0 26px}
-.avatar{width:84px;height:84px;border-radius:22px;margin:0 auto 16px;display:block;box-shadow:0 8px 28px var(--glow)}
-h1{font-family:var(--font-head);font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
-html[lang="he"] h1{font-family:'Heebo',sans-serif}
+.avatar{width:84px;height:84px;border-radius:0;margin:0 auto 16px;display:block}
+h1{font-family:var(--font-head);font-size:28px;font-weight:800;letter-spacing:0;line-height:1.15;text-transform:uppercase}
+html[lang="he"] h1{font-family:"omnes-hebrew",var(--font-body);font-weight:900}
+.press{display:block;width:152px;height:24px;margin:16px auto 0;background:var(--press) no-repeat}
 .role{margin-top:6px;font-size:15px;color:var(--muted);line-height:1.45}
 .list{display:grid;gap:12px}
 .link{display:grid;grid-template-columns:6px 1fr auto;align-items:center;gap:14px;background:var(--card);
-  border:1px solid var(--line);border-radius:16px;padding:16px 16px 16px 0;min-height:72px;
+  border:1px solid var(--line);border-radius:3px;padding:16px 16px 16px 0;min-height:72px;
   transition:transform .15s ease,border-color .15s ease}
 html[dir="rtl"] .link{padding:16px 0 16px 16px}
 .link:hover{transform:translateY(-1px);border-color:var(--accent)}
-.bar{align-self:stretch;width:6px;border-radius:0 6px 6px 0;background:var(--accent)}
-html[dir="rtl"] .bar{border-radius:6px 0 0 6px}
-.txt b{display:block;font-size:16px;font-weight:600;line-height:1.3}
+.bar{align-self:stretch;width:6px;border-radius:0;background:var(--accent)}
+.txt b{display:block;font-size:16px;font-weight:700;line-height:1.3}
 .txt>span{display:block;margin-top:3px;font-size:14px;color:var(--muted);line-height:1.4}
 .go{font-family:var(--font-mono);font-size:18px;color:var(--accent);line-height:1}
 html[dir="rtl"] .go{transform:scaleX(-1)}
@@ -75,7 +66,8 @@ html[dir="rtl"] .go{transform:scaleX(-1)}
   <header>
     <img class="avatar" src="../assets/studio/3S_logo.png" alt="3Shamrocks Studio" width="84" height="84">
     <h1><span data-en>Dave Markovich</span><span data-he>דייב מרקוביץ'</span></h1>
-    <p class="role"><span data-en>Product Design Director · 3Shamrocks Studio, since 2007</span><span data-he><bdi dir="ltr">Product Design Director</bdi> · סטודיו <bdi dir="ltr">3Shamrocks</bdi> · מאז 2007</span></p>
+    <p class="role"><span data-en>Product Design Director, 3Shamrocks Studio, since 2007</span><span data-he><bdi dir="ltr">Product Design Director</bdi>, סטודיו <bdi dir="ltr">3Shamrocks</bdi>, מאז 2007</span></p>
+    <span class="press" aria-hidden="true"></span>
   </header>
 
   <nav class="list" aria-label="Links">
@@ -107,7 +99,7 @@ html[dir="rtl"] .go{transform:scaleX(-1)}
 
   <p class="foot">
     <a href="https://www.linkedin.com/in/davemarkovich/" target="_blank" rel="noopener">LinkedIn</a><span class="sep">·</span><a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a><br>
-    <bdi dir="ltr">© 2026 3Shamrocks Studio</bdi>
+    <bdi dir="ltr">© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</bdi>
   </p>
 </main>
 <script>
