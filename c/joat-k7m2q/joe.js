@@ -65,7 +65,7 @@
       greet:'Happy Tu BiShvat from Joe.',say:'The almond trees are out. Time for the garden jobs',jobs:['Sheds and storage','Pergolas','Animal-resistant screens']},
     purim:{lead:7,fx:'petals',t:'amber',img:'hol/purim.webp',name:'Purim',d:[['2026-03-02','2026-03-04'],['2027-03-22','2027-03-24'],['2028-03-11','2028-03-13'],['2029-02-28','2029-03-02']],
       greet:'Purim sameach from Joe.',say:'Pesach is next. Book the kitchen jobs early',jobs:['Cupboard doors and hinges','Shelves','IKEA assembly']},
-    pesach:{lead:14,fx:'petals',t:'repair',name:'Pesach',d:[['2026-04-01','2026-04-08'],['2027-04-21','2027-04-28'],['2028-04-10','2028-04-17'],['2029-03-30','2029-04-06']],
+    pesach:{lead:14,fx:'petals',t:'repair',img:'hol/pesach.webp',name:'Pesach',d:[['2026-04-01','2026-04-08'],['2027-04-21','2027-04-28'],['2028-04-10','2028-04-17'],['2029-03-30','2029-04-06']],
       greet:'Chag Pesach sameach from Joe.',say:'Pesach cleaning finds the jobs you put off',jobs:['Cupboard doors and hinges','Kitchen shelves','Vinyl resurfacing of cabinets']},
     yomhaatzmaut:{lead:0,fx:'sun',t:'water',name:'Yom Ha\'atzmaut',d:[['2026-04-22','2026-04-22'],['2027-05-12','2027-05-12'],['2028-05-02','2028-05-02'],['2029-04-19','2029-04-19']],
       greet:'Happy Yom Ha\'atzmaut from Joe.',say:'Mangal on the mirpeset? Make it ready for summer',jobs:['Pergolas and mirpeset','Outdoor wood','Ceiling fans']},
