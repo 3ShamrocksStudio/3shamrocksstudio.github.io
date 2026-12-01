@@ -295,7 +295,7 @@ body.touring #block{display:block}
     {k:'אישור קבלה', ic:'check', sos:1, sel:'#sc-guide', alt:'#c-recs', act:'ack', t:'מאשרים קבלה', b:'לוחצים "קיבלתי": האזעקה משתתקת, ומועד הקבלה נרשם ביומן.', a:'צעד אחר צעד. שום דבר לא נשכח.', m:'רשימת הצעדים נפתחת לבד, וכל צעד נפתח רק אחרי הקודם.'},
     {k:'איתור', ic:'pin', sos:1, sel:'#c-map', act:'locate', t:'מאתרים על המפה', b:'המפה מתמקדת במיקום האירוע, ברמת הרחוב.', a:'מיקום מדויק, בלי לפגוע בפרטיות.', m:'הלוח מציג אירועים, לא אנשים: אין שמות ואין מעקב.'},
     {k:'קשר ושיגור', ic:'phone', sos:1, sel:'#resp', alt:'#sc-guide', act:'dispatch', t:'יוצרים קשר ומשגרים', b:'בוחרים למי לפנות: שיטור, ביטחון או מגיבים רפואיים.', a:'הכל במקום אחד, בלי לחפש.', m:'פרטי האירוע מוכנים להעברה ל־100 / 101.'},
-    {k:'טיפול', ic:'shield', sel:'#sc-guide', alt:'#c-recs', act:'resolve', t:'מסמנים "טופל"', b:'המצב בשליטה? מסמנים "טופל", והלוח יוצא ממצב חירום.', a:'כולם רואים מיד שהאירוע הסתיים.'},
+    {k:'טיפול', ic:'shield', sel:'#resp .rfin-btn', alt:'#resp', act:'resolve', t:'מסמנים "טופל"', b:'המצב בשליטה? לוחצים "סגור אירוע וחזור ללוח": האירוע מסומן "טופל", והלוח יוצא ממצב חירום.', a:'כולם רואים מיד שהאירוע הסתיים.'},
     {k:'תיעוד', ic:'doc', sel:'#sc-report .acct-card', alt:'#sc-guide', act:'file', side:'left', t:'ממלאים דוח אירוע', b:'רוב השדות כבר ממולאים מהיומן.', a:'תיעוד מסודר לתחקיר, להנהלה ולמועצה.', m:'מועד, מיקום, סוג האירוע, מה נעשה, התוצאה והערות.'},
     {k:'דוחות והיסטוריה', ic:'history', sel:'#c-feed', act:'history', t:'הכל נשמר בהיסטוריה', b:'האירוע עובר ל"אירועים קודמים", עם השעות, הטיפול והדוח.', a:'פחות עבודה ידנית, יותר שקיפות.', m:'כפתור "ייצוא" מפיק דוח מסודר להנהלה.'}
   ];
@@ -318,7 +318,7 @@ body.touring #block{display:block}
     function later(fn,ms){ actT=setTimeout(function(){ try{ fn(); scrolledFor=-1; place(); }catch(e){} },ms); }
     try{
       if(name!=='file') W.scReportClose();
-      if(name!=='dispatch') W.closeResponse();
+      if(name!=='dispatch'&&name!=='resolve') W.closeResponse();
       if(name==='normal'){ if(D.phase()!=='normal') D.normal(); }
       else if(name==='alarm'){
         if(D.phase()==='normal') later(function(){ D.fire(); }, Math.max(0,NORMAL_MS-(Date.now()-t0Normal)));
@@ -327,7 +327,7 @@ body.touring #block{display:block}
       else if(name==='ack'){ D.to(0); later(function(){ W.scGuideDo('ack',{quiet:true}); },900); }
       else if(name==='locate'){ D.to(1); W.scGuideDo('locate',{quiet:true}); }
       else if(name==='dispatch'){ D.to(2); W.scGuideDo('contact',{quiet:true}); W.openResponse('demo0'); }
-      else if(name==='resolve'){ D.to(3); later(function(){ W.scGuideDo('resolve',{quiet:true}); },900); }
+      else if(name==='resolve'){ D.to(3); W.openResponse('demo0'); }
       else if(name==='file'){ D.to(4); D.report(); }
       else if(name==='history'){ D.to(5); }
       else if(name==='close'){ W.scReportClose(); W.closeResponse(); }
@@ -363,6 +363,11 @@ body.touring #block{display:block}
   /* scroll the dashboard so the target sits inside the visible region */
   function bringIntoView(el){
     try{
+      /* a control inside the incident panel (its own scroll box): scroll the panel, not the page */
+      if(el.closest&&el.closest('#resp')&&el.id!=='resp'){
+        /* phones: the step sheet covers the bottom of the frame, so the panel ends above it and scrolls */
+        if(sheet()){ var rp=W.document.getElementById('resp'); if(rp){ rp.style.height='auto'; rp.style.bottom=Math.max(0,stage.clientHeight-view().bottom)+'px'; } }
+        el.scrollIntoView({block:'center',behavior:'smooth'}); return; }
       var se=W.document.scrollingElement||W.document.documentElement;
       if(se.scrollHeight<=W.innerHeight+2) return;
       var v=view(), r=el.getBoundingClientRect(), room=v.bottom-v.top;
@@ -415,7 +420,8 @@ body.touring #block{display:block}
     if(mode!=='step'||!ready) return;
     var st=STEPS[cur], el=target(st);
     if(!el){ spot.classList.add('on','full'); spot.style.cssText='left:50%;top:50%;width:0;height:0'; placeTip({x:stage.clientWidth/2,y:stage.clientHeight/2,w:0,h:0}); return; }
-    if(scrolledFor!==cur){ scrolledFor=cur; bringIntoView(el); }
+    /* a target that only appears a moment later (the incident panel slides in) keeps its scroll pending until it is the real one */
+    if(scrolledFor!==cur){ if(!st.alt||el!==W.document.querySelector(st.alt)) scrolledFor=cur; bringIntoView(el); }
     if(covered(el)){ spot.classList.add('on','full'); spot.style.cssText='left:50%;top:50%;width:0;height:0'; placeTip({x:stage.clientWidth/2,y:stage.clientHeight/2,w:0,h:0}); return; }
     var r=rectOf(st,el);
     if(!r){ return; }
