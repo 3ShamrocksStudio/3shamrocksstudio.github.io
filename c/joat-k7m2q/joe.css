@@ -577,30 +577,9 @@ html[data-season="chagim"] .coat i:nth-child(4),html[data-season="chagim"] .coat
 .dough2 h2{font-size:clamp(2.8rem,5.4vw,4.6rem);font-weight:800}
 .d-copy>p{color:var(--ink-2);margin-top:14px;max-width:30em;font-size:1.05rem}
 .amts2{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
-.amts2 button{width:78px;height:78px;border-radius:50%;border:3px solid var(--amber-d);background:#fff;font:800 1.7rem/1 var(--disp);color:var(--ink);cursor:pointer;box-shadow:0 5px 0 var(--amber-d);transition:transform .12s,background .12s}
-.amts2 button:hover{transform:translateY(-2px)}
-.amts2 button[aria-pressed="true"]{background:var(--amber);transform:translateY(2px);box-shadow:0 3px 0 var(--amber-d)}
 .pay2{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:26px}
 .pay2 span{font-size:1rem;color:var(--ink-2)}
 .pay2 b{font:800 1.5rem/1 var(--disp);color:var(--ink)}
-.gc-wrap{display:grid;place-items:center;padding:30px 10px}
-.gcard{position:relative;width:min(100%,440px);aspect-ratio:1.58/1;border-radius:18px;background:var(--char);color:var(--paper);overflow:hidden;transform:rotate(-5deg);box-shadow:0 44px 70px -34px rgba(26,34,37,.6)}
-.gc-stripes{position:absolute;right:-60px;top:-40px;width:230px;height:150%;display:flex;transform:rotate(24deg)}
-.gc-stripes i{flex:1}
-.gc-stripes i:nth-child(1){background:var(--water)}.gc-stripes i:nth-child(2){background:var(--damp)}.gc-stripes i:nth-child(3){background:var(--repair)}.gc-stripes i:nth-child(4){background:var(--wood)}.gc-stripes i:nth-child(5){background:var(--out)}.gc-stripes i:nth-child(6){background:var(--amber)}
-.gc-bow{position:absolute;left:0;right:0;top:38%;height:16px;background:var(--amber);box-shadow:0 2px 0 var(--amber-d)}
-.gc-bow::before,.gc-bow::after{content:"";position:absolute;top:-22px;width:46px;height:46px;border:12px solid var(--amber);border-radius:50% 50% 50% 0;left:calc(30% - 46px);transform:rotate(-30deg)}
-.gc-bow::after{left:30%;border-radius:50% 50% 0 50%;transform:rotate(30deg)}
-.gc-in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px}
-.gc-top{display:flex;align-items:center;gap:12px}
-.gc-logo{background:var(--paper);border-radius:10px;padding:6px 8px;display:inline-flex}
-.gc-logo img{width:58px;height:auto}
-.gc-top .hand{font-size:1.5rem;color:var(--paper)}
-.gc-amt span{font:800 4.4rem/1 var(--disp);color:var(--amber);text-shadow:0 3px 0 rgba(0,0,0,.25)}
-.gc-amt small{display:block;font:600 .9rem/1.2 var(--sans);color:#d7dcda;margin-top:2px}
-.gc-to{font-size:1.05rem;color:#d7dcda}
-.gcard.pop{animation:gpop .45s cubic-bezier(.3,1.6,.5,1)}
-@keyframes gpop{0%{transform:rotate(-5deg) scale(.96)}60%{transform:rotate(-3deg) scale(1.03)}100%{transform:rotate(-5deg) scale(1)}}
 /* Meet Joe: his book on the table */
 .meet2{background:var(--paper)}
 .meet2-grid{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:56px;align-items:center}
@@ -629,9 +608,7 @@ html[data-season="chagim"] .coat i:nth-child(4),html[data-season="chagim"] .coat
   .avatar{width:96px;height:96px}.avatar img{width:64px}
   .p-links{grid-template-columns:1fr}
   .cover img{max-width:200px}
-  .gc-amt span{font-size:3.4rem}
 }
-@media (prefers-reduced-motion:reduce){.gcard.pop{animation:none}}
 .rv2-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
 .rv2{display:flex;flex-direction:column}.rv2>div{display:flex;flex-direction:column;flex:1}.rv2 .who{margin-top:auto;padding-top:10px}
 @media (max-width:900px){.rv2-grid{grid-template-columns:1fr}}
@@ -648,17 +625,10 @@ html[data-season="chagim"] .coat i:nth-child(4),html[data-season="chagim"] .coat
   .social .reel-row{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;padding-bottom:6px}
   .social .reel{flex:0 0 62%;scroll-snap-align:start}
 }
-/* verifier fixes, 1 Dec: bow clear of the amount, calendar without the empty tail, sticky bar hides while the hero buttons show */
-.gc-bow{left:auto;right:30%;top:0;bottom:0;width:16px;height:auto;box-shadow:2px 0 0 var(--amber-d)}
-.gc-bow::before{top:26%;left:-40px}
-.gc-bow::after{top:26%;left:10px}
-.gc-to{max-width:62%}
+/* verifier fixes, 1 Dec: calendar without the empty tail, sticky bar hides while the hero buttons show */
 @media (min-width:561px){.book2-cal .cal,.book2-cal .cal iframe{height:620px!important;min-height:620px}}
 .bar{transition:transform .25s ease}
 .hero-on .bar{transform:translateY(120%)}
-.gc-bow::before,.gc-bow::after{width:44px;height:30px;border:9px solid var(--amber);border-radius:50%;top:calc(26% - 6px)}
-.gc-bow::before{left:-40px;transform:rotate(22deg)}
-.gc-bow::after{left:12px;transform:rotate(-22deg)}
 
 /* 1 Dec: no single word left alone on a line; the work order says what it is */
 p,blockquote,li,dd{text-wrap:pretty}
@@ -715,3 +685,30 @@ html[data-season="chagim"] .hero2{background:linear-gradient(110deg,rgba(40,28,1
   .logo img{transition:transform .25s}
   .logo:hover img{transform:rotate(-6deg) translateY(-2px)}
 }
+
+/* 1 Dec, round 4: Joe's Dough is a banknote. Engraved face (dough-note.svg, drawn procedurally: guilloche rosette in the
+   five trade colours, fine-line ground, microtext border, security thread), THE JOAT seal without a box, live denomination. */
+.amts2{gap:10px}
+.amts2 button{flex:1 1 0;max-width:96px;min-width:0;height:60px;border-radius:4px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:700 1.6rem/1 var(--disp);font-variant-numeric:tabular-nums;letter-spacing:.02em;cursor:pointer;transition:background .15s,color .15s}
+.amts2 button:hover{background:#fff}
+.amts2 button[aria-pressed="true"]{background:#111;color:var(--joat-y);box-shadow:inset 0 0 0 3px #111,inset 0 0 0 4px rgba(255,210,31,.55)}
+.gc-wrap{display:grid;place-items:center;padding:28px 6px}
+.gcard{position:relative;container-type:inline-size;width:min(100%,540px);aspect-ratio:1750/1000;border-radius:1.49%/2.6%;color:#F4F1E8;transform:rotate(-2deg);
+  box-shadow:0 1px 1px rgba(17,17,17,.3),0 6px 10px -4px rgba(17,17,17,.25),0 34px 60px -30px rgba(17,17,17,.6)}
+.gn-face{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
+.gn-seal{position:absolute;left:76%;top:50%;width:11cqw;height:auto;transform:translate(-50%,-50%)}
+.gc-in{position:absolute;inset:0}
+.gc-in p{margin:0}
+.gn-name{position:absolute;left:7.4cqw;top:6.4cqw;font:800 5.2cqw/1 var(--disp);letter-spacing:.11em;text-transform:uppercase;color:var(--joat-y)}
+.gn-serial{position:absolute;right:7.4cqw;top:7cqw;font:600 3cqw/1 var(--disp);letter-spacing:.2em;color:#EE8C5C;font-variant-numeric:tabular-nums}
+.gc-amt{position:absolute;left:7cqw;top:14.6cqw}
+.gc-amt span{display:block;width:max-content;font:800 21cqw/.86 var(--disp);letter-spacing:-.01em;color:var(--joat-y);font-variant-numeric:tabular-nums}
+@supports (-webkit-background-clip:text) or (background-clip:text){.gc-amt span{background:repeating-linear-gradient(180deg,#FFD21F 0 .022em,#E8BC12 .022em .034em);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 .02em 0 rgba(0,0,0,.45))}}
+.gc-amt small{display:block;margin:1.4cqw 0 0 .5cqw;font:600 max(11px,2.9cqw)/1.2 var(--sans);letter-spacing:.02em;color:#D9DDD9}
+.gc-to{position:absolute;left:7.4cqw;bottom:7.4cqw;width:62cqw;border-bottom:1px solid rgba(255,210,31,.5);padding-bottom:.6cqw}
+.gc-to .hand{font-size:3.9cqw;line-height:1.1;color:#F4F1E8;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){
+  .gcard.pop .gc-amt span{animation:inkin .5s cubic-bezier(.2,.7,.2,1)}
+  @keyframes inkin{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+}
+@media (max-width:720px){.gcard{transform:rotate(-1.5deg)}.gc-wrap{padding:22px 2px}}
