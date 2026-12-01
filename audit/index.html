@@ -46,7 +46,7 @@ h1 .lat{font-family:var(--d);font-weight:800;display:block;font-size:.42em;color
 .meta a:hover{border-color:var(--green)}
 .steps{margin-top:34px;border-top:1px solid var(--line);list-style:none;max-width:540px}
 .steps li{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink-2);font-size:16px}
-.steps .num{color:var(--act-2);font-size:18px;width:22px;flex:none}
+.steps li{border-inline-start:2px solid var(--green);padding-inline-start:14px}
 .steps b{color:var(--ink)}
 .visual{position:relative;height:560px}
 .visual .p1,.visual .p2{position:absolute;width:62%;height:auto;border-radius:2px;box-shadow:0 24px 60px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
@@ -78,9 +78,9 @@ footer{text-align:center;padding:22px 16px 34px;color:var(--ink-3);font-size:13p
 
 <main>
   <section>
-    <div class="kick">חינם, מ-Mini-Dave</div>
+    <div class="kick" aria-hidden="true"></div>
     <h1>בדיקת מותג לפאונדרים<span class="lat">Founder Brand Audit</span></h1>
-    <p class="lead">בודקים את המותג שלכם כמו שזר רואה אותו. ממלאים לבד, בסוף נשאר עמוד אחד עם 3 הדברים שכדאי לתקן קודם.</p>
+    <p class="lead">חוברת חינם מ-<bdi dir="ltr">Mini-Dave</bdi>. בודקים את המותג שלכם כמו שזר רואה אותו. ממלאים לבד, בסוף נשאר עמוד אחד עם 3 הדברים שכדאי לתקן קודם.</p>
     <p class="stats">40 בדיקות ב-8 תחומים, בערך 90 דקות, ובסוף 3 תיקונים לעשות קודם.</p>
     <a class="dl" id="dl" href="Founder-Brand-Audit-Workbook.pdf" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
@@ -89,10 +89,10 @@ footer{text-align:center;padding:22px 16px 34px;color:var(--ink-3);font-size:13p
     <p class="meta"><span class="lat">PDF, 11 pages, A4, 0.5 MB.</span> <b>החוברת באנגלית</b>, להדפסה או למילוי בטאבלט</p>
     <p class="meta">רוצים גם קובץ לעריכה וגיליון ציונים לאקסל? <a href="https://markodave.gumroad.com/l/founder-brand-audit" target="_blank" rel="noopener">לערכה המלאה</a> <span class="lat">(Gumroad)</span></p>
     <ol class="steps">
-      <li><span class="num">1</span><span><b>אוספים</b> 6 נקודות מגע: אתר, מוצר, דק, לינקדאין, חתימת מייל, הפוסט האחרון.</span></li>
-      <li><span class="num">2</span><span><b>נותנים ציון</b> ל-40 הבדיקות: 0, 1 או 2. בלי להתווכח עם עצמכם.</span></li>
-      <li><span class="num">3</span><span><b>מריצים</b> את מבחן 5 השניות עם 5 אנשים שלא מכירים את המוצר.</span></li>
-      <li><span class="num">4</span><span><b>בוחרים</b> 3 תיקונים וכותבים אותם בעמוד האחרון.</span></li>
+      <li><span><b>אוספים</b> 6 נקודות מגע: אתר, מוצר, דק, לינקדאין, חתימת מייל, הפוסט האחרון.</span></li>
+      <li><span><b>נותנים ציון</b> ל-40 הבדיקות: 0, 1 או 2. בלי להתווכח עם עצמכם.</span></li>
+      <li><span><b>מריצים</b> את מבחן 5 השניות עם 5 אנשים שלא מכירים את המוצר.</span></li>
+      <li><span><b>בוחרים</b> 3 תיקונים וכותבים אותם בעמוד האחרון.</span></li>
     </ol>
   </section>
   <div class="visual" aria-hidden="true">

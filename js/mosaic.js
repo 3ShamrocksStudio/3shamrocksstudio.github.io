@@ -230,7 +230,7 @@
       var t;
       if (fx.name) t = EFFECTS[fx.i][1] + '…';
       else if (cam.ts) t = HOVER ? 'Click a tile to open its colour family · drag to look around' : 'Tap a tile for its colour family · drag to look around';
-      else t = HOVER ? 'Click me to zoom in · double-click for a surprise' : 'Tap me to zoom in · double-tap for a surprise';
+      else t = HOVER ? 'Click me to zoom in, or double-click for a surprise' : 'Tap me to zoom in, or double-tap for a surprise';
       hint.textContent = t;
       bFx.innerHTML = '<span aria-hidden="true">✦</span> ' + EFFECTS[effIdx][1];
       bFx.setAttribute('aria-label', 'Play the ' + EFFECTS[effIdx][1] + ' effect');
