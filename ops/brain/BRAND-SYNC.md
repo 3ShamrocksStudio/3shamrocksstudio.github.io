@@ -89,16 +89,16 @@ Status marks: ✅ matches (checked, date) · ⚠️ mismatch (see the note) · �
 | **Nature on the studio site** | must not appear (Dave). `work/shomer-nature.html`, `shomernature-case.html` redirect home | ✅ 14 Nov: no Nature on home, footer or sitemap |
 
 ## 4 · LickPick
-- **Owner seat:** CPO (Products lab) · **Last synced:** 14 Nov 2026
-- **Source of truth:** `/mnt/user-data/outputs/ds/lickpick.md` (v1.0) + live `lickpick/app/index.html` `:root`. Terms: "licks", never "takes".
+- **Owner seat:** CPO (Products lab) · **Last synced:** 1 Dec 2026 (brand file + amp bar)
+- **Source of truth:** `assets/brand-v3/lickpick/BRAND.md` + `palette.json` (v1.1, 1 Dec, read from live `lickpick/app/index.html` `:root`). Older `/mnt/user-data/outputs/ds/lickpick.md` (v1.0) is history. Terms: "licks", never "takes".
 - **Logo PNGs:** `assets/studio/logos/lickpick.png` (pick mark), `assets/studio/logos/lickpick-lockup.png`, app icons `lickpick/app/icon-192-v5.png`, `icon-512-v5.png`, `icon-maskable-512-v5.png`; J8NIX badge `j8/brand/lickpick.png`.
-- **Colour / type:** stage `#0B0912`, volt `#FFE600`, hot `#FF2E88`, text `#FFF7F0`. Dela Gothic One (display), Archivo (body). Portfolio tile on its pink/yellow logo background.
+- **Colour / type:** stage `#0B0912`, volt `#FFE600`, hot `#FF2E88`, cyan `#2BE7FF`, blaze `#B47CFF`, text `#FFF7F0`. Dela Gothic One (display), Archivo (body). Amp bar = four hard bands hot / blaze / volt / cyan, one 5 px bar per page under the top bar. Portfolio tile on its pink/yellow logo background.
 
 | Surface | Where | Status |
 |---|---|---|
 | Portfolio case page | `work/lickpick.html` | ✅ 14 Nov |
 | Home card | `index.html` (`#work`, second device) | ✅ |
-| Landing | https://3shamrocks.com/lickpick/ (`lickpick/index.html`), `lickpick/beta.html` | ✅ 14 Nov: share image now the current "licks" card (`assets/og/og-lickpick-v2.jpg`), absolute URL; the old `lickpick/assets/og.jpg` said "take" |
+| Landing | https://3shamrocks.com/lickpick/ (`lickpick/index.html`), `lickpick/beta.html` | ✅ 14 Nov: share image now the current "licks" card (`assets/og/og-lickpick-v2.jpg`), absolute URL; the old `lickpick/assets/og.jpg` said "take". ✅ 1 Dec: amp bar back on both (it had been dropped from the landing on 24 Oct; the testers page never had it). ⚠️ hero phone image `lickpick/assets/m_pick.jpg` is an old screen that reads "YOUR BEST TAKE" (the app no longer says it); replace with a current screen |
 | What's new (changelog) | `lickpick/new.html` | ✅ 14 Nov: same share image; "take" → "lick" in 6 entries; "Another take" → "Another version" (the app's own name for it) |
 | App (PWA) | https://3shamrocks.com/lickpick/app/ | — (app team) |
 | Domain | lickpick.app | 🔍 where it points |

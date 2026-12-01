@@ -1,0 +1,54 @@
+{
+  "name": "LickPick",
+  "version": "1.1",
+  "updated": "2026-12-01",
+  "copyright": "© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.",
+  "source": "Read from the live app lickpick/app/index.html :root (dark only, color-scheme: dark). Landing lickpick/index.html and lickpick/beta.html use the same hexes.",
+  "main": [
+    { "name": "Stage", "token": "--stage", "hex": "#0B0912", "role": "Page background, always. The dark stage" },
+    { "name": "Volt", "token": "--volt", "hex": "#FFE600", "role": "The one action per view, Keep stamp, the Pick in the wordmark, the logo pick" },
+    { "name": "Hot", "token": "--hot", "hex": "#FF2E88", "role": "Hard offset shadow behind the pick and primary buttons, highlights" },
+    { "name": "Text", "token": "--text", "hex": "#FFF7F0", "role": "Body text on Stage" }
+  ],
+  "supporting": [
+    { "name": "Cyan", "token": "--cyan", "hex": "#2BE7FF", "role": "Info, waveforms, links, focus ring" },
+    { "name": "Blaze", "token": "--blaze", "hex": "#B47CFF", "role": "Review stamp" },
+    { "name": "Red", "token": "--red", "hex": "#FF3D5A", "role": "Trash stamp, errors" },
+    { "name": "Ink", "token": "--ink", "hex": "#07060B", "role": "Text on bright fills, 3px outlines on the pick and primary buttons" }
+  ],
+  "neutrals": [
+    { "name": "Panel", "token": "--panel", "hex": "#15111F", "role": "Cards" },
+    { "name": "Raise", "token": "--raise", "hex": "#1E1830", "role": "Raised surfaces, ghost buttons" },
+    { "name": "Line", "token": "--line", "hex": "#332A4A", "role": "Borders" },
+    { "name": "Dim", "token": "--dim", "hex": "#C9BEDB", "role": "Secondary text" },
+    { "name": "Mute", "token": "--mute", "hex": "#8F83B3", "role": "Meta text" }
+  ],
+  "semantic": { "keep": "--volt", "review": "--blaze", "trash": "--red" },
+  "gradients": {
+    "amp": { "css": "linear-gradient(90deg,#FF2E88 0 25%,#B47CFF 25% 50%,#FFE600 50% 75%,#2BE7FF 75%)", "role": "The amp bar: four hard bands Hot, Blaze, Volt, Cyan. One 5px bar per page, full width, under the top bar. Also fills the onboarding progress. Never decoration elsewhere" },
+    "fire": { "css": "linear-gradient(110deg,#2BE7FF,#B47CFF 50%,#FF2E88)", "role": "Hero accents in the app only. Never on body text" }
+  },
+  "contrast_pairs_measured": [
+    ["#FFF7F0 on #0B0912", 18.66],
+    ["#FFE600 on #0B0912", 15.6],
+    ["#07060B on #FFE600", 15.93],
+    ["#2BE7FF on #0B0912", 13.16],
+    ["#C9BEDB on #15111F", 10.49],
+    ["#B47CFF on #0B0912", 6.84],
+    ["#07060B on #FF2E88", 5.77],
+    ["#8F83B3 on #0B0912", 5.71],
+    ["#FF3D5A on #0B0912", 5.71],
+    ["#FF2E88 on #0B0912", 5.65],
+    ["#FFFFFF on #FF2E88 (large text only)", 3.5]
+  ],
+  "type": {
+    "display": { "family": "Dela Gothic One", "weight": 400, "fallback": "\"Arial Black\", Impact, sans-serif", "use": "Headlines, the wordmark, numbers" },
+    "body": { "family": "Archivo", "weights": "400-800", "fallback": "ui-sans-serif, system-ui, sans-serif", "use": "Body and UI; buttons 800" }
+  },
+  "shape": {
+    "radius": "16px cards (--r), 14px buttons, 12px icon buttons",
+    "shadow": "Hard offset, no blur: 4px 4px 0 Hot on primary, 3px 3px 0 Ink on ghost. Press moves 3px and shrinks the shadow",
+    "border": "3px Ink on primary and on the pick, 2px Line on ghost"
+  },
+  "terms": { "always": "licks", "never": "takes", "note": "Dave's rule. 'Another version' is the app's name for a re-roll" }
+}
