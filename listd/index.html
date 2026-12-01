@@ -327,6 +327,69 @@ footer img{height:32px;width:auto;display:block}
 @media(min-width:860px){.plan-pair{align-items:stretch}.plan ul{flex:1 0 auto}}
 .story .row .true{text-wrap:balance}
 footer bdi{white-space:nowrap}
+
+/* 1 Dec: the Guest List report. Each finding is a line on the doorman's sheet with a small stamp:
+   red "לתקן", ink "כדאי לתקן", blue "עבר". Passed lines get the highlighter swipe. */
+.score-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.score-n{font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:800;font-size:44px;line-height:1;color:var(--ink)}
+.score-n small{font-size:22px;color:var(--muted)}
+.report{padding-top:10px;padding-bottom:18px}
+.grp h3{font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:800;font-size:32px;line-height:1;margin:18px 0 4px;outline:0}
+.grp h3 .cnt{font-family:"IBM Plex Sans Hebrew",sans-serif;font-size:16px;font-weight:500;color:var(--muted)}
+.findings{list-style:none;margin:0;padding:0}
+.f{border-bottom:1px solid var(--line)}
+.f:last-child{border-bottom:0}
+.f-row{display:grid;grid-template-columns:6.4em minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;min-height:56px;list-style:none;cursor:default}
+details>summary.f-row{cursor:pointer}
+summary.f-row::-webkit-details-marker{display:none}
+.f-t{display:block;min-width:0}
+.f-name{font-weight:700;font-size:18px;line-height:1.35}
+.f-s{display:block;font-size:15px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.f.must .f-s{color:var(--ink)}
+.f .more{font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.f details[open] .more{text-decoration:none}
+.mark{justify-self:start;font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:800;font-size:19px;line-height:1;padding:.2em .4em .14em;border:2px solid currentColor;outline:1px solid currentColor;outline-offset:-5px;transform:rotate(-5deg);white-space:nowrap;color:var(--ink)}
+.mark.must{color:var(--out)}
+.mark.pass{color:var(--stamp)}
+.mark.na{color:var(--muted);border-style:dashed;outline:0}
+.f:nth-child(2n) .mark{transform:rotate(3deg)}
+.f:nth-child(3n) .mark{transform:rotate(-2deg)}
+.f.pass .f-name{background:linear-gradient(var(--hi),var(--hi)) no-repeat 100% 70%/100% 72%;padding:0 .2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.f-body{padding:0 0 16px}
+.lbl{font-size:14px;font-weight:700;margin:8px 0 4px;color:var(--muted)}
+.ev{margin:0;padding:0 18px 0 0;font-size:15px}
+.ev li{margin-bottom:6px;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.fix{white-space:pre-wrap;unicode-bidi:plaintext;background:var(--grey);border-right:6px solid var(--hi);padding:12px 14px;font-size:15px;max-height:360px;overflow:auto;overflow-wrap:anywhere}
+.lock{font-size:14px;color:var(--muted);margin:-6px 0 12px}
+.f.locked .f-row{padding-bottom:6px}
+.unlock{margin-top:18px;padding:18px 16px;box-shadow:inset 0 0 0 3px var(--ink);background:var(--paper)}
+.unlock h3{font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:800;font-size:34px;line-height:1;margin:0 0 6px}
+.unlock>p{font-size:16px}
+.unlock .link-box input{box-shadow:inset 0 0 0 2px var(--ink)}
+.unlock .link-box .btn{background:var(--ink);color:var(--hi)}
+.unlock .link-box .btn:hover{background:var(--stamp);color:#fff}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;margin-top:12px;cursor:pointer}
+.consent input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--stamp)}
+@media(prefers-reduced-motion:no-preference){
+  .result.fresh .mark,.report.fresh .mark{animation:thump .38s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(.25s + var(--i,0) * .07s)}
+  .result.fresh .f.pass .f-name,.report.fresh .f.pass .f-name{animation:swipe .5s cubic-bezier(.3,.7,.2,1) both;animation-delay:calc(.45s + var(--i,0) * .07s)}
+}
+@keyframes swipe{from{background-size:0% 72%}to{background-size:100% 72%}}
+@media(max-width:480px){.f-row{grid-template-columns:5.6em minmax(0,1fr)}.f .more{grid-column:2}.mark{font-size:17px}}
+
+/* how Listd scores: the doorman's checklist */
+.method{background:var(--paper);border-top:1px solid var(--line)}
+.method .sheet{box-shadow:inset 0 0 0 3px var(--ink);margin:18px 0 8px}
+.method h3{font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:800;font-size:30px;line-height:1;margin:6px 0 8px}
+.sig{list-style:none;margin:0 0 14px;padding:0}
+.sig li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:2px 16px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+.sig li:last-child{border-bottom:0}
+.sig b{font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:700;font-size:24px;line-height:1.1}
+.sig span{font-size:16px}
+@media(max-width:600px){.sig li{grid-template-columns:1fr}}
+.verdicts{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin:8px 0 14px}
+.verdicts .mark{font-size:22px}
+.fine-c{font-size:14px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -365,14 +428,14 @@ footer bdi{white-space:nowrap}
         </ol>
         <div class="line"><b aria-hidden="true">4.</b><label for="business">שם העסק</label><input id="business" name="business" type="text" autocomplete="organization" maxlength="80" required placeholder="אתם?" aria-describedby="business-err"></div>
         <div class="err" id="business-err" hidden></div>
-        <div class="line site"><b aria-hidden="true"></b><label for="website">האתר <span class="muted">(רשות)</span></label><input id="website" name="website" type="url" inputmode="url" autocomplete="url" maxlength="300" placeholder="your-site.co.il" aria-describedby="website-hint website-err"></div>
-        <span class="ask-hint" id="website-hint">עם אתר, אני בודק גם אם ה-AI טועה בפרטים שלכם.</span>
+        <div class="line site"><b aria-hidden="true"></b><label for="website">האתר</label><input id="website" name="website" type="url" inputmode="url" autocomplete="url" maxlength="300" required placeholder="your-site.co.il" aria-describedby="website-hint website-err"></div>
+        <span class="ask-hint" id="website-hint">אני קורא את האתר כמו שבוט של AI קורא אותו, ובודק אם ה-AI טועה בפרטים שלכם.</span>
         <div class="err" id="website-err" hidden></div>
         <div class="go-row"><button class="btn" id="go" type="submit">בדקו אותי</button></div>
-        <p class="fine">חינם ובלי הרשמה, לוקח בערך חצי דקה. מה שתקלידו נשלח ל-Google (<a href="#privacy">פרטים</a>).</p>
+        <p class="fine">חינם ובלי הרשמה, עד 3 בדיקות ביום, לוקח עד דקה. מה שתקלידו נשלח ל-Google (<a href="#privacy">פרטים</a>).</p>
       </form>
       <div id="status" role="status" aria-live="polite">
-        <div class="loading" id="loading" hidden><span class="spin" aria-hidden="true"></span><span>שואל את Gemini ומדפיס את הרשימה<span id="secs"></span></span></div>
+        <div class="loading" id="loading" hidden><span class="spin" aria-hidden="true"></span><span>שואל את Gemini שלוש פעמים, קורא את האתר ומדפיס את הרשימה<span id="secs"></span></span></div>
         <p class="notice bad" id="fail" hidden></p>
         <span class="sr-only" id="done-msg"></span>
       </div>
@@ -429,6 +492,35 @@ footer bdi{white-space:nowrap}
     <p>ה-AI לא ממליץ על מי שהכי טוב. הוא ממליץ על מי שהוא מצליח לקרוא ולהבין. גם כש-ChatGPT מחפש ברשת, הוא שולף שמות מרישומים בגוגל ומביקורות.</p>
     <p>ולפעמים, גם כשהוא מכיר אתכם, הוא טועה בפרטים. עיר אחרת, שירות אחר, טלפון ישן.</p>
     <p><a href="#check">לבדיקה, למעלה</a></p>
+  </div>
+</section>
+
+<section class="band method" id="method" aria-labelledby="method-h" tabindex="-1">
+  <div class="wrap narrow">
+    <h2 id="method-h">איך Listd נותן ציון</h2>
+    <p>כל בדיקה עוברת את שיטת רשימת האורחים™ (<bdi dir="ltr">The Guest List Method™</bdi>), שיטה שבניתי ב-3Shamrocks Studio. היא בודקת שני דברים: מה ה-AI כבר אומר עליכם, ומה הוא יכול לקרוא אצלכם כדי להמליץ עליכם בפעם הבאה.</p>
+    <div class="sheet">
+      <h3>מה ה-AI אומר עליכם</h3>
+      <ul class="sig">
+        <li><b>ברשימה</b><span>אני שואל את Gemini את השאלה של הלקוח בשלושה ניסוחים בעברית, ובודק באיזה מקום אתם מופיעים בכל אחד.</span></li>
+        <li><b>מכיר אתכם</b><span>אני שואל עליכם בשם, ובודק אם הוא יודע מה אתם, איפה ומה אתם עושים.</span></li>
+        <li><b>פרטים נכונים</b><span>אני משווה כל עובדה שהוא אמר לטקסט בדף הבית שלכם: עיר, כתובת, טלפון, שירותים, שם.</span></li>
+      </ul>
+      <h3>מה ה-AI יכול לקרוא אצלכם</h3>
+      <ul class="sig">
+        <li><b>הדלת לבוטים</b><span>הקובץ robots.txt, מול השמות העדכניים של הבוטים של ChatGPT, Gemini, Claude, Perplexity, Google ו-Bing.</span></li>
+        <li><b>דף פתוח</b><span>דף הבית נפתח, ב-https, בלי noindex ובלי חומה שעוצרת קוראים אוטומטיים.</span></li>
+        <li><b>כרטיס עסק בקוד</b><span>נתונים מובנים של schema.org: סוג העסק, שם, טלפון, כתובת, קישורים.</span></li>
+        <li><b>שם, טלפון, עיר</b><span>כתובים כטקסט בדף, באותו נוסח כמו בקוד, עם טלפון שאפשר ללחוץ עליו.</span></li>
+        <li><b>עברית ברורה</b><span>כותרת, H1, תיאור, מספיק מילים, שפת הדף, והתחום שלכם במילים של הלקוח.</span></li>
+        <li><b>ביקורות ופרופילים</b><span>המלצות של לקוחות בדף, וקישורים לפרופיל בגוגל ולרשתות שמחברים את השם שלכם לתחום ולעיר.</span></li>
+        <li><b>תצוגה בשיתוף</b><span>כותרת, תיאור ותמונה כשמישהו שולח את האתר שלכם בוואטסאפ.</span></li>
+      </ul>
+    </div>
+    <p>כל שורה מקבלת חותמת אחת, ולידה מה בדיוק מצאתי (הטקסט, השורה בקובץ, הכתובת) ומה לתקן:</p>
+    <p class="verdicts"><span class="mark must">לתקן</span><span class="mark">כדאי לתקן</span><span class="mark pass">עבר</span></p>
+    <p>הציון הוא ממוצע משוקלל מ-0 עד 100. שורות שמשפיעות יותר על ההמלצות שוקלות יותר, ובדיקה שלא הצלחתי להריץ לא נספרת. את המשקלות אני שומר אצלי ומעדכן כשהמחקר משתנה. כל שורה בנויה על מחקרים ומסמכים רשמיים, שרובם ב<a href="guide/listd-ai-guide-2026.pdf">מדריך החינמי</a> (22 מקורות).</p>
+    <p class="fine-c">שיטת רשימת האורחים™ ו-<bdi dir="ltr">The Guest List Method™</bdi> שייכות ל-3Shamrocks Studio. <bdi dir="ltr">© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</bdi></p>
   </div>
 </section>
 
@@ -494,7 +586,8 @@ footer bdi{white-space:nowrap}
   <div class="wrap narrow">
     <h2 id="notes-h">האותיות הקטנות</h2>
     <ul>
-      <li>הבדיקה משתמשת במודל Gemini של Google. הוא עונה ממה שלמד, בלי חיפוש חי ברשת, ולכן הוא לא תמיד מכיר עסקים חדשים או קטנים.</li>
+      <li>הבדיקה משתמשת במודל Gemini של Google. הוא עונה ממה שלמד, בלי חיפוש חי ברשת, ולכן הוא לא תמיד מכיר עסקים חדשים או קטנים. בגלל זה אני שואל שלושה ניסוחים, ובודק גם מה ה-AI יכול לקרוא באתר עצמו.</li>
+      <li>את האתר אני קורא כמו בוט: את הקובץ robots.txt ואת דף הבית בלבד, בלי להריץ JavaScript, ורק אם robots.txt מרשה לכלים אוטומטיים לקרוא אותו.</li>
       <li>ChatGPT, במיוחד כשהחיפוש שלו פעיל, יכול לענות אחרת. הבדיקה מראה איך מודל AI מכיר אתכם, ולא את התשובה של כל צ'אט.</li>
       <li>מודל בלי חיפוש יכול גם להמציא שמות. לכן השמות שהוא מציע מסומנים כלא מאומתים.</li>
       <li>כל הרצה יכולה לצאת קצת אחרת. ככה מודלים כאלה עובדים.</li>
@@ -502,7 +595,7 @@ footer bdi{white-space:nowrap}
     </ul>
 
     <h3 id="privacy" style="margin-top:28px">פרטיות</h3>
-    <p class="small">מה שאתם מקלידים נשלח ל-Gemini API של Google. בשימוש החינמי, Google עשויה להשתמש בזה כדי לשפר את המודלים שלה. אני שומר רק את מה שצריך כדי להציג לכם את התוצאה ואת החבילה: שם העסק, העיר, התחום, כתובת האתר, התוצאה, וגיבוב (hash) של כתובת ה-IP כדי להגביל שימוש לרעה. הכול נמחק 90 יום אחרי השימוש האחרון. אני לא מבקש אימייל. התשלום מתבצע ב-Gumroad.</p>
+    <p class="small">מה שאתם מקלידים נשלח ל-Gemini API של Google. בשימוש החינמי, Google עשויה להשתמש בזה כדי לשפר את המודלים שלה. אני שומר רק את מה שצריך כדי להציג לכם את התוצאה ואת החבילה: שם העסק, העיר, התחום, כתובת האתר, התוצאה, וגיבוב (hash) של כתובת ה-IP כדי להגביל שימוש לרעה. הכול נמחק 90 יום אחרי השימוש האחרון. מייל נשמר רק אם השארתם אותו וסימנתם הסכמה כדי לפתוח את הדוח המלא. אז אני שומר אותו עם הבדיקה עד שנה, ואפשר לבקש הסרה בכל רגע ב-<a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a> או בתשובה "הסר" לכל מייל. התשלום מתבצע ב-Gumroad.</p>
     <p class="small">בבדיקה המלאה לאתר, כתובת האתר נשלחת ל-Google PageSpeed Insights, ו-Google טוענת את הדף ומצלמת אותו. צילום המסך והטקסט הגלוי של הדף נשלחים ל-Gemini API של Google לבדיקת העיצוב והתוכן. אני שומר את הכתובת, את התוצאה (כולל צילום המסך הראשון) וגיבוב של כתובת ה-IP, ומוחק אחרי 90 יום. אל תבדקו כאן דפים עם מידע פרטי.</p>
 
     <h3 id="a11y" style="margin-top:28px">הצהרת נגישות</h3>
@@ -522,6 +615,8 @@ footer bdi{white-space:nowrap}
 (function(){
 "use strict";
 var API="https://otkvebgrdiayjnqrytrn.supabase.co/functions/v1/mamlitz-check";
+var GL="https://otkvebgrdiayjnqrytrn.supabase.co/functions/v1/listd-guestlist";
+var LAST=null;
 var $=function(id){return document.getElementById(id);};
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});};
 var store={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
@@ -545,7 +640,7 @@ fetch(API,{method:"GET"}).then(function(r){return r.json();}).then(function(j){
   setBuy("buy-watch",j.watch_url,"להירשם למעקב החודשי");
 }).catch(function(){});
 
-var FIELDS={business:"כתבו את שם העסק (2 עד 80 תווים).",city:"כתבו את העיר (2 עד 40 תווים).",category:"כתבו את התחום ברבים, למשל רופאי שיניים.",website:"הכתובת לא נראית כמו אתר. נסו בצורה כמו example.co.il, או השאירו ריק."};
+var FIELDS={business:"כתבו את שם העסק (2 עד 80 תווים).",city:"כתבו את העיר (2 עד 40 תווים).",category:"כתבו את התחום ברבים, למשל רופאי שיניים.",website:"כתבו את כתובת האתר, בצורה כמו example.co.il.",blocked:"את הכתובת הזו אי אפשר לבדוק. בודקים רק אתרים ציבוריים.",dns_failed:"לא מצאתי אתר בכתובת הזו. בדקו את האיות ונסו שוב."};
 function showErr(name,msg){var i=$(name),e=$(name+"-err");if(!i)return;i.setAttribute("aria-invalid",msg?"true":"false");e.hidden=!msg;e.textContent=msg||"";}
 function validate(v){
   var bad=null;
@@ -553,10 +648,10 @@ function validate(v){
   if(v.category.length<2||v.category.length>40)bad=bad||"category",showErr("category",FIELDS.category);
   if(v.city.length<2||v.city.length>40)bad=bad||"city",showErr("city",FIELDS.city);
   if(v.business.length<2||v.business.length>80)bad=bad||"business",showErr("business",FIELDS.business);
-  if(v.website&&(!/^(https?:\/\/)?[^\s\/]+\.[^\s\/]{2,}(\/\S*)?$/i.test(v.website)))bad=bad||"website",showErr("website",FIELDS.website);
+  if(!v.website||!/^(https?:\/\/)?[^\s\/]+\.[^\s\/]{2,}(\/\S*)?$/i.test(v.website))bad=bad||"website",showErr("website",FIELDS.website);
   return bad;
 }
-var MSG={not_ready:"הבדיקה נפתחת בקרוב. אפשר לחזור לכאן בעוד כמה ימים.",rate_limited:"הגעתם ל-5 בדיקות היום. אפשר לבדוק שוב מחר.",busy:"היום כבר רצו הרבה בדיקות. נסו שוב מחר.",ai_unavailable:"ה-AI לא ענה הפעם. נסו שוב בעוד דקה.",origin:"הבדיקה עובדת רק מהדף הזה.",server_error:"משהו נשבר אצלי. נסו שוב בעוד דקה.",network:"אין חיבור לשרת. בדקו את האינטרנט ונסו שוב."};
+var MSG={not_ready:"הבדיקה נפתחת בקרוב. אפשר לחזור לכאן בעוד כמה ימים.",rate_limited:"הגעתם ל-3 בדיקות היום. אפשר לבדוק שוב מחר.",busy:"היום כבר רצו הרבה בדיקות. נסו שוב מחר.",ai_unavailable:"ה-AI לא ענה הפעם. נסו שוב בעוד דקה.",origin:"הבדיקה עובדת רק מהדף הזה.",server_error:"משהו נשבר אצלי. נסו שוב בעוד דקה.",network:"אין חיבור לשרת. בדקו את האינטרנט ונסו שוב."};
 
 var timer=null;
 $("f").addEventListener("submit",function(e){
@@ -568,13 +663,14 @@ $("f").addEventListener("submit",function(e){
   $("fail").hidden=true;$("result").hidden=true;$("done-msg").textContent="";$("go").disabled=true;$("loading").hidden=false;
   var t0=Date.now();$("secs").textContent="";
   timer=setInterval(function(){var s=Math.round((Date.now()-t0)/1000);if(s>=3)$("secs").textContent=" ("+s+" שניות)";},1000);
-  var ctrl=window.AbortController?new AbortController():null;var kill=setTimeout(function(){if(ctrl)ctrl.abort();},90000);
-  fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(v),signal:ctrl?ctrl.signal:undefined})
+  var ctrl=window.AbortController?new AbortController():null;var kill=setTimeout(function(){if(ctrl)ctrl.abort();},140000);
+  fetch(GL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({business:v.business,city:v.city,field:v.category,website:v.website}),signal:ctrl?ctrl.signal:undefined})
   .then(function(r){return r.json().catch(function(){return {ok:false,reason:"server_error"};});})
   .then(function(j){
     if(typeof j==="string"){try{j=JSON.parse(j);}catch(x){j={ok:false,reason:"server_error"};}}
     if(!j.ok){
       if(j.reason==="invalid"&&j.field&&FIELDS[j.field]){showErr(j.field,FIELDS[j.field]);$(j.field).focus();return;}
+      if((j.reason==="blocked"||j.reason==="dns_failed")){showErr("website",FIELDS[j.reason]);$("website").focus();return;}
       fail(MSG[j.reason]||MSG.server_error);return;
     }
     render(j);
@@ -583,77 +679,107 @@ $("f").addEventListener("submit",function(e){
 });
 function fail(m){$("fail").textContent=m;$("fail").hidden=false;}
 
-// the verdict is a stamp: on the list, mentioned, or not on the list
-function verdict(r){return r.rec_position?["in","ברשימה"]:r.rec_mentioned?["edge","על הגבול"]:["out","לא ברשימה"];}
 // model answers come as markdown: drop the markers, keep plain text (escaped later, never HTML)
 function plain(t){return String(t==null?"":t).replace(/\*\*|__/g,"").replace(/^[ \t]*#{1,6}[ \t]+/gm,"").replace(/^([ \t]*)[*-][ \t]+/gm,"$1• ");}
-var FIELD_HE={city:"עיר",address:"כתובת",services:"שירותים",phone:"טלפון",name:"שם",other:"פרט"};
-function check(title,status,sub,body){
-  return '<li><details><summary><span class="t">'+title+'</span><span class="s">'+status+(sub?"<small>"+sub+"</small>":"")+'</span><span class="more" aria-hidden="true">עוד</span></summary><div class="body">'+body+"</div></details></li>";
+// the verdict is a stamp: on the list (in any of the 3 phrasings), mentioned, or not on the list
+var VERDICT={in:["in","ברשימה"],edge:["edge","על הגבול"],out:["out","לא ברשימה"]};
+var MARK={must:["must","לתקן"],should:["should","כדאי לתקן"],pass:["pass","עבר"],na:["na","לא נבדק"]};
+var GROUP=[["must","לתקן קודם"],["should","כדאי לתקן"],["pass","מה שעבר"],["na","מה שלא הצלחתי לבדוק"]];
+function item(c,i){
+  var m=MARK[c.status]||MARK.na,open=!c.locked&&(c.status==="must"||c.status==="should");
+  var h='<li class="f '+m[0]+(c.locked?" locked":"")+'" style="--i:'+i+'">';
+  var head='<span class="mark '+m[0]+'" aria-hidden="true">'+m[1]+'</span><span class="f-t"><span class="f-name">'+esc(c.title)+'</span><span class="f-s">'+esc(c.summary)+'</span></span>';
+  var sr='<span class="sr-only">'+m[1]+': </span>';
+  if(c.locked||(!c.evidence.length&&!c.fix)){
+    h+='<div class="f-row">'+sr+head+'</div>';
+    if(c.locked)h+='<p class="lock">'+(c.status==="must"||c.status==="should"?"מה בדיוק מצאתי ואיך מתקנים: בדוח המלא, למטה.":"מה בדיוק בדקתי: בדוח המלא, למטה.")+"</p>";
+    return h+"</li>";
+  }
+  h+="<details"+(open?" open":"")+'><summary class="f-row">'+sr+head+'<span class="more" aria-hidden="true">פרטים</span></summary><div class="f-body">';
+  if(c.evidence.length){h+='<p class="lbl">מה מצאתי</p><ul class="ev">';c.evidence.forEach(function(e){h+="<li>"+esc(plain(e))+"</li>";});h+="</ul>";}
+  if(c.fix)h+='<p class="lbl">התיקון</p><div class="fix" tabindex="0" role="region" aria-label="התיקון: '+esc(c.title)+'">'+esc(c.fix)+"</div>";
+  return h+"</div></details></li>";
+}
+function reportHtml(checks){
+  var h="",n=0,locked=checks.filter(function(c){return c.locked;}).length;
+  GROUP.forEach(function(g){
+    var list=checks.filter(function(c){return c.status===g[0];});
+    if(!list.length)return;
+    h+='<section class="grp '+g[0]+'" aria-labelledby="g-'+g[0]+'"><h3 id="g-'+g[0]+'">'+g[1]+' <span class="cnt">('+list.length+")</span></h3><ol class=\"findings\">";
+    list.forEach(function(c){h+=item(c,n++);});
+    h+="</ol></section>";
+  });
+  if(locked){
+    h+='<form class="unlock" id="unlock" novalidate aria-labelledby="unlock-h"><h3 id="unlock-h">הדוח המלא</h3>';
+    h+="<p>עוד "+locked+" שורות מחכות עם הראיות והתיקון לכל אחת. השאירו מייל, והדוח המלא נפתח כאן מיד.</p>";
+    h+='<div class="link-box"><label class="sr-only" for="lead-email">המייל שלכם</label><input id="lead-email" type="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="name@business.co.il" aria-describedby="lead-err"><button class="btn" type="submit" id="unlock-go">פתחו לי את הדוח</button></div>';
+    h+='<label class="consent"><input type="checkbox" id="lead-ok" required aria-describedby="lead-err"> <span>אני מסכים/ה לקבל מ-Listd (3Shamrocks Studio, דייב מרקוביץ\', <bdi dir="ltr">dave@3shamrocks.com</bdi>) מיילים עם הדוח, עדכונים והצעות על השירות. אפשר להסיר בכל רגע: בקישור ההסרה שבכל מייל, או בתשובה "הסר".</span></label>';
+    h+='<p class="err" id="lead-err" hidden></p></form>';
+  }
+  return h;
 }
 function render(j){
-  var r=j.result||{},h="",v=verdict(r),pos=r.rec_position,names=r.rec_names||[];
+  var v=VERDICT[j.verdict]||VERDICT.out,sh=j.sheet||{},names=sh.names||[],h="";
   var link=location.origin+location.pathname.replace(/[^\/]*$/,"")+"pack/#t="+j.token;
   store.set("sl_last_token",j.token);
+  LAST={id:j.id,checks:j.checks||[]};
 
   // the printed list with the stamp on it
   h+='<div class="sheet"><span class="stamp big '+v[0]+'" aria-hidden="true">'+v[1]+"</span>";
-  h+='<h2 id="res-h" class="sr-only">התוצאה: '+v[1]+"</h2>";
-  h+='<p class="asked">שאלתי את Gemini:<q>'+esc(r.question_rec)+"</q></p>";
+  h+='<h2 id="res-h" class="sr-only">התוצאה: '+v[1]+", ציון "+esc(j.score)+" מתוך 100</h2>";
+  h+='<p class="asked">שאלתי את Gemini:<q>'+esc(sh.q)+"</q></p>";
   if(names.length){
     h+='<ol class="list">';
-    names.slice(0,10).forEach(function(n){h+="<li"+(n.you?' class="you"':"")+'><span class="nm">'+esc(n.name)+"</span>"+(n.you?"<em>זה אתם</em>":"")+"</li>";});
-    if(!pos)h+='<li class="out"><span class="nm">'+esc(j.business)+"</span><em>"+(r.rec_mentioned?"הוזכרתם, לא ברשימה":"לא ברשימה")+"</em></li>";
-    h+='</ol><p class="unver">השמות כמו שה-AI כתב אותם. לא בדקתי אותם.</p>';
-  } else h+='<p>ה-AI לא נתן רשימה של שמות.</p>';
-  h+='<p class="score-line">ציון '+esc(r.score)+" מתוך 100, לפי הרשימה, ההיכרות והדיוק.</p></div>";
+    names.forEach(function(n){h+="<li"+(n.you?' class="you"':"")+'><span class="nm">'+esc(n.name)+"</span>"+(n.you?"<em>זה אתם</em>":"")+"</li>";});
+    if(!names.some(function(n){return n.you;}))h+='<li class="out"><span class="nm">'+esc(j.business)+"</span><em>"+(j.verdict==="edge"?"הוזכרתם, לא ברשימה":"לא ברשימה")+"</em></li>";
+    h+='</ol><p class="unver">השמות כמו שה-AI כתב אותם. לא בדקתי אותם. שאלתי עוד שני ניסוחים, והם בדוח למטה.</p>';
+  } else h+='<p>על הניסוח הזה ה-AI לא נתן רשימת שמות. שני ניסוחים נוספים בדוח למטה.</p>';
+  h+='<p class="score-line"><span class="score-n" dir="ltr">'+esc(j.score)+'<small>/100</small></span> לפי '+esc(j.method||"שיטת רשימת האורחים™")+'. <a href="#method">איך זה מחושב</a></p></div>';
 
-  // three checks, one short line each
-  h+='<div class="panel"><ul class="checks3">';
-  var others=names.filter(function(n){return !n.you;}).length;
-  var s1=pos?"אתם במקום "+esc(pos):r.rec_mentioned?"הוזכרתם, לא ברשימה":"לא הופעתם";
-  var sub1=names.length?(pos?"מתוך "+esc(names.length)+" שמות":"ה-AI המליץ על "+(others===1?"עסק אחר":esc(others)+" אחרים")):"ה-AI לא נתן רשימה";
-  h+=check("הרשימה",s1,sub1,'<p>שאלתי בדיוק מה שלקוח היה שואל: <strong>"'+esc(r.question_rec)+'"</strong></p><p class="small muted">התשובה המלאה של ה-AI:</p><div class="raw" tabindex="0" role="region" aria-label="התשובה המלאה של ה-AI">'+esc(plain(r.answer_rec))+"</div>");
-
-  var k=r.knows,kl={yes:"מכיר אתכם",partial:"מכיר חלקית",no:"לא מכיר אתכם"}[k]||"לא ברור";
-  var ksub=k==="yes"?"יודע לספר עליכם פרטים":k==="partial"?"מכיר במעורפל, בלי פרטים ברורים":k==="no"?"לא הכיר את העסק לפי השם":"לא הצלחתי לנתח את התשובה";
-  h+=check("ההיכרות",kl,ksub,'<p>שאלתי: <strong>"'+esc(r.question_know)+'"</strong></p>'+(r.knowledge_summary?"<p>"+esc(plain(r.knowledge_summary))+"</p>":"")+'<p class="small muted">התשובה המלאה של ה-AI:</p><div class="raw" tabindex="0" role="region" aria-label="התשובה המלאה של ה-AI">'+esc(plain(r.answer_know))+"</div>");
-
-  var s=r.site||{},d=r.differences||[],s3,sub3,b3="";
-  if(!s.given){s3="לא נבדק";sub3="לא הזנתם אתר";b3="<p>בלי כתובת אתר אין למה להשוות. אפשר להריץ שוב עם האתר שלכם.</p>";}
-  else if(!s.ok){s3="לא נבדק";sub3="לא הצלחתי לקרוא את דף הבית";b3="<p>אולי האתר חוסם סורקים, או נטען רק עם JavaScript.</p>";}
-  else if(k==="no"){s3="אין מה להשוות";sub3="ה-AI לא אמר עליכם פרטים";b3="<p>כשה-AI לא מכיר אתכם, אין פרטים להשוות לאתר.</p>";}
-  else if(!d.length){s3="אין סתירות";sub3="מה שה-AI אמר תואם את האתר";b3="<p>מה שה-AI אמר עליכם לא סותר את מה שכתוב בדף הבית שלכם.</p>";}
-  else{
-    s3=d.length===1?"טעות ב"+esc(FIELD_HE[d[0].field]||"פרט"):esc(d.length)+" פרטים שגויים";
-    var cut=function(t){t=String(t||"");return t.length>42?t.slice(0,40)+"…":t;};
-    sub3="אמר "+esc(cut(d[0].ai_claim))+", באתר כתוב "+esc(cut(d[0].site_text));
-    d.forEach(function(x){b3+='<div class="diff"><span class="f">'+esc(FIELD_HE[x.field]||"פרט")+'</span><span class="said">ה-AI אמר: <s>'+esc(x.ai_claim)+'</s></span><span class="true">באתר כתוב: <span>'+esc(x.site_text)+"</span></span></div>";});
-  }
-  if(s.given&&s.ok&&s.has_jsonld===false)b3+='<p class="small muted">עוד דבר שמצאתי: בדף הבית שלכם אין נתונים מובנים (JSON-LD), שעוזרים למנועים ולמודלים להבין מי אתם.</p>';
-  h+=check("הדיוק",s3,sub3,b3);
-  h+="</ul></div>";
+  h+='<div class="panel report" id="report">'+reportHtml(LAST.checks)+"</div>";
 
   // pay: two options, one tap each
   var opt=function(url,cls,name,line,price,per){
     var ok=okShop(url);
     return '<a class="opt'+cls+'" href="'+(ok?esc(url):"#plans")+'"'+(ok?' target="_blank" rel="noopener"':' aria-disabled="true"')+"><b>"+name+"</b><span>"+line+'</span><span class="pr">'+price+(per?" <small>"+per+"</small>":"")+"</span>"+(ok?'<span class="sr-only"> (נפתח בחלון חדש)</span>':"")+"</a>";
   };
-  h+='<div class="pay"><h3>'+(v[0]==="in"?"להישאר ברשימה":"להיכנס לרשימה")+"</h3>";
-  h+="<p>אני מכין לכם את התיקון לפי הבדיקה הזו. אף אחד לא יכול להבטיח שה-AI ימליץ עליכם.</p>";
-  h+=opt(SHOP.pack,"","חבילת תיקון","קוד, טקסטים ורשימת בדיקה. תשלום אחד.","490 ₪","");
+  h+='<div class="pay"><h3>'+(j.verdict==="in"?"להישאר ברשימה":"להיכנס לרשימה")+"</h3>";
+  h+="<p>אני מתקן לכם את מה שהבדיקה מצאה, לפי הסדר שלמעלה. אף אחד לא יכול להבטיח שה-AI ימליץ עליכם.</p>";
+  h+=opt(SHOP.pack,"","חבילת תיקון","הקוד, הטקסטים ורשימת הבדיקה, לפי הדוח הזה. תשלום אחד.","490 ₪","");
   h+=opt(SHOP.watch," alt","מעקב חודשי","החבילה, ובדיקה חוזרת מתי שרוצים. ביטול בכל רגע.","149 ₪","לחודש");
   h+='<div class="keep"><p>שמרו את הקישור האישי. דרכו פותחים את החבילה אחרי התשלום, והוא לא מופיע בשום מקום אחר.</p>';
   h+='<div class="link-box"><label class="sr-only" for="mylink">הקישור האישי</label><input id="mylink" type="text" readonly value="'+esc(link)+'"><button class="btn" type="button" id="copy">העתיקו</button></div></div>';
-  h+='<p class="stamp-row">נבדק ב-'+esc(new Date(r.checked_at||Date.now()).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"}))+" עם "+esc(r.model||"Gemini")+'. <a href="#plans">מה בדיוק בחבילות</a></p></div>';
+  h+='<p class="stamp-row">נבדק ב-'+esc(new Date(j.checked_at||Date.now()).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"}))+" עם "+esc(j.model||"Gemini")+'. <a href="#plans">מה בדיוק בחבילות</a></p></div>';
 
-  $("done-msg").textContent="התוצאה מוכנה: "+v[1]+". ציון "+(r.score)+" מתוך 100.";
+  var c=j.counts||{};
+  $("done-msg").textContent="התוצאה מוכנה: "+v[1]+". ציון "+j.score+" מתוך 100. "+(c.must||0)+" דברים לתקן קודם, "+(c.should||0)+" כדאי לתקן, "+(c.pass||0)+" עברו.";
   $("check").classList.add("has-result");
   var box=$("result");box.innerHTML=h;box.hidden=false;
   box.classList.remove("fresh");void box.offsetWidth;box.classList.add("fresh");
   box.focus({preventScroll:true});box.scrollIntoView({behavior:"smooth",block:"start"});
   $("copy").addEventListener("click",function(){var i=$("mylink");i.select();var done=function(){$("copy").textContent="הועתק";};
     if(navigator.clipboard)navigator.clipboard.writeText(i.value).then(done,function(){document.execCommand("copy");done();});else{document.execCommand("copy");done();}});
+  wireUnlock();
+}
+function wireUnlock(){
+  var f=$("unlock");if(!f)return;
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var em=$("lead-email").value.trim(),ok=$("lead-ok").checked,err=$("lead-err");
+    err.hidden=true;$("lead-email").setAttribute("aria-invalid","false");
+    if(!/^[^\s@<>"',;]+@[^\s@]+\.[A-Za-z]{2,}$/.test(em)){err.textContent="המייל לא נראה תקין. נסו שוב.";err.hidden=false;$("lead-email").setAttribute("aria-invalid","true");$("lead-email").focus();return;}
+    if(!ok){err.textContent="כדי לפתוח את הדוח, סמנו את ההסכמה לקבל מיילים.";err.hidden=false;$("lead-ok").focus();return;}
+    $("unlock-go").disabled=true;$("unlock-go").textContent="פותח…";
+    fetch(GL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"unlock",id:LAST.id,email:em,consent:true})})
+    .then(function(r){return r.json().catch(function(){return {ok:false};});})
+    .then(function(j){
+      if(!j||!j.ok){err.textContent=j&&j.reason==="rate_limited"?"יותר מדי ניסיונות היום. נסו שוב מחר.":j&&j.field==="email"?"המייל לא נראה תקין. נסו שוב.":"משהו נשבר אצלי. נסו שוב בעוד דקה.";err.hidden=false;$("unlock-go").disabled=false;$("unlock-go").textContent="פתחו לי את הדוח";return;}
+      LAST.checks=j.checks;var rp=$("report");rp.innerHTML=reportHtml(j.checks);
+      rp.classList.remove("fresh");void rp.offsetWidth;rp.classList.add("fresh");
+      $("done-msg").textContent="הדוח המלא פתוח.";
+      var first=rp.querySelector("h3");if(first){first.setAttribute("tabindex","-1");first.focus();}
+    }).catch(function(){err.textContent="אין חיבור לשרת. נסו שוב.";err.hidden=false;$("unlock-go").disabled=false;$("unlock-go").textContent="פתחו לי את הדוח";});
+  });
 }
 })();
 </script>
