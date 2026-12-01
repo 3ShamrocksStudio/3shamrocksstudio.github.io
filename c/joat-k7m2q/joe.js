@@ -57,7 +57,7 @@
   var H={
     roshhashana:{lead:10,fx:'leaves',t:'amber',img:'hol/roshhashana.webp',name:'Rosh Hashana',d:[['2026-09-11','2026-09-13'],['2027-10-01','2027-10-03'],['2028-09-20','2028-09-22'],['2029-09-09','2029-09-11']],
       greet:'Shana tova from Joe. A sweet new year, in a home that works.',say:'Guests for the chag? Get the small jobs done first',jobs:['Shelves and beds','IKEA assembly','Doors and fixtures']},
-    sukkot:{lead:3,fx:'leaves',t:'out',name:'Sukkot',d:[['2026-09-25','2026-10-03'],['2027-10-15','2027-10-23'],['2028-10-04','2028-10-12'],['2029-09-23','2029-10-01']],
+    sukkot:{lead:3,fx:'leaves',t:'out',img:'hol/sukkot.webp',name:'Sukkot',d:[['2026-09-25','2026-10-03'],['2027-10-15','2027-10-23'],['2028-10-04','2028-10-12'],['2029-09-23','2029-10-01']],
       greet:'Chag Sukkot sameach from Joe.',say:'A week of living outside. Get the mirpeset ready',jobs:['Pergolas and mirpeset','Outdoor wood','Screens and covers']},
     hanukkah:{lead:10,fx:'glow',t:'water',img:'hol/hanukkah.webp',name:'Hanukkah',d:[['2026-12-04','2026-12-12'],['2027-12-24','2028-01-01'],['2028-12-12','2028-12-20'],['2029-12-01','2029-12-09']],
       greet:'Chag Hanukkah sameach from Joe.',gift:'Joe\'s Dough makes a good Hanukkah gift.',say:'Eight nights of guests in rain season. Joe can help',jobs:['Shelves and wall fixings','Leaks before the next storm','Doors and windows that stick']},
