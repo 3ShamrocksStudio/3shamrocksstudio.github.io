@@ -55,7 +55,7 @@
      [first day of the chag or its erev, last day]. lead = days of build-up before it.
      Yom Kippur, Yom HaShoah, Yom HaZikaron and Tisha B'Av get no festive treatment: the site shows the season. ---------- */
   var H={
-    roshhashana:{lead:10,fx:'leaves',t:'amber',name:'Rosh Hashana',d:[['2026-09-11','2026-09-13'],['2027-10-01','2027-10-03'],['2028-09-20','2028-09-22'],['2029-09-09','2029-09-11']],
+    roshhashana:{lead:10,fx:'leaves',t:'amber',img:'hol/roshhashana.webp',name:'Rosh Hashana',d:[['2026-09-11','2026-09-13'],['2027-10-01','2027-10-03'],['2028-09-20','2028-09-22'],['2029-09-09','2029-09-11']],
       greet:'Shana tova from Joe. A sweet new year, in a home that works.',say:'Guests for the chag? Get the small jobs done first',jobs:['Shelves and beds','IKEA assembly','Doors and fixtures']},
     sukkot:{lead:3,fx:'leaves',t:'out',name:'Sukkot',d:[['2026-09-25','2026-10-03'],['2027-10-15','2027-10-23'],['2028-10-04','2028-10-12'],['2029-09-23','2029-10-01']],
       greet:'Chag Sukkot sameach from Joe.',say:'A week of living outside. Get the mirpeset ready',jobs:['Pergolas and mirpeset','Outdoor wood','Screens and covers']},
