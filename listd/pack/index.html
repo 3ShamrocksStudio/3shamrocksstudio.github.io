@@ -9,93 +9,97 @@
 <meta name="robots" content="noindex, nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://otkvebgrdiayjnqrytrn.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#8E0F33">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='3' fill='none' stroke='%235B2BD9' stroke-width='3'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-size='17' fill='%235B2BD9'%3EL%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#FFE500">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand-v3/listd/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/brand-v3/listd/app-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Handjet:ELGR,ELSH,wght@1..2,0..16,400..900&family=IBM+Plex+Sans+Hebrew:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-.stamp{display:inline-block;font-family:"Karantina",sans-serif;font-weight:700;font-size:32px;line-height:.9;color:#5B2BD9;border:3px solid currentColor;border-radius:4px;padding:.12em .28em .02em;letter-spacing:.04em;transform:rotate(-4deg)}
-h1{font-family:"Karantina",sans-serif;font-weight:700;font-size:clamp(48px,9vw,72px)!important;line-height:.95!important;letter-spacing:0!important}
+/* Listd brand v3: highlighter yellow, stamp-pad blue, black marker. Handjet = the machine's voice, IBM Plex Sans Hebrew = the human voice. */
 :root{
-  --ink:#16131C; --ink-2:#3C3646; --muted:#6B6478; --paper:#FFFFFF; --wash:#F2F4F7; --line:#D6DCE4;
-  --brand:#8E0F33; --brand-dark:#B3173F; --brand-tint:#FBEAEF;
-  --mark:#D4A743; --mark-tint:#FBF3E1; --miss:#B42318; --miss-tint:#FCECEA;
+  --ink:#121110; --ink-2:#2E2D2A; --muted:#55554F; --paper:#FFFFFF; --wash:#EFEFEA; --line:#D5D5CE;
+  --brand:#121110; --brand-dark:#1F2BE0; --brand-tint:#FFE500;
+  --mark:#FFE500; --mark-tint:#FFF7B0; --miss:#C8102E; --miss-tint:#FCECEA; --stamp:#1F2BE0; --hi:#FFE500;
   --gutter:16px; color-scheme:light;
 }
+.stamp{display:inline-block;font-family:"Handjet",sans-serif;font-variation-settings:"ELSH" 2,"ELGR" 1;font-weight:800;font-size:40px;line-height:1;color:var(--stamp);border:3px solid currentColor;outline:1.5px solid currentColor;outline-offset:-8px;padding:.16em .42em .12em;transform:rotate(-7deg)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.6}
-a{color:var(--brand)}
-:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:4px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Hebrew",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.6}
+a{color:var(--ink);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:var(--stamp)}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
 .wrap{max-width:760px;margin:0 auto;padding:0 var(--gutter)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.top{border-bottom:1px solid var(--line)}
+.top{background:var(--hi)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px;max-width:1080px}
-.mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:20px}
-h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:40px 0 10px;letter-spacing:-.01em}
+.mark{display:block;line-height:0}
+.mark img{height:44px;width:auto;display:block}
+h1{font-family:"Handjet",sans-serif;font-variation-settings:"ELSH" 2,"ELGR" 1;font-weight:800;font-size:clamp(48px,11vw,80px);line-height:.9;margin:36px 0 12px}
+.paid{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.paid .stamp{margin:0 0 14px}
 h2{font-size:24px;margin:0 0 10px;line-height:1.25}
 h3{font-size:18px;margin:18px 0 6px}
 p{margin:0 0 12px}
 .muted{color:var(--muted)}
 .small{font-size:15px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;border:0;background:var(--brand);color:#fff;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
-.btn:hover{background:var(--brand-dark);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:2px;border:0;background:var(--ink);color:var(--hi);font-weight:700;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--stamp);color:#fff}
 .btn[disabled]{background:#9AA3B2;cursor:not-allowed}
-.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand);min-height:40px;padding:0 14px;font-size:15px}
-.btn.ghost:hover{background:var(--brand-tint);color:var(--brand-dark)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);min-height:40px;padding:0 14px;font-size:15px}
+.btn.ghost:hover{background:var(--ink);color:var(--hi)}
 .field{margin:0 0 16px}
 .field label{display:block;font-weight:600;margin-bottom:6px}
 .field .hint{display:block;color:var(--muted);font-size:14px;margin-top:4px}
-input[type=text]{width:100%;min-height:50px;border:1.5px solid #8C96A6;border-radius:8px;padding:10px 14px;font:inherit;color:var(--ink);background:#fff}
-input:focus{border-color:var(--brand);outline:3px solid var(--brand-tint);outline-offset:0}
+input[type=text]{width:100%;min-height:52px;border:2px solid var(--ink);border-radius:2px;padding:10px 14px;font:inherit;color:var(--ink);background:#fff}
+input:focus{outline:3px solid var(--stamp);outline-offset:0}
 .ltr{direction:ltr;text-align:left}
-.card{border:1px solid var(--line);border-radius:14px;padding:20px;margin:20px 0}
-.who{background:var(--wash);border-radius:10px;padding:14px 16px;margin:16px 0}
+.card{background:var(--hi);padding:22px 20px;margin:20px 0}
+.who{background:var(--wash);padding:14px 16px;margin:16px 0}
 .who strong{font-size:19px}
-.notice{border-radius:10px;padding:14px 16px;background:var(--miss-tint);border:1px solid #F1B8B1;font-weight:500;margin:14px 0}
-.notice.info{background:var(--mark-tint);border-color:#F0D27A}
+.notice{padding:14px 16px;background:var(--paper);color:var(--miss);box-shadow:inset 0 0 0 2px var(--miss);border:0;font-weight:500;margin:14px 0}
+.notice.info{background:var(--mark-tint);color:var(--ink);box-shadow:none}
 .loading{display:flex;align-items:center;gap:12px;margin:14px 0}
 .spin{width:20px;height:20px;border-radius:50%;border:3px solid var(--brand-tint);border-top-color:var(--brand);animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
 .sec{border-top:1px solid var(--line);padding:28px 0}
-.sec-n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:15px;margin-left:8px;vertical-align:2px}
-pre{white-space:pre-wrap;word-break:break-word;background:var(--ink);color:#E6EAF2;border-radius:10px;padding:16px;font-size:14px;direction:ltr;text-align:left;max-height:360px;overflow:auto;margin:10px 0}
-.text{white-space:pre-wrap;background:var(--wash);border-radius:10px;padding:16px;margin:10px 0}
+.sec-n{display:none}
+.sec h2{font-family:"Handjet",sans-serif;font-variation-settings:"ELSH" 2,"ELGR" 1;font-weight:800;font-size:36px;line-height:1}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--ink);color:#F2F2EC;border-radius:0;padding:16px;font-size:14px;direction:ltr;text-align:left;max-height:360px;overflow:auto;margin:10px 0}
+.text{white-space:pre-wrap;background:var(--wash);padding:16px;margin:10px 0}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 ol.steps{padding:0 20px 0 0}
 ol.steps li{margin-bottom:8px}
 .faq dt{font-weight:600;margin-top:12px}
 .faq dd{margin:4px 0 0}
-.nap{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;background:var(--wash);border-radius:10px;padding:14px 16px;margin:10px 0}
+.nap{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;background:var(--wash);padding:14px 16px;margin:10px 0}
 .nap dt{color:var(--muted)}
 .nap dd{margin:0;font-weight:600}
 .dirs{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
-.dirs li{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.dirs li{border-bottom:1px solid var(--line);padding:12px 14px}
 .dirs a{font-weight:600}
 .fixes{padding:0 22px 0 0}
 .fixes li{margin-bottom:14px}
 .fixes strong{display:block}
-.score{display:flex;gap:16px;align-items:center;background:var(--ink);color:#fff;border-radius:12px;padding:16px 18px;margin:12px 0}
-.score b{font-size:44px;line-height:1}
+.score{display:flex;gap:16px;align-items:center;background:var(--ink);color:#fff;padding:16px 18px;margin:12px 0}
+.score b{font-family:"Handjet",sans-serif;font-variation-settings:"ELSH" 2,"ELGR" 1;font-size:52px;line-height:1;color:var(--hi)}
 .score ul{margin:0;padding:0 18px 0 0}
-footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 40px;color:var(--muted);font-size:15px}
-footer a{color:var(--ink-2)}
+footer{background:var(--ink);margin-top:48px;padding:28px 0 40px;color:#D9D9D3;font-size:15px}
+footer a{color:#fff}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="mark" href="../" aria-label="Listd, לדף הבדיקה">
-      <span class="stamp" lang="en" dir="ltr">LISTD</span>
-    </a>
+    <a class="mark" href="../" aria-label="Listd, לדף הבדיקה"><img src="/assets/brand-v3/listd/logo-on-yellow.png" alt="Listd" width="76" height="44"></a>
   </div>
 </header>
 
 <main class="wrap" id="main">
-  <h1>חבילת התיקון שלכם</h1>
+  <div class="paid"><h1>חבילת התיקון שלכם</h1><span class="stamp" id="paid" hidden>שולם</span></div>
   <p class="muted">מזינים את מפתח הרישיון מהקבלה של Gumroad, והחבילה נפתחת כאן.</p>
 
   <div id="who" class="who" hidden></div>
@@ -130,7 +134,7 @@ footer a{color:var(--ink-2)}
 </main>
 
 <footer>
-  <div class="wrap">נבנה על ידי <a href="https://3shamrocks.com/">3Shamrocks Studio</a> · <a href="../#privacy">פרטיות</a> · <a href="../#a11y">נגישות</a></div>
+  <div class="wrap">© 2026 3Shamrocks Studio (Dave Markovich). כל הזכויות שמורות. | <a href="https://3shamrocks.com/">3Shamrocks Studio</a> | <a href="../#privacy">פרטיות</a> | <a href="../#a11y">נגישות</a></div>
 </footer>
 
 <script>
@@ -146,15 +150,15 @@ var MSG={
   license_used:"המפתח הזה כבר משויך לבדיקה אחרת. פתחו את הקישור האישי של אותה בדיקה.",
   license_revoked:"הרכישה הזו בוטלה או הוחזרה, ולכן המפתח לא פעיל.",
   license_ended:"המנוי הסתיים, ולכן המפתח לא פעיל.",
-  license_check_failed:"לא הצלחנו לבדוק את המפתח מול Gumroad. נסו שוב בעוד דקה.",
+  license_check_failed:"לא הצלחתי לבדוק את המפתח מול Gumroad. נסו שוב בעוד דקה.",
   shop_not_ready:"התשלום עוד לא נפתח.",
   not_ready:"המערכת נפתחת בקרוב. נסו שוב בעוד כמה ימים.",
   ai_unavailable:"ה-AI לא ענה הפעם. נסו שוב בעוד דקה.",
   rate_limited:"הגעתם למגבלה היומית. נסו שוב מחר.",
   busy:"היום כבר רצו הרבה בדיקות. נסו שוב מחר.",
-  not_found:"לא מצאנו את הבדיקה. אולי עברו 90 יום מהשימוש האחרון והיא נמחקה. הריצו בדיקה חדשה.",
+  not_found:"לא מצאתי את הבדיקה. אולי עברו 90 יום מהשימוש האחרון והיא נמחקה. הריצו בדיקה חדשה.",
   invalid:"משהו בפרטים לא תקין. בדקו את המפתח ואת הקישור.",
-  server_error:"משהו נשבר אצלנו. נסו שוב בעוד דקה.",
+  server_error:"משהו נשבר אצלי. נסו שוב בעוד דקה.",
   network:"אין חיבור לשרת. בדקו את האינטרנט ונסו שוב."
 };
 function post(fn,body){
@@ -238,7 +242,7 @@ function render(j,key){
   var n=p.nap||{};
   h+='<div class="sec"><h2><span class="sec-n">3</span>שם, כתובת וטלפון: אותו דבר בכל מקום</h2>';
   h+="<p>מודלי AI לומדים מהרבה מקורות. כשהפרטים זהים בכולם, קל להם לזהות אתכם נכון. אלה הפרטים מהבדיקה שלכם:</p>";
-  h+='<dl class="nap"><dt>שם</dt><dd>'+esc(n.name)+"</dd><dt>עיר</dt><dd>"+esc(n.city)+"</dd><dt>כתובת</dt><dd>"+esc(n.address||"לא מצאנו באתר")+"</dd><dt>טלפון</dt><dd dir=\"ltr\" style=\"text-align:right\">"+esc(n.phone||"לא מצאנו באתר")+"</dd>"+(n.website?'<dt>אתר</dt><dd dir="ltr" style="text-align:right">'+esc(n.website)+"</dd>":"")+"</dl>";
+  h+='<dl class="nap"><dt>שם</dt><dd>'+esc(n.name)+"</dd><dt>עיר</dt><dd>"+esc(n.city)+"</dd><dt>כתובת</dt><dd>"+esc(n.address||"לא מצאתי באתר")+"</dd><dt>טלפון</dt><dd dir=\"ltr\" style=\"text-align:right\">"+esc(n.phone||"לא מצאנו באתר")+"</dd>"+(n.website?'<dt>אתר</dt><dd dir="ltr" style="text-align:right">'+esc(n.website)+"</dd>":"")+"</dl>";
   h+="<p>עברו על כל מקום ובדקו שהפרטים זהים לגמרי:</p><ul class=\"dirs\">";
   (n.directories||[]).forEach(function(d){h+='<li><a href="'+esc(d.url)+'" target="_blank" rel="noopener">'+esc(d.name)+'<span class="sr-only"> (נפתח בחלון חדש)</span></a><div class="small muted">'+esc(d.why)+"</div></li>";});
   h+="</ul></div>";
@@ -248,7 +252,7 @@ function render(j,key){
   h+="</ol></div>";
 
   var box=$("pack");box.innerHTML=h;box.hidden=false;$("key-form").hidden=true;
-  $("done-msg").textContent="החבילה פתוחה.";
+  $("done-msg").textContent="החבילה פתוחה.";$("paid").hidden=false;
   box.focus();
   var rr=$("rerun");if(rr)rr.addEventListener("click",function(){rerun(key);});
 }

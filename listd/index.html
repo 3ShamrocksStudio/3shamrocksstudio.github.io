@@ -4,435 +4,432 @@
 <meta charset="utf-8">
 <meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Listd · לקוח שואל את ה-AI. אתם ברשימה?</title>
-<meta name="description" content="כשלקוח מבקש מ-ChatGPT או מ-Gemini המלצה, ה-AI עומד בכניסה עם רשימה קצרה. בדיקה חינם: האם העסק שלכם ברשימה, מה ה-AI יודע עליכם, ואיפה הוא טועה.">
+<title>Listd | בדקו אם ה-AI ממליץ עליכם</title>
+<meta name="description" content="לקוחות שואלים את ChatGPT ואת Gemini את מי להזמין. בדיקה חינם: האם ה-AI ממליץ על העסק שלכם, מה הוא יודע עליכם, ואיפה הוא טועה.">
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://otkvebgrdiayjnqrytrn.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#8E0F33">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='3' fill='none' stroke='%235B2BD9' stroke-width='3'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-size='17' fill='%235B2BD9'%3EL%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#FFE500">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Listd | בדקו אם ה-AI ממליץ עליכם">
+<meta property="og:description" content="בדיקה חינם: האם ה-AI ממליץ על העסק שלכם, מה הוא יודע עליכם, ואיפה הוא טועה.">
+<meta property="og:image" content="https://3shamrocks.com/assets/brand-v3/listd/share-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://3shamrocks.com/listd/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand-v3/listd/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/brand-v3/listd/app-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=Amatic+SC:wght@700&family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Handjet:ELGR,ELSH,wght@1..2,0..16,400..900&family=IBM+Plex+Sans+Hebrew:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* Listd brand world: the AI is the doorman, the answer is the guest list.
-   velvet = the rope, brass = the posts, uv = the door stamp ink, ink = marker on the clipboard. */
+/* Listd brand world v3: the doorman's desk.
+   The AI's answer is a printed list. Highlighter yellow = you're on it. Blue stamp = the verdict. Black marker = crossed out.
+   Handjet (dot-matrix) is the machine's voice: lists, stamps, numbers. IBM Plex Sans Hebrew is the human voice. */
 :root{
-  --ink:#16131C; --ink-2:#3C3646; --muted:#6B6478; --paper:#FFFFFF; --rule:#DCE3EE; --line:#E6E2EC;
-  --velvet:#8E0F33; --velvet-2:#B3173F; --velvet-tint:#FBEAEF;
-  --brass:#A77A22; --brass-2:#D4A743; --brass-tint:#FBF3E1;
-  --uv:#5B2BD9; --uv-tint:#EFE9FD;
+  --hi:#FFE500; --ink:#121110; --paper:#FFFFFF; --grey:#EFEFEA; --stamp:#1F2BE0; --out:#C8102E;
+  --muted:#55554F; --line:#D5D5CE;
+  --dot:"ELSH" 2,"ELGR" 1;
   --gutter:16px; color-scheme:light;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.6}
-a{color:var(--velvet)}
-a:hover{color:var(--velvet-2)}
-:focus-visible{outline:3px solid var(--uv);outline-offset:2px;border-radius:3px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 var(--gutter)}
-.narrow{max-width:700px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Hebrew",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.6;overflow-x:hidden}
+a{color:var(--ink);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--stamp);color:var(--stamp)}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 var(--gutter)}
+.narrow{max-width:720px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;top:-60px;right:16px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:4px;z-index:10}
+.skip{position:absolute;top:-60px;right:16px;background:var(--ink);color:var(--hi);padding:8px 14px;z-index:10}
 .skip:focus{top:12px}
 [hidden]{display:none!important}
-
-/* stamp: the logo and every verdict use the same rubber-stamp construction */
-.stamp{display:inline-block;font-family:"Karantina",sans-serif;font-weight:700;line-height:.9;color:var(--uv);border:3px solid currentColor;border-radius:4px;padding:.12em .28em .02em;letter-spacing:.04em;transform:rotate(-4deg);filter:url(#ink)}
-
-/* header */
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:12px}
-.mark{text-decoration:none;font-size:34px}
-.mark .stamp{font-size:34px}
-.top .door{font-size:15px;color:var(--muted);display:flex;gap:8px;align-items:center}
-.top .door i{width:9px;height:9px;border-radius:50%;background:var(--velvet);display:inline-block}
-
-/* hero */
-.hero{position:relative;padding:28px 0 0;overflow:hidden}
-.hero .wrap>div:first-child{padding-bottom:8px}
-.hero .wrap{display:grid;gap:36px;align-items:end}
-@media(min-width:900px){.hero .wrap{grid-template-columns:1.05fr .95fr}}
-.kicker{font-size:20px;font-weight:700;color:var(--ink-2);margin:0 0 4px}
-h1{font-family:"Karantina",sans-serif;font-weight:700;font-size:clamp(84px,17vw,168px);line-height:.82;margin:0 0 22px;color:var(--ink);letter-spacing:-.005em}
-h1 .q{color:var(--velvet)}
-.lede{font-size:20px;color:var(--ink-2);margin:0 0 26px;max-width:30em}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;border:0;background:var(--velvet);color:#fff;font:inherit;font-weight:800;font-size:18px;text-decoration:none;cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
-.btn:hover{background:var(--velvet-2);color:#fff}
-.btn[disabled],.btn[aria-disabled="true"]{background:#B9B3C2;box-shadow:none;cursor:not-allowed}
-.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);box-shadow:none}
-.btn.ghost:hover{background:var(--ink);color:#fff}
-.quick{display:flex;gap:8px;flex-wrap:wrap;max-width:560px;margin:0 0 4px}
-.quick input{flex:1 1 260px;min-height:58px;border:2px solid var(--ink);border-radius:999px;padding:0 22px;font:inherit;font-size:19px;color:var(--ink);background:#fff;text-align:left}
-.quick input:focus{outline:3px solid rgba(212,167,67,.55);outline-offset:1px}
-.quick .btn{min-height:58px;padding:0 30px;font-size:19px}
-.under{display:block;margin-top:12px;color:var(--muted);font-size:16px}
-
-/* clipboard */
-.board{position:relative;margin:0 auto 40px;max-width:430px;width:100%;background:#7B5A3A;border-radius:14px;padding:30px 16px 16px;box-shadow:0 18px 30px -18px rgba(40,20,30,.55)}
-.board .clip{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:130px;height:42px;border-radius:8px 8px 14px 14px;background:linear-gradient(#E6E8EC,#A9AFB9);box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
-.board .clip:after{content:"";position:absolute;left:50%;top:9px;transform:translateX(-50%);width:44px;height:12px;border-radius:6px;background:#7E8592}
-.sheet{position:relative;background:#fff;border-radius:3px;padding:20px 22px 22px;background-image:repeating-linear-gradient(#fff 0 39px,var(--rule) 39px 40px);background-position:0 54px}
-.sheet .head{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:13px;letter-spacing:.06em;color:var(--muted);border-bottom:2px solid var(--velvet);padding-bottom:6px;margin-bottom:6px}
-.sheet .asked{font-family:"Amatic SC",cursive;font-size:27px;line-height:40px;color:var(--ink-2);margin:0}
-.hand{list-style:none;margin:0;padding:0;font-family:"Amatic SC",cursive;font-size:30px;line-height:40px;color:#1F2A6B}
-.hand li{display:flex;gap:10px;align-items:center;min-height:40px}
-.hand li .n{font-family:"Assistant",sans-serif;font-size:14px;font-weight:800;color:var(--muted);width:16px}
-.hand li .blur{display:inline-block;height:12px;border-radius:6px;background:#C8CDE0;opacity:.8}
-.hand li.you{color:var(--velvet)}
-.hand li.you .blank{flex:1;border-bottom:2px dashed var(--velvet);height:26px}
-.board .verdict{position:absolute;left:10px;bottom:52px;font-size:46px;color:var(--uv);transform:rotate(-12deg)}
-@media(prefers-reduced-motion:no-preference){.board .verdict{animation:thump .5s cubic-bezier(.2,1.6,.4,1) .9s both}}
-@keyframes thump{from{opacity:0;transform:rotate(-12deg) scale(1.9)}to{opacity:1;transform:rotate(-12deg) scale(1)}}
-
-/* velvet rope across the bottom of the hero */
-.rope{display:block;width:100%;height:90px;margin-top:-10px;position:relative}
-
-/* sections */
-section{padding:56px 0}
-section+section{border-top:1px solid var(--line)}
-h2{font-family:"Karantina",sans-serif;font-weight:700;font-size:clamp(48px,8vw,72px);line-height:.92;margin:0 0 16px;letter-spacing:.005em}
-h3{font-size:21px;margin:0 0 6px;font-weight:800}
+.dot{font-family:"Handjet","IBM Plex Sans Hebrew",sans-serif;font-variation-settings:var(--dot)}
 p{margin:0 0 14px}
 .muted{color:var(--muted)}
 .small{font-size:16px}
 
-.rules{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
-@media(min-width:760px){.rules{grid-template-columns:repeat(3,1fr)}}
-.rules li{border-top:6px solid var(--brass);padding-top:14px}
-.rules li b{display:block;font-family:"Karantina",sans-serif;font-size:38px;line-height:1;font-weight:700;margin-bottom:4px}
+/* signature: the highlighter swipe behind a line on the list */
+.hl{position:relative;z-index:0;padding:0 .18em;white-space:nowrap}
+.hl::before{content:"";position:absolute;z-index:-1;inset:.12em -.05em .02em;background:var(--hi);transform:skewX(-12deg) rotate(-1.2deg)}
+/* the stamp: the verdict, always in stamp-pad blue (red only for "out") */
+.stamp{display:inline-block;font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:800;line-height:1;color:var(--stamp);border:3px solid currentColor;outline:1.5px solid currentColor;outline-offset:-8px;padding:.16em .42em .12em;transform:rotate(-7deg);white-space:nowrap;background:transparent}
+.stamp.out{color:var(--out)}
+.stamp.edge{color:var(--ink)}
+.stamp.none{color:var(--muted);border-style:dashed;outline:0}
 
-/* example: a torn page from the doorman's clipboard */
-.case{border:2px solid var(--ink);border-radius:6px;overflow:hidden}
-.case-head{background:var(--ink);color:#fff;padding:18px 20px;display:flex;gap:16px;align-items:center}
-.case-head p{margin:0;font-size:19px;font-weight:600}
-.case-head .stamp{color:#C9B5FF;font-size:30px;flex:none}
-.case-body{padding:20px}
-.diff{display:grid;gap:8px;margin:0 0 14px}
-@media(min-width:640px){.diff{grid-template-columns:120px 1fr 1fr;align-items:stretch}}
-.diff .f{font-weight:800;padding-top:10px}
-.claim,.truth{border-radius:4px;padding:10px 12px;font-size:17px}
-.claim{background:var(--velvet-tint);border-right:4px solid var(--velvet)}
-.truth{background:var(--uv-tint);border-right:4px solid var(--uv)}
-.claim b,.truth b{display:block;font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+/* buttons: black marker blocks */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border:0;border-radius:2px;background:var(--ink);color:var(--hi);font:inherit;font-weight:700;font-size:19px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--stamp);color:#fff}
+.btn[disabled],.btn[aria-disabled="true"]{background:#8D8D86;color:#fff;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--hi)}
 
-/* form: the door */
-#check{background:var(--ink);color:#fff}
-#check h2{color:#fff}
-#check .muted{color:#BDB6C9}
-#check a{color:#E7B9C7}
-form{display:grid;gap:18px;margin-top:22px}
-.field label{display:block;font-weight:800;margin-bottom:6px}
-.field .hint{display:block;color:#BDB6C9;font-size:15px;margin-top:5px}
-input[type=text],input[type=url]{width:100%;min-height:54px;border:2px solid #4A4356;border-radius:6px;padding:10px 14px;font:inherit;color:var(--ink);background:#fff}
-input:focus{border-color:var(--brass-2);outline:3px solid rgba(212,167,67,.45);outline-offset:0}
-input[aria-invalid="true"]{border-color:#FF6B8A}
-.err{color:#FF9AB0;font-size:16px;font-weight:700;margin-top:6px}
-.two{display:grid;gap:18px}
-@media(min-width:640px){.two{grid-template-columns:1fr 1fr}}
-.notice{border-radius:6px;padding:14px 16px;background:var(--brass-tint);color:var(--ink);font-weight:700}
-.notice.bad{background:var(--velvet-tint);color:var(--velvet)}
-#check .btn{background:var(--brass-2);color:var(--ink)}
-#check .btn:hover{background:#E6BC5C}
-#check .btn[disabled]{background:#5C566A;color:#BDB6C9}
+/* header */
+.top{background:var(--hi)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{display:block;line-height:0}
+.logo img{height:44px;width:auto;display:block}
+.top nav a{font-size:16px;font-weight:500}
 
-/* loading */
-.loading{display:flex;align-items:center;gap:14px;padding:18px;border:2px dashed #4A4356;border-radius:6px;margin-top:20px}
-.spin{width:24px;height:24px;border-radius:50%;border:3px solid #4A4356;border-top-color:var(--brass-2);animation:sp 1s linear infinite;flex:none}
-@keyframes sp{to{transform:rotate(360deg)}}
+/* the door: first screen */
+.door{background:var(--hi);padding:6px 0 40px;outline:0}
+.door-grid{display:grid;gap:34px;align-items:start}
+@media(min-width:960px){.door-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;padding-top:24px}}
+.door.has-result .door-grid{grid-template-columns:minmax(0,1fr)}
+.door.has-result .sample{display:none}
+h1{font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:800;font-size:clamp(50px,13.5vw,104px);line-height:.86;margin:4px 0 12px;letter-spacing:.005em}
+.lede{font-size:18px;max-width:30em;margin:0 0 18px}
+@media(min-width:960px){.lede{font-size:20px}}
+
+/* the slip: the AI's list, with your line left blank */
+.slip{background:var(--paper);padding:18px 16px 18px;max-width:600px;position:relative}
+@media(min-width:600px){.slip{padding:24px 26px}}
+.slip-q{font-size:15px;font-weight:500;color:var(--muted);margin:0 0 4px}
+.ask{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:700;font-size:30px;line-height:1.25}
+.blank{display:inline-flex;flex:1 1 7em;min-width:6em}
+.blank.city{flex:1 1 5em;min-width:4.5em;align-items:baseline;gap:4px}
+.blank .qm{flex:none}
+.blank input,.line input{width:100%;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:transparent;font:inherit;color:var(--stamp);padding:0 2px 2px;min-height:44px}
+.blank input::placeholder,.line input::placeholder{color:#8D8D86;opacity:1}
+.blank input:focus,.line input:focus{outline:0;background:var(--hi)}
+.ask-hint{display:block;font-size:14px;color:var(--muted);margin:6px 0 0}
+.names{list-style:none;margin:12px 0 4px;padding:0;font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:600;font-size:24px;line-height:1}
+.names li{display:flex;align-items:center;gap:10px;height:30px;border-bottom:1px solid var(--line)}
+.names li b{width:18px;font-weight:700}
+.names li i{display:block;height:10px;background:var(--grey)}
+.line{display:flex;align-items:baseline;gap:10px;font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:700;font-size:28px;line-height:1.2;margin-top:4px}
+.line>b{width:18px;flex:none}
+.line label{flex:none;font-size:15px;font-family:"IBM Plex Sans Hebrew",sans-serif;font-weight:700;width:5.2em}
+.line input{flex:1;min-width:0}
+.line.site{font-size:20px}
+.line.site input{direction:ltr;text-align:left;font-family:"IBM Plex Sans Hebrew",sans-serif;font-size:17px}
+.err{color:var(--out);font-size:15px;font-weight:700;margin:4px 0 0;font-family:"IBM Plex Sans Hebrew",sans-serif}
+input[aria-invalid="true"]{border-bottom-color:var(--out)!important}
+.go-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:18px}
+.go-row .btn{flex:1 1 auto}
+@media(min-width:600px){.go-row .btn{flex:0 0 auto}}
+.fine{font-size:14px;color:var(--muted);margin:10px 0 0}
+.notice{padding:12px 14px;background:var(--grey);font-weight:700;margin:12px 0 0;max-width:600px}
+.notice.bad{background:var(--paper);color:var(--out);box-shadow:inset 0 0 0 2px var(--out)}
+
+/* printing: a dot-matrix line that fills in */
+.loading{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--paper);margin-top:12px;max-width:600px;font-weight:500}
+.spin{flex:none;width:44px;height:14px;background:radial-gradient(circle,var(--ink) 3px,transparent 3.5px) 0 50%/11px 14px repeat-x;animation:print 1.2s steps(4) infinite}
+@keyframes print{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
 
-/* results: a clipboard sheet handed back at the door */
-.result{margin-top:28px;background:#fff;color:var(--ink);border-radius:6px;padding:22px;outline-offset:4px}
-.result a{color:var(--velvet)}
-.result .muted{color:var(--muted)}
-.score{display:grid;gap:18px;padding-bottom:20px;border-bottom:2px solid var(--ink)}
-@media(min-width:700px){.score{grid-template-columns:210px 1fr;align-items:center}}
-.num{font-family:"Karantina",sans-serif;font-weight:700;font-size:110px;line-height:.8;font-variant-numeric:tabular-nums}
-.num small{font-size:34px;color:var(--muted)}
-.meter{height:10px;border-radius:5px;background:var(--line);margin-top:12px;overflow:hidden}
-.meter i{display:block;height:100%;background:var(--velvet)}
-.band{font-family:"Karantina",sans-serif;font-size:44px;line-height:1;font-weight:700;margin:0 0 10px;color:var(--uv)}
-.reasons{margin:0;padding:0 20px 0 0}
-.reasons li{margin-bottom:6px}
-.test{padding:22px 0;border-bottom:1px solid var(--line)}
-.test:last-of-type{border-bottom:0}
-.test h3{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.chip{font-size:15px;font-weight:800;border:2px solid currentColor;border-radius:4px;padding:0 10px;color:var(--ink-2);transform:rotate(-2deg)}
-.chip.good{color:var(--uv)}
-.chip.bad{color:var(--velvet)}
-.names-label{font-size:15px;color:var(--muted);margin:14px 0 6px;font-weight:800}
-.rows{list-style:none;margin:0;padding:4px 18px 8px;counter-reset:r;background-image:repeating-linear-gradient(#fff 0 39px,var(--rule) 39px 40px);border:1px solid var(--line);border-radius:3px}
-.rows li{display:flex;align-items:center;gap:12px;min-height:40px;font-family:"Amatic SC",cursive;font-size:28px;color:#1F2A6B}
-.rows li::before{counter-increment:r;content:counter(r);font-family:"Assistant",sans-serif;font-size:14px;font-weight:800;color:var(--muted);width:16px;flex:none}
-.rows li.you{color:var(--uv)}
-.rows li.out{color:var(--velvet);text-decoration:line-through;text-decoration-thickness:3px}
-.rows li.out::before{content:"\00D7";color:var(--velvet)}
-.rows .you-tag{margin-inline-start:auto;font-family:"Karantina",sans-serif;font-size:24px;font-weight:700;color:var(--uv);border:2px solid currentColor;border-radius:3px;padding:0 8px;transform:rotate(-5deg)}
-details{margin-top:12px}
-summary{cursor:pointer;color:var(--velvet);font-weight:800;min-height:32px}
-.raw{white-space:pre-wrap;background:#F6F5F8;border-radius:4px;padding:14px;font-size:16px;margin-top:8px;max-height:420px;overflow:auto}
-.link-box{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
-.link-box input{flex:1 1 260px;font-size:15px;direction:ltr;text-align:left;min-height:46px;border-color:var(--line)}
-.link-box .btn{min-height:46px;font-size:16px;padding:0 18px}
+/* sample (desktop: beside the form; phone: under it) */
+.sample{position:relative;max-width:520px;width:100%;justify-self:center}
+.sample .tag{position:absolute;top:-12px;right:16px;background:var(--ink);color:var(--hi);font-size:14px;font-weight:700;padding:2px 10px;z-index:2}
+.sheet{background:var(--paper);padding:22px 18px 20px;position:relative}
+@media(min-width:600px){.sheet{padding:26px 26px 24px}}
+.sheet .asked{font-size:15px;color:var(--muted);margin:0 0 8px;font-weight:500}
+.sheet .asked q{display:block;color:var(--ink);font-weight:700;font-size:18px;quotes:"\"" "\""}
+.list{list-style:none;margin:0;padding:0;counter-reset:r;font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:700;font-size:28px;line-height:1.15}
+.list li{display:flex;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid var(--line);padding:4px 0}
+.list li::before{counter-increment:r;content:counter(r) ".";width:22px;flex:none;color:var(--muted)}
+.list li .nm{overflow-wrap:anywhere}
+.list li.you .nm{position:relative;z-index:0;padding:0 .15em}
+.list li.you .nm::before{content:"";position:absolute;z-index:-1;inset:.08em -.06em 0;background:var(--hi);transform:skewX(-12deg) rotate(-1deg)}
+.list li.you em{margin-inline-start:auto;font-style:normal;font-family:"IBM Plex Sans Hebrew",sans-serif;font-size:14px;font-weight:700;color:var(--stamp)}
+.list li.out::before{content:"\00D7";color:var(--out)}
+.list li.out .nm{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--ink);color:var(--muted)}
+.list li.out em{margin-inline-start:auto;font-style:normal;font-family:"IBM Plex Sans Hebrew",sans-serif;font-size:14px;font-weight:700;color:var(--out)}
+.sheet .stamp.big{position:absolute;top:14px;left:12px;font-size:40px;mix-blend-mode:multiply}
+@media(min-width:600px){.sheet .stamp.big{font-size:50px;left:20px;top:18px}}
+.sheet .asked{padding-left:150px}
+@media(max-width:420px){.sheet .asked{padding-left:0;padding-top:58px}}
+.sample .panel,.result .panel{background:var(--paper);padding:4px 18px 10px;margin-top:3px}
+@media(min-width:600px){.sample .panel,.result .panel{padding:6px 26px 14px}}
+.sm-row{display:grid;grid-template-columns:5.4em 1fr;gap:12px;align-items:baseline;padding:10px 0}
+.unver{font-size:14px;color:var(--muted);margin:8px 0 0}
 
-/* pricing: wristbands */
-.bands{display:grid;gap:22px;margin-top:28px}
-.band-card{position:relative;border-radius:10px;padding:26px 26px 24px 40px;display:flex;flex-direction:column;color:#fff;overflow:hidden}
-.band-card:before{content:"";position:absolute;left:14px;top:18px;bottom:18px;width:10px;background-image:radial-gradient(circle,rgba(255,255,255,.55) 3px,transparent 3.5px);background-size:10px 22px}
-.band-card.pack{background:var(--velvet)}
-.band-card.watch{background:linear-gradient(115deg,#E2B957,#F3D990 45%,#D9AE4C);color:var(--ink)}
-.band-card.watch:before{background-image:radial-gradient(circle,rgba(22,19,28,.35) 3px,transparent 3.5px)}
-.band-card.watch .btn[aria-disabled="true"]{background:rgba(22,19,28,.18);color:var(--ink)}
-.band-card h3{font-family:"Karantina",sans-serif;font-size:46px;line-height:.95;font-weight:700;margin:0}
-.price{font-family:"Karantina",sans-serif;font-size:68px;line-height:1;font-weight:700;margin:8px 0 0;font-variant-numeric:tabular-nums}
-.price .cur{font-family:"Assistant",sans-serif;font-size:40px;font-weight:800}
-.price small{font-family:"Assistant",sans-serif;font-size:17px;font-weight:700;opacity:.85}
-.band-card ul{padding:0 20px 0 0;margin:14px 0 18px;flex:1}
-.band-card li{margin-bottom:8px}
-.band-card .small{opacity:.9}
-.band-card .btn{background:#fff;color:var(--ink);align-self:flex-start}
-.band-card .btn:hover{background:var(--ink);color:#fff}
-.band-card .btn[aria-disabled="true"]{background:rgba(255,255,255,.35);color:#fff}
-@media(min-width:860px){.bands{grid-template-columns:1fr 1fr}}
+/* three checks: one short line each, tap for more */
+.checks3{margin:0;padding:0;list-style:none}
+.checks3>li{border-bottom:2px solid var(--ink)}
+.checks3>li:last-child{border-bottom:0}
+.checks3 details>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:5.4em 1fr auto;gap:2px 12px;align-items:baseline;padding:12px 0;min-height:56px}
+.checks3 summary::-webkit-details-marker{display:none}
+.checks3 .t{font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:800;font-size:26px;line-height:1}
+.checks3 .s{font-weight:700;font-size:18px;line-height:1.35}
+.checks3 .s small{display:block;font-weight:400;font-size:15px;color:var(--muted)}
+.checks3 .more{font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.checks3 details[open] .more{text-decoration:none}
+.checks3 .body{padding:0 0 16px}
+.checks3 .body p{font-size:16px}
+.raw{white-space:pre-wrap;background:var(--grey);padding:12px 14px;font-size:15px;max-height:340px;overflow:auto;margin:6px 0 0}
+.diff{display:grid;grid-template-columns:5.4em 1fr;gap:2px 12px;font-size:16px;padding:8px 0;border-top:1px dashed var(--line)}
+.diff .f{font-weight:700;grid-row:span 2}
+.diff .said s{text-decoration-thickness:2px}
+.diff .true span{background:var(--hi);padding:0 .2em}
 
-.notes ul{padding:0 20px 0 0}
-.notes li{margin-bottom:10px}
+/* the result: lives in the door, under the form */
+.result{max-width:900px;margin-top:22px;outline:0}
+.result .sheet{margin-bottom:0}
+.score-line{font-size:15px;color:var(--muted);margin:10px 0 0}
+.pay{background:var(--ink);color:#fff;padding:20px 18px 22px;margin-top:3px}
+@media(min-width:600px){.pay{padding:24px 26px}}
+.pay h3{font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:800;font-size:34px;line-height:1;margin:0 0 6px;color:var(--hi)}
+.pay>p{font-size:16px;color:#D9D9D3;margin:0 0 12px}
+.pay a.opt{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--hi);padding:14px 16px;margin-top:10px;min-height:64px}
+.pay a.opt.alt{background:var(--paper)}
+.pay a.opt b{font-size:19px}
+.pay a.opt span{font-size:15px;grid-column:1}
+.pay a.opt .pr{grid-column:2;grid-row:1/span 2;font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:800;font-size:38px;line-height:1;white-space:nowrap}
+.pay a.opt .pr small{font-family:"IBM Plex Sans Hebrew",sans-serif;font-size:14px;font-weight:500}
+.pay a.opt:hover{outline:3px solid var(--stamp);outline-offset:0}
+.pay a.opt[aria-disabled="true"]{opacity:.6}
+.keep{margin-top:16px;padding-top:14px;border-top:1px solid #3A3936}
+.keep p{font-size:15px;color:#D9D9D3;margin:0 0 8px}
+.link-box{display:flex;gap:8px;flex-wrap:wrap}
+.link-box input{flex:1 1 220px;min-width:0;font:inherit;font-size:15px;direction:ltr;text-align:left;min-height:46px;border:0;border-radius:2px;padding:0 12px;background:#fff;color:var(--ink)}
+.link-box .btn{min-height:46px;font-size:16px;padding:0 18px;background:var(--hi);color:var(--ink)}
+.link-box .btn:hover{background:#fff}
+.pay a:not(.opt){color:#fff}
+.stamp-row{font-size:15px;color:#D9D9D3;margin:14px 0 0}
 
-/* site door check: the doorman's 5-line clipboard, one stamp per line */
-#site{background:var(--brass-tint)}
-#site form{grid-template-columns:1fr;gap:10px}
-#site .row{display:flex;gap:10px;flex-wrap:wrap}
-#site .row input{flex:1 1 260px;border-color:#CDBB8E}
-#site .row .btn{flex:0 0 auto}
-#site .loading{border-color:#CDBB8E}
-#site .spin{border-color:#E6D7B0;border-top-color:var(--velvet)}
-.door-res{margin-top:30px}
-.door-top{display:grid;gap:26px;align-items:start}
+/* sections */
+section.band{padding:56px 0}
+h2{font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:800;font-size:clamp(42px,9vw,68px);line-height:.92;margin:0 0 16px}
+h3{font-size:20px;margin:0 0 6px;font-weight:700}
+
+/* my story: what ChatGPT said vs what my site says */
+.story{background:var(--paper)}
+.story .proof{margin-top:22px;border-top:3px solid var(--ink)}
+.story .row{display:grid;grid-template-columns:1fr;gap:4px;padding:14px 0;border-bottom:1px solid var(--line)}
+@media(min-width:640px){.story .row{grid-template-columns:8em 1fr 1fr;gap:16px;align-items:baseline}}
+.story .row .f{font-weight:700}
+.story .row .said{font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:700;font-size:28px;line-height:1.1}
+.story .row .said s{text-decoration-thickness:3px}
+.story .row .said small,.story .row .true small{display:block;font-family:"IBM Plex Sans Hebrew",sans-serif;font-size:13px;font-weight:700;color:var(--muted);text-decoration:none}
+.story .row .true{font-size:18px;font-weight:700}
+.story .row .true span{background:var(--hi);padding:0 .2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* the site check */
+#site{background:var(--grey)}
+#site form{display:grid;gap:10px;margin-top:20px}
+#site label{font-weight:700}
+#site .row{display:flex;gap:8px;flex-wrap:wrap}
+#site .row input{flex:1 1 240px;min-width:0;min-height:56px;border:2px solid var(--ink);border-radius:2px;padding:0 14px;font:inherit;background:#fff;direction:ltr;text-align:left}
+#site .row input:focus{outline:3px solid var(--stamp);outline-offset:0}
+#site .loading{background:#fff}
+.door-res{margin-top:30px;outline:0}
+.door-top{display:grid;gap:22px;align-items:start}
 @media(min-width:860px){.door-top{grid-template-columns:minmax(0,1fr) 240px}}
-.door-top .board{margin:16px 0 0;max-width:none}
+.door-top .board{background:#fff}
+.door-top .sheet{padding:18px 18px 8px}
+.door-top .sheet .head{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px;border-bottom:3px solid var(--ink);padding-bottom:8px}
+.door-top .sheet .head bdi{color:var(--muted);overflow-wrap:anywhere}
 .checks{list-style:none;margin:0;padding:0}
-.checks li{border-bottom:1px solid var(--rule)}
+.checks li{border-bottom:1px solid var(--line)}
 .checks li:last-child{border-bottom:0}
-.checks a{display:flex;align-items:center;gap:12px;min-height:74px;text-decoration:none;color:#1F2A6B;padding:6px 0}
-.checks a:hover .what{text-decoration:underline;text-decoration-thickness:2px}
-.checks .what{font-family:"Amatic SC",cursive;font-size:31px;line-height:1;flex:1}
-.checks .what small{display:block;font-family:"Assistant",sans-serif;font-size:14px;font-weight:700;color:var(--muted);margin-top:4px}
-.checks .stamp{font-size:36px;flex:none;min-width:84px;text-align:center}
-.checks .stamp small{font-size:.5em}
+.checks a{display:flex;align-items:center;gap:12px;min-height:76px;text-decoration:none;color:var(--ink);padding:6px 0}
+.checks a:hover .what{color:var(--stamp)}
+.checks .what{font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:700;font-size:28px;line-height:1;flex:1}
+.checks .what small{display:block;font-family:"IBM Plex Sans Hebrew",sans-serif;font-size:14px;font-weight:500;color:var(--muted);margin-top:4px}
+.checks .stamp{font-size:30px;flex:none;min-width:86px;text-align:center;outline-offset:-6px}
+.checks .stamp small{font-size:.55em}
 .checks .stamp .n{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .checks li:nth-child(2) .stamp{transform:rotate(3deg)}
-.checks li:nth-child(3) .stamp{transform:rotate(-6deg)}
+.checks li:nth-child(3) .stamp{transform:rotate(-5deg)}
 .checks li:nth-child(4) .stamp{transform:rotate(4deg)}
 .checks li:nth-child(5) .stamp{transform:rotate(-2deg)}
-.stamp.in{color:var(--uv)}
-.stamp.edge{color:var(--brass)}
-.stamp.out{color:var(--velvet)}
-.stamp.none{color:#8A8496;border-style:dashed;font-size:26px}
-.verdict-word{display:block;font-family:"Assistant",sans-serif;font-size:13px;font-weight:800;letter-spacing:0;margin-top:3px}
+.stamp.in{color:var(--stamp)}
+.checks .stamp.none{font-size:22px}
+.verdict-word{display:block;font-family:"IBM Plex Sans Hebrew",sans-serif;font-size:13px;font-weight:700;margin-top:3px}
 @media(prefers-reduced-motion:no-preference){
-  .door-res.fresh .checks .stamp{animation:thump2 .45s cubic-bezier(.2,1.6,.4,1) both}
-  .door-res.fresh .checks li:nth-child(2) .stamp{animation-delay:.15s}
-  .door-res.fresh .checks li:nth-child(3) .stamp{animation-delay:.3s}
-  .door-res.fresh .checks li:nth-child(4) .stamp{animation-delay:.45s}
-  .door-res.fresh .checks li:nth-child(5) .stamp{animation-delay:.6s}
+  .door-res.fresh .checks .stamp,.result.fresh .stamp.big{animation:thump .4s cubic-bezier(.2,1.5,.4,1) both}
+  .door-res.fresh .checks li:nth-child(2) .stamp{animation-delay:.12s}
+  .door-res.fresh .checks li:nth-child(3) .stamp{animation-delay:.24s}
+  .door-res.fresh .checks li:nth-child(4) .stamp{animation-delay:.36s}
+  .door-res.fresh .checks li:nth-child(5) .stamp{animation-delay:.48s}
 }
-@keyframes thump2{from{opacity:0;scale:1.8}to{opacity:1;scale:1}}
+@keyframes thump{from{opacity:0;scale:1.7}to{opacity:1;scale:1}}
 .phone{margin:0}
-.phone .frame{border:9px solid var(--ink);border-radius:26px;overflow:hidden;background:#fff;max-width:240px;margin:0 auto}
+.phone .frame{border:8px solid var(--ink);border-radius:24px;overflow:hidden;background:#fff;max-width:220px;margin:0 auto}
 .phone img{display:block;width:100%;height:auto}
 .phone figcaption{font-size:14px;color:var(--muted);text-align:center;margin-top:8px}
-@media(max-width:859px){.phone .frame{max-width:200px}}
-.meter-sec{background:#fff;border-radius:6px;padding:22px 20px;margin-top:22px;border-top:6px solid var(--brass-2)}
-.meter-sec h3{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-family:"Karantina",sans-serif;font-size:40px;line-height:1;font-weight:700;margin:0 0 12px}
-.meter-sec h3 .chip{font-family:"Assistant",sans-serif;font-size:15px;line-height:1.5}
-.chip.edge{color:var(--brass)}
+.meter-sec{background:#fff;padding:20px 18px;margin-top:12px;border-top:4px solid var(--ink)}
+@media(min-width:600px){.meter-sec{padding:22px 26px}}
+.meter-sec h3{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-size:36px;line-height:1;font-weight:800;margin:0 0 12px}
+.chip{font-family:"IBM Plex Sans Hebrew",sans-serif;font-size:15px;font-weight:700;line-height:1.5;color:var(--muted)}
+.chip::before{content:"";display:inline-block;width:.6em;height:.6em;background:currentColor;margin-inline-end:6px}
+.chip.good{color:var(--stamp)}
+.chip.bad{color:var(--out)}
+.chip.edge{color:var(--ink)}
 .figs{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 12px;padding:0;list-style:none}
 .figs li{font-size:16px;display:inline-flex;gap:7px;align-items:baseline}
-.figs b{font-family:"Karantina",sans-serif;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+.figs b{font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-size:30px;line-height:1;font-weight:800}
 .fixes{margin:14px 0 0;padding:0 22px 0 0}
-.fixes li{margin-bottom:14px;padding-inline-start:2px}
-.fixes li::marker{font-family:"Karantina",sans-serif;font-weight:700;font-size:24px;color:var(--velvet)}
+.fixes li{margin-bottom:14px}
+.fixes li::marker{font-family:"Handjet",sans-serif;font-weight:800;font-size:22px}
 .fixes b{display:block;font-size:18px}
-.fixes p{margin:2px 0 0;font-size:17px}
-.fixes .where{display:inline-block;font-size:14px;font-weight:800;color:var(--uv);background:var(--uv-tint);border-radius:3px;padding:0 8px;margin-bottom:3px}
+.fixes p{margin:2px 0 0;font-size:16px}
+.fixes .where{display:inline-block;font-size:14px;font-weight:700;background:var(--hi);padding:0 8px;margin-bottom:3px}
 .rubric{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
 .rubric li{display:grid;grid-template-columns:62px 1fr;gap:4px 12px;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:10px}
-.rubric .pts{direction:ltr;unicode-bidi:isolate;text-align:right;font-family:"Karantina",sans-serif;font-size:32px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;grid-row:span 2}
+.rubric .pts{direction:ltr;unicode-bidi:isolate;text-align:right;font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-size:32px;line-height:1;font-weight:800;grid-row:span 2}
 .rubric .pts small{font-size:18px;color:var(--muted)}
 .rubric b{font-size:17px}
-.rubric span{font-size:16px;color:var(--ink-2)}
+.rubric span{font-size:16px}
 .list-check{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
 @media(min-width:700px){.list-check{grid-template-columns:1fr 1fr;gap:6px 26px}}
 .list-check li{display:flex;gap:10px;align-items:baseline;font-size:17px}
-.list-check .mk{font-family:"Karantina",sans-serif;font-weight:700;font-size:26px;line-height:1;width:18px;flex:none;text-align:center}
-.list-check .found .mk{color:var(--uv)}
-.list-check .missing .mk{color:var(--velvet)}
-.list-check .unsure .mk{color:var(--brass)}
+.list-check .mk{font-family:"Handjet",sans-serif;font-weight:800;font-size:26px;line-height:1;width:18px;flex:none;text-align:center}
+.list-check .found .mk{color:var(--stamp)}
+.list-check .missing .mk{color:var(--out)}
+.list-check .unsure .mk{color:var(--muted)}
 .list-check q{display:block;font-size:15px;color:var(--muted);quotes:"\"" "\""}
-.rewrite{margin-top:16px;border-right:4px solid var(--uv);background:var(--uv-tint);border-radius:4px;padding:14px 16px}
-.rewrite .h{font-size:22px;font-weight:800;line-height:1.3;margin:2px 0 8px}
+.rewrite{margin-top:16px;background:var(--grey);padding:14px 16px;border-right:6px solid var(--hi)}
+.rewrite .h{font-size:22px;font-weight:700;line-height:1.3;margin:2px 0 8px}
 .rewrite p{margin:0 0 6px}
-.next{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;margin-top:18px;padding-top:16px;border-top:2px solid var(--velvet)}
+.next{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;margin-top:12px;padding:18px;background:var(--ink);color:#fff}
 .next p{margin:0;font-weight:700;max-width:34em}
-.next .btn{min-height:48px;font-size:17px}
-.why-not{color:var(--ink-2);margin:0}
+.next .btn{background:var(--hi);color:var(--ink);min-height:48px;font-size:17px}
+.why-not{margin:0}
 .ai-note{font-size:15px;color:var(--muted);margin:0 0 10px}
 .meter-sec>p,.meter-sec>ul,.fixes,.rubric,.list-check,.rewrite{max-width:46em}
 
-footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
-footer a{color:var(--ink-2)}
+/* plans */
+.plans{background:var(--paper)}
+.plan-pair{display:grid;gap:18px;margin-top:26px}
+@media(min-width:860px){.plan-pair{grid-template-columns:1.1fr .9fr;align-items:start}}
+.plan{padding:24px 20px;display:flex;flex-direction:column}
+@media(min-width:600px){.plan{padding:28px}}
+.plan.pack{background:var(--hi)}
+.plan.watch{background:var(--paper);box-shadow:inset 0 0 0 3px var(--ink)}
+.plan h3{font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-size:40px;line-height:1;font-weight:800;margin:0}
+.price{font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-size:64px;line-height:1;font-weight:800;margin:6px 0 0}
+.price small{font-family:"IBM Plex Sans Hebrew",sans-serif;font-size:17px;font-weight:500}
+.plan ul{padding:0 20px 0 0;margin:14px 0 18px}
+.plan li{margin-bottom:8px;font-size:17px}
+.plan .btn{align-self:flex-start}
+
+.notes ul{padding:0 20px 0 0}
+.notes li{margin-bottom:10px;font-size:17px}
+.notes{background:var(--grey)}
+
+footer{background:var(--ink);color:#D9D9D3;padding:28px 0 40px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+footer a{color:#fff}
+footer a:hover{color:var(--hi)}
+footer img{height:32px;width:auto;display:block}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.85 1.2" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
-</svg>
 <a class="skip" href="#check">דלגו לבדיקה</a>
 
 <header class="top">
   <div class="wrap">
-    <a class="mark" href="./" aria-label="Listd, דף הבית"><span class="stamp" lang="en" dir="ltr">LISTD</span></a>
-    <span class="door"><i aria-hidden="true"></i>בדיקה חינם, בלי הרשמה</span>
+    <a class="logo" href="./" aria-label="Listd, דף הבית"><img src="/assets/brand-v3/listd/logo-on-yellow.png" alt="Listd" width="76" height="44"></a>
+    <nav aria-label="קישורים"><a href="pack/">כבר קניתם? לחבילה</a></nav>
   </div>
 </header>
 
 <main id="main">
-<div class="hero">
-  <div class="wrap">
-    <div>
-      <p class="kicker">לקוח שואל את ה-AI.</p>
-      <h1>אתם<br>ברשימה<span class="q">?</span></h1>
-      <p class="lede">ה-AI ממליץ ללקוחות שלכם על רשימה קצרה של עסקים. הדביקו את כתובת האתר ותראו תוך דקה מה עוצר אתכם בכניסה, ואיך לתקן.</p>
-      <form class="quick" id="qf" novalidate>
-        <label for="q-url" class="sr-only">כתובת האתר שלכם</label>
-        <input id="q-url" type="url" inputmode="url" autocomplete="url" dir="ltr" maxlength="300" placeholder="your-site.co.il" required>
-        <button class="btn" type="submit">בדקו אותי</button>
+<section class="door" id="check" aria-labelledby="check-h" tabindex="-1">
+  <div class="wrap door-grid">
+    <div class="door-main">
+      <h1 id="check-h">בדקו אם ה-AI ממליץ עליכם</h1>
+      <p class="lede">לקוחות שואלים את ChatGPT ואת Gemini את מי להזמין. אני שואל את Gemini בדיוק את אותה שאלה, ומראה לכם אם אתם ברשימה.</p>
+      <p id="not-ready" class="notice" hidden>הבדיקה נפתחת בקרוב. אפשר לחזור לכאן בעוד כמה ימים.</p>
+      <form id="f" class="slip" novalidate>
+        <p class="slip-q">לקוח שואל את ה-AI:</p>
+        <div class="ask">
+          <span aria-hidden="true">"מי</span>
+          <span class="blank"><label for="category" class="sr-only">התחום שלכם, ברבים</label><input id="category" name="category" type="text" maxlength="40" required placeholder="רופאי שיניים" aria-describedby="category-hint category-err"></span>
+          <span aria-hidden="true">מומלצים ב</span>
+          <span class="blank city"><label for="city" class="sr-only">עיר</label><input id="city" name="city" type="text" autocomplete="address-level2" maxlength="40" required placeholder="מודיעין" aria-describedby="city-err"><span aria-hidden="true" class="qm">?"</span></span>
+        </div>
+        <span class="ask-hint" id="category-hint">התחום ברבים, כמו שלקוח שואל: חשמלאים, קוסמטיקאיות, עורכי דין.</span>
+        <div class="err" id="category-err" hidden></div>
+        <div class="err" id="city-err" hidden></div>
+        <ol class="names" aria-hidden="true">
+          <li><b>1.</b><i style="width:52%"></i></li>
+          <li><b>2.</b><i style="width:38%"></i></li>
+          <li><b>3.</b><i style="width:46%"></i></li>
+        </ol>
+        <div class="line"><b aria-hidden="true">4.</b><label for="business">שם העסק</label><input id="business" name="business" type="text" autocomplete="organization" maxlength="80" required placeholder="אתם?" aria-describedby="business-err"></div>
+        <div class="err" id="business-err" hidden></div>
+        <div class="line site"><b aria-hidden="true"></b><label for="website">האתר <span class="muted">(רשות)</span></label><input id="website" name="website" type="url" inputmode="url" autocomplete="url" maxlength="300" placeholder="your-site.co.il" aria-describedby="website-hint website-err"></div>
+        <span class="ask-hint" id="website-hint">עם אתר, אני בודק גם אם ה-AI טועה בפרטים שלכם.</span>
+        <div class="err" id="website-err" hidden></div>
+        <div class="go-row"><button class="btn" id="go" type="submit">בדקו אותי</button></div>
+        <p class="fine">חינם ובלי הרשמה, לוקח בערך חצי דקה. מה שתקלידו נשלח ל-Google (<a href="#privacy">פרטים</a>).</p>
       </form>
-      <span class="under">חינם. בלי הרשמה. <a href="#check">אין אתר? בדקו לפי שם העסק</a></span>
+      <div id="status" role="status" aria-live="polite">
+        <div class="loading" id="loading" hidden><span class="spin" aria-hidden="true"></span><span>שואל את Gemini ומדפיס את הרשימה<span id="secs"></span></span></div>
+        <p class="notice bad" id="fail" hidden></p>
+        <span class="sr-only" id="done-msg"></span>
+      </div>
     </div>
-    <div class="board" aria-hidden="true">
-      <span class="clip"></span>
+
+    <aside class="sample" id="sample" aria-label="דוגמה לתוצאה">
+      <span class="tag">דוגמה</span>
       <div class="sheet">
-        <div class="head"><span>הרשימה של הערב</span><span>מודיעין</span></div>
-        <p class="asked">"מי רופא שיניים טוב במודיעין?"</p>
-        <ol class="hand">
-          <li><span class="n">1</span><span class="blur" style="width:62%"></span></li>
-          <li><span class="n">2</span><span class="blur" style="width:48%"></span></li>
-          <li><span class="n">3</span><span class="blur" style="width:55%"></span></li>
-          <li class="you"><span class="n">4</span>אתם?<span class="blank"></span></li>
+        <span class="stamp big out" aria-hidden="true">לא ברשימה</span>
+        <p class="asked">שאלתי את Gemini:<q>מי רופאי שיניים מומלצים במודיעין?</q></p>
+        <ol class="list">
+          <li><span class="nm">מרפאה א׳</span></li>
+          <li><span class="nm">מרפאה ב׳</span></li>
+          <li><span class="nm">מרפאה ג׳</span></li>
+          <li class="out"><span class="nm">מרפאת שיניים כהן</span><em>לא ברשימה</em></li>
         </ol>
       </div>
-      <span class="verdict stamp" lang="en" dir="ltr">LISTD?</span>
-    </div>
+      <div class="panel">
+        <ul class="checks3">
+          <li><div class="sm-row"><span class="t">הרשימה</span><span class="s">לא הופעתם<small>ה-AI המליץ על 3 אחרים</small></span></div></li>
+          <li><div class="sm-row"><span class="t">ההיכרות</span><span class="s">מכיר חלקית<small>יודע את השם, לא את השירותים</small></span></div></li>
+          <li><div class="sm-row"><span class="t">הדיוק</span><span class="s">טעות בעיר<small>אמר לפיד, באתר כתוב מודיעין</small></span></div></li>
+        </ul>
+      </div>
+    </aside>
   </div>
-  <svg class="rope" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
-    <defs><linearGradient id="vel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B3173F"/><stop offset=".55" stop-color="#8E0F33"/><stop offset="1" stop-color="#5E0820"/></linearGradient>
-    <linearGradient id="brs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7F5A15"/><stop offset=".5" stop-color="#E9C46A"/><stop offset="1" stop-color="#8C6519"/></linearGradient></defs>
-    <path d="M40 30 C 330 92, 870 92, 1160 30" fill="none" stroke="url(#vel)" stroke-width="16" stroke-linecap="round"/>
-    <rect x="28" y="14" width="24" height="76" rx="5" fill="url(#brs)"/><circle cx="40" cy="14" r="14" fill="url(#brs)"/>
-    <rect x="1148" y="14" width="24" height="76" rx="5" fill="url(#brs)"/><circle cx="1160" cy="14" r="14" fill="url(#brs)"/>
-  </svg>
-</div>
 
-<section aria-labelledby="why-h">
-  <div class="wrap narrow">
-    <h2 id="why-h">גם עסקים טובים נשארים בחוץ</h2>
-    <p>ה-AI לא מכניס את מי שהכי טוב. הוא מכניס את מי שהוא מצליח לקרוא ולהבין. גם כש-ChatGPT מחפש ברשת, הוא שולף שמות מרישומים בגוגל ומביקורות. לכן גם עסק טוב, עם ביקורות טובות, יכול להישאר מחוץ לחבל.</p>
-    <p>ויש בעיה שנייה: גם כשה-AI מכיר אתכם, הוא לפעמים טועה בפרטים. עיר אחרת, שירות אחר, טלפון ישן.</p>
-    <ul class="rules">
-      <li><b>הרשימה</b><span class="small">שואלים את ה-AI מה שלקוח שואל: מי מומלץ בתחום שלכם בעיר שלכם. בודקים אם אתם עליה, ובאיזה מקום.</span></li>
-      <li><b>ההיכרות</b><span class="small">שואלים מה הוא יודע על העסק שלכם, לפי השם.</span></li>
-      <li><b>הדיוק</b><span class="small">משווים את מה שהוא אמר לדף הבית שלכם: עיר, שירותים, טלפון ושם.</span></li>
-    </ul>
-  </div>
-</section>
-
-<section aria-labelledby="case-h">
-  <div class="wrap narrow">
-    <h2 id="case-h">זה קרה גם לנו</h2>
-    <div class="case">
-      <div class="case-head">
-        <span class="stamp" aria-hidden="true">טעות</span>
-        <p>ChatGPT טען שהסטודיו שלנו נמצא בלפיד ושהוא סטודיו לגרפיקה. מצאנו מאיפה זה הגיע ותיקנו.</p>
-      </div>
-      <div class="case-body">
-        <p class="small muted">כך נראית ההשוואה לאתר בתוצאת הבדיקה:</p>
-        <div class="diff">
-          <div class="f">עיר</div>
-          <div class="claim"><b>ה-AI אמר</b>לפיד</div>
-          <div class="truth"><b>באתר כתוב</b>מודיעין</div>
-        </div>
-        <div class="diff">
-          <div class="f">סוג העסק</div>
-          <div class="claim"><b>ה-AI אמר</b>סטודיו לגרפיקה</div>
-          <div class="truth"><b>באתר כתוב</b>מעצב מותג ומוצר שבונה אפליקציות עובדות עם AI</div>
-        </div>
-        <p class="small muted">הדוגמה מסכמת את מה ש-ChatGPT אמר עלינו, ולא מעתיקה את התשובה המלאה.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="check" aria-labelledby="check-h" tabindex="-1">
-  <div class="wrap narrow">
-    <h2 id="check-h">גשו לכניסה</h2>
-    <p class="muted">אנחנו שואלים את Gemini של Google בדיוק את מה שלקוח היה שואל, ומראים לכם את התשובה כמו שהיא.</p>
-    <p id="not-ready" class="notice" hidden>הבדיקה נפתחת בקרוב. אפשר לחזור לכאן בעוד כמה ימים.</p>
-    <form id="f" novalidate>
-      <div class="field">
-        <label for="business">שם העסק</label>
-        <input id="business" name="business" type="text" autocomplete="organization" maxlength="80" required placeholder="למשל: מרפאת שיניים כהן" aria-describedby="business-err">
-        <div class="err" id="business-err" hidden></div>
-      </div>
-      <div class="two">
-        <div class="field">
-          <label for="city">עיר</label>
-          <input id="city" name="city" type="text" autocomplete="address-level2" maxlength="40" required placeholder="למשל: מודיעין" aria-describedby="city-err">
-          <div class="err" id="city-err" hidden></div>
-        </div>
-        <div class="field">
-          <label for="category">תחום, ברבים</label>
-          <input id="category" name="category" type="text" maxlength="40" required placeholder="למשל: רופאי שיניים" aria-describedby="category-hint category-err">
-          <span class="hint" id="category-hint">כמו שלקוח היה שואל: חשמלאים, קוסמטיקאיות, עורכי דין</span>
-          <div class="err" id="category-err" hidden></div>
-        </div>
-      </div>
-      <div class="field">
-        <label for="website">אתר <span class="muted">(לא חובה)</span></label>
-        <input id="website" name="website" type="url" inputmode="url" autocomplete="url" maxlength="300" dir="ltr" placeholder="example.co.il" aria-describedby="website-hint website-err">
-        <span class="hint" id="website-hint">אם תזינו אתר, נשווה את מה שה-AI אומר למה שכתוב בדף הבית שלכם.</span>
-        <div class="err" id="website-err" hidden></div>
-      </div>
-      <div><button class="btn" id="go" type="submit">בדקו אותי</button></div>
-      <p class="small muted">אל תקלידו מידע פרטי. מה שתקלידו נשלח ל-Google (<a href="#privacy">פרטים</a>).</p>
-    </form>
-
-    <div id="status" role="status" aria-live="polite">
-      <div class="loading" id="loading" hidden><span class="spin" aria-hidden="true"></span><span>הסלקטור בודק את הרשימה. זה לוקח בערך חצי דקה<span id="secs"></span>.</span></div>
-      <p class="notice bad" id="fail" hidden></p>
-      <span class="sr-only" id="done-msg"></span>
-    </div>
-
+  <div class="wrap">
     <div id="result" class="result" hidden tabindex="-1" aria-labelledby="res-h"></div>
   </div>
 </section>
 
-<section id="site" aria-labelledby="site-h" tabindex="-1">
+<section class="band story" aria-labelledby="story-h">
   <div class="wrap narrow">
-    <h2 id="site-h">בדיקת דלת לאתר שלכם</h2>
-    <p>לפני שהסלקטור מכניס מישהו, הוא בודק 5 דברים. אותו דבר עם האתר שלכם: מהירות, נגישות, עיצוב, תוכן, ואם ה-AI מכיר אתכם. כל ציון מגיע עם תיקונים שאפשר לעשות כבר השבוע.</p>
+    <h2 id="story-h">ChatGPT שלח את הסטודיו שלי ללפיד</h2>
+    <p>ChatGPT אמר לי שהסטודיו שלי נמצא בלפיד, ושזה סטודיו לגרפיקה. שני הפרטים לא נכונים. מצאתי מאיפה זה הגיע ותיקנתי.</p>
+    <p>לקוח שהיה שואל את אותה שאלה, היה מקבל את אותה תשובה.</p>
+    <div class="proof">
+      <div class="row"><span class="f">עיר</span><span class="said"><small>ChatGPT אמר</small><s>לפיד</s></span><span class="true"><small>באתר שלי כתוב</small><span>מודיעין</span></span></div>
+      <div class="row"><span class="f">מה אני עושה</span><span class="said"><small>ChatGPT אמר</small><s>סטודיו לגרפיקה</s></span><span class="true"><small>באתר שלי כתוב</small><span>מעצב מותג ומוצר שבונה אפליקציות עובדות עם AI</span></span></div>
+    </div>
+    <p class="small muted" style="margin-top:12px">סיכום של מה ש-ChatGPT ענה לי, לא ציטוט מלא.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="why-h" style="border-top:1px solid var(--line)">
+  <div class="wrap narrow">
+    <h2 id="why-h">גם עסקים טובים נשארים בחוץ</h2>
+    <p>ה-AI לא ממליץ על מי שהכי טוב. הוא ממליץ על מי שהוא מצליח לקרוא ולהבין. גם כש-ChatGPT מחפש ברשת, הוא שולף שמות מרישומים בגוגל ומביקורות.</p>
+    <p>ולפעמים, גם כשהוא מכיר אתכם, הוא טועה בפרטים. עיר אחרת, שירות אחר, טלפון ישן.</p>
+    <p><a href="#check">לבדיקה, למעלה</a></p>
+  </div>
+</section>
+
+<section class="band" id="site" aria-labelledby="site-h" tabindex="-1">
+  <div class="wrap narrow">
+    <h2 id="site-h">בדיקה מלאה לאתר שלכם</h2>
+    <p>אני עובר על האתר כמו ש-Google ולקוח חדש רואים אותו: מהירות, נגישות, עיצוב ותוכן. כל ציון מגיע עם תיקונים שאפשר לעשות כבר השבוע.</p>
     <form id="sf" novalidate>
-      <label for="site-url" style="font-weight:800">כתובת האתר</label>
+      <label for="site-url">כתובת האתר</label>
       <div class="row">
-        <input id="site-url" name="url" type="url" inputmode="url" autocomplete="url" maxlength="300" dir="ltr" required placeholder="example.co.il" aria-describedby="site-url-err site-hint">
+        <input id="site-url" name="url" type="url" inputmode="url" autocomplete="url" maxlength="300" required placeholder="your-site.co.il" aria-describedby="site-url-err site-hint">
         <button class="btn" id="site-go" type="submit">בדקו את האתר</button>
       </div>
       <div class="err" id="site-url-err" hidden></div>
       <p class="small muted" id="site-hint" style="margin:0">חינם, עד 3 בדיקות ביום. לוקח עד דקה. הכתובת והתוכן של הדף נשלחים ל-Google (<a href="#privacy">פרטים</a>).</p>
     </form>
     <div id="site-status" role="status" aria-live="polite">
-      <div class="loading" id="site-loading" hidden><span class="spin" aria-hidden="true"></span><span>הסלקטור עובר על 5 דברים. זה לוקח עד דקה<span id="site-secs"></span>.</span></div>
+      <div class="loading" id="site-loading" hidden><span class="spin" aria-hidden="true"></span><span>עובר על האתר. זה לוקח עד דקה<span id="site-secs"></span>.</span></div>
       <p class="notice bad" id="site-fail" hidden></p>
       <span class="sr-only" id="site-done"></span>
     </div>
@@ -442,14 +439,14 @@ footer a{color:var(--ink-2)}
   </div>
 </section>
 
-<section id="plans" aria-labelledby="plans-h">
+<section class="band plans" id="plans" aria-labelledby="plans-h">
   <div class="wrap">
-    <h2 id="plans-h">רוצים להיכנס?</h2>
-    <p class="muted narrow">אף אחד לא יכול להבטיח שה-AI ימליץ עליכם. אנחנו נותנים לכם את המידע הנכון, בצורה שמודלים יודעים לקרוא, ואתם מעדכנים אותו בעצמכם.</p>
-    <div class="bands">
-      <div class="band-card pack">
+    <h2 id="plans-h">רוצים להיכנס לרשימה</h2>
+    <p class="narrow">אף אחד לא יכול להבטיח שה-AI ימליץ עליכם. אני נותן לכם את המידע הנכון, בצורה שמודלים יודעים לקרוא, ואתם מעדכנים אותו בעצמכם.</p>
+    <div class="plan-pair">
+      <div class="plan pack">
         <h3>חבילת תיקון</h3>
-        <p class="price">490 <span class="cur">₪</span> <small>תשלום אחד</small></p>
+        <p class="price">490 ₪ <small>תשלום אחד</small></p>
         <ul>
           <li>קוד נתונים מובנים (schema.org) עם פרטי העסק, מוכן להדבקה, והוראות ל-Wix, ל-WordPress ולאתרים אחרים.</li>
           <li>טקסט "אודות" ו-5 שאלות נפוצות בעברית, כתובים כך ש-AI יבין מי אתם, מה אתם עושים ואיפה.</li>
@@ -459,16 +456,16 @@ footer a{color:var(--ink-2)}
         <p class="small">החבילה נוצרת אוטומטית מיד אחרי התשלום, לפי הבדיקה שהרצתם כאן.</p>
         <a class="btn" id="buy-pack" href="#plans" aria-disabled="true">התשלום נפתח בקרוב</a>
       </div>
-      <div class="band-card watch">
+      <div class="plan watch">
         <h3>מעקב חודשי</h3>
-        <p class="price">149 <span class="cur">₪</span> <small>לחודש</small></p>
+        <p class="price">149 ₪ <small>לחודש</small></p>
         <ul>
           <li>כל מה שיש בחבילת התיקון.</li>
           <li>קישור אישי שבו מריצים את הבדיקה מחדש, מתי שרוצים.</li>
           <li>החבילה מתעדכנת פעם בחודש לפי הבדיקה האחרונה שלכם.</li>
           <li>ביטול בכל רגע.</li>
         </ul>
-        <p class="small">בלי דוחות במייל ובלי עבודה ידנית מצדנו. הכול בקישור שלכם.</p>
+        <p class="small">בלי דוחות במייל. הכול בקישור שלכם.</p>
         <a class="btn" id="buy-watch" href="#plans" aria-disabled="true">התשלום נפתח בקרוב</a>
       </div>
     </div>
@@ -476,7 +473,7 @@ footer a{color:var(--ink-2)}
   </div>
 </section>
 
-<section class="notes" aria-labelledby="notes-h">
+<section class="band notes" aria-labelledby="notes-h">
   <div class="wrap narrow">
     <h2 id="notes-h">האותיות הקטנות</h2>
     <ul>
@@ -484,26 +481,26 @@ footer a{color:var(--ink-2)}
       <li>ChatGPT, במיוחד כשהחיפוש שלו פעיל, יכול לענות אחרת. הבדיקה מראה איך מודל AI מכיר אתכם, ולא את התשובה של כל צ'אט.</li>
       <li>מודל בלי חיפוש יכול גם להמציא שמות. לכן השמות שהוא מציע מסומנים כלא מאומתים.</li>
       <li>כל הרצה יכולה לצאת קצת אחרת. ככה מודלים כאלה עובדים.</li>
-      <li>בבדיקת הדלת לאתר, המהירות וה-SEO מגיעים מ-Google PageSpeed Insights, והנגישות מבדיקה אוטומטית שלנו לפי WCAG. ציוני העיצוב והתוכן הם חוות דעת של AI (Gemini), לא מדידה. בדיקה אוטומטית לא מחליפה עין של אדם.</li>
+      <li>בבדיקה המלאה לאתר, המהירות וה-SEO מגיעים מ-Google PageSpeed Insights, והנגישות מבדיקה אוטומטית שלי לפי WCAG. ציוני העיצוב והתוכן הם חוות דעת של AI (Gemini), לא מדידה. בדיקה אוטומטית לא מחליפה עין של אדם.</li>
     </ul>
 
     <h3 id="privacy" style="margin-top:28px">פרטיות</h3>
-    <p class="small">מה שאתם מקלידים נשלח ל-Gemini API של Google. בשימוש החינמי, Google עשויה להשתמש בזה כדי לשפר את המודלים שלה. אנחנו שומרים רק את מה שצריך כדי להציג לכם את התוצאה ואת החבילה: שם העסק, העיר, התחום, כתובת האתר, התוצאה, וגיבוב (hash) של כתובת ה-IP כדי להגביל שימוש לרעה. הכול נמחק 90 יום אחרי השימוש האחרון. אנחנו לא מבקשים אימייל. התשלום מתבצע ב-Gumroad.</p>
-    <p class="small">בבדיקת הדלת לאתר, כתובת האתר נשלחת ל-Google PageSpeed Insights, ו-Google טוענת את הדף ומצלמת אותו. צילום המסך והטקסט הגלוי של הדף נשלחים ל-Gemini API של Google לבדיקת העיצוב והתוכן. אנחנו שומרים את הכתובת, את התוצאה (כולל צילום המסך הראשון) וגיבוב של כתובת ה-IP, ומוחקים אחרי 90 יום. אל תבדקו כאן דפים עם מידע פרטי.</p>
+    <p class="small">מה שאתם מקלידים נשלח ל-Gemini API של Google. בשימוש החינמי, Google עשויה להשתמש בזה כדי לשפר את המודלים שלה. אני שומר רק את מה שצריך כדי להציג לכם את התוצאה ואת החבילה: שם העסק, העיר, התחום, כתובת האתר, התוצאה, וגיבוב (hash) של כתובת ה-IP כדי להגביל שימוש לרעה. הכול נמחק 90 יום אחרי השימוש האחרון. אני לא מבקש אימייל. התשלום מתבצע ב-Gumroad.</p>
+    <p class="small">בבדיקה המלאה לאתר, כתובת האתר נשלחת ל-Google PageSpeed Insights, ו-Google טוענת את הדף ומצלמת אותו. צילום המסך והטקסט הגלוי של הדף נשלחים ל-Gemini API של Google לבדיקת העיצוב והתוכן. אני שומר את הכתובת, את התוצאה (כולל צילום המסך הראשון) וגיבוב של כתובת ה-IP, ומוחק אחרי 90 יום. אל תבדקו כאן דפים עם מידע פרטי.</p>
 
     <h3 id="a11y" style="margin-top:28px">הצהרת נגישות</h3>
-    <p class="small">בנינו את הדף כך שאפשר להשתמש בו במקלדת בלבד, עם ניגודיות צבעים מספקת, תוויות לכל שדה, והודעות שמוקראות בקורא מסך כשהתוצאה מוכנה (aria-live). הדף נבדק בדפדפן Chrome, ברוחב מסך של מחשב ושל נייד. נתקלתם בבעיה? כתבו ל-<a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a>. עדכון אחרון: 30 בנובמבר 2026.</p>
+    <p class="small">בניתי את הדף כך שאפשר להשתמש בו במקלדת בלבד, עם ניגודיות צבעים מספקת, תוויות לכל שדה, והודעות שמוקראות בקורא מסך כשהתוצאה מוכנה (aria-live). הדף נבדק בדפדפן Chrome, ברוחב מסך של מחשב ושל נייד, ובבדיקה אוטומטית לפי WCAG 2.1 AA. נתקלתם בבעיה? כתבו לי ל-<a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a>. עדכון אחרון: 1 בדצמבר 2026.</p>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>נבנה על ידי <a href="https://3shamrocks.com/">3Shamrocks Studio</a></span>
-    <span><a href="#privacy">פרטיות</a> · <a href="#a11y">נגישות</a></span>
+    <img src="/assets/brand-v3/listd/logo-on-dark.png" alt="Listd" width="56" height="32">
+    <span>© 2026 3Shamrocks Studio (Dave Markovich). כל הזכויות שמורות.</span>
+    <span><a href="https://3shamrocks.com/">3Shamrocks Studio</a> | <a href="#privacy">פרטיות</a> | <a href="#a11y">נגישות</a></span>
   </div>
 </footer>
-
 <script>
 (function(){
 "use strict";
@@ -512,10 +509,12 @@ var $=function(id){return document.getElementById(id);};
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});};
 var store={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
 var ready=true;
+var SHOP={pack:null,watch:null};
+var okShop=function(u){return !!u&&/^https:\/\/[\w.-]*gumroad\.com\//.test(u);};
 
 function setBuy(id,url,label){
   var a=$(id);
-  if(url&&/^https:\/\/[\w.-]*gumroad\.com\//.test(url)){a.href=url;a.removeAttribute("aria-disabled");a.textContent=label;a.target="_blank";a.rel="noopener";
+  if(okShop(url)){a.href=url;a.removeAttribute("aria-disabled");a.textContent=label;a.target="_blank";a.rel="noopener";
     var s=document.createElement("span");s.className="sr-only";s.textContent=" (נפתח בחלון חדש)";a.appendChild(s);}
 }
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[aria-disabled="true"]');if(a)e.preventDefault();});
@@ -523,22 +522,24 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 fetch(API,{method:"GET"}).then(function(r){return r.json();}).then(function(j){
   if(!j||!j.ok)return;
   if(!j.ready){ready=false;$("not-ready").hidden=false;$("go").disabled=true;$("go").textContent="הבדיקה נפתחת בקרוב";}
+  if(okShop(j.pack_url))SHOP.pack=j.pack_url;
+  if(okShop(j.watch_url))SHOP.watch=j.watch_url;
   setBuy("buy-pack",j.pack_url,"לקנות את חבילת התיקון");
   setBuy("buy-watch",j.watch_url,"להירשם למעקב החודשי");
 }).catch(function(){});
 
-var FIELDS={business:"כתבו את שם העסק (2 עד 80 תווים).",city:"כתבו את העיר (2 עד 40 תווים).",category:"כתבו את התחום, למשל רופאי שיניים.",website:"הכתובת לא נראית כמו אתר. נסו בצורה כמו example.co.il, או השאירו ריק."};
+var FIELDS={business:"כתבו את שם העסק (2 עד 80 תווים).",city:"כתבו את העיר (2 עד 40 תווים).",category:"כתבו את התחום ברבים, למשל רופאי שיניים.",website:"הכתובת לא נראית כמו אתר. נסו בצורה כמו example.co.il, או השאירו ריק."};
 function showErr(name,msg){var i=$(name),e=$(name+"-err");if(!i)return;i.setAttribute("aria-invalid",msg?"true":"false");e.hidden=!msg;e.textContent=msg||"";}
 function validate(v){
   var bad=null;
   ["business","city","category","website"].forEach(function(k){showErr(k,"");});
-  if(v.business.length<2||v.business.length>80)bad=bad||"business",showErr("business",FIELDS.business);
-  if(v.city.length<2||v.city.length>40)bad=bad||"city",showErr("city",FIELDS.city);
   if(v.category.length<2||v.category.length>40)bad=bad||"category",showErr("category",FIELDS.category);
+  if(v.city.length<2||v.city.length>40)bad=bad||"city",showErr("city",FIELDS.city);
+  if(v.business.length<2||v.business.length>80)bad=bad||"business",showErr("business",FIELDS.business);
   if(v.website&&(!/^(https?:\/\/)?[^\s\/]+\.[^\s\/]{2,}(\/\S*)?$/i.test(v.website)))bad=bad||"website",showErr("website",FIELDS.website);
   return bad;
 }
-var MSG={not_ready:"הבדיקה נפתחת בקרוב. אפשר לחזור לכאן בעוד כמה ימים.",rate_limited:"הגעתם ל-5 בדיקות היום. אפשר לבדוק שוב מחר.",busy:"היום כבר רצו הרבה בדיקות. נסו שוב מחר.",ai_unavailable:"ה-AI לא ענה הפעם. נסו שוב בעוד דקה.",origin:"הבדיקה עובדת רק מהדף הזה.",server_error:"משהו נשבר אצלנו. נסו שוב בעוד דקה.",network:"אין חיבור לשרת. בדקו את האינטרנט ונסו שוב."};
+var MSG={not_ready:"הבדיקה נפתחת בקרוב. אפשר לחזור לכאן בעוד כמה ימים.",rate_limited:"הגעתם ל-5 בדיקות היום. אפשר לבדוק שוב מחר.",busy:"היום כבר רצו הרבה בדיקות. נסו שוב מחר.",ai_unavailable:"ה-AI לא ענה הפעם. נסו שוב בעוד דקה.",origin:"הבדיקה עובדת רק מהדף הזה.",server_error:"משהו נשבר אצלי. נסו שוב בעוד דקה.",network:"אין חיבור לשרת. בדקו את האינטרנט ונסו שוב."};
 
 var timer=null;
 $("f").addEventListener("submit",function(e){
@@ -549,7 +550,7 @@ $("f").addEventListener("submit",function(e){
   if(bad){$(bad).focus();return;}
   $("fail").hidden=true;$("result").hidden=true;$("done-msg").textContent="";$("go").disabled=true;$("loading").hidden=false;
   var t0=Date.now();$("secs").textContent="";
-  timer=setInterval(function(){var s=Math.round((Date.now()-t0)/1000);if(s>=5)$("secs").textContent=" ("+s+" שניות)";},1000);
+  timer=setInterval(function(){var s=Math.round((Date.now()-t0)/1000);if(s>=3)$("secs").textContent=" ("+s+" שניות)";},1000);
   var ctrl=window.AbortController?new AbortController():null;var kill=setTimeout(function(){if(ctrl)ctrl.abort();},90000);
   fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(v),signal:ctrl?ctrl.signal:undefined})
   .then(function(r){return r.json().catch(function(){return {ok:false,reason:"server_error"};});})
@@ -565,63 +566,80 @@ $("f").addEventListener("submit",function(e){
 });
 function fail(m){$("fail").textContent=m;$("fail").hidden=false;}
 
-function band(s){return s>=70?"ה-AI ממליץ עליכם":s>=40?"ה-AI מכיר אתכם, אבל לא מספיק":"ה-AI כמעט לא ממליץ עליכם";}
-var FIELD_HE={city:"עיר או כתובת",address:"כתובת",services:"סוג העסק ושירותים",phone:"טלפון",name:"שם",other:"פרט אחר"};
+// the verdict is a stamp: on the list, mentioned, or not on the list
+function verdict(r){return r.rec_position?["in","ברשימה"]:r.rec_mentioned?["edge","על הגבול"]:["out","לא ברשימה"];}
+var FIELD_HE={city:"עיר",address:"כתובת",services:"שירותים",phone:"טלפון",name:"שם",other:"פרט"};
+function check(title,status,sub,body){
+  return '<li><details><summary><span class="t">'+title+'</span><span class="s">'+status+(sub?"<small>"+sub+"</small>":"")+'</span><span class="more" aria-hidden="true">עוד</span></summary><div class="body">'+body+"</div></details></li>";
+}
 function render(j){
-  var r=j.result||{},h="";
+  var r=j.result||{},h="",v=verdict(r),pos=r.rec_position,names=r.rec_names||[];
   var link=location.origin+location.pathname.replace(/[^\/]*$/,"")+"pack/#t="+j.token;
   store.set("sl_last_token",j.token);
-  h+='<div class="score"><div><div class="num">'+esc(r.score)+'<small>/100</small></div><div class="meter" aria-hidden="true"><i style="width:'+Math.max(0,Math.min(100,+r.score||0))+'%"></i></div></div>';
-  h+='<div><h3 id="res-h" class="band">'+esc(band(r.score))+'</h3><ul class="reasons">';
-  (r.reasons||[]).forEach(function(x){h+="<li>"+esc(x)+"</li>";});
-  h+="</ul></div></div>";
 
-  // 1. the list
-  var pos=r.rec_position;
-  h+='<div class="test"><h3>הרשימה <span class="chip '+(pos?"good":"bad")+'">'+(pos?"אתם במקום "+esc(pos):(r.rec_mentioned?"הוזכרתם, לא ברשימה":"לא ברשימה"))+"</span></h3>";
-  h+='<p>שאלנו את ה-AI: <strong>"'+esc(r.question_rec)+'"</strong></p>';
-  if((r.rec_names||[]).length){
-    h+='<p class="names-label">שמות שה-AI הציע (לא אומתו)</p><ol class="rows">';
-    r.rec_names.forEach(function(n){h+="<li"+(n.you?' class="you"':"")+"><span>"+esc(n.name)+"</span>"+(n.you?'<span class="you-tag">זה אתם</span>':"")+"</li>";});
-    if(!pos)h+='<li class="out">'+esc(j.business)+": לא ברשימה</li>";
-    h+="</ol>";
-  } else h+='<p class="muted">ה-AI לא נתן רשימה של שמות.</p>';
-  h+='<details><summary>התשובה המלאה של ה-AI</summary><div class="raw">'+esc(r.answer_rec)+"</div></details></div>";
+  // the printed list with the stamp on it
+  h+='<div class="sheet"><span class="stamp big '+v[0]+'" aria-hidden="true">'+v[1]+"</span>";
+  h+='<h2 id="res-h" class="sr-only">התוצאה: '+v[1]+"</h2>";
+  h+='<p class="asked">שאלתי את Gemini:<q>'+esc(r.question_rec)+"</q></p>";
+  if(names.length){
+    h+='<ol class="list">';
+    names.slice(0,10).forEach(function(n){h+="<li"+(n.you?' class="you"':"")+'><span class="nm">'+esc(n.name)+"</span>"+(n.you?"<em>זה אתם</em>":"")+"</li>";});
+    if(!pos)h+='<li class="out"><span class="nm">'+esc(j.business)+"</span><em>"+(r.rec_mentioned?"הוזכרתם, לא ברשימה":"לא ברשימה")+"</em></li>";
+    h+='</ol><p class="unver">השמות כמו שה-AI כתב אותם. לא בדקתי אותם.</p>';
+  } else h+='<p>ה-AI לא נתן רשימה של שמות.</p>';
+  h+='<p class="score-line">ציון '+esc(r.score)+" מתוך 100, לפי הרשימה, ההיכרות והדיוק.</p></div>";
 
-  // 2. knowledge
-  var k=r.knows, kl={yes:["מכיר אתכם","good"],partial:["מכיר חלקית",""],no:["לא מכיר אתכם","bad"],unknown:["לא ברור",""]}[k]||["לא ברור",""];
-  h+='<div class="test"><h3>ההיכרות <span class="chip '+kl[1]+'">'+kl[0]+"</span></h3>";
-  h+='<p>שאלנו: <strong>"'+esc(r.question_know)+'"</strong></p>';
-  if(r.knowledge_summary)h+="<p>"+esc(r.knowledge_summary)+"</p>";
-  h+='<details><summary>התשובה המלאה של ה-AI</summary><div class="raw">'+esc(r.answer_know)+"</div></details></div>";
+  // three checks, one short line each
+  h+='<div class="panel"><ul class="checks3">';
+  var others=names.filter(function(n){return !n.you;}).length;
+  var s1=pos?"אתם במקום "+esc(pos):r.rec_mentioned?"הוזכרתם, לא ברשימה":"לא הופעתם";
+  var sub1=names.length?(pos?"מתוך "+esc(names.length)+" שמות":"ה-AI המליץ על "+(others===1?"עסק אחר":esc(others)+" אחרים")):"ה-AI לא נתן רשימה";
+  h+=check("הרשימה",s1,sub1,'<p>שאלתי בדיוק מה שלקוח היה שואל: <strong>"'+esc(r.question_rec)+'"</strong></p><p class="small muted">התשובה המלאה של ה-AI:</p><div class="raw" tabindex="0" role="region" aria-label="התשובה המלאה של ה-AI">'+esc(r.answer_rec)+"</div>");
 
-  // 3. accuracy vs site
-  var s=r.site||{},d=r.differences||[];
-  h+='<div class="test"><h3>הדיוק מול האתר';
-  if(!s.given)h+='</h3><p class="muted">לא הזנתם אתר, אז לא השווינו. אפשר להריץ שוב עם כתובת.</p>';
-  else if(!s.ok)h+=' <span class="chip">לא נבדק</span></h3><p class="muted">לא הצלחנו לקרוא את דף הבית. אולי האתר חוסם סורקים, או נטען רק עם JavaScript.</p>';
-  else if(k==="no")h+=' <span class="chip">אין מה להשוות</span></h3><p class="muted">ה-AI לא אמר עליכם פרטים, אז אין מה להשוות לאתר.</p>';
-  else if(!d.length)h+=' <span class="chip good">אין סתירות</span></h3><p>מה שה-AI אמר עליכם לא סותר את מה שכתוב בדף הבית שלכם.</p>';
+  var k=r.knows,kl={yes:"מכיר אתכם",partial:"מכיר חלקית",no:"לא מכיר אתכם"}[k]||"לא ברור";
+  var ksub=k==="yes"?"יודע לספר עליכם פרטים":k==="partial"?"מכיר במעורפל, בלי פרטים ברורים":k==="no"?"לא הכיר את העסק לפי השם":"לא הצלחתי לנתח את התשובה";
+  h+=check("ההיכרות",kl,ksub,'<p>שאלתי: <strong>"'+esc(r.question_know)+'"</strong></p>'+(r.knowledge_summary?"<p>"+esc(r.knowledge_summary)+"</p>":"")+'<p class="small muted">התשובה המלאה של ה-AI:</p><div class="raw" tabindex="0" role="region" aria-label="התשובה המלאה של ה-AI">'+esc(r.answer_know)+"</div>");
+
+  var s=r.site||{},d=r.differences||[],s3,sub3,b3="";
+  if(!s.given){s3="לא נבדק";sub3="לא הזנתם אתר";b3="<p>בלי כתובת אתר אין למה להשוות. אפשר להריץ שוב עם האתר שלכם.</p>";}
+  else if(!s.ok){s3="לא נבדק";sub3="לא הצלחתי לקרוא את דף הבית";b3="<p>אולי האתר חוסם סורקים, או נטען רק עם JavaScript.</p>";}
+  else if(k==="no"){s3="אין מה להשוות";sub3="ה-AI לא אמר עליכם פרטים";b3="<p>כשה-AI לא מכיר אתכם, אין פרטים להשוות לאתר.</p>";}
+  else if(!d.length){s3="אין סתירות";sub3="מה שה-AI אמר תואם את האתר";b3="<p>מה שה-AI אמר עליכם לא סותר את מה שכתוב בדף הבית שלכם.</p>";}
   else{
-    h+=' <span class="chip bad">'+(d.length===1?"פרט אחד שגוי":esc(d.length)+" פרטים שגויים")+"</span></h3>";
-    d.forEach(function(x){h+='<div class="diff"><div class="f">'+esc(FIELD_HE[x.field]||"פרט")+'</div><div class="claim"><b>ה-AI אמר</b>'+esc(x.ai_claim)+'</div><div class="truth"><b>באתר כתוב</b>'+esc(x.site_text)+"</div></div>";});
+    s3=d.length===1?"טעות ב"+esc(FIELD_HE[d[0].field]||"פרט"):esc(d.length)+" פרטים שגויים";
+    var cut=function(t){t=String(t||"");return t.length>42?t.slice(0,40)+"…":t;};
+    sub3="אמר "+esc(cut(d[0].ai_claim))+", באתר כתוב "+esc(cut(d[0].site_text));
+    d.forEach(function(x){b3+='<div class="diff"><span class="f">'+esc(FIELD_HE[x.field]||"פרט")+'</span><span class="said">ה-AI אמר: <s>'+esc(x.ai_claim)+'</s></span><span class="true">באתר כתוב: <span>'+esc(x.site_text)+"</span></span></div>";});
   }
-  if(s.given&&s.ok&&s.has_jsonld===false)h+='<p class="small muted">עוד דבר שמצאנו: בדף הבית שלכם אין נתונים מובנים (JSON-LD), שעוזרים למנועים ולמודלים להבין מי אתם.</p>';
-  h+="</div>";
+  if(s.given&&s.ok&&s.has_jsonld===false)b3+='<p class="small muted">עוד דבר שמצאתי: בדף הבית שלכם אין נתונים מובנים (JSON-LD), שעוזרים למנועים ולמודלים להבין מי אתם.</p>';
+  h+=check("הדיוק",s3,sub3,b3);
+  h+="</ul></div>";
 
-  h+='<div class="test"><h3>הקישור האישי שלכם</h3><p class="small">דרכו פותחים את חבילת התיקון אחרי הרכישה. שמרו אותו: הוא לא מופיע בשום מקום אחר.</p>';
-  h+='<div class="link-box"><label class="sr-only" for="mylink">הקישור האישי</label><input id="mylink" type="text" readonly value="'+esc(link)+'"><button class="btn ghost" type="button" id="copy">העתיקו</button></div>';
-  h+='<p class="small muted" style="margin-top:10px">נבדק ב-'+esc(new Date(r.checked_at||Date.now()).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"}))+" עם "+esc(r.model||"Gemini")+'. <a href="#plans">מה עושים עם זה?</a></p></div>';
+  // pay: two options, one tap each
+  var opt=function(url,cls,name,line,price,per){
+    var ok=okShop(url);
+    return '<a class="opt'+cls+'" href="'+(ok?esc(url):"#plans")+'"'+(ok?' target="_blank" rel="noopener"':' aria-disabled="true"')+"><b>"+name+"</b><span>"+line+'</span><span class="pr">'+price+(per?" <small>"+per+"</small>":"")+"</span>"+(ok?'<span class="sr-only"> (נפתח בחלון חדש)</span>':"")+"</a>";
+  };
+  h+='<div class="pay"><h3>'+(v[0]==="in"?"להישאר ברשימה":"להיכנס לרשימה")+"</h3>";
+  h+="<p>אני מכין לכם את התיקון לפי הבדיקה הזו. אף אחד לא יכול להבטיח שה-AI ימליץ עליכם.</p>";
+  h+=opt(SHOP.pack,"","חבילת תיקון","קוד, טקסטים ורשימת בדיקה. תשלום אחד.","490 ₪","");
+  h+=opt(SHOP.watch," alt","מעקב חודשי","החבילה, ובדיקה חוזרת מתי שרוצים. ביטול בכל רגע.","149 ₪","לחודש");
+  h+='<div class="keep"><p>שמרו את הקישור האישי. דרכו פותחים את החבילה אחרי התשלום, והוא לא מופיע בשום מקום אחר.</p>';
+  h+='<div class="link-box"><label class="sr-only" for="mylink">הקישור האישי</label><input id="mylink" type="text" readonly value="'+esc(link)+'"><button class="btn" type="button" id="copy">העתיקו</button></div></div>';
+  h+='<p class="stamp-row">נבדק ב-'+esc(new Date(r.checked_at||Date.now()).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"}))+" עם "+esc(r.model||"Gemini")+'. <a href="#plans">מה בדיוק בחבילות</a></p></div>';
 
-  $("done-msg").textContent="התוצאה מוכנה: ציון "+(r.score)+" מתוך 100. "+band(r.score)+".";
-  var box=$("result");box.innerHTML=h;box.hidden=false;box.focus();
+  $("done-msg").textContent="התוצאה מוכנה: "+v[1]+". ציון "+(r.score)+" מתוך 100.";
+  $("check").classList.add("has-result");
+  var box=$("result");box.innerHTML=h;box.hidden=false;
+  box.classList.remove("fresh");void box.offsetWidth;box.classList.add("fresh");
+  box.focus({preventScroll:true});box.scrollIntoView({behavior:"smooth",block:"start"});
   $("copy").addEventListener("click",function(){var i=$("mylink");i.select();var done=function(){$("copy").textContent="הועתק";};
     if(navigator.clipboard)navigator.clipboard.writeText(i.value).then(done,function(){document.execCommand("copy");done();});else{document.execCommand("copy");done();}});
 }
 })();
 </script>
 <script>
-/* the door check for a website: listd-site edge function, 5 meters */
+/* the full website check: listd-site edge function, 5 meters */
 (function(){
 "use strict";
 var API="https://otkvebgrdiayjnqrytrn.supabase.co/functions/v1/listd-site";
@@ -630,8 +648,8 @@ var $=function(id){return document.getElementById(id);};
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});};
 var NEW=' <span class="sr-only">(נפתח בחלון חדש)</span>';
 
-var MSG={invalid:"הכתובת לא נראית כמו אתר. נסו בצורה כמו example.co.il.",blocked:"את הכתובת הזו אי אפשר לבדוק. בודקים רק אתרים ציבוריים.",dns_failed:"לא מצאנו אתר בכתובת הזו. בדקו את האיות ונסו שוב.",rate_limited:"הגעתם ל-3 בדיקות אתר היום. אפשר לבדוק שוב מחר.",busy:"היום כבר רצו הרבה בדיקות. נסו שוב מחר.",origin:"הבדיקה עובדת רק מהדף הזה.",server_error:"משהו נשבר אצלנו. נסו שוב בעוד דקה.",network:"אין חיבור לשרת, או שהבדיקה לקחה יותר מדי זמן. בדקו את האינטרנט ונסו שוב."};
-var WHY={not_ready:"הבדיקה הזו עוד לא פתוחה. היא תיפתח בקרוב.",psi_quota:"Google PageSpeed לא ענה הפעם: מכסת הבדיקות היומית שלו נגמרה. נסו שוב מחר.",psi_api_off:"Google PageSpeed לא זמין כרגע. נסו שוב מחר.",psi_cannot_load:"Google לא הצליח לטעון את הדף. ודאו שהכתובת נכונה ושהאתר פתוח לכולם.",psi_error:"Google PageSpeed החזיר שגיאה. נסו שוב מאוחר יותר.",psi_unreachable:"לא הצלחנו להגיע ל-Google PageSpeed. נסו שוב מאוחר יותר.",psi_no_scores:"Google לא החזיר ציונים לדף הזה.",timeout:"הבדיקה לקחה יותר מדי זמן, אז עצרנו אותה.",a11y_rate_limited:"הגעתם למכסת בדיקות הנגישות לשעה. נסו שוב בעוד שעה.",a11y_blocked_by_site:"האתר חוסם בדיקות אוטומטיות.",a11y_js_or_blocked:"האתר נטען רק עם JavaScript או חוסם בדיקות אוטומטיות, אז אין מה לבדוק בקוד שלו.",a11y_empty_page:"הדף ריק.",no_screenshot:"בלי צילום מסך מ-Google אין לנו על מה לחוות דעה על העיצוב.",page_unreadable:"לא הצלחנו לקרוא את הטקסט של הדף.",page_text_too_short:"בדף כמעט אין טקסט שאפשר לקרוא. אולי הוא נטען רק עם JavaScript.",ai_unavailable:"ה-AI לא ענה הפעם. נסו שוב מאוחר יותר.",ai_bad_answer:"התשובה של ה-AI לא הייתה שלמה, אז לא הצגנו אותה."};
+var MSG={invalid:"הכתובת לא נראית כמו אתר. נסו בצורה כמו example.co.il.",blocked:"את הכתובת הזו אי אפשר לבדוק. בודקים רק אתרים ציבוריים.",dns_failed:"לא מצאתי אתר בכתובת הזו. בדקו את האיות ונסו שוב.",rate_limited:"הגעתם ל-3 בדיקות אתר היום. אפשר לבדוק שוב מחר.",busy:"היום כבר רצו הרבה בדיקות. נסו שוב מחר.",origin:"הבדיקה עובדת רק מהדף הזה.",server_error:"משהו נשבר אצלי. נסו שוב בעוד דקה.",network:"אין חיבור לשרת, או שהבדיקה לקחה יותר מדי זמן. בדקו את האינטרנט ונסו שוב."};
+var WHY={not_ready:"הבדיקה הזו עוד לא פתוחה. היא תיפתח בקרוב.",psi_quota:"Google PageSpeed לא ענה הפעם: מכסת הבדיקות היומית שלו נגמרה. נסו שוב מחר.",psi_api_off:"Google PageSpeed לא זמין כרגע. נסו שוב מחר.",psi_cannot_load:"Google לא הצליח לטעון את הדף. ודאו שהכתובת נכונה ושהאתר פתוח לכולם.",psi_error:"Google PageSpeed החזיר שגיאה. נסו שוב מאוחר יותר.",psi_unreachable:"לא הצלחתי להגיע ל-Google PageSpeed. נסו שוב מאוחר יותר.",psi_no_scores:"Google לא החזיר ציונים לדף הזה.",timeout:"הבדיקה לקחה יותר מדי זמן, אז עצרתי אותה.",a11y_rate_limited:"הגעתם למכסת בדיקות הנגישות לשעה. נסו שוב בעוד שעה.",a11y_blocked_by_site:"האתר חוסם בדיקות אוטומטיות.",a11y_js_or_blocked:"האתר נטען רק עם JavaScript או חוסם בדיקות אוטומטיות, אז אין מה לבדוק בקוד שלו.",a11y_empty_page:"הדף ריק.",no_screenshot:"בלי צילום מסך מ-Google אין לי על מה לחוות דעה על העיצוב.",page_unreadable:"לא הצלחתי לקרוא את הטקסט של הדף.",page_text_too_short:"בדף כמעט אין טקסט שאפשר לקרוא. אולי הוא נטען רק עם JavaScript.",ai_unavailable:"ה-AI לא ענה הפעם. נסו שוב מאוחר יותר.",ai_bad_answer:"התשובה של ה-AI לא הייתה שלמה, אז לא הצגתי אותה."};
 function why(m){var r=m&&m.status==="not_ready"?"not_ready":(m&&m.reason)||"";return WHY[r]||(/^a11y_/.test(r)?"בדיקת הנגישות לא הצליחה לקרוא את הדף.":"הבדיקה הזו לא הצליחה הפעם.");}
 
 // verdicts: the doorman's three answers
@@ -658,7 +676,7 @@ function render(j){
   var rows=[["speed","מהירות ו-SEO","לפי Google PageSpeed"],["a11y","נגישות","בדיקה אוטומטית לפי WCAG"],["design","רמה מקצועית ועיצוב","חוות דעת של AI"],["content","תוכן ומה חסר","מה לקוח מקומי מחפש"],["ai","נראות ב-AI","בדיקה נפרדת"]];
   var st={};rows.forEach(function(x){st[x[0]]=x[0]==="ai"?{cls:"none",html:"?",word:"",pct:null}:stampHtml(M[x[0]],x[0]);});
 
-  h+='<div class="door-top"><div class="board"><span class="clip" aria-hidden="true"></span><div class="sheet" style="background-image:none">';
+  h+='<div class="door-top"><div class="board"><div class="sheet">';
   h+='<div class="head"><span id="site-res-h">בדיקת דלת</span><bdi dir="ltr">'+esc(host)+"</bdi></div>";
   h+='<ol class="checks">';
   rows.forEach(function(x){
@@ -689,15 +707,15 @@ function render(j){
   h+='<div class="meter-sec" id="m-a11y" tabindex="-1"><h3>נגישות'+chip(st.a11y)+"</h3>";
   if(a.status!=="ok")h+=notRun(a);
   else{
-    if(a.score==null)h+='<p>האתר בנוי כך שרוב התוכן מופיע רק אחרי שקוד JavaScript רץ, ולכן הבדיקה שלנו לא נותנת לו ציון. הבעיות שמצאנו בקוד שכן נטען מופיעות למטה.</p>';
+    if(a.score==null)h+='<p>האתר בנוי כך שרוב התוכן מופיע רק אחרי שקוד JavaScript רץ, ולכן הבדיקה שלי לא נותנת לו ציון. הבעיות שמצאתי בקוד שכן נטען מופיעות למטה.</p>';
     var c=a.counts||{},nw=(c.critical||0)+(c.serious||0)+(c.moderate||0)+(c.minor||0);
-    h+="<p>"+(nw?"מצאנו "+nw+" בעיות לפי WCAG ("+[["critical","קריטיות"],["serious","חמורות"],["moderate","בינוניות"],["minor","קלות"]].filter(function(x){return c[x[0]];}).map(function(x){return c[x[0]]+" "+x[1];}).join(", ")+")":"לא מצאנו בעיות לפי WCAG בבדיקות האוטומטיות")+(a.advisory_count?", ועוד "+a.advisory_count+" המלצות":"")+"."+(a.checks_run?" הרצנו "+esc(a.checks_run)+" בדיקות על הקוד של הדף.":"")+"</p>";
-    h+="<p>"+(a.statement_found?"מצאנו בדף קישור להצהרת נגישות.":"לא מצאנו בדף קישור להצהרת נגישות.")+"</p>";
+    h+="<p>"+(nw?"מצאתי "+nw+" בעיות לפי WCAG ("+[["critical","קריטיות"],["serious","חמורות"],["moderate","בינוניות"],["minor","קלות"]].filter(function(x){return c[x[0]];}).map(function(x){return c[x[0]]+" "+x[1];}).join(", ")+")":"לא מצאתי בעיות לפי WCAG בבדיקות האוטומטיות")+(a.advisory_count?", ועוד "+a.advisory_count+" המלצות":"")+"."+(a.checks_run?" הרצתי "+esc(a.checks_run)+" בדיקות על הקוד של הדף.":"")+"</p>";
+    h+="<p>"+(a.statement_found?"מצאתי בדף קישור להצהרת נגישות.":"לא מצאתי בדף קישור להצהרת נגישות.")+"</p>";
     if(M.speed&&M.speed.status==="ok"&&M.speed.scores&&M.speed.scores.accessibility!=null)h+='<p class="small muted">Google Lighthouse נתן לנגישות '+esc(M.speed.scores.accessibility)+". כל כלי אוטומטי בודק דברים קצת אחרים, ואף אחד מהם לא מחליף בדיקה ידנית.</p>";
     if((a.issues||[]).length){h+='<ol class="fixes">';a.issues.forEach(function(f){h+="<li><b>"+esc(f.title)+(KIND_HE[f.kind]?" ("+KIND_HE[f.kind]+")":"")+"</b><p>"+esc(f.why)+"</p>"+(f.fix?"<p><strong>איך מתקנים:</strong> "+esc(f.fix)+"</p>":"")+(f.count?'<p class="small muted">נמצא ב-'+esc(f.count)+(f.count===1?" מקום":" מקומות")+" בקוד העמוד</p>":"")+"</li>";});h+="</ol>";}
   }
   h+='<p class="small" style="margin-top:12px">בישראל, עסק שנותן שירות לציבור חייב, ברוב המקרים, שהאתר שלו יעמוד בתקן הישראלי 5568 (ברמה AA), ושיפרסם הצהרת נגישות. יש פטורים, למשל לעסקים קטנים מאוד לפי מחזור. <a href="https://3shamrocks.com/a11y/website-accessibility-law-israel.html">מי חייב ומי פטור</a>. מידע כללי, לא ייעוץ משפטי.</p>';
-  if(a.status==="ok")h+='<p class="small">רוצים שדייב יתקן את הנגישות בשבילכם? <a href="https://3shamrocks.com/a11y/fix/">נגיש בשבוע</a>.</p>';
+  if(a.status==="ok")h+='<p class="small">רוצים שאתקן את הנגישות בשבילכם? <a href="https://3shamrocks.com/a11y/fix/">נגיש בשבוע</a>.</p>';
   h+="</div>";
 
   // 3. design (AI opinion)
@@ -717,8 +735,8 @@ function render(j){
   h+='<div class="meter-sec" id="m-content" tabindex="-1"><h3>תוכן ומה חסר'+chip(st.content)+"</h3>";
   if(t.status!=="ok")h+=notRun(t);
   else{
-    h+="<p>מצאנו בדף "+esc(t.found)+" מתוך "+esc(t.total)+" דברים שלקוח של עסק מקומי מחפש לפני שהוא פונה.</p>";
-    h+='<p class="ai-note">את הרשימה בדק AI (<bdi dir="ltr">'+esc(t.model||"Gemini")+"</bdi>). כל מה שסומן כ\"נמצא\" אימתנו מול הטקסט של הדף. סימן שאלה אומר שה-AI חשב שזה קיים, אבל לא מצאנו את זה כתוב.</p>";
+    h+="<p>מצאתי בדף "+esc(t.found)+" מתוך "+esc(t.total)+" דברים שלקוח של עסק מקומי מחפש לפני שהוא פונה.</p>";
+    h+='<p class="ai-note">את הרשימה בדק AI (<bdi dir="ltr">'+esc(t.model||"Gemini")+"</bdi>). כל מה שסומן כ\"נמצא\" אימתתי מול הטקסט של הדף. סימן שאלה אומר שה-AI חשב שזה קיים, אבל לא מצאתי את זה כתוב.</p>";
     h+='<ul class="list-check">';
     (t.items||[]).forEach(function(x){var mk=x.state==="found"?"✓":x.state==="unsure"?"?":"✗",w=x.state==="found"?"נמצא":x.state==="unsure"?"לא בטוח":"חסר";
       h+='<li class="'+esc(x.state)+'"><span class="mk" aria-hidden="true">'+mk+'</span><span><span class="sr-only">'+w+": </span>"+esc(CONTENT_HE[x.key]||x.key)+(x.quote?"<q><bdi>"+esc(x.quote)+"</bdi></q>":"")+"</span></li>";});
@@ -734,12 +752,12 @@ function render(j){
 
   // 5. AI visibility: a separate check, prefilled, never run automatically
   var pf=(M.ai&&M.ai.prefill)||{};
-  h+='<div class="meter-sec" id="m-ai" tabindex="-1"><h3>נראות ב-AI<span class="chip">בדיקה נפרדת</span></h3>';
-  h+="<p>כאן אנחנו לא מנחשים. יש בדיקה נפרדת ששואלת את Gemini מה שלקוח היה שואל, ומראה אם אתם ברשימה. מילאנו בשבילכם מה שמצאנו באתר. בדקו את השדות ולחצו על הכפתור.</p>";
+  h+='<div class="meter-sec" id="m-ai" tabindex="-1"><h3>נראות ב-AI</h3>';
+  h+="<p>כאן אני לא מנחש. יש בדיקה נפרדת ששואלת את Gemini מה שלקוח היה שואל, ומראה אם אתם ברשימה. מילאתי בשבילכם מה שמצאתי באתר. בדקו את השדות ולחצו על הכפתור.</p>";
   h+='<p><button class="btn ghost" type="button" id="to-ai">לבדיקת הנראות ב-AI</button></p>';
   h+="</div>";
   h+=next("הצעד הבא: חבילת תיקון ב-490 ₪, או מעקב חודשי ב-149 ₪.","#plans","לחבילות",false);
-  h+='<p class="small">מעדיפים לדבר? <a href="'+BOOK+'" target="_blank" rel="noopener">קבעו שיחה של 30 דקות עם דייב'+NEW+"</a></p>";
+  h+='<p class="small">מעדיפים לדבר? <a href="'+BOOK+'" target="_blank" rel="noopener">קבעו איתי שיחה של 30 דקות'+NEW+"</a></p>";
 
   h+='<p class="small muted" style="margin-top:14px">נבדק ב-'+esc(new Date(r.checked_at||Date.now()).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"}))+'. <a href="#privacy">מה נשלח ולאן</a>.</p>';
 
@@ -782,8 +800,6 @@ $("sf").addEventListener("submit",function(e){
 });
 })();
 
-/* hero quick check: hand the URL to the door check below and run it */
-(function(){var qf=document.getElementById("qf");if(!qf)return;qf.addEventListener("submit",function(e){e.preventDefault();var v=document.getElementById("q-url").value.trim();var t=document.getElementById("site-url");if(!t)return;t.value=v;var sec=document.getElementById("site");if(sec){sec.scrollIntoView({behavior:"smooth",block:"start"});}var f=document.getElementById("sf");if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event("submit",{cancelable:true}));});})();
 </script>
 </body>
 </html>
