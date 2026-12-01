@@ -823,3 +823,8 @@ html[data-acc="joat"] .sb-go{background:var(--ink);color:var(--joat-y)}
 .h2-rev figcaption{color:#DCE1DE}
 .h2-rev figcaption a{color:var(--paper);text-decoration:underline;text-decoration-color:var(--joat-y);text-decoration-thickness:2px;text-underline-offset:3px}
 html[data-holiday="tubishvat"]{--hero-img:url(hol/tubishvat.webp);--ht:rgba(15,42,63,.35);--hmask:55%;--hiom:.24;--hpos:70% 50%}
+html[data-holiday="purim"]{--hero-img:url(hol/purim.webp);--ht:rgba(36,50,26,.35);--hmask:50%;--hiom:.24;--hpos:85% 50%;--hposm:70% 50%;--hmask:68%;--hio:.88}
+/* hero copy over a holiday photo, wide screens too */
+html.hol-img .hero2 .lede{color:#F4F1EA}
+html.hol-img .hero2 .promise{color:#E9ECEA}
+html.hol-img .hero2 .lede,html.hol-img .hero2 .promise{text-shadow:0 1px 2px rgba(0,0,0,.5)}
