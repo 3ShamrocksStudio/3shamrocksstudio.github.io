@@ -30,13 +30,13 @@
 
   /* seasons: the site's focus follows Joe's year (his words, 30 Nov 2026) */
   var S={
-    winter:{t:'water',k:'leaks',h1:'Joe finds the real cause, and fixes it there',sub:'Leaks, repairs, carpentry and outdoor work',cta:'Book a leak check',
+    winter:{t:'water',k:'leaks',h1:'Joe finds the real cause, and fixes it there',sub:'Leaks, repairs, carpentry and outdoor work',cta:'Book Joe',
       when:'Rain season',say:'Rain season: fix it before the next storm',jobs:['Roof and ledge leaks','Damp walls and mold','Window and shower seals']},
-    spring:{t:'amber',k:'fans',h1:'Ceiling fans up before the heat',sub:'Ceiling fans, screens, repairs and carpentry',cta:'Book a fan installation',
+    spring:{t:'amber',k:'fans',h1:'Ceiling fans up before the heat',sub:'Ceiling fans, screens, repairs and carpentry',cta:'Book Joe',
       when:'Before the heat',say:'Get the house ready before the heat',jobs:['Ceiling fans','Window screens','Pergolas and mirpeset']},
-    summer:{t:'repair',k:'paint',h1:'Fresh walls, done properly',sub:'Painting, plaster, repairs and carpentry',cta:'Book a painting visit',
+    summer:{t:'repair',k:'paint',h1:'Fresh walls, done properly',sub:'Painting, plaster, repairs and carpentry',cta:'Book Joe',
       when:'Summer',say:'Long summer days, a good time to fix up',jobs:['Painting and plaster','Cupboards and doors','Outdoor wood']},
-    chagim:{t:'wood',k:'wood',h1:'Ready for the chagim',sub:'Shelves, beds, IKEA and the jobs you meant to do',cta:'Book a carpentry visit',
+    chagim:{t:'wood',k:'wood',h1:'Ready for the chagim',sub:'Shelves, beds, IKEA and the jobs you meant to do',cta:'Book Joe',
       when:'Before the chagim',say:'Guests are coming for the chagim. Let\'s get it done',jobs:['Shelves and beds','IKEA assembly','The jobs you meant to do']}
   };
   function seasonFor(d){var m=d.getMonth(),day=d.getDate();if(m>=10||m<=2)return 'winter';if(m<=5)return 'spring';if(m===6||(m===7&&day<16))return 'summer';return 'chagim';}
