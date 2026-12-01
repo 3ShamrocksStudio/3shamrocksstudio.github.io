@@ -176,14 +176,14 @@
   function applySeason(k){
     var d=S[k]; if(!d) return; curS=k;
     root.dataset.season=k;
-    document.getElementById('season-pill').textContent=d.pill+" · English-speaking handyman · Modi'in-Maccabim-Re'ut";
+    document.getElementById('season-pill').textContent="English-speaking handyman in Modi'in-Maccabim-Re'ut";
     document.getElementById('h1').innerHTML=d.h1;
     var sub=document.getElementById('season-sub'); sub.textContent=d.sub; sub.hidden=!d.sub;
     document.getElementById('hero-cta').textContent=d.cta;
     var tr=document.querySelector('.hero .trades');
     [].forEach.call(tr.children,function(a){a.classList.toggle('in',a.dataset.k===d.k)});
     var first=tr.querySelector('[data-k="'+d.k+'"]'); if(first) tr.insertBefore(first,tr.firstChild);
-    [].forEach.call(document.querySelectorAll('.tr[data-k]'),function(c){c.classList.toggle('in',c.dataset.k.split(' ').indexOf(d.k)>-1)});
+    [].forEach.call(document.querySelectorAll('.tr[data-k]'),function(c){c.classList.toggle('now',c.dataset.k.split(' ').indexOf(d.k)>-1)});
     var r=document.querySelector('#opt-problem input[value="'+d.f+'"]'); if(r){r.checked=true;setTrade();refresh();}
     accent(root,d.t);
     [].forEach.call(document.querySelectorAll('.seas button'),function(b){b.setAttribute('aria-pressed',b.dataset.season===k?'true':'false')});
