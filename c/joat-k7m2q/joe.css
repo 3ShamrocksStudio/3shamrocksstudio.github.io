@@ -712,3 +712,100 @@ html[data-season="chagim"] .hero2{background:linear-gradient(110deg,rgba(40,28,1
   @keyframes inkin{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 }
 @media (max-width:720px){.gcard{transform:rotate(-1.5deg)}.gc-wrap{padding:22px 2px}}
+
+/* ===== v10 (1 Dec 2026, Dave's notes): seasons that move, the real holidays, meeting mode, a sharper hero ===== */
+[hidden]{display:none!important}
+/* hero: the job photo sits on the right at its own size (never stretched blurry), fading into the season colour */
+:root{--hero-img:none;--ht:rgba(18,46,70,.5)}
+html[data-season] .hero2{background-image:none}
+html[data-season="winter"] .hero2{background:linear-gradient(160deg,#0F2A3F 0%,#1A3A55 55%,#16303F 100%)}
+html[data-season="winter"]{--hero-img:url(roof.jpg);--ht:rgba(15,42,63,.45)}
+html[data-season="spring"] .hero2{background:linear-gradient(160deg,#24321A 0%,#3B4A22 55%,#2A3519 100%)}
+html[data-season="spring"]{--hero-img:url(shed.jpg);--ht:rgba(36,50,26,.45)}
+html[data-season="summer"] .hero2{background:linear-gradient(160deg,#3A1F10 0%,#6B3415 55%,#4A2410 100%)}
+html[data-season="summer"]{--hero-img:url(bed.jpg);--ht:rgba(58,31,16,.45)}
+html[data-season="autumn"] .hero2{background:linear-gradient(160deg,#2E2010 0%,#4E3516 55%,#3A2812 100%)}
+html[data-season="autumn"]{--hero-img:url(shelf.jpg);--ht:rgba(46,32,16,.45)}
+html[data-holiday="hanukkah"] .hero2{background:linear-gradient(160deg,#100D0A 0%,#1B150F 55%,#21170D 100%)}
+html[data-holiday="hanukkah"]{--hero-img:url(hol/hanukkah.webp);--ht:rgba(16,13,10,.15)}
+.hero2::before{left:auto;width:58%;background:linear-gradient(90deg,var(--ht),rgba(0,0,0,0) 60%),var(--hero-img) center/cover no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 42%);mask-image:linear-gradient(90deg,transparent 0,#000 42%);opacity:.62}
+/* holiday photo: it takes the ID card's place, like a doodle for the day */
+html.hol-img .hero2::before{width:66%;opacity:.95;background-position:80% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+@media (min-width:1081px){html.hol-img .hero2 .badge{visibility:hidden}}
+.hero-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+.hero2 .wrap{z-index:1}
+/* the ID badge must stay readable over any photo */
+.hero2 .badge{z-index:1}
+@media (max-width:1080px){
+  .hero2::before{width:100%;top:auto;height:62%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 55%);mask-image:linear-gradient(180deg,transparent 0,#000 55%);opacity:.32}
+  html.hol-img .hero2::before{width:100%;opacity:.42;background-position:72% 50%}
+}
+/* a note from Joe for the holiday: his pencil, not a label */
+.hol-note{display:flex;align-items:flex-start;gap:10px;margin-top:18px;font-family:var(--hand);font-weight:700;font-size:1.32rem;line-height:1.3;color:var(--joat-y);max-width:30em}
+.hol-note svg{width:24px;height:24px;flex:none;margin-top:2px}
+.hol-note a{color:var(--paper);text-decoration:underline;text-decoration-color:var(--joat-y);text-underline-offset:4px}
+html[data-holiday="hanukkah"] .season-bar .sb-jobs li::before{background:var(--joat-y)}
+/* accent picked in meeting mode */
+html[data-acc="joat"] .season-bar{color:var(--ink)}html[data-acc="joat"] .sb-jobs li::before{background:var(--ink)}
+html[data-acc="joat"] .sb-go{background:var(--ink);color:var(--joat-y)}
+/* Hebrew link and hidden sections */
+.hd .lang{font:600 .95rem/1 var(--sans);color:var(--ink-2);text-decoration:none;padding:6px 0;border-bottom:3px solid transparent}
+.hd .lang:hover{border-bottom-color:var(--amber)}
+@media (max-width:720px){.hd .lang{display:none}}
+.rates.no-calc{grid-template-columns:1fr}
+/* find Joe online: the logo stands on its own, no circle around it */
+.avatar{width:auto;height:auto;border-radius:0;background:none;box-shadow:none}
+.avatar img{width:120px}
+@media (max-width:720px){.avatar{width:auto;height:auto}.avatar img{width:96px}}
+
+/* ===== meeting mode (?meet=1): a work-order clipboard at the side ===== */
+.cf-toggle{position:fixed;right:16px;bottom:16px;z-index:70;display:inline-flex;align-items:center;gap:8px;background:#111;color:var(--joat-y);border:2px solid var(--joat-y);border-radius:6px;padding:10px 14px;font:700 .92rem/1 var(--sans);cursor:pointer;box-shadow:0 6px 18px -6px rgba(0,0,0,.5)}
+.cf-toggle svg{width:20px;height:20px}
+.cf-toggle:hover{background:#222}
+.cf-panel{position:fixed;top:0;right:0;bottom:0;z-index:80;width:min(400px,100%);background:var(--paper);color:var(--ink);border-left:8px solid var(--joat-y);box-shadow:-20px 0 50px -20px rgba(0,0,0,.45);display:flex;flex-direction:column;font-size:.95rem}
+.cf-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 12px;border-bottom:2px solid var(--ink)}
+.cf-head h2{font:800 1.7rem/1 var(--disp);outline:none}
+.cf-x{width:40px;height:40px;border:0;background:transparent;font:400 2rem/1 var(--sans);cursor:pointer;color:var(--ink);border-radius:6px}
+.cf-x:hover{background:var(--khaki)}
+.cf-body{flex:1;overflow:auto;padding:6px 18px 12px;overscroll-behavior:contain}
+.cf-body fieldset{border:0;border-bottom:1px dashed var(--line-2);margin:0;padding:12px 0}
+.cf-body legend{font:700 1rem/1.2 var(--sans);color:var(--ink);padding:0;margin-bottom:6px;float:left;width:100%}
+.cf-body legend+*{clear:both}
+.cf-opt{display:flex;align-items:flex-start;gap:10px;padding:6px 0;cursor:pointer;line-height:1.3}
+.cf-opt input{margin:2px 0 0;width:18px;height:18px;accent-color:#111;flex:none}
+.cf-opt small{display:block;color:var(--muted);font-size:.82rem;margin-top:2px}
+.cf-body input[type=text],.cf-body select{width:100%;font:500 1rem/1.2 var(--sans);padding:10px 12px;border:1.5px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);margin-top:4px}
+.cf-sw{display:flex;flex-wrap:wrap;gap:8px}
+.cf-swo{position:relative;cursor:pointer}
+.cf-swo input{position:absolute;opacity:0;inset:0}
+.cf-swo span{display:block;width:38px;height:38px;border-radius:50%;background:var(--sw);border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--line-2)}
+.cf-swo input:checked+span{box-shadow:0 0 0 3px #111}
+.cf-swo input:focus-visible+span{outline:3px solid var(--amber);outline-offset:3px}
+.cf-swo b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cf-foot{display:flex;gap:10px;padding:12px 18px;border-top:2px solid var(--ink);background:var(--paper-2)}
+.cf-foot .btn{padding:12px 16px}
+.cf-sum{padding:14px 18px 18px;background:#fff;border-top:1px solid var(--line);max-height:46vh;overflow:auto}
+.cf-sum h3{font:800 1.35rem/1 var(--disp);margin-bottom:8px}
+.cf-sum dl{display:grid;gap:6px;margin-bottom:12px}
+.cf-sum dl div{display:grid;grid-template-columns:110px 1fr;gap:8px;font-size:.9rem}
+.cf-sum dt{color:var(--muted)}.cf-sum dd{margin:0;font-weight:600}
+.cf-sum label{font-weight:700;font-size:.85rem}
+.cf-url{display:flex;gap:8px;margin-top:4px}
+.cf-url input{flex:1;min-width:0;font:500 .85rem/1.2 var(--sans);padding:9px 10px;border:1.5px solid var(--ink);border-radius:6px}
+.cf-live{font-size:.85rem;color:var(--out);margin-top:8px;min-height:1.2em}
+@media (min-width:1081px){html.cf-open body{padding-right:400px}html.cf-open .hd{right:400px}}
+@media (max-width:720px){
+  .cf-toggle{bottom:88px;right:12px;padding:9px 12px}
+  .cf-panel{top:auto;left:0;width:100%;max-height:78vh;border-left:0;border-top:8px solid var(--joat-y);border-radius:16px 16px 0 0;box-shadow:0 -20px 50px -20px rgba(0,0,0,.5)}
+  .cf-sum{max-height:34vh}
+}
+
+/* closing banner: the season's job photo at its own size on the right, never stretched blurry */
+.final{position:relative;overflow:hidden;background:var(--char)}
+.final::before{content:"";position:absolute;top:0;bottom:0;right:0;width:55%;background:var(--hero-img) center/cover no-repeat;opacity:.4;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 55%);mask-image:linear-gradient(90deg,transparent 0,#000 55%)}
+.final .wrap{position:relative;z-index:1}
+@media (max-width:720px){.final::before{width:100%;opacity:.22}}
+/* footer: THE JOAT in negative, no box around it */
+.ft .ft-logo{height:48px;width:auto;background:none;border-radius:0;padding:0}
