@@ -299,6 +299,15 @@ section.blk{padding-block:84px}
   .find code{white-space:normal}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+/* 1 Dec polish: no empty gap under the scan box, one radius family in the hero, signals follow the fix list */
+.status:empty{min-height:0;margin-top:0}
+.scan{border-radius:10px}.scan .btn{border-radius:5px}.mini{border-radius:10px}
+.mini figcaption,.pie-wrap li,.sig span span,.cell p{text-wrap:pretty}
+@media (min-width:1001px){
+  .row2>.cell:first-child{align-self:start;position:sticky;top:88px;border-right:0;border-bottom:0}
+  .row2>.cell:last-child{border-left:1px solid var(--line)}
+}
+@media print{.row2>.cell:first-child{position:static}}
 </style>
 </head>
 <body>
