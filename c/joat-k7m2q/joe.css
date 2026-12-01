@@ -503,3 +503,148 @@ html[data-season="chagim"] .coat i:nth-child(4),html[data-season="chagim"] .coat
 .t-said span{display:block;font:600 .8rem/1 var(--sans);color:var(--muted);margin-top:4px}
 .stamp{position:absolute;right:22px;bottom:26px;font:800 1.5rem/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--repair);border:3px solid var(--repair);border-radius:6px;padding:6px 12px;transform:rotate(-12deg);opacity:.85}
 @media (max-width:900px){.how-grid{grid-template-columns:1fr;gap:40px}.ticket{transform:none}.ticket dl div{grid-template-columns:1fr;gap:2px}.stamp{position:static;display:inline-block;margin-top:14px}}
+
+/* ===== v9 (1 Dec 2026, Dave's notes): calm and straight to the point. Joe's ID card up top, no rain, no house picker,
+   one booking path, compact reviews, a social "find Joe" card, a gift card that feels like a gift. ===== */
+.hero2{background:var(--char);color:var(--paper);position:relative;overflow:hidden}
+.hero2::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 70% at 88% 18%,rgba(224,160,46,.14),transparent 62%);pointer-events:none}
+.hero2 .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:center;padding-block:64px 72px}
+.hero2 h1{font-size:clamp(3rem,6.4vw,5.9rem);font-weight:800;line-height:.92;color:var(--paper);max-width:11.5em}
+.hero2 .lede{font-size:1.25rem;line-height:1.45;color:#e7e3d8;margin-top:22px;max-width:30em}
+.hero2 .promise{font-size:1.05rem;color:#b9c1be;margin-top:10px;max-width:32em}
+.hero2 .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.h2-by{display:none}
+.h2-rev{margin-top:30px;padding-top:20px;border-top:1px solid rgba(247,244,236,.14);max-width:34em}
+.h2-rev .stars{display:flex;gap:3px;color:var(--amber)}
+.h2-rev .stars svg{width:18px;height:18px}
+.h2-rev blockquote{font-family:var(--hand);font-weight:700;font-size:1.3rem;line-height:1.3;margin-top:8px;color:var(--paper)}
+.h2-rev figcaption{font-size:.9rem;color:#a9b2ae;margin-top:6px;display:flex;gap:14px;flex-wrap:wrap}
+.h2-rev figcaption a{color:var(--amber);font-weight:700}
+/* Joe's ID card: the object a tradesman shows at your door */
+.badge{position:relative;justify-self:center;width:min(100%,380px);background:var(--paper);color:var(--ink);border-radius:18px;padding:30px 22px 0;box-shadow:0 40px 80px -36px rgba(0,0,0,.75);transform:rotate(2deg);overflow:hidden;border-top:10px solid var(--accent)}
+.badge .clip{position:absolute;top:10px;left:50%;width:62px;height:12px;margin-left:-31px;border-radius:8px;background:var(--char);box-shadow:inset 0 2px 3px rgba(0,0,0,.4)}
+.b-top{display:flex;align-items:center;gap:12px;margin-top:6px}
+.b-top img{width:64px;height:auto}
+.b-top span{font:800 1.5rem/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.b-photo{width:100%;aspect-ratio:420/470;object-fit:cover;object-position:30% 30%;border-radius:10px;margin-top:16px;background:var(--khaki)}
+.b-name{font:800 2.3rem/1 var(--disp);margin-top:14px}
+.badge dl{margin:10px 0 18px;display:grid;gap:6px}
+.badge dl div{display:grid;grid-template-columns:76px 1fr;gap:10px;font-size:.92rem;line-height:1.35}
+.badge dt{color:var(--muted)}
+.badge dd{margin:0;font-weight:600}
+.badge .coat{height:12px;margin:0 -22px}
+/* compact reviews with real job photos */
+.cases2{background:var(--paper-2)}
+.cases2 h2{font-size:clamp(2.2rem,4vw,3.2rem);font-weight:800}
+.rv2-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin-top:32px;align-items:start}
+.rv2{background:#fff;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);border-top:6px solid var(--c)}
+.rv2 img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.rv2>div{padding:16px 18px 18px}
+.rv2-tag{font:700 .82rem/1 var(--sans);color:var(--c)}
+.rv2 h3{font-size:1.4rem;font-weight:800;margin-top:6px}
+.rv2 blockquote{font-size:.95rem;line-height:1.5;color:var(--ink-2);margin-top:8px}
+.rv2 .who{font-weight:700;font-size:.9rem;margin-top:10px}
+/* one way to book */
+.book2{background:var(--paper)}
+.book2-grid{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:48px;align-items:start}
+.book2 h2{font-size:clamp(2.6rem,5vw,4.2rem);font-weight:800}
+.book2-side p{font-size:1.08rem;color:var(--ink-2);margin-top:14px;max-width:26em}
+.book2-side .alt{font-weight:700;color:var(--ink);margin-top:26px}
+.book2-side .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.book2-cal{background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh-2);overflow:hidden;border-top:8px solid var(--accent)}
+.book2-cal .cal{min-height:700px}
+.book2-cal .cal-wait{padding:24px}
+/* find Joe online: a profile card */
+.social{background:var(--paper-2)}
+.profile{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px 26px;align-items:center;background:#fff;border-radius:var(--r-lg);padding:28px;border:1px solid var(--line);box-shadow:var(--sh-1)}
+.avatar{width:124px;height:124px;border-radius:50%;background:var(--paper);display:grid;place-items:center;box-shadow:0 0 0 4px #fff,0 0 0 8px var(--amber)}
+.avatar img{width:84px;height:auto}
+.p-txt h2{font-size:clamp(2.2rem,4vw,3.2rem);font-weight:800}
+.p-txt p{color:var(--ink-2);margin-top:8px;max-width:34em}
+.p-links{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sl{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--r-md);text-decoration:none;color:#fff;font-size:.9rem;line-height:1.25}
+.sl svg{width:26px;height:26px;flex:none}
+.sl b{display:block;font-size:1.02rem}
+.sl.ig{background:linear-gradient(135deg,#7b3fb8,#d13a6b 55%,#f0a03b)}
+.sl.fb{background:#1f5fbf}
+.sl.wa{background:var(--out)}
+.sl.ma{background:var(--slate)}
+.sl:hover{filter:brightness(1.08)}
+.social .reel-row{margin-top:22px}
+/* Joe's Dough: a gift card that feels like a gift */
+.dough2{background:var(--amber-l);overflow:hidden}
+.dough2-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.dough2 h2{font-size:clamp(2.8rem,5.4vw,4.6rem);font-weight:800}
+.d-copy>p{color:var(--ink-2);margin-top:14px;max-width:30em;font-size:1.05rem}
+.amts2{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
+.amts2 button{width:78px;height:78px;border-radius:50%;border:3px solid var(--amber-d);background:#fff;font:800 1.7rem/1 var(--disp);color:var(--ink);cursor:pointer;box-shadow:0 5px 0 var(--amber-d);transition:transform .12s,background .12s}
+.amts2 button:hover{transform:translateY(-2px)}
+.amts2 button[aria-pressed="true"]{background:var(--amber);transform:translateY(2px);box-shadow:0 3px 0 var(--amber-d)}
+.pay2{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:26px}
+.pay2 span{font-size:1rem;color:var(--ink-2)}
+.pay2 b{font:800 1.5rem/1 var(--disp);color:var(--ink)}
+.gc-wrap{display:grid;place-items:center;padding:30px 10px}
+.gcard{position:relative;width:min(100%,440px);aspect-ratio:1.58/1;border-radius:18px;background:var(--char);color:var(--paper);overflow:hidden;transform:rotate(-5deg);box-shadow:0 44px 70px -34px rgba(26,34,37,.6)}
+.gc-stripes{position:absolute;right:-60px;top:-40px;width:230px;height:150%;display:flex;transform:rotate(24deg)}
+.gc-stripes i{flex:1}
+.gc-stripes i:nth-child(1){background:var(--water)}.gc-stripes i:nth-child(2){background:var(--damp)}.gc-stripes i:nth-child(3){background:var(--repair)}.gc-stripes i:nth-child(4){background:var(--wood)}.gc-stripes i:nth-child(5){background:var(--out)}.gc-stripes i:nth-child(6){background:var(--amber)}
+.gc-bow{position:absolute;left:0;right:0;top:38%;height:16px;background:var(--amber);box-shadow:0 2px 0 var(--amber-d)}
+.gc-bow::before,.gc-bow::after{content:"";position:absolute;top:-22px;width:46px;height:46px;border:12px solid var(--amber);border-radius:50% 50% 50% 0;left:calc(30% - 46px);transform:rotate(-30deg)}
+.gc-bow::after{left:30%;border-radius:50% 50% 0 50%;transform:rotate(30deg)}
+.gc-in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px}
+.gc-top{display:flex;align-items:center;gap:12px}
+.gc-logo{background:var(--paper);border-radius:10px;padding:6px 8px;display:inline-flex}
+.gc-logo img{width:58px;height:auto}
+.gc-top .hand{font-size:1.5rem;color:var(--paper)}
+.gc-amt span{font:800 4.4rem/1 var(--disp);color:var(--amber);text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.gc-amt small{display:block;font:600 .9rem/1.2 var(--sans);color:#d7dcda;margin-top:2px}
+.gc-to{font-size:1.05rem;color:#d7dcda}
+.gcard.pop{animation:gpop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes gpop{0%{transform:rotate(-5deg) scale(.96)}60%{transform:rotate(-3deg) scale(1.03)}100%{transform:rotate(-5deg) scale(1)}}
+/* Meet Joe: his book on the table */
+.meet2{background:var(--paper)}
+.meet2-grid{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:56px;align-items:center}
+.cover img{width:100%;max-width:280px;border-radius:4px 10px 10px 4px;box-shadow:-8px 0 0 -2px #d9d3c3,0 30px 60px -26px rgba(26,34,37,.55);transform:rotate(-3deg)}
+.meet2 h2{font-size:clamp(2.6rem,5vw,4.2rem);font-weight:800}
+.meet2 blockquote{font:700 italic clamp(1.8rem,3vw,2.6rem)/1.05 var(--disp);margin-top:14px}
+.meet2 p{color:var(--ink-2);margin-top:16px;max-width:36em;font-size:1.05rem}
+.meet2 a{color:var(--water);font-weight:700}
+/* logos are never cropped */
+.final .f-logo{background:var(--paper);border-radius:14px;padding:12px 16px;display:inline-flex}
+.final .f-logo img{width:110px;height:auto;background:none;border-radius:0;padding:0}
+@media (max-width:1080px){
+  .hero2 .wrap,.book2-grid,.dough2-grid,.meet2-grid{grid-template-columns:1fr}
+  .p-links{grid-template-columns:1fr 1fr}
+  .badge{transform:none}
+}
+@media (max-width:720px){
+  .ribbon .wrap{flex-wrap:wrap;gap:6px}.ribbon .wrap>a{display:none}
+  .hero2 .wrap{padding-block:30px 44px;gap:28px}
+  .h2-by{display:flex;align-items:center;gap:12px;margin-bottom:16px;font-size:.95rem;color:#cfd6d3}
+  .h2-by img{width:56px;height:56px;object-fit:cover;object-position:30% 30%;border-radius:12px;border:2px solid var(--amber)}
+  .h2-by b{display:block;color:var(--paper);font-size:1.05rem}
+  .hero2 .lede{font-size:1.1rem}
+  .badge{display:none}
+  .profile{grid-template-columns:1fr;text-align:left}
+  .avatar{width:96px;height:96px}.avatar img{width:64px}
+  .p-links{grid-template-columns:1fr}
+  .cover img{max-width:200px}
+  .gc-amt span{font-size:3.4rem}
+}
+@media (prefers-reduced-motion:reduce){.gcard.pop{animation:none}}
+.rv2-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.rv2{display:flex;flex-direction:column}.rv2>div{display:flex;flex-direction:column;flex:1}.rv2 .who{margin-top:auto;padding-top:10px}
+@media (max-width:900px){.rv2-grid{grid-template-columns:1fr}}
+@media (max-width:620px){
+  .tr-grid{grid-template-columns:1fr;gap:10px}
+  .tr{flex-direction:row}
+  .tr .top{display:none}
+  .tr figure{flex:0 0 120px;border-left:6px solid var(--c)}
+  .tr img{height:100%;aspect-ratio:auto;min-height:150px}
+  .tr .ico{display:none}
+  .tr .t{padding:14px 14px 14px}
+  .tr h3{font-size:1.45rem}
+  .tr p{font-size:.88rem}
+  .social .reel-row{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;padding-bottom:6px}
+  .social .reel{flex:0 0 62%;scroll-snap-align:start}
+}
