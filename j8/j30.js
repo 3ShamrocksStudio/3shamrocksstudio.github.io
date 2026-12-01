@@ -21,7 +21,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '17.3.0';
+  var VER = '17.4.0';
   try { localStorage.setItem('j8x:splash', String(Date.now())); } catch (e) {} /* the 14.x black splash stays off under 2.0 */
   var J = function () { return window.J8 || null; };
   var X = function () { return window.j8x || null; };
@@ -258,6 +258,11 @@
   }
   function dPick(a) { var k = S.pick[a.id] != null ? S.pick[a.id] : a.chosen != null ? String(a.chosen) : ''; return dOpts(a).some(function (o) { return o.key === k; }) ? k : ''; }
   function key(k) { return '<kbd aria-hidden="true">' + k + '</kbd>'; }
+  /* 17.4 (Dave, 1 Dec 2026): a comment on any single message, so J8NIX knows what to change on that one item */
+  function cmtBox(id) { var he = lang() === 'he';
+    if (S.cmt !== id) return '<button type="button" class="lnk" data-x="cmt" data-id="' + esc(id) + '">' + esc(he ? 'להגיב' : 'Comment') + '</button>';
+    return '<div class="cmtb"><label class="sr" for="j8cm">' + esc(he ? 'התגובה שלך על ההודעה הזו' : 'Your comment on this message') + '</label><textarea id="j8cm" rows="2" dir="auto" placeholder="' + esc(he ? 'מה לשנות או לעשות עם ההודעה הזו?' : 'What should J8NIX change or do with this one?') + '"></textarea>'
+      + '<div class="acts two"><button type="button" class="b go" data-x="cmt-send" data-id="' + esc(id) + '">' + esc(he ? 'שליחה ל-J8NIX' : 'Send to J8NIX') + '</button><button type="button" class="b" data-x="cmt">' + esc(t('cancel')) + '</button></div></div>'; }
   function cardHtml(c, inList, total) {
     var h = cardBody(c, inList, total);
     if (!inList && total) h = h.replace('<div class="ch">', '<div class="ch"><span class="no" aria-label="1 ' + esc(t('of')) + ' ' + total + '">1/' + total + '</span>');
@@ -275,8 +280,8 @@
     } else if (c.k === 'batch') {
       var b = c.b, n = b.L.length, op = S.bprev === b.k;
       h += '<p class="why">' + n + ' ' + esc(t('people')) + ' · ' + esc(t('once')) + (b.hard ? ' · ' + b.hard + ' ' + esc(t('leftOut')) : '') + '</p>';
-      b.L.slice(0, 3).forEach(function (x) { h += '<div class="prev"><b dir="auto">' + esc(whoOf(x)) + '</b><p dir="auto">' + esc(cut(op ? textOf(x) : whyNow(x), op ? 220 : 80)) + '</p></div>'; });
-      if (n > 3) h += '<p class="meta">+ ' + (n - 3) + ' ' + esc(t('moreN')) + '</p>';
+      b.L.slice(0, op ? 50 : 3).forEach(function (x) { h += '<div class="prev"><b dir="auto">' + esc(whoOf(x)) + '</b><p dir="auto">' + esc(cut(op ? textOf(x) : whyNow(x), op ? 220 : 80)) + '</p>' + (op ? '<div class="sub">' + cmtBox(x.id) + '</div>' : '') + '</div>'; });
+      if (n > 3 && !op) h += '<p class="meta">+ ' + (n - 3) + ' ' + esc(t('moreN')) + '</p>';
       h += '<div class="acts two"><button type="button" class="b go" data-x="batch-go" data-id="' + esc(b.k) + '"' + (S.busy ? ' disabled' : '') + '>' + esc(t('goAll')) + ' ' + n + (inList ? '' : key('G')) + '</button>' + (hold || '<span></span>') + '</div>';
       if (!op) h += '<div class="sub"><button type="button" class="lnk" data-x="bprev" data-id="' + esc(b.k) + '">' + esc(t('readAll')) + '</button></div>';
     } else if (c.k === 'ap') {
@@ -294,7 +299,7 @@
         var hb = li.hard && armed('hb-' + ap.id), sk = armed('st-' + ap.id);
         h += '<div class="acts"><button type="button" class="b go' + (hb ? ' arm' : '') + '" data-x="go" data-id="' + esc(ap.id) + '">' + esc(hb ? t('hardAgain') : t('go')) + (inList ? '' : key('G')) + '</button>'
           + (hold || '') + '<button type="button" class="b stop' + (sk ? ' arm' : '') + '" data-x="stop" data-id="' + esc(ap.id) + '">' + esc(sk ? t('tapStop') : t('stop')) + (inList ? '' : key('X')) + '</button></div>';
-        if (!plan && !isTpl(ap)) h += '<div class="sub"><button type="button" class="lnk" data-x="ed" data-id="' + esc(ap.id) + '">' + esc(t('change')) + '</button></div>';
+        h += '<div class="sub">' + (!plan && !isTpl(ap) ? '<button type="button" class="lnk" data-x="ed" data-id="' + esc(ap.id) + '">' + esc(t('change')) + '</button>' : '') + cmtBox(ap.id) + '</div>';
       }
     } else if (c.k === 'design') {
       var da = c.a, O = dOpts(da), pk = dPick(da), po = O.filter(function (o) { return o.key === pk; })[0], dk = armed('st-' + da.id);
@@ -1734,7 +1739,10 @@
       + (P ? '<div><dt>' + esc(t('tk_proj')) + '</dt><dd><button type="button" class="lnk" data-x="pjopen" data-id="' + esc(k.project_id) + '" dir="auto">' + esc(cut(P.name || k.project_id, 40)) + '</button></dd></div>' : '')
       + (k.created_at ? '<div><dt>' + esc(t('tk_age')) + '</dt><dd>' + esc(dshort(k.created_at)) + '</dd></div>' : '') + '</dl>';
     if (lk) h += '<p><a class="b sm go" href="' + esc(lk) + '" target="_blank" rel="noopener noreferrer">' + esc(k.link_text && k.link_text.length < 28 ? k.link_text : t('tk_link')) + '</a></p>';
-    if (k.action) h += '<details class="tkd"' + (String(k.action).length < 600 ? ' open' : '') + '><summary>' + esc(t('tk_steps')) + '</summary><div class="txt" dir="auto">' + esc(k.action) + '</div>' + (k.why ? '<p class="meta" dir="auto">' + esc(k.why) + '</p>' : '') + '</details>';
+    if (k.action) { /* 17.4 (Dave, 1 Dec 2026): a task with several parts (an email, a post…) gets a comment button on each part */
+      var parts = String(k.action).split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean), he4 = lang() === 'he';
+      var body = parts.length > 1 ? parts.map(function (x, i) { return '<div class="tkit"><div class="txt" dir="auto">' + esc(x) + '</div><button type="button" class="lnk sm" data-x="tkq" data-id="' + i + '">' + esc(he4 ? 'להגיב על החלק הזה' : 'Comment on this part') + '</button></div>'; }).join('') : '<div class="txt" dir="auto">' + esc(k.action) + '</div>';
+      h += '<details class="tkd"' + (String(k.action).length < 600 || parts.length > 1 ? ' open' : '') + '><summary>' + esc(t('tk_steps')) + '</summary>' + body + (k.why ? '<p class="meta" dir="auto">' + esc(k.why) + '</p>' : '') + '</details>'; }
     var TH = tkThread(k.id), nowMs = Date.now();
     h += '<section class="tkt" aria-label="' + esc(t('tk_talk')) + '"><h2>' + esc(t('tk_talk')) + '</h2>' + (TH.length ? '<ol>' + TH.map(function (c) {
       var rep = String(c.reply || '').trim(), done = c.status === 'done' || !!c.answered_by, e = tkEta(c.at), stg = done ? 'ans' : c.status === 'routed' ? 'work' : 'seen', lateR = !done && nowMs > e.ms;
@@ -1764,6 +1772,10 @@
     var j = J(); if (!j || !j.tasks) return false; var k = tkOne(id);
     var run = function (act, args, msg, undo) { return j.tasks.act(id, act, args).then(function () { S.tkSheet = null; S.tkWhy = null; render(true); say(msg, undo || null); }, fail); };
     if (x === 'tkopen') { S.tkBack = S.sp === 'tk' ? S.tkBack : S.sp; S.tk = id; S.tkSheet = null; S.tkDraft = ''; go('tk'); return true; }
+    if (x === 'tkq') { var kq = tkOne(S.tk), pq = kq ? String(kq.action || '').split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean)[+id] : ''; if (!pq) return true;
+      var lq = pq.split('\n')[0].replace(/\s+/g, ' ').trim(); if (lq.length > 70) lq = lq.slice(0, 69) + '…'; var ta0 = sr.getElementById('j8tkm'), cur = String(ta0 && ta0.value || '').trim();
+      S.tkDraft = (cur ? cur + '\n' : '') + (lang() === 'he' ? 'לגבי ״' + lq + '״: ' : 'About "' + lq + '": '); render(true);
+      var ta = sr.getElementById('j8tkm'); if (ta) { ta.focus(); try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {} ta.scrollIntoView({ block: 'center' }); } return true; }
     if (x === 'tkback') { go(S.tkBack && S.tkBack !== 'tk' ? S.tkBack : 'tasks'); return true; }
     if (x === 'tkf') { S.tkf = id; render(true); return true; }
     if (x === 'fxhide') { S.fxHide = 1; render(true); return true; }
@@ -2035,6 +2047,11 @@
     if (x === 'undo') { if (undoFn) { struggle(S.sp, 'undo'); var f = undoFn; undoFn = null; var te = sr.getElementById('j2t'); if (te) te.classList.remove('on'); f(); } return; }
     if (x === 'hold') { if (S.fa && String(id) === String(S.fa)) faClear(); leave(id, 'hold', function () { S.held[id] = 1; render(true); say(t('heldT2'), function () { delete S.held[id]; render(true); }); }); return; }
     if (x === 'unhold') { S.held = {}; render(true); return; }
+    if (x === 'cmt') { S.cmt = S.cmt === id || !id ? null : id; render(true); var cm = sr.getElementById('j8cm'); if (cm) cm.focus(); return; }
+    if (x === 'cmt-send') { var ct = sr.getElementById('j8cm'), cv = String(ct && ct.value || '').trim(); if (!cv) { if (ct) ct.focus(); return; }
+      var ca = aps().filter(function (a) { return a.id === id; })[0] || {}; el.disabled = true;
+      J().inbox.send(ca.project_id || 'p-general', 'About ' + (ca.kind || 'item') + ' ' + id + ' (' + whoOf(ca) + '): ' + cv, undefined, id).then(function () { S.cmt = null; render(true); say(lang() === 'he' ? 'נשלח ל-J8NIX' : 'Sent to J8NIX'); }, function () { el.disabled = false; say(t('fail')); });
+      return; }
     if (x === 'tdall') { try { localStorage.setItem('j8:tdall', tdAll() ? '0' : '1'); } catch (e) {} render(true); return; }
     if (x === 'tz') { S.tz = id === '2m' ? '2m' : '2w'; S.tOff = 0; try { localStorage.setItem('j8:tz', S.tz); } catch (e) {} render(true); return; }
     if (x === 'tsh') { var hs = S.tz === '2m' ? 30 : 7; S.tOff = +id === 0 ? 0 : S.tOff + (+id > 0 ? hs : -hs); render(true); if (+id === 0) { var tb = sr.querySelector('[data-x="tsh"][data-id="1"]'); if (tb) tb.focus(); } return; }
