@@ -648,3 +648,14 @@ html[data-season="chagim"] .coat i:nth-child(4),html[data-season="chagim"] .coat
   .social .reel-row{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;padding-bottom:6px}
   .social .reel{flex:0 0 62%;scroll-snap-align:start}
 }
+/* verifier fixes, 1 Dec: bow clear of the amount, calendar without the empty tail, sticky bar hides while the hero buttons show */
+.gc-bow{left:auto;right:30%;top:0;bottom:0;width:16px;height:auto;box-shadow:2px 0 0 var(--amber-d)}
+.gc-bow::before{top:26%;left:-40px}
+.gc-bow::after{top:26%;left:10px}
+.gc-to{max-width:62%}
+@media (min-width:561px){.book2-cal .cal,.book2-cal .cal iframe{height:620px!important;min-height:620px}}
+.bar{transition:transform .25s ease}
+.hero-on .bar{transform:translateY(120%)}
+.gc-bow::before,.gc-bow::after{width:44px;height:30px;border:9px solid var(--amber);border-radius:50%;top:calc(26% - 6px)}
+.gc-bow::before{left:-40px;transform:rotate(22deg)}
+.gc-bow::after{left:12px;transform:rotate(-22deg)}

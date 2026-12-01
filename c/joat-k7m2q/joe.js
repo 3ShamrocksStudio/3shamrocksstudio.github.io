@@ -58,6 +58,9 @@
   var req=$('request');
   if(req&&'IntersectionObserver' in window){var co=new IntersectionObserver(function(es){if(es[0].isIntersecting){loadCal();co.disconnect();}},{rootMargin:'700px 0px'});co.observe(req);}else loadCal();
 
+  /* phone: the sticky contact bar waits until the hero's own buttons scroll away */
+  var hero=document.querySelector('.hero2');
+  if(hero&&'IntersectionObserver' in window){new IntersectionObserver(function(es){root.classList.toggle('hero-on',es[0].intersectionRatio>=0.35);},{threshold:[0,0.35,0.6]}).observe(hero);}
   var q=null;try{q=new URLSearchParams(location.search).get('season')}catch(x){}
   applySeason(S[q]?q:seasonFor(new Date()));
 })();
