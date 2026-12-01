@@ -197,6 +197,8 @@ h3{font-size:20px;margin:0 0 6px;font-weight:700}
 
 /* my story: what ChatGPT said vs what my site says */
 .story{background:var(--paper)}
+.story .sheet.proof{margin-top:22px;box-shadow:inset 0 0 0 3px var(--ink)}
+.list li .bar{display:block;height:12px;background:var(--grey)}
 .story .proof{margin-top:22px;border-top:3px solid var(--ink)}
 .story .row{display:grid;grid-template-columns:1fr;gap:4px;padding:14px 0;border-bottom:1px solid var(--line)}
 @media(min-width:640px){.story .row{grid-template-columns:8em 1fr 1fr;gap:16px;align-items:baseline}}
@@ -392,7 +394,7 @@ footer bdi{white-space:nowrap}
         <ul class="checks3">
           <li><div class="sm-row"><span class="t">הרשימה</span><span class="s">לא הופעתם<small>ה-AI המליץ על 3 אחרים</small></span></div></li>
           <li><div class="sm-row"><span class="t">ההיכרות</span><span class="s">מכיר חלקית<small>יודע את השם, לא את השירותים</small></span></div></li>
-          <li><div class="sm-row"><span class="t">הדיוק</span><span class="s">טעות בעיר<small>אמר לפיד, באתר כתוב מודיעין</small></span></div></li>
+          <li><div class="sm-row"><span class="t">הדיוק</span><span class="s">טעות בשירותים<small>אמר הלבנת שיניים, באתר כתוב יישור שיניים</small></span></div></li>
         </ul>
       </div>
     </aside>
@@ -405,14 +407,19 @@ footer bdi{white-space:nowrap}
 
 <section class="band story" aria-labelledby="story-h">
   <div class="wrap narrow">
-    <h2 id="story-h">ChatGPT שלח את הסטודיו שלי ללפיד</h2>
-    <p>ChatGPT אמר לי שהסטודיו שלי נמצא בלפיד, ושזה סטודיו לגרפיקה. שני הפרטים לא נכונים. מצאתי מאיפה זה הגיע ותיקנתי.</p>
-    <p>לקוח שהיה שואל את אותה שאלה, היה מקבל את אותה תשובה.</p>
-    <div class="proof">
-      <div class="row"><span class="f">עיר</span><span class="said"><small>ChatGPT אמר</small><s>לפיד</s></span><span class="true"><small>באתר שלי כתוב</small><span>מודיעין</span></span></div>
-      <div class="row"><span class="f">מה אני עושה</span><span class="said"><small>ChatGPT אמר</small><s>סטודיו לגרפיקה</s></span><span class="true"><small>באתר שלי כתוב</small><span>מעצב מותג ומוצר שבונה אפליקציות עובדות עם AI</span></span></div>
+    <h2 id="story-h">הרצתי את Listd על הסטודיו שלי</h2>
+    <p>ב-1 בדצמבר 2026 בדקתי את 3Shamrocks Studio. שאלתי את Gemini מי מעצבי מותגים מומלצים במודיעין. הוא המליץ על שני עסקים אחרים, ואותי לא הזכיר.</p>
+    <p>קיבלתי 31 מתוך 100. אני מעצב מותגים 20 שנה, ובכל זאת נשארתי בחוץ.</p>
+    <div class="sheet proof">
+      <span class="stamp big out" aria-hidden="true">לא ברשימה</span>
+      <p class="asked">שאלתי את Gemini:<q>מי מעצבי מותגים מומלצים במודיעין?</q></p>
+      <ol class="list">
+        <li><span class="bar" style="width:55%"></span><span class="sr-only">עסק אחר</span></li>
+        <li><span class="bar" style="width:40%"></span><span class="sr-only">עסק אחר</span></li>
+        <li class="out"><span class="nm" lang="en" dir="ltr">3Shamrocks Studio</span><em>לא ברשימה</em></li>
+      </ol>
+      <p class="score-line">ציון 31 מתוך 100. התוצאה האמיתית מ-1 בדצמבר 2026, בלי שמות העסקים האחרים.</p>
     </div>
-    <p class="small muted" style="margin-top:12px">סיכום של מה ש-ChatGPT ענה לי, לא ציטוט מלא.</p>
   </div>
 </section>
 
