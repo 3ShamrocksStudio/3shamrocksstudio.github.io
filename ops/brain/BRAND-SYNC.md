@@ -22,26 +22,30 @@ Status marks: ✅ matches (checked, date) · ⚠️ mismatch (see the note) · �
 ---
 
 ## 1 · 3Shamrocks Studio (3SDS)
-- **Owner seat:** CDO / CMO (Studio and brand pod) · **Last synced:** 14 Nov 2026
-- **Source of truth:** `/mnt/user-data/outputs/ds/studio.md` (3SDS v4.0) and `ops/brain/brandos/` (Brand OS genome); Mac `~/Desktop/3S Projects/3SDS/`.
-- **Logo PNGs:** `assets/studio/3shamrocks.png` (on dark), `assets/studio/3shamrocks_black.png` (on light), `assets/studio/3S_logo.png`, `favicon.png`, `assets/studio/heart-on-dark.png` / `heart-on-light.png` (the mark), J8NIX badge `j8/brand/studio.png`.
-- **Colour / type:** canvas `#08080f`, purple `#8239ea` (+ `#9b59f7`, `#b07cff`), shamrock green `#3dcc6e` (text on light `#187a42`). Syne (display), Inter (body), Space Grotesk (numbers). Masculine and bold; no heart motifs beyond the logo.
+- **Owner seat:** CDO / CMO (Studio and brand pod) · **Last synced:** 1 Dec 2026 (launch set, approved by Dave 1 Dec 15:46)
+- **Source of truth:** `ops/brain/brandos/3SDS-LIVE.md` (v5-live, read from the live pages) and `ops/brain/brandos/` (Brand OS genome). Font options: `ops/brain/brandos/3S-FONT-OPTIONS-2026-12-01.md`. Older `/mnt/user-data/outputs/ds/studio.md` (v4.0) is history.
+- **Logo PNGs (never redrawn):** `assets/studio/3shamrocks.png` (on dark), `assets/studio/3shamrocks_black.png` (on light), `assets/studio/3S_logo.png`, `favicon.png`, `assets/studio/heart-on-dark.png` / `heart-on-light.png` (the mark), J8NIX badge `j8/brand/studio.png`.
+- **Colour / type:** flat black `#000`, one action colour shamrock green `#8be36a` (black text on it), press bar = registration crosshair + green `#8be36a` / teal `#2fb7c9` / grape `#9b59f7` / white. Violet `#8239ea` and all purple glows retired. Adobe Fonts kit `clg6guu`: Neutronic Rounded Black (display, upper case), Omnes Hebrew (Hebrew display), Forma DJR Hebrew Text (text, EN + HE). Radius 3px. Masculine and bold; no heart motifs beyond the logo.
+- **Kit:** `assets/studio/kit-2026-12/` (LinkedIn banner, Gumroad header, proposal cover template).
 
 | Surface | Where | Status |
 |---|---|---|
-| Home page | `index.html` → https://3shamrocks.com/ | ✅ 14 Nov |
-| Case-page footers (logo + links) | `work/*.html` (`.sf3` footer) | ✅ 14 Nov (accessibility statement link added) |
-| Work with me | `work-with-me.html` | ✅ 14 Nov ("we" removed) |
-| Brand Sprint / Founder audit | `sprint/index.html`, `audit/index.html` | ✅ 14 Nov (PNG logo; Sprint's "together we agree" is the client-and-Dave "we", kept) |
-| Link page (bio link) | `links/index.html` | ✅ 14 Nov |
-| OG image / favicon | `assets/og/og-home.jpg` · `favicon.png` | ⚠️ og-home (8 Nov) shows the old Chore Royale screen; refresh needs Dave's OK (he approves home carousel screens) |
-| Gumroad store | https://markodave.gumroad.com (store name/avatar) | 🔍 avatar and bio not checked |
+| Home page | `index.html` → https://3shamrocks.com/ | ✅ 1 Dec (launch set) |
+| Case-page footers (logo + links) | `work/*.html` (`.sf3` footer, 8 pages) | ✅ 1 Dec (black sign-off, press bar, full © line) |
+| Case pages (body) | `work/*.html` | — each sits on its own product brand |
+| Work with me | `work-with-me.html` | ✅ 1 Dec |
+| Brand Sprint / Founder audit | `sprint/index.html`, `audit/index.html` | ✅ 1 Dec |
+| Shop | `shop/index.html` | ✅ 1 Dec header and type; product cards keep their own colours |
+| Link page (bio link) | `links/index.html` | ✅ 1 Dec (flat black, no light theme) |
+| OG image / favicon | `assets/og/og-home.jpg` · `favicon.png` | ⚠️ og-home (8 Nov) still the old look; refresh with the launch-set look (needs Dave's OK on the home carousel screen) |
+| Gumroad store | https://markodave.gumroad.com (store header/avatar) | 🔒 new header ready: `assets/studio/kit-2026-12/gumroad-header.png`; Dave uploads (his login) |
 | Instagram | @3shamrocks.studio · https://www.instagram.com/3shamrocks.studio/ | 🔍 bio, avatar, link |
-| LinkedIn (personal) | https://www.linkedin.com/in/davemarkovich/ | 🔍 banner, headline, featured links |
+| LinkedIn (personal) | https://www.linkedin.com/in/davemarkovich/ | 🔒 new banner ready: `assets/studio/kit-2026-12/linkedin-banner.png` (1584×396); Dave uploads |
 | LinkedIn (company) | /company/3shamrocks (found in files, not verified) | 🔍 exists? logo, banner |
 | Google Maps listing | "3Shamrocks Studio for Brand & Design" · https://maps.google.com/?cid=18334575276684160102 | 🔍 logo, cover |
-| Decks / docs | `/mnt/user-data/outputs/Services-Kit-2026-10-31/`, `/mnt/user-data/outputs/cv/`, Brand OS offer copy (`ops/brain/brandos/`) | 🔍 re-check on next studio brand change |
-| J8NIX badge / PCOL | `j8/brand/studio.png` · `j8/app.js` PCOL `p-site`… `['#8239EA','#3DCC6E']` | ✅ 14 Nov |
+| Proposals / quotes | `assets/studio/kit-2026-12/proposal-cover.html` (A4, client logo + product photo + client colour slots) | ✅ 1 Dec template |
+| Decks / docs | `/mnt/user-data/outputs/Services-Kit-2026-10-31/`, `/mnt/user-data/outputs/cv/`, Brand OS offer copy | ⚠️ still the violet look; move to 3SDS-LIVE v5 on next use |
+| J8NIX badge / PCOL | `j8/brand/studio.png` · `j8/app.js` PCOL `p-site` `['#8239EA','#3DCC6E']` | ⚠️ PCOL still violet; change to `['#8BE36A','#2FB7C9']` in the next J8NIX deploy (J8NIX team) |
 
 ## 2 · J8NIX
 - **Owner seat:** CPO (Products lab) / CTO for the app · **Last synced:** 15 Nov 2026 · **UPDATED: brand identity v5** (from Dave's new `J8NIX.ai`)

@@ -1,62 +1,81 @@
-# 3SDS live token sheet (v4.1-live, 16 Nov 2026)
+# 3SDS live token sheet (v5-live, 1 Dec 2026, launch set)
 
-**What this is.** The studio look as it ships today on 3shamrocks.com, read from the page code. Every page, report, doc, deck or J8NIX surface built for Dave or a client in the studio brand uses these values (BRAIN.md §−6.L, 15 Nov 08:32: "the live site wins until the spec is updated").
+**What this is.** The studio look as it ships today on 3shamrocks.com, read from the page code. Every page, report, doc, deck or J8NIX surface built for Dave or a client in the studio brand uses these values ("the live site wins until the spec is updated").
 
-**Source (read 16 Nov 2026, night shift):** `sprint/index.html` lines 12–155 (`:root` at line 25). Cross-checked against `index.html` `:root` (homepage): same colours, fonts, radius and easing; the homepage adds `--violet-3` and `--panel` (listed below).
+**Source (1 Dec 2026):** `index.html` `:root` (homepage) and `sprint/index.html` `:root`. Same values on `work-with-me.html`, `shop/index.html`, `audit/index.html`, `links/index.html`. Approved by Dave 1 Dec 2026 15:46 ("proceed hands-free for all things", note: "use Adobe fonts"). Mockups: the "Press check" board, sheet `r2-3s`.
 
-**Supersedes for studio pages:** 3s-status `design-systems/3shamrocks-studio/DESIGN-SYSTEM.md` v4.0 §2 colours, fonts (Syne / Inter / Space Grotesk) and radius (14px). That file is read-only history; its architecture (one brand block per product, shared components) still holds. Product brands (SH✡MER, LickPick, J8NIX…) keep their own brand files: this sheet is the **studio** brand only.
+**Supersedes:** v4.1-live (16 Nov 2026: violet `#8239ea` accent, hero glow, Bricolage Grotesque / Instrument Sans / Heebo, three-dot eyebrows). Those are retired. Product brands keep their own brand files: this sheet is the **studio** brand only.
+
+**Source object:** a print proof sheet. Registration crosshair, colour bar, flat black stock.
 
 ## 1. Colour
 
-| Token | Value | Role on the live site | Contrast (WCAG, computed 16 Nov) |
+| Token | Value | Role | Contrast |
 |---|---|---|---|
-| `--bg` | `#000` | page background | — |
-| `--surface` | `#0d0a17` | forms, panels, output boxes | — |
-| `--surface-2` | `#151024` | raised surface (sprint page) | — |
-| `--panel` | `rgba(255,255,255,.045)` | homepage panels | — |
-| `--ink` | `#f6f4ff` | headings, body on dark | 19.30:1 on `#000` · 17.99:1 on surface |
-| `--ink-2` | `rgba(236,232,255,.76)` | lede, secondary text | 9.94:1 on `#000` · 9.56:1 on surface |
-| `--ink-3` | `rgba(236,232,255,.56)` | eyebrows, muted labels | 5.57:1 on `#000` · 5.56:1 on surface |
-| `--violet` | `#8239ea` | brand accent, hero glow `rgba(130,57,234,.30)` | 3.72:1 on `#000` → large text / UI only; white on it 5.64:1 |
-| `--violet-2` | `#b07cff` | accent text on dark (h1 line 2), focus ring, button glow | 7.17:1 on `#000` |
-| `--violet-3` | `#d9c4ff` | homepage only, light accent | — |
-| `--grape` | `#9b59f7` | third brand dot | 5.17:1 on `#000` |
-| `--teal` | `#2fb7c9` | second brand dot | 8.74:1 on `#000` |
-| `--green` | `#8be36a` | first brand dot, progress bars (the shamrock) | 13.29:1 on `#000` |
-| `--line` | `rgba(255,255,255,.12)` | every hairline and border | — |
+| `--bg` | `#000` | flat black ground. No glows, no gradients, no aurora | — |
+| `--surface` | `#0d0d0d` | forms, panels | — |
+| `--surface-2` | `#161616` | raised surface | — |
+| `--ink` | `#f6f4ff` | headings, body | 19.30:1 on `#000` |
+| `--ink-2` | `rgba(236,232,255,.76)` | lede, secondary text | 9.94:1 |
+| `--ink-3` | `rgba(236,232,255,.56)` | muted labels | 5.57:1 |
+| `--green` / `--act` / `--act-2` | `#8be36a` | **the one action colour**: main button fill, links, focus ring | 13.29:1 on `#000`; `#000` text on it 13.29:1 |
+| `--act-3` | `#c6f0b3` | light green for small tags on dark | — |
+| `--teal` | `#2fb7c9` | press bar segment 2 | 8.74:1 |
+| `--grape` | `#9b59f7` | press bar segment 3 (never a glow or a fill behind text) | 5.17:1 |
+| `--line` | `rgba(255,255,255,.12)` | hairlines and borders | — |
 
-Signature: the three dots `green · teal · grape` (8px circles, 5px gap) before every eyebrow. Hero: `radial-gradient(70% 90% at 92% 0%, rgba(130,57,234,.30), transparent 70%)`, mirrored to 8% in RTL.
+Retired: `#8239ea`, `#b07cff`, `#d9c4ff`, `#6a2be0`, violet hero glow `rgba(130,57,234,.30)`, every purple/blue gradient and glow.
 
-## 2. Type
+## 2. Signature: the press bar
 
-| Use | Font | Weights loaded | Rules |
+A registration crosshair (white ring + cross, 1.6px) and a short colour bar: green `#8be36a`, teal `#2fb7c9`, grape `#9b59f7`, white. 152 × 24px (114 × 18 in small footers, 228 × 36 on banners).
+- CSS token `--press` (an inline SVG data URI) on every studio page; use `background:var(--press) no-repeat`.
+- On light paper the crosshair and the last segment turn black (`--press-k` in `assets/studio/kit-2026-12/proposal-cover.html`).
+- It replaces the old three-dot eyebrows and kickers. **No text labels above headings.** Where a hero needs a name (Sprint, Find your fit, Founder audit), the name sits to the right of the bar in plain text, like a print job slug.
+- Under section headings on the homepage and Work with me, the bar sits below the h2.
+- RTL: the bar may mirror (crosshair on the right).
+
+## 3. Type (Adobe Fonts)
+
+Kit `clg6guu` ("3Shamrocks Studio site 2026-12"), domains 3shamrocks.com, www.3shamrocks.com, 3shamrocksstudio.github.io, localhost.
+Embed: `<link rel="preconnect" href="https://use.typekit.net" crossorigin>` + `<link rel="stylesheet" href="https://use.typekit.net/clg6guu.css">`.
+
+| Use | Font (CSS name) | Weights in kit | Rules |
 |---|---|---|---|
-| Display `--font-d` | **Bricolage Grotesque** | 500–800 (opsz 12–96) | h1–h3 weight 800, letter-spacing −.04em (h1 −.045em), line-height 1.02 (h1 .95), `text-wrap:balance` |
-| Body `--font-b` | **Instrument Sans** | 400 · 500 · 600 · 700 | 16px, line-height 1.6; lede 18px / 1.65, max 60ch |
-| Hebrew (both roles) | **Heebo** | 400 · 500 · 700 · 800 | `html[lang="he"]` swaps both stacks to Heebo first; headings letter-spacing −.015em, line-height 1.1 |
+| Display `--font-d` | **Neutronic Rounded Black** (`neutronic-rounded-black`, 900) + `neutronic-rounded` (800) | 800, 900 | h1 and h2 UPPER CASE; letter-spacing −.01em; line-height 1–1.04; no full stop at the end of a heading |
+| Hebrew display | **Omnes Hebrew** (`omnes-hebrew`) | 700, 900 | `html[lang="he"]` puts it first in `--font-d`; it is also the automatic fallback for Hebrew letters inside `--font-d` |
+| Text `--font-b` (EN + HE) | **Forma DJR Hebrew Text** (`forma-djr-hebrew-text`) | 400, 500, 700 | 16px / 1.6; lede 18px / 1.65 |
 
-Sizes: h1 `clamp(42px,8.4vw,92px)` (HE `clamp(40px,7.6vw,82px)`) · h2 `clamp(30px,4.6vw,52px)` · sub `clamp(17px,2vw,20px)` · eyebrow 600 13px, tracking .12em, uppercase (HE 15px, .02em) · labels/chips 600 14px.
+Stacks: `--font-d:"neutronic-rounded-black","neutronic-rounded","omnes-hebrew",system-ui,sans-serif` · `--font-b:"forma-djr-hebrew-text",system-ui,sans-serif`.
+Two alternatives Dave can swap to with one word: `3S-FONT-OPTIONS-2026-12-01.md`.
+Product fonts that appear inside product cards (Bungee for Chore Royale, Quicksand/Rubik for client logos, Press Start 2P on the Find-your-fit game) stay; they are not studio type.
 
-## 3. Shape, space, motion
+## 4. Shape, space, motion
 
-- Radius `--rad: 3px` (buttons, inputs, chips, language switch). Larger containers: 4px (day tiles, code boxes), 6px (forms, panels, grids). Pills `999px` only for the tag chip; circles for dots and avatars. **Never 10–14px rounded cards** (Dave: "claude-like rectangles", 12 Nov).
-- Layout: `.wrap` max 1120px, side padding 24px (16px at ≤600px). Sections `clamp(64px,8vw,104px)` top/bottom with a `--line` rule between them.
-- Easing `--ease: cubic-bezier(.2,.8,.2,1)`; hover lift `translateY(-2px)`; all motion off under `prefers-reduced-motion`.
+- Radius `--rad: 3px` everywhere (buttons, inputs, cards, link rows). No 10–16px rounded cards, no pills.
+- Layout: `.wrap` max 1120–1240px, side padding 24px (16px at ≤600px).
+- Easing `--ease: cubic-bezier(.2,.8,.2,1)`; hover lift `translateY(-2px)`; motion off under `prefers-reduced-motion`.
 
-## 4. Components
+## 5. Components
 
-- **Primary button:** white fill `#fff`, text `#14102a` (18.46:1), 700 16px, min-height 52px, padding 14px 28px, radius 3px, glow `0 10px 30px -12px rgba(176,124,255,.55)`; hover fill `#e6ffe0`. One per view.
-- **Ghost button:** 2px border `rgba(255,255,255,.34)`, ink text; hover border `#fff`.
-- **Fact chip:** 600 14px, `--ink-2`, 1px `--line`, radius 3px, fill `rgba(255,255,255,.03)`.
-- **Input:** 500 16px, `--bg` fill, 1px `--line`, radius 3px, min-height 48px.
-- **Focus:** 2px solid `--violet-2`, offset 3px.
-- Tap targets ≥44px (language buttons 44×36 min).
+- **Primary button:** fill `#8be36a`, text `#000`, 700 16px, min-height 52px, radius 3px, **no glow**; hover `#a6ee8a`. One per view.
+- **Secondary button:** 2px solid `#fff` outline, ink text; hover lift.
+- **Nav "Let's talk":** white fill, black text; hover green.
+- **Focus:** 2px solid `#8be36a`, offset 3px.
+- **Case-page footer (`.sf3` on work/*.html):** black, white PNG logo + small press bar, "© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved."
+- Tap targets ≥44px.
 
-## 5. How builders use this
+## 6. Kit files (`assets/studio/kit-2026-12/`)
 
-1. Copy the `:root` block from `sprint/index.html` (or the table above) verbatim; never retype colours from memory.
-2. Load fonts with the exact Google Fonts URL on `sprint/index.html` line 14.
-3. Cite this file in the page or doc's build note ("tokens: ops/brain/brandos/3SDS-LIVE.md").
-4. If the live site changes, update this sheet in the same commit (brand-sync rule, BRAND-SYNC.md).
+- `linkedin-banner.png` (1584 × 396) and `linkedin-banner@2x.png`; source `linkedin-banner.html`. Type starts at 520px so the profile photo never covers it.
+- `gumroad-header.png` (3000 × 1000, 2×); source `gumroad-header.html`.
+- `proposal-cover.html`: A4 cover template. Fill from the on-screen boxes or `?client=&title=&date=&logo=&photo=&accent=`; prints to PDF. Client logo, product photo and client colour slots (Dave's 28 Nov rule). Preview `proposal-cover-preview.png`.
 
-Brand OS scorer note: the 3S genome the scorer reads (`ops/brain/brandos/scorer/`) should take its colour, font and radius rules from this sheet; any mismatch is a scorer bug to fix, not a reason to change the site.
+## 7. How builders use this
+
+1. Copy the `:root` block from `index.html` or `sprint/index.html` verbatim; never retype colours from memory.
+2. Load fonts with the kit link above. No Google Fonts for studio type.
+3. Cite this file in the build note ("tokens: ops/brain/brandos/3SDS-LIVE.md").
+4. If the live site changes, update this sheet in the same commit (BRAND-SYNC.md).
+
+Brand OS scorer note: the 3S genome the scorer reads (`ops/brain/brandos/scorer/`) should take its colour, font and radius rules from this sheet; a mismatch is a scorer bug to fix, not a reason to change the site.
