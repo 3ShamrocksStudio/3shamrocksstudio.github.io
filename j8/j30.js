@@ -24,7 +24,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '17.6.0';
+  var VER = '17.6.1';
   try { localStorage.setItem('j8x:splash', String(Date.now())); } catch (e) {} /* the 14.x black splash stays off under 2.0 */
   var J = function () { return window.J8 || null; };
   var X = function () { return window.j8x || null; };
@@ -1597,7 +1597,7 @@
     dk_last: 'Last activity', dk_noW: 'No worker assigned', dk_noRun: 'No run on this product yet', dk_next: 'Next step', dk_head: 'Head', dk_workers: 'Workers', dk_why: 'Locked because the product is at {s}. It opens at {o}.',
     dk_unlock: 'Unlock now', dk_lock: 'Lock it', dk_auto: 'Back to automatic', dk_byYou: 'Unlocked by you', dk_lockYou: 'Locked by you', dk_saved: '{d} unlocked.', dk_savedL: '{d} locked.', dk_savedA: '{d} follows the stage again.',
     dk_stage: 'Stage', dk_overall: 'All tasks', dk_plan: 'Goal', dk_planBy: 'by {d}', dk_now: 'now', dk_pnext: 'Product next step', dk_proj: 'Open the project', dk_back: 'Departments', dk_gone: 'This product is not in the list any more.',
-    dk_noStage: 'Stage not set, treated as Idea', dk_earlyN: '{n} early', dk_openN: '{n}/{b} open', dk_idleH: 'Open, no tasks yet', nav_depts: 'Depts' });
+    dk_noStage: 'Stage not set, treated as Idea', dk_earlyN: '{n} early', dk_openN: '{n}/{b} open', dk_idleH: 'Open, no tasks yet', nav_depts: 'Depts', dk_openT1: '1 open task', dk_openTN: '{n} open tasks' });
   Object.assign(T.he, { depts: 'מחלקות', dk_CPO: 'מוצר', dk_RES: 'מחקר', dk_CDO: 'עיצוב', dk_CTO: 'טכנולוגיה', dk_QA: 'בקרת איכות', dk_CLO: 'משפטי', dk_CMO: 'שיווק', dk_CRO: 'הכנסות', dk_CFO: 'כספים', dk_COO: 'תפעול', dk_GRANTS: 'מענקים',
     dk_lead: 'כל מוצר הוא תיקייה. בפנים, המחלקות שלו נפתחות ככל שהמוצר מתקדם בשלבים.', dk_live: 'מוצרים פעילים', dk_quiet: '{n} מוצרים שקטים', dk_quiet1: 'מוצר שקט אחד',
     dk_pct: '{n}% הושלם', dk_none: 'עוד אין משימות', dk_of: '{a} מתוך {b} הושלמו', dk_opens: 'נפתחת בשלב {s}', dk_grants: 'נפתחת כשיש משימות מענקים', dk_early: 'מוקדם: {n} משימות פתוחות', dk_early1: 'מוקדם: משימה פתוחה אחת',
@@ -1605,7 +1605,7 @@
     dk_last: 'פעילות אחרונה', dk_noW: 'אין עובד משויך', dk_noRun: 'עוד אין ריצה על המוצר הזה', dk_next: 'הצעד הבא', dk_head: 'ראש המחלקה', dk_workers: 'עובדים', dk_why: 'נעולה כי המוצר בשלב {s}. היא נפתחת בשלב {o}.',
     dk_unlock: 'לפתוח עכשיו', dk_lock: 'לנעול', dk_auto: 'לחזור לאוטומטי', dk_byYou: 'נפתחה על ידך', dk_lockYou: 'ננעלה על ידך', dk_saved: '{d} נפתחה.', dk_savedL: '{d} ננעלה.', dk_savedA: '{d} חוזרת לפי השלב.',
     dk_stage: 'שלב', dk_overall: 'כל המשימות', dk_plan: 'יעד', dk_planBy: 'עד {d}', dk_now: 'עכשיו', dk_pnext: 'הצעד הבא של המוצר', dk_proj: 'לפתוח את הפרויקט', dk_back: 'מחלקות', dk_gone: 'המוצר הזה כבר לא ברשימה.',
-    dk_noStage: 'השלב לא הוגדר, נחשב רעיון', dk_earlyN: '{n} מוקדם', dk_openN: '{n}/{b} פתוחות', dk_idleH: 'פתוחות, עוד בלי משימות', nav_depts: 'מחלקות' });
+    dk_noStage: 'השלב לא הוגדר, נחשב רעיון', dk_earlyN: '{n} מוקדם', dk_openN: '{n}/{b} פתוחות', dk_idleH: 'פתוחות, עוד בלי משימות', nav_depts: 'מחלקות', dk_openT1: 'משימה פתוחה אחת', dk_openTN: '{n} משימות פתוחות' });
   S.dp = '';
   function dkLife(p) { var l = pLife(p); if (l != null) return l; var n = Number(p.stage); return p.stage == null || p.stage === '' || isNaN(n) ? null : Math.max(0, Math.min(6, Math.round(n))); }
   function dkOwner(k) { var o = String(k.owner || '').trim(), u = o.toUpperCase(); if (u === 'DAVE') return 'YOU'; return DK_OWN[u] || 'TEAM'; }
@@ -1624,7 +1624,7 @@
   function dkList(p) { var st = dkStats(p.id); return DK_AT.filter(function (d) { return d[1] >= 0 || dkG(st, d[0]).any > 0; }); } /* Grants shows only with grant tasks */
   function dkOv(p, c) { var m = p.depts && typeof p.depts === 'object' ? p.depts : {}; return m[c] === 'on' || m[c] === 'off' ? m[c] : ''; }
   function dkState(p, d, life, g) { var auto = d[1] < 0 ? true : (life == null ? 0 : life) >= d[1], ov = dkOv(p, d[0]), on1 = ov === 'on' ? true : ov === 'off' ? false : auto;
-    return { on: on1, auto: auto, ov: ov, early: !on1 && g.open.length > 0 }; }
+    return { on: on1, auto: auto, ov: ov, early: !on1 && ov !== 'off' && g.open.length > 0 }; } /* a door Dave locked himself is never "early" */
   function dkRunDept(r, RT) { /* worker → department: the run's routine id, else its arm matched to a routine, else an older arm name */
     if (r.routine_id && DK_RT[r.routine_id]) return DK_RT[r.routine_id]; var a = nrm(r.arm); if (!a) return '';
     for (var i = 0; i < RT.length; i++) if (DK_RT[RT[i].id] && (nrm(RT[i].arm) === a || nrm(RT[i].name) === a)) return DK_RT[RT[i].id];
@@ -1663,10 +1663,10 @@
   }
   function dkCard(p, d, life, st, RT, seen) {
     var c = d[0], g = dkG(st, c), s = dkState(p, d, life, g), key = 'dk:' + p.id + ':' + c, op = !!S.open[key], pc = dkPct(g), nm = t('dk_' + c);
-    S.dkAn = S.dkAn || {}; if (s.on && seen && !(seen[p.id] && seen[p.id][c]) && !S.dkAn[key]) S.dkAn[key] = Date.now();
+    S.dkAn = S.dkAn || {}; if (s.on && seen && seen[p.id] && !seen[p.id][c] && !S.dkAn[key]) S.dkAn[key] = Date.now(); /* only a real locked → open change on a product already seen on this device */
     var anim = s.on && !!S.dkAn[key] && Date.now() - S.dkAn[key] < 1200; /* plays once; a redraw inside the same second keeps it */
     var phrase1 = s.on ? (g.open.length ? cut(g.open[0].title || g.open[0].action || '', 80) : g.any ? t('dk_open0') : t('dk_none'))
-      : s.early ? (g.open.length === 1 ? t('dk_early1') : fill(t('dk_early'), g.open.length)) : s.ov === 'off' ? t('dk_lockYou') : d[1] < 0 ? t('dk_grants') : t('dk_opens').replace('{s}', t('pl' + d[1]));
+      : s.early ? (g.open.length === 1 ? t('dk_early1') : fill(t('dk_early'), g.open.length)) : s.ov === 'off' ? t('dk_lockYou') + (g.open.length ? ', ' + fill(t(g.open.length === 1 ? 'dk_openT1' : 'dk_openTN'), g.open.length) : '') : d[1] < 0 ? t('dk_grants') : t('dk_opens').replace('{s}', t('pl' + d[1]));
     var idle = s.on && !g.any, cls = s.on ? (idle ? 'on idle' : 'on') : s.early ? 'early' : 'off';
     var head = '<button type="button" class="dkr' + (s.on && !anim ? ' nl' : '') + '" data-x="dkd" data-id="' + esc(key) + '" aria-expanded="' + op + '" aria-controls="' + esc(key) + '">'
       + (s.on ? (anim ? dkLockSvg(false).replace('class="dkl"', 'class="dkl un"') : '') : dkLockSvg(false))
@@ -1676,7 +1676,7 @@
     if (op) {
       body = '<div class="dkb" id="' + esc(key) + '">';
       if (!s.on && !s.early && s.ov !== 'off' && d[1] >= 0) body += '<p class="meta">' + esc(t('dk_why').replace('{s}', t('pl' + (life == null ? 0 : life))).replace('{o}', t('pl' + d[1]))) + '</p>';
-      if (s.on || s.early) {
+      if (s.on || s.early || (s.ov === 'off' && g.open.length)) {
         if (g.any) body += '<p class="dkof">' + esc(t('dk_of').replace('{a}', g.done).replace('{b}', g.done + g.open.length)) + '</p>';
         body += '<h3>' + esc(t('dk_open')) + (g.open.length ? ' <span class="cn">' + g.open.length + '</span>' : '') + '</h3>' + (g.open.length ? '<ul class="dktl">' + g.open.slice(0, 12).map(dkTaskLi).join('') + '</ul>' + (g.open.length > 12 ? '<p class="meta">+ ' + (g.open.length - 12) + '</p>' : '') : '<p class="meta">' + esc(g.any ? t('dk_open0') : t('dk_none')) + '</p>');
         if (g.open.length) body += '<p class="dkx"><b>' + esc(t('dk_next')) + '</b> <span dir="auto">' + esc(cut(g.open[0].title || g.open[0].action || '', 160)) + '</span></p>';
