@@ -8,7 +8,7 @@
 // Gemini answers from what it learned; no search tools are sent (not on the free tier).
 // deno-lint-ignore-file no-explicit-any
 import { clean, clientIp, config, gemini, geminiKey, hit, newToken, noDash, responder, rest, sha256 } from "./shared.ts";
-import { mentionedIn, nameMatches } from "./match.ts";
+import { nameMatches, norm, sigTokens } from "./match.ts";
 import { aiChecks, decodeEntities, METHOD_V, ordered, parseRobots, publicView, robotsAllows, score, setWeights, siteChecks, visibleText } from "./method.ts";
 import { checkTarget, safeGet, UA_TOKEN } from "./net.ts";
 
@@ -101,6 +101,22 @@ function quoted(q: string, src: string): boolean {
   const words = a.split(" ").filter((w) => w.length > 1);
   return !!words.length && words.filter((w) => s.includes(w)).length / words.length >= 0.7;
 }
+// "Mentioned" only when the answer literally contains the distinctive words of the name (Hebrew prefixes allowed).
+// The fuzzy matcher is for short list items; on a long answer it finds false hits (e.g. "רו\"ח" in any accountants answer).
+const TITLE_WORDS = new Set(["רוח", "רו", "עוד", "עו", "דר", "ד", "בעמ", "ושות", "ושותפים", "משרד", "מרפאת", "קליניקת", "cpa", "adv", "law"]);
+const PFX = ["וה", "שה", "בה", "לה", "מה", "ה", "ב", "ל", "ו", "מ", "ש", "כ"];
+function strictMention(answer: string, business: string, extra: string[]): boolean {
+  const words = new Set<string>();
+  for (const w of norm(answer).split(" ")) {
+    words.add(w);
+    for (const p of PFX) if (w.startsWith(p) && w.length - p.length >= 2) words.add(w.slice(p.length));
+  }
+  const sig = sigTokens(business, extra).filter((t) => t.length >= 3 && !TITLE_WORDS.has(t));
+  if (!sig.length) return false;
+  return sig.filter((t) => words.has(t)).length >= Math.max(1, Math.ceil(sig.length * 0.6));
+}
+// Model glitches sometimes splice Arabic or Cyrillic letters into Hebrew names; such a name is not shown as written.
+const garbled = (n: string) => /[\u05D0-\u05EA]/.test(n) && /[\u0400-\u04FF\u0600-\u06FF]/.test(n);
 const str = (v: any, n = 200) => (typeof v === "string" ? noDash(v.trim()).slice(0, n) : "");
 const strList = (v: any, n = 15) => (Array.isArray(v) ? v.map((x) => str(x, 80)).filter(Boolean).slice(0, n) : []);
 
@@ -144,10 +160,10 @@ async function runGuestList(business: string, city: string, field: string, site:
 
   const extra = [field, city];
   const phrasings = qs.map((q, i) => {
-    const raw = an ? strList(an[["names_a", "names_b", "names_c"][i]]) : parseNames(answers[i]);
+    const raw = (an ? strList(an[["names_a", "names_b", "names_c"][i]]) : parseNames(answers[i])).filter((n) => !garbled(n));
     const names = raw.map((n) => ({ name: n, you: nameMatches(business, n, extra) }));
     const idx = names.findIndex((n) => n.you);
-    return { q, answer: answers[i], names, position: idx >= 0 ? idx + 1 : null, mentioned: idx >= 0 || (!!answers[i] && mentionedIn(answers[i], business, extra)) };
+    return { q, answer: answers[i], names, position: idx >= 0 ? idx + 1 : null, mentioned: idx >= 0 || (!!answers[i] && strictMention(answers[i], business, extra)) };
   });
   const knows: "yes" | "partial" | "no" | "unknown" = !ak ? "unknown" : an && ["yes", "partial", "no"].includes(an.knows) ? an.knows : "unknown";
   let differences: any[] = [];
