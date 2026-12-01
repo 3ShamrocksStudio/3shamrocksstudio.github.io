@@ -8,6 +8,20 @@ Dave (1 Dec 2026, 18:06): every link, post or article he sends is knowledge for 
 
 ---
 
+## 2026-12-01: the two-question career/positioning prompt (shared by Dave)
+- **What:**
+  - Question A: "[person]: what can he answer that nobody else can, given his CV and experience?"
+  - Question B: "[answer from A]: which companies clearly need exactly this and have already posted that they're hiring for it?"
+  - The claim was that Google's AI is the most reliable for this.
+- **Lesson:**
+  - A on its own mostly returns flattery, which has no value by itself.
+  - B is the useful part. It turns a strength into a list of companies with proof of demand: a live job post or a public hiring signal.
+  - Google's AI Mode searches the live web, so B gets current postings, while a model answering from memory can't.
+  - Always ask for the link to the posting and its date, and check it.
+- **Where it went:**
+  - It's the standard first step for job, fractional and client lead-gen runs. For each strength Dave really has (brand to working app, end to end; HealthTech; design systems; AI production), find dated hiring or need signals, then reach the named person through the existing T8/T10 templates.
+  - It's also a Listd/3S content idea: "the two questions that find you the company that already needs you".
+
 ## 2026-12-01: Google Ads "Creator Partnerships" (LinkedIn post, Google Israel)
 - **What:** Google Ads finds YouTube creators whose viewers match yours (Gemini-matched, US creators only today). You run their organic videos as partnership ads inside Demand Gen with Smart Bidding. Google claims +20% conversions and up to 5x ROI; these are Google's figures.
 - **Lesson:** creator-led ads are the strongest paid channel for consumer apps that need trust and "in use" proof. It's paid, so zero spend until Dave OKs a budget.
