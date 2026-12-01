@@ -67,7 +67,7 @@
       greet:'Purim sameach from Joe.',say:'Pesach is next. Book the kitchen jobs early',jobs:['Cupboard doors and hinges','Shelves','IKEA assembly']},
     pesach:{lead:14,fx:'petals',t:'repair',img:'hol/pesach.webp',name:'Pesach',d:[['2026-04-01','2026-04-08'],['2027-04-21','2027-04-28'],['2028-04-10','2028-04-17'],['2029-03-30','2029-04-06']],
       greet:'Chag Pesach sameach from Joe.',say:'Pesach cleaning finds the jobs you put off',jobs:['Cupboard doors and hinges','Kitchen shelves','Vinyl resurfacing of cabinets']},
-    yomhaatzmaut:{lead:0,fx:'sun',t:'water',name:'Yom Ha\'atzmaut',d:[['2026-04-22','2026-04-22'],['2027-05-12','2027-05-12'],['2028-05-02','2028-05-02'],['2029-04-19','2029-04-19']],
+    yomhaatzmaut:{lead:0,fx:'sun',t:'water',img:'hol/yomhaatzmaut.webp',name:'Yom Ha\'atzmaut',d:[['2026-04-22','2026-04-22'],['2027-05-12','2027-05-12'],['2028-05-02','2028-05-02'],['2029-04-19','2029-04-19']],
       greet:'Happy Yom Ha\'atzmaut from Joe.',say:'Mangal on the mirpeset? Make it ready for summer',jobs:['Pergolas and mirpeset','Outdoor wood','Ceiling fans']},
     lagbaomer:{lead:2,fx:'glow',t:'repair',name:'Lag BaOmer',d:[['2026-05-05','2026-05-05'],['2027-05-25','2027-05-25'],['2028-05-14','2028-05-14'],['2029-05-03','2029-05-03']],
       greet:'Happy Lag BaOmer from Joe.',say:'Long evenings outside start now',jobs:['Pergolas and mirpeset','Sheds','Window screens']},
