@@ -685,3 +685,7 @@ html[data-season="chagim"] .hero2{background:linear-gradient(160deg,#2E2010 0%,#
 html[data-season="spring"] .season-bar{color:var(--ink)}html[data-season="spring"] .sb-jobs li::before{background:var(--ink)}
 .tr-grid{display:grid}
 .sb-when{display:none}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.logo .wm{font-family:var(--disp);font-weight:700;font-size:1.25rem;line-height:1;color:var(--ink);white-space:nowrap}
+@media (max-width:900px){.logo .wm{font-size:1.05rem}}
+.ribbon span{text-wrap:balance}
