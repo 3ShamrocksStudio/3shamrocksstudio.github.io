@@ -21,7 +21,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '17.4.0';
+  var VER = '17.5.0';
   try { localStorage.setItem('j8x:splash', String(Date.now())); } catch (e) {} /* the 14.x black splash stays off under 2.0 */
   var J = function () { return window.J8 || null; };
   var X = function () { return window.j8x || null; };
@@ -37,7 +37,7 @@
       clearT: 'Clear deck.', clearP: 'Nothing waits for you. J8 keeps working.', held: 'held for later', heldBack: 'Bring back held', loading: 'Loading…', fail: 'Couldn\'t load. Tap to retry',
       goneOut: 'Going out', answer: 'Did they answer?', waitingQ: 'Waiting for you', kill: 'Stop', tapKill: 'Tap again', none: 'Nothing here.',
       talkSub: 'Ask J8 or the team. Answers land here.', talkPh: 'Message J8', send: 'Send', noMsg: 'No messages yet.', waitAns: 'J8 answers at the next inbox run',
-      pause: 'Pause sending', resume: 'Resume sending', paused: 'Sending is paused. Nothing goes out.', autopilot: 'Autopilot per saved message', ask: 'Ask me', auto: 'Auto after 6 h', off: 'Off',
+      pause: 'Pause sending', resume: 'Resume sending', capMail: 'Emails a day', capMailS: 'Most that go out in one day. Raise it slowly: 5 at a time.', paused: 'Sending is paused. Nothing goes out.', autopilot: 'Autopilot per saved message', ask: 'Ask me', auto: 'Auto after 6 h', off: 'Off',
       lang: 'Language', sound: 'Sound', on: 'On', classic: 'Old J8NIX (14.1)', classicP: 'Plan, proof, missions and every older screen.', refresh: 'Refresh', signout: 'Sign out', version: 'Version',
       upNext: 'Up next', approved: 'Approved.', stopped: 'Stopped. It will not be sent.', undo: 'Undo', back: 'Back to waiting.',
       saved: 'Saved', doneT: 'Done. Nice.', notConn: 'Not connected. Try again in a moment.', couldnt: 'Could not save. Nothing changed.', copied: 'Copied. Paste and send.',
@@ -62,7 +62,7 @@
       clearT: 'הכול נקי.', clearP: 'שום דבר לא מחכה לך. J8 ממשיך לעבוד.', held: 'לאחר כך', heldBack: 'החזר את מה שבאחר כך', loading: 'טוען…', fail: 'הטעינה נכשלה. הקש לנסות שוב',
       goneOut: 'יוצא עכשיו', answer: 'הם ענו?', waitingQ: 'מחכים לך', kill: 'עצור', tapKill: 'הקש שוב', none: 'אין כאן כלום.',
       talkSub: 'שאל את J8 או את הצוות. התשובות מגיעות לכאן.', talkPh: 'הודעה ל-J8', send: 'שלח', noMsg: 'אין עדיין הודעות.', waitAns: 'J8 עונה בריצת התיבה הבאה',
-      pause: 'השהה שליחה', resume: 'חדש שליחה', paused: 'השליחה מושהית. שום דבר לא יוצא.', autopilot: 'טייס אוטומטי לכל הודעה שמורה', ask: 'שאל אותי', auto: 'אוטומטי אחרי 6 שעות', off: 'כבוי',
+      pause: 'השהה שליחה', resume: 'חדש שליחה', capMail: 'מיילים ביום', capMailS: 'הכי הרבה שיוצאים ביום אחד. מעלים לאט: 5 בכל פעם.', paused: 'השליחה מושהית. שום דבר לא יוצא.', autopilot: 'טייס אוטומטי לכל הודעה שמורה', ask: 'שאל אותי', auto: 'אוטומטי אחרי 6 שעות', off: 'כבוי',
       lang: 'שפה', sound: 'צליל', on: 'פועל', classic: 'J8NIX הישן (14.1)', classicP: 'תוכנית, הוכחות, משימות וכל המסכים הישנים.', refresh: 'רענן', signout: 'התנתק', version: 'גרסה',
       upNext: 'הבא בתור', approved: 'אושר.', stopped: 'נעצר. זה לא יישלח.', undo: 'בטל', back: 'חזר להמתנה.',
       saved: 'נשמר', doneT: 'בוצע. יפה.', notConn: 'אין חיבור. נסה שוב עוד רגע.', couldnt: 'לא נשמר. שום דבר לא השתנה.', copied: 'הועתק. הדבק ושלח.',
@@ -764,6 +764,7 @@
     var row = function (title, small, right) { return '<div class="row"><div class="rh"><span class="ph"><b>' + title + '</b>' + (small ? '<small>' + small + '</small>' : '') + '</span>' + right + '</div></div>'; };
     var h = '<h1 class="sr">' + esc(t('set')) + '</h1><section class="grp first"><div class="rows">'
       + row(esc(p ? t('paused') : t('sending')), esc(senderTx()), '<button type="button" class="b sm' + (pk ? (p ? ' arm cf' : ' arm') : p ? ' go' : '') + '" data-x="' + (p ? 'resume' : 'pause') + '">' + esc(pk ? t('tapStop') : p ? t('resume') : t('pause')) + '</button>')
+      + (function () { var cp = safe(function () { var c = j.control.main ? j.control.main() : null; return c && c.caps && c.caps.email; }, null); if (cp == null) cp = safe(function () { return J().raw('control').main.caps.email; }, null); return row(esc(t('capMail')), esc(t('capMailS')), '<span class="seg"><button type="button" class="b sm" data-x="capm" data-id="-5" aria-label="-5">−5</button><b class="capn" style="min-width:2.4em;text-align:center;display:inline-block">' + esc(cp == null ? '—' : String(cp)) + '</b><button type="button" class="b sm" data-x="capm" data-id="5" aria-label="+5">+5</button></span>'); })()
       + row(esc(t('lang')), '', '<span class="seg"><button type="button" class="b sm" data-x="lang" data-id="en" aria-pressed="' + (lang() === 'en') + '" lang="en">English</button><button type="button" class="b sm" data-x="lang" data-id="he" aria-pressed="' + (lang() === 'he') + '" lang="he">עברית</button></span>')
       + row(esc(t('sound')), '', '<span class="seg"><button type="button" class="b sm" data-x="snd" data-id="on" aria-pressed="' + soundOn() + '">' + esc(t('on')) + '</button><button type="button" class="b sm" data-x="snd" data-id="off" aria-pressed="' + !soundOn() + '">' + esc(t('off')) + '</button></span>')
       + row(esc(t('look')), '', '<span class="seg">' + ['light', 'dark', 'auto'].map(function (k) { return '<button type="button" class="b sm" data-x="look" data-id="' + k + '" aria-pressed="' + (look() === k) + '">' + esc(t(k === 'light' ? 'lkLight' : k === 'dark' ? 'lkDark' : 'lkAuto')) + '</button>'; }).join('') + '</span>')
@@ -2147,6 +2148,11 @@
     if (x === 'done') {
       var dk = 'tk-' + id; if (!armed(dk)) { arm(dk); return; } delete S.arm[dk]; el.disabled = true;
       leave(id, 'done', function () { j.tasks.done(id).then(function () { S.gone[id] = 1; render(true); say(t('doneT'), function () { j.tasks.undo(id).then(function () { delete S.gone[id]; render(true); say(t('back')); }, fail); }); }, fail); }); return;
+    }
+    if (x === 'capm') {
+      var cur = safe(function () { return Number(J().raw('control').main.caps.email); }, NaN); if (!isFinite(cur)) cur = 10;
+      var nx = Math.max(0, Math.min(50, cur + Number(el.getAttribute('data-id') || 0)));
+      J().control.setCap('email', nx).then(function () { tone('go'); render(true); say(t('capMail') + ': ' + nx); }, fail); return;
     }
     if (x === 'pause' || x === 'resume') {
       if (!armed(x)) { arm(x); return; } delete S.arm[x]; el.disabled = true;
