@@ -193,3 +193,7 @@ footer.foot{background:#141C27;color:#AEB8CF}
 .foot .wrap{border-top:0}
 .foot img{width:auto;height:15px;opacity:.8}
 .toast{background:var(--n1)}
+/* 1 Dec: the demo label sits inside the window bar, on the empty side, so it never covers the dots or the title */
+.frame .demo-tag{top:5px;inset-inline-end:auto;inset-inline-start:12px;font-size:12px;padding:3px 10px 3px 9px;gap:7px;box-shadow:none}
+.frame .demo-tag::before{width:6px;height:6px;box-shadow:0 0 0 2px rgba(255,255,255,.28)}
+@media screen and (max-width:700px){.frame .demo-tag{top:3px;inset-inline-start:8px;font-size:11px;padding:2px 8px 2px 7px;gap:6px}}
