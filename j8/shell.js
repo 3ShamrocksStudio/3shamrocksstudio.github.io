@@ -94,6 +94,27 @@
       document.body.appendChild(b);
     });
   }
+  /* 17.6.3 (Dave, 1 Dec 2026: "mobile version not updated"): a second path that doesn't rely on the worker. Each time J8NIX comes to the
+     front (and every 10 min), read the live page and compare its app version with the one running. Newer: reload once, or show the
+     update bar while Dave is typing. One reload try per version per session, so a slow phone cache can never loop. */
+  (function () {
+    function mine() { var sc = document.querySelector('script[src*="j30.js?v="],script[src*="j20.js?v="]'), m = sc && /(j[23]0)\.js\?v=([0-9.]+)/.exec(sc.src); return m ? { f: m[1], v: m[2] } : null; }
+    function busyNow() { var ae = document.activeElement; return (ae && /^(TEXTAREA|INPUT)$/.test(ae.tagName)) || [].some.call(document.querySelectorAll('textarea, input[type=email], input[type=text], input:not([type])'), function (t) { return String(t.value || '').trim(); }); }
+    function bar() { if (document.getElementById('updbar')) return; var b = document.createElement('div'); b.id = 'updbar'; b.className = 'updbar'; b.setAttribute('role', 'status');
+      b.innerHTML = '<span>New version of J8NIX</span><button type="button">Tap to update</button>'; b.querySelector('button').addEventListener('click', function () { location.reload(); }); document.body.appendChild(b); }
+    var last = 0;
+    function check() {
+      if (document.visibilityState !== 'visible' || Date.now() - last < 60000 || !window.fetch) return; last = Date.now();
+      var me = mine(); if (!me) return;
+      fetch('./?vc=' + Date.now(), { cache: 'no-store', credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (h) {
+        var m = new RegExp(me.f + '\\.js\\?v=([0-9.]+)').exec(h); if (!m || m[1] === me.v) return;
+        var tried = ''; try { tried = sessionStorage.getItem('j8:vr') || ''; } catch (e) {}
+        if (tried === m[1] || busyNow()) { bar(); return; }
+        try { sessionStorage.setItem('j8:vr', m[1]); } catch (e) {} location.reload();
+      }).catch(function () {});
+    }
+    document.addEventListener('visibilitychange', check); window.addEventListener('pageshow', check); setInterval(check, 10 * 60 * 1000); setTimeout(check, 4000);
+  })();
 
   (async function boot() {
     var h = location.hash;
