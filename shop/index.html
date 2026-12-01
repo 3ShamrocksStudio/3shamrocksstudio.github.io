@@ -18,18 +18,19 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Instrument+Sans:wght@400;500;600;700&family=Rubik:wght@500&display=swap">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/clg6guu.css">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --bg:#000;--ink:#f6f4ff;--ink-2:rgba(236,232,255,.78);--ink-3:rgba(236,232,255,.62);
-  --violet:#8239ea;--violet-2:#b07cff;--violet-3:#d9c4ff;
+  /* 1 Dec 2026 launch set: violet retired, one action colour (shamrock green) */
+  --act:#8be36a;--act-2:#8be36a;--act-3:#c6f0b3;
+  --press:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='152' height='24' viewBox='0 0 152 24'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Ccircle cx='12' cy='12' r='7'/%3E%3Cpath d='M12 1v22M1 12h22'/%3E%3C/g%3E%3Cpath fill='%238be36a' d='M32 6h30v12H32z'/%3E%3Cpath fill='%232fb7c9' d='M62 6h30v12H62z'/%3E%3Cpath fill='%239b59f7' d='M92 6h30v12H92z'/%3E%3Cpath fill='%23fff' d='M122 6h30v12h-30z'/%3E%3C/svg%3E");
   --line:rgba(255,255,255,.14);--green:#8be36a;--teal:#2fb7c9;--grape:#9b59f7;--rad:3px;--panel:#0b0a10;
-  --font-d:'Bricolage Grotesque',system-ui,sans-serif;
-  --font-b:'Instrument Sans',system-ui,sans-serif;
-  --font-he:'Rubik','Instrument Sans',system-ui,sans-serif;
+  --font-d:"neutronic-rounded-black","neutronic-rounded","omnes-hebrew",system-ui,sans-serif;
+  --font-b:"forma-djr-hebrew-text",system-ui,sans-serif;
+  --font-he:"forma-djr-hebrew-text",system-ui,sans-serif;
   color-scheme:dark;
 }
 html{-webkit-text-size-adjust:100%}
@@ -37,8 +38,8 @@ html,body{overflow-x:hidden;background:var(--bg);color:var(--ink);-webkit-font-s
 body{font-family:var(--font-b);font-size:16px;line-height:1.6}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
-:focus-visible{outline:2px solid var(--violet-2);outline-offset:3px;border-radius:4px}
-.skip{position:absolute;left:-9999px;top:8px;z-index:300;background:#fff;color:#14102a;padding:10px 16px;border-radius:var(--rad);font-weight:700}
+:focus-visible{outline:2px solid var(--act-2);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:300;background:#fff;color:#000;padding:10px 16px;border-radius:var(--rad);font-weight:700}
 .skip:focus{left:16px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(24px,env(safe-area-inset-left,0px))}
 @media(max-width:600px){.wrap{padding:0 16px}}
@@ -52,16 +53,17 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .nav-links a:not(.nav-cta){color:var(--ink-2);transition:color .2s}
 .nav-links a:not(.nav-cta):hover,.nav-links a[aria-current]{color:#fff}
 .nav-links a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--green)}
-.nav-cta{background:#fff;color:#14102a;padding:11px 22px;border-radius:var(--rad);font-weight:700;transition:background .2s}
-.nav-cta:hover{background:var(--violet-3)}
+.nav-cta{background:#fff;color:#000;padding:11px 22px;border-radius:var(--rad);font-weight:700;transition:background .2s}
+.nav-cta:hover{background:var(--green)}
 @media(max-width:760px){.nav-links .hm{display:none}.nav-logo img{height:28px}nav .wrap{height:64px}.nav-links{gap:18px}}
 @media(max-width:420px){.nav-logo img{height:23px}.nav-links{gap:14px}.nav-cta{padding:10px 16px}}
 
 /* hero */
 .hero{padding:88px 0 40px}
-.eyebrow{font:700 13px var(--font-b);letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
-h1,h2,h3{font-family:var(--font-d);font-weight:800;letter-spacing:-.04em;line-height:1.02;text-wrap:balance}
-h1{font-size:clamp(40px,6.4vw,80px);margin-top:16px;max-width:900px}
+.press{display:block;width:152px;height:24px;background:var(--press) no-repeat}
+h1,h2,h3{font-family:var(--font-d);font-weight:800;letter-spacing:-.01em;line-height:1.04;text-wrap:balance}
+h1{text-transform:uppercase}
+h1{font-size:clamp(34px,5.4vw,68px);margin-top:26px;max-width:960px}
 .lede{font-size:18px;line-height:1.65;color:var(--ink-2);max-width:640px;margin-top:20px}
 .sig{display:flex;align-items:center;gap:7px;margin-top:28px}
 .sig i{width:9px;height:9px;border-radius:50%;display:block}
@@ -85,7 +87,7 @@ h1{font-size:clamp(40px,6.4vw,80px);margin-top:16px;max-width:900px}
 .card h3{font-size:clamp(24px,2.6vw,30px);letter-spacing:-.03em}
 .card h3 a::after{content:"";position:absolute;inset:0;z-index:1}
 .card h3 a:focus-visible{outline:none}
-.card h3 a:focus-visible::after{outline:2px solid var(--violet-2);outline-offset:-4px;border-radius:var(--rad)}
+.card h3 a:focus-visible::after{outline:2px solid var(--act-2);outline-offset:-4px;border-radius:var(--rad)}
 .card .sum{color:var(--ink-2);font-size:16px;line-height:1.55}
 .card .he{display:inline-block;align-self:flex-start;font-size:16px;color:var(--ink);border-bottom:2px solid var(--at);padding-bottom:1px}
 .card ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
@@ -94,7 +96,7 @@ h1{font-size:clamp(40px,6.4vw,80px);margin-top:16px;max-width:900px}
 .price{font:700 18px var(--font-b)}
 .price small{font-weight:500;font-size:14px;color:var(--ink-3)}
 .acts{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.go{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:var(--rad);background:#fff;color:#14102a;font:700 15px var(--font-b)}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:var(--rad);background:#fff;color:#000;font:700 15px var(--font-b)}
 .card:hover .go{background:var(--a);color:var(--on)}
 .alt{position:relative;z-index:2;font:600 15px var(--font-b);color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--at);min-height:44px;display:inline-flex;align-items:center}
 .alt:hover{color:#fff;text-decoration-thickness:2px}
@@ -108,7 +110,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:72px;back
 .f-tag{font-size:15px;color:var(--ink-2);max-width:300px}
 .f-col h4{font:700 15px var(--font-d);margin-bottom:12px}
 .f-col a{display:block;font-size:15px;color:var(--ink-2);padding:3px 0;transition:color .2s}
-.f-col a:hover{color:var(--violet-2)}
+.f-col a:hover{color:var(--act-2)}
 .f-bottom{padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-3)}
 @media(max-width:760px){.f-top{grid-template-columns:1fr 1fr}.f-top>div:first-child{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
@@ -132,10 +134,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:72px;back
 <main id="main">
   <header class="hero">
     <div class="wrap">
-      <p class="eyebrow">Shop · Self-serve tools</p>
-      <h1>Tools and templates from my studio’s own work.</h1>
+      <span class="press" aria-hidden="true"></span>
+      <h1>Tools and templates from my studio’s own work</h1>
       <p class="lede">Website accessibility checks in Hebrew and English, brand kits for founders, and the design system my products are built on. Each one opens on Gumroad, which handles payment and the download.</p>
-      <div class="sig" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
     </div>
   </header>
 
