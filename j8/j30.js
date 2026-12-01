@@ -24,7 +24,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '17.6.1';
+  var VER = '17.6.2';
   try { localStorage.setItem('j8x:splash', String(Date.now())); } catch (e) {} /* the 14.x black splash stays off under 2.0 */
   var J = function () { return window.J8 || null; };
   var X = function () { return window.j8x || null; };
@@ -1824,7 +1824,7 @@
     tk_n: '{n} tasks', tk_none: 'Nothing here.', tk_you: 'You', tk_team: 'Team', tk_has: 'Who has it', tk_due: 'Due', tk_dueNo: 'No date', tk_proj: 'Project', tk_age: 'Opened', tk_steps: 'Steps', tk_link: 'Open the link',
     tk_lateN: 'Late {n} d', tk_slip: 'slipped {n}×', tk_old: '{n} days old', tk_blockN: 'blocked by {n}', tk_waitOn: 'Waiting on {w}', tk_until: 'until {d}',
     tk_talk: 'Talk about this task', tk_ph: 'Ask, correct or give an instruction…', tk_send: 'Send', tk_seen: 'Seen', tk_by: 'answer by {t}', tk_work: 'Working', tk_ans: 'Answered', tk_lateR: 'Reply is late', tk_noMsg: 'No messages yet. Anything you write here goes to the worker on this task.',
-    tk_done: 'Done', tk_later: 'Later', tk_wait1: 'Waiting', tk_drop: 'Drop', tk_hand: 'Hand to', tk_tom: 'Tomorrow', tk_sun: 'Sunday', tk_nw: 'Next week', tk_pick: 'Pick a date', tk_2d: 'In 2 days', tk_who: 'Who or what?', tk_save: 'Save',
+    tk_nextT: 'Next: {t}', tk_allT: 'No more tasks for you.', tk_done: 'Done', tk_later: 'Later', tk_wait1: 'Waiting', tk_drop: 'Drop', tk_hand: 'Hand to', tk_tom: 'Tomorrow', tk_sun: 'Sunday', tk_nw: 'Next week', tk_pick: 'Pick a date', tk_2d: 'In 2 days', tk_who: 'Who or what?', tk_save: 'Save',
     tk_r_need: 'Not needed', tk_r_other: 'Done another way', tk_r_worth: 'Not worth it', tk_r_late: 'Too late now', tk_r_note: 'Reason (optional)', tk_dropGo: 'Drop it',
     tk_moved: 'Moved to {d}.', tk_waitT: 'Waiting on {w}.', tk_dropT: 'Dropped. It stays under Done & dropped.', tk_handT: 'Handed to {w}.', tk_sent: 'Sent. The worker answers by {t}.', tk_reopen: 'Reopen', tk_back: 'Back to tasks',
     fx_t: 'Fix plan', fx_p: '{n} late tasks. New dates below: yours spread to at most 3 a day, rest days skipped.', fx_go: 'Apply new dates', fx_done: '{n} tasks re-timed.', fx_hide: 'Not now' });
@@ -1833,7 +1833,7 @@
     tk_n: '{n} משימות', tk_none: 'אין כאן כלום.', tk_you: 'אתה', tk_team: 'הצוות', tk_has: 'אצל מי', tk_due: 'עד', tk_dueNo: 'בלי תאריך', tk_proj: 'פרויקט', tk_age: 'נפתחה', tk_steps: 'שלבים', tk_link: 'לפתוח את הקישור',
     tk_lateN: 'באיחור {n} ימים', tk_slip: 'נדחתה {n}×', tk_old: 'בת {n} ימים', tk_blockN: 'חסומה ע"י {n}', tk_waitOn: 'ממתינה ל־{w}', tk_until: 'עד {d}',
     tk_talk: 'לדבר על המשימה', tk_ph: 'לשאול, לתקן או לתת הוראה…', tk_send: 'שליחה', tk_seen: 'נראה', tk_by: 'תשובה עד {t}', tk_work: 'בעבודה', tk_ans: 'נענה', tk_lateR: 'התשובה מאחרת', tk_noMsg: 'אין הודעות עדיין. מה שתכתוב כאן מגיע לעובד של המשימה.',
-    tk_done: 'בוצע', tk_later: 'אחר כך', tk_wait1: 'בהמתנה', tk_drop: 'ביטול', tk_hand: 'להעביר', tk_tom: 'מחר', tk_sun: 'ראשון', tk_nw: 'שבוע הבא', tk_pick: 'לבחור תאריך', tk_2d: 'בעוד יומיים', tk_who: 'למי או למה?', tk_save: 'שמירה',
+    tk_nextT: 'הבא בתור: {t}', tk_allT: 'אין עוד משימות בשבילך.', tk_done: 'בוצע', tk_later: 'אחר כך', tk_wait1: 'בהמתנה', tk_drop: 'ביטול', tk_hand: 'להעביר', tk_tom: 'מחר', tk_sun: 'ראשון', tk_nw: 'שבוע הבא', tk_pick: 'לבחור תאריך', tk_2d: 'בעוד יומיים', tk_who: 'למי או למה?', tk_save: 'שמירה',
     tk_r_need: 'לא נחוץ', tk_r_other: 'נעשה בדרך אחרת', tk_r_worth: 'לא שווה', tk_r_late: 'כבר מאוחר', tk_r_note: 'סיבה (לא חובה)', tk_dropGo: 'לבטל',
     tk_moved: 'הוזז ל-{d}.', tk_waitT: 'ממתינה ל־{w}.', tk_dropT: 'בוטלה. נשארת תחת "בוצעו ובוטלו".', tk_handT: 'הועבר ל־{w}.', tk_sent: 'נשלח. העובד עונה עד {t}.', tk_reopen: 'לפתוח מחדש', tk_back: 'חזרה למשימות',
     fx_t: 'לתקן את התוכנית', fx_p: '{n} משימות באיחור. תאריכים חדשים למטה: שלך עד 3 ביום, בלי ימי מנוחה.', fx_go: 'להחיל תאריכים', fx_done: '{n} משימות תוזמנו מחדש.', fx_hide: 'לא עכשיו' });
@@ -1936,9 +1936,20 @@
     if (s === 'hand') h += '<div class="pchs">' + tkWorkers().map(function (w) { var me = w === 'Dave'; return '<button type="button" class="pch" data-x="tkho" data-id="' + esc(k.id) + '" data-w="' + esc(me ? 'dave' : w) + '" aria-pressed="' + (String(k.owner || '').toLowerCase() === (me ? 'dave' : w.toLowerCase())) + '">' + esc(me ? t('tk_you') : w) + '</button>'; }).join('') + '</div>';
     return h + '</section>';
   }
+  function tkNext(skip) { /* 17.6.2 (Dave, 1 Dec 2026): after Done, J8NIX opens the next task in line instead of staying put. Dave's open tasks, same order as the Tasks list */
+    var rank = { late: 0, you: 1, block: 2, on: 3, wait: 4 };
+    return tkAll().filter(function (k) { return k.id !== skip && tkOpen(k) && tkMine(k) && !tkWait(k); }).sort(function (a, b) { return ((rank[tkState(a)] || 9) - (rank[tkState(b)] || 9)) || String(a.due || '9').localeCompare(String(b.due || '9')) || String(b.updated_at || '').localeCompare(String(a.updated_at || '')); })[0] || null;
+  }
+  function tkMove(from, msg, undo) { /* leave a closed task: next task in line, or back to the list when none is left */
+    var n = tkNext(from); S.tkSheet = null; S.tkWhy = null; S.tkDraft = '';
+    if (S.sp === 'tk' && n) { S.tk = n.id; go('tk'); say(msg + ' ' + t('tk_nextT').replace('{t}', cut(n.title || n.id, 60)), undo || null); return; }
+    if (S.sp === 'tk') { go(S.tkBack && S.tkBack !== 'tk' ? S.tkBack : 'tasks'); say(msg + ' ' + t('tk_allT'), undo || null); return; }
+    render(true); say(msg, undo || null);
+  }
   function tkAct(x, id, el) { /* returns true when handled */
     var j = J(); if (!j || !j.tasks) return false; var k = tkOne(id);
-    var run = function (act, args, msg, undo) { return j.tasks.act(id, act, args).then(function () { S.tkSheet = null; S.tkWhy = null; render(true); say(msg, undo || null); }, fail); };
+    var back = function (fn) { return function () { fn().then(function () { if (S.sp === 'tk') S.tk = id; render(true); say(t('back')); }, fail); }; };
+    var run = function (act, args, msg, undo, leaves) { return j.tasks.act(id, act, args).then(function () { if (leaves) { tkMove(id, msg, undo); return; } S.tkSheet = null; S.tkWhy = null; render(true); say(msg, undo || null); }, fail); };
     if (x === 'tkopen') { S.tkBack = S.sp === 'tk' ? S.tkBack : S.sp; S.tk = id; S.tkSheet = null; S.tkDraft = ''; go('tk'); return true; }
     if (x === 'tkq') { var kq = tkOne(S.tk), pq = kq ? String(kq.action || '').split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean)[+id] : ''; if (!pq) return true;
       var lq = pq.split('\n')[0].replace(/\s+/g, ' ').trim(); if (lq.length > 70) lq = lq.slice(0, 69) + '…'; var ta0 = sr.getElementById('j8tkm'), cur = String(ta0 && ta0.value || '').trim();
@@ -1951,17 +1962,17 @@
       Promise.all(FX.map(function (f) { return j.tasks.act(f.k.id, 'later', { due: f.d, why: 'fix plan' }).catch(function () { return null; }); })).then(function (R) { render(true); say(fill(t('fx_done'), R.filter(Boolean).length)); }); return true; }
     if (!k) return false;
     if (x === 'tkl' || x === 'tkw' || x === 'tkd' || x === 'tkh') { var sh = { tkl: 'later', tkw: 'wait', tkd: 'drop', tkh: 'hand' }[x]; S.tkSheet = S.tkSheet === sh ? null : sh; S.tkWhy = null; render(true); return true; }
-    if (x === 'tkdone') { el.disabled = true; j.tasks.done(id).then(function () { render(true); say(t('doneT'), function () { j.tasks.undo(id).then(function () { render(true); say(t('back')); }, fail); }); }, fail); return true; }
+    if (x === 'tkdone') { el.disabled = true; j.tasks.done(id).then(function () { tkMove(id, t('doneT'), back(function () { return j.tasks.undo(id); })); }, function (e) { el.disabled = false; fail(e); }); return true; }
     if (x === 'tkre') { j.tasks.undo(id).then(function () { render(true); say(t('back')); }, fail); return true; }
     if (x === 'tklat') { var d = el.dataset.w === 'pick' ? (sr.getElementById('j8tkd') || {}).value : el.dataset.w; if (!/^\d{4}-\d\d-\d\d$/.test(d || '')) return true; var od = k.due || null;
-      run('later', { due: d }, t('tk_moved').replace('{d}', dshort(d)), function () { j.tasks.act(id, 'later', { due: od, undo: true }).then(function () { render(true); say(t('back')); }, fail); }); return true; }
+      run('later', { due: d }, t('tk_moved').replace('{d}', dshort(d)), back(function () { return j.tasks.act(id, 'later', { due: od, undo: true }); }), tkMine(k)); return true; }
     if (x === 'tkwt') { var who = String((sr.getElementById('j8tkw') || {}).value || '').trim(); if (!who) { var wi = sr.getElementById('j8tkw'); if (wi) wi.focus(); return true; }
       run('wait', { on: who, until: el.dataset.w }, t('tk_waitT').replace('{w}', who), function () { j.tasks.act(id, 'resume', {}).then(function () { render(true); say(t('back')); }, fail); }); return true; }
     if (x === 'tkdr') { S.tkWhy = el.dataset.w; render(true); return true; }
     if (x === 'tkdgo') { if (!S.tkWhy) return true; var note = String((sr.getElementById('j8tkr') || {}).value || '').trim();
-      run('drop', { reason: t('tk_r_' + S.tkWhy) + (note ? ': ' + note : ''), code: S.tkWhy }, t('tk_dropT'), function () { j.tasks.undo(id).then(function () { render(true); say(t('back')); }, fail); }); return true; }
+      run('drop', { reason: t('tk_r_' + S.tkWhy) + (note ? ': ' + note : ''), code: S.tkWhy }, t('tk_dropT'), back(function () { return j.tasks.undo(id); }), true); return true; }
     if (x === 'tkho') { var ow = el.dataset.w, oo = k.owner || 'team';
-      run('hand', { owner: ow }, t('tk_handT').replace('{w}', ow === 'dave' ? t('tk_you') : ow), function () { j.tasks.act(id, 'hand', { owner: oo, undo: true }).then(function () { render(true); say(t('back')); }, fail); }); return true; }
+      run('hand', { owner: ow }, t('tk_handT').replace('{w}', ow === 'dave' ? t('tk_you') : ow), back(function () { return j.tasks.act(id, 'hand', { owner: oo, undo: true }); }), ow !== 'dave'); return true; }
     if (x === 'tksend') { var ta = sr.getElementById('j8tkm'), tx = String(ta && ta.value || '').trim(); if (!tx) { if (ta) ta.focus(); return true; } el.disabled = true;
       j.inbox.send(k.project_id || 'p-general', tx, id).then(function () { S.tkDraft = ''; render(true); say(t('tk_sent').replace('{t}', tkEta(new Date().toISOString()).txt)); }, function (e) { el.disabled = false; fail(e); }); return true; }
     return false;
@@ -2112,20 +2123,23 @@
       + row('ui2', '', IC.old, t('m_old'), t('m_oldP'), '', 'quiet') + '</div>';
   }
   function busyTyping() { var a = sr && sr.activeElement; return !!(a && /^(TEXTAREA|INPUT)$/.test(a.tagName)); }
+  var lastHtml = '', navKey = '', freshT = 0, ptrDown = false; /* 17.6.2 (Dave, 1 Dec 2026: tasks flicker, Send needs two clicks) */
   function render(force) {
     if (!W) return;
-    if (!force && busyTyping()) { pend = true; return; }
+    if (!force && (busyTyping() || ptrDown)) { pend = true; return; }
     pend = false;
     var y = window.scrollY;
     W.setAttribute('data-sp', S.sp); W.setAttribute('dir', lang() === 'he' ? 'rtl' : 'ltr'); W.setAttribute('lang', lang());
     if (gReady() && (needStart() || GS.fin)) { /* the guided start replaces the card file until it is finished or skipped */
       W.setAttribute('data-sp', 'start'); if (!GS.start) { GS.start = true; GS.step = 0; idleArm(); }
-      C.innerHTML = '<header class="top"><div class="topin"><span class="lock"><img class="mk" src="brand/j8nix-mark-8-2026-11-17.svg" alt="" width="14" height="28"><b>J8NIX</b></span></div></header><main class="pg gsf" id="j2main" tabindex="-1"><div class="in">' + vStart() + '</div></main>'; window.scrollTo(0, y); return;
+      lastHtml = ''; C.innerHTML = '<header class="top"><div class="topin"><span class="lock"><img class="mk" src="brand/j8nix-mark-8-2026-11-17.svg" alt="" width="14" height="28"><b>J8NIX</b></span></div></header><main class="pg gsf" id="j2main" tabindex="-1"><div class="in">' + vStart() + '</div></main>'; window.scrollTo(0, y); return;
     }
     var body = S.sp === 'home' || S.sp === 'today' ? vHome() : S.sp === 'more' ? vMore() : S.sp === 'asks' ? vAsks() : S.sp === 'status' || S.sp === 'pboard' ? vPBoard() : S.sp === 'pall' ? vPAll() : S.sp === 'pj' ? vPj() : S.sp === 'depts' ? vDepts() : S.sp === 'dp' ? vDp() : S.sp === 'tasks' ? vTasks() : S.sp === 'tk' ? vTk() : S.sp === 'time' ? vTime() : S.sp === 'queue' ? vQueue() : S.sp === 'eng' ? vEng() : S.sp === 'score' ? vScore() : S.sp === 'talk' ? vTalk() : S.sp === 'agents' ? vAgents() : S.sp === 'set' ? vSet() : vHome();
     var fae = sr.activeElement, fk = fae && fae.getAttribute ? fae.getAttribute('data-fk') : null; /* 15.12: a re-render keeps focus on the same timeline mark */
     W.setAttribute('data-dest', destOf(S.sp));
-    C.innerHTML = topBar() + '<main class="pg" id="j2main" tabindex="-1"><div class="in">' + subSwitch() + (GS.tour > -1 ? tourSlip() : S.sp === 'status' || S.sp === 'asks' || S.sp === 'more' || S.sp === 'pall' || S.sp === 'pboard' || S.sp === 'pj' || S.sp === 'tasks' || S.sp === 'tk' || S.sp === 'depts' || S.sp === 'dp' ? '' : hintBar(S.sp === 'home' ? 'today' : S.sp)) + (S.sp === 'score' ? goalLine() : '') + body + '</div></main>' + tabs(); /* the toast sits outside C, so a data refresh never wipes an Undo */
+    var nk = S.sp + '|' + (S.sp === 'tk' ? S.tk : S.sp === 'pj' ? S.pj : S.sp === 'dp' ? S.dp : '');
+    if (nk !== navKey) { navKey = nk; W.setAttribute('data-fresh', ''); clearTimeout(freshT); freshT = setTimeout(function () { W.removeAttribute('data-fresh'); }, 700); }
+    var html = topBar() + '<main class="pg" id="j2main" tabindex="-1"><div class="in">' + subSwitch() + (GS.tour > -1 ? tourSlip() : S.sp === 'status' || S.sp === 'asks' || S.sp === 'more' || S.sp === 'pall' || S.sp === 'pboard' || S.sp === 'pj' || S.sp === 'tasks' || S.sp === 'tk' || S.sp === 'depts' || S.sp === 'dp' ? '' : hintBar(S.sp === 'home' ? 'today' : S.sp)) + (S.sp === 'score' ? goalLine() : '') + body + '</div></main>' + tabs(); if (html !== lastHtml) { lastHtml = html; C.innerHTML = html; } /* the toast sits outside C, so a data refresh never wipes an Undo */
     window.scrollTo(0, y);
     tlTabStop(); if (fk) { var fe = sr.querySelector('[data-fk="' + fk.replace(/["\\]/g, '') + '"]'); if (fe) { fe.tabIndex = 0; [].forEach.call(sr.querySelectorAll('.tlls [data-x="tpick"]'), function (b) { if (b !== fe) b.tabIndex = -1; }); try { fe.focus({ preventScroll: true }); } catch (e) {} } }
     if (S.edit) { var ta = sr.getElementById('j2ed'); if (ta && force === 'edit') { ta.focus(); } }
@@ -2638,6 +2652,13 @@
       if (am) new MutationObserver(heMsg).observe(am, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['class'] });
     }
   }
+  function inApp(u) { try { var x = new URL(u, location.href); return /^(www\.)?(3shamrocks\.com|3shamrocksstudio\.github\.io)$/i.test(x.hostname) && /^\/j8\/?(index\.html)?$/i.test(x.pathname); } catch (e) { return false; } }
+  function inGo(u) {
+    var x = new URL(u, location.href), ap = x.searchParams.get('approve'), h = String(x.hash || '').replace(/^#/, '').toLowerCase();
+    if (ap && /^[A-Za-z0-9._-]{1,120}$/.test(ap)) { S.fa = ap; try { sessionStorage.setItem('j8:fa', ap); } catch (e) {} go('home'); return; }
+    var M = { approve: 'queue', inbox: 'queue', queue: 'queue', outbox: 'queue', tasks: 'tasks', plan: 'pall', projects: 'pall', depts: 'depts', departments: 'depts', results: 'score', score: 'score', more: 'more', chat: 'talk', talk: 'talk', asks: 'asks' };
+    go(M[h] || 'home');
+  }
   function boot() {
     try { authDress(); } catch (e) {}
     try { /* 16.10: ?approve=<id> from the phone push; kept for this tab until it is decided or found decided */
@@ -2651,10 +2672,15 @@
     W = sr.getElementById('j2w'); C = sr.getElementById('j2c'); paint();
     try { if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { paint(); }); } catch (e) {}
     document.body.appendChild(host);
+    sr.addEventListener('pointerdown', function () { ptrDown = true; }, true);
+    var ptrUp = function () { setTimeout(function () { ptrDown = false; if (pend && !busyTyping()) render(false); }, 0); };
+    window.addEventListener('pointerup', ptrUp, true); window.addEventListener('pointercancel', ptrUp, true);
+    sr.addEventListener('click', function (e) { var a0 = e.target.closest && e.target.closest('a[href]'); /* 17.6.2: a J8NIX link opens inside J8NIX, never a new tab */
+      if (a0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && inApp(a0.href)) { e.preventDefault(); e.stopPropagation(); inGo(a0.href); return; } }, true);
     sr.addEventListener('click', function (e) { var el = e.target.closest && e.target.closest('[data-x]'); if (!el) { var sm = e.target.closest && e.target.closest('summary'); if (sm) { var d = sm.parentNode, k = d.getAttribute('data-k'); if (k) { e.preventDefault(); S.open[k] = !S.open[k]; render(true); } } return; } e.preventDefault(); act(el.getAttribute('data-x'), el); });
     sr.addEventListener('input', function (e) { var tg = e.target; if (tg.dataset.say) { S.talk = tg.value; tg.style.height = 'auto'; tg.style.height = Math.min(160, tg.scrollHeight) + 'px'; } else if (tg.dataset.ed) S.editTx = tg.value; else if (tg.dataset.g) gField(tg.dataset.g, tg.value); else if (tg.dataset.dl && S.dEd) S.dEd[tg.dataset.dl] = tg.value; else if (tg.dataset.pq) { S.pq = tg.value; pqApply(); } else if (tg.dataset.tkm) S.tkDraft = tg.value; });
     var rzT = 0, rzW = window.innerWidth; window.addEventListener('resize', function () { if (S.sp !== 'time' || window.innerWidth === rzW) return; clearTimeout(rzT); rzT = setTimeout(function () { rzW = window.innerWidth; render(false); }, 150); }); /* 15.12: timeline marks regroup for the new width */
-    sr.addEventListener('focusout', function () { setTimeout(function () { if (pend && !busyTyping()) render(false); }, 0); });
+    sr.addEventListener('focusout', function () { setTimeout(function () { if (pend && !busyTyping()) render(false); }, 0); }); /* render(false) waits while a pointer is down, so the button under it survives to get its click */
     swipe();
     var j = J();
     if (j && j.on) ['projects', 'tasks', 'approvals', 'runs', 'money', 'control', 'comments', 'routines', 'status'].forEach(function (c) { try { j.on(c, soon); } catch (e) {} });

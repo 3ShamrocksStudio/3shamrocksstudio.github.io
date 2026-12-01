@@ -1210,3 +1210,6 @@ details[open]>summary .chev{transform:rotate(90deg)}
 .dkc.idle .dkr:not(.nl){grid-template-areas:"l n ch" "l n ch" "b b b"}
 .dkc.idle .dkn b{font-weight:600;font-size:16px}
 .dkc.idle .dkp{display:none}
+
+/* 17.6.2 (Dave, 1 Dec 2026: tasks flicker): entry animations play only when the screen changes, never on a data refresh */
+.w:not([data-fresh]) .card:not(.x-go):not(.x-hold):not(.x-stop),.w:not([data-fresh]) .slip,.w:not([data-fresh]) .dkl.un .sh{animation:none}
