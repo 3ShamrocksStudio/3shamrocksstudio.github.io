@@ -8,6 +8,19 @@ Dave (1 Dec 2026, 18:06): every link, post or article he sends is knowledge for 
 
 ---
 
+## 2026-12-01: an Israeli founder asks for an "AI accountant" (Hebrew LinkedIn post, Dave flagged for JOAT)
+- **What:** a founder is angry that Israeli bookkeeping offices still bill by the hour for manual work. He only wanted an automatic P&L for an investor. He'd pay a startup that charges 20% of what accountants charge, and he'd be the first customer.
+- **Lesson:** small business owners want their numbers ready without chasing anyone. Israeli rules (VAT, receipts, tax filing) keep the accountant in the loop, so the winning product cuts the accountant's hours instead of replacing him. Israeli tools already exist for invoices and reports, so check the real gap before building.
+- **Where it went:**
+  - JOAT part 2 (business-management co-op): the back office runs itself. Each finished job becomes an invoice, receipts are added by photo, and a monthly P&L is ready for Joe and pre-filled for his accountant.
+  - A co-op benefit tradespeople would pay for monthly.
+  - Research the gap (Morning, iCount, Rivhit, Viewz) after the Joe meeting.
+
+## 2026-12-01: "the only seller got the flu" (Menny Shmaryahu, Revora, Hebrew post)
+- **What:** he was the only seller for 2 months. A week in bed meant zero sales, paid leads waiting and warm deals going cold. A week's delay cost ten times what he thought he'd saved by not hiring.
+- **Lesson:** Dave is our only seller and our only delivery person, and 4 money routines need his Mac switched on.
+- **Where it went:** ops/brain/CONTINUITY.md (cloud email path, T11 reply-cover template, backup designer, self-serve payments, watchdog alert).
+
 ## 2026-12-01: the two-question career/positioning prompt (shared by Dave)
 - **What:**
   - Question A: "[person]: what can he answer that nobody else can, given his CV and experience?"
