@@ -71,8 +71,11 @@ export function newToken() {
   return Array.from(b).map((x) => x.toString(16).padStart(2, "0")).join("");
 }
 export const isToken = (t: unknown): t is string => typeof t === "string" && /^[0-9a-f]{48}$/.test(t);
+// The client can send its own x-forwarded-for, and Supabase passes it through unchanged (seen in the function logs,
+// 1 Dec 2026), so it must not key the rate limit. cf-connecting-ip and x-real-ip are set by the platform.
 export function clientIp(req: Request) {
-  return (req.headers.get("x-forwarded-for") || req.headers.get("cf-connecting-ip") || "0").split(",")[0].trim();
+  const xff = (req.headers.get("x-forwarded-for") || "").split(",").map((s) => s.trim()).filter(Boolean);
+  return (req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || xff[xff.length - 1] || "0").trim();
 }
 
 // ---------- input cleaning ----------

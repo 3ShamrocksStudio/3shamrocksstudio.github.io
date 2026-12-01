@@ -116,7 +116,7 @@ function strictMention(answer: string, business: string, extra: string[]): boole
   return sig.filter((t) => words.has(t)).length >= Math.max(1, Math.ceil(sig.length * 0.6));
 }
 // Model glitches sometimes splice Arabic or Cyrillic letters into Hebrew names; such a name is not shown as written.
-const garbled = (n: string) => /[\u05D0-\u05EA]/.test(n) && /[\u0400-\u04FF\u0600-\u06FF]/.test(n);
+const garbled = (n: string) => (/[\u05D0-\u05EA]/.test(n) && /[\u0400-\u04FF\u0600-\u06FF]/.test(n)) || /[\u05D0-\u05EA][A-Za-z]|[A-Za-z][\u05D0-\u05EA]/.test(n);
 const str = (v: any, n = 200) => (typeof v === "string" ? noDash(v.trim()).slice(0, n) : "");
 const strList = (v: any, n = 15) => (Array.isArray(v) ? v.map((x) => str(x, 80)).filter(Boolean).slice(0, n) : []);
 
