@@ -98,7 +98,7 @@ Status marks: ✅ matches (checked, date) · ⚠️ mismatch (see the note) · �
 |---|---|---|
 | Portfolio case page | `work/lickpick.html` | ✅ 14 Nov |
 | Home card | `index.html` (`#work`, second device) | ✅ |
-| Landing | https://3shamrocks.com/lickpick/ (`lickpick/index.html`), `lickpick/beta.html` | ✅ 14 Nov: share image now the current "licks" card (`assets/og/og-lickpick-v2.jpg`), absolute URL; the old `lickpick/assets/og.jpg` said "take". ✅ 1 Dec: amp bar back on both (it had been dropped from the landing on 24 Oct; the testers page never had it). ⚠️ hero phone image `lickpick/assets/m_pick.jpg` is an old screen that reads "YOUR BEST TAKE" (the app no longer says it); replace with a current screen |
+| Landing | https://3shamrocks.com/lickpick/ (`lickpick/index.html`), `lickpick/beta.html` | ✅ 14 Nov: share image now the current "licks" card (`assets/og/og-lickpick-v2.jpg`), absolute URL; the old `lickpick/assets/og.jpg` said "take". ✅ 1 Dec: amp bar back on both (it had been dropped from the landing on 24 Oct; the testers page never had it). ✅ 1 Dec: hero + how-it-works lick screen now `lickpick/assets/m_pick-v2.jpg`, captured from the live app (390 px, 2x, sample jam from the page's Unsplash photo + studio-made audio); the old `m_pick.jpg` read "YOUR BEST TAKE" |
 | What's new (changelog) | `lickpick/new.html` | ✅ 14 Nov: same share image; "take" → "lick" in 6 entries; "Another take" → "Another version" (the app's own name for it) |
 | App (PWA) | https://3shamrocks.com/lickpick/app/ | — (app team) |
 | Domain | lickpick.app | 🔍 where it points |
