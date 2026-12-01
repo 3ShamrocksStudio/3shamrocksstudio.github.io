@@ -659,3 +659,29 @@ html[data-season="chagim"] .coat i:nth-child(4),html[data-season="chagim"] .coat
 .gc-bow::before,.gc-bow::after{width:44px;height:30px;border:9px solid var(--amber);border-radius:50%;top:calc(26% - 6px)}
 .gc-bow::before{left:-40px;transform:rotate(22deg)}
 .gc-bow::after{left:12px;transform:rotate(-22deg)}
+
+/* 1 Dec: no single word left alone on a line; the work order says what it is */
+p,blockquote,li,dd{text-wrap:pretty}
+.ticket-wrap .t-cap{font-family:var(--hand);font-size:1.4rem;color:var(--amber);margin:0 0 14px}
+.values h3{font-size:1.45rem;margin-top:28px}
+.values h2+h3{margin-top:22px}
+.sl.wa{order:-1}
+
+/* 1 Dec: each season looks different, not just reads different */
+html[data-season="winter"] .hero2{background:linear-gradient(160deg,#0F2A3F 0%,#1A3A55 55%,#16303F 100%)}
+html[data-season="spring"] .hero2{background:linear-gradient(160deg,#24321A 0%,#3B4A22 55%,#2A3519 100%)}
+html[data-season="summer"] .hero2{background:linear-gradient(160deg,#3A1F10 0%,#6B3415 55%,#4A2410 100%)}
+html[data-season="chagim"] .hero2{background:linear-gradient(160deg,#2E2010 0%,#4E3516 55%,#3A2812 100%)}
+.season-bar{background:var(--accent);color:#fff;transition:background .4s}
+.season-bar .wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding-block:18px}
+.sb-l{display:flex;flex-direction:column;gap:2px;margin:0}
+.sb-when{font:800 .85rem/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.sb-say{font-family:var(--disp);font-size:1.6rem;font-weight:700;line-height:1.1}
+.sb-jobs{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;padding:0;list-style:none;flex:1}
+.sb-jobs li{font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.sb-jobs li::before{content:"";width:9px;height:9px;background:#fff;transform:rotate(45deg);flex:0 0 auto}
+.sb-go{background:#fff;color:var(--ink);font-weight:800;padding:11px 20px;border-radius:4px;text-decoration:none;white-space:nowrap}
+.sb-go:hover{background:var(--amber)}
+html[data-season="spring"] .season-bar{color:var(--ink)}html[data-season="spring"] .sb-jobs li::before{background:var(--ink)}
+.tr-grid{display:grid}
+.sb-when{display:none}

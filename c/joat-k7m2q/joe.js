@@ -30,10 +30,14 @@
 
   /* seasons: the site's focus follows Joe's year (his words, 30 Nov 2026) */
   var S={
-    winter:{t:'water',k:'leaks',h1:'Joe finds the real cause, and fixes it there',sub:'Leaks, repairs, carpentry and outdoor work',cta:'Book a leak check'},
-    spring:{t:'amber',k:'fans',h1:'Ceiling fans up before the heat',sub:'Ceiling fans, screens, repairs and carpentry',cta:'Book a fan installation'},
-    summer:{t:'repair',k:'paint',h1:'Fresh walls, done properly',sub:'Painting, plaster, repairs and carpentry',cta:'Book a painting visit'},
-    chagim:{t:'wood',k:'wood',h1:'Ready for the chagim',sub:'Shelves, beds, IKEA and the jobs you meant to do',cta:'Book a carpentry visit'}
+    winter:{t:'water',k:'leaks',h1:'Joe finds the real cause, and fixes it there',sub:'Leaks, repairs, carpentry and outdoor work',cta:'Book a leak check',
+      when:'Rain season',say:'Rain season: fix it before the next storm',jobs:['Roof and ledge leaks','Damp walls and mold','Window and shower seals']},
+    spring:{t:'amber',k:'fans',h1:'Ceiling fans up before the heat',sub:'Ceiling fans, screens, repairs and carpentry',cta:'Book a fan installation',
+      when:'Before the heat',say:'Get the house ready before the heat',jobs:['Ceiling fans','Window screens','Pergolas and mirpeset']},
+    summer:{t:'repair',k:'paint',h1:'Fresh walls, done properly',sub:'Painting, plaster, repairs and carpentry',cta:'Book a painting visit',
+      when:'Summer',say:'Long summer days, a good time to fix up',jobs:['Painting and plaster','Cupboards and doors','Outdoor wood']},
+    chagim:{t:'wood',k:'wood',h1:'Ready for the chagim',sub:'Shelves, beds, IKEA and the jobs you meant to do',cta:'Book a carpentry visit',
+      when:'Before the chagim',say:'Guests are coming for the chagim. Let\'s get it done',jobs:['Shelves and beds','IKEA assembly','The jobs you meant to do']}
   };
   function seasonFor(d){var m=d.getMonth(),day=d.getDate();if(m>=10||m<=2)return 'winter';if(m<=5)return 'spring';if(m===6||(m===7&&day<16))return 'summer';return 'chagim';}
   function applySeason(k){
@@ -42,6 +46,11 @@
     $('h1').textContent=d.h1;$('season-sub').textContent=d.sub;$('hero-cta').textContent=d.cta;
     [].forEach.call(document.querySelectorAll('.tr[data-k]'),function(c){c.classList.toggle('now',c.dataset.k.split(' ').indexOf(d.k)>-1)});
     accent(root,d.t);
+    /* the season changes more than the headline: hero colour, the job list under it, and the order of the trades */
+    var bar=$('season-bar');
+    if(bar){ bar.querySelector('.sb-when').textContent=d.when; bar.querySelector('.sb-say').textContent=d.say;
+      bar.querySelector('.sb-jobs').innerHTML=d.jobs.map(function(j){return '<li>'+j+'</li>';}).join(''); }
+    [].forEach.call(document.querySelectorAll('.tr[data-k]'),function(c){ c.style.order=c.classList.contains('now')?'-1':''; });
     [].forEach.call(document.querySelectorAll('.seas button'),function(b){b.setAttribute('aria-pressed',b.dataset.season===k?'true':'false')});
   }
   [].forEach.call(document.querySelectorAll('.seas button'),function(b){b.addEventListener('click',function(){applySeason(b.dataset.season);window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});})});
