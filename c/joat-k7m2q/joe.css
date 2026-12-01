@@ -731,7 +731,7 @@ html[data-holiday="hanukkah"]{--hero-img:url(hol/hanukkah.webp);--ht:rgba(16,13,
 .hero2::before{left:auto;width:58%;background:linear-gradient(90deg,var(--ht),rgba(0,0,0,0) 60%),var(--hero-img) center/cover no-repeat;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 42%);mask-image:linear-gradient(90deg,transparent 0,#000 42%);opacity:.62}
 /* holiday photo: it takes the ID card's place, like a doodle for the day */
-html.hol-img .hero2::before{width:66%;opacity:.95;background-position:80% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+html.hol-img .hero2::before{width:66%;opacity:var(--hio,.95);background-position:var(--hpos,80% 50%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--hmask,30%));mask-image:linear-gradient(90deg,transparent 0,#000 var(--hmask,30%))}
 @media (min-width:1081px){html.hol-img .hero2 .badge{visibility:hidden}}
 .hero-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
 .hero2 .wrap{z-index:1}
@@ -739,7 +739,7 @@ html.hol-img .hero2::before{width:66%;opacity:.95;background-position:80% 50%;-w
 .hero2 .badge{z-index:1}
 @media (max-width:1080px){
   .hero2::before{width:100%;top:auto;height:62%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 55%);mask-image:linear-gradient(180deg,transparent 0,#000 55%);opacity:.32}
-  html.hol-img .hero2::before{width:100%;opacity:.42;background-position:72% 50%}
+  html.hol-img .hero2::before{width:100%;opacity:var(--hiom,.42);background-position:var(--hposm,72% 50%)}
 }
 /* a note from Joe for the holiday: his pencil, not a label */
 .hol-note{display:flex;align-items:flex-start;gap:10px;margin-top:18px;font-family:var(--hand);font-weight:700;font-size:1.32rem;line-height:1.3;color:var(--joat-y);max-width:30em}
@@ -822,3 +822,4 @@ html[data-acc="joat"] .sb-go{background:var(--ink);color:var(--joat-y)}
 }
 .h2-rev figcaption{color:#DCE1DE}
 .h2-rev figcaption a{color:var(--paper);text-decoration:underline;text-decoration-color:var(--joat-y);text-decoration-thickness:2px;text-underline-offset:3px}
+html[data-holiday="tubishvat"]{--hero-img:url(hol/tubishvat.webp);--ht:rgba(15,42,63,.35);--hmask:55%;--hiom:.24;--hpos:70% 50%}
