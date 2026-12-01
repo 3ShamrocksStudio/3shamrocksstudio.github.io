@@ -62,9 +62,9 @@ Status marks: ✅ matches (checked, date) · ⚠️ mismatch (see the note) · �
 
 ## 3 · SH✡MER (+ SH✡MER Nature)
 - **Owner seat:** CPO / CTO (SH✡MER pod); site and pages CDO · **Last synced:** 14 Nov 2026
-- **Source of truth:** `/mnt/user-data/outputs/ds/shomer.md`, repo `shomer-app/` (`BRAND.md`, `brand.css`), Mac `3S Projects/Shomer/Core/BRAND.md`. Nature: `/mnt/user-data/outputs/ds/shomer-nature.md` (based on SH✡MER only, nature adjustments).
+- **Source of truth:** `/mnt/user-data/outputs/ds/shomer.md`, repo `shomer-app/` (`BRAND.md`), Mac `3S Projects/Shomer/Core/BRAND.md`. Nature: `/mnt/user-data/outputs/ds/shomer-nature.md` (based on SH✡MER only, nature adjustments).
 - **Logo PNGs:** `shomer-app/SHOMER_logo_big.png` (transparent badge), `assets/studio/logos/shomer.png`, `assets/work/shomer/badge.webp`, wordmark `assets/work/shomer/logo.png` (new 14 Nov, 2x PNG of `logo.svg`), J8NIX badge `j8/brand/shomer.png`. Nature: `assets/studio/logos/shomer-nature.png`, `j8/brand/nature.png`. App icons `logo-512/192.png` are launcher-only (never on a page).
-- **Colour / type:** navy `#0C1B3A`, orange `#FC9918` (site, Command, the ✡), gold `#E0A828` (app), red = SOS only. Alef (site), Marion (wordmark artwork). Nature: sand `#FAF6EC`, leaf `#2F8540`, Heebo. Never a logo in a square/frame. Never "launched/live" (closed beta).
+- **Colour / type (1 Dec 2026):** one gold `#E0A828` everywhere incl. the ✡ (Command pages and dashboard moved off orange `#FC9918`), navy base, red `#E8182C` = SOS only. Heebo for all interface text, Frank Ruhl Libre 700/900 for headlines. Flat light-ground logo: `shomer-app/Brand/PNG/SHOMER_flat-light_on-white.png` (+ SVG in `Brand/SVG/`). `brand.css` retired; `BRAND.md` is the only source. Nature: sand `#FAF6EC`, leaf `#2F8540`, Heebo. Never a logo in a square/frame. Never "launched/live" (closed beta).
 
 | Surface | Where | Status |
 |---|---|---|
