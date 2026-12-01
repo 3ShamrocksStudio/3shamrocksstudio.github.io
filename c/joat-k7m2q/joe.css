@@ -689,3 +689,29 @@ html[data-season="spring"] .season-bar{color:var(--ink)}html[data-season="spring
 .logo .wm{font-family:var(--disp);font-weight:700;font-size:1.25rem;line-height:1;color:var(--ink);white-space:nowrap}
 @media (max-width:900px){.logo .wm{font-size:1.05rem}}
 .ribbon span{text-wrap:balance}
+
+/* 1 Dec, round 3: no flat colour fields, Joe's yellow and black, one quiet motion moment */
+:root{--joat-y:#FFD21F;--joat-y-d:#C79E00}
+.btn.amber{background:var(--joat-y);color:#111;box-shadow:0 4px 0 #111}
+.btn.amber:hover{background:#FFE15C}
+.btn.amber:active{transform:translateY(2px);box-shadow:0 2px 0 #111}
+/* hero: the season's colour over a real job photo of that season's work */
+.hero2{background-size:cover!important;background-position:center!important}
+html[data-season="winter"] .hero2{background:linear-gradient(110deg,rgba(12,34,52,.96) 0%,rgba(18,46,70,.9) 48%,rgba(18,46,70,.55) 100%),url(roof.jpg) center/cover}
+html[data-season="spring"] .hero2{background:linear-gradient(110deg,rgba(30,40,20,.96) 0%,rgba(46,60,26,.9) 48%,rgba(46,60,26,.55) 100%),url(shed.jpg) center/cover}
+html[data-season="summer"] .hero2{background:linear-gradient(110deg,rgba(50,24,10,.96) 0%,rgba(92,44,16,.9) 48%,rgba(92,44,16,.55) 100%),url(cupboard.jpg) center/cover}
+html[data-season="chagim"] .hero2{background:linear-gradient(110deg,rgba(40,28,12,.96) 0%,rgba(70,48,20,.9) 48%,rgba(70,48,20,.55) 100%),url(shelf.jpg) center/cover}
+/* closing banner: Joe at work, logo in negative */
+.final{background:radial-gradient(60% 70% at 50% 50%,rgba(17,17,17,.86),rgba(17,17,17,.55)),url(cupboard.jpg) center 30%/cover;border-top:6px solid var(--joat-y)}
+.final .f-neg{width:150px;height:auto;background:none;border-radius:0;padding:0}
+.final .f-logo{display:none}
+/* property managers icon */
+#h-mgr{display:flex;align-items:center;gap:14px}
+#h-mgr .mgr-ic{flex:0 0 auto;color:var(--joat-y);width:64px;height:64px}
+/* the one motion moment: the ID badge swings in on its clip, once */
+@media (prefers-reduced-motion:no-preference){
+  .badge{animation:badgeSwing 1.6s cubic-bezier(.3,1.6,.5,1) .2s both;transform-origin:50% 0}
+  @keyframes badgeSwing{0%{transform:rotate(-9deg) translateY(-14px);opacity:0}35%{opacity:1}100%{transform:rotate(2.2deg)}}
+  .logo img{transition:transform .25s}
+  .logo:hover img{transform:rotate(-6deg) translateY(-2px)}
+}
