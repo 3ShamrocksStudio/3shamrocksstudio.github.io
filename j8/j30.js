@@ -24,7 +24,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '17.6.2';
+  var VER = '17.6.4';
   try { localStorage.setItem('j8x:splash', String(Date.now())); } catch (e) {} /* the 14.x black splash stays off under 2.0 */
   var J = function () { return window.J8 || null; };
   var X = function () { return window.j8x || null; };
@@ -2324,11 +2324,11 @@
       op.then(function () { render(true); say(t('saved') + ': ' + ow(w)); }, function (e) { el.disabled = false; fail(e); }); return;
     }
     if (x === 'handsent') {
-      var hs = 'hs-' + id; if (!armed(hs)) { arm(hs); return; } delete S.arm[hs]; el.disabled = true;
+      el.disabled = true; /* 17.6.4 (Dave, 2 Dec 2026: J8NIX slows him down): one tap, Undo stays in the toast */
       leave('h:' + id, 'go', function () { j.approvals.handSent(id).then(function () { render(true); say(t('sentBy')); }, fail); }); return;
     }
     if (x === 'done') {
-      var dk = 'tk-' + id; if (!armed(dk)) { arm(dk); return; } delete S.arm[dk]; el.disabled = true;
+      el.disabled = true; /* 17.6.4 (Dave, 2 Dec 2026: J8NIX slows him down): one tap, Undo stays in the toast */
       leave(id, 'done', function () { j.tasks.done(id).then(function () { S.gone[id] = 1; render(true); say(t('doneT'), function () { j.tasks.undo(id).then(function () { delete S.gone[id]; render(true); say(t('back')); }, fail); }); }, fail); }); return;
     }
     if (x === 'capm') {
