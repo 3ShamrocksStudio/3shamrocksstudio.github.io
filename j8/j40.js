@@ -12,7 +12,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '18.0.0', TZ = 'Asia/Jerusalem', GOAL = 100000;
+  var VER = '18.0.1', TZ = 'Asia/Jerusalem', GOAL = 100000;
   var J = function () { return window.J8 || null; };
   var X = function () { return window.j8x || null; };
   var K = function () { return window.j3 || null; };
