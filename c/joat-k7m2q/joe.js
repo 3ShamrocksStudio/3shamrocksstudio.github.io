@@ -5,7 +5,7 @@
 (function(){
   var root=document.documentElement;
   var mq=matchMedia('(prefers-reduced-motion: reduce)'), reduce=mq.matches;
-  var C={water:['--water','--water-l'],damp:['--damp','--damp-l'],repair:['--repair','--repair-l'],wood:['--wood','--wood-l'],out:['--out','--out-l'],amber:['--amber','--amber-l'],joat:['--joat-y','--amber-l']};
+  var C={water:['--water','--water-l'],damp:['--damp','--damp-l'],repair:['--repair','--repair-l'],wood:['--wood','--wood-l'],out:['--out','--out-l'],amber:['--amber','--amber-l'],joat:['--joat-y','--amber-l'],sea:['--sea-bar','--sea-l']};
   function accent(el,t){var c=C[t]||C.water;el.style.setProperty('--accent','var('+c[0]+')');el.style.setProperty('--accent-l','var('+c[1]+')');}
   function $(id){return document.getElementById(id);}
   function each(sel,fn){[].forEach.call(document.querySelectorAll(sel),fn);}
@@ -105,7 +105,7 @@
     root.classList.toggle('hol-img',!!(h&&h.img));
     $('h1').textContent=s.h1;$('season-sub').textContent=s.sub;
     each('.tr[data-k]',function(c){var on=c.dataset.k.split(' ').indexOf(s.k)>-1;c.classList.toggle('now',on);c.style.order=on?'-1':'';});
-    accent(root,h?h.t:s.t);
+    accent(root,'sea');
     var bar=$('season-bar');
     if(bar){bar.querySelector('.sb-when').textContent=h?h.name:s.name;bar.querySelector('.sb-say').textContent=h?h.say:s.say;
       bar.querySelector('.sb-jobs').innerHTML=(h?h.jobs:s.jobs).map(function(j){return '<li>'+j+'</li>';}).join('');}
@@ -262,9 +262,16 @@
   }
 
   /* ---------- season ribbon (top of page) ---------- */
+  /* a season or chag change crossfades (~500ms): View Transitions where the browser has them, else the colour tokens glide */
+  var VT=typeof document.startViewTransition==='function';
+  if(!VT)root.classList.add('no-vt');
+  function swap(key,after){
+    function run(){show(key);if(after)after();root.classList.remove('look-chg');void root.offsetWidth;root.classList.add('look-chg');}
+    if(VT&&!reduce){try{document.startViewTransition(run);}catch(e){run();}}else run();
+  }
   each('.seas button',function(b){b.addEventListener('click',function(){
     if(CFG&&MEET){CFG.s=b.dataset.season;saveCfg();syncPanel();}
-    show(b.dataset.season);window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+    var vt=VT&&!reduce;swap(b.dataset.season,function(){window.scrollTo({top:0,behavior:vt?'instant':(reduce?'auto':'smooth')});});
   })});
 
   /* ---------- Joe's calendar: the one way to book. Loads when the booking section comes near. ---------- */
@@ -303,6 +310,10 @@
   var q=P.get('season');
   function startKey(){if(q&&(S[q]||H[q]||q==='chagim'))return q;if(CFG&&CFG.s!=='auto')return CFG.s;return 'auto';}
   show(startKey());
+  requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add('ready');});});
+  /* Book Joe: a chalk-line snap on tap */
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('a.btn.amber[href="#request"]');if(!b||reduce)return;
+    b.classList.remove('snap');void b.offsetWidth;b.classList.add('snap');setTimeout(function(){b.classList.remove('snap');},500);});
 
   /* ---------- the meeting panel ---------- */
   var panel,toggle,live;
@@ -356,7 +367,7 @@
   }
   function commit(reshow,typing){
     saveCfg();
-    if(reshow){q=null;show(CFG.s);}else applyCfg();
+    if(reshow){q=null;swap(CFG.s);}else applyCfg();
     if(!typing)syncPanel();
     if(!$('cf-sum').hidden)fillSum();
   }
