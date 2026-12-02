@@ -843,3 +843,10 @@ html[data-holiday="sukkot"]{--hero-img:url(hol/sukkot.webp);--ht:rgba(10,20,40,.
 .mj-photo img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#c9ccce}
 .mj-photo figcaption{font-size:1.2rem;color:var(--ink-2);text-align:center;margin-top:6px}
 @media (max-width:720px){.mj-photo{width:min(100%,300px)}}
+/* early route for landlords, visible in the first screen */
+.h2-by{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ll-link{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;min-height:44px;border:2px solid var(--joat-y);border-radius:var(--r-sm);color:var(--joat-y);background:rgba(17,17,17,.35);font:700 .95rem/1 var(--sans);text-decoration:none;white-space:nowrap}
+.ll-link svg{width:20px;height:20px}
+.ll-link:hover{background:var(--joat-y);color:#111}
+@media (min-width:721px){.h2-by{display:block;margin-bottom:22px}.h2-by>img,.h2-by>span{display:none}.ll-link{margin-left:0}}
+.ll-link[hidden]{display:none}

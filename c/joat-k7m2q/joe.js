@@ -246,7 +246,7 @@
     var sec=c.sec;
     $('managers').hidden=!sec.mgr;$('dough').hidden=!sec.dough;$('calc').hidden=!sec.calc;$('cases').hidden=!sec.rev;$('he-link').hidden=!sec.he;
     document.querySelector('.rates').classList.toggle('no-calc',!sec.calc);
-    each('.hd nav a[data-sec]',function(a){a.hidden=!sec[a.dataset.sec];});
+    each('a[data-sec]',function(a){a.hidden=!sec[a.dataset.sec];});
     each('.hol-gift',function(a){a.hidden=!sec.dough;});
     if(c.acc!=='auto'){accent(root,c.acc);root.dataset.acc=c.acc;}else{delete root.dataset.acc;}
   }
