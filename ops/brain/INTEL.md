@@ -8,6 +8,19 @@ Dave (1 Dec 2026, 18:06): every link, post or article he sends is knowledge for 
 
 ---
 
+## 2026-12-02: "358 applications, 231 days, 2 offers" (Reddit guide, shared via Instagram @forgoodcode)
+- **What:** A marketer with 4 years' experience sent 358 remote applications. 181 were rejected, 169 got no answer and 23 led to interview invites (about 6%). After 36 interviews in total, 2 offers came in.
+- **What worked:**
+  - Nudging the hiring side after applying: 6 of 17 interviewing companies (35%) were ones nudged on LinkedIn or by email.
+  - Two strong resume versions by role type instead of tailoring each one, with ATS keyword checks scoring 90+.
+  - Cover letters made no real difference.
+  - In interviews: 5 Problem-Action-Result stories, a 30-second intro, and questions that show value.
+- **Lesson for us:** 32 applications with 0 interest is too small a sample to call the channel dead. The missing piece is the nudge.
+- **Where it went:**
+  - New template T12, "application nudge", waits for Dave's one-time OK: one short email to the named hiring person 2–5 working days after applying, roles with fit 75+ only.
+  - Applications continue at high fit and are no longer cut back.
+  - Next: an ATS keyword check of the 3 CV versions, and an interview kit for Dave (5 Problem-Action-Result stories plus a 30-second intro) before the first interview.
+
 ## 2026-12-02: Joe meeting outcome becomes an income stream (Dave, 13:16)
 - **What:** Joe loved the site and wants to show his wife. His work has slowed. Dave wants ongoing, endless work from Joe and from many professionals like him.
 - **Lesson:** small trades businesses need more than a one-off site. They need steady calls in slow weeks. A fixed-scope site plus a monthly "Marketing, handled" retainer is recurring income, and the Joe build is a reusable template for every trade.
