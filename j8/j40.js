@@ -56,7 +56,7 @@
       waitsYou: 'You: {t}', waitsTask: '{a} waits on {b}', pjGone: 'This project is not in the list any more.',
       waitOK: 'Waits for your OK', noFold: '{n} said no this week: {w}', stopFold: '{n} asked not to be contacted again: {w}', answerH: 'The team answered', aboutW: 'About {p}',
       pendingMsg: 'Your message is with the team. They answer within the hour.', older: 'Show older', inbox0: 'Nothing here yet.', ph: 'Tell the team…', send: 'Send', phL: 'Message to the team',
-      m_set: 'Settings', m_setP: 'Sending, language, look, sign out', m_talk: 'All messages', m_talkP: 'Every message with the team', m_team: 'The team', m_teamP: 'What runs for you, and how it went',
+      m_set: 'Settings', m_setP: 'Sending, language, look, sign out', m_talk: 'All messages', m_talkP: 'Every message with the team', m_team: 'The team', m_teamP: 'What the team does for you, and how it went',
       m_tasks: 'All tasks', m_tasksP: 'Every open step, yours and the team’s', m_res: 'Results', m_resP: 'Sent, replies, calls and money over time', m_asks: 'Your requests', m_asksP: 'Everything you asked for, and where it stands',
       m_classic: 'Back to classic J8NIX', m_classicP: 'The 17.x screens on this device', back18: 'Back to J8NIX 18',
       loading: 'Loading…', retry: 'Could not load. Tap to try again.', offline: 'Offline. Showing the last saved copy.',
@@ -65,12 +65,12 @@
       o_interest: 'is interested', o_interested: 'is interested', o_reply: 'replied', o_replied: 'replied', o_forwarded: 'passed it on', o_call: 'wants a call', o_interview: 'invited you to an interview',
       o_question: 'asked a question', o_redirect: 'sent us to someone else', o_won: 'said yes', o_proposal: 'asked for a proposal',
       needsN: '{n} things need you. Open today’s list', needs1: '1 thing needs you. Open today’s list', hourly: 'Hourly', untilW: 'until {h}', everyN: 'Every {n} h', teamW: 'Team',
-      planOk: 'Approve: {w}', skip2: 'Skip to the content', tabsL: 'Main' },
+      planOk: 'Approve: {w}', goalPc: 'That is {p}% of the goal.', skip2: 'Skip to the content', tabsL: 'Main' },
     he: { today: 'היום', projects: 'פרויקטים', inbox: 'תיבה', more: 'עוד', close: 'סגירה', back: 'חזרה',
       todayLead: 'לטפל במה שמחכה לך, ולראות מה הצוות השלים.',
       reportLead: 'מה הושלם היום, מה הצוות עושה הלילה, והתוכנית למחר.',
       projLead: 'כל פרויקט פעיל, כמה רחוק הוא, ומה הצעד הבא. הקש לפרטים.',
-      inboxLead: 'מה שמחכה לאישור שלך, תשובות מאנשים ותשובות הצוות. כותבים לצוות למטה.', needsN: '{n} דברים מחכים לך. לרשימה של היום', needs1: 'דבר אחד מחכה לך. לרשימה של היום', hourly: 'כל שעה', planOk: 'לאשר: {w}', untilW: 'עד {h}', everyN: 'כל {n} שע׳', teamW: 'צוות',
+      inboxLead: 'מה שמחכה לאישור שלך, תשובות מאנשים ותשובות הצוות. כותבים לצוות למטה.', needsN: '{n} דברים מחכים לך. לרשימה של היום', needs1: 'דבר אחד מחכה לך. לרשימה של היום', hourly: 'כל שעה', planOk: 'לאשר: {w}', goalPc: 'זה {p}% מהיעד.', untilW: 'עד {h}', everyN: 'כל {n} שע׳', teamW: 'צוות',
       pjLead: 'איפה הפרויקט עומד ומה הצעד הבא.',
       moneyS: '{a} מתוך {b} נגבו.', sentS: 'היום הצוות שלח {l}', sentNone: 'היום הצוות עוד לא שלח כלום', gotS: 'קיבל {n} {r}', bookedS: 'קבע {n} {c}',
       allNo: 'כולן שליליות', someNo: '{n} שליליות', and: 'ו',
@@ -99,7 +99,7 @@
       waitsYou: 'אתה: {t}', waitsTask: '{a} מחכה ל: {b}', pjGone: 'הפרויקט הזה כבר לא ברשימה.',
       waitOK: 'מחכה לאישור שלך', noFold: '{n} אמרו לא השבוע: {w}', stopFold: '{n} ביקשו לא לפנות אליהם שוב: {w}', answerH: 'הצוות ענה', aboutW: 'בנושא {p}',
       pendingMsg: 'ההודעה שלך אצל הצוות. התשובה תגיע תוך שעה.', older: 'הצגת ישנים יותר', inbox0: 'אין כאן כלום עדיין.', ph: 'לכתוב לצוות…', send: 'שליחה', phL: 'הודעה לצוות',
-      m_set: 'הגדרות', m_setP: 'שליחה, שפה, מראה, יציאה', m_talk: 'כל ההודעות', m_talkP: 'כל ההודעות עם הצוות', m_team: 'הצוות', m_teamP: 'מה רץ בשבילך ואיך זה הלך',
+      m_set: 'הגדרות', m_setP: 'שליחה, שפה, מראה, יציאה', m_talk: 'כל ההודעות', m_talkP: 'כל ההודעות עם הצוות', m_team: 'הצוות', m_teamP: 'מה הצוות עושה בשבילך ואיך זה הלך',
       m_tasks: 'כל המשימות', m_tasksP: 'כל צעד פתוח, שלך ושל הצוות', m_res: 'תוצאות', m_resP: 'שליחות, תשובות, שיחות וכסף לאורך זמן', m_asks: 'הבקשות שלך', m_asksP: 'כל מה שביקשת ואיפה זה עומד',
       m_classic: 'חזרה ל-J8NIX הקלאסי', m_classicP: 'מסכי 17.x במכשיר הזה', back18: 'חזרה ל-J8NIX 18',
       loading: 'טוען…', retry: 'הטעינה נכשלה. הקש לנסות שוב.', offline: 'אין חיבור. מוצג העותק השמור האחרון.',
@@ -112,13 +112,13 @@
   function lang() { try { return JSON.parse(localStorage.getItem('j8-lang')) === 'he' ? 'he' : 'en'; } catch (e) { return 'en'; } }
   function he() { return lang() === 'he'; }
   function t(k) { var L = T[lang()]; return L[k] != null ? L[k] : T.en[k] != null ? T.en[k] : k; }
-  function f(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return o && o[k] != null ? o[k] : m; }); }
+  function f(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return o && o[k] != null ? '\u2068' + o[k] + '\u2069' : m; }); } /* each value in its own bidi isolate (FSI/PDI) */
   function tf(k, o) { return f(t(k), o); }
 
   /* ---------- helpers ---------- */
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"'`]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;' }[c]; }); }
   function safe(fn, d) { try { var v = fn(); return v == null ? d : v; } catch (e) { return d; } }
-  function cut(s, n) { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/[\s,;:.(\-]+\S*$/, '') + '…' : s; }
+  function cut(s, n) { s = String(s || '').replace(/\s+/g, ' ').trim(); if (s.length <= n) return s; var o = s.slice(0, n - 1).replace(/[\s,;:.(\-]+\S*$/, ''), d = (o.match(/\u2068/g) || []).length - (o.match(/\u2069/g) || []).length; return o + '…' + (d > 0 ? new Array(d + 1).join('\u2069') : ''); }
   /* data text: drop leading status emoji and internal ids, never a middle dot in the UI */
   function clean(s) { return String(s || '').replace(/^[^\p{L}\p{N}₪$(["א-ת]+/u, '').replace(/\s*\((trig|session|run)_[^)]*\)/gi, '').replace(/[\u{1F534}\u{1F7E0}\u{1F7E1}\u{1F7E2}⚪✅❌]️?\s*/gu, '').replace(/\s+·\s+/g, ', ').replace(/\s+/g, ' ').trim(); }
   function link(u) { u = String(u || '').trim(); return /^https:\/\/[^\s"'<>`\\]+$/i.test(u) ? u : ''; }
@@ -162,7 +162,7 @@
   function deals() { return safe(function () { return J().deals.list(); }, []) || []; }
   var DSTG = ['reply', 'demo_booked', 'demo_done', 'proposal', 'procurement', 'paid'];
   function dealOpen(d) { return d.stage !== 'paid' && d.stage !== 'lost'; }
-  function dealWho(d) { var b = d.brief && typeof d.brief === 'object' ? d.brief : {}, a = d.approval_id ? apById(d.approval_id) : null; return cut(clean(b.org || b.who || (a ? whoOf(a) : '') || pName(d.product)), 40); }
+  function dealWho(d) { var b = d.brief && typeof d.brief === 'object' ? d.brief : {}, a = d.approval_id ? apById(d.approval_id) : null; var to = a ? String(a.to || '') : '', org = to.indexOf(' \u00B7 ') > -1 ? to.split(' \u00B7 ').pop() : ''; return cut(clean(b.org || org || b.who || (a ? whoOf(a) : '') || pName(d.product)), 40); }
   function dealStep(d) { return clean(d.next_step || ''); }
   function outcomeOf(a) { return String(a.outcome || (a.replied_at ? 'replied' : '')).toLowerCase(); }
   var NOISE = { auto: 1, bounced: 1 }, NO = { rejection: 1, declined: 1 }, STOPO = { optout: 1 };
@@ -306,6 +306,8 @@
       var s3 = tf('bookedS', { n: st.calls, c: kWord('c', st.calls) });
       h += '<p class="day" dir="auto">' + esc(s1 + ', ' + s2 + ', ' + s3 + '.') + '</p>';
     }
+    if (bk != null && reportOn()) { var td0 = tdKey(), inn0 = 0; (Array.isArray(m.payments) ? m.payments : []).forEach(function (p) { if (p && String(p.date || '').slice(0, 10) === td0 && isFinite(Number(p.ils))) inn0 += Number(p.ils); });
+      h += '<p class="gl" dir="auto">' + esc((inn0 ? tf('goalIn', { n: ils(inn0) }) : t('goalNone')) + ' ' + tf('goalPc', { p: (bk / GOAL * 100).toFixed(1) })) + '</p>'; }
     return h ? '<section class="stat" aria-label="' + esc(t('today')) + '">' + h + '</section>' : '';
   }
 
@@ -336,7 +338,7 @@
     var inW = function (v) { return !isNaN(v) && v >= fromTs && v <= toTs; }, D = [];
     deals().forEach(function (d) { var v = pd(d.updated_at), si = DSTG.indexOf(d.stage); if (si >= 1 && inW(v) && (!pid || d.product === pid)) D.push({ t: v, s: 1, x: tf('dealMoved', { w: dealWho(d), s: t('d_' + d.stage) }) }); });
     D = D.concat(sentLines(aps().filter(function (a) { return a.status === 'sent' && !isTpl(a) && inW(pd(a.sent_at)) && (!pid || a.product === pid); })));
-    tasksAll().forEach(function (k) { var v = pd(k.done_at); if (k.status === 'done' && inW(v) && (!pid || k.project_id === pid)) D.push({ t: v, s: 3, x: tf('doneTask', { t: cut(clean(k.title || k.action || k.id), 80) }) }); });
+    tasksAll().forEach(function (k) { var v = pd(k.done_at); if (k.status === 'done' && inW(v) && (!pid || k.project_id === pid)) D.push({ t: v, s: 3, x: tf('doneTask', { t: cut(clean(k.title || k.action || k.id).replace(/^\s*(done|finished|בוצע|הושלם)\s*[:\-–]\s*/i, ''), 160) }) }); });
     var seen = {}; (safe(function () { return J().runs.list(); }, []) || []).forEach(function (r) {
       var v = pd(r.ended || r.started), arm = String(r.arm || '').toLowerCase(); if (!inW(v) || r.status === 'failed' || r.status === 'nothing' || SKIP_ARM[arm]) return;
       if (pid && r.project !== pid && (r.projects || []).indexOf(pid) < 0) return;
@@ -348,18 +350,19 @@
   function dayStart() { var n = Date.now(), p = il(n); return n - (p.h * 60 + p.m) * 6e4 - (new Date(n).getSeconds() * 1000); }
   function doneBlock() {
     var D = doneItems(dayStart(), Date.now() + 6e4), n = D.length, cap = reportOn() ? 3 : 5, show = S.doneAll ? D : D.slice(0, cap);
-    var h = '<section class="blk"><div class="hd"><h2>' + esc(t('doneH')) + '</h2>' + (reportOn() ? '' : '<button type="button" class="lnk" data-x="report">' + esc(t('reportL')) + '</button>') + '</div>';
+    var h = '<section class="blk"><div class="hd"><h2>' + esc(t('doneH')) + '</h2>' + '<button type="button" class="lnk" data-x="report">' + esc(reportOn() ? t('todayL') : t('reportL')) + '</button>' + '</div>';
     if (!n) return h + '<p class="empty">' + esc(loaded() ? t('done0') : t('loading')) + '</p></section>';
     h += '<ul class="dl one">' + show.map(function (d) { return '<li>' + ico(IC.check, 'ok') + '<span dir="auto">' + esc(d.x) + '</span></li>'; }).join('') + '</ul>';
     if (n > cap) h += '<button type="button" class="lnk" data-x="doneall" aria-expanded="' + S.doneAll + '">' + esc(S.doneAll ? t('less') : tf('doneMore', { n: n - cap })) + '</button>';
     return h + '</section>';
   }
   function needsBlock(L) {
-    if (reportOn()) return L.length ? '<section class="blk"><button type="button" class="nline" data-x="report"><span>' + esc(L.length === 1 ? t('needs1') : tf('needsN', { n: L.length })) + '</span>' + ico(IC.chev, 'flip') + '</button></section>' : '';
-    var h = '<section class="blk need"><div class="hd"><h2>' + esc(t('needs')) + '</h2>' + (L.length > 3 ? '<button type="button" class="lnk" data-x="needall" aria-expanded="' + S.needAll + '">' + esc(S.needAll ? t('less') : tf('needsMore', { n: L.length - 3 })) + '</button>' : '') + '</div>';
+    var h = '<section class="blk need"><h2>' + esc(t('needs')) + '</h2>';
     if (!L.length) return h + '<p class="empty calm">' + esc(loaded() ? t('needs0') : t('loading')) + '</p></section>';
     var show = S.needAll ? L : L.slice(0, 3);
-    return h + '<ul class="nl">' + show.map(function (c) { return needRow(c, 't'); }).join('') + '</ul></section>';
+    h += '<ul class="nl">' + show.map(function (c) { return needRow(c, 't'); }).join('') + '</ul>';
+    if (L.length > 3) h += '<button type="button" class="lnk" data-x="needall" aria-expanded="' + S.needAll + '">' + esc(S.needAll ? t('less') : tf('doneMore', { n: L.length - 3 })) + '</button>';
+    return h + '</section>';
   }
 
   /* ---------- tonight: enabled routines with a run between now and 08:00 tomorrow (Israel), parsed from their schedule text ---------- */
@@ -405,15 +408,12 @@
   }
   function reportBlocks() {
     var h = '<section class="blk"><h2>' + esc(t('tonight')) + '</h2>', N = tonight();
-    h += N.length ? '<ul class="tl">' + N.slice(0, 5).map(function (r) { return '<li><span class="tm">' + esc(r.at) + '</span><span class="tt"><b dir="auto">' + esc(r.x) + '</b>' + (r.w ? '<small' + (r.inl ? ' class="in"' : '') + ' dir="auto">' + esc(cut(r.w, 110)) + '</small>' : '') + '</span></li>'; }).join('') + '</ul>' + (N.length > 5 ? '<p class="meta">' + esc(tf('doneMore', { n: N.length - 5 })) + '</p>' : '')
+    h += N.length ? '<ul class="tl">' + (S.tonAll ? N : N.slice(0, 3)).map(function (r) { return '<li><span class="tm">' + esc(r.at) + '</span><span class="tt"><b dir="auto">' + esc(r.x) + '</b>' + (r.w ? '<small dir="auto">' + esc(cut(r.w, 110)) + '</small>' : '') + '</span></li>'; }).join('') + '</ul>' + (N.length > 3 ? '<button type="button" class="lnk" data-x="tonall" aria-expanded="' + !!S.tonAll + '">' + esc(S.tonAll ? t('less') : tf('doneMore', { n: N.length - 3 })) + '</button>' : '')
       : '<p class="empty">' + esc(loaded() ? t('tonight0') : t('loading')) + '</p>';
     h += '</section><section class="blk"><h2>' + esc(t('tomorrow')) + '</h2>';
     var P = tomorrowPlan();
     h += P.length ? '<ul class="pl">' + P.map(function (p) { return '<li><b dir="auto">' + (p.n ? '<bdi>' + esc(p.n) + '</bdi>: ' : '') + esc(p.x) + '</b><small dir="auto">' + esc(p.w + (p.d ? ', ' + p.d : '')) + '</small></li>'; }).join('') + '</ul>' : '<p class="empty">' + esc(loaded() ? t('tomorrow0') : t('loading')) + '</p>';
     h += '</section>';
-    var m = money(), bk = m && m.booked_ils != null && !isNaN(Number(m.booked_ils)) ? Number(m.booked_ils) : null;
-    if (bk != null) { var td = tdKey(), inn = 0; (Array.isArray(m.payments) ? m.payments : []).forEach(function (p) { if (p && String(p.date || '').slice(0, 10) === td && isFinite(Number(p.ils))) inn += Number(p.ils); });
-      h += '<section class="blk"><h2>' + esc(t('goalH')) + '</h2><p class="gl" dir="auto">' + esc((inn ? tf('goalIn', { n: ils(inn) }) : t('goalNone')) + ' ' + tf('goalTot', { a: ils(bk), b: ils(GOAL), p: (bk / GOAL * 100).toFixed(1) })) + '</p></section>'; }
     return h;
   }
   function reportOn() { var td = tdKey(); if (S.reportDay !== td) { S.report = null; S.reportDay = td; } return S.report != null ? S.report : il(Date.now()).h >= 17; }
@@ -425,7 +425,7 @@
     if (failed()) h += '<button type="button" class="fail" data-x="retry">' + esc(t('retry')) + '</button>';
     h += statusBlock();
     h += needsBlock(L) + doneBlock();
-    if (rep) h += reportBlocks() + '<p class="sw"><button type="button" class="lnk" data-x="report">' + esc(t('todayL')) + '</button></p>';
+    if (rep) h += reportBlocks();
     return '<h1 class="sr">' + esc(rep ? t('reportL') : t('today')) + '</h1>' + h;
   }
   function stageLine(p, full) {
@@ -436,19 +436,22 @@
   }
   function pNextAll(p) {
     var C = [];
-    deals().filter(function (d) { return dealOpen(d) && d.product === p.id; }).forEach(function (d) { var st = dealStep(d); if (!st) return; C.push({ s: 0, due: pd(d.next_due_at), n: dealWho(d), x: st, w: /\bDave\b/.test(st) ? t('you') : t('team'), d: when(d.next_due_at) }); });
-    tasksAll().filter(function (k) { return tkOpen(k) && k.project_id === p.id; }).forEach(function (k) { var dd = k.due ? pd(/^\d{4}-\d\d-\d\d$/.test(String(k.due)) ? k.due + 'T12:00:00+02:00' : k.due) : NaN;
-      C.push({ s: (mine(k.owner) ? 1 : 2) + (k.sev === 'r' ? 0 : k.sev === 'o' ? 0.3 : 0.6), due: dd, x: clean(k.title || k.action || k.id), w: who(k.owner), d: k.due ? when(k.due) : '' }); });
-    C.sort(function (a, b) { var ad = !isNaN(a.due), bd = !isNaN(b.due); return (bd - ad) || (ad && bd ? a.due - b.due : 0) || a.s - b.s; });
+    deals().filter(function (d) { return dealOpen(d) && d.product === p.id; }).forEach(function (d) { var st = dealStep(d); if (!st) return; C.push({ s: 0, g: 0, due: pd(d.next_due_at), n: dealWho(d), x: st, w: /\bDave\b/.test(st) ? t('you') : t('team'), d: when(d.next_due_at) }); });
+    var dT = 0; deals().forEach(function (d) { var v = pd(d.updated_at); if (dealOpen(d) && d.product === p.id && dealStep(d) && v > dT) dT = v; });
+    tasksAll().filter(function (k) { return tkOpen(k) && k.project_id === p.id; }).forEach(function (k) { var tv = pd(k.updated_at || k.created_at), dd = k.due ? pd(/^\d{4}-\d\d-\d\d$/.test(String(k.due)) ? k.due + 'T12:00:00+02:00' : k.due) : NaN;
+      C.push({ s: (mine(k.owner) ? 1 : 2) + (k.sev === 'r' ? 0 : k.sev === 'o' ? 0.3 : 0.6), g: dT && !(tv > dT) ? 1 : 0, due: dd, x: clean(k.title || k.action || k.id), w: who(k.owner), d: k.due ? when(k.due) : '' }); });
+    C.sort(function (a, b) { var ad = !isNaN(a.due), bd = !isNaN(b.due); return (a.g - b.g) || (bd - ad) || (ad && bd ? a.due - b.due : 0) || a.s - b.s; });
     if (!C.length && !nothing(p.next)) C.push({ s: 9, x: clean(p.next), w: t('team'), d: '' });
     return C;
   }
-  function nextText(n, k) { return n ? tf('nextL', { s: cut((n.n ? n.n + ': ' : '') + n.x, k || 84) }) + tf('withW', { w: n.w }) + (n.d ? tf('whenW', { d: n.d }) : '') : ''; }
+  function cap1(s) { s = String(s || ''); return he() ? s : s.charAt(0).toUpperCase() + s.slice(1); }
+  function whoWhen(n) { return cap1(n.w) + (n.d ? ', ' + n.d : ''); }
+  function nextText(n, k) { return n ? tf('nextL', { s: cut((n.n ? '\u2068' + n.n + '\u2069: ' : '') + n.x, k || 84) }) + tf('withW', { w: n.w }) + (n.d ? tf('whenW', { d: n.d }) : '') : ''; }
   function pLogo(p) { var lg = logo(p); return lg ? '<img class="lg" src="' + esc(lg) + '" alt="" width="36" height="36">' : '<span class="lg tx" aria-hidden="true">' + esc(initial(p)) + '</span>'; }
   function pRow(p) {
     var n = pNextAll(p)[0];
     return '<li><button type="button" class="pr" data-x="pj" data-id="' + esc(p.id) + '">' + pLogo(p) + '<span class="pt"><b dir="auto">' + esc(clean(p.name)) + '</b>' + stageLine(p, false)
-      + (n ? '<small dir="auto">' + esc(nextText(n, n.d ? 36 : 52)) + '</small>' : '') + '</span>' + ico(IC.chev, 'chev flip') + '</button></li>';
+      + (n ? '<small class="nx" dir="auto">' + esc(tf('nextL', { s: (n.n ? '\u2068' + n.n + '\u2069: ' : '') + n.x })) + '</small><small class="nw" dir="auto">' + esc(whoWhen(n)) + '</small>' : '') + '</span>' + ico(IC.chev, 'chev flip') + '</button></li>';
   }
   function vProjects() {
     var P = projAll().sort(pOrd), live = P.filter(pLive), rest = P.filter(function (p) { return !pLive(p) && pState(p) !== 'stopped' && pState(p) !== 'done'; });
@@ -467,7 +470,7 @@
     var D = doneItems(Date.now() - 14 * 864e5, Date.now() + 6e4, p.id).sort(function (a, b) { return b.t - a.t; }).slice(0, 3);
     h += '<section class="blk"><h2>' + esc(t('latelyH')) + '</h2>' + (D.length ? '<ul class="dl">' + D.map(function (d) { return '<li>' + ico(IC.check, 'ok') + '<span dir="auto">' + esc(d.x) + '</span><small>' + esc(dshort(d.t)) + '</small></li>'; }).join('') + '</ul>' : '<p class="empty">' + esc(t('lately0')) + '</p>') + '</section>';
     var N = pNextAll(p).slice(0, 3);
-    h += '<section class="blk"><h2>' + esc(t('nextH')) + '</h2>' + (N.length ? '<ul class="pl">' + N.map(function (n) { return '<li><b dir="auto">' + (n.n ? '<bdi>' + esc(n.n) + '</bdi>: ' : '') + esc(cut(n.x, 120)) + '</b><small dir="auto">' + esc(n.w + (n.d ? ', ' + n.d : '')) + '</small></li>'; }).join('') + '</ul>' : '<p class="empty">' + esc(t('next0')) + '</p>') + '</section>';
+    h += '<section class="blk"><h2>' + esc(t('nextH')) + '</h2>' + (N.length ? '<ul class="pl">' + N.map(function (n) { return '<li class="nx2"><b dir="auto">' + (n.n ? '<bdi>' + esc(n.n) + '</bdi>: ' : '') + esc(n.x) + '</b><small dir="auto">' + esc(whoWhen(n)) + '</small></li>'; }).join('') + '</ul>' : '<p class="empty">' + esc(t('next0')) + '</p>') + '</section>';
     var B = [], O = {}; tasksAll().forEach(function (k) { if (tkOpen(k)) O[k.id] = k; });
     if (!nothing(p.you)) B.push(tf('waitsYou', { t: cut(clean(p.you), 140) }));
     (Array.isArray(p.blocked_by) ? p.blocked_by : []).forEach(function (b) { if (O[b]) B.push(cut(clean(O[b].title), 100) + ' (' + who(O[b].owner) + ')'); });
@@ -498,7 +501,7 @@
     var tm = '<time>' + esc(dayKey(it.t) === tdKey() ? hm(it.t) : dshort(it.t)) + '</time>';
     if (it.k === 'fold') return '<li class="ir quiet"><p dir="auto">' + esc(it.x) + '</p>' + tm + '</li>';
     if (it.k === 'rep') { var a = it.a, o = outcomeOf(a), w = cut(clean(a.to || whoOf(a)), 60), ok = 'r:' + a.id, op = !!S.open[ok], dl = deals().filter(function (d) { return d.approval_id === a.id; })[0];
-      return '<li class="ir rep"><button type="button" class="ibt" data-x="exp" data-id="' + esc(ok) + '" aria-expanded="' + op + '"><b dir="auto">' + esc(w + ' ' + t('o_' + o)) + '</b><small dir="auto">' + esc(pName(a.product) || kName(a)) + '</small></button>' + tm
+      return '<li class="ir rep"><button type="button" class="ibt" data-x="exp" data-id="' + esc(ok) + '" aria-expanded="' + op + '"><b dir="auto">' + esc('\u2068' + w + '\u2069 ' + t('o_' + o)) + '</b><small dir="auto">' + esc(pName(a.product) || kName(a)) + '</small></button>' + tm
         + (op ? '<div class="ndb">' + (dl && dealStep(dl) ? '<p class="tx" dir="auto">' + esc(dealStep(dl)) + (dl.next_due_at ? ' (' + esc(when(dl.next_due_at)) + ')' : '') + '</p>' : '') + '<p class="meta" dir="auto">' + esc(cut(clean(a.channel || ''), 140)) + '</p></div>' : '') + '</li>'; }
     var m = it.m, about = m.p && m.p !== 'p-general' ? pName(m.p) : '';
     if (it.k === 'wait') return '<li class="ir quiet"><p dir="auto">' + esc(t('pendingMsg')) + (about ? ' ' + esc(tf('aboutW', { p: about })) + '.' : '') + '</p>' + tm + '</li>';
@@ -595,6 +598,7 @@
     if (x === 'classic') { classic(id); return; }
     if (x === 'ui3') { try { localStorage.removeItem('j8:ui'); } catch (e) {} location.href = './?ui=3'; return; }
     if (x === 'exp') { S.open[id] = !S.open[id]; if (!S.open[id] && S.edit) S.edit = null; render(true); var eb = sr.querySelector('[data-x="exp"][data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]'); if (eb) eb.focus(); return; }
+    if (x === 'tonall') { S.tonAll = !S.tonAll; render(true); return; }
     if (x === 'doneall') { S.doneAll = !S.doneAll; render(true); return; }
     if (x === 'needall') { S.needAll = !S.needAll; render(true); return; }
     if (x === 'report') { S.report = !reportOn(); S.reportDay = tdKey(); render(true); window.scrollTo(0, 0); return; }
