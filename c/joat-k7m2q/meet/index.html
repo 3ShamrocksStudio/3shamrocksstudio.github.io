@@ -12,7 +12,7 @@
 <!--
   © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
   Meeting deck for Joe of All Trades, 2 Dec 2026. Shared in confidence. Not for reuse without written agreement.
-  Job 1 wears Joe's own brand (THE JOAT yellow and black, the coat colors). His logo, name and photos stay his.
+  Job 1 wears Joe's own brand (joeofalltrades: yellow and black, the coat colors). His logo, name and photos stay his.
   Job 2 is a joint idea with its own working look: a pegboard workbench, where each trade hangs the tools it needs.
   "Workbench" is a working name only. All sample businesses and figures in the mockups are invented and marked so.
 -->
@@ -45,7 +45,7 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 16' preserveAspectRatio='none'%3E%3Cpath d='M0 0H600V9C560 13 520 6 480 10S400 14 360 9 280 5 240 10 160 14 120 9 40 6 0 11Z'/%3E%3C/svg%3E") 0 0/100% 100%;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 16' preserveAspectRatio='none'%3E%3Cpath d='M0 0H600V9C560 13 520 6 480 10S400 14 360 9 280 5 240 10 160 14 120 9 40 6 0 11Z'/%3E%3C/svg%3E") 0 0/100% 100%}
 .wo{display:flex;justify-content:space-between;align-items:center;font:600 15px/1 var(--sans);color:var(--muted);border-bottom:1.5px solid var(--line);padding-bottom:12px;position:relative;z-index:2}
-.wo img{height:34px}
+.wo img{height:30px;width:auto}
 .wo .who{display:flex;align-items:center;gap:12px;color:var(--ink-2);font-weight:700}
 h1{font:800 78px/.94 var(--disp);letter-spacing:-.005em}
 h2{font:800 50px/1 var(--disp);max-width:26ch}
@@ -71,7 +71,7 @@ p,li,dd{font-size:20px;line-height:1.4}
 .s-cover{background:var(--y);padding:0;flex-direction:row;gap:0}
 .s-cover .l{flex:1;padding:40px 56px 30px;display:flex;flex-direction:column;gap:16px}
 .s-cover .wo{border-color:rgba(0,0,0,.25);color:var(--ink-2)}
-.s-cover .logo-big{width:172px;margin-top:4px}
+.s-cover .logo-big{height:62px;width:auto;align-self:flex-start;margin-top:4px}
 .s-cover h1{font-size:88px;max-width:12ch}
 .s-cover .jobs{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
 .s-cover .jobs div{padding:16px 22px 0 0;display:flex;gap:12px}
@@ -114,7 +114,7 @@ p,li,dd{font-size:20px;line-height:1.4}
 .loop .stop .ic{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font-size:32px;color:#fff;box-shadow:0 0 0 5px var(--paper)}
 .loop .stop b{font:800 21px/1.05 var(--disp)}
 .loop .stop span{font-size:15.5px;line-height:1.3;color:var(--ink-2)}
-.loop .hat{position:absolute;left:50%;top:50%;width:150px;margin:-62px 0 0 -75px}
+.loop .hat{position:absolute;left:50%;top:50%;width:170px;margin:-56px 0 0 -85px}
 .leaks h3{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .leaks h3 svg.i{font-size:28px;color:var(--water)}
 .leaks li{font-size:18.5px}
@@ -133,17 +133,18 @@ p,li,dd{font-size:20px;line-height:1.4}
 .thumbs img{display:block;width:100%;height:auto;aspect-ratio:16/10}
 .thumbs figcaption{font-size:14.5px;padding:7px 10px;border-top:1px solid var(--line);background:var(--paper-2)}
 
-/* ---------- 5 THE JOAT brand ---------- */
+/* ---------- 5 Joe's brand ---------- */
 .s-brand{background:var(--paper);padding:0;flex-direction:row;gap:0}
 .s-brand .l{width:560px;padding:44px 40px 34px 56px;display:flex;flex-direction:column;gap:18px}
+.s-brand .wo .who,.s-brand .wo span{white-space:nowrap}
 .s-brand .r{flex:1;background:var(--ink);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px}
 .s-brand .marks{display:flex;align-items:center;gap:22px}
-.s-brand .marks img{height:118px;display:block}
+.s-brand .marks > img{height:118px;width:auto;display:block}
 .s-brand .kit{margin:auto 0;display:flex;flex-direction:column;gap:22px}
 .s-brand .book{display:flex;gap:12px;align-items:flex-end;margin:0}
 .s-brand .book img{height:118px;width:auto;border:1px solid var(--line);box-shadow:0 10px 20px -14px rgba(0,0,0,.6)}
 .s-brand .book figcaption{font-size:14.5px;line-height:1.35;color:var(--muted);max-width:16ch}
-.s-brand .r .neg{height:92px;display:block}
+.s-brand .r .neg{height:60px;width:auto;display:block}
 .s-brand .reel{width:206px;border-radius:18px;overflow:hidden;border:3px solid #2b2f31;box-shadow:0 24px 44px -22px #000;margin:0}
 .s-brand .reel img{display:block;width:100%;height:auto}
 .s-brand .coat{display:flex;height:22px;width:100%;border-radius:2px;overflow:hidden}
@@ -220,13 +221,14 @@ p,li,dd{font-size:20px;line-height:1.4}
 .calc .src{color:#A9AEA9}
 
 /* ---------- prices: blocks stack up, one per thing the option adds ---------- */
-.stacks{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;flex:1;min-height:0}
+.stacks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;flex:1;min-height:0}
 .stk{display:flex;flex-direction:column;gap:6px;min-height:0}
 .stk .when{font:700 22px/1.15 var(--hand);color:var(--water)}
 .stk .nm{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:7px}
 .stk .nm b{font:800 30px/1 var(--disp)}
 .stk .nm .pr{font:800 30px/1 var(--disp);white-space:nowrap}
-.stk .days{font-size:14.5px;color:var(--muted)}
+.stk .wh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.stk .days{font-size:14.5px;color:var(--muted);display:flex;gap:5px;align-items:center;white-space:nowrap}.stk .days svg.i{font-size:15px}
 .stk .pile{margin-top:auto;display:flex;flex-direction:column;gap:5px}
 .blk{border-radius:4px;color:#fff;padding:13px 15px 14px;display:flex;flex-direction:column;gap:8px}
 .blk p{font:700 18px/1.25 var(--sans)}
@@ -238,10 +240,21 @@ p,li,dd{font-size:20px;line-height:1.4}
 .blk.a,.band.a{background:var(--water)}
 .blk.b,.band.b{background:var(--repair)}
 .blk.c,.band.c{background:var(--out)}
-.s-price .blk{padding:10px 14px 11px;gap:6px}.s-price .blk p{font-size:17px}.s-price .stk .pile{gap:4px}.s-price .ptop{margin-bottom:6px}.s-price .blk ul{gap:3px}.s-price .blk li{font-size:15px;line-height:1.26}.s-price .band{padding:7px 14px}
+.s-price .blk{padding:10px 14px 11px;gap:6px}.s-price .blk p{font-size:17px}.s-price .stk .pile{gap:4px}.s-price .ptop{margin-bottom:2px}.s-price .blk ul{gap:3px}.s-price .blk li{font-size:15px;line-height:1.26}.s-price .band{padding:5px 14px}
 @media (prefers-reduced-motion:no-preference){.on .pile > *{animation:drop .55s cubic-bezier(.2,.9,.3,1.2) both}.on .pile > :nth-last-child(2){animation-delay:.12s}.on .pile > :nth-last-child(3){animation-delay:.24s}}
 @keyframes drop{from{transform:translateY(-26px);opacity:0}}
-.care{display:grid;grid-template-columns:auto auto 1fr;gap:20px;align-items:center;border:2px solid var(--damp);border-radius:4px;padding:10px 16px;background:#fff}
+.after{display:grid;grid-template-columns:400px 1fr;gap:16px}
+.care{display:flex;flex-direction:column;gap:5px;border:2px solid var(--damp);border-radius:4px;padding:9px 14px;background:#fff}
+.mkt{border:2px solid var(--ink);border-radius:4px;padding:9px 16px 10px;background:var(--y);display:flex;flex-direction:column;gap:6px}
+.mkt .mh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.mkt .when{font:700 20px/1.1 var(--hand);color:var(--ink-2)}
+.mkt b{font:800 26px/1 var(--disp)}
+.mkt .mp{margin-left:auto;font:700 15px/1.2 var(--sans);background:var(--ink);color:var(--y);padding:5px 10px;border-radius:3px}
+.mkt ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 20px}
+.mkt li{font-size:14.5px;line-height:1.28;padding-left:18px;position:relative}
+.mkt li::before{content:"";position:absolute;left:0;top:.3em;width:11px;height:11px;border-radius:50%;background:var(--screw);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.35)}
+.s-price{gap:10px}.s-price .care p{font-size:14px;line-height:1.27}.s-price .care{gap:3px;padding:7px 14px}.s-price .mkt{padding:7px 16px 8px}.s-price .stk .when{font-size:18px;white-space:nowrap}.s-price .stk .days{font-size:13.5px}
+.ptop .spread{font:600 16px/1.3 var(--sans);color:var(--water)}
 .care .when{font:700 20px/1.1 var(--hand);color:var(--damp)}
 .care b{font:800 26px/1 var(--disp)}
 .care b em{font-style:normal;color:var(--damp);margin-left:8px}
@@ -619,7 +632,7 @@ body.nt .deck{bottom:196px}
 <section class="slide s-cover" aria-label="Cover">
   <div class="l">
     <div class="wo"><span class="who">Work order for Wednesday 2 December 2026, Modi'in</span><span>Joe and Dave</span></div>
-    <img class="logo-big" src="../logo-joat.svg?v=3" alt="THE JOAT, Joe of All Trades">
+    <img class="logo-big" src="../logo-joat.svg?v=4" alt="joeofalltrades" width="389" height="62">
     <h1>Two jobs on today's list</h1>
     <div class="jobs">
       <div><svg class="i"><use href="#i-wrench"/></svg><span><b>Your site, your brand, your year</b><p>Built around how work really finds you: word of mouth, landlords, and the seasons.</p></span></div>
@@ -655,7 +668,7 @@ body.nt .deck{bottom:196px}
 
 <!-- 3 word of mouth loop -->
 <section class="slide joe s-loop" aria-label="How work finds you">
-  <div class="wo"><span class="who"><img src="../logo-joat.svg?v=3" alt="">Looked at</span><span>Your site, your ModiinApp listing and your Instagram, 18 November to 1 December</span></div>
+  <div class="wo"><span class="who"><img src="../logo-joat.svg?v=4" alt="">Looked at</span><span>Your site, your ModiinApp listing and your Instagram, 18 November to 1 December</span></div>
   <h2>How work finds you, and where it leaks</h2>
   <div class="body">
     <div class="loop" aria-label="The word of mouth loop">
@@ -668,7 +681,7 @@ body.nt .deck{bottom:196px}
         </g>
         <circle r="9" fill="#F3BD1C" stroke="#17140F" stroke-width="2.5"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#lp"/></animateMotion></circle>
       </svg>
-      <img class="hat" src="../logo-joat.svg?v=3" alt="">
+      <img class="hat" src="../logo-joat-stack.svg?v=4" alt="">
       <div class="stop" style="left:150px;top:0;width:260px"><span class="ic" style="background:var(--out)"><svg class="i"><use href="#i-chat"/></svg></span><b>A friend says "call Joe"</b></div>
       <div class="stop" style="left:370px;top:150px"><span class="ic" style="background:var(--water)"><svg class="i"><use href="#i-search"/></svg></span><b>They look you up</b><span>Site, ModiinApp, Instagram</span></div>
       <div class="stop" style="left:185px;top:322px"><span class="ic" style="background:var(--repair)"><svg class="i"><use href="#i-wrench"/></svg></span><b>You do the job</b></div>
@@ -679,7 +692,6 @@ body.nt .deck{bottom:196px}
       <ul class="ticks bad">
         <li><svg class="i"><use href="#i-search"/></svg><span>Your ModiinApp listing: about 120 views a month last winter, <b>26 in November, and no one tapped</b>.</span></li>
         <li><svg class="i"><use href="#i-chat"/></svg><span>63% of the people who read it read in English. Your audience is English first.</span></li>
-        <li><svg class="i"><use href="#i-phone"/></svg><span>On ModiinApp, calls go to 055 and WhatsApp to 058. Your site and Facebook show only 058.</span></li>
         <li><svg class="i"><use href="#i-link"/></svg><span>A shared link shows no picture, and the site's social icons miss your real pages.</span></li>
         <li><svg class="i"><use href="#i-star"/></svg><span>Your 10 written recommendations sit only on ModiinApp.</span></li>
       </ul>
@@ -690,7 +702,7 @@ body.nt .deck{bottom:196px}
 
 <!-- 4 the live concept -->
 <section class="slide joe s-site" aria-label="What I built">
-  <div class="wo"><span class="who"><img src="../logo-joat.svg?v=3" alt="">What I built</span><span>A working concept, not live. Your own photos, prices and reviews</span></div>
+  <div class="wo"><span class="who"><img src="../logo-joat.svg?v=4" alt="">What I built</span><span>A working concept, not live. Your own photos, prices and reviews</span></div>
   <div class="body">
     <div class="phone"><div class="scr"><iframe id="sitefr" title="Joe of All Trades concept site" loading="lazy" data-src="../index.html?season=winter"></iframe></div></div>
     <div style="display:flex;flex-direction:column;gap:16px">
@@ -703,7 +715,7 @@ body.nt .deck{bottom:196px}
         <button type="button" data-s="chagim" aria-pressed="false"><svg class="i"><use href="#i-leaf"/></svg>Chagim</button>
       </div>
       <div class="thumbs">
-        <figure><img src="brand.jpg" alt="THE JOAT brand system page"><figcaption>Your brand system: logo, colors, type</figcaption></figure>
+        <figure><img src="brand.jpg" alt="Joe of All Trades brand system page"><figcaption>Your brand system: logo, colors, type</figcaption></figure>
         <figure><img src="emails.jpg" alt="Branded booking emails"><figcaption>Booking emails with the date at a glance</figcaption></figure>
       </div>
     </div>
@@ -711,14 +723,14 @@ body.nt .deck{bottom:196px}
   <div class="foot"><span>The phone shows the real concept page, live. Brand: /c/joat-k7m2q/brand/ Emails: /c/joat-k7m2q/emails/</span><span>© 2026 3Shamrocks Studio</span></div>
 </section>
 
-<!-- 5 THE JOAT brand -->
-<section class="slide s-brand" aria-label="THE JOAT brand">
+<!-- 5 Joe's brand -->
+<section class="slide s-brand" aria-label="Your brand">
   <div class="l">
-    <div class="wo"><span class="who"><img src="../logo-joat.svg?v=3" alt="">Your brand</span><span>Your logo, kept and sharpened</span></div>
-    <h2>THE JOAT on the hat. Joe of All Trades under it.</h2>
+    <div class="wo"><span class="who"><img src="../logo-joat.svg?v=4" alt="">Your brand</span><span>Kept and sharpened</span></div>
+    <h2>Your hat stays. Your name sits beside it as one word.</h2>
     <p class="lede" style="font-size:20px">Your videos already wear yellow and black. I made that the brand, and added the coat from your book: one color for each kind of job.</p>
     <div class="kit">
-    <div class="marks"><img src="../logo-joat.svg?v=3" alt="THE JOAT logo"><figure class="book"><img src="../book-cover.jpg" width="404" height="644" alt="Cover of Joe's book, A Multi-Colored Coat, by Joseph Cox"><figcaption>The coat comes from your book, A Multi-Colored Coat</figcaption></figure></div>
+    <div class="marks"><img src="../logo-joat-stack.svg?v=4" alt="joeofalltrades logo, stacked" width="180" height="118"><figure class="book"><img src="../book-cover.jpg" width="404" height="644" alt="Cover of Joe's book, A Multi-Colored Coat, by Joseph Cox"><figcaption>The coat comes from your book, A Multi-Colored Coat</figcaption></figure></div>
     <div>
       <div class="coat"><i style="background:var(--water)"></i><i style="background:var(--damp)"></i><i style="background:var(--repair)"></i><i style="background:var(--wood)"></i><i style="background:var(--out)"></i></div>
       <div class="coat-key"><span>Leaks</span><span>Damp</span><span>Repairs</span><span>Carpentry</span><span>Outdoor</span></div>
@@ -727,7 +739,7 @@ body.nt .deck{bottom:196px}
     <div class="foot"><span>Logo, name and photos: Joe of All Trades</span><span>© 2026 3Shamrocks Studio</span></div>
   </div>
   <div class="r">
-    <img class="neg" src="../logo-joat-neg.svg?v=3" alt="THE JOAT logo in negative, for dark backgrounds">
+    <img class="neg" src="../logo-joat-neg.svg?v=4" alt="joeofalltrades logo in negative, for dark backgrounds" width="376" height="60">
     <figure class="reel"><img src="reel-education.jpg" width="640" height="1136" alt="Joe's reel: homeowner education, with his yellow caption"></figure>
     <p class="say">Same yellow captions on the site, the emails and every post</p>
     <p class="src">A frame from your own Instagram reel, @joeofalltradesil</p>
@@ -736,7 +748,7 @@ body.nt .deck{bottom:196px}
 
 <!-- channels: what people find when they look Joe up -->
 <section class="slide joe s-chan" aria-label="Your channels: what people find">
-  <div class="wo"><span class="who"><img src="../logo-joat.svg?v=3" alt="">Your channels</span><span>Checked 1 December 2026 on the public pages, signed out</span></div>
+  <div class="wo"><span class="who"><img src="../logo-joat.svg?v=4" alt="">Your channels</span><span>Checked 1 December 2026 on the public pages, signed out</span></div>
   <h2>Every place people look you up, checked</h2>
   <div class="insp" role="table" aria-label="Your channels, what each one shows and what's off">
     <div class="hd" role="columnheader">Where</div><div class="hd" role="columnheader">Name shown</div><div class="hd" role="columnheader">Number and email</div><div class="hd" role="columnheader">What's off</div>
@@ -758,8 +770,8 @@ body.nt .deck{bottom:196px}
 
     <div class="ch"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><path d="M9.3 12.2V7.8l2.7 3 2.7-3v4.4"/></svg><span>ModiinApp<small>modiinapp.com/en/page/8122</small></span></div>
     <div>Joe of all Trades - Handyman Services<br><span lang="he" dir="rtl">ג'ו השיפוצניק</span> in Hebrew</div>
-    <div>Calls <mark>055-970-6798</mark><br>WhatsApp 058-747-8830<br><mark>joe@</mark>joeofalltrades.co.il</div>
-    <div class="off bad"><svg class="i"><use href="#i-x"/></svg><span>The only place with 055, and a different email from your site. Your 10 recommendations live only here.</span></div>
+    <div>Calls 055-970-6798<br>WhatsApp 058-747-8830<br><mark>joe@</mark>joeofalltrades.co.il</div>
+    <div class="off bad"><svg class="i"><use href="#i-x"/></svg><span>A different email from your site. Your 10 recommendations live only here.</span></div>
 
     <div class="ch"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5z"/><path d="M9 8.4c0 3.1 2.5 6.1 6.1 6.6l1-1.3-1.8-.9-.8.8c-1.1-.4-2-1.4-2.4-2.4l.8-.8-.9-1.8z"/></svg><span>WhatsApp<small>wa.me/972587478830</small></span></div>
     <div class="nf">Not checked, needs the app</div>
@@ -786,21 +798,21 @@ body.nt .deck{bottom:196px}
 
 <!-- channels fix -->
 <section class="slide joe s-fix" aria-label="Your channels: the fix">
-  <div class="wo"><span class="who"><img src="../logo-joat.svg?v=3" alt="">Your channels</span><span>One name, one handle and one number, then a post for each season</span></div>
+  <div class="wo"><span class="who"><img src="../logo-joat.svg?v=4" alt="">Your channels</span><span>The same name everywhere, then a post for each season</span></div>
   <h2>The same Joe, wherever they look</h2>
   <div class="body">
     <div>
       <div class="bcard">
-        <img src="../logo-joat.svg?v=3" alt="THE JOAT logo">
+        <img src="../logo-cap.svg?v=4" alt="">
         <b>Joe of All Trades</b>
         <span><svg class="i"><use href="#i-camera"/></svg>@joeofalltradesil on every app</span>
-        <span><svg class="i"><use href="#i-phone"/></svg><em class="pick">the one number we pick today</em></span>
+        <span><svg class="i"><use href="#i-phone"/></svg>055-970-6798 and 058-747-8830</span>
         <span><svg class="i"><use href="#i-link"/></svg>joeofalltrades.co.il</span>
       </div>
       <ul class="fixl">
         <li><svg class="i"><use href="#i-check"/></svg><span><b>Site:</b> Facebook icon to your page, X icon off, a share picture added.</span></li>
         <li><svg class="i"><use href="#i-check"/></svg><span><b>Facebook:</b> claim the short name facebook.com/joeofalltradesil, if it's free.</span></li>
-        <li><svg class="i"><use href="#i-check"/></svg><span><b>ModiinApp:</b> the same English name, the one number and one email.</span></li>
+        <li><svg class="i"><use href="#i-check"/></svg><span><b>ModiinApp:</b> the same English name as everywhere, with its own number as ModiinApp requires.</span></li>
         <li><svg class="i"><use href="#i-check"/></svg><span><b>Google:</b> a free Business Profile for Modi'in, and a review ask after each job.</span></li>
         <li><svg class="i"><use href="#i-check"/></svg><span><b>YouTube and TikTok:</b> hold @joeofalltradesil now. Post there only if you want to.</span></li>
       </ul>
@@ -818,12 +830,12 @@ body.nt .deck{bottom:196px}
 
 <!-- 6 Joe's year -->
 <section class="slide joe s-year" aria-label="Joe's year">
-  <div class="wo"><span class="who"><img src="../logo-joat.svg?v=3" alt="">Joe's year</span><span>One offer for each season, for homeowners and for landlords</span></div>
+  <div class="wo"><span class="who"><img src="../logo-joat.svg?v=4" alt="">Joe's year</span><span>One offer for each season, for homeowners and for landlords</span></div>
   <div class="body">
     <div class="wheel">
       <svg class="pointer" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 30 2 4h28z" fill="#17140F"/><path d="M16 22 8 7h16z" fill="#F3BD1C"/></svg>
       <svg viewBox="0 0 450 450" role="group" aria-label="Seasons"><g class="rot" id="wrot"></g></svg>
-      <div class="hub"><img src="../logo-joat.svg?v=3" alt=""></div>
+      <div class="hub"><img src="../logo-joat-stack.svg?v=4" alt=""></div>
     </div>
     <div class="ypanel" id="ypanel" aria-live="polite"></div>
   </div>
@@ -832,7 +844,7 @@ body.nt .deck{bottom:196px}
 
 <!-- 7 landlords -->
 <section class="slide joe s-land" aria-label="Landlords: fix it before the renters leave">
-  <div class="wo"><span class="who"><img src="../logo-joat.svg?v=3" alt="">Landlords</span><span>Your main focus, and the year they don't see coming</span></div>
+  <div class="wo"><span class="who"><img src="../logo-joat.svg?v=4" alt="">Landlords</span><span>Your main focus, and the year they don't see coming</span></div>
   <h2>Fix it before the renters leave</h2>
   <div class="body">
     <div>
@@ -866,7 +878,7 @@ body.nt .deck{bottom:196px}
 
 <!-- packages Joe could sell -->
 <section class="slide joe s-pack" aria-label="Packages you could sell">
-  <div class="wo"><span class="who"><img src="../logo-joat.svg?v=3" alt="">Your offers</span><span>Built from your year. Your prices stay yours to set</span></div>
+  <div class="wo"><span class="who"><img src="../logo-joat.svg?v=4" alt="">Your offers</span><span>Built from your year. Your prices stay yours to set</span></div>
   <h2>Packages you could sell from your year</h2>
   <div class="tix">
     <div class="tik" style="--c:var(--damp)"><div class="stub"><svg class="i"><use href="#i-key"/></svg><b>All year</b><span>For landlords</span></div><div class="mid"><h3>Landlord care plan</h3><p>A pre-rain check in autumn, a spring walk-through, and first pick of dates between tenants. Paid yearly, per flat.</p></div><div class="pr"><b>Price set together</b><span>A yearly fee per flat: work you can plan around.</span></div></div>
@@ -879,30 +891,27 @@ body.nt .deck{bottom:196px}
 
 <!-- prices -->
 <section class="slide joe s-price" aria-label="Three ways to work together">
-  <div class="wo"><span class="who"><img src="../logo-joat.svg?v=3" alt="">Options</span><span>Like your own quotes: what each one covers, before any work starts</span></div>
-  <div class="ptop"><h2>Three ways to work together</h2><p>Half when you say yes, half at launch. Prices plus VAT.</p></div>
+  <div class="wo"><span class="who"><img src="../logo-joat.svg?v=4" alt="">Options</span><span>Like your own quotes: what each one covers, before any work starts</span></div>
+  <div class="ptop"><h2>Three ways to work together</h2><p>Half when you say yes, half at launch. Prices plus VAT.<br><span class="spread">Prefer to spread it? The site can be paid in monthly payments.</span></p></div>
   <div class="stacks">
     <div class="stk">
-      <span class="when">If most work comes from friends</span>
+      <div class="wh"><span class="when">If most work comes from friends</span><span class="days"><svg class="i"><use href="#i-cal"/></svg>7 working days</span></div>
       <div class="nm"><b>Referral page</b><span class="pr">₪2,400</span></div>
-      <span class="days">Ready in 7 working days</span>
       <div class="pile">
-        <div class="blk a"><p>When a friend says "call Joe", people find you and book in a minute.</p><ul><li>A new homepage that changes with the seasons</li><li>One name and one number on your site, ModiinApp and Facebook</li><li>A WhatsApp review ask after each job, and a fridge QR card</li></ul></div>
+        <div class="blk a"><p>When a friend says "call Joe", people find you and book in a minute.</p><ul><li>A new homepage that changes with the seasons</li><li>The same name on your site, ModiinApp and Facebook, each listing with its own number as ModiinApp requires</li><li>A WhatsApp review ask after each job, and a fridge QR card</li></ul></div>
       </div>
     </div>
     <div class="stk">
-      <span class="when">If landlords are your focus</span>
+      <div class="wh"><span class="when">If landlords are your focus</span><span class="days"><svg class="i"><use href="#i-cal"/></svg>10 working days</span></div>
       <div class="nm"><b>Landlord engine</b><span class="pr">₪3,600</span></div>
-      <span class="days">Ready in 10 working days</span>
       <div class="pile">
-        <div class="blk b"><p>Landlords see what an empty flat costs them, and book you for the year.</p><ul><li>A landlords page with the year plan and the calculator</li><li>A Hebrew version of the site</li><li>THE JOAT brand kit</li></ul></div>
+        <div class="blk b"><p>Landlords see what an empty flat costs them, and book you for the year.</p><ul><li>A landlords page with the year plan and the calculator</li><li>A Hebrew version of the site</li><li>The joeofalltrades brand kit</li></ul></div>
         <div class="band a"><svg class="i"><use href="#i-gift"/></svg>Plus everything in Referral page</div>
       </div>
     </div>
     <div class="stk">
-      <span class="when">If you want everything running</span>
+      <div class="wh"><span class="when">If you want everything running</span><span class="days"><svg class="i"><use href="#i-cal"/></svg>14 working days</span></div>
       <div class="nm"><b>Full site</b><span class="pr">₪5,400</span></div>
-      <span class="days">Ready in 14 working days</span>
       <div class="pile">
         <div class="blk c"><p>Every season comes ready, so you just do the work.</p><ul><li>Your rate card, and a Joe's Dough gift page with a banner for each holiday</li><li>3 branded booking emails</li><li>A post, a story and a WhatsApp text for each season</li></ul></div>
         <div class="band b"><svg class="i"><use href="#i-key"/></svg>Plus everything for landlords</div>
@@ -910,13 +919,17 @@ body.nt .deck{bottom:196px}
       </div>
     </div>
   </div>
-  <div class="care"><span class="when">If you'd rather not touch it again</span><b>Monthly care<em>₪149 a month</em></b><p>Each season's message ready for your OK, then sent to past clients and landlords. Listings kept matching, a monthly check of what AI tools say about you, small updates. Cancel any time.</p></div>
+  <div class="after">
+    <div class="care"><span class="when">If you'd rather not touch it again</span><b>Monthly care<em>₪149 a month</em></b><p>Each season's message ready for your OK, then sent to past clients and landlords. Listings kept matching, a monthly check of what AI tools say about you, small updates. Cancel any time.</p></div>
+    <div class="mkt"><div class="mh"><span class="when">If work has slowed down</span><b>Marketing, handled</b><span class="mp" id="mkt-price">Price set with you after a short call</span></div>
+      <ul><li>Instagram and Facebook posts every week</li><li>One seasonal campaign each month</li><li>Google Business Profile and ModiinApp upkeep</li><li>Ads set up and managed for you</li><li>Ad budget paid by you, straight to Meta or Google</li><li>A monthly A/B test on your site: headline or button</li><li>A short monthly report: calls, bookings and reviews</li></ul></div>
+  </div>
   <div class="foot"><span>Each option adds a block to the one before, so you can see what the extra buys</span><span>© 2026 3Shamrocks Studio</span></div>
 </section>
 
 <!-- decisions, filled in together -->
 <section class="slide joe s-dec" aria-label="Decisions">
-  <div class="wo"><span class="who"><img src="../logo-joat.svg?v=3" alt="">Decisions</span><span>We fill this in together now. It saves on this device as we go</span></div>
+  <div class="wo"><span class="who"><img src="../logo-joat.svg?v=4" alt="">Decisions</span><span>We fill this in together now. It saves on this device as we go</span></div>
   <h2>What we decide today on your site</h2>
   <div class="body">
     <div>
@@ -931,10 +944,10 @@ body.nt .deck{bottom:196px}
           <button type="button" data-v="Yes" aria-pressed="false" style="min-width:120px">Yes</button>
           <button type="button" data-v="No" aria-pressed="false" style="min-width:120px">No</button>
         </div></div>
-      <div class="dq"><span class="lb" id="lb-num"><svg class="i"><use href="#i-phone"/></svg>The one number everywhere</span>
-        <div class="tg" role="group" aria-labelledby="lb-num" data-k="num">
-          <button type="button" data-v="055-970-6798" aria-pressed="false">055-970-6798<small>Calls on ModiinApp today</small></button>
-          <button type="button" data-v="058-747-8830" aria-pressed="false">058-747-8830<small>Site, Facebook and WhatsApp today</small></button>
+      <div class="dq"><span class="lb" id="lb-mkt"><svg class="i"><use href="#i-chat"/></svg>Marketing, handled</span>
+        <div class="tg" role="group" aria-labelledby="lb-mkt" data-k="mkt">
+          <button type="button" data-v="Interested" aria-pressed="false">Interested<small>Price set after a short call</small></button>
+          <button type="button" data-v="Not now" aria-pressed="false">Not now<small>Maybe later in the year</small></button>
         </div></div>
       <div class="dq"><label for="d-start"><svg class="i"><use href="#i-cal"/></svg>Start week</label><input type="date" class="dfield" id="d-start" data-k="start" min="2026-12-01" style="max-width:280px"></div>
     </div>
@@ -1151,7 +1164,7 @@ body.nt .deck{bottom:196px}
 
 <!-- summary of the meeting -->
 <section class="slide joe s-sum" aria-label="Summary">
-  <div class="wo"><span class="who"><img src="../logo-joat.svg?v=3" alt="">Summary</span><span>What we settled today, in plain words</span></div>
+  <div class="wo"><span class="who"><img src="../logo-joat.svg?v=4" alt="">Summary</span><span>What we settled today, in plain words</span></div>
   <h2>Today's decisions and notes</h2>
   <div class="body">
     <div><h3>Your site</h3><dl id="sum-d"></dl></div>
@@ -1358,10 +1371,11 @@ body.nt .deck{bottom:196px}
 
   /* summary */
   var PRICE={'Referral page':'₪2,400','Landlord engine':'₪3,600','Full site':'₪5,400'};
-  var DQ=[['opt','Option'],['care','Monthly care'],['num','The one number'],['sections','Sections to change'],['editor','Who edits the site'],['domain','Where the domain is held'],['start','Start week']];
+  var DQ=[['opt','Option'],['care','Monthly care'],['mkt','Marketing, handled'],['sections','Sections to change'],['editor','Who edits the site'],['domain','Where the domain is held'],['start','Start week']];
   function nice(k){var v=String(ST.d[k]||'').trim();if(!v)return '';
     if(k==='opt')return v+', '+(PRICE[v]||'')+' plus VAT. Half on yes, half at launch.';
     if(k==='care')return v==='Yes'?'Yes, ₪149 a month plus VAT':'No';
+    if(k==='mkt')return v==='Interested'?'Interested. Price set with Joe after a short call':v;
     if(k==='start'){var d=new Date(v+'T12:00:00');return isNaN(d)?v:'Week of '+d.toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
     return v;}
   function notesList(){var out=[];s.forEach(function(el,j){var t=ST.notes[label(j)];if(t&&t.trim())out.push({n:j+1,l:label(j),t:t.trim()})});return out;}
