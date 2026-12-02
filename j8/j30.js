@@ -24,7 +24,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '17.6.4';
+  var VER = '17.6.5';
   try { localStorage.setItem('j8x:splash', String(Date.now())); } catch (e) {} /* the 14.x black splash stays off under 2.0 */
   var J = function () { return window.J8 || null; };
   var X = function () { return window.j8x || null; };
@@ -2324,7 +2324,7 @@
       op.then(function () { render(true); say(t('saved') + ': ' + ow(w)); }, function (e) { el.disabled = false; fail(e); }); return;
     }
     if (x === 'handsent') {
-      el.disabled = true; /* 17.6.4 (Dave, 2 Dec 2026: J8NIX slows him down): one tap, Undo stays in the toast */
+      var hs = 'hs-' + id; if (!armed(hs)) { arm(hs); return; } delete S.arm[hs]; el.disabled = true; /* 17.6.4: kept as two taps: marking sent by hand has no undo */
       leave('h:' + id, 'go', function () { j.approvals.handSent(id).then(function () { render(true); say(t('sentBy')); }, fail); }); return;
     }
     if (x === 'done') {
