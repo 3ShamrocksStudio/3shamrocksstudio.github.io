@@ -1035,3 +1035,38 @@ html .season-bar .sb-jobs li::before,html[data-season][data-season] .season-bar 
   .rv-feat blockquote{font-size:1.2rem}
 }
 .rv-feat blockquote{padding-top:0}.rv-feat blockquote::before{content:none}
+/* 10. Joe's Dough: the gift comes wrapped in a JOAT-yellow ribbon; hover, tap or a pick pulls it. Packs are hanging gift tags */
+.gc-wrap{position:relative}
+.rib,.bow,.untie{display:none}
+.gc-wrap.wrapped .rib,.gc-wrap.opened .rib,.gc-wrap.wrapped .bow,.gc-wrap.opened .bow{display:block}
+.rib{position:absolute;z-index:2;background:linear-gradient(90deg,#111 0 3px,var(--joat-y) 3px calc(100% - 3px),#111 calc(100% - 3px));transition:transform .7s var(--ease-tool),opacity .5s .3s}
+.rib-v{left:calc(50% + 60px);top:14px;bottom:14px;width:30px;transform-origin:top}
+.rib-h{top:calc(50% - 15px);left:max(0px,calc(50% - 280px));right:max(0px,calc(50% - 280px));height:30px;background:linear-gradient(180deg,#111 0 3px,var(--joat-y) 3px calc(100% - 3px),#111 calc(100% - 3px));transform-origin:right}
+.bow{position:absolute;z-index:3;left:calc(50% + 75px);top:50%;width:120px;margin:-35px 0 0 -60px;transition:transform .7s var(--ease-tool),opacity .4s .25s}
+.bow svg{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+.gc-wrap.wrapped .gcard{filter:saturate(.9)}
+.gc-wrap.opened .rib-v{transform:scaleY(0);opacity:0}
+.gc-wrap.opened .rib-h{transform:scaleX(0);opacity:0}
+.gc-wrap.opened .bow{transform:translate(40px,90px) rotate(35deg);opacity:0;pointer-events:none}
+.gc-wrap.opened .gcard{animation:gup .8s var(--ease-tool)}
+@keyframes gup{0%{transform:rotate(-2deg) scale(.97)}55%{transform:rotate(-4deg) translateY(-12px) scale(1.02)}100%{transform:rotate(-2deg)}}
+.untie{position:absolute;z-index:4;left:50%;bottom:-6px;transform:translateX(-50%);display:none;align-items:center;gap:10px;padding:10px 16px 10px 10px;min-height:48px;background:#FFFDF6;border:2px solid #111;border-radius:6px;box-shadow:4px 4px 0 #111;cursor:pointer;font-size:1.05rem;color:#111;white-space:nowrap}
+.gc-wrap.wrapped .untie{display:inline-flex}
+.untie:hover{transform:translateX(-50%) translateY(-2px)}
+.untie[hidden]{display:none!important}
+/* pack tags */
+.amts2 button{position:relative;max-width:104px;height:66px;padding-left:12px;background:#FFFDF6;border:2px solid #111;border-radius:4px 10px 10px 4px;box-shadow:3px 3px 0 #111;transform-origin:50% -14px;
+  -webkit-mask:radial-gradient(circle at 12px 50%,transparent 5px,#000 5.5px);mask:radial-gradient(circle at 12px 50%,transparent 5px,#000 5.5px)}
+.amts2 button::after{content:"NIS";display:block;font:700 .7rem/1 var(--sans);letter-spacing:.1em;margin-top:3px;color:inherit;opacity:.75}
+.amts2 button:hover{background:#fff;transform:rotate(-3deg)}
+.amts2 button[aria-pressed="true"]{background:#111;color:var(--joat-y);box-shadow:3px 3px 0 var(--joat-y-d,#C79E00)}
+.amts2 button.swing{animation:tagswing .9s var(--ease-tool)}
+@keyframes tagswing{0%{transform:rotate(0)}25%{transform:rotate(-8deg)}50%{transform:rotate(5deg)}75%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
+#g-btn.nudge{animation:nudge .7s var(--ease-tool) .5s}
+@keyframes nudge{0%,100%{transform:none}40%{transform:translateY(-5px)}70%{transform:translateY(1px)}}
+@media (max-width:620px){.rib-v{left:calc(50% + 34px);width:24px}.rib-h{height:24px;top:calc(50% - 12px)}.bow{width:92px;left:calc(50% + 46px);margin:-27px 0 0 -46px}.amts2{gap:10px}.amts2 button{height:60px}}
+@media (prefers-reduced-motion:reduce){.amts2 button:hover{transform:none}}
+.amts2 button::after{content:"Dough"}
+.dough2{background-image:none}
+.managers{background-image:none}
+.managers,.dough2{background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.025) 0 2px,transparent 2px 9px,rgba(255,255,255,.03) 9px 11px,transparent 11px 23px)}

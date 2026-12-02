@@ -29,7 +29,15 @@
     $('g-gets').textContent=Math.round(a*1.1);$('g-bonus').textContent=Math.round(a*0.1);
     $('g-pay').textContent='₪'+b.dataset.p;$('g-btn').href='https://joeofalltrades.co.il/gift?pack='+a;
     if(card&&!reduce){card.classList.remove('pop');void card.offsetWidth;card.classList.add('pop');}
+    if(!reduce){b.classList.remove('swing');void b.offsetWidth;b.classList.add('swing');}
+    openGift();
   })});
+  /* the gift arrives wrapped: hover, tap or picking a pack pulls the ribbon, once */
+  var gw=document.querySelector('.gc-wrap'),untie=$('untie');
+  function openGift(){if(!gw||!gw.classList.contains('wrapped'))return;gw.classList.remove('wrapped');gw.classList.add('opened');
+    if(untie){untie.hidden=true;}var gb=$('g-btn');if(gb&&!reduce){gb.classList.add('nudge');}}
+  if(gw&&untie){if(reduce){untie.hidden=true;}else{gw.classList.add('wrapped');untie.addEventListener('click',openGift);
+    gw.addEventListener('mouseenter',function(){setTimeout(openGift,250);});}}
 
   /* ---------- today (?date=YYYY-MM-DD overrides it, for testing and for the meeting) ---------- */
   function pad(n){return (n<10?'0':'')+n;}
