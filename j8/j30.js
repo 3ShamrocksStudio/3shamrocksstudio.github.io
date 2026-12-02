@@ -27,7 +27,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '17.6.6';
+  var VER = '17.6.7'; /* 17.6.7 (2 Dec 2026): More gets "Try the new J8NIX" (sets j8:ui = 4, opens the J8NIX 18 preview, j40.js). Revert: git revert. */
   try { localStorage.setItem('j8x:splash', String(Date.now())); } catch (e) {} /* the 14.x black splash stays off under 2.0 */
   var J = function () { return window.J8 || null; };
   var X = function () { return window.j8x || null; };
@@ -1309,13 +1309,16 @@
   function destOf(sp) { for (var i = 0; i < DEST.length; i++) if (DEST[i].sp.indexOf(sp) > -1) return DEST[i].id; return 'home'; }
   function spOf(d) { return d === 'plan' || d === 'results' ? LAST[d] : d; }
   function ico(path, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + path + '</svg>'; }
+  Object.assign(T.en, { m_new: 'Try the new J8NIX', m_newP: 'J8NIX 18 preview: three tabs, one plain page each' });
+  Object.assign(T.he, { m_new: 'לנסות את J8NIX החדש', m_newP: 'תצוגה מקדימה של J8NIX 18: שלוש לשוניות, עמוד פשוט בכל אחת' });
   var IC = {
     chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/>',
     back: '<path d="m15 18-6-6 6-6"/>',
     work: '<rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V5h6v2"/><path d="M4 12h16"/>',
     ask: '<path d="M9 5h11"/><path d="M9 12h11"/><path d="M9 19h11"/><path d="m3 5 1.5 1.5L7 4"/><path d="m3 12 1.5 1.5L7 11"/><path d="M4 19h1"/>',
     cog: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
-    old: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>'
+    old: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>',
+    nw: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>'
   };
   Object.assign(T.en, { home: 'Home', plan: 'Projects', results: 'Results', more: 'More', p_proj: 'Projects', p_time: 'Timeline', r_all: 'Overall', r_line: 'By income line', views: 'Views',
     needsN: '{n} things need you', needs1: '1 thing needs you', needs0: 'Nothing needs you right now', needsL: 'Loading what needs you…', needsF: 'Couldn\'t load what needs you', clearT: 'All clear.', doFirst: 'Do this first', alsoW: 'Also waiting', seeAll: 'See all in Outbox',
@@ -2216,7 +2219,7 @@
       + row('sp', 'agents', IC.work, t('m_agents'), t('m_agentsP'), RT.length ? (bad ? '<span class="bad">' + esc(bad === 1 ? t('m_agBad1') : fill(t('m_agBad'), bad)) + '</span>' : esc(t('m_agOk'))) : '')
       + row('sp', 'asks', IC.ask, t('m_asks'), t('m_asksP'), c ? esc(t('asksOpenN').replace('{n}', c.o)) : '')
       + row('sp', 'set', IC.cog, t('m_set'), t('m_setP'), '')
-      + row('ui2', '', IC.old, t('m_old'), t('m_oldP'), '', 'quiet') + '</div>';
+      + row('ui4', '', IC.nw, t('m_new'), t('m_newP'), '') + row('ui2', '', IC.old, t('m_old'), t('m_oldP'), '', 'quiet') + '</div>';
   }
   function busyTyping() { var a = sr && sr.activeElement; return !!(a && /^(TEXTAREA|INPUT)$/.test(a.tagName)); }
   var lastHtml = '', navKey = '', freshT = 0, ptrDown = false; /* 17.6.2 (Dave, 1 Dec 2026: tasks flicker, Send needs two clicks) */
@@ -2321,6 +2324,7 @@
     if (x === 'restshow') { S.restShow = !S.restShow; render(true); return; }
     if (x === 'look') { try { localStorage.setItem('j8:look', id === 'dark' || id === 'auto' ? id : 'light'); } catch (e) {} paint(); render(true); return; }
     if (x === 'ui2') { location.href = './?ui=2'; return; }
+    if (x === 'ui4') { try { localStorage.setItem('j8:ui', '4'); } catch (e) {} location.href = './?ui=4'; return; } /* 17.6.7: J8NIX 18 preview */
     if (x === 'sp') { if (GS.tour > -1) { GS.tour = -1; var gg = gLoad(); if (gg) { gg.tour = 'ended'; gSave(); } } go(id); return; }
     if (x === 'lane') { laneAct(id, el.getAttribute('data-w'), el); return; }
     if (x === 'kwhy') { var kw = el.getAttribute('data-w'), ku2 = undoFn; [].forEach.call(sr.querySelectorAll('#j2t .why button'), function (b) { b.disabled = true; });
