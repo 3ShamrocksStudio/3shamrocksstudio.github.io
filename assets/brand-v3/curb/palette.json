@@ -1,36 +1,294 @@
 {
   "name": "Curb",
-  "version": "3.0",
-  "date": "2026-12-01",
+  "version": "4.0",
+  "date": "2026-12-02",
   "copyright": "© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.",
-  "source": "v3: access-blue + coral replaced by signal petrol; asphalt, concrete and tactile-paving yellow kept. Status red/green live only in the report.",
+  "source": "v4: brighter traffic-paint palette after Dave's 2 Dec note that v3's red, orange and yellow were dark and dull. Petrol to signal teal, tactile yellow to traffic yellow, severity ramp to tomato, orange, yellow, grey; vest teal added as the cool partner on dark.",
+  "rules": [
+    "Bright colours (yellow, tomato, orange, vest teal, go green) carry asphalt text",
+    "White text only on signal teal or teal deep",
+    "Red or green as text on light uses red ink or green ink",
+    "Colour never carries meaning alone: words, numbers and icons stay"
+  ],
   "palette": [
-    {"name": "Signal petrol", "hex": "#0E5A66", "role": "Brand. Hero bands, kerb and 'u' on light grounds, links, focus", "ratio": 0.22},
-    {"name": "Tactile yellow", "hex": "#FFC930", "role": "Every action: buttons, tactile dots, kerb and 'u' on dark. Never text on light", "ratio": 0.08},
-    {"name": "Asphalt", "hex": "#1B2124", "role": "Text, dark bands, report top rule, pricing", "ratio": 0.20},
-    {"name": "Paper", "hex": "#F6F5F1", "role": "Page ground (pale concrete)", "ratio": 0.40},
-    {"name": "Concrete", "hex": "#E6E4DE", "role": "Kerb strip, dial tracks, quiet fills", "ratio": 0.10}
+    {
+      "name": "Signal teal",
+      "hex": "#007A82",
+      "role": "Brand. Hero bands, kerb and 'u' on light, links, focus. White text on it",
+      "ratio": 0.22,
+      "contrast": {
+        "#FFFFFF": 5.11,
+        "#EAF8F6": 4.69
+      }
+    },
+    {
+      "name": "Traffic yellow",
+      "hex": "#FFD60A",
+      "role": "Every action: buttons, tactile dots, kerb and 'u' on dark. Asphalt text on it. Never text on light",
+      "ratio": 0.08,
+      "contrast": {
+        "#1B2124": 11.53
+      }
+    },
+    {
+      "name": "Tomato red",
+      "hex": "#FF4A3D",
+      "role": "Stop: critical issues, failed checks, low scores. Asphalt text on it",
+      "ratio": "report",
+      "contrast": {
+        "#1B2124": 4.88
+      }
+    },
+    {
+      "name": "Juicy orange",
+      "hex": "#FF8C1A",
+      "role": "Serious issues in charts. Fill only, asphalt text on it",
+      "ratio": "report",
+      "contrast": {
+        "#1B2124": 6.99
+      }
+    },
+    {
+      "name": "Vest teal",
+      "hex": "#2DD4BF",
+      "role": "Cool partner on dark: weekly-watch stripe, info signal. Asphalt text on it",
+      "ratio": "accent",
+      "contrast": {
+        "#1B2124": 8.75
+      }
+    },
+    {
+      "name": "Asphalt",
+      "hex": "#1B2124",
+      "role": "Text, dark bands, report top rule, pricing",
+      "ratio": 0.2,
+      "contrast": {
+        "#F6F5F1": 14.93,
+        "#FFD60A": 11.53,
+        "#2DD4BF": 8.75,
+        "#B9C2C4": 8.98
+      }
+    },
+    {
+      "name": "Paper",
+      "hex": "#F6F5F1",
+      "role": "Page ground (pale concrete)",
+      "ratio": 0.4,
+      "contrast": {
+        "#1B2124": 14.93,
+        "#3C4549": 9.0,
+        "#5A6569": 5.5,
+        "#007A82": 4.69
+      }
+    },
+    {
+      "name": "Concrete",
+      "hex": "#E6E4DE",
+      "role": "Kerb strip, dial tracks, quiet fills",
+      "ratio": 0.1,
+      "contrast": {
+        "#1B2124": 12.81
+      }
+    }
   ],
   "support": [
-    {"name": "Petrol deep", "hex": "#0A4650", "role": "Button hover"},
-    {"name": "Petrol tint", "hex": "#DDECEC", "role": "Icon discs, locked box"},
-    {"name": "Yellow deep", "hex": "#D9A400", "role": "Yellow button edge"},
-    {"name": "Ink 2", "hex": "#3C4549", "role": "Body text on light"},
-    {"name": "Muted", "hex": "#5A6569", "role": "Secondary text on light"},
-    {"name": "Fog", "hex": "#B9C2C4", "role": "Secondary text on asphalt"},
-    {"name": "Mist", "hex": "#D5E8EA", "role": "Secondary text on petrol"},
-    {"name": "Line", "hex": "#D6D3CB", "role": "Rules and borders"}
+    {
+      "name": "Teal deep",
+      "hex": "#005E66",
+      "role": "Button hover; white text 7.5:1"
+    },
+    {
+      "name": "Teal tint",
+      "hex": "#DDF3F0",
+      "role": "Icon discs, locked box"
+    },
+    {
+      "name": "Yellow deep",
+      "hex": "#E0AE00",
+      "role": "Yellow button edge"
+    },
+    {
+      "name": "Go green",
+      "hex": "#1FBF6A",
+      "role": "Passed fill; asphalt text on it"
+    },
+    {
+      "name": "Red ink",
+      "hex": "#D0281C",
+      "role": "Red as text on light"
+    },
+    {
+      "name": "Green ink",
+      "hex": "#137A45",
+      "role": "Green as text on light"
+    },
+    {
+      "name": "Ink 2",
+      "hex": "#3C4549",
+      "role": "Body text on light"
+    },
+    {
+      "name": "Muted",
+      "hex": "#5A6569",
+      "role": "Secondary text on light"
+    },
+    {
+      "name": "Fog",
+      "hex": "#B9C2C4",
+      "role": "Secondary text on asphalt"
+    },
+    {
+      "name": "Mist",
+      "hex": "#EAF8F6",
+      "role": "Secondary text on teal"
+    },
+    {
+      "name": "Line",
+      "hex": "#D6D3CB",
+      "role": "Rules and borders"
+    }
   ],
   "data": {
-    "severity": {"critical": "#B8322A", "serious": "#C75A16", "moderate": "#9A7000", "minor": "#6F7A7E"},
-    "status": {"passed": "#1C7648", "failed": "#B8322A", "advice": "#FFC930", "not_applicable": "#CFCCC4"},
-    "principles": {"perceivable": "#0E5A66", "operable": "#FFC930", "understandable": "#1B2124", "robust": "#8E989B"}
+    "severity": {
+      "critical": "#FF4A3D",
+      "serious": "#FF8C1A",
+      "moderate": "#FFD60A",
+      "minor": "#9AA5A9"
+    },
+    "status": {
+      "passed": "#1FBF6A",
+      "failed": "#FF4A3D",
+      "advice": "#FFD60A",
+      "not_applicable": "#D9D6CE"
+    },
+    "principles": {
+      "perceivable": "#007A82",
+      "operable": "#FFD60A",
+      "understandable": "#1B2124",
+      "robust": "#9AA5A9"
+    }
   },
   "contrast_checked": [
-    ["#1B2124", "#F6F5F1", 14.93], ["#3C4549", "#F6F5F1", 9.00], ["#5A6569", "#F6F5F1", 5.50], ["#5A6569", "#FFFFFF", 6.00],
-    ["#0E5A66", "#F6F5F1", 7.20], ["#FFFFFF", "#0E5A66", 7.86], ["#FFC930", "#0E5A66", 5.11], ["#D5E8EA", "#0E5A66", 6.20],
-    ["#1B2124", "#FFC930", 10.58], ["#F6F5F1", "#1B2124", 14.93], ["#FFC930", "#1B2124", 10.58], ["#B9C2C4", "#1B2124", 8.98],
-    ["#B8322A", "#FFFFFF", 5.95], ["#1C7648", "#FFFFFF", 5.62], ["#0E5A66", "#DDECEC", 6.47]
+    [
+      "#1B2124",
+      "#F6F5F1",
+      14.93
+    ],
+    [
+      "#3C4549",
+      "#F6F5F1",
+      9.0
+    ],
+    [
+      "#5A6569",
+      "#F6F5F1",
+      5.5
+    ],
+    [
+      "#5A6569",
+      "#FFFFFF",
+      6.0
+    ],
+    [
+      "#007A82",
+      "#F6F5F1",
+      4.69
+    ],
+    [
+      "#007A82",
+      "#FFFFFF",
+      5.11
+    ],
+    [
+      "#FFFFFF",
+      "#007A82",
+      5.11
+    ],
+    [
+      "#EAF8F6",
+      "#007A82",
+      4.69
+    ],
+    [
+      "#FFFFFF",
+      "#005E66",
+      7.52
+    ],
+    [
+      "#1B2124",
+      "#FFD60A",
+      11.53
+    ],
+    [
+      "#1B2124",
+      "#FF4A3D",
+      4.88
+    ],
+    [
+      "#1B2124",
+      "#FF8C1A",
+      6.99
+    ],
+    [
+      "#1B2124",
+      "#2DD4BF",
+      8.75
+    ],
+    [
+      "#1B2124",
+      "#1FBF6A",
+      6.76
+    ],
+    [
+      "#F6F5F1",
+      "#1B2124",
+      14.93
+    ],
+    [
+      "#FFD60A",
+      "#1B2124",
+      11.53
+    ],
+    [
+      "#2DD4BF",
+      "#1B2124",
+      8.75
+    ],
+    [
+      "#B9C2C4",
+      "#1B2124",
+      8.98
+    ],
+    [
+      "#D0281C",
+      "#FFFFFF",
+      5.25
+    ],
+    [
+      "#D0281C",
+      "#F6F5F1",
+      4.81
+    ],
+    [
+      "#137A45",
+      "#FFFFFF",
+      5.39
+    ],
+    [
+      "#137A45",
+      "#F6F5F1",
+      4.94
+    ],
+    [
+      "#FFD60A",
+      "#007A82",
+      3.62
+    ],
+    [
+      "#FF4A3D",
+      "#FFFFFF",
+      3.33
+    ]
   ],
   "type": {
     "display": "Overpass 800-900 (Highway Gothic lineage), tracking -0.025 to -0.04em",
