@@ -983,3 +983,33 @@ html .season-bar .sb-jobs li::before,html[data-season][data-season] .season-bar 
 .hn-go::after{content:" \2192"}
 .hol-note a.hol-gift:hover .hn-go{color:#fff;border-color:#fff}
 @media (max-width:720px){.hol-note{margin-top:16px}.hn-ic{width:40px}.hn-g{font-size:1.15rem}.hn-t{padding:10px 12px 11px}.hn-s{font-size:.9rem}}
+/* 2. A coat of many colors: paint chips. Each trade is a chip in its own color; a strip you swipe on phones */
+.tr{background:color-mix(in srgb,var(--c) 7%,#FFFDF6);border:0;border-radius:6px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 14px 30px -18px rgba(26,34,37,.45)}
+.tr .top{display:none}
+.tr figure{border:0;margin:8px 8px 0}
+.tr img{border-radius:3px;aspect-ratio:5/4}
+.tr .ico{left:auto;right:10px;top:10px;bottom:auto;width:40px;height:40px;border-radius:50%;background:#FFFDF6;color:var(--c);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.tr .ico svg{width:22px;height:22px}
+.tr .t{padding:0 14px 16px;gap:8px}
+.tr h3{margin:8px -6px 4px;padding:16px 12px 14px;background:var(--c);color:#fff;font-size:1.65rem;border-radius:2px;position:relative}
+.tr h3::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:8px;background:var(--c);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M0 0h200v3c-14 3-26-1-40 2s-22 3-36 0-30 4-46 1-24-3-38 0S12 7 0 4z'/%3E%3C/svg%3E") 0 0/100% 100%;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M0 0h200v3c-14 3-26-1-40 2s-22 3-36 0-30 4-46 1-24-3-38 0S12 7 0 4z'/%3E%3C/svg%3E") 0 0/100% 100%}
+.tr p{font-size:.9rem;line-height:1.5}
+.tr .cap{color:color-mix(in srgb,var(--c) 78%,#000)}
+.tr.now{outline:3px solid #111;outline-offset:2px}
+.tr.now .t::before{position:absolute;margin:0;top:16px;left:16px;z-index:2;background:#111;color:var(--joat-y)}
+.tr{position:relative}
+.tr:hover{transform:translateY(-3px) rotate(-.4deg)}
+@media (max-width:1080px) and (min-width:721px){.tr-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:720px){
+  .tr-grid,.tr-grid[class]{display:flex;grid-template-columns:none;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:26px calc(-1*var(--gr)) 0 calc(-1*var(--gl));padding:6px var(--gr) 14px var(--gl);scroll-padding-left:var(--gl);-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .tr,.tr[class]{flex:0 0 66%;flex-direction:column;scroll-snap-align:start}
+  .tr figure{flex:none;border-left:0;margin:7px 7px 0}
+  .tr img{height:auto;min-height:0;aspect-ratio:16/11}
+  .tr .ico{display:grid;width:34px;height:34px}
+  .tr .t{padding:0 12px 14px}
+  .tr h3{font-size:1.4rem;padding:12px 10px 10px}
+  .tr p{font-size:.86rem}
+  .tr:hover{transform:none}
+}
