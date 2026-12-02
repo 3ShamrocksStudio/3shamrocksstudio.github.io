@@ -14,7 +14,7 @@ Dave (1 Dec 2026, 18:06): every link, post or article he sends is knowledge for 
 - **Where it went:**
   - Joe's proposal now pulls toward Full site plus Marketing, handled, with branding extras (van magnet, cards, Google profile, reel pack, WhatsApp Business).
   - The productized offer for other pros is the "Trades growth kit": the site template, seasonal campaigns and a monthly retainer. Joe is the case study once he signs.
-  - Distribution goes through the Workbench store counter and Joe's referrals; see ops/clients/joat/WORKBENCH.md, kept private.
+  - Distribution goes through Joe's referrals and local partners (details kept in the private client folder).
 
 ## 2026-12-01: an Israeli founder asks for an "AI accountant" (Hebrew LinkedIn post, Dave flagged for JOAT)
 - **What:** a founder is angry that Israeli bookkeeping offices still bill by the hour for manual work. He only wanted an automatic P&L for an investor. He'd pay a startup that charges 20% of what accountants charge, and he'd be the first customer.
