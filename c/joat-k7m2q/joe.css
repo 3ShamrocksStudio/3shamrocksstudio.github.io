@@ -70,7 +70,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;line-height:.96;letter-spaci
 /* header */
 .hd{position:sticky;top:0;z-index:30;background:rgba(247,244,236,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
 .hd .wrap{display:flex;align-items:center;gap:26px;height:74px}
-.hd .logo img{height:48px;width:auto}
+.hd .logo img{height:40px;width:auto}
 .hd nav{display:flex;gap:20px;font:600 .95rem/1 var(--sans)}
 .hd nav a{text-decoration:none;color:var(--ink-2);padding:6px 0;border-bottom:3px solid transparent}
 .hd nav a:hover{border-bottom-color:var(--amber)}
@@ -382,7 +382,7 @@ section.blk{padding-block:92px}
   body{font-size:16px}
   .hd .wrap{height:64px}
   .hd .tel,.hd .lang{display:none}
-  .hd .logo img{height:42px}
+  .hd .logo img{height:30px}
   .opts,.gift,.meet .facts{grid-template-columns:1fr}
   .tr-grid,.steps{grid-template-columns:1fr}
   .steps li,.steps li+li{padding-left:0}
@@ -524,7 +524,7 @@ html[data-season="chagim"] .coat i:nth-child(4),html[data-season="chagim"] .coat
 .badge{position:relative;justify-self:center;width:min(100%,380px);background:var(--paper);color:var(--ink);border-radius:18px;padding:30px 22px 0;box-shadow:0 40px 80px -36px rgba(0,0,0,.75);transform:rotate(2deg);overflow:hidden;border-top:10px solid var(--accent)}
 .badge .clip{position:absolute;top:10px;left:50%;width:62px;height:12px;margin-left:-31px;border-radius:8px;background:var(--char);box-shadow:inset 0 2px 3px rgba(0,0,0,.4)}
 .b-top{display:flex;align-items:center;gap:12px;margin-top:6px}
-.b-top img{width:64px;height:auto}
+.b-top img{width:auto;height:36px;max-width:100%}
 .b-top span{font:800 1.5rem/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
 .b-photo{width:100%;aspect-ratio:420/470;object-fit:cover;object-position:30% 30%;border-radius:10px;margin-top:16px;background:var(--khaki)}
 .b-name{font:800 2.3rem/1 var(--disp);margin-top:14px}
@@ -673,7 +673,7 @@ html[data-season="summer"] .hero2{background:linear-gradient(110deg,rgba(50,24,1
 html[data-season="chagim"] .hero2{background:linear-gradient(110deg,rgba(40,28,12,.96) 0%,rgba(70,48,20,.9) 48%,rgba(70,48,20,.55) 100%),url(shelf.jpg) center/cover}
 /* closing banner: Joe at work, logo in negative */
 .final{background:radial-gradient(60% 70% at 50% 50%,rgba(17,17,17,.86),rgba(17,17,17,.55)),url(cupboard.jpg) center 30%/cover;border-top:6px solid var(--joat-y)}
-.final .f-neg{width:150px;height:auto;background:none;border-radius:0;padding:0}
+.final .f-neg{width:200px;height:auto;background:none;border-radius:0;padding:0}
 .final .f-logo{display:none}
 /* property managers icon */
 #h-mgr{display:flex;align-items:center;gap:14px}
@@ -683,11 +683,11 @@ html[data-season="chagim"] .hero2{background:linear-gradient(110deg,rgba(40,28,1
   .badge{animation:badgeSwing 1.6s cubic-bezier(.3,1.6,.5,1) .2s both;transform-origin:50% 0}
   @keyframes badgeSwing{0%{transform:rotate(-9deg) translateY(-14px);opacity:0}35%{opacity:1}100%{transform:rotate(2.2deg)}}
   .logo img{transition:transform .25s}
-  .logo:hover img{transform:rotate(-6deg) translateY(-2px)}
+  .logo:hover img{transform:rotate(-1.5deg) translateY(-2px)}
 }
 
 /* 1 Dec, round 4: Joe's Dough is a banknote. Engraved face (dough-note.svg, drawn procedurally: guilloche rosette in the
-   five trade colours, fine-line ground, microtext border, security thread), THE JOAT seal without a box, live denomination. */
+   five trade colours, fine-line ground, microtext border, security thread), the cap seal without a box, live denomination. */
 .amts2{gap:10px}
 .amts2 button{flex:1 1 0;max-width:96px;min-width:0;height:60px;border-radius:4px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:700 1.6rem/1 var(--disp);font-variant-numeric:tabular-nums;letter-spacing:.02em;cursor:pointer;transition:background .15s,color .15s}
 .amts2 button:hover{background:#fff}
@@ -807,8 +807,8 @@ html[data-acc="joat"] .sb-go{background:var(--ink);color:var(--joat-y)}
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 55%);mask-image:linear-gradient(90deg,transparent 0,#000 55%)}
 .final .wrap{position:relative;z-index:1}
 @media (max-width:720px){.final::before{width:100%;opacity:.22}}
-/* footer: THE JOAT in negative, no box around it */
-.ft .ft-logo{height:48px;width:auto;background:none;border-radius:0;padding:0}
+/* footer: the joeofalltrades lockup in negative, no box around it */
+.ft .ft-logo{height:40px;width:auto;max-width:100%;background:none;border-radius:0;padding:0}
 /* Joe's real headshot on the ID card: whole face, nothing cut */
 .b-photo{object-position:50% 0}
 .h2-by img{object-position:50% 0;height:auto;aspect-ratio:700/783}
@@ -961,13 +961,13 @@ html.js .tape:not(.in)::after{transform:scaleX(0)}
 html .season-bar .sb-jobs li::before,html[data-season][data-season] .season-bar .sb-jobs li::before{background:var(--screw);border-radius:50%;width:15px;height:15px;transform:none;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.35)}
 .coat.drip i::after{-webkit-mask:radial-gradient(circle at 50% calc(100% - 7px),#000 7px,transparent 7.5px),linear-gradient(#000,#000) 50% 0/8px calc(100% - 8px) no-repeat;mask:radial-gradient(circle at 50% calc(100% - 7px),#000 7px,transparent 7.5px),linear-gradient(#000,#000) 50% 0/8px calc(100% - 8px) no-repeat;width:15px}
 .coat.drip i::after{-webkit-mask:none;mask:none;width:10px;border-radius:0 0 6px 6px/0 0 9px 9px}
-/* Joe's Dough: a house brand inside THE JOAT. Banknote cream, JOAT yellow and ink, a ticket-shaped mark with the cap seal */
+/* Joe's Dough: a house brand inside joeofalltrades. Banknote cream, JOAT yellow and ink, a ticket-shaped mark with the cap seal */
 :root{--jd-cream:#F4F1E8;--jd-ink:#17140F;--jd-serial:#EE8C5C}
 .jd-mark{display:inline-flex;align-items:center;gap:6px;flex:none;background:var(--joat-y);color:var(--jd-ink);font:800 .9rem/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;padding:6px 12px 6px 8px;border-radius:3px;
   -webkit-mask:radial-gradient(circle at 0 50%,transparent 5px,#000 5.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 5px,#000 5.5px) right/51% 100% no-repeat;
   mask:radial-gradient(circle at 0 50%,transparent 5px,#000 5.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 5px,#000 5.5px) right/51% 100% no-repeat;
   box-shadow:inset 0 0 0 2px var(--joat-y),inset 0 0 0 3px rgba(17,17,17,.55);text-shadow:none}
-.jd-mark i{width:16px;height:13px;background:url(logo-joat.svg?v=3) center/contain no-repeat;margin-left:4px}
+.jd-mark i{width:16px;height:13px;background:url(logo-cap.svg?v=4) center/contain no-repeat;margin-left:4px}
 /* holiday banner in the hero: driven by the holiday data, sits under the Book buttons */
 .hol-note{display:flex;align-items:stretch;gap:0;margin-top:20px;max-width:34em;font-family:var(--sans);font-weight:400;font-size:1rem;color:var(--paper);text-shadow:none!important;
   background:linear-gradient(100deg,rgba(17,17,17,.82),rgba(17,17,17,.62));border:1.5px solid rgba(243,189,28,.55);border-radius:var(--r-md);overflow:hidden;backdrop-filter:blur(3px)}

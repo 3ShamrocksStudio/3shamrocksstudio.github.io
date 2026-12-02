@@ -225,7 +225,7 @@
   var HEADS={a:'Joe finds the real cause, and fixes it there',b:'The same service I\'d give my best friends',c:'He shows up on the minute he promised'};
   var PKG={referral:{name:'Referral page',sec:{mgr:0,dough:1,calc:0,rev:1,he:0}},landlord:{name:'Landlord engine',sec:{mgr:1,dough:1,calc:0,rev:1,he:1}},full:{name:'Full site',sec:{mgr:1,dough:1,calc:1,rev:1,he:1}}};
   var SECN={mgr:'Landlords',dough:'Joe\'s Dough',calc:'Empty-flat calculator',rev:'Reviews',he:'Hebrew link'};
-  var ACC={auto:['Season colour',''],joat:['THE JOAT yellow','#FFD21F'],water:['Water','#2F6A92'],damp:['Damp','#2E7D76'],repair:['Repairs','#C1602B'],wood:['Wood','#9C6B32'],out:['Outdoor','#56733A']};
+  var ACC={auto:['Season colour',''],joat:['Brand yellow','#FFD21F'],water:['Water','#2F6A92'],damp:['Damp','#2E7D76'],repair:['Repairs','#C1602B'],wood:['Wood','#9C6B32'],out:['Outdoor','#56733A']};
   var DEF={v:1,phone:'0587478830',h:'auto',ht:'',s:'auto',pkg:'full',sec:{mgr:1,dough:1,calc:1,rev:1,he:1},acc:'auto'};
   var MEET=P.get('meet')==='1', CFG=null, LSK='joat-cfg-v1';
   function clone(o){return JSON.parse(JSON.stringify(o));}
