@@ -270,14 +270,30 @@
   /* ---------- Joe's calendar: the one way to book. Loads when the booking section comes near. ---------- */
   var CAL='https://calendly.com/joseph-jcox/joe-of-all-trades?hide_event_type_details=1&hide_gdpr_banner=1&primary_color=e0a02e';
   function loadCal(){
-    var box=$('cal'); if(!box) return;
+    var box=$('cal'); if(!box) return; box.hidden=false;
     function init(){box.innerHTML='';window.Calendly.initInlineWidget({url:CAL,parentElement:box});}
     if(window.Calendly){init();return;}
     if($('cal-js'))return;
     var sc=document.createElement('script');sc.id='cal-js';sc.src='https://assets.calendly.com/assets/external/widget.js';sc.async=true;sc.onload=init;document.head.appendChild(sc);
   }
   var req=$('request');
-  if(P.get('nocal')!=='1'){if(req&&'IntersectionObserver' in window){var co=new IntersectionObserver(function(es){if(es[0].isIntersecting){loadCal();co.disconnect();}},{rootMargin:'700px 0px'});co.observe(req);}else loadCal();}
+  /* day picker first: the next 14 days, Shabbat closed; the choice opens Joe's calendar on that date */
+  (function(){
+    var box=$('dp-days'),go=$('dp-go'),cal=$('cal');if(!box||!go||!cal)return;
+    var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],pick=null,html='';
+    for(var i=0;i<14;i++){var d=new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate()+i),k=ymd(d),sh=d.getDay()===6;
+      html+='<button type="button" class="dp-day'+(sh?' off':'')+'" data-d="'+k+'" aria-pressed="false"'+(sh?' disabled aria-label="'+DN[6]+' '+d.getDate()+' '+MN[d.getMonth()]+', Shabbat, Joe is closed"':' aria-label="'+DN[d.getDay()]+' '+d.getDate()+' '+MN[d.getMonth()]+(i===0?', today':'')+'"')+'><span class="dw">'+(i===0?'Today':DN[d.getDay()])+'</span><b>'+d.getDate()+'</b><span class="dm">'+(sh?'Shabbat':MN[d.getMonth()])+'</span></button>';}
+    box.innerHTML=html;
+    box.addEventListener('click',function(e){var b=e.target.closest('.dp-day');if(!b||b.disabled)return;pick=b.dataset.d;
+      [].forEach.call(box.querySelectorAll('.dp-day'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+      var dd=parseYmd(pick);go.disabled=false;go.textContent='See open times on '+DN[dd.getDay()]+' '+dd.getDate()+' '+MN[dd.getMonth()];go.classList.add('ready');});
+    go.addEventListener('click',function(){if(!pick)return;
+      CAL=CAL.replace(/&month=[^&]*&date=[^&]*/,'')+'&month='+pick.slice(0,7)+'&date='+pick;
+      cal.hidden=false;$('dp').classList.add('done');
+      if(P.get('nocal')!=='1'){if(window.Calendly&&cal.querySelector('iframe')){cal.innerHTML='';}loadCal();}
+      cal.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});});
+  })();
+  if(req&&'IntersectionObserver' in window){new IntersectionObserver(function(es){root.classList.toggle('req-on',es[0].isIntersecting);},{threshold:.15}).observe(req);}
 
   /* phone: the sticky contact bar waits until the hero's own buttons scroll away */
   var hero=document.querySelector('.hero2');

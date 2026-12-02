@@ -1070,3 +1070,25 @@ html .season-bar .sb-jobs li::before,html[data-season][data-season] .season-bar 
 .dough2{background-image:none}
 .managers{background-image:none}
 .managers,.dough2{background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.025) 0 2px,transparent 2px 9px,rgba(255,255,255,.03) 9px 11px,transparent 11px 23px)}
+/* 6. day picker before Joe's calendar: big day tiles, clear selected state, one obvious next step */
+.dp{padding:22px 22px 24px}
+.dp h3{font-size:clamp(1.7rem,3vw,2.2rem);font-weight:800}
+.dp-sub{font-size:.95rem;color:var(--muted);margin-top:6px}
+.dp-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:16px}
+.dp-day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:76px;padding:8px 2px;border:2px solid #111;border-radius:6px;background:#FFFDF6;color:#111;cursor:pointer;font-family:var(--sans);transition:transform .12s,background .15s,box-shadow .15s;box-shadow:0 3px 0 #111}
+.dp-day .dw{font:700 .78rem/1 var(--sans);text-transform:uppercase;letter-spacing:.06em}
+.dp-day b{font:800 1.75rem/1 var(--disp);font-variant-numeric:tabular-nums}
+.dp-day .dm{font-size:.74rem;color:var(--muted)}
+.dp-day:hover:not(:disabled){background:var(--amber-l);transform:translateY(-2px)}
+.dp-day[aria-pressed="true"]{background:#111;color:var(--joat-y);box-shadow:0 3px 0 var(--joat-y);transform:translateY(-2px)}
+.dp-day[aria-pressed="true"] .dm{color:#e8e4d8}
+.dp-day.off{border-style:dashed;border-color:rgba(17,17,17,.3);box-shadow:none;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(17,17,17,.06) 6px 8px);color:#6b6f6c;cursor:not-allowed}
+.dp-day.off .dm{color:#6b6f6c}
+.dp-go{width:100%;margin-top:18px}
+.dp-go:disabled{background:#e6e2d6;color:#5f625f;box-shadow:none;cursor:not-allowed}
+.dp-go.ready{animation:nudge .6s var(--ease-tool)}
+.dp.done{padding-bottom:10px}.dp.done .dp-go{display:none}
+.cal[hidden]{display:none}
+.book2-cal .cal[hidden]{min-height:0}
+@media (max-width:620px){.dp{padding:18px 14px 20px}.dp-days{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:14px -14px 0;padding:4px 14px 10px}.dp-day{flex:0 0 64px;scroll-snap-align:start;min-height:80px}}
+html.req-on .bar{transform:translateY(120%)}
