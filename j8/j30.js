@@ -20,11 +20,14 @@
    17.6.0 (Dave, 1 Dec 2026): Departments, a new destination. Every product is a folder (real logo); inside, its departments open
    by the product's stage (DK_AT), with real task % per department, You, Team, workers and last run. Override: extra.depts via
    J8.projects.setDepts. Revert: git revert.
+   17.6.6 (Dave, 2 Dec 2026): Home opens on a Today card: ₪ booked vs ₪100,000, today vs yesterday (sent, replies, calls when
+   logged, tasks done), what moved (max 3), what is stuck (max 3, each with fix, who, and Dave's one tap) and his next step. All counted
+   from rows J8NIX already holds; a line with no data is left out. Revert: git revert.
    ---- 2.0 history (j20.js) is kept in that file. ----
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '17.6.5';
+  var VER = '17.6.6';
   try { localStorage.setItem('j8x:splash', String(Date.now())); } catch (e) {} /* the 14.x black splash stays off under 2.0 */
   var J = function () { return window.J8 || null; };
   var X = function () { return window.j8x || null; };
@@ -2088,6 +2091,99 @@
     var row = function (k, v) { return '<li><b>' + esc(k) + '</b><span dir="auto">' + esc(v) + '</span></li>'; };
     return '<section class="blk td"><ul class="tdl">' + row(he ? 'יצא' : 'Went out', o1) + row(he ? 'חזר' : 'Came back', b1) + '</ul></section>';
   }
+  /* ---------- 17.6.6 Today insights (Dave, 2 Dec 2026: "J8NIX should provide insights about general progress, today's progress ... that help
+     move things forward fast"). One compact card on top of Home: money booked vs ₪100,000, today vs yesterday, what moved, what is stuck
+     (each with its one fix and who does it; Dave's items open in J8NIX), and his one next action. Every number is counted from the rows
+     J8NIX already holds (money, approvals, tasks, runs, deals); a line whose data is not loaded is left out. Tap a line to see more. ---------- */
+  Object.assign(T.en, { in_t: 'Today', in_of: 'of {g} booked', in_sent: 'Sent', in_rep: 'Replies', in_call: 'Calls', in_tk: 'Tasks done', in_y: 'yesterday {n}',
+    in_mv: 'Moving', in_st: 'Stuck', in_nx: 'Next for you', in_none: 'Nothing for you', in_fix: 'Fix', in_who: 'Who', in_you: 'You', in_team: 'J8 team',
+    in_dl: '{w}: next step due', in_dlL: '{w}: next step late', in_dr: '{n} drafts wait for your OK', in_dr1: '1 draft waits for your OK', in_drF: 'Approve or skip them in Outbox',
+    in_cap: '{n} approved emails wait for tomorrow', in_capF: 'Today\'s limit of {c} is used. Raise it in Settings', in_snd: '{n} approved emails are not going out', in_sndF: 'J8 fixes the sender',
+    in_tkL: 'Your task is late: {t}', in_tkD: 'Your task is due today: {t}', in_tkF: 'Do it, or hand it on', in_open: 'Open', in_ok: 'Approve', in_set: 'Settings',
+    in_adv: '{w}: {s}', in_got: '{w} {v}', in_at: 'at {h}' });
+  Object.assign(T.he, { in_t: 'היום', in_of: 'נסגרו מתוך {g}', in_sent: 'נשלחו', in_rep: 'תשובות', in_call: 'שיחות', in_tk: 'משימות שבוצעו', in_y: 'אתמול {n}',
+    in_mv: 'מתקדם', in_st: 'תקוע', in_nx: 'הבא בשבילך', in_none: 'אין משהו בשבילך', in_fix: 'הפתרון', in_who: 'מי', in_you: 'אתה', in_team: 'צוות J8',
+    in_dl: '{w}: הצעד הבא בקרוב', in_dlL: '{w}: הצעד הבא באיחור', in_dr: '{n} טיוטות מחכות לאישור שלך', in_dr1: 'טיוטה אחת מחכה לאישור שלך', in_drF: 'לאשר או לדלג בתיבת היוצא',
+    in_cap: '{n} מיילים מאושרים מחכים למחר', in_capF: 'המכסה היומית של {c} נוצלה. אפשר להעלות אותה בהגדרות', in_snd: '{n} מיילים מאושרים לא יוצאים', in_sndF: 'J8 מתקן את השליחה',
+    in_tkL: 'משימה שלך באיחור: {t}', in_tkD: 'משימה שלך להיום: {t}', in_tkF: 'לבצע, או להעביר הלאה', in_open: 'לפתוח', in_ok: 'לאשר', in_set: 'הגדרות',
+    in_adv: '{w}: {s}', in_got: '{w} {v}', in_at: 'ב־{h}' });
+  var IN_GOOD = { interest: 1, interested: 1, reply: 1, replied: 1, call: 1, won: 1 }, IN_NOISE = { auto: 1, bounced: 1 };
+  function inTx(s) { return String(s || '').replace(/^[^\p{L}\p{N}₪$[(]+/u, '').split(' · ').join(', ').replace(/\s+/g, ' ').trim(); } /* runs start with a status emoji; no middle dots in this card */
+  function inDays() { var n = Date.now(); return { td: dayKey(n), yd: dayKey(n - 864e5) }; }
+  function inCount(L, f, D) { var o = { td: 0, yd: 0 }; L.forEach(function (r) { var v = pd(f(r)); if (isNaN(v)) return; var k = dayKey(v); if (k === D.td) o.td++; else if (k === D.yd) o.yd++; }); return o; }
+  function inDealWho(d) { var br = d.brief || {}, ap = d.approval_id ? apById(d.approval_id) : null; return cut(br.org || br.who || (ap ? whoOf(ap) : '') || t('lead1'), 40); }
+  function inStats() { /* today vs yesterday (Israel days); a line shows only when its rows are loaded */
+    var D = inDays(), A = aps() || [], R = [], TK = safe(function () { return J().raw('tasks'); }, null) || {}, tk = Object.keys(TK).map(function (k) { return TK[k]; });
+    if (A.length) {
+      var S1 = A.filter(function (a) { return a.status === 'sent' && a.kind !== 'post' && a.kind !== 'template'; });
+      R.push(['in_sent', inCount(S1, function (a) { return a.sent_at; }, D)]);
+      var RP = A.filter(function (a) { return a.replied_at && !IN_NOISE[String(outcomeOf(a)).toLowerCase()]; });
+      R.push(['in_rep', inCount(RP, function (a) { return a.replied_at; }, D)]);
+      var CL = inCount(A.filter(function (a) { return String(outcomeOf(a)).toLowerCase() === 'call'; }), function (a) { return a.replied_at; }, D);
+      if (CL.td || CL.yd) R.push(['in_call', CL]); /* calls are logged only as a reply outcome; no outcome = not tracked, so no line */
+    }
+    if (tk.length) R.push(['in_tk', inCount(tk.filter(function (k) { return k.status === 'done'; }), function (k) { return k.done_at; }, D)]);
+    return R;
+  }
+  function inMoving() { /* best progress today: deals that reached a meeting or later, good replies, then worker runs that moved something */
+    var D = inDays(), M = [], A = aps() || [];
+    dealsAll().forEach(function (d) { var v = pd(d.updated_at), si = DSTG.indexOf(d.stage); if (si >= 1 && !isNaN(v) && dayKey(v) === D.td) M.push({ k: 'a' + d.id, s: 3, t: v, p: fill2(t('in_adv'), { w: inDealWho(d), s: t('d_' + d.stage) }), d: dStep(d) }); });
+    A.forEach(function (a) { var v = pd(a.replied_at), o = String(outcomeOf(a) || '').toLowerCase(); if (!IN_GOOD[o] || isNaN(v) || dayKey(v) !== D.td) return; var m = TDO[o];
+      M.push({ k: 'r' + a.id, s: 2, t: v, p: fill2(t('in_got'), { w: cut(tdWho(a) || whoOf(a), 40), v: m ? m[lang() === 'he' ? 1 : 0] : o }), d: cut(a.channel || a.subject || '', 200) }); });
+    var seen = {}, RN = safe(function () { return J().runs.list(); }, []) || [];
+    RN.forEach(function (r) { var v = pd(r.ended || r.started), sm = String(r.summary || ''), n = Number(r.items_sent) || 0; if (isNaN(v) || dayKey(v) !== D.td || r.status === 'failed' || r.status === 'nothing') return;
+      var good = n > 0 || r.moved === true || /^\s*🟢/u.test(sm), tx = inTx(sm); if (!good || !tx) return;
+      if (!(n > 0 || r.moved === true) && /^(answered|sent|queued|follow-ups) 0\b/i.test(tx)) return; /* a green run that did nothing is not progress */
+      var arm = String(r.arm || ''); if (seen[arm]) return; seen[arm] = 1;
+      M.push({ k: 'u' + (r.id || arm + v), s: n > 0 ? 1.5 : 1, t: v, p: (arm ? arm + ': ' : '') + inCut(tx, 54), d: cut(tx, 400) + ' (' + fill2(t('in_at'), { h: hm(v) }) + ')' }); });
+    return M.sort(function (a, b) { return b.s - a.s || b.t - a.t; }).slice(0, 3);
+  }
+  function inStuck() { /* what blocks money now, closest to cash first; each with its fix, who does it, and Dave's one-tap action */
+    var L = [], now = Date.now(), he = lang() === 'he';
+    if (!restHide()) dealsOpen().forEach(function (d) { var v = pd(d.next_due_at); if (isNaN(v) || v > now + 864e5) return; var st = String(d.next_step || ''), me = /\bDave\b/.test(st);
+      L.push({ k: 'd' + d.id, o: 0, p: fill2(t(v < now ? 'in_dlL' : 'in_dl'), { w: inDealWho(d) }), f: cut(dStep(d), 200) + ' (' + dWhen(v) + ')', n: inDealWho(d) + ': ' + inCut(dStep(d), 70), me: me, a: me ? { x: 'insd', id: String(d.id), l: t('in_open') } : null }); });
+    var C = deck().filter(function (c) { return c.k !== 'tk'; }).length;
+    if (C) L.push({ k: 'dr', o: 1, p: C === 1 ? t('in_dr1') : fill(t('in_dr'), C), f: t('in_drF'), me: true, a: { x: 'sp', id: 'queue', l: t('in_ok') } });
+    var x = X(), G = x ? safe(function () { return x.goingOut(); }, []) || [] : [], W = G.filter(function (a) { var h = pd(a.hold_until); return a.kind === 'email' && (isNaN(h) || h <= now); }).length;
+    if (W) {
+      var cap = safe(function () { return Number(J().control.get().caps.email); }, NaN), D = inDays();
+      var sentTd = (aps() || []).filter(function (a) { var v = pd(a.sent_at); return a.status === 'sent' && a.kind === 'email' && !isNaN(v) && dayKey(v) === D.td; }).length;
+      if (isFinite(cap) && sentTd >= cap) L.push({ k: 'cap', o: 2, p: fill(t('in_cap'), W), f: fill2(t('in_capF'), { c: cap }), me: true, a: { x: 'sp', id: 'set', l: t('in_set') } });
+      else if (safe(function () { return x.sender().ok === false; }, false)) L.push({ k: 'snd', o: 2, p: fill(t('in_snd'), W), f: t('in_sndF') + ': ' + cut(senderTx(), 140), me: false, a: null });
+    }
+    var td = dayKey(now), TK = tkAll().filter(function (k) { return tkMine(k) && tkOpen(k) && /^\d{4}-\d{2}-\d{2}/.test(String(k.due || '')) && String(k.due).slice(0, 10) <= td && !(Array.isArray(k.blocked_by) && k.blocked_by.length); })
+      .sort(function (a, b) { return String(a.due).localeCompare(String(b.due)); });
+    if (TK.length) { var k = TK[0], late = String(k.due).slice(0, 10) < td;
+      L.push({ k: 't' + k.id, o: 3, p: fill2(t(late ? 'in_tkL' : 'in_tkD'), { t: cut(k.title || k.action || k.id, 60) }), f: t('in_tkF') + (TK.length > 1 ? (he ? ' (ועוד ' + (TK.length - 1) + ')' : ' (' + (TK.length - 1) + ' more)') : ''), me: true, a: { x: 'tkopen', id: String(k.id), l: t('in_open') } }); }
+    return L.sort(function (a, b) { return a.o - b.o || (b.me - a.me); }).slice(0, 3);
+  }
+  function inCut(s, n) { return cut(s, n).replace(/[\s,;:.(-]+…$/, '…'); }
+  function fill2(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return o[k] != null ? o[k] : m; }); }
+  function inRow(it, cls) {
+    var op = !!S.open['in:' + it.k], nid = 'ind-' + String(it.k).replace(/[^a-z0-9_-]/gi, '');
+    var act = it.a ? '<button type="button" class="b sm ina" data-x="' + it.a.x + '" data-id="' + esc(it.a.id) + '">' + esc(it.a.l) + '</button>' : '';
+    var bd = op ? '<div class="ind" id="' + nid + '">' + (it.f != null ? '<p><b>' + esc(t('in_fix')) + '</b> <bdi>' + esc(it.f) + '</bdi></p><p><b>' + esc(t('in_who')) + '</b> ' + esc(t(it.me ? 'in_you' : 'in_team')) + '</p>' : '<p><bdi>' + esc(it.d || '') + '</bdi></p>') + '</div>' : '';
+    return '<li class="inl ' + cls + '"><div class="inh"><button type="button" class="inb" data-x="insx" data-id="' + esc(it.k) + '" aria-expanded="' + op + '"' + (op ? ' aria-controls="' + nid + '"' : '') + '><i aria-hidden="true"></i><span dir="auto">' + esc(it.p) + '</span></button>' + act + '</div>' + bd + '</li>';
+  }
+  function insights() {
+    var m = safe(function () { return J().money.summary(); }, null), bk = m && m.booked_ils != null && !isNaN(Number(m.booked_ils)) ? Number(m.booked_ils) : null;
+    var ST = inStats(), MV = inMoving(), SK = inStuck(), loaded = on() || (aps() || []).length > 0;
+    if (bk == null && !ST.length && !MV.length && !SK.length) return '';
+    var h = '<section class="ins" aria-labelledby="insh"><h2 class="hh" id="insh">' + esc(t('in_t')) + '</h2>';
+    if (bk != null) { var pc = Math.max(0, Math.min(100, bk / GOAL_ILS * 100));
+      h += '<div class="ing"><p><b>' + esc(ils(bk)) + '</b> <span>' + esc(fill2(t('in_of'), { g: ils(GOAL_ILS) })) + '</span></p><div class="inbar" role="progressbar" aria-label="' + esc(ils(bk) + ' ' + fill2(t('in_of'), { g: ils(GOAL_ILS) })) + '" aria-valuemin="0" aria-valuemax="' + GOAL_ILS + '" aria-valuenow="' + Math.round(bk) + '"><i style="width:' + Math.max(pc, bk > 0 ? 0.8 : 0).toFixed(2) + '%"></i></div></div>'; }
+    if (ST.length) h += '<ul class="inn">' + ST.map(function (r) { var c = r[1];
+      return '<li><span>' + esc(t(r[0])) + '</span> <b>' + c.td + '</b> <small>' + esc(fill(t('in_y'), c.yd)) + '</small></li>'; }).join('') + '</ul>';
+    if (MV.length) h += '<h3 class="inh3">' + esc(t('in_mv')) + '</h3><ul class="inls mv">' + MV.map(function (it) { return inRow(it, 'mv'); }).join('') + '</ul>';
+    if (SK.length) h += '<h3 class="inh3">' + esc(t('in_st')) + '</h3><ul class="inls sk">' + SK.map(function (it) { return inRow(it, 'sk'); }).join('') + '</ul>';
+    if (loaded) { var nx = SK.filter(function (it) { return it.me && it.a; })[0];
+      h += '<p class="inx"><b>' + esc(t('in_nx')) + '</b> ' + (nx ? '<button type="button" class="lnk" data-x="' + nx.a.x + '" data-id="' + esc(nx.a.id) + '" dir="auto">' + esc(nx.n || nx.p) + '</button>' : '<span>' + esc(t('in_none')) + '</span>') + '</p>'; }
+    return h + '</section>';
+  }
+  function inDeal(id) { /* open one deal on Home: "Show everything" on, the deal expanded, scrolled into view */
+    try { localStorage.setItem('j8:tdall', '1'); } catch (e) {} S.open['d:' + id] = true; if (S.sp !== 'home') go('home'); else render(true);
+    var b = sr.querySelector('[data-x="dexp"][data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]'); if (b) { try { b.scrollIntoView({ block: 'center' }); b.focus({ preventScroll: true }); } catch (e) {} }
+  }
   function vHome() {
     pull();
     var L = deck(), first = L[0], none = !on() && !aps().length, n = none ? -1 : needCount(), x = X(), sc = x ? safe(function () { return x.score(); }, null) : null;
@@ -2108,7 +2204,7 @@
     main += vApr();
     var side = (none ? '' : '<section class="blk glance"><h2 class="hh">' + esc(t('glanceW')) + '</h2><p class="glx"><span><b>' + (sc ? sc.sent : 0) + '</b> ' + esc(t('sentW')) + '</span><span><b>' + (sc ? sc.rep : 0) + '</b> ' + esc((sc && sc.rep === 1) ? t('repW1') : t('repW')) + '</span><span>' + esc(t('d7')) + '</span></p>' + stallLine() + pulse() + '</section>') + askEntry();
     var all = tdAll(), he = lang() === 'he';
-    return '<h1 class="sr">' + esc(t('home')) + '</h1>' + top + '<div class="tdt"><button type="button" class="lnk" data-x="tdall" aria-expanded="' + all + '">' + esc(all ? (he ? 'הסתר את השאר' : 'Hide the rest') : (he ? 'הצג הכול' : 'Show everything')) + '</button></div>'
+    return '<h1 class="sr">' + esc(t('home')) + '</h1>' + insights() + top + '<div class="tdt"><button type="button" class="lnk" data-x="tdall" aria-expanded="' + all + '">' + esc(all ? (he ? 'הסתר את השאר' : 'Hide the rest') : (he ? 'הצג הכול' : 'Show everything')) + '</button></div>'
       + (all ? h + '<div class="hm"><div class="hmain">' + main + '</div><aside class="hside" aria-label="' + esc(t('glanceW')) + '">' + side + '</aside></div>' : '');
   }
   function vMore() {
@@ -2215,6 +2311,8 @@
     if (/^(tk|fx)/.test(x) && tkAct(x, id, el)) return; /* 17.0 tasks */
     if (/^aq/.test(x) && aqAct(x, id, el)) return; /* 17.3 J8 asks */
     if (/^dk/.test(x) && dkAct(x, id, el)) return; /* 17.6 departments */
+    if (x === 'insx') { S.open['in:' + id] = !S.open['in:' + id]; render(true); var ib = sr.querySelector('[data-x="insx"][data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]'); if (ib) ib.focus(); return; } /* 17.6.6 */
+    if (x === 'insd') { inDeal(id); return; } /* 17.6.6 */
     if (x === 'hbx') { S.hbOpen = S.hbOpen || {}; S.hbOpen[id] = !S.hbOpen[id]; render(true); return; } /* 17.2 */
     if (x === 'pjopen' || x === 'pj') { if (!id) return; S.pj = id; go('pj'); return; }
     if (x === 'pf') { S.pf = id === 'need' || PST.indexOf(id) > -1 ? id : 'all'; try { localStorage.setItem('j8:pf', S.pf); } catch (e) {} if (el.getAttribute('data-w') === 'go') { go(LAST.plan === 'pboard' ? 'pboard' : 'pall'); return; } render(true); var pc = sr.querySelector('[data-x="pf"][aria-pressed="true"]'); if (pc) pc.focus(); return; }

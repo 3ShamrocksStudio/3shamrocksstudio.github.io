@@ -1213,3 +1213,35 @@ details[open]>summary .chev{transform:rotate(90deg)}
 
 /* 17.6.2 (Dave, 1 Dec 2026: tasks flicker): entry animations play only when the screen changes, never on a data refresh */
 .w:not([data-fresh]) .card:not(.x-go):not(.x-hold):not(.x-stop),.w:not([data-fresh]) .slip,.w:not([data-fresh]) .dkl.un .sh{animation:none}
+
+/* 17.6.6 (Dave, 2 Dec 2026): the Today card on top of Home. Ink on paper, hairlines; the sky→indigo gradient only on the money bar.
+   Moving = blue ring, Stuck = amber square (shape + heading, never colour alone). No entry animation. */
+.ins{margin:4px 0 22px;padding:14px 16px 6px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.ins .hh{margin-bottom:8px}
+.ing p{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;color:var(--ink-3);font-size:14px}
+.ing b{font:750 20px/1.2 var(--fd);color:var(--ink)}
+.inbar{height:6px;margin:8px 0 2px;border-radius:3px;background:var(--sunk);overflow:hidden}
+.inbar i{display:block;height:100%;background:var(--g8);border-radius:3px}
+.inn{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:0 16px;border-top:1px solid var(--line)}
+.inn li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-3);min-width:0}
+.inn li span{color:var(--ink-2);font-weight:600}
+.inn li b{font:750 16px/1.3 var(--fd);color:var(--ink)}
+.inn li small{display:block;font-size:13px;color:var(--ink-3)}
+.inh3{margin:14px 0 2px;font:700 15px/1.3 var(--fb);color:var(--ink-2)}
+.inls{list-style:none;margin:0;padding:0}
+.inl{border-bottom:1px solid var(--line)}
+.inl:last-child{border-bottom:0}
+.inh{display:flex;align-items:center;gap:10px}
+.inb{flex:1;min-width:0;min-height:44px;display:flex;align-items:center;gap:10px;padding:6px 0;background:none;border:0;color:var(--ink);font:500 15px/1.35 var(--fb);text-align:start;cursor:pointer}
+.inb span{min-width:0;overflow-wrap:anywhere}
+.inb i{flex:none;width:9px;height:9px}
+.inl.mv .inb i{border-radius:50%;box-shadow:inset 0 0 0 2.5px var(--ok)}
+.inl.sk .inb i{border-radius:1px;background:var(--wait)}
+.inb:focus-visible,.ina:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+.ina{flex:none;min-width:72px;padding:0 12px}
+.ind{padding:0 0 10px;padding-inline-start:19px;font-size:14px;color:var(--ink-2)}
+.ind p{margin:0 0 4px}
+.ind b{color:var(--ink);font-weight:700}
+.inx{margin:6px 0 4px;padding-top:8px;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;font-size:15px;color:var(--ink-2)}
+.inx b{color:var(--ink);font-weight:750}
+.inx .lnk{text-align:start}
