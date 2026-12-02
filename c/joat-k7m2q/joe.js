@@ -60,11 +60,11 @@
     sukkot:{lead:3,fx:'leaves',t:'out',img:'hol/sukkot.webp',name:'Sukkot',d:[['2026-09-25','2026-10-03'],['2027-10-15','2027-10-23'],['2028-10-04','2028-10-12'],['2029-09-23','2029-10-01']],
       greet:'Chag Sukkot sameach from Joe.',say:'A week of living outside. Get the mirpeset ready',jobs:['Pergolas and mirpeset','Outdoor wood','Screens and covers']},
     hanukkah:{lead:10,fx:'glow',t:'water',img:'hol/hanukkah.webp',name:'Hanukkah',d:[['2026-12-04','2026-12-12'],['2027-12-24','2028-01-01'],['2028-12-12','2028-12-20'],['2029-12-01','2029-12-09']],
-      greet:'Chag Hanukkah sameach from Joe.',gift:'Joe\'s Dough makes a good Hanukkah gift.',say:'Eight nights of guests in rain season. Joe can help',jobs:['Shelves and wall fixings','Leaks before the next storm','Doors and windows that stick']},
+      greet:'Chag Hanukkah sameach from Joe.',gift:'Eight nights, eight small fixes? Joe\'s Dough makes a good Hanukkah gift.',say:'Eight nights of guests in rain season. Joe can help',jobs:['Shelves and wall fixings','Leaks before the next storm','Doors and windows that stick']},
     tubishvat:{lead:7,fx:'petals',t:'out',img:'hol/tubishvat.webp',name:'Tu BiShvat',d:[['2026-02-02','2026-02-02'],['2027-01-23','2027-01-23'],['2028-02-12','2028-02-12'],['2029-01-31','2029-01-31']],
       greet:'Happy Tu BiShvat from Joe.',say:'The almond trees are out. Time for the garden jobs',jobs:['Sheds and storage','Pergolas','Animal-resistant screens']},
     purim:{lead:7,fx:'petals',t:'amber',img:'hol/purim.webp',name:'Purim',d:[['2026-03-02','2026-03-04'],['2027-03-22','2027-03-24'],['2028-03-11','2028-03-13'],['2029-02-28','2029-03-02']],
-      greet:'Purim sameach from Joe.',say:'Pesach is next. Book the kitchen jobs early',jobs:['Cupboard doors and hinges','Shelves','IKEA assembly']},
+      greet:'Purim sameach from Joe.',gift:'Joe\'s Dough fits in any mishloach manot. Credit toward any job.',say:'Pesach is next. Book the kitchen jobs early',jobs:['Cupboard doors and hinges','Shelves','IKEA assembly']},
     pesach:{lead:14,fx:'petals',t:'repair',img:'hol/pesach.webp',name:'Pesach',d:[['2026-04-01','2026-04-08'],['2027-04-21','2027-04-28'],['2028-04-10','2028-04-17'],['2029-03-30','2029-04-06']],
       greet:'Chag Pesach sameach from Joe.',say:'Pesach cleaning finds the jobs you put off',jobs:['Cupboard doors and hinges','Kitchen shelves','Vinyl resurfacing of cabinets']},
     yomhaatzmaut:{lead:0,fx:'sun',t:'water',img:'hol/yomhaatzmaut.webp',name:'Yom Ha\'atzmaut',d:[['2026-04-22','2026-04-22'],['2027-05-12','2027-05-12'],['2028-05-02','2028-05-02'],['2029-04-19','2029-04-19']],
@@ -103,7 +103,9 @@
       bar.querySelector('.sb-jobs').innerHTML=(h?h.jobs:s.jobs).map(function(j){return '<li>'+j+'</li>';}).join('');}
     var note=$('hol-note');
     if(note){
-      if(h){note.innerHTML=ICON[holKey==='hanukkah'?'flame':'spark']+'<span>'+h.greet+(h.gift?' <a href="#dough" class="hol-gift">'+h.gift+'</a>':'')+'</span>';note.hidden=false;}
+      if(h){var gift=h.gift||'Joe\'s Dough is credit toward any job Joe does. A handy gift for the chag.';
+        note.innerHTML='<span class="hn-ic">'+ICON[holKey==='hanukkah'?'flame':'spark']+'</span><div class="hn-t"><p class="hn-g">'+h.greet+'</p><a href="#dough" class="hol-gift"><span class="jd-mark"><i aria-hidden="true"></i>Joe\'s Dough</span><span class="hn-s">'+gift+'</span><span class="hn-go">Give it</span></a></div>';note.hidden=false;
+        if(CFG&&!CFG.sec.dough){var hg=note.querySelector('.hol-gift');if(hg)hg.hidden=true;}}
       else{note.hidden=true;note.innerHTML='';}
     }
     each('.seas button',function(b){var k=b.dataset.season;b.setAttribute('aria-pressed',(h?k==='chagim':k===seasonKey)?'true':'false');});

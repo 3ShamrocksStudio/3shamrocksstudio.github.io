@@ -961,3 +961,25 @@ html.js .tape:not(.in)::after{transform:scaleX(0)}
 html .season-bar .sb-jobs li::before,html[data-season][data-season] .season-bar .sb-jobs li::before{background:var(--screw);border-radius:50%;width:15px;height:15px;transform:none;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.35)}
 .coat.drip i::after{-webkit-mask:radial-gradient(circle at 50% calc(100% - 7px),#000 7px,transparent 7.5px),linear-gradient(#000,#000) 50% 0/8px calc(100% - 8px) no-repeat;mask:radial-gradient(circle at 50% calc(100% - 7px),#000 7px,transparent 7.5px),linear-gradient(#000,#000) 50% 0/8px calc(100% - 8px) no-repeat;width:15px}
 .coat.drip i::after{-webkit-mask:none;mask:none;width:10px;border-radius:0 0 6px 6px/0 0 9px 9px}
+/* Joe's Dough: a house brand inside THE JOAT. Banknote cream, JOAT yellow and ink, a ticket-shaped mark with the cap seal */
+:root{--jd-cream:#F4F1E8;--jd-ink:#111;--jd-serial:#EE8C5C}
+.jd-mark{display:inline-flex;align-items:center;gap:6px;flex:none;background:var(--joat-y);color:var(--jd-ink);font:800 .9rem/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;padding:6px 12px 6px 8px;border-radius:3px;
+  -webkit-mask:radial-gradient(circle at 0 50%,transparent 5px,#000 5.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 5px,#000 5.5px) right/51% 100% no-repeat;
+  mask:radial-gradient(circle at 0 50%,transparent 5px,#000 5.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 5px,#000 5.5px) right/51% 100% no-repeat;
+  box-shadow:inset 0 0 0 2px var(--joat-y),inset 0 0 0 3px rgba(17,17,17,.55);text-shadow:none}
+.jd-mark i{width:16px;height:13px;background:url(logo-joat.svg?v=3) center/contain no-repeat;margin-left:4px}
+/* holiday banner in the hero: driven by the holiday data, sits under the Book buttons */
+.hol-note{display:flex;align-items:stretch;gap:0;margin-top:20px;max-width:34em;font-family:var(--sans);font-weight:400;font-size:1rem;color:var(--paper);text-shadow:none!important;
+  background:linear-gradient(100deg,rgba(17,17,17,.82),rgba(17,17,17,.62));border:1.5px solid rgba(255,210,31,.55);border-radius:var(--r-md);overflow:hidden;backdrop-filter:blur(3px)}
+.hol-note[hidden]{display:none}
+.hn-ic{display:grid;place-items:center;width:52px;flex:none;background:var(--joat-y);color:#111}
+.hn-ic svg{width:26px;height:26px;margin:0}
+.hn-t{padding:12px 16px 13px;min-width:0}
+.hn-g{font:700 1.3rem/1.15 var(--hand);color:var(--joat-y);margin:0}
+.hol-note a.hol-gift{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px;text-decoration:none;color:var(--paper)}
+.hol-note a.hol-gift[hidden]{display:none}
+.hn-s{font-size:.95rem;line-height:1.35;color:#ECE8DD;flex:1 1 14em}
+.hn-go{font:700 .95rem/1 var(--sans);color:var(--joat-y);border-bottom:2px solid var(--joat-y);padding-bottom:2px}
+.hn-go::after{content:" \2192"}
+.hol-note a.hol-gift:hover .hn-go{color:#fff;border-color:#fff}
+@media (max-width:720px){.hol-note{margin-top:16px}.hn-ic{width:40px}.hn-g{font-size:1.15rem}.hn-t{padding:10px 12px 11px}.hn-s{font-size:.9rem}}
