@@ -1092,3 +1092,23 @@ html .season-bar .sb-jobs li::before,html[data-season][data-season] .season-bar 
 .book2-cal .cal[hidden]{min-height:0}
 @media (max-width:620px){.dp{padding:18px 14px 20px}.dp-days{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:14px -14px 0;padding:4px 14px 10px}.dp-day{flex:0 0 64px;scroll-snap-align:start;min-height:80px}}
 html.req-on .bar{transform:translateY(120%)}
+/* 4. the work order as a proper job ticket: JOAT header, checked stages, one rubber stamp */
+.ticket.jt{transform:none;background:#FFFDF6;border-radius:6px;padding:0;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);border:2px solid #111}
+.ticket.jt::before{display:none}
+.jt-head{display:flex;align-items:center;gap:14px;background:#111;color:#fff;padding:14px 20px;border-bottom:6px solid var(--joat-y)}
+.jt-head img{width:50px;height:auto}
+.jt-head b{display:block;font:800 1.5rem/1 var(--disp);text-transform:uppercase;letter-spacing:.06em;color:var(--joat-y)}
+.jt-head span{font-size:.9rem;color:#dedbd2}
+.jt-body{position:relative;padding:18px 22px 22px;background:repeating-linear-gradient(180deg,transparent 0 33px,rgba(47,106,146,.12) 33px 34px)}
+.jt-lbl{font:700 .8rem/1 var(--sans);color:var(--muted)}
+.ticket.jt h3{margin-top:6px;font-family:var(--hand);font-size:1.6rem;color:var(--water)}
+.jt-steps{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:10px}
+.jt-steps li{position:relative;display:grid;grid-template-columns:110px 1fr;gap:10px;padding-left:34px;align-items:baseline}
+.jt-steps li::before{content:"";position:absolute;left:0;top:1px;width:22px;height:22px;border:2px solid #111;border-radius:3px;background:#fff}
+.jt-steps li::after{content:"";position:absolute;left:5px;top:3px;width:8px;height:14px;border:solid var(--out);border-width:0 3.5px 3.5px 0;transform:rotate(40deg)}
+.jt-steps b{font:700 1rem/1.2 var(--sans)}
+.jt-steps span{font-family:var(--hand);font-size:1.15rem;line-height:1.3}
+.ticket.jt .t-said{margin-top:16px;padding-top:12px;border-top:2px dashed rgba(17,17,17,.25)}
+.ticket.jt .stamp{position:absolute;right:16px;bottom:58px;transform:rotate(-10deg)}
+@media (max-width:620px){.jt-steps li{grid-template-columns:1fr;gap:0}.ticket.jt .stamp{position:static;display:inline-block;margin-top:12px;transform:rotate(-4deg)}.jt-body{padding:16px 16px 18px}}
+@media (min-width:621px){.ticket.jt .stamp{bottom:18px}}
