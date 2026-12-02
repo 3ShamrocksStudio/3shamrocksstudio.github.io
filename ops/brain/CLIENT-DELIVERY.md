@@ -1,14 +1,14 @@
 # Client onboarding and delivery checklist
 
-One page for every signed client, from yes to testimonial. Owner: Design (Dave), with the team doing everything that isn't his voice, his money or his signature. Track each client as a deal in J8NIX (j8_deals) and move the stage as you go.
+Every signed client, from yes to testimonial. Owner: Design (Dave); the team does everything except his voice, money and signature. Track each client as a J8NIX deal and move its stage as you go.
 
 ## 1. Kickoff (within 2 working days of the yes)
-- Send the welcome email from dave@3shamrocks.com: what happens next, who does what, the first milestone date.
-- Book a 30-minute kickoff call. Agree the goal, the audience, what "done" looks like and one contact person on their side.
-- Write the scope in plain words: what is included, what is not, how many revision rounds.
+- Welcome email from dave@3shamrocks.com: next steps, who does what, first milestone date.
+- 30-minute kickoff call: goal, audience, what "done" looks like, one contact on their side.
+- Scope in plain words: included, not included, revision rounds.
 
 ## 2. Assets and consents
-- Collect logos, photos, texts, logins they want to share and brand files. Store them under ops/clients/<client>/, never in public folders.
+- Collect logos, photos, texts and brand files into ops/clients/<client>/, never a public folder.
 - Get written OK (email is enough) for every photo of a person, every testimonial quote and every logo shown in our portfolio.
 - Client material stays theirs and is credited to them. Our work carries the 3Shamrocks © line.
 
@@ -18,17 +18,17 @@ One page for every signed client, from yes to testimonial. Owner: Design (Dave),
 
 ## 4. Milestones
 - Split the job into 2 to 4 milestones, each with a date and something the client can see (a link or a file).
-- Send a short update at each milestone: done, next, anything we need from them.
+- Short update at each milestone: done, next, what we need from them.
 - A new request outside scope gets a written quote first, never silent extra work.
 
 ## 5. QA and the verifier gate
 - Before anything reaches the client: run the 3s-qa-gate checks (links, mobile, accessibility, spelling, real facts only).
-- An independent verifier who did not build it checks the deliverable against the scope. Nothing goes out until it passes.
+- An independent verifier who did not build it checks it against the scope. Nothing goes out until it passes.
 - Staged means staged: never call it live until the client says go.
 
 ## 6. Handover
-- Hand over final files, links, logins and a short "how to use it" note or video.
-- Walk them through it on a 20-minute call. Confirm in writing that they received everything.
+- Final files, links and a short "how to use it" note, walked through on a 20-minute call.
+- Confirm in writing that they received everything.
 
 ## 7. Final invoice
 - Issue the Morning payment request for the remaining 50% on handover day.
@@ -36,6 +36,6 @@ One page for every signed client, from yes to testimonial. Owner: Design (Dave),
 
 ## 8. Testimonial ask
 - Two weeks after handover, ask for two or three honest sentences and permission to show the work.
-- Offer to write a draft from their own words for them to approve. Never publish a quote without their written OK.
+- Offer a draft from their own words. Never publish a quote without their written OK.
 
 © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
