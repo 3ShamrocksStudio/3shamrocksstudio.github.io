@@ -131,6 +131,19 @@
       <li style="--c:var(--repair)"><b>Joe resolves it</b>Everyone can see the status</li>
       <li style="--c:var(--amber)"><b>Tenant earns Dough</b>You keep a tidy history of every job</li>
     </ol>
+    <div class="ef" id="calc" aria-labelledby="h-ef">
+      <h3 id="h-ef">What an empty flat costs you</h3>
+      <div class="ef-in">
+        <label for="ef-rent">Monthly rent<span class="ef-num"><input id="ef-rent" type="number" inputmode="numeric" min="500" max="60000" step="100" value="6000"> NIS</span></label>
+        <label for="ef-days">Days the flat stands empty <output id="ef-days-out" for="ef-days">14 days</output></label>
+        <input id="ef-days" type="range" min="1" max="60" step="1" value="14">
+      </div>
+      <div class="ef-out" aria-live="polite">
+        <div class="ef-bar lost"><span>Rent lost while it's empty</span><b id="ef-lost">2,800 NIS</b><i id="ef-lost-bar"></i></div>
+        <div class="ef-bar joe"><span>A full turnover day with Joe</span><b>2,360 NIS</b><i id="ef-joe-bar"></i></div>
+        <p class="ef-fine">Rent lost = monthly rent &divide; 30 &times; days empty. Turnover day = 8 hours &times; 250 NIS = 2,000 NIS, plus 18% VAT = 2,360 NIS, from Joe's published rates. Supplies are extra, at cost.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -162,29 +175,21 @@
 
 <section class="blk" id="rates" aria-labelledby="h-rates">
   <div class="wrap rates">
-    <div>
-            <h2 id="h-rates" style="font-size:clamp(2.6rem,4.6vw,3.8rem);font-weight:800;margin-top:12px">What I charge</h2>
-      <div class="rate-list">
-        <div><b style="color:var(--amber-d)">0 NIS</b><span>to check out a problem</span></div>
-        <div><b>250 NIS</b><span>per hour, plus VAT</span></div>
-        <div><b>30 min</b><span>minimum if work is done, then 15-minute blocks</span></div>
-        <div><b>At cost</b><span>for supplies, plus a 50 NIS shopping fee</span></div>
-      </div>
+    <div class="r-copy">
+      <h2 id="h-rates">What I charge</h2>
+      <p>Joe comes, looks, and then tells you the options and what each one costs. You know the price before any work starts.</p>
+      <p class="r-src">Joe's own published rates.</p>
     </div>
-    <div class="calc" id="calc" aria-labelledby="h-calc">
-      <h3 id="h-calc">What would it cost?</h3>
-      <p class="sub">A quick estimate from Joe's published rates. Joe confirms the real time after he's looked.</p>
-      <label class="rng" for="hrs">Time on the job <output id="hrs-out" for="hrs">1 hour</output></label>
-      <input id="hrs" type="range" min="0.5" max="8" step="0.25" value="1">
-      <div class="ticks" aria-hidden="true"><span>30 min</span><span>4 h</span><span>8 h</span></div>
-      <label class="tg"><input id="shop" type="checkbox">Joe buys the supplies (50 NIS shopping fee, supplies at cost)</label>
-      <div class="sum" aria-live="polite">
-        <span>Labor</span><span id="c-lab">250 NIS</span>
-        <span>Shopping fee</span><span id="c-shop">0 NIS</span>
-        <span>VAT (18%)</span><span id="c-vat">45 NIS</span>
-        <span><b>Estimated total</b></span><span class="tot" id="c-tot">295 NIS</span>
-      </div>
-      <p class="fine">Supplies are extra, at cost. Checking out the problem first costs 0 NIS.</p>
+    <div class="ratecard" data-in>
+      <span class="rc-hole" aria-hidden="true"></span>
+      <div class="rc-head"><img src="logo-joat.svg?v=3" alt="" width="54" height="43"><span>Joe of All Trades<small>Rate card</small></span></div>
+      <div class="rc-level" aria-hidden="true"><i></i></div>
+      <dl class="rc-rows">
+        <div class="rc-free"><dt><span class="circ">0 NIS<svg viewBox="0 0 120 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 30C6 12 40 5 66 6c30 1 50 9 48 24-2 16-36 21-62 20C24 49 6 42 9 26 11 16 26 9 44 7"/></svg></span></dt><dd>to check out a problem</dd></div>
+        <div><dt>250 NIS</dt><dd>per hour, plus VAT</dd></div>
+        <div><dt>30 min</dt><dd>minimum if work is done, then 15-minute blocks</dd></div>
+        <div><dt>At cost</dt><dd>for supplies, plus a 50 NIS shopping fee</dd></div>
+      </dl>
     </div>
   </div>
 </section>

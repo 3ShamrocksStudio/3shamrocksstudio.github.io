@@ -11,15 +11,15 @@
   function each(sel,fn){[].forEach.call(document.querySelectorAll(sel),fn);}
   var P;try{P=new URLSearchParams(location.search);}catch(x){P={get:function(){return null}};}
 
-  /* cost calculator (Joe's published rates; VAT 18%) */
-  var hrs=$('hrs'),shop=$('shop');
+  /* landlords: what an empty flat costs (rent / 30 x days) vs a full turnover day with Joe (8 h x 250 NIS + 18% VAT = 2,360 NIS) */
+  var efR=$('ef-rent'),efD=$('ef-days'),JOEDAY=8*250*1.18;
   function fmt(n){return Math.round(n).toLocaleString('en-US')+' NIS';}
-  function calc(){
-    var h=Number(hrs.value),lab=250*h,sf=shop.checked?50:0,vat=(lab+sf)*0.18,hh=Math.floor(h),mm=Math.round((h-hh)*60);
-    $('hrs-out').textContent=(hh?hh+(hh===1?' hour':' hours'):'')+(mm?(hh?' ':'')+mm+' min':'');
-    $('c-lab').textContent=fmt(lab);$('c-shop').textContent=fmt(sf);$('c-vat').textContent=fmt(vat);$('c-tot').textContent=fmt(lab+sf+vat);
+  function ef(){
+    var r=Math.max(0,Number(efR.value)||0),d=Number(efD.value),lost=r/30*d,mx=Math.max(lost,JOEDAY)||1;
+    $('ef-days-out').textContent=d+(d===1?' day':' days');$('ef-lost').textContent=fmt(lost);
+    $('ef-lost-bar').style.width=(lost/mx*100)+'%';$('ef-joe-bar').style.width=(JOEDAY/mx*100)+'%';
   }
-  if(hrs&&shop){hrs.addEventListener('input',calc);shop.addEventListener('change',calc);calc();}
+  if(efR&&efD){efR.addEventListener('input',ef);efD.addEventListener('input',ef);ef();}
 
   /* Joe's Dough picker (Joe's own prices) */
   var ab=[].slice.call(document.querySelectorAll('.amts2 button')),card=document.querySelector('.gcard');
@@ -214,7 +214,7 @@
   var PHONES={'0587478830':'058-747-8830','0559706798':'055-970-6798'};
   var HEADS={a:'Joe finds the real cause, and fixes it there',b:'The same service I\'d give my best friends',c:'He shows up on the minute he promised'};
   var PKG={referral:{name:'Referral page',sec:{mgr:0,dough:1,calc:0,rev:1,he:0}},landlord:{name:'Landlord engine',sec:{mgr:1,dough:1,calc:0,rev:1,he:1}},full:{name:'Full site',sec:{mgr:1,dough:1,calc:1,rev:1,he:1}}};
-  var SECN={mgr:'Landlords',dough:'Joe\'s Dough',calc:'Rates calculator',rev:'Reviews',he:'Hebrew link'};
+  var SECN={mgr:'Landlords',dough:'Joe\'s Dough',calc:'Empty-flat calculator',rev:'Reviews',he:'Hebrew link'};
   var ACC={auto:['Season colour',''],joat:['THE JOAT yellow','#FFD21F'],water:['Water','#2F6A92'],damp:['Damp','#2E7D76'],repair:['Repairs','#C1602B'],wood:['Wood','#9C6B32'],out:['Outdoor','#56733A']};
   var DEF={v:1,phone:'0587478830',h:'auto',ht:'',s:'auto',pkg:'full',sec:{mgr:1,dough:1,calc:1,rev:1,he:1},acc:'auto'};
   var MEET=P.get('meet')==='1', CFG=null, LSK='joat-cfg-v1';
@@ -359,6 +359,12 @@
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,fail);else fail();
   }
   if(MEET)buildPanel();
+
+  /* signature motion family "measured and marked": tool-drawn moments run once, when they come into view */
+  (function(){var els=document.querySelectorAll('[data-in]');if(!els.length)return;
+    if(!('IntersectionObserver' in window)||reduce){[].forEach.call(els,function(e){e.classList.add('in');});return;}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.35});
+    [].forEach.call(els,function(e){io.observe(e);});})();
 
   /* test hook for QA (read-only) */
   window.__joe={fx:FX.state,look:function(){return {season:cur.season,holiday:cur.holiday,today:T};},holidayAt:holidayAt,cfg:function(){return CFG&&clone(CFG);}};
