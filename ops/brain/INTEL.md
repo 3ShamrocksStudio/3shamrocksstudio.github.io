@@ -8,6 +8,14 @@ Dave (1 Dec 2026, 18:06): every link, post or article he sends is knowledge for 
 
 ---
 
+## 2026-12-02: Joe meeting outcome becomes an income stream (Dave, 13:16)
+- **What:** Joe loved the site and wants to show his wife. His work has slowed. Dave wants ongoing, endless work from Joe and from many professionals like him.
+- **Lesson:** small trades businesses need more than a one-off site. They need steady calls in slow weeks. A fixed-scope site plus a monthly "Marketing, handled" retainer is recurring income, and the Joe build is a reusable template for every trade.
+- **Where it went:**
+  - Joe's proposal now pulls toward Full site plus Marketing, handled, with branding extras (van magnet, cards, Google profile, reel pack, WhatsApp Business).
+  - The productized offer for other pros is the "Trades growth kit": the site template, seasonal campaigns and a monthly retainer. Joe is the case study once he signs.
+  - Distribution goes through the Workbench store counter and Joe's referrals; see ops/clients/joat/WORKBENCH.md, kept private.
+
 ## 2026-12-01: an Israeli founder asks for an "AI accountant" (Hebrew LinkedIn post, Dave flagged for JOAT)
 - **What:** a founder is angry that Israeli bookkeeping offices still bill by the hour for manual work. He only wanted an automatic P&L for an investor. He'd pay a startup that charges 20% of what accountants charge, and he'd be the first customer.
 - **Lesson:** small business owners want their numbers ready without chasing anyone. Israeli rules (VAT, receipts, tax filing) keep the accountant in the loop, so the winning product cuts the accountant's hours instead of replacing him. Israeli tools already exist for invoices and reports, so check the real gap before building.
