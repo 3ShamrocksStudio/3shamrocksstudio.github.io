@@ -1,4 +1,9 @@
-# JOE-POC: handyman-world techniques (THE JOAT concept, 2 Dec 2026)
+# JOE-POC: handyman-world techniques (joeofalltrades concept, 2 Dec 2026)
+
+## Logo (2 Dec 2026, after the client meeting)
+- Joe kept his name: the wordmark is "joeofalltrades" in Barlow Condensed, "joe" ExtraBold + "ofalltrades" Medium, drawn as outlines (no font load). The hat-and-glasses icon is unchanged; its cap is now blank (no text in the cap, ever).
+- Files: logo-joat(-neg).svg horizontal lockup (reads at 24px tall), logo-joat-stack(-neg).svg stacked, logo-cap(-neg).svg icon only for spots under ~60px. Negative version sets "joe" in work yellow.
+- Generator: wordmark height ~0.9 of the icon height, so the name stays the large part.
 
 ## Palette v2 (2 Dec 2026)
 Tokens live at the end of c/joat-k7m2q/joe.css. Ratios are computed (WCAG 2.x relative luminance), not eyeballed.
@@ -65,7 +70,7 @@ Internal note. These are the techniques used on c/joat-k7m2q/ so 3Shamrocks can 
 - Bullets are screws, never numbers: a `--screw` token made of a radial-gradient metal head plus two crossed linear-gradient slots. Used in the landlord flow and the season-bar job list.
 
 ## Joe's Dough interaction
-- A sub-brand inside THE JOAT: a `.jd-mark` ticket (JOAT yellow, ink, notched ends from two radial-gradient masks, and the cap logo). The same mark appears in the hero holiday banner and on the gift.
+- A sub-brand inside joeofalltrades: a `.jd-mark` ticket (JOAT yellow, ink, notched ends from two radial-gradient masks, and the cap logo). The same mark appears in the hero holiday banner and on the gift.
 - The gift arrives wrapped in a yellow ribbon: `.rib-v` and `.rib-h` bars, plus an SVG bow. Tapping "Pull the ribbon" (a real button), picking a pack, or hovering on desktop opens it. Opening scales the ribbons away, drops the bow, gives the note a small lift, and nudges "Give this gift" once. Reduced motion: it starts unwrapped.
 - Packs are hanging gift tags (masked punch hole, hard ink shadow). The selected tag swings with a damped rotate keyframe.
 
