@@ -5,7 +5,7 @@
 <meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0E5A66">
+<meta name="theme-color" content="#007A82">
 <link rel="canonical" href="https://3shamrocks.com/curb/">
 <meta property="og:title" content="Curb, the accessibility check for founders">
 <meta property="og:description" content="Can everyone use your product? Paste a URL. Get a score, clear charts and what to fix first, in about 20 seconds.">
@@ -25,17 +25,18 @@
 <!--
   Curb · self-serve website accessibility checker · © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
   Brand v3: the curb cut. A small ramp in the kerb, made for wheelchairs, that ended up helping everyone.
-  Palette: asphalt ink, signal petrol, tactile-paving yellow, pale concrete. Status: stop red, go green.
+  Palette v4: asphalt ink, signal teal, traffic-paint yellow, tomato red, juicy orange, vest teal, pale concrete.
   Type: Overpass (Highway Gothic lettering), IBM Plex Sans Hebrew for Hebrew.
   Layout source object: an inspection report sheet. Data: live from the 3Shamrocks a11y-scan engine. Nothing is invented.
 -->
 <style>
 :root{
-  --asphalt:#1B2124; --asphalt-2:#2A3236; --petrol:#0E5A66; --petrol-deep:#0A4650; --petrol-tint:#DDECEC;
-  --yellow:#FFC930; --yellow-deep:#D9A400; --paper:#F6F5F1; --concrete:#E6E4DE; --line:#D6D3CB; --white:#FFFFFF;
-  --ink:#1B2124; --ink-2:#3C4549; --muted:#5A6569; --on-dark:#B9C2C4; --on-petrol:#D5E8EA;
-  --crit:#B8322A; --serious:#C75A16; --moderate:#9A7000; --minor:#6F7A7E; --pass:#1C7648; --na:#CFCCC4;
-  --p1:#0E5A66; --p2:#FFC930; --p3:#1B2124; --p4:#8E989B;
+  --asphalt:#1B2124; --asphalt-2:#2A3236; --petrol:#007A82; --petrol-deep:#005E66; --petrol-tint:#DDF3F0; --vest:#2DD4BF;
+  --yellow:#FFD60A; --yellow-deep:#E0AE00; --paper:#F6F5F1; --concrete:#E6E4DE; --line:#D6D3CB; --white:#FFFFFF;
+  --ink:#1B2124; --ink-2:#3C4549; --muted:#5A6569; --on-dark:#B9C2C4; --on-petrol:#EAF8F6;
+  --crit:#FF4A3D; --serious:#FF8C1A; --moderate:#FFD60A; --minor:#9AA5A9; --pass:#1FBF6A; --na:#D9D6CE;
+  --crit-ink:#D0281C; --pass-ink:#137A45;
+  --p1:#007A82; --p2:#FFD60A; --p3:#1B2124; --p4:#9AA5A9;
   --sans:"Overpass","IBM Plex Sans Hebrew",Arial,sans-serif; --mono:"Overpass Mono",ui-monospace,Menlo,monospace;
   --gl:max(16px,env(safe-area-inset-left,0px)); --gr:max(16px,env(safe-area-inset-right,0px)); --max:1180px;
   color-scheme:light;
@@ -52,10 +53,11 @@ h1,h2,h3,h4,p,ul,ol,figure,dl,dd{margin:0}
 h1,h2,h3{font-weight:900;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
 .wrap{max-width:var(--max);margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:6px;font:800 1rem/1 var(--sans);padding:16px 22px 14px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .12s,background .15s}
-.btn:active{transform:translateY(2px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:6px;font:800 1rem/1 var(--sans);padding:16px 22px 14px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .16s cubic-bezier(.34,1.56,.64,1),background .15s,box-shadow .16s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(2px) scale(.98)}
 .btn.y{background:var(--yellow);color:var(--asphalt);box-shadow:0 4px 0 var(--yellow-deep)}
-.btn.y:hover{background:#FFD34F}
+.btn.y:hover{background:#FFE14D}
 .btn.p{background:var(--petrol);color:#fff;box-shadow:0 4px 0 var(--asphalt)}
 .btn.p:hover{background:var(--petrol-deep)}
 .btn.k{background:var(--asphalt);color:#fff}
@@ -93,7 +95,7 @@ h1,h2,h3{font-weight:900;line-height:1.02;letter-spacing:-.025em;text-wrap:balan
 .scan .btn{padding:15px 22px 13px}
 .micro{margin-top:14px;font-size:.92rem;color:var(--on-petrol)}
 .status{margin-top:12px;font-weight:700;min-height:1.6em}
-.status.bad{color:#fff;background:var(--crit);display:inline-block;padding:6px 10px;border-radius:4px}
+.status.bad{color:var(--asphalt);background:var(--crit);display:inline-block;padding:6px 10px;border-radius:4px}
 .spin{display:inline-block;width:15px;height:15px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:8px}
 @keyframes sp{to{transform:rotate(360deg)}}
 /* hero sample sheet */
@@ -123,7 +125,7 @@ h1,h2,h3{font-weight:900;line-height:1.02;letter-spacing:-.025em;text-wrap:balan
 .fields dt{font:600 .74rem/1.2 var(--mono);color:var(--muted)}
 .fields dd{font-weight:800;white-space:nowrap}
 .sh-acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.share-msg{font-size:.86rem;font-weight:700;color:var(--pass)}
+.share-msg{font-size:.86rem;font-weight:700;color:var(--pass-ink)}
 .cells{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1.1fr)}
 .cell{padding:24px 28px;min-width:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .cells .cell:last-child{border-right:0}
@@ -139,8 +141,8 @@ h1,h2,h3{font-weight:900;line-height:1.02;letter-spacing:-.025em;text-wrap:balan
 .verdict-sub{font-size:.92rem;color:var(--ink-2)}
 .sev{display:flex;flex-direction:column;gap:14px;margin-top:20px}
 .sev-row{display:grid;grid-template-columns:84px minmax(0,1fr) 30px;gap:12px;align-items:center;font-size:.92rem;font-weight:700}
-.sev-track{height:22px;background:var(--paper);border:1px solid var(--line);position:relative}
-.sev-fill{position:absolute;left:0;top:0;bottom:0;width:0;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.sev-track{height:22px;background:var(--paper);border:1px solid var(--line);position:relative;overflow:hidden}
+.sev-fill{position:absolute;left:0;top:0;bottom:0;width:0;transition:width .8s cubic-bezier(.34,1.3,.64,1)}
 .sev-row .n{font:700 1rem/1 var(--mono);text-align:right}
 .chk-line{margin-top:22px;padding-top:16px;border-top:1px dashed var(--line)}
 .chk-bar{display:flex;height:12px;background:var(--paper);overflow:hidden;margin-top:8px}
@@ -161,8 +163,8 @@ h1,h2,h3{font-weight:900;line-height:1.02;letter-spacing:-.025em;text-wrap:balan
 .sig{list-style:none;padding:0;display:flex;flex-direction:column;margin-top:14px}
 .sig li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;font-size:.93rem;padding:10px 0;border-bottom:1px solid var(--concrete)}
 .sig li:last-child{border-bottom:0}
-.sig .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:.85rem}
-.sig .ok{background:var(--pass)}.sig .no{background:var(--crit)}.sig .info{background:var(--petrol)}
+.sig .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--asphalt);font-weight:900;font-size:.85rem}
+.sig .ok{background:var(--pass)}.sig .no{background:var(--crit)}.sig .info{background:var(--vest)}
 .sig b{display:block;line-height:1.3}
 .sig span span{color:var(--muted);font-size:.86rem}
 .finds{display:flex;flex-direction:column;margin-top:10px}
@@ -216,7 +218,7 @@ section.blk{padding-block:84px}
 .plan{padding:30px;display:flex;flex-direction:column;gap:14px}
 .plan+.plan{border-left:1px solid #3E474B}
 .plan.main{box-shadow:inset 0 6px 0 var(--yellow)}
-.plan.mon{box-shadow:inset 0 6px 0 var(--petrol)}
+.plan.mon{box-shadow:inset 0 6px 0 var(--vest)}
 .plan h3{font-size:1.4rem;font-weight:800}
 .plan .pr{font:900 3.4rem/1 var(--sans);letter-spacing:-.03em}
 .plan .pr small{font:600 1rem/1 var(--sans);color:var(--on-dark);letter-spacing:0}
@@ -339,7 +341,7 @@ section.blk{padding-block:84px}
     <figure class="mini" aria-label="Preview of a Curb report: a real sample scan of an Israeli online store's homepage, scored 54 out of 100.">
       <div class="mini-top"><b>Curb report</b><span>Real sample scan</span></div>
       <div class="mini-body">
-        <div class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#E6E4DE" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="#B8322A" stroke-width="12" stroke-dasharray="169.65 314.16" transform="rotate(-90 60 60)"/></svg><b>54</b></div>
+        <div class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#E6E4DE" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="#FF4A3D" stroke-width="12" stroke-dasharray="169.65 314.16" transform="rotate(-90 60 60)"/></svg><b>54</b></div>
         <ul class="mini-list">
           <li style="--c:var(--crit)"><span>Images without alt text</span><b>34</b></li>
           <li style="--c:var(--serious)"><span>Keyboard lands on hidden items</span><b>50</b></li>
@@ -374,7 +376,7 @@ section.blk{padding-block:84px}
         <section class="cell c-score" aria-labelledby="h-score">
           <div><h3 id="h-score">Score</h3><p class="unit">out of 100</p></div>
           <div class="gauge" role="img" id="g-img" aria-label="Score">
-            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#E6E4DE" stroke-width="12"/><circle id="g-arc" cx="60" cy="60" r="50" fill="none" stroke="#B8322A" stroke-width="12" stroke-dasharray="0 314.16" transform="rotate(-90 60 60)"/></svg>
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#E6E4DE" stroke-width="12"/><circle id="g-arc" cx="60" cy="60" r="50" fill="none" stroke="#FF4A3D" stroke-width="12" stroke-dasharray="0 314.16" transform="rotate(-90 60 60)"/></svg>
             <div class="num" aria-hidden="true"><div><b id="g-num">0</b><small>/100</small></div></div>
           </div>
           <div><p class="verdict" id="g-verdict">Needs work</p><p class="verdict-sub" id="g-sub">Some visitors will get stuck. Start with the critical issues below.</p></div>
