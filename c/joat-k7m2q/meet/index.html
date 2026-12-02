@@ -18,14 +18,17 @@
 -->
 <style>
 :root{
-  --paper:#F7F4EC; --paper-2:#EFEADD; --ink:#0B0D0E; --ink-2:#262B2D; --muted:#4F5552; --line:rgba(11,13,14,.14);
-  --char:#15191B; --y:#FFD21F; --y-d:#E5B800;
-  --water:#2F6A92; --damp:#2E7D76; --repair:#C1602B; --wood:#9C6B32; --out:#56733A; --amber:#E0A02E;
+  /* Palette v2, 2 Dec 2026: matches the concept site (ops/brain/JOE-POC.md) */
+  --paper:#F7F3EA; --paper-2:#EEE8DB; --ink:#17140F; --ink-2:#2C2721; --muted:#5F584E; --line:rgba(23,20,15,.14);
+  --char:#1B1814; --y:#F3BD1C; --y-d:#A87C0A;
+  --water:#2D6A8F; --damp:#2B7369; --repair:#AE4E2B; --wood:#8A5F2D; --out:#52703A; --amber:#E0A02E;
   --disp:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --sans:"Barlow",-apple-system,"Segoe UI",Arial,sans-serif; --hand:"Kalam","Segoe Print",cursive;
   /* Workbench (job 2) */
   --wb-navy:#14213D; --wb-navy-2:#22335A; --wb-board:#CDA46A; --wb-board-d:#A77E45; --wb-paper:#FFFCF5;
   --wb-or:#FF6B2C; --wb-teal:#12A594; --wb-vi:#7457F0; --wb-lime:#A9CC2E; --wb-pink:#F0508A;
   --wb:"Archivo",-apple-system,"Segoe UI",Arial,sans-serif;
+  --ease-tool:cubic-bezier(.2,.8,.2,1);
+  --screw:linear-gradient(45deg,transparent 44%,rgba(0,0,0,.55) 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,rgba(0,0,0,.55) 44% 56%,transparent 56%),radial-gradient(circle at 35% 30%,#f2f2ee,#a9aaa5 70%,#7d7e79);
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -38,7 +41,9 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 .slide{position:absolute;width:1280px;height:720px;background:var(--paper);display:none;transform-origin:center;padding:40px 56px 34px;flex-direction:column;gap:20px;overflow:hidden}
 .slide.on{display:flex}
 /* the coat stripe: Joe's book, A Multi-Colored Coat */
-.slide.joe::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,var(--water) 0 20%,var(--damp) 20% 40%,var(--repair) 40% 60%,var(--wood) 60% 80%,var(--out) 80% 100%)}
+.slide.joe::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:linear-gradient(90deg,var(--water) 0 20%,var(--damp) 20% 40%,var(--repair) 40% 60%,var(--wood) 60% 80%,var(--out) 80% 100%);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 16' preserveAspectRatio='none'%3E%3Cpath d='M0 0H600V9C560 13 520 6 480 10S400 14 360 9 280 5 240 10 160 14 120 9 40 6 0 11Z'/%3E%3C/svg%3E") 0 0/100% 100%;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 16' preserveAspectRatio='none'%3E%3Cpath d='M0 0H600V9C560 13 520 6 480 10S400 14 360 9 280 5 240 10 160 14 120 9 40 6 0 11Z'/%3E%3C/svg%3E") 0 0/100% 100%}
 .wo{display:flex;justify-content:space-between;align-items:center;font:600 15px/1 var(--sans);color:var(--muted);border-bottom:1.5px solid var(--line);padding-bottom:12px;position:relative;z-index:2}
 .wo img{height:34px}
 .wo .who{display:flex;align-items:center;gap:12px;color:var(--ink-2);font-weight:700}
@@ -179,7 +184,8 @@ p,li,dd{font-size:20px;line-height:1.4}
 .ycols h4 svg.i{font-size:22px}
 .ycols ul{list-style:none;padding:0;display:grid;gap:7px}
 .ycols li{font-size:17px;line-height:1.32;padding-left:16px;position:relative}
-.ycols li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;background:var(--sc,var(--water))}
+.ycols li{padding-left:20px}
+.ycols li::before{content:"";position:absolute;left:0;top:.36em;width:12px;height:12px;border-radius:50%;background:var(--screw);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.35)}
 .ysite{display:flex;gap:12px;align-items:flex-start;background:var(--ink);color:var(--paper);padding:12px 16px;border-radius:4px;font-size:16.5px;line-height:1.35}
 .ysite svg.i{font-size:24px;color:var(--y);margin-top:1px}
 .ypanel .swap{animation:none}
@@ -512,6 +518,40 @@ body.nt .deck{bottom:196px}
 .then{display:flex;gap:10px;align-items:flex-start;font-size:16px}
 .then svg.i{font-size:22px;color:var(--wb-teal);margin-top:2px}
 
+/* ---------- handyman world: the paint-roller change, tool-mark entrances ---------- */
+.slide.on{z-index:2}
+.slide.out{display:flex;z-index:1}
+#roller{position:fixed;left:0;top:0;display:none;z-index:4;pointer-events:none;border-radius:14px;will-change:transform;
+  background:repeating-linear-gradient(180deg,rgba(0,0,0,.07) 0 2px,transparent 2px 6px),linear-gradient(90deg,#9a7d00,var(--y) 30%,#fff3b8 48%,var(--y) 62%,#a88900);
+  box-shadow:0 0 0 2px var(--ink),6px 0 18px rgba(0,0,0,.35)}
+#roller::before,#roller::after{content:"";position:absolute;left:18%;right:18%;height:8px;background:linear-gradient(90deg,#6d706c,#d9dad5,#6d706c);border-radius:3px}
+#roller::before{top:-6px}#roller::after{bottom:-6px}
+/* tape-measure underline under each slide heading */
+.slide h2,.s-cover h1,.s-div1 h1,.s-div2 h1{position:relative}
+.slide h2::after,.s-cover h1::after,.s-div1 h1::after,.s-div2 h1::after{content:"";position:absolute;left:0;bottom:-17px;width:180px;height:9px;border:1.5px solid var(--ink);border-radius:2px;pointer-events:none;transform-origin:left;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 1.5px,transparent 1.5px 36px) 0 0/100% 100% no-repeat,repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 7.2px) 0 0/100% 45% no-repeat,var(--y)}
+.s-cover h1::after{bottom:-15px;height:8px}
+.wbs h2::after,.s-div2 h1::after{border-color:var(--wb-navy);background:repeating-linear-gradient(90deg,var(--wb-navy) 0 1.5px,transparent 1.5px 36px) 0 0/100% 100% no-repeat,repeating-linear-gradient(90deg,var(--wb-navy) 0 1px,transparent 1px 7.2px) 0 0/100% 45% no-repeat,var(--wb-or)}
+/* roller marks on the yellow cover, the one textured surface */
+.s-cover{background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .13 -.03'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* prices hang like price tags */
+.stk .nm .pr{position:relative;background:var(--y);color:var(--ink);padding:5px 12px 5px 26px;border-radius:0 3px 3px 0;transform-origin:12px 50%;
+  clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%);
+  -webkit-mask:radial-gradient(circle at 13px 50%,transparent 4px,#000 4.6px);mask:radial-gradient(circle at 13px 50%,transparent 4px,#000 4.6px)}
+@media (prefers-reduced-motion:no-preference){
+  .slide.on h2::after,.s-cover.on h1::after,.s-div1.on h1::after,.s-div2.on h1::after{animation:tape .75s var(--ease-tool) .3s both}
+  .s-cover.on .logo-big,.s-loop.on .loop,.s-site.on .phone,.s-brand.on .reel,.s-fix.on .bcard,.s-land.on .calc,.s-mock.on .laptop,.s-rule.on .flowd,.s-next.on .nda{animation:settle .7s cubic-bezier(.3,1.35,.5,1) .28s both}
+  .s-div1.on .cap{animation:settle .6s cubic-bezier(.3,1.5,.5,1) .35s both}
+  .s-div1.on .cap2{animation-delay:.5s}
+  .s-pack.on .tik{animation:settle .6s cubic-bezier(.3,1.35,.5,1) both;animation-delay:.25s}
+  .s-pack.on .tik:nth-child(2){animation-delay:.35s}.s-pack.on .tik:nth-child(3){animation-delay:.45s}.s-pack.on .tik:nth-child(4){animation-delay:.55s}
+  .s-price.on .stk .nm .pr{animation:tagland .9s var(--ease-tool) .35s both}
+  .s-price.on .stk:nth-child(2) .nm .pr{animation-delay:.5s}.s-price.on .stk:nth-child(3) .nm .pr{animation-delay:.65s}
+}
+@keyframes tape{from{transform:scaleX(0)}}
+@keyframes settle{from{opacity:0;transform:translateY(-18px) rotate(-2.5deg)}45%{opacity:1}}
+@keyframes tagland{0%{opacity:0;transform:translateY(-30px) rotate(-16deg)}35%{opacity:1;transform:translateY(0) rotate(9deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(1.5deg)}}
+
 /* controls */
 .nav{position:fixed;bottom:5px;left:50%;transform:translateX(-50%);opacity:.5;display:flex;gap:8px;align-items:center;font:600 14px var(--sans);color:#D6DDDE;z-index:5}
 .nav button{font:700 15px var(--sans);background:var(--paper);color:var(--ink);border:0;border-radius:6px;padding:8px 14px;cursor:pointer}
@@ -522,7 +562,7 @@ body.nt .deck{bottom:196px}
   html,body{background:#fff;height:auto}
   .deck{position:static;display:block}
   .slide{position:relative;display:flex!important;transform:none!important;page-break-after:always;break-after:page}
-  .nav,.ntog,.npanel{display:none!important}
+  .nav,.ntog,.npanel,#roller{display:none!important}
 }
 </style>
 </head>
@@ -619,13 +659,13 @@ body.nt .deck{bottom:196px}
   <div class="body">
     <div class="loop" aria-label="The word of mouth loop">
       <svg class="ring" viewBox="0 0 560 440" aria-hidden="true">
-        <ellipse cx="280" cy="220" rx="190" ry="150" fill="none" stroke="#0B0D0E" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+        <ellipse cx="280" cy="220" rx="190" ry="150" fill="none" stroke="#17140F" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
         <path id="lp" d="M280 70 A190 150 0 1 1 279.9 70" fill="none"/>
-        <g class="drops" fill="#2F6A92">
+        <g class="drops" fill="#2D6A8F">
           <path d="M432 300 q-7 11 0 16 q7-5 0-16z"><animateTransform attributeName="transform" type="translate" values="0 0;0 46" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.6s" repeatCount="indefinite"/></path>
           <path d="M128 300 q-7 11 0 16 q7-5 0-16z"><animateTransform attributeName="transform" type="translate" values="0 0;0 46" dur="1.6s" begin=".8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.6s" begin=".8s" repeatCount="indefinite"/></path>
         </g>
-        <circle r="9" fill="#FFD21F" stroke="#0B0D0E" stroke-width="2.5"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#lp"/></animateMotion></circle>
+        <circle r="9" fill="#F3BD1C" stroke="#17140F" stroke-width="2.5"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#lp"/></animateMotion></circle>
       </svg>
       <img class="hat" src="../logo-joat.svg?v=3" alt="">
       <div class="stop" style="left:150px;top:0;width:260px"><span class="ic" style="background:var(--out)"><svg class="i"><use href="#i-chat"/></svg></span><b>A friend says "call Joe"</b></div>
@@ -780,7 +820,7 @@ body.nt .deck{bottom:196px}
   <div class="wo"><span class="who"><img src="../logo-joat.svg?v=3" alt="">Joe's year</span><span>One offer for each season, for homeowners and for landlords</span></div>
   <div class="body">
     <div class="wheel">
-      <svg class="pointer" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 30 2 4h28z" fill="#0B0D0E"/><path d="M16 22 8 7h16z" fill="#FFD21F"/></svg>
+      <svg class="pointer" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 30 2 4h28z" fill="#17140F"/><path d="M16 22 8 7h16z" fill="#F3BD1C"/></svg>
       <svg viewBox="0 0 450 450" role="group" aria-label="Seasons"><g class="rot" id="wrot"></g></svg>
       <div class="hub"><img src="../logo-joat.svg?v=3" alt=""></div>
     </div>
@@ -831,7 +871,7 @@ body.nt .deck{bottom:196px}
     <div class="tik" style="--c:var(--damp)"><div class="stub"><svg class="i"><use href="#i-key"/></svg><b>All year</b><span>For landlords</span></div><div class="mid"><h3>Landlord care plan</h3><p>A pre-rain check in autumn, a spring walk-through, and first pick of dates between tenants. Paid yearly, per flat.</p></div><div class="pr"><b>Price set together</b><span>A yearly fee per flat: work you can plan around.</span></div></div>
     <div class="tik" style="--c:var(--repair)"><div class="stub"><svg class="i"><use href="#i-box"/></svg><b>Jun to Aug</b><span>Moving season</span></div><div class="mid"><h3>Move-in package</h3><p>Beds, shelves, curtain rods and the TV on the wall, in one visit.</p></div><div class="pr"><b>Price set together</b><span>Your rate added up: a 4-hour visit is 4 × ₪250 = ₪1,000, plus VAT and supplies.</span></div></div>
     <div class="tik" style="--c:var(--wood)"><div class="stub"><svg class="i"><use href="#i-shield"/></svg><b>Sep to Nov</b><span>Before the rain</span></div><div class="mid"><h3>Pre-rain check</h3><p>Gutters, drains, roof and window seals, with a photo report of what you found.</p></div><div class="pr"><b>Price set together, per home</b><span>Or by the hour at your published ₪250, plus VAT.</span></div></div>
-    <div class="tik" style="--c:var(--y)"><div class="stub" style="color:var(--ink);border-right-color:rgba(11,13,14,.45)"><svg class="i"><use href="#i-gift"/></svg><b>Gift seasons</b><span>Chanukah, chagim, moving day</span></div><div class="mid"><h3>Joe's Dough gift packs</h3><p>Already on your site. Push them each gift season: Chanukah now, then the chagim and every new neighbor.</p></div><div class="pr"><b>From ₪59 to ₪590</b><span>Your published packs, VAT included: 55, 110, 220 or 550 Dough.</span></div></div>
+    <div class="tik" style="--c:var(--y)"><div class="stub" style="color:var(--ink);border-right-color:rgba(23,20,15,.45)"><svg class="i"><use href="#i-gift"/></svg><b>Gift seasons</b><span>Chanukah, chagim, moving day</span></div><div class="mid"><h3>Joe's Dough gift packs</h3><p>Already on your site. Push them each gift season: Chanukah now, then the chagim and every new neighbor.</p></div><div class="pr"><b>From ₪59 to ₪590</b><span>Your published packs, VAT included: 55, 110, 220 or 550 Dough.</span></div></div>
   </div>
   <div class="foot"><span>Rates from joeofalltrades.co.il: ₪250 an hour, supplies at cost plus ₪50, VAT on all work. No new prices invented here.</span><span>© 2026 3Shamrocks Studio</span></div>
 </section>
@@ -993,11 +1033,11 @@ body.nt .deck{bottom:196px}
       <div class="mid">
         <div class="ttl"><b>This week</b><span>2 quotes waiting</span></div>
         <div class="week">
-          <div class="d"><small>Sun</small><div class="job" style="--c:#2F6A92">Leak check<i>Buchman</i></div><div class="job" style="--c:#9C6B32">Shelves<i>Moriah</i></div></div>
-          <div class="d"><small>Mon</small><div class="job" style="--c:#C1602B">Turnover, flat 3<i>Landlord</i></div></div>
-          <div class="d"><small>Tue</small><div class="job" style="--c:#2E7D76">Damp wall<i>Kaiser</i></div><div class="job" style="--c:#2F6A92">Window seal<i>Avnei Chen</i></div></div>
-          <div class="d"><small>Wed</small><div class="job" style="--c:#56733A">Pergola<i>Shimshoni</i></div></div>
-          <div class="d"><small>Thu</small><div class="job" style="--c:#C1602B">Pre-rain check<i>Landlord, 4 flats</i></div></div>
+          <div class="d"><small>Sun</small><div class="job" style="--c:#2D6A8F">Leak check<i>Buchman</i></div><div class="job" style="--c:#8A5F2D">Shelves<i>Moriah</i></div></div>
+          <div class="d"><small>Mon</small><div class="job" style="--c:#AE4E2B">Turnover, flat 3<i>Landlord</i></div></div>
+          <div class="d"><small>Tue</small><div class="job" style="--c:#2B7369">Damp wall<i>Kaiser</i></div><div class="job" style="--c:#2D6A8F">Window seal<i>Avnei Chen</i></div></div>
+          <div class="d"><small>Wed</small><div class="job" style="--c:#52703A">Pergola<i>Shimshoni</i></div></div>
+          <div class="d"><small>Thu</small><div class="job" style="--c:#AE4E2B">Pre-rain check<i>Landlord, 4 flats</i></div></div>
         </div>
       </div>
       <div class="money">
@@ -1121,6 +1161,7 @@ body.nt .deck{bottom:196px}
 </section>
 
 </main>
+<div id="roller" aria-hidden="true"></div>
 <nav class="nav" aria-label="Slides"><button type="button" id="prev" aria-label="Previous slide">‹</button><span id="pos" aria-live="polite"></span><button type="button" id="next" aria-label="Next slide">›</button></nav>
 <button type="button" class="ntog" id="ntog" aria-expanded="false" aria-controls="npanel"><svg class="i"><use href="#i-pencil"/></svg>Notes<i aria-hidden="true"></i></button>
 <div class="npanel" id="npanel"><label for="ntext"><span id="nlab">Notes</span><span>Saved on this device</span></label><textarea id="ntext" placeholder="Jot anything from this slide. It shows up on the Summary at the end."></textarea></div>
@@ -1134,9 +1175,25 @@ body.nt .deck{bottom:196px}
   /* deck */
   var s=[].slice.call(document.querySelectorAll('.slide')),i=0,pos=$('pos');
   var h=parseInt(location.hash.slice(1),10); if(h>0&&h<=s.length) i=h-1;
-  var deck=$('deck'),onShow=[];
-  function fit(){var k=Math.min(deck.clientWidth/1280,deck.clientHeight/720);s.forEach(function(el){el.style.transform='scale('+k+')'})}
-  function show(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach(function(el,j){el.classList.toggle('on',j===i);el.setAttribute('aria-hidden',j===i?'false':'true')});pos.textContent=(i+1)+' / '+s.length;history.replaceState(null,'','#'+(i+1));
+  var deck=$('deck'),onShow=[],K=1,shown=-1,roller=$('roller');
+  function fit(){var k=Math.min(deck.clientWidth/1280,deck.clientHeight/720);K=k;s.forEach(function(el){el.style.transform='scale('+k+')'})}
+  /* the slide change: a paint roller lays the next slide over the last one */
+  var trTok=null;
+  function endTr(){trTok=null;s.forEach(function(el){el.classList.remove('out');el.style.clipPath=''});roller.style.display='none';}
+  function wipe(a,b,dir){
+    if(reduce||!window.requestAnimationFrame)return;
+    var r=b.getBoundingClientRect(),w=Math.max(16,Math.round(30*K)),dur=450,t0=null,tok={};trTok=tok;
+    a.classList.add('out');
+    roller.style.cssText='display:block;left:'+(r.left-w/2)+'px;top:'+r.top+'px;width:'+w+'px;height:'+r.height+'px';
+    /* one clock drives both the paint edge and the roller, so they never drift apart */
+    function step(p){var e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,x=dir>0?e:1-e;
+      b.style.clipPath=dir>0?'inset(0 '+(100-e*100)+'% 0 0)':'inset(0 0 0 '+(100-e*100)+'%)';
+      roller.style.transform='translateX('+(x*r.width)+'px)';}
+    step(0);
+    requestAnimationFrame(function f(t){if(trTok!==tok)return;if(t0===null)t0=t;var p=Math.min(1,(t-t0)/dur);step(p);if(p<1)requestAnimationFrame(f);else endTr();});
+  }
+  function show(n){var from=shown;i=Math.max(0,Math.min(s.length-1,n));endTr();s.forEach(function(el,j){el.classList.toggle('on',j===i);el.setAttribute('aria-hidden',j===i?'false':'true')});pos.textContent=(i+1)+' / '+s.length;history.replaceState(null,'','#'+(i+1));
+    if(from>-1&&from!==i)wipe(s[from],s[i],i>from?1:-1);shown=i;
     var fr=$('sitefr'); if(s[i].contains(fr)&&!fr.src) fr.src=fr.dataset.src;
     onShow.forEach(function(f){f(i)});}
   $('prev').onclick=function(){show(i-1)};
@@ -1156,7 +1213,7 @@ body.nt .deck{bottom:196px}
 
   /* slide 6: Joe's year */
   var Y=[
-    {k:'winter',short:'Dec to Feb',name:'Winter',sub:'Rain season',when:'December to February',col:'#2F6A92',ic:'rain',img:'../roof.jpg',
+    {k:'winter',short:'Dec to Feb',name:'Winter',sub:'Rain season',when:'December to February',col:'#2D6A8F',ic:'rain',img:'../roof.jpg',
       home:['Leaks, damp and mold: find the real cause, fix it there','Window, shower and roof seals','A 0 NIS look-over when something drips'],
       land:['Tenants call Joe in a storm, not you at midnight','You get photos of the cause and the fix, without driving over','Fixed at the source, so it doesn\'t come back next storm'],
       site:'Homepage turns blue, leaks first. After the first big rain, a WhatsApp to past clients: did the storm find anything?'},
@@ -1164,11 +1221,11 @@ body.nt .deck{bottom:196px}
       home:['Pesach kitchen: cupboard doors, hinges, shelves','Ceiling fans and window screens before the heat','Pergola and mirpeset ready for summer evenings'],
       land:['Fix the small annoyances before tenants decide to stay or go','A spring walk-through with a photo list','Book summer turnover dates now, before the rush'],
       site:'Homepage turns amber: fans and screens first. Landlords get the spring walk-through note.'},
-    {k:'summer',short:'Jun to Aug',name:'Summer',sub:'Moving season',when:'June to August',col:'#C1602B',ic:'box',img:'../bed.jpg',
+    {k:'summer',short:'Jun to Aug',name:'Summer',sub:'Moving season',when:'June to August',col:'#AE4E2B',ic:'box',img:'../bed.jpg',
       home:['Moving in: beds, shelves, curtain rods, the TV on the wall','Fix last winter\'s leak damage while it\'s dry','Paint and plaster, done properly'],
       land:['Between tenants: paint, patch, doors and seals in days, not weeks','Seal last winter\'s leaks while the roof is dry','Every empty week is rent lost'],
       site:'A "New in Modi\'in?" welcome up front. Joe\'s Dough: pass Joe on to the new neighbors.'},
-    {k:'autumn',short:'Sep to Nov',name:'Autumn',sub:'Chagim, then ready for rain',when:'September to November',col:'#9C6B32',ic:'leaf',img:'../shelf.jpg',
+    {k:'autumn',short:'Sep to Nov',name:'Autumn',sub:'Chagim, then ready for rain',when:'September to November',col:'#8A5F2D',ic:'leaf',img:'../shelf.jpg',
       home:['Guests for the chagim: beds, shelves, the jobs you meant to do','Before the rain: gutters, drains, roof and window seals','One visit, one list, done before the first storm'],
       land:['A pre-rain check on every flat, with a photo report','A drip found in October, before it\'s a ceiling in January','Tenants see the place is looked after'],
       site:'Homepage turns timber for the chagim, then blue with the pre-rain check. Landlords get theirs booked.'}
@@ -1199,12 +1256,37 @@ body.nt .deck{bottom:196px}
     panel.classList.remove('swap');void panel.offsetWidth;panel.classList.add('swap');
   }
   pick(0);
+  var yearSlide=s.indexOf(document.querySelector('.s-year'));
+  function spin(){
+    if(reduce)return;
+    var labs=[].slice.call(rot.querySelectorAll('.lab')),all=[rot].concat(labs),a0=ang-270;
+    all.forEach(function(el){el.style.transition='none'});
+    rot.style.transform='rotate('+a0+'deg)';labs.forEach(function(l){l.style.transform='rotate('+(-a0)+'deg)'});
+    getComputedStyle(rot).transform;labs.forEach(function(l){getComputedStyle(l).transform});
+    all.forEach(function(el){el.style.transition='transform 1.4s cubic-bezier(.2,.8,.2,1) .25s'});
+    rot.style.transform='rotate('+ang+'deg)';labs.forEach(function(l){l.style.transform='rotate('+(-ang)+'deg)'});
+    setTimeout(function(){all.forEach(function(el){el.style.transition=''})},1700);
+  }
+  onShow.push(function(j){if(j===yearSlide)spin()});
 
   /* slide 7: what an empty flat costs */
   var rent=$('rent'),days=$('days');
   function nis(n){return '₪'+Math.round(n).toLocaleString('en-US');}
   function calc(){$('rent-o').textContent=nis(rent.value);$('days-o').textContent=days.value;$('lost').textContent=nis(rent.value/30*days.value);}
-  rent.addEventListener('input',calc);days.addEventListener('input',calc);calc();
+  var fixB=document.querySelector('.calc .fix b'),FIX=fixB.textContent,cuT=0;
+  function onIn(){cuT++;fixB.textContent=FIX;calc();}
+  rent.addEventListener('input',onIn);days.addEventListener('input',onIn);calc();
+  /* on arrival the two numbers count up, then land on the real values */
+  function countUp(){
+    if(reduce)return;
+    var tok=++cuT,lost=$('lost'),tl=rent.value/30*days.value,tf=parseInt(FIX.replace(/\D/g,''),10),t0=null;
+    lost.textContent=nis(0);fixB.textContent=nis(0);
+    function f(t){if(tok!==cuT)return;if(t0===null)t0=t;var p=Math.min(1,Math.max(0,(t-t0-300)/950)),e=1-Math.pow(1-p,3);
+      lost.textContent=nis(tl*e);fixB.textContent=nis(tf*e);if(p<1)requestAnimationFrame(f);else{fixB.textContent=FIX;calc();}}
+    requestAnimationFrame(f);
+  }
+  var landSlide=s.indexOf(document.querySelector('.s-land'));
+  onShow.push(function(j){if(j===landSlide)countUp();else{cuT++;fixB.textContent=FIX;calc();}});
 
   /* slide 12: each trade hangs its own tools */
   var T={book:['Bookings','cal'],clients:['Client area','user'],quotes:['Quotes','doc'],invoices:['Invoices','receipt'],pay:['Payment links','card'],remind:['Reminders','bell'],
@@ -1215,7 +1297,7 @@ body.nt .deck{bottom:196px}
   var core=['book','clients','quotes','invoices','pay','remind'];
   var P={
     handy:{who:'a handyman',biz:'Joe of All Trades',sm:'Your business',x:['photos','rewards','props','reviews'],tab:['cal','camera','receipt','key','gift'],
-      it:[['09:00','Leak check, Buchman','Photos added','#2F6A92'],['12:30','Cupboard doors, Moriah','Quote sent','#9C6B32'],['16:00','Landlord: 4 flats before the rain','Report ready','#C1602B']]},
+      it:[['09:00','Leak check, Buchman','Photos added','#2D6A8F'],['12:30','Cupboard doors, Moriah','Quote sent','#8A5F2D'],['16:00','Landlord: 4 flats before the rain','Report ready','#AE4E2B']]},
     clean:{who:'a cleaning business',biz:'Sparkle Home',sm:'Sample business',x:['recur','route','access','team'],tab:['cal','repeat','pin','users','receipt'],
       it:[['08:00','Weekly clean, Kaiser','Repeat visit','#12A594'],['11:00','Move-out clean, Moriah','Quote sent','#7457F0'],['14:30','Office, Avnei Chen','Team of 2','#FF6B2C']]},
     hair:{who:'a hair and beauty studio',biz:'Studio Lina',sm:'Sample business',x:['packs','stock','deposit','reviews'],tab:['cal','stack','box','shield','star'],
