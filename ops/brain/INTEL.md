@@ -8,6 +8,20 @@ Dave (1 Dec 2026, 18:06): every link, post or article he sends is knowledge for 
 
 ---
 
+## 2026-12-02: "Websites in 2026" ad by navri__media (Instagram, Hebrew)
+- **What:** A web agency ad showing a flashy, dark, effect-heavy site ("Every signal. Insulated."). Its pitch: "if your site doesn't look like this yet, it's time".
+- **Comments:**
+  - "I'm just trying to order a burger, let me get to the menu" (95 likes)
+  - "נגישות has left the building" (32 likes)
+  - "Unlimited scroll... nice but not practical, I leave after 5 seconds and look for an alternative"
+  - "Slop" (18 likes)
+  - "How many tokens were burned in Claude on this"
+- **Lesson:** people punish show-off sites that hide the basics: menu, phone, prices, accessibility. It's the same 5-second rule Dave set for J8NIX the same evening. Effects must serve the content; never the reverse.
+- **Where it went:**
+  - **Studio rule (3SDS):** every page passes a 5-second test (what is it, what can I do, how do I act) and Curb's accessibility check before any motion is added.
+  - **Joe's site** already follows it: the first phone screen holds Book Joe, the landlords link and the phone number, with motion kept light.
+  - **Content idea for Dave's LinkedIn:** "the burger test". Your site has 5 seconds to show the menu, the phone and the price, with a free Curb check as the call to action.
+
 ## 2026-12-02: "358 applications, 231 days, 2 offers" (Reddit guide, shared via Instagram @forgoodcode)
 - **What:** A marketer with 4 years' experience sent 358 remote applications. 181 were rejected, 169 got no answer and 23 led to interview invites (about 6%). After 36 interviews in total, 2 offers came in.
 - **What worked:**
