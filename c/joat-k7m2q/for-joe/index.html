@@ -341,6 +341,14 @@ p,li,dd{font-size:20px;line-height:1.4}
 
 /* ---------- phone, portrait: the same slides, set as a readable page you scroll, swipe or tap through ---------- */
 body.rd .deck{place-items:start center}
+/* scroll cue for phones: a slide taller than the screen says so, and the cue goes once you reach its end (Dave, 2 Dec 2026) */
+#more{display:none}
+body.rd #more{position:fixed;left:0;right:0;bottom:58px;z-index:30;display:flex;justify-content:center;align-items:flex-end;height:64px;padding-bottom:8px;pointer-events:none;background:linear-gradient(to bottom,rgba(245,240,230,0),rgba(245,240,230,.96) 70%);opacity:0;transition:opacity .25s}
+body.rd #more.show{opacity:1}
+body.rd #more span{pointer-events:auto;font:700 14px/1 var(--sans);color:#17140F;background:#F3BD1C;border-radius:4px;padding:9px 14px;box-shadow:0 2px 0 #17140F}
+@media (prefers-reduced-motion:no-preference){body.rd #more.show span{animation:nudge 1.6s ease-in-out infinite}}
+@keyframes nudge{50%{transform:translateY(3px)}}
+
 body.rd .slide{width:430px;transform-origin:0 0;padding:26px 20px 26px;gap:16px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;left:0;top:0}
 body.rd .slide.joe::before{height:9px}
 body.rd h1{font-size:50px}
@@ -833,6 +841,7 @@ body.rd .nav button{padding:10px 22px;font-size:20px}
 </main>
 <div id="roller" aria-hidden="true"></div>
 <p class="hint" id="hint" aria-hidden="true">Swipe, or tap › for the next page</p>
+<div id="more" aria-hidden="true"><span>Scroll for more ↓</span></div>
 <nav class="nav" aria-label="Slides"><button type="button" id="prev" aria-label="Previous slide">‹</button><span id="pos" aria-live="polite"></span><button type="button" id="next" aria-label="Next slide">›</button></nav>
 <script>
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved. */
@@ -967,6 +976,17 @@ body.rd .nav button{padding:10px 22px;font-size:20px}
 
   fit();show(i);
 })();
+</script>
+
+<script>
+(function(){var m=document.getElementById('more');if(!m)return;
+function cur(){return document.querySelector('.slide.on')}
+function upd(){var c=cur();if(!c||!document.body.classList.contains('rd')){m.classList.remove('show');return}
+var left=c.scrollHeight-c.clientHeight-c.scrollTop;m.classList.toggle('show',left>40)}
+document.addEventListener('scroll',upd,true);window.addEventListener('resize',upd);
+new MutationObserver(function(){setTimeout(upd,60)}).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']});
+m.querySelector('span').addEventListener('click',function(){var c=cur();if(c)c.scrollBy({top:c.clientHeight*.8,behavior:'smooth'})});
+setTimeout(upd,400)})();
 </script>
 </body>
 </html>
