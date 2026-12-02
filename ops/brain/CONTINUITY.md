@@ -10,7 +10,7 @@ Dave, 1 Dec 2026 18:36, after Menny Shmaryahu's post (sole seller got flu, a ful
 | Replies from leads wait for Dave | A warm lead cools in 1–3 days | Template T11 "reply cover": a short holding reply within 4 working hours, in Dave's voice, plus the material that keeps the lead moving (portfolio, guide, free check). Dave writes the real answer when he's back. | Inbox watcher | NEEDS YOUR EYES: approve T11 once |
 | Only Dave delivers client work | Projects stop and deadlines slip | A named backup designer for overflow and sick days (paid per project, under NDA, Dave approves). | Dave | Open |
 | Products need Dave to sell them | Zero income on a sick week | Self-serve products (Listd check and report, Curb scan, Gumroad kit) take payment and deliver by themselves. | CPO | Payments need Dave's account |
-| Nobody notices when sending stops | Days go by silently | Health watchdog: on a weekday with approved items and zero sends in 24 h, push Dave once and switch email to the cloud path. | Health watchdog | To add |
+| Nobody notices when sending stops | Days go by silently | Health watchdog: on a weekday with approved items and zero sends in 24 h, push Dave once and switch email to the cloud path. | Health watchdog | Added 2 Dec (push once; cloud email path stays off until the studio Gmail is connected) |
 
 ## The rule
 - Nothing that brings money may depend on one person or one machine.
