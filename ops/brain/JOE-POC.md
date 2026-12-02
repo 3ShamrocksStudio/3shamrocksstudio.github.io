@@ -1,5 +1,46 @@
 # JOE-POC: handyman-world techniques (THE JOAT concept, 2 Dec 2026)
 
+## Palette v2 (2 Dec 2026)
+Tokens live at the end of c/joat-k7m2q/joe.css. Ratios are computed (WCAG 2.x relative luminance), not eyeballed.
+
+Core
+- Work yellow `--joat-y` #F3BD1C: buttons, marks. Ink on it 10.59:1.
+- Yellow shadow `--joat-y-d` #A87C0A: button shadow, rules. On paper 3.42:1 (graphics only).
+- Warm black `--ink` #17140F: text. On paper 16.59, on paper-2 15.04, on plaster 13.47.
+- `--ink-2` #2C2721: secondary text. On paper 13.36.
+- `--muted` #5F584E: small print. On paper 6.34, on plaster 5.15.
+- Primer white `--paper` #F7F3EA, `--paper-2` #EEE8DB. Plaster `--khaki` #E5DCC8, `--khaki-2` #D2C5A8.
+- Hero base `--char` #1B1814.
+
+Support
+- Painter's-tape blue `--tape` #2A6CAB: on paper 4.95, white on it 5.48. Tint #DCE7F3.
+- Carpenter's-pencil red `--pencil` #B5371F: on paper 5.37, white on it 5.95. Tint #F5DCD4.
+
+Trades (white icon/text on each)
+- Water #2D6A8F 5.88, damp #2B7369 5.59, repairs #AE4E2B 5.35, wood #8A5F2D 5.59, outdoor #52703A 5.62.
+
+Seasons and chagim: deep / mid (hero gradient), trio a / b / c (stripe over the season bar), bar + bar text.
+Paper text on the hero mid tone, and bar text on the bar:
+- Rain season: #1B2A36 / #2E4556, slate blue #4A6A82, wet concrete #7D8285, raincoat yellow #F3BD1C, bar #3E5C72 white. Paper 9.02, yellow 5.76, bar 7.05.
+- Early summer: #212B22 / #3D4E3C, sage #8DA287, fresh paint #F4F1E8, blossom #E3A3AE, bar #8DA287 ink. Paper 8.06, yellow 5.14, bar 6.69.
+- Summer: #3A2014 / #6A3620, sun amber #EFA53A, sky #8EC3DE, terracotta #B5532F, bar #A3472A white. Paper 8.77, yellow 5.60, bar 6.01.
+- Autumn: #2C2214 / #4F3D1F, rust #A3461E, ochre #C99231, olive #6E6B30, bar #9A4220 white. Paper 9.39, yellow 5.99, bar 6.62.
+- Hanukkah: #121722 / #1E2B40, menorah blue #3D6AA8, silver #C9CED6, candle gold #F3BD1C, bar #2F5A92 white. Paper 12.86, bar 7.00.
+- Rosh Hashana: #2E1418 / #55242A, pomegranate #9E2F3C, honey #E2A33A, apple #8DA44A, bar #9E2F3C white. Paper 11.34, bar 7.18.
+- Sukkot: #1F2A17 / #3B4D26, palm #56733A, schach straw #D6B56E, etrog #E8C93A, bar #4E6B33 white. Paper 8.33, bar 6.04.
+- Tu BiShvat: #1F2A1E / #3A4C36, almond blossom #F0C6CF, leaf #6E8F4E, bark #6B4E37, bar #4F6E38 white. Paper 8.37, bar 5.80.
+- Purim: #261A2C / #45304F, plum #7B3F78, confetti yellow #F3BD1C, teal #2B7369, bar #7B3F78 white. Paper 10.60, bar 7.44.
+- Pesach: #262414 / #4A4526, matzah #E3C98E, spring green #5E7D33, wine #7E2639, bar #5A772F white. Paper 8.74, bar 5.10.
+- Yom Ha'atzmaut: #12233A / #1F3D63, flag blue #1F4E8C, white #F7F3EA, sky #8EC3DE, bar #1F4E8C white. Paper 9.95, bar 8.31.
+- Lag BaOmer: #1A1512 / #3A2318, bonfire #D2662A, ember #F3BD1C, smoke #6F6A66, bar #A9471F white. Paper 13.23, bar 5.82.
+- Shavuot: #242816 / #46502A, wheat #E0BE6A, green #5E7D33, milk #F7F3EA, bar #5A772F white. Paper 7.77, yellow 4.96, bar 5.10.
+
+Hero copy over the photos, worst sampled pixel (390 and 1440, all 4 seasons and 9 chagim): h1 9.82 or better, lede 10.12 or better, promise 7.95 or better. That comes from the `.hero2::after` scrim in the season's deep colour.
+
+## Season change motion
+- A season or chag change crossfades in 500ms: `document.startViewTransition` covers the colours, photo and copy together. Where that is missing, the `--sea-*` tokens are registered with `@property` and glide. The trio stripe wipes across the bar once. Reduced motion: an instant switch.
+- Book Joe tap: the button seats 3px and a chalk line snaps under the label (450ms).
+
 Internal note. These are the techniques used on c/joat-k7m2q/ so 3Shamrocks can reuse the ones that work on its own site.
 © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
 
