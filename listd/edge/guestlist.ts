@@ -11,6 +11,7 @@ import { clean, clientIp, config, gemini, geminiKey, hit, newToken, noDash, resp
 import { nameMatches, norm, sigTokens } from "./match.ts";
 import { aiChecks, decodeEntities, METHOD_V, ordered, parseRobots, publicView, robotsAllows, score, setWeights, siteChecks, visibleText } from "./method.ts";
 import { checkTarget, safeGet, UA_TOKEN } from "./net.ts";
+import { cleanNames, garbled, parseNames } from "./names.ts";
 
 const PER_IP_DAY = 3;
 const GLOBAL_DAY = 200;
@@ -72,38 +73,14 @@ E) Text of the business's own homepage:
 ${block(site)}
 
 Return JSON:
-1. names_a, names_b, names_c: every business or professional name that answer A, B and C (respectively) recommends, in the order given, copied exactly as written. Do not add or fix names.
+1. names_a, names_b, names_c: the proper name of every specific business, clinic, firm or professional that answer A, B and C (respectively) recommends, in the order given, copied as written. Do not add or fix names.
+   Only real names. Never include tips, questions, selection criteria, headings, categories or descriptions (e.g. "האם יש להם התמחות דיגיטלית?", "זמינות ושירות", "משרדי בוטיק לעצמאים"). If an answer gives no names, return an empty list.
+   Hebrew abbreviations inside a name (ד"ר, רו"ח, עו"ד, בע"מ) must be written with the gershayim character ״ (U+05F4), e.g. ד״ר, never with a straight double quote, so the name stays whole.
 2. knows: in answer D, "yes" if it describes this specific business with concrete details, "partial" if only vague or generic statements or heavy hedging, "no" if it says it does not know it or talks about something else.
 3. knowledge_summary: one or two short, plain Hebrew sentences saying what answer D claims about the business. If it claims nothing, say that. No dashes.
 4. ai_facts: concrete facts answer D states about this business. Empty when not stated.
 5. site_facts: the same facts as stated in text E, copied from E. Empty when E is silent.
 6. differences: only where answer D states a fact about this business and text E clearly states a different fact for the same field (city/address, services/type of business, phone, name). ai_claim is a short exact quote from D, site_text a short exact quote from E. If D says it does not know the business, return an empty list. Never guess.`;
-}
-function parseNames(a: string): string[] {
-  // Fallback when the analysis call fails. Recommendations are the top-level list items:
-  // nested bullets, rules (---), section labels and half-cut lines are details, not names.
-  const lines = a.split("\n");
-  const numbered = lines.some((l) => /^ ?\d+[.)]\s/.test(l));
-  const pick = (strict: boolean) => {
-    const out: string[] = [];
-    for (const line of lines) {
-      if (/^\s*[-*_]{3,}\s*$/.test(line)) continue;
-      if (strict && /^(\s{2,}|\t)/.test(line)) continue;
-      const m = line.match(strict && numbered ? /^\s*\d+[.)]\s*(.+)$/ : /^\s*(?:\d+[.)]|[-*•])\s*(.+)$/);
-      if (!m) continue;
-      let n = m[1];
-      const bold = n.match(/\*\*([^*]{2,80})\*\*/);
-      n = bold ? bold[1] : n.split(/[:–—]| - /)[0];
-      n = n.replace(/[*_#`]/g, "").replace(/[\s:;,.–—-]+$/, "").trim();
-      if ((n.match(/\p{L}/gu) || []).length < 2) continue;
-      if ((n.match(/\(/g) || []).length !== (n.match(/\)/g) || []).length) continue;
-      if (n.length >= 2 && n.length <= 80) out.push(n);
-      if (out.length >= 15) break;
-    }
-    return out;
-  };
-  const strict = pick(true);
-  return strict.length ? strict : pick(false);
 }
 const loose = (s: string) => s.toLowerCase().replace(/[֑-ׇ]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 function quoted(q: string, src: string): boolean {
@@ -127,8 +104,6 @@ function strictMention(answer: string, business: string, extra: string[]): boole
   if (!sig.length) return false;
   return sig.filter((t) => words.has(t)).length >= Math.max(1, Math.ceil(sig.length * 0.6));
 }
-// Model glitches sometimes splice Arabic or Cyrillic letters into Hebrew names; such a name is not shown as written.
-const garbled = (n: string) => (/[\u05D0-\u05EA]/.test(n) && /[\u0400-\u04FF\u0600-\u06FF]/.test(n)) || /[\u05D0-\u05EA][A-Za-z]|[A-Za-z][\u05D0-\u05EA]/.test(n);
 const str = (v: any, n = 200) => (typeof v === "string" ? noDash(v.trim()).slice(0, n) : "");
 const strList = (v: any, n = 15) => (Array.isArray(v) ? v.map((x) => str(x, 80)).filter(Boolean).slice(0, n) : []);
 
@@ -172,7 +147,10 @@ async function runGuestList(business: string, city: string, field: string, site:
 
   const extra = [field, city];
   const phrasings = qs.map((q, i) => {
-    const raw = (an ? strList(an[["names_a", "names_b", "names_c"][i]]) : parseNames(answers[i])).filter((n) => !garbled(n));
+    // The analysis names go through the same filter as the fallback parser: advice lines, questions and names cut at a
+    // quote mark (ד"ר -> "ד") never reach the list. If nothing survives, the answer's own list items get the same filter.
+    const fromAn = an ? cleanNames(strList(an[["names_a", "names_b", "names_c"][i]], 25), answers[i]) : null;
+    const raw = (fromAn && fromAn.length ? fromAn : parseNames(answers[i])).filter((n) => !garbled(n));
     const names = raw.map((n) => ({ name: n, you: nameMatches(business, n, extra) }));
     const idx = names.findIndex((n) => n.you);
     return { q, answer: answers[i], names, position: idx >= 0 ? idx + 1 : null, mentioned: idx >= 0 || (!!answers[i] && strictMention(answers[i], business, extra)) };
