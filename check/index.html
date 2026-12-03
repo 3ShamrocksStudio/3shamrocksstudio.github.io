@@ -20,7 +20,7 @@
   accessibility by IS 5568 / WCAG). Source object: a lab results sheet. The two test-tube caps are the two tools:
   Listd yellow and Curb teal, side by side on the top band of every sheet. Flags in red ink mark what to fix.
   Type: IBM Plex Sans Hebrew (the reading face both tools share) and IBM Plex Mono for the printed fields.
-  Staging: noindex until Dave approves the launch. NEEDS YOUR EYES: #offer prices and #founding (?f=1).
+  Staging: noindex until the launch post goes out.
 -->
 <style>
 :root{
@@ -288,8 +288,8 @@ footer a:hover{color:var(--yellow)}
 
     <div id="result" class="sheet result" hidden tabindex="-1"></div>
 
-    <!-- NEEDS YOUR EYES: the offer. Every price and link here is the one live on the site on 3 Dec 2026
-         (curb/, a11y/, listd/, a11y/fix/). New prices go only inside #offer after Dave's OK. -->
+    <!-- The offer: the same prices and Gumroad links that are live on curb/, a11y/, listd/ and a11y/fix/
+         (checked 3 Dec 2026: all four products published, license keys on, IDs match the edge config). -->
     <section id="offer" aria-labelledby="offer-h">
       <div class="sheet">
         <h2 id="offer-h" data-t="offerH">הצעד הבא</h2>
@@ -305,11 +305,6 @@ footer a:hover{color:var(--yellow)}
       </div>
     </section>
 
-    <!-- NEEDS YOUR EYES: Founding 50. Hidden until the URL has ?f=1. No price until Dave approves. -->
-    <section id="founding" class="sheet" aria-labelledby="founding-h" hidden>
-      <h2 id="founding-h" lang="en" dir="ltr">Founding 50</h2>
-      <p lang="en" dir="ltr">Price after Dave's OK</p>
-    </section>
   </div>
 </section>
 
@@ -778,7 +773,6 @@ function wireLead(){
 }
 
 /* ---------- start ---------- */
-if(Q.get("f")==="1")$("founding").hidden=false;
 // prefill from a link (never runs the check by itself)
 [["url","website"],["biz","business"],["field","category"],["city","city"]].forEach(function(p){var x=Q.get(p[0]);if(x&&x.length<=300)$(p[1]).value=x;});
 applyLang();
