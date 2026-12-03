@@ -80,18 +80,30 @@ Return JSON:
 6. differences: only where answer D states a fact about this business and text E clearly states a different fact for the same field (city/address, services/type of business, phone, name). ai_claim is a short exact quote from D, site_text a short exact quote from E. If D says it does not know the business, return an empty list. Never guess.`;
 }
 function parseNames(a: string): string[] {
-  const out: string[] = [];
-  for (const line of a.split("\n")) {
-    const m = line.match(/^\s*(?:\d+[.)]|[-*•])\s*(.+)$/);
-    if (!m) continue;
-    let n = m[1];
-    const bold = n.match(/\*\*([^*]{2,80})\*\*/);
-    n = bold ? bold[1] : n.split(/[:–—]| - /)[0];
-    n = n.replace(/[*_#`]/g, "").trim();
-    if (n.length >= 2 && n.length <= 80) out.push(n);
-    if (out.length >= 15) break;
-  }
-  return out;
+  // Fallback when the analysis call fails. Recommendations are the top-level list items:
+  // nested bullets, rules (---), section labels and half-cut lines are details, not names.
+  const lines = a.split("\n");
+  const numbered = lines.some((l) => /^ ?\d+[.)]\s/.test(l));
+  const pick = (strict: boolean) => {
+    const out: string[] = [];
+    for (const line of lines) {
+      if (/^\s*[-*_]{3,}\s*$/.test(line)) continue;
+      if (strict && /^(\s{2,}|\t)/.test(line)) continue;
+      const m = line.match(strict && numbered ? /^\s*\d+[.)]\s*(.+)$/ : /^\s*(?:\d+[.)]|[-*•])\s*(.+)$/);
+      if (!m) continue;
+      let n = m[1];
+      const bold = n.match(/\*\*([^*]{2,80})\*\*/);
+      n = bold ? bold[1] : n.split(/[:–—]| - /)[0];
+      n = n.replace(/[*_#`]/g, "").replace(/[\s:;,.–—-]+$/, "").trim();
+      if ((n.match(/\p{L}/gu) || []).length < 2) continue;
+      if ((n.match(/\(/g) || []).length !== (n.match(/\)/g) || []).length) continue;
+      if (n.length >= 2 && n.length <= 80) out.push(n);
+      if (out.length >= 15) break;
+    }
+    return out;
+  };
+  const strict = pick(true);
+  return strict.length ? strict : pick(false);
 }
 const loose = (s: string) => s.toLowerCase().replace(/[֑-ׇ]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 function quoted(q: string, src: string): boolean {
