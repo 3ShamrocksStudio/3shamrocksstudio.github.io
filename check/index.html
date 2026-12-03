@@ -374,10 +374,12 @@ var S={he:{
   bothFail:"שתי הבדיקות לא הצליחו הפעם. ",
   hBiz:"העסק",hSite:"האתר",hAt:"נבדק",
   vL:{in:"ה-AI כבר ממליץ עליכם",edge:"ה-AI מזכיר אתכם, אבל עוד לא ממליץ עליכם",out:"ה-AI עוד לא ממליץ עליכם"},
-  vC:function(n,stmt,score){
+  vC:function(n,stmt,score,hard){
     if(score==null&&!n)return {ok:null,t:"את הנגישות לא הצלחתי לבדוק עד הסוף"};
-    if(n)return {ok:false,t:"באתר יש "+(n===1?"בעיית נגישות אחת שחושפת":n+" סוגי בעיות נגישות שחושפים")+" אתכם לתביעה"};
-    if(!stmt)return {ok:false,t:"באתר חסרה הצהרת נגישות"};
+    if(hard)return {ok:false,t:"באתר יש "+(hard===1?"בעיית נגישות חמורה אחת":hard+" סוגי בעיות נגישות חמורות")+". החוק בישראל מחייב אתר נגיש, ואתר לא נגיש עלול לחשוף עסק לתביעה"};
+    var soft=n?(n===1?"בעיית נגישות קטנה אחת":n+" סוגי בעיות נגישות קטנות")+" שכדאי לתקן":"";
+    if(!stmt)return {ok:false,t:"באתר חסרה הצהרת נגישות"+(soft?", ומצאתי עוד "+soft:"")};
+    if(n)return {ok:false,t:"מצאתי באתר "+soft};
     return {ok:true,t:"האתר עבר את בדיקות הנגישות האוטומטיות"};},
   vJoin:function(a,aok,b,bok){if(!a)return cap(b.t)+".";if(!b)return a+".";return a+", "+((aok===bok)||bok===null?"ו":"אבל ")+b.t+".";},
   vNone:"לא הצלחתי להשלים את הבדיקה.",
@@ -469,10 +471,12 @@ var S={he:{
   bothFail:"Neither check worked this time. ",
   hBiz:"Business",hSite:"Website",hAt:"Checked",
   vL:{in:"AI already recommends you",edge:"AI mentions you, but doesn't recommend you yet",out:"AI doesn't recommend you yet"},
-  vC:function(n,stmt,score){
+  vC:function(n,stmt,score,hard){
     if(score==null&&!n)return {ok:null,t:"I couldn't fully check your accessibility"};
-    if(n)return {ok:false,t:"your site has "+(n===1?"1 type of accessibility issue":n+" types of accessibility issues")+" that could get you sued"};
-    if(!stmt)return {ok:false,t:"your site has no accessibility statement"};
+    if(hard)return {ok:false,t:"your site has "+(hard===1?"1 serious accessibility issue":hard+" types of serious accessibility issues")+". Israeli law requires an accessible site, and an inaccessible one can expose a business to claims"};
+    var soft=n?(n===1?"1 small accessibility issue":n+" small accessibility issues")+" worth fixing":"";
+    if(!stmt)return {ok:false,t:"your site has no accessibility statement"+(soft?", and I found "+soft:"")};
+    if(n)return {ok:false,t:"I found "+soft};
     return {ok:true,t:"your site passed the automated accessibility checks"};},
   vJoin:function(a,aok,b,bok){if(!a)return cap(b.t)+".";if(!b)return a+".";return a+", "+((aok===bok)||bok===null?"and ":"but ")+b.t+".";},
   vNone:"I couldn't finish the check.",
@@ -623,7 +627,7 @@ function wcagN(C){var c=C.counts||{};return (c.critical||0)+(c.serious||0)+(c.mo
 function verdictText(L,C){
   var a=null,aok=null,b=null;
   if(L&&L.ok){a=T("vL")[L.verdict]||T("vL").out;aok=L.verdict==="in";}
-  if(C&&C.ok){b=T("vC")(wcagN(C),!!(C.statement&&C.statement.found),C.score);}
+  if(C&&C.ok){var cc=C.counts||{};b=T("vC")(wcagN(C),!!(C.statement&&C.statement.found),C.score,(cc.critical||0)+(cc.serious||0));}
   if(!a&&!b)return T("vNone");
   return T("vJoin")(a,aok,b,b?b.ok:null);
 }
