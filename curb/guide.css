@@ -1,0 +1,121 @@
+/* Curb guides. © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
+   Source object: the inspection report sheet (asphalt top rule, ruled cells, mono field labels, tick boxes, references column).
+   Tokens: Curb brand v4 (assets/brand-v3/curb/BRAND.md). */
+:root{
+  --asphalt:#1B2124; --petrol:#007A82; --petrol-deep:#005E66; --petrol-tint:#DDF3F0; --vest:#2DD4BF;
+  --yellow:#FFD60A; --yellow-deep:#E0AE00; --paper:#F6F5F1; --concrete:#E6E4DE; --line:#D6D3CB;
+  --ink:#1B2124; --ink-2:#3C4549; --muted:#5A6569; --on-dark:#B9C2C4; --crit-ink:#D0281C;
+  --sans:"Overpass",Arial,sans-serif; --mono:"Overpass Mono",ui-monospace,Menlo,monospace;
+  --gl:max(16px,env(safe-area-inset-left,0px)); --gr:max(16px,env(safe-area-inset-right,0px)); --max:1180px;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:var(--petrol-deep);text-underline-offset:2px}
+a:hover{color:var(--asphalt)}
+:focus-visible{outline:3px solid var(--petrol);outline-offset:3px}
+.cta :focus-visible,.ft :focus-visible{outline-color:var(--yellow)}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+h1,h2,h3{font-weight:900;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:6px;font:800 1rem/1 var(--sans);padding:15px 20px 13px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.y{background:var(--yellow);color:var(--asphalt);box-shadow:0 4px 0 var(--yellow-deep)}
+.btn.y:hover{background:#FFE14D;color:var(--asphalt)}
+.kerb{height:22px;background:var(--concrete);position:relative}
+.kerb::after{content:"";position:absolute;left:0;right:0;top:6px;height:10px;background-image:radial-gradient(circle,var(--yellow) 3.4px,transparent 3.8px);background-size:13px 10px}
+
+/* header */
+.hd{background:var(--paper);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:20px;height:66px}
+.hd .logo img{width:92px;height:auto}
+.hd .back{font-weight:700;font-size:.95rem;color:var(--ink-2);text-decoration:none}
+.hd .back:hover{text-decoration:underline;color:var(--petrol)}
+.hd .btn{margin-left:auto;padding:11px 16px 9px;font-size:.92rem}
+
+/* the sheet */
+main{padding-block:40px 72px}
+.sheet{background:#fff;border:1px solid var(--line);border-top:6px solid var(--asphalt);border-radius:2px;box-shadow:0 30px 60px -50px rgba(27,33,36,.6)}
+.sh-head{padding:28px 32px 24px;border-bottom:1px solid var(--line)}
+.sh-head h1{font-size:clamp(2rem,4.6vw,3.4rem);max-width:20em}
+.fields{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;margin-top:22px;border:1px solid var(--line);font-size:.88rem}
+.fields div{padding:8px 14px;border-right:1px solid var(--line)}
+.fields div:last-child{border-right:0}
+.fields dt{font:600 .74rem/1.2 var(--mono);color:var(--muted)}
+.fields dd{font-weight:800}
+.answer{padding:22px 32px;border-bottom:1px solid var(--line);border-left:6px solid var(--petrol);background:var(--petrol-tint);font-size:1.16rem;font-weight:700;line-height:1.5;text-wrap:pretty}
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px)}
+.text{padding:8px 32px 32px;border-right:1px solid var(--line);min-width:0}
+.text section{padding-top:28px}
+.text h2{font-size:clamp(1.45rem,2.6vw,1.9rem);margin-bottom:12px}
+.text p{color:var(--ink-2);max-width:40em;text-wrap:pretty}
+.text p+p{margin-top:12px}
+.text b{color:var(--ink)}
+/* tick boxes of an inspection sheet */
+.ticks{list-style:none;padding:0;margin-top:14px;border-top:2px solid var(--asphalt);max-width:44em}
+.ticks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--concrete);color:var(--ink-2)}
+.ticks li::before{content:"";width:20px;height:20px;margin-top:3px;border:2.5px solid var(--asphalt);border-radius:2px;background:#fff}
+.ticks b{display:block;color:var(--ink)}
+/* ruled data table */
+.data{width:100%;max-width:44em;border-collapse:collapse;margin-top:14px;font-size:.95rem}
+.data caption{text-align:left;font:600 .8rem/1.4 var(--mono);color:var(--muted);padding-bottom:8px;caption-side:top}
+.data th,.data td{text-align:left;padding:10px 12px 9px 0;border-bottom:1px solid var(--concrete);vertical-align:top}
+.data thead th{font:600 .78rem/1.3 var(--mono);color:var(--muted);border-bottom:2px solid var(--asphalt)}
+.data td.n{font:700 .95rem/1.3 var(--mono);text-align:right;white-space:nowrap;padding-right:0}
+.data thead th.n{text-align:right;padding-right:0}
+/* references column */
+.refs{padding:28px 24px;background:var(--paper);min-width:0}
+.refs h2{font-size:1.05rem;font-weight:800;letter-spacing:0}
+.refs ol{margin:12px 0 0;padding:0 0 0 1.3em;font-size:.86rem;line-height:1.45;color:var(--ink-2)}
+.refs li{padding:6px 0;overflow-wrap:anywhere}
+.refs li::marker{font:600 .8rem var(--mono);color:var(--muted)}
+.refs .also{margin-top:22px;padding-top:16px;border-top:1px dashed var(--line);font-size:.88rem}
+.refs .also ul{list-style:none;padding:0;margin-top:8px}
+.refs .also li{padding:5px 0}
+sup a{font:700 .7rem/1 var(--mono);text-decoration:none;padding:0 2px}
+/* questions */
+.faq{padding:28px 32px 32px;border-top:1px solid var(--line)}
+.faq h2{font-size:clamp(1.45rem,2.6vw,1.9rem)}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:16px}
+.qa div{padding:18px 0;border-top:1px solid var(--line)}
+.qa dt{font-weight:800;font-size:1.04rem;line-height:1.35}
+.qa dd{margin-top:6px;color:var(--ink-2);font-size:.95rem}
+.note{padding:16px 32px;border-top:1px dashed var(--line);font-size:.86rem;color:var(--muted)}
+/* scan band */
+.cta{background:var(--asphalt);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 32px;align-items:center;padding:28px 32px}
+.cta h2{font-size:1.7rem}
+.cta p{color:var(--on-dark);margin-top:8px;font-size:.96rem}
+.cta a{color:#fff}
+.scan{display:flex;gap:8px;background:#fff;border-radius:10px;padding:6px}
+.scan input{flex:1;min-width:0;border:0;outline:0;font:600 1.05rem/1 var(--sans);color:var(--ink);padding:13px 10px;background:transparent}
+.scan input::placeholder{color:#6F7A7E}
+.scan:focus-within{box-shadow:0 0 0 3px var(--yellow)}
+.scan .btn{border-radius:5px}
+/* footer */
+.ft{background:var(--asphalt);color:var(--on-dark);padding-block:32px;font-size:.9rem}
+.ft .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+.ft .logo img{width:88px;height:auto}
+.ft p{max-width:52em}
+.ft a{color:#fff}
+
+@media (max-width:900px){
+  .body{grid-template-columns:minmax(0,1fr)}
+  .text{border-right:0}
+  .refs{border-top:1px solid var(--line)}
+  .cta{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .hd .back{display:none}
+  .sh-head,.text,.faq,.note,.cta{padding-left:18px;padding-right:18px}
+  .answer{padding:18px 18px 18px 14px;font-size:1.06rem}
+  .refs{padding:24px 18px}
+  .fields{grid-template-columns:minmax(0,1fr)}
+  .fields div{border-right:0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+  .fields div:last-child{border-bottom:0}
+  .fields dd{text-align:right}
+  .qa{grid-template-columns:minmax(0,1fr)}
+  .scan{flex-direction:column}
+}
+@media print{.hd,.cta,.ft,.kerb{display:none}main{padding:0}.sheet{box-shadow:none}}
