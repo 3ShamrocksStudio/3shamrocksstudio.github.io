@@ -1,5 +1,5 @@
 # 3Shamrocks Studio · Hanukkah 2026 · carousel (Hebrew)
-Status: verifier PASS (29 Nov, pass 2). LinkedIn SCHEDULED Sun 6 Dec 2026 08:30 IL on Dave's profile (proof: _proof/linkedin-scheduled-2026-12-06-0830.jpg). IG not scheduled (Meta signed out).
+Status: v2 (4 Dec 2026, Dave: "The purple candle lights replace with green"): candle flames and glow in shamrock green #8be36a / deep #18895b (3SDS-LIVE, 1 Dec; violet retired), headline accent, chip rule and CTA glow moved off retired violet to #8be36a, slide 4 "אותו ירוק", slide 5 stat quoted word for word, © line on every slide. v1 verifier PASS (29 Nov, pass 2). LinkedIn SCHEDULED Sun 6 Dec 2026 08:30 IL on Dave's profile with the v2 green PDF (4 Dec: old violet scheduled post deleted, same text and title re-scheduled; proof: _proof/linkedin-scheduled-2026-12-06-0830-v2-green.jpg). IG not scheduled (Meta signed out).
 Facts: https://3shamrocks.com/sprint/ (read live 29 Nov 2026 17:50 IL). Dates: https://www.hebcal.com/holidays/hanukkah-2026
 Files: ig/slide-01.png … slide-09.png (1080x1350) · linkedin/hanukkah-brand-sprint-he.pdf (same 9 pages)
 
@@ -33,11 +33,11 @@ https://3shamrocks.com/sprint
 #חנוכה #מיתוג #עיצובמותג #סטארטאפ #ספרינטמותג
 
 ## Alt text (one per slide)
-1. חנוכייה בקו דק על רקע שחור, רק השמש דולק בלהבה סגולה. כותרת: השמן הספיק לשמונה ימים. לספרינט מותג אני צריך שבעה.
+1. חנוכייה בקו דק על רקע שחור, רק השמש דולק בלהבה ירוקה. כותרת: השמן הספיק לשמונה ימים. לספרינט מותג אני צריך שבעה.
 2. נר ראשון דולק. אודיט מותג: איפה המותג מחזיק, ואיפה הוא נשבר.
 3. שני נרות דולקים. זהות מחודדת: לוגו שעובד גם כשהוא קטן כמו להבה של נר.
-4. שלושה נרות. מערכת טוקנים: אותו סגול בכל מקום.
-5. ארבעה נרות. ספר חוקים ל-AI, עם נתון: 25% ממנהלי השיווק מודים שהם מפרסמים לעיתים קרובות או תמיד תוכן AI שאינו מלא במותג כשהדדליין לוחץ (Optimizely/Savanta, 2026).
+4. שלושה נרות. מערכת טוקנים: אותו ירוק בכל מקום.
+5. ארבעה נרות. ספר חוקים ל-AI, עם נתון: 25% ממנהלי השיווק מודים שהם מפרסמים לעיתים קרובות או תמיד תוכן AI שהם יודעים שאינו מלא במותג כשהדדליין לוחץ (Optimizely/Savanta, 2026).
 6. חמישה נרות. 20 נכסי השקה: רשתות, מצגת ומודעות.
 7. שישה נרות. שבעה ימי עבודה, היקף קבוע, בלי חיוב לפי שעה.
 8. שבעה נרות. 20 שנה אני בונה מותגים ומעצב מוצרים; כל תוצר עובר אצלי לאישור.
