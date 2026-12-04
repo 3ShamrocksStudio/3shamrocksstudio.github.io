@@ -619,7 +619,7 @@ section.blk{padding-block:84px}
     fetch(MAIL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,consent:true,domain:mailD.domain,score:mailD.score,counts:mailD.counts,ids:mailD.ids,lang:'en'})}).then(function(r){return r.json()}).then(function(j){
       btn.disabled=false;btn.textContent='Email me the report';
       if(!j.ok){bad(MERR[j.error]||MERR.generic);if(j.error==='bad_email'){inp.setAttribute('aria-invalid','true');inp.focus();}return;}
-      $('mailform').hidden=true;msg.className='mail-msg ok';msg.textContent="Thanks. I'll email your report within one working day.";msg.focus();
+      $('mailform').hidden=true;msg.className='mail-msg ok';msg.textContent="Thanks. I'll email your report soon.";msg.focus();
     }).catch(function(){btn.disabled=false;btn.textContent='Email me the report';bad(ERR.network);});
   });
 

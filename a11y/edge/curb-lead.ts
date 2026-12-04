@@ -32,7 +32,7 @@ async function rest(path: string, init: RequestInit = {}) {
     ...init,
     headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, "content-type": "application/json", ...(init.headers || {}) },
   });
-  if (!r.ok) throw new Error(`db ${r.status} ${(await r.text()).slice(0, 300)}`);
+  if (!r.ok) { await r.body?.cancel(); throw new Error(`db ${r.status}`); }
   const t = await r.text();
   return t ? JSON.parse(t) : null;
 }
