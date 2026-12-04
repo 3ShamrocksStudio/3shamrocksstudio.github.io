@@ -33,13 +33,13 @@ Order = money x chance, divided by days to cash.
 - Money link: free check, 3shamrocks.com/curb/.
 
 **4. 3S Check: "Before 2027, does AI recommend your business?"** (`hol-261205-3s-check`)
-- Why now: Israeli owners close the year on 31 Dec and plan January.
+- Why now: year-end is when owners look back and plan January.
 - Make by Tue 15 Dec. Year-end band on the Check page from Tue 15 Dec. Publish Sun 20 Dec 08:30 (Dave's LinkedIn), 20:30 (IG).
 - Assets: Hebrew carousel in the lab-sheet look with one real, anonymised result. A short Hebrew WhatsApp text for Dave to paste in business-owner groups.
 - Money link: free business check, 3shamrocks.com/check/.
 
 **5. Curb: "Start 2027 accessible"** (`hol-261225-curb`)
-- Why now: Christmas and New Year close the year for EU, US and UK stores. January is review time.
+- Why now: after the holiday trading peak, January is a natural time for stores to review and fix their sites.
 - Make by Fri 11 Dec. Winter kerb theme live Fri 18 Dec to Mon 4 Jan (snow on the kerb dots).
 - Publish Mon 28 Dec 16:00 Israel time, English, Dave's LinkedIn.
 - Money link: free check.
