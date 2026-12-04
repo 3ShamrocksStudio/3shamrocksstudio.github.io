@@ -3,7 +3,7 @@
 // validates email + explicit consent, checks that a free scan of that host with that score really ran in the last 6 hours
 // (a11y_scans), rate-limits per hashed IP and globally (a11y_hit), and uses the service role only inside.
 // Stores the lead in public.curb_leads (RLS on, no policies: service role only). No email provider is set up, so nothing is
-// sent from here: it queues a pending j8_approvals draft for Dave to review, and a j8_runs line so J8NIX alerts him.
+// sent from here: it queues the requested report in j8_approvals for the Mac sender (which keeps the no-Shabbat rule), and a j8_runs line.
 // deno-lint-ignore-file no-explicit-any
 import { CHECK_BY_ID } from "https://raw.githubusercontent.com/3ShamrocksStudio/3shamrocksstudio.github.io/672bcd003de8898629833665f24fa1584bb4e809/a11y/engine/engine.ts";
 
@@ -136,7 +136,7 @@ Deno.serve(async (req) => {
     }))?.[0];
     const stamp = now.slice(0, 10).replace(/-/g, "");
 
-    // draft for Dave's review (pending: only Dave can approve; the existing sender sends approved items)
+    // the visitor asked for this report: queue it for the existing sender (Dave, 4 Dec 12:02: no J8NIX approvals; 25 Nov grant)
     let approvalId: string | null = "curb-lead-" + stamp + "-" + hex(3);
     try {
       await rest("j8_approvals", {
@@ -146,7 +146,8 @@ Deno.serve(async (req) => {
           org_id: ORG,
           id: approvalId,
           kind: "email",
-          status: "pending",
+          status: "queued",
+          hold_until: new Date(Date.now() + 30 * 60_000).toISOString(),
           product: "p-a11y",
           label: "Curb lead: send report",
           channel: `Email from dave@3shamrocks.com to ${email.toLowerCase()}`,
@@ -154,8 +155,8 @@ Deno.serve(async (req) => {
           body: emailBody(domain, score, counts, titles),
           created: now,
           source: "curb",
-          per_item: true,
-          extra: { lead_id: lead.id, domain, score, consent_at: now, source: "curb", email: email.toLowerCase(), lang, by: "curb-lead function" },
+          per_item: false,
+          extra: { authorised: "Dave full-control grant 25 Nov (Curb lead: the visitor asked for this report on 3shamrocks.com/curb, with consent)", lead_id: lead.id, domain, score, consent_at: now, source: "curb", email: email.toLowerCase(), lang, by: "curb-lead function" },
         }),
       });
       const lint: any[] = (await rest(`j8_draft_lint?id=eq.${approvalId}&select=hard,flags`)) || [];
