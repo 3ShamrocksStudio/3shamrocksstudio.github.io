@@ -1,0 +1,7 @@
+# Video renders and sources stay local (large binaries, AI takes, third-party samples)
+*.mp4
+*.wav
+src/
+_qa/
+homepage-loop/
+caption-linkedin.txt
