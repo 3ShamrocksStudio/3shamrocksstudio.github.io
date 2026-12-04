@@ -5,6 +5,7 @@ Files: ig/slide-01.png … slide-09.png (1080x1350) · linkedin/hanukkah-brand-s
 
 ## Schedule
 - Dave's LinkedIn (document post, the PDF): Sun 6 Dec 2026, 08:30 IL. Document title: חנוכה · ספרינט מותג
+  SCHEDULED with the v3 PDF (4 Dec 2026 ~17:40 IL): old v2 scheduled post deleted, same text and title re-scheduled; one post at that time. Proof: _proof/linkedin-scheduled-2026-12-06-0830-v3-window.jpg
 - IG @3shamrocks.studio (carousel, 9 PNGs): Sun 6 Dec 2026, 20:30 IL. Blocked: Meta Business Suite signed out (task t-meta-login-1129).
 
 ## LinkedIn post text (Dave's voice, voice guide §11)

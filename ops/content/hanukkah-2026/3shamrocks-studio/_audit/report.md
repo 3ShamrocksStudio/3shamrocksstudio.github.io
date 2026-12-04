@@ -1,10 +1,9 @@
 # ig_audit report
 
-Result (machine half): **FAIL**
+Result (machine half): **PASS**
 OCR: eng+heb
 
 ## Fails
-- carousel 06: text "יה." outside the safe zone at x777 y788
 
 ## Warnings
 

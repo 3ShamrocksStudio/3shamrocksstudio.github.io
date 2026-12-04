@@ -24,7 +24,7 @@
     CANDLES.push({
       k, sh, x: (k - 4) * G, cupTop: sh ? 16.2 : 12.2,
       h: (sh ? 10.2 : 9.0) + R() * 1.5,
-      tilt: (R() - .5) * 0.085, tiltZ: (R() - .5) * 0.06,
+      tilt: (R() - .5) * 0.13, tiltZ: (R() - .5) * 0.07,
       col: hex(WAX[k]),
       drips: Array.from({ length: nd }, () => ({ u: (R() - .5) * 1.5, len: .7 + R() * 2.6, w: .17 + R() * .13 })),
       lean: (R() - .5) * 0.28 - 0.05, flick: .9 + R() * .2, wid: .92 + R() * .16,
@@ -66,7 +66,7 @@
   }
 
   function litSet(n) { return new Set([4, ...ORDER.slice(0, n)]); }
-  function lightAt(x, lit) { let L = .26; lit.forEach(k => { L += .5 * Math.exp(-Math.abs(x - (k - 4) * G) / 6); }); return Math.min(1.08, L); }
+  function lightAt(x, lit) { let L = .34; lit.forEach(k => { L += .5 * Math.exp(-Math.abs(x - (k - 4) * G) / 6); }); return Math.min(1.08, L); }
 
   // ---- outside: street at night across the road ----
   function drawOutside(ctx, C, night, S) {
@@ -407,6 +407,12 @@
     ctx.save(); ctx.globalCompositeOperation = 'screen';
     [[4, .6], [18, .42], [60, .26], [150, .12]].forEach(([b, a]) => { ctx.globalAlpha = a * (cfg.bloom || 1); ctx.filter = `blur(${b}px)`; ctx.drawImage(light, 0, 0); });
     ctx.restore();
+    // warm room light: amber spill around the lamp so the night reads warm, not olive
+    { const c = C.pr([0, 6, 0]), rr = Math.max(500, 26 * C.f / Math.max(10, c[2]));
+      ctx.save(); ctx.globalCompositeOperation = 'screen';
+      const wg = ctx.createRadialGradient(c[0], c[1], 0, c[0], c[1], rr);
+      wg.addColorStop(0, `rgba(255,170,84,${.10 + .012 * cfg.night})`); wg.addColorStop(.5, 'rgba(200,120,50,.04)'); wg.addColorStop(1, 'rgba(200,120,50,0)');
+      ctx.fillStyle = wg; ctx.fillRect(0, 0, W, H); ctx.restore(); }
     // vignette
     const vg = ctx.createRadialGradient(W * (cfg.vx ?? .5), H * (cfg.vy ?? .38), H * .2, W * .5, H * .5, H * .85);
     vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.62)');
