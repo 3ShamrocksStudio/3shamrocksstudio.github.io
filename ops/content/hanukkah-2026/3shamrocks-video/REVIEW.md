@@ -1,4 +1,5 @@
 # 3Shamrocks Studio · Hanukkah 2026 video · REVIEW
+SUPERSEDED: Dave rejected this 34.6 s version on 4 Dec (20:45). The replacement is `v2-vector-to-fire/REVIEW.md`.
 NEEDS YOUR EYES. Nothing is posted or scheduled. Dave approves every reel before it goes out.
 © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
 
