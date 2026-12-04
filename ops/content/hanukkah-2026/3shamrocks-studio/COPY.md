@@ -1,5 +1,5 @@
 # 3Shamrocks Studio · Hanukkah 2026 · carousel (Hebrew)
-Status: v2 (4 Dec 2026, Dave: "The purple candle lights replace with green"): candle flames and glow in shamrock green #8be36a / deep #18895b (3SDS-LIVE, 1 Dec; violet retired), headline accent, chip rule and CTA glow moved off retired violet to #8be36a, slide 4 "אותו ירוק", slide 5 stat quoted word for word, © line on every slide. v1 verifier PASS (29 Nov, pass 2). LinkedIn SCHEDULED Sun 6 Dec 2026 08:30 IL on Dave's profile with the v2 green PDF (4 Dec: old violet scheduled post deleted, same text and title re-scheduled; proof: _proof/linkedin-scheduled-2026-12-06-0830-v2-green.jpg). IG not scheduled (Meta signed out).
+Status: v3 (4 Dec 2026 17:01, Dave: "Can the carousel look better? More festive and less mechanical?"): one night scene, a crafted brass hanukkiah on a stone windowsill with the street and neighbours' candles behind the glass, rendered in code (src/scene.js, canvas; no stock, no AI imagery). Green flames with a teal base and near-white core (#8be36a / #c6f0b3 / #2fb7c9), warm gold brass, wax drips, uneven candle heights, glass reflection, bloom and film grain. Each slide is a different camera (close-up flame, low angle, along the row, across the room, full lamp on night 8). Top label rows with middle dots and page counters removed; the deliverable name sits as a print slug next to the 3SDS press bar in the footer; candles lit = the night. Type moved to the 3SDS Adobe kit (Omnes Hebrew / Forma DJR Hebrew Text). Copy unchanged. v2 (4 Dec): violet to shamrock green. v1 verifier PASS (29 Nov). LinkedIn: see Schedule. IG not scheduled (Meta signed out).
 Facts: https://3shamrocks.com/sprint/ (read live 29 Nov 2026 17:50 IL). Dates: https://www.hebcal.com/holidays/hanukkah-2026
 Files: ig/slide-01.png … slide-09.png (1080x1350) · linkedin/hanukkah-brand-sprint-he.pdf (same 9 pages)
 
@@ -33,15 +33,15 @@ https://3shamrocks.com/sprint
 #חנוכה #מיתוג #עיצובמותג #סטארטאפ #ספרינטמותג
 
 ## Alt text (one per slide)
-1. חנוכייה בקו דק על רקע שחור, רק השמש דולק בלהבה ירוקה. כותרת: השמן הספיק לשמונה ימים. לספרינט מותג אני צריך שבעה.
-2. נר ראשון דולק. אודיט מותג: איפה המותג מחזיק, ואיפה הוא נשבר.
-3. שני נרות דולקים. זהות מחודדת: לוגו שעובד גם כשהוא קטן כמו להבה של נר.
-4. שלושה נרות. מערכת טוקנים: אותו ירוק בכל מקום.
-5. ארבעה נרות. ספר חוקים ל-AI, עם נתון: 25% ממנהלי השיווק מודים שהם מפרסמים לעיתים קרובות או תמיד תוכן AI שהם יודעים שאינו מלא במותג כשהדדליין לוחץ (Optimizely/Savanta, 2026).
-6. חמישה נרות. 20 נכסי השקה: רשתות, מצגת ומודעות.
-7. שישה נרות. שבעה ימי עבודה, היקף קבוע, בלי חיוב לפי שעה.
-8. שבעה נרות. 20 שנה אני בונה מותגים ומעצב מוצרים; כל תוצר עובר אצלי לאישור.
-9. כל שמונת הנרות דולקים. שמונה נרות, שבעה ימים, מותג אחד חד. כתובת: 3shamrocks.com/sprint. חג אורים שמח.
+1. Night scene: a brass hanukkiah on a windowsill, only the shamash burning with a green flame, the street's lit windows blurred behind the glass. Headline: השמן הספיק לשמונה ימים. לספרינט מותג אני צריך שבעה.
+2. Close-up of the first candle's green flame, the shamash out of focus behind it. אודיט מותג: איפה המותג מחזיק, ואיפה הוא נשבר.
+3. Low angle on two burning candles with wax drips, their reflection in the window glass. זהות מחודדת: לוגו שעובד גם כשהוא קטן כמו להבה של נר.
+4. Looking along the row of cups: three candles and the shamash lit, the near ones soft. מערכת טוקנים: אותו ירוק בכל מקום.
+5. The lamp from the side with four candles and the shamash lit, reflected in the glass. ספר חוקים ל-AI, with a quote: 25% ממנהלי השיווק מודים שהם מפרסמים לעיתים קרובות או תמיד תוכן AI שהם יודעים שאינו מלא במותג כשהדדליין לוחץ (Optimizely/Savanta, 2026).
+6. From the sill looking up at five lit candles and the shamash over the brass bar. 20 נכסי השקה: רשתות, מצגת ומודעות.
+7. The whole window seen from across a dark room, six candles and the shamash burning on the sill. שבעה ימי עבודה, היקף קבוע, בלי חיוב לפי שעה.
+8. The shamash sharp in focus, seven lit candles glowing out of focus around it. 20 שנה אני בונה מותגים ומעצב מוצרים; כל תוצר עובר אצלי לאישור.
+9. The full hanukkiah, all eight candles and the shamash burning in the window. שמונה נרות, שבעה ימים, מותג אחד חד. Button: 3shamrocks.com/sprint. חג שמח, דייב.
 
 ## Fact map
 | Claim | Source (live) |

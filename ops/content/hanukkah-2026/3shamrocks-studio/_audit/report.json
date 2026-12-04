@@ -7,7 +7,9 @@
    "slides": 9
   }
  ],
- "fails": [],
+ "fails": [
+  "carousel 06: text \"יה.\" outside the safe zone at x777 y788"
+ ],
  "warns": [],
- "result": "PASS"
+ "result": "FAIL"
 }

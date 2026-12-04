@@ -1,197 +1,185 @@
-# Builds the 3Shamrocks Studio Hanukkah 2026 carousel (Hebrew, 9 slides, 1080x1350).
-# Tokens: ops/brain/brandos/3SDS-LIVE.md (1 Dec 2026: violet retired, shamrock green #8be36a) · IG bible: ops/content/ig-identity/3shamrocks.studio/BIBLE.md
-# Candle light green family: #8be36a (--green), #c6f0b3 (--act-3), #18895b (deep green from assets/studio/3shamrocks.png)
+# Builds the 3Shamrocks Studio Hanukkah 2026 carousel (Hebrew, 9 slides, 1080x1350) — v3 "candles in the window".
+# Tokens: ops/brain/brandos/3SDS-LIVE.md (green #8be36a / act-3 #c6f0b3 / teal / grape, press bar, Adobe kit clg6guu:
+#   omnes-hebrew display, forma-djr-hebrew-text body) · IG bible: ops/content/ig-identity/3shamrocks.studio/BIBLE.md
+# Holiday look (Dave 4 Dec 2026: "more festive and less mechanical"): one night scene, a crafted brass hanukkiah on a
+# windowsill, rendered procedurally in src/scene.js (canvas 2D; no stock, no AI imagery). Each slide is a different camera.
 # © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
 # Facts: https://3shamrocks.com/sprint/ (read live 29 Nov 2026)
-import html, pathlib, sys
+import html, json, pathlib, threading, functools, http.server, socketserver
+import numpy as np
 import img2pdf
+from PIL import Image
 from playwright.sync_api import sync_playwright
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent
+NB = ' '
 
+# (night = candles lit besides the shamash, headline lines, body, chip, footer slug, camera, text layout)
 SLIDES = [
-    # (lit candles, eyebrow, headline lines [(text, accent?)], body, chip, kind)
-    (0, "חנוכה · ספרינט מותג",
-     [("השמן הספיק לשמונה ימים.", False), ("לספרינט מותג אני צריך שבעה.", True)],
-     "ספרינט מותג מוכן ל-AI: שבעה ימי עבודה, היקף קבוע. בכל שקופית נדלק עוד נר, ועוד דבר שאתם מקבלים.",
-     None, "hero"),
-    (1, "נר 1 · אודיט מותג",
-     [("איפה המותג מחזיק,", False), ("ואיפה הוא נשבר.", True)],
-     "אני עובר על הכל ומחזיר לכם סדר עדיפויות ברור. מה מתקנים קודם, ומה יכול לחכות.",
-     None, "std"),
-    (2, "נר 2 · זהות מחודדת",
-     [("לוגו שעובד גם כשהוא", False), ("קטן כמו להבה של נר.", True)],
-     "פרופורציות, צירופי לוגו, גדלים קטנים. קבצים סופיים, מוכנים לעבודה.",
-     None, "std"),
-    (3, "נר 3 · מערכת טוקנים",
-     [("אותו ירוק בכל מקום.", False), ("לא \"בערך ירוק\".", True)],
-     "הצבע והטיפוגרפיה הופכים לטוקנים, למשתני Figma ולקוד. מערכת אחת, בלי ניחושים.",
-     None, "std"),
-    (4, "נר 4 · ספר חוקים ל-AI",
-     [("ה-AI כותב הרבה.", False), ("אני מלמד אותו את המותג.", True)],
-     "סקילים ל-Claude ול-Figma וערכת פרומפטים, כדי שתוכן שנוצר ב-AI יישאר במותג.",
-     "25% ממנהלי השיווק מודים שהם מפרסמים לעיתים קרובות או תמיד תוכן AI שהם יודעים שאינו מלא במותג כשהדדליין לוחץ. (Optimizely/Savanta, 2026)",
-     "std"),
-    (5, "נר 5 · 20 נכסי השקה",
-     [("רשתות, מצגת ומודעות.", False), ("20 נכסים, מוכנים להשקה.", True)],
-     "כולם בנויים על המערכת החדשה, כך שהמותג נראה אותו דבר מהפוסט הראשון.",
-     None, "std"),
-    (6, "נר 6 · היקף קבוע",
-     [("שבעה ימי עבודה.", False), ("בלי חיוב לפי שעה.", True)],
-     "היקף קבוע, תאריכים בכתב. ככה יודעים מראש מה מקבלים ומתי.",
-     None, "std"),
-    (7, "נר 7 · מי מדליק",
-     [("20 שנה אני בונה מותגים", False), ("ומעצב מוצרים.", True)],
-     "כל תוצר בספרינט עובר אצלי לאישור אישי. מהאודיט ועד הנכס האחרון.",
-     None, "std"),
-    (8, "נר 8 · חג אורים שמח",
-     [("שמונה נרות. שבעה ימים.", False), ("מותג אחד, חד.", True)],
-     "משיקים משהו אחרי החג? ספרו לי מה, ואחזור אליכם תוך יום עבודה.",
-     "3shamrocks.com/sprint",
-     "end"),
+    dict(night=0, h=["השמן הספיק לשמונה ימים.", "לספרינט מותג אני צריך שבעה."],
+         body="ספרינט מותג מוכן ל-AI: שבעה ימי עבודה, היקף קבוע. בכל שקופית נדלק עוד נר, ועוד דבר שאתם" + NB + "מקבלים.",
+         slug="החליקו ←",
+         cam=dict(tx=0, ty=16, dist=62, yaw=.18, pitch=.14, f=1500, cx=540, cy=440, dof=4), reflect=.4, bloom=1.5,
+         lay='bottom hero'),
+    dict(night=1, h=["איפה המותג מחזיק,", "ואיפה הוא נשבר."],
+         body="אני עובר על הכל ומחזיר לכם סדר עדיפויות ברור. מה מתקנים קודם, ומה יכול" + NB + "לחכות.",
+         slug="אודיט מותג",
+         cam=dict(tx=17.6, ty=22.4, dist=17, yaw=.6, pitch=.1, f=1400, cx=300, cy=330, dof=3, focus=[17.6, 18, 0]), reflect=.4,
+         lay='bottom col-r'),
+    dict(night=2, h=["לוגו שעובד גם כשהוא", "קטן כמו להבה של נר."],
+         body="פרופורציות, צירופי לוגו, גדלים קטנים. קבצים סופיים, מוכנים" + NB + "לעבודה.",
+         slug="זהות מחודדת",
+         cam=dict(tx=13, ty=21, dist=32, yaw=-.42, pitch=-.05, f=1400, cx=600, cy=420, dof=3, focus=[13.2, 18, 0]), reflect=.5,
+         lay='bottom'),
+    dict(night=3, h=["אותו ירוק בכל מקום.", "לא \"בערך ירוק\"."],
+         body="הצבע והטיפוגרפיה הופכים לטוקנים, למשתני Figma ולקוד. מערכת אחת, בלי" + NB + "ניחושים.",
+         slug="מערכת טוקנים",
+         cam=dict(tx=6, ty=17, dist=36, yaw=1.05, pitch=.3, f=1300, cx=520, cy=860, dof=3, focus=[8.8, 18, 0]), reflect=.35,
+         lay='top'),
+    dict(night=4, h=["ה-AI כותב הרבה.", "אני מלמד אותו את המותג."],
+         body="סקילים ל-Claude ול-Figma וערכת פרומפטים, כדי שתוכן שנוצר ב-AI יישאר" + NB + "במותג.",
+         chip="25% ממנהלי השיווק מודים שהם מפרסמים לעיתים קרובות או תמיד תוכן AI שהם יודעים שאינו מלא במותג כשהדדליין לוחץ. (Optimizely/Savanta, 2026)",
+         slug="ספר חוקים ל-AI",
+         cam=dict(tx=5, ty=18, dist=62, yaw=-.32, pitch=.05, f=1400, cx=480, cy=330, dof=5), reflect=.5,
+         lay='bottom'),
+    dict(night=5, h=["רשתות, מצגת ומודעות.", "20 נכסים, מוכנים להשקה."],
+         body="כולם בנויים על המערכת החדשה, כך שהמותג נראה אותו דבר מהפוסט" + NB + "הראשון.",
+         slug="20 נכסי השקה",
+         cam=dict(tx=6, ty=13, dist=30, yaw=.32, pitch=-.2, f=1150, cx=600, cy=930, dof=3, focus=[4.4, 16, 0], sillNear=-12), reflect=.4,
+         lay='top col-r'),
+    dict(night=6, h=["שבעה ימי עבודה.", "בלי חיוב לפי שעה."],
+         body="היקף קבוע, תאריכים בכתב. ככה יודעים מראש מה מקבלים" + NB + "ומתי.",
+         slug="היקף קבוע",
+         cam=dict(tx=0, ty=16, dist=150, yaw=.2, pitch=.1, f=1500, cx=660, cy=880, dof=3), reflect=.35,
+         lay='top'),
+    dict(night=7, h=["20 שנה אני בונה מותגים", "ומעצב מוצרים."],
+         body="כל תוצר בספרינט עובר אצלי לאישור אישי. מהאודיט ועד הנכס" + NB + "האחרון.",
+         slug="מי מדליק",
+         cam=dict(tx=0, ty=23, dist=26, yaw=-.95, pitch=.12, f=1300, cx=640, cy=400, dof=2.2, focus=[0, 21, 0]), reflect=.35, bloom=.7,
+         lay='bottom'),
+    dict(night=8, h=["שמונה נרות. שבעה ימים.", "מותג אחד, חד."],
+         body="משיקים משהו אחרי החג? ספרו לי מה, ואחזור אליכם תוך יום" + NB + "עבודה.",
+         cta="3shamrocks.com/sprint",
+         slug="חג שמח, דייב",
+         cam=dict(tx=0, ty=15.5, dist=64, yaw=.24, pitch=.17, f=1450, cx=540, cy=350, dof=4), reflect=.45, bloom=1.25,
+         lay='bottom'),
 ]
 N = len(SLIDES)
 
-def hanukkiah(lit, big):
-    # 8 candles + raised central shamash. Candle 1 is the rightmost (placed right to left).
-    W, H = (840, 380) if big else (600, 210)
-    s = W / 840.0
-    base_y = 330 * s if big else 190
-    sw = 3 if big else 2.4
-    parts = []
-    cand_w = 22 * s
-    gap = 84 * s
-    cx0 = W / 2
-    xs = []
-    for i in range(8):
-        # i=0 rightmost .. i=7 leftmost, shamash gap in the middle
-        k = i if i < 4 else i + 1
-        x = cx0 + (4 - k) * gap
-        xs.append(x)
-    cand_h = (150 if big else 92) * s if big else 64
-    sh_h = cand_h + (70 * s if big else 34)
-    stroke = '#f6f4ff'
-    line = 'rgba(255,255,255,.34)'
-    # stand
-    parts.append(f'<line x1="{xs[7]-cand_w}" y1="{base_y}" x2="{xs[0]+cand_w}" y2="{base_y}" stroke="{line}" stroke-width="{sw}" stroke-linecap="square"/>')
-    parts.append(f'<line x1="{cx0}" y1="{base_y}" x2="{cx0}" y2="{base_y + (40*s if big else 14)}" stroke="{line}" stroke-width="{sw}" stroke-linecap="square"/>')
-    parts.append(f'<line x1="{cx0-60*s}" y1="{base_y + (40*s if big else 14)}" x2="{cx0+60*s}" y2="{base_y + (40*s if big else 14)}" stroke="{line}" stroke-width="{sw}" stroke-linecap="square"/>')
+# 3SDS press bar, RTL (crosshair on the right)
+PRESS = ('<svg class="press" width="114" height="18" viewBox="0 0 114 18" aria-hidden="true">'
+         '<rect x="0" y="6" width="22" height="6" fill="#f6f4ff"/><rect x="23" y="6" width="22" height="6" fill="#9b59f7"/>'
+         '<rect x="46" y="6" width="22" height="6" fill="#2fb7c9"/><rect x="69" y="6" width="22" height="6" fill="#8be36a"/>'
+         '<circle cx="104" cy="9" r="6" fill="none" stroke="#f6f4ff" stroke-width="1.6"/>'
+         '<path d="M104 1v16M96 9h16" stroke="#f6f4ff" stroke-width="1.6"/></svg>')
 
-    def candle(x, h, on):
-        top = base_y - h
-        c = []
-        c.append(f'<rect x="{x-cand_w/2}" y="{top}" width="{cand_w}" height="{h}" fill="none" stroke="{stroke if on else line}" stroke-width="{sw}"/>')
-        wick_top = top - 10 * s
-        c.append(f'<line x1="{x}" y1="{top}" x2="{x}" y2="{wick_top}" stroke="{stroke if on else line}" stroke-width="{sw*0.8}" stroke-linecap="square"/>')
-        if on:
-            fh = (56 if big else 40) * s if big else 30
-            fw = fh * 0.42
-            fy = wick_top + 2
-            path = (f'M {x} {fy-fh} C {x+fw*0.95} {fy-fh*0.45}, {x+fw*0.8} {fy-fh*0.02}, {x} {fy} '
-                    f'C {x-fw*0.8} {fy-fh*0.02}, {x-fw*0.95} {fy-fh*0.45}, {x} {fy-fh} Z')
-            c.append(f'<circle cx="{x}" cy="{fy-fh*0.4}" r="{fh*1.25}" fill="url(#glow)"/>')
-            c.append(f'<path d="{path}" fill="#8be36a"/>')
-            core = (f'M {x} {fy-fh*0.55} C {x+fw*0.42} {fy-fh*0.3}, {x+fw*0.35} {fy-fh*0.02}, {x} {fy-1} '
-                    f'C {x-fw*0.35} {fy-fh*0.02}, {x-fw*0.42} {fy-fh*0.3}, {x} {fy-fh*0.55} Z')
-            c.append(f'<path d="{core}" fill="#f4fbef"/>')
-        return ''.join(c)
-
-    for i, x in enumerate(xs):
-        parts.append(candle(x, cand_h, i < lit))
-    parts.append(candle(cx0, sh_h, True))
-    defs = ('<defs><radialGradient id="glow"><stop offset="0" stop-color="rgba(139,227,106,.42)"/>'
-            '<stop offset=".45" stop-color="rgba(24,137,91,.20)"/><stop offset="1" stop-color="rgba(24,137,91,0)"/></radialGradient></defs>')
-    return f'<svg class="hk" width="{W}" height="{H}" viewBox="0 0 {W} {H}" aria-hidden="true">{defs}{"".join(parts)}</svg>'
-
-def glow(lit, kind):
-    # the light follows the newest candle (candle 1 = rightmost); shamash / end slide = centre
-    if kind == 'end':
-        return 'radial-gradient(60% 45% at 50% 22%,rgba(24,137,91,.40),transparent 72%)'
-    if lit == 0:
-        x = 540
-    else:
-        i = lit - 1
-        k = i if i < 4 else i + 1
-        x = 540 + (4 - k) * 84
-    pct = x / 1080 * 100
-    return f'radial-gradient(42% 34% at {pct:.1f}% 22%,rgba(24,137,91,.44),transparent 72%)'
-
-def slide(idx, s):
-    lit, eyebrow, lines, body, chip, kind = s
-    big = True
-    h = ''.join(f'<span class="{"acc" if a else ""}">{html.escape(t)}</span>' for t, a in lines)
-    chip_html = ''
-    if chip and kind == 'end':
-        chip_html = f'<div class="cta">{html.escape(chip)}</div>'
-    elif chip:
-        main, _, src = chip.partition(' (')
-        src_html = f'<span class="src"><bdi dir="ltr">({html.escape(src)}</bdi></span>' if src else ''
-        chip_html = f'<div class="chip">{html.escape(main)}{src_html}</div>'
-    swipe = '<span>החליקו ←</span>' if idx < N - 1 else '<span>חג שמח, דייב</span>'
+def slide(i, s):
+    h = ''.join(f'<span>{html.escape(t)}</span>' for t in s['h'])
+    extra = ''
+    if s.get('chip'):
+        main, _, src = s['chip'].partition(' (')
+        extra = f'<blockquote>{html.escape(main)}<cite><bdi dir="ltr">({html.escape(src)}</bdi></cite></blockquote>'
+    if s.get('cta'):
+        extra = f'<div class="cta">{html.escape(s["cta"])}</div>'
+    cfg = dict(night=s['night'], cam=s['cam'], reflect=s.get('reflect', .3), bloom=s.get('bloom', 1),
+               sillNear=s['cam'].get('sillNear', -16))
     return f'''
-<section class="slide {kind}" id="s{idx+1}">
-  <div class="grid"></div><div class="glow" style="background:{glow(lit, kind)}"></div>
-  <header class="labels"><div class="eb"><i class="d g"></i><i class="d t"></i><i class="d p"></i>{html.escape(eyebrow)}</div><div class="ct">{idx+1:02d} / {N:02d}</div></header>
-  <div class="art">{hanukkiah(lit if kind!='end' else 8, big)}</div>
-  <div class="copy"><h1>{h}</h1><p>{html.escape(body)}</p>{chip_html}</div>
-  <footer><img src="3shamrocks.png" alt="3Shamrocks Studio"><small>© 2026 3Shamrocks Studio</small>{swipe}</footer>
+<section class="slide {s['lay']}" id="s{i+1}">
+  <canvas width="1080" height="1350" data-cfg='{html.escape(json.dumps(cfg))}'></canvas>
+  <div class="scrim"></div>
+  <div class="copy"><h1>{h}</h1><p>{html.escape(s['body'])}</p>{extra}</div>
+  <footer><div class="mark"><img src="3shamrocks.png" alt="3Shamrocks Studio"><small>© 2026 3Shamrocks Studio (Dave Markovich)</small></div>
+  <div class="slug">{PRESS}<span>{html.escape(s['slug'])}</span></div></footer>
 </section>'''
 
 CSS = '''
-@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Instrument+Sans:wght@500;600&display=swap');
-:root{--bg:#000;--surface:#0d0a17;--ink:#f6f4ff;--ink-2:rgba(236,232,255,.76);--ink-3:rgba(236,232,255,.56);
---green:#8be36a;--green-deep:#18895b;--grape:#9b59f7;--teal:#2fb7c9;--line:rgba(255,255,255,.12)}
+:root{--ink:#f6f4ff;--ink-2:rgba(236,232,255,.8);--ink-3:rgba(236,232,255,.6);--green:#8be36a;--act-3:#c6f0b3;--line:rgba(255,255,255,.12);
+--font-d:"omnes-hebrew",system-ui,sans-serif;--font-b:"forma-djr-hebrew-text",system-ui,sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{background:#000}
-body{font-family:'Heebo',sans-serif;color:var(--ink)}
-.slide{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--bg);direction:rtl;margin-bottom:20px}
-.grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:108px 108px;opacity:.28}
-.glow{position:absolute;inset:0}
-.labels{position:absolute;top:100px;left:72px;right:72px;display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;border-bottom:1px solid var(--line)}
-.eb{display:flex;align-items:center;gap:0;font:600 26px/1 'Heebo';letter-spacing:.02em;color:var(--ink-2)}
-.eb .d{width:12px;height:12px;border-radius:50%;display:inline-block;margin-left:7px}
-.eb .d.p{margin-left:18px}
-.d.g{background:var(--green)}.d.t{background:var(--teal)}.d.p{background:var(--grape)}
-.ct{font:600 24px/1 'Instrument Sans';letter-spacing:.18em;color:var(--ink-3);direction:ltr}
-.art{position:absolute;left:0;right:0;display:flex;justify-content:center}
-.art{top:196px}
-.copy{position:absolute;left:72px;right:72px}
-.copy{top:640px}
-h1{font:800 76px/1.1 'Heebo';letter-spacing:-.015em;text-wrap:balance}
-
-h1 span{display:block}
-h1 .acc{color:var(--green)}
-p{margin-top:40px;font:400 36px/1.5 'Heebo';color:var(--ink-2);max-width:880px;text-wrap:pretty}
-.chip{margin-top:32px;padding:18px 26px;border:1px solid var(--line);border-radius:3px;background:rgba(255,255,255,.03);font:500 27px/1.42 'Heebo';color:var(--ink-2);border-right:3px solid var(--green)}
-.std .copy:has(.chip) p{margin-top:28px}
-.chip .src{display:block;margin-top:6px;font:500 22px/1.4 'Instrument Sans';letter-spacing:.02em;color:var(--ink-3)}
-.cta{margin-top:48px;display:inline-block;background:#fff;color:#14102a;font:700 38px/1 'Instrument Sans';padding:26px 36px;border-radius:3px;direction:ltr;box-shadow:0 10px 30px -12px rgba(139,227,106,.45)}
-footer{position:absolute;left:72px;right:72px;bottom:110px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:26px;direction:ltr}
-footer img{height:40px;width:auto}
-footer span{font:500 26px/1 'Heebo';color:var(--ink-3);direction:rtl}
-footer small{position:absolute;left:50%;transform:translateX(-50%);margin-top:13px;font:500 18px/1 'Instrument Sans';letter-spacing:.04em;color:var(--ink-3);direction:ltr}
+body{font-family:var(--font-b);color:var(--ink)}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;background:#0c0907;direction:rtl;margin-bottom:20px}
+canvas{position:absolute;inset:0;width:1080px;height:1350px}
+.scrim{position:absolute;inset:0;pointer-events:none}
+.bottom .scrim{background:linear-gradient(to top,rgba(7,5,3,.94) 0,rgba(7,5,3,.86) 24%,rgba(7,5,3,.5) 42%,rgba(7,5,3,0) 58%)}
+.top .scrim{background:linear-gradient(to bottom,rgba(7,5,3,.9) 0,rgba(7,5,3,.72) 22%,rgba(7,5,3,0) 44%),linear-gradient(to top,rgba(7,5,3,.85) 0,rgba(7,5,3,.6) 12%,rgba(7,5,3,0) 24%)}
+.copy{position:absolute;left:76px;right:76px}
+.bottom .copy{bottom:218px}
+.top .copy{top:118px}
+.col-r .copy{left:380px}
+.top.col-r .copy{left:300px}
+h1{font:700 76px/1.1 var(--font-d);letter-spacing:-.005em;color:var(--ink);text-shadow:0 2px 30px rgba(0,0,0,.55)}
+.hero h1{font-size:86px;line-height:1.06}
+h1 span{display:block;white-space:nowrap}
+p{margin-top:34px;font:400 35px/1.5 var(--font-b);color:var(--ink-2);max-width:880px;text-wrap:pretty;text-shadow:0 1px 18px rgba(0,0,0,.6)}
+blockquote{margin-top:30px;padding:4px 26px 4px 0;border-right:3px solid var(--green);font:400 28px/1.45 var(--font-b);color:var(--ink-2);max-width:900px}
+blockquote cite{display:block;margin-top:8px;font:400 22px/1.3 var(--font-b);font-style:normal;color:var(--ink-3)}
+.cta{margin-top:40px;display:inline-block;background:var(--green);color:#000;font:700 38px/1 var(--font-b);padding:24px 34px;border-radius:3px;direction:ltr;box-shadow:0 0 60px -6px rgba(139,227,106,.55)}
+footer{position:absolute;left:76px;right:76px;bottom:118px;display:flex;justify-content:space-between;align-items:flex-end;direction:ltr}
+.mark{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.mark img{height:34px;width:auto;display:block}
+.mark small{font:400 17px/1 var(--font-b);letter-spacing:.02em;color:var(--ink-3)}
+.slug{display:flex;align-items:center;gap:14px;direction:ltr;padding-bottom:2px}
+.slug span{font:500 24px/1 var(--font-b);color:var(--ink-2);direction:rtl}
 '''
 
+def serve(root):
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(root))
+    handler.log_message = lambda *a: None
+    httpd = socketserver.TCPServer(('127.0.0.1', 0), handler)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return httpd
+
+def grain(img, seed):
+    a = np.asarray(img.convert('RGB')).astype(np.float32)
+    n = np.random.default_rng(seed).normal(0, 4.2, a.shape[:2])[..., None]
+    lum = a.mean(axis=2, keepdims=True) / 255.0
+    a = a + n * (0.55 + 0.45 * (1 - lum))       # film grain, a touch stronger in the shadows
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
 def main():
-    doc = f'<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved."><style>{CSS}</style></head><body>' + ''.join(slide(i, s) for i, s in enumerate(SLIDES)) + '</body></html>'
+    doc = ('<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">'
+           '<meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">'
+           '<link rel="preconnect" href="https://use.typekit.net" crossorigin><link rel="stylesheet" href="https://use.typekit.net/clg6guu.css">'
+           f'<style>{CSS}</style></head><body>' + ''.join(slide(i, s) for i, s in enumerate(SLIDES)) +
+           '<script src="scene.js"></script><script>window.fitH=()=>document.querySelectorAll("h1").forEach(h=>{let fs=parseFloat(getComputedStyle(h).fontSize);const over=()=>[...h.children].some(s=>s.scrollWidth>h.clientWidth+1);while(over()&&fs>44){fs-=2;h.style.fontSize=fs+"px";}});window.renderOne=i=>{const c=document.querySelector("#s"+i+" canvas");HK.render(c,JSON.parse(c.dataset.cfg));return 1;};document.fonts.ready.then(()=>{fitH();window.__done=1;}).catch(e=>{console.log("ERR",e&&e.stack||e);window.__done=-1;});</script>'
+           '</body></html>')
     src = HERE / 'carousel.html'
     src.write_text(doc, encoding='utf-8')
     (OUT / 'ig').mkdir(exist_ok=True)
+    httpd = serve(HERE)
+    port = httpd.server_address[1]
     with sync_playwright() as p:
         b = p.chromium.launch()
-        pg = b.new_page(viewport={'width': 1080, 'height': 1350}, device_scale_factor=1)
-        pg.goto(src.as_uri())
-        pg.wait_for_timeout(1500)
-        pg.evaluate('document.fonts.ready')
+        pg = b.new_page(viewport={'width': 1080, 'height': 1350}, device_scale_factor=2)
+        # Adobe kit clg6guu allows localhost
+        pg.on('console', lambda m: print('console:', m.text, flush=True)); pg.on('pageerror', lambda e: print('pageerror:', e))
+        pg.goto(f'http://localhost:{port}/carousel.html')
+        pg.wait_for_function('window.__done', timeout=120000)
+        pg.wait_for_timeout(800)
         fams = pg.evaluate("[...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family+' '+f.weight)")
         print('fonts loaded:', sorted(set(fams)))
+        assert any('omnes-hebrew' in f for f in fams) and any('forma-djr' in f for f in fams), 'brand fonts missing'
         for i in range(N):
-            pg.locator(f'#s{i+1}').screenshot(path=str(OUT / 'ig' / f'slide-{i+1:02d}.png'))
+            print('slide', i + 1, flush=True)
+            pg.evaluate(f'renderOne({i+1})')
+            path = OUT / 'ig' / f'slide-{i+1:02d}.png'
+            pg.locator(f'#s{i+1}').screenshot(path=str(path))
+            im = Image.open(path).resize((1080, 1350), Image.LANCZOS)
+            grain(im, 1204 + i).save(path, optimize=True)
         b.close()
-    pngs = [str(OUT / 'ig' / f'slide-{i+1:02d}.png') for i in range(N)]
+    httpd.shutdown()
+    # PDF pages as high-quality JPEG (grain makes PNG pages ~2 MB each; LinkedIn upload stays small)
+    import tempfile, io
+    tmp = pathlib.Path(tempfile.mkdtemp())
+    pages = []
+    for i in range(N):
+        jp = tmp / f'p{i+1:02d}.jpg'
+        Image.open(OUT / 'ig' / f'slide-{i+1:02d}.png').convert('RGB').save(jp, quality=92, subsampling=0, optimize=True)
+        pages.append(str(jp))
     (OUT / 'linkedin').mkdir(exist_ok=True)
-    pdf = img2pdf.convert(pngs, layout_fun=img2pdf.get_fixed_dpi_layout_fun((144, 144)),
+    pdf = img2pdf.convert(pages, layout_fun=img2pdf.get_fixed_dpi_layout_fun((144, 144)),
                           title='חנוכה · ספרינט מותג', author='Dave Markovich, 3Shamrocks Studio',
                           subject='© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.')
     (OUT / 'linkedin' / 'hanukkah-brand-sprint-he.pdf').write_bytes(pdf)
