@@ -190,6 +190,22 @@ h1,h2,h3{font-weight:900;line-height:1.02;letter-spacing:-.025em;text-wrap:balan
 .lic input::placeholder{color:#5A6569}
 .lic .btn{padding:12px 16px 10px}
 .lic-msg{font-size:.88rem;color:#fff;min-height:1.2em}
+/* email me this report: a row of the sheet, under the score */
+.mail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px 32px;align-items:start;padding:22px 28px;border-bottom:1px solid var(--line);border-left:6px solid var(--petrol);background:var(--paper)}
+.mail[hidden]{display:none}
+.mail h3{font-size:1.15rem;font-weight:800;letter-spacing:-.01em}
+.mail p{font-size:.92rem;color:var(--ink-2);margin-top:6px;text-wrap:pretty}
+.mail-lbl{display:block;font:600 .8rem/1.3 var(--mono);color:var(--muted);margin-bottom:6px}
+.mail-in{display:block;width:100%;border:0;border-radius:6px;box-shadow:inset 0 0 0 2px var(--ink-2);padding:12px;font:600 1rem/1.2 var(--sans);color:var(--ink);background:#fff}
+.mail-in[aria-invalid="true"]{box-shadow:inset 0 0 0 2px var(--crit-ink)}
+.mail-go{margin-top:14px;padding:13px 18px 11px}
+.mail-ok{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:.88rem;line-height:1.45;color:var(--ink-2);cursor:pointer}
+.mail-ok input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--petrol)}
+.mail .mail-msg{font-size:.95rem;font-weight:700;margin-top:10px}
+.mail .mail-msg:empty{margin-top:0}
+.mail-msg.bad{color:var(--crit-ink)}
+.mail-msg.ok{color:var(--pass-ink)}
+.mail-msg:focus{outline:none}
 
 /* sections */
 section.blk{padding-block:84px}
@@ -263,6 +279,7 @@ section.blk{padding-block:84px}
   .fields div:last-child{border-bottom:0}
   .fields dd{white-space:normal;text-align:right}
   .sh-cta{padding:22px 18px}
+  .mail{grid-template-columns:minmax(0,1fr);padding:20px 18px 20px 14px}
   .pair{grid-template-columns:minmax(0,1fr)}
   .plan+.plan{border-left:0;border-top:1px solid #3E474B}
   .qa{grid-template-columns:minmax(0,1fr)}
@@ -274,6 +291,7 @@ section.blk{padding-block:84px}
 @media (max-width:560px){
   .scan{flex-direction:column}
   .lic{flex-direction:column}
+  .mail-go{width:100%}
   .mini-body{grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px}
   .mini .dial{width:96px;height:96px}
   .mini .dial b{font-size:2rem}
@@ -290,7 +308,7 @@ section.blk{padding-block:84px}
 @media print{
   @page{margin:14mm}
   body{background:#fff;font-size:11pt}
-  .ribbon,.hd,.hero,.blk,.kerb,.ft,.sh-cta,.sh-acts,.more-locked .btn{display:none!important}
+  .ribbon,.hd,.hero,.blk,.kerb,.ft,.sh-cta,.sh-acts,.more-locked .btn,.mail{display:none!important}
   .print-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #1B2124;padding-bottom:8px;margin-bottom:12px}
   .print-head img{width:90px}
   .report{padding:0}.wrap{max-width:none;padding:0}
@@ -399,6 +417,22 @@ section.blk{padding-block:84px}
         </section>
       </div>
 
+      <section class="mail" id="mail" aria-labelledby="h-mail" hidden>
+        <div>
+          <h3 id="h-mail">Get this report by email</h3>
+          <p>Leave your email and I'll send you the score and the top issues for <span id="mail-host">your site</span>, so they're in your inbox when you sit down to fix them.</p>
+        </div>
+        <div>
+          <form id="mailform" novalidate>
+            <label class="mail-lbl" for="mail-email">Your email</label>
+            <input class="mail-in" id="mail-email" type="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="you@yourstartup.com" aria-describedby="mail-msg">
+            <label class="mail-ok"><input type="checkbox" id="mail-ok" required aria-describedby="mail-msg"> <span>I agree that Dave Markovich, 3Shamrocks Studio, may email me about my site's accessibility. Unsubscribe anytime.</span></label>
+            <button class="btn p mail-go" type="submit" id="mail-go">Email me the report</button>
+          </form>
+          <p class="mail-msg" id="mail-msg" aria-live="polite" tabindex="-1"></p>
+        </div>
+      </section>
+
       <div class="row2">
         <section class="cell" aria-labelledby="h-sig">
           <h3 id="h-sig">Quick signals</h3>
@@ -477,7 +511,7 @@ section.blk{padding-block:84px}
       <div><dt>Does a passing score mean my site is compliant?</dt><dd>No. Automated checks find part of the problems, not all of them. Curb tells you what a machine can see. A full audit also needs a person to test with a keyboard and a screen reader. This isn't legal advice.</dd></div>
       <div><dt>I have an accessibility widget. Am I covered?</dt><dd>Widgets add a menu on top of your site. They don't fix the code underneath, so the issues Curb finds stay there. Curb tells you if it sees a widget.</dd></div>
       <div><dt>Which pages do you check?</dt><dd>The address you paste, usually your homepage. Paste any other page to check it too.</dd></div>
-      <div><dt>What do you store?</dt><dd>The site's host name and score. For rate limiting, a salted one-way hash of your IP for about 3 days. For buyers, a hash of the license key and the site it's tied to. No names or emails.</dd></div>
+      <div><dt>What do you store?</dt><dd>The site's host name and score. For rate limiting, a salted one-way hash of your IP for about 3 days. For buyers, a hash of the license key and the site it's tied to. No names, and your email only if you leave it for the report: kept with the site and score for up to a year, only to email you about your site's accessibility.</dd></div>
     </dl>
   </div>
 </section>
@@ -564,7 +598,30 @@ section.blk{padding-block:84px}
     if(d.hidden_findings&&!d.paid) h+='<div class="more-locked"><b>'+d.hidden_findings+' more issue'+(d.hidden_findings>1?'s':'')+' found on this page.</b><a class="btn p sm" href="'+esc(d.buy_url||'https://markodave.gumroad.com/l/accessibility-report-pro')+'" target="_blank" rel="noopener">See all, with fixes, for $29</a></div>';
     $('finds').innerHTML=h;
     if(d.buy_url) $('buy').href=d.buy_url;
+    /* email me this report: only after a real free scan, never on the sample */
+    var free=!isSample&&!d.paid&&typeof d.score==='number';
+    mailD=free?{domain:d.host,score:d.score,counts:c,ids:list.slice(0,3).map(function(f){return f.id})}:null;
+    $('mail').hidden=!free;
+    if(free){$('mail-host').textContent=d.host;$('mailform').hidden=false;$('mail-msg').className='mail-msg';$('mail-msg').textContent='';$('mail-go').disabled=false;$('mail-go').textContent='Email me the report';}
   }
+
+  /* lead form: same validation and aria pattern as the check/ page */
+  var MAIL='https://otkvebgrdiayjnqrytrn.supabase.co/functions/v1/curb-lead',mailD=null;
+  var MERR={bad_email:"That email doesn't look right. Try again.",no_consent:'To get the report, tick the box to agree.',no_scan:"I couldn't match this to a scan. Scan the site again, then try once more.",rate_limited:'Too many tries today. Try again tomorrow.',generic:'Something broke on my side. Try again in a minute.'};
+  $('mailform').addEventListener('submit',function(e){e.preventDefault();
+    var inp=$('mail-email'),em=inp.value.trim(),ok=$('mail-ok').checked,msg=$('mail-msg'),btn=$('mail-go');
+    function bad(t){msg.className='mail-msg bad';msg.textContent=t;}
+    msg.className='mail-msg';msg.textContent='';inp.setAttribute('aria-invalid','false');
+    if(!/^[^\s@<>"',;]+@[^\s@]+\.[A-Za-z]{2,}$/.test(em)){bad(MERR.bad_email);inp.setAttribute('aria-invalid','true');inp.focus();return;}
+    if(!ok){bad(MERR.no_consent);$('mail-ok').focus();return;}
+    if(!mailD){bad(MERR.no_scan);return;}
+    btn.disabled=true;btn.textContent='Sending…';
+    fetch(MAIL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,consent:true,domain:mailD.domain,score:mailD.score,counts:mailD.counts,ids:mailD.ids,lang:'en'})}).then(function(r){return r.json()}).then(function(j){
+      btn.disabled=false;btn.textContent='Email me the report';
+      if(!j.ok){bad(MERR[j.error]||MERR.generic);if(j.error==='bad_email'){inp.setAttribute('aria-invalid','true');inp.focus();}return;}
+      $('mailform').hidden=true;msg.className='mail-msg ok';msg.textContent="Thanks. I'll email your report within one working day.";msg.focus();
+    }).catch(function(){btn.disabled=false;btn.textContent='Email me the report';bad(ERR.network);});
+  });
 
   var last='';
   function scan(url,license){
