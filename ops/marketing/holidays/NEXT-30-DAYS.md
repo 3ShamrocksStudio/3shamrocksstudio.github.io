@@ -4,6 +4,19 @@ What the marketing team makes in the next 30 days, per brand. Rows match `calend
 Rules, tone and checklist: `PLAYBOOK.md`. Built 4 Dec 2026.
 © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
 
+## Calendar per brand, 5 Dec to 3 Jan (updated 5 Dec 2026, marketing desk)
+Who celebrates what: 3S founders and SH✡MER communities = Hanukkah (Hebrew, Israel). LickPick guitar players worldwide = Christmas and New Year (English). SH✡MER never posts on Shabbat or for Christmas.
+
+```
+            Sat5  Sun6  Mon7  Tue8  Wed9  Thu10 Fri11 | 13-17 Dec    | 20-24 Dec      | 25 Dec   | 31 Dec
+3S IG       N2    N3    N4    N5    N6    N7    N8    | 15 carousel  | 20 Check       |          | 31 20yrs
+3S LI/Dave        car.        Q&A                     | 15-16 2027   | 20 Check       |          | 31 20yrs
+SH✡MER LI         Cmd   Q&A                           | 13 Command   |                | (skip)   | 31 reel*
+LickPick IG                                           | 17 XMAS REEL*| 24 story*      | 25 story*|
+```
+N2–N8 = nightly hanukkiah post, one more candle each night, 20:15 (Fri 12:30); files `ops/content/hanukkah-2026/3shamrocks-nights/`. car. = scheduled Hanukkah carousel. Cmd = SH✡MER Command image (waiting on verifier). Q&A = engagement question post (`ops/content/hanukkah-2026/ENGAGEMENT-POSTS.md`). * = reel or video, Dave's OK first.
+LickPick is back in for Christmas because Dave asked for its Christmas reel on 5 Dec; it posts only after his OK and the @lickpick.app sign-in (`ops/content/christmas-2026/lickpick/`).
+
 ## Already covered (do not duplicate)
 - 3Shamrocks Studio: Hanukkah carousel, scheduled on Dave's LinkedIn for Sun 6 Dec 08:30. Mini-me reel in production.
 - SH✡MER: Hanukkah reel v4 in production.
@@ -59,7 +72,7 @@ Order = money x chance, divided by days to cash.
 
 ## Not in this window
 - No Christmas post for SH✡MER or SH✡MER Command.
-- LickPick's Christmas and New Year briefs stay frozen. Zero work.
+- LickPick: only the Christmas reel and its Stories (Dave asked 5 Dec). New Year brief stays frozen.
 - Shabbat: SH✡MER posts nothing from Friday sundown to Saturday nightfall. No DMs or emails on Saturday.
 
 ## Dave's part
