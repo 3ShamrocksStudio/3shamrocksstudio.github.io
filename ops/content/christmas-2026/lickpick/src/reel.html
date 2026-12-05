@@ -1,0 +1,198 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
+<!-- LickPick · Christmas 2026 reel "Under the tree" · 1080x1920 · real app screens recorded from 3shamrocks.com/lickpick/app/ (5 Dec 2026)
+     Tokens 1:1 from lickpick/app/index.html (lp.css). Fonts: Dela Gothic One + Archivo (embedded, fonts.css). © 2026 3Shamrocks Studio (Dave Markovich). -->
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="lp.css">
+<style>
+.sticker{position:absolute;left:50%;font:400 70px/1.0 var(--display);text-transform:uppercase;color:var(--ink);background:var(--volt);border:5px solid var(--ink);border-radius:22px;padding:26px 34px 30px;box-shadow:10px 10px 0 var(--hot);white-space:nowrap;text-align:center}
+.sticker.cy{background:var(--cyan)}
+.sticker.sm{font-size:60px;padding:20px 28px 24px}
+.hl{position:absolute;border:6px solid var(--volt);border-radius:22px;box-shadow:0 0 0 4px var(--ink),0 0 40px rgba(255,230,0,.55);display:none}
+.cap{position:absolute;left:50%;font:800 50px/1.08 var(--body);color:var(--text);white-space:nowrap;text-align:center;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.cap b{color:var(--volt);font-weight:800}
+.screen{position:absolute;left:230px;top:370px;width:620px;height:1342px;border:5px solid var(--ink);border-radius:46px;overflow:hidden;box-shadow:14px 14px 0 var(--hot);background:var(--stage)}
+.screen img{position:absolute;left:0;top:0;width:620px;height:1342px;transform-origin:0 0}
+.tile{position:absolute;width:236px;height:420px;border-radius:22px;border:4px solid var(--ink);overflow:hidden;box-shadow:6px 6px 0 var(--ink)}
+.tile span{position:absolute;right:12px;bottom:10px;font:800 28px/1 var(--body);color:var(--text);text-shadow:0 2px 8px #000}
+.tap{position:absolute;border-radius:50%;border:6px solid var(--volt);pointer-events:none}
+.stamp{position:absolute;width:250px;height:250px}
+#grain{position:absolute;inset:0;z-index:90;opacity:.06;mix-blend-mode:overlay;pointer-events:none}
+</style>
+<script src="lp.js"></script></head><body>
+<div class="frame" id="fr">
+  <canvas id="lights" width="1080" height="1920" style="position:absolute;inset:0;z-index:2"></canvas>
+  <div id="tiles" class="layer" style="z-index:3"></div>
+  <div id="shot" class="layer" style="z-index:4"><div class="screen" id="scr"><img id="scrImg"><div class="hl" id="hl"></div></div><div class="tap" id="tap"></div></div>
+  <div id="caps" class="layer" style="z-index:6"></div>
+  <div id="out" class="layer" style="z-index:7;display:none;background:var(--stage)"></div>
+  <div id="wipe" class="layer" style="z-index:8;display:none"></div>
+  <canvas id="grain" width="540" height="960"></canvas>
+</div>
+<script>
+const {C, PK, logoSVG} = LP;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const oCubic = x => 1 - Math.pow(1 - x, 3), ioCubic = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const oBack = x => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerp = (a, b, x) => a + (b - a) * x;
+// slam: scale 1.8 -> 1 in 0.28 s (LickPick motion rule), tiny overshoot
+const slam = (t, t0) => { const x = seg(t, t0, t0 + .28); return x <= 0 ? null : lerp(1.8, 1, oBack(x)); };
+
+// ---------------- timeline (s) ----------------
+const T = {s2: 1.75, wipe: 3.72, app: 4.07, done: 7.55, open: 8.75, card: 10.05, keep: 11.35, outro: 13.75, end: 17.5};
+const BEAT = 60 / 108;
+
+// ---------------- string lights: each bulb is the LickPick pick ----------------
+const L = document.getElementById('lights'), lx = L.getContext('2d');
+const BULBS = Array.from({length: 11}, (_, i) => ({x: 40 + i * 100, col: [C.hot, C.blaze, C.volt, C.cyan][i % 4], on: .06 + i * .085, tw: Math.random() * 6}));
+const pk = new Path2D(PK);
+function wireY(x, sag, y0) { const u = x / 1080; return y0 + sag * 4 * u * (1 - u); }
+function drawLights(t, y0, sag, alpha) {
+  lx.clearRect(0, 0, 1080, 1920); if (alpha <= 0) return;
+  lx.save(); lx.globalAlpha = alpha;
+  lx.strokeStyle = '#332A4A'; lx.lineWidth = 5; lx.beginPath();
+  for (let x = -20; x <= 1100; x += 10) { const y = wireY(x, sag, y0); x < -10 ? lx.moveTo(x, y) : lx.lineTo(x, y); } lx.stroke();
+  BULBS.forEach((b, i) => {
+    const y = wireY(b.x, sag, y0) + 8, on = t >= b.on, tw = on ? .82 + .18 * Math.sin(t * 5 + b.tw) : 0;
+    const pop = on ? 1 + .35 * Math.exp(-(t - b.on) * 14) : 1;
+    if (on) { const g = lx.createRadialGradient(b.x, y + 38, 0, b.x, y + 38, 120 * pop);
+      g.addColorStop(0, b.col + 'aa'); g.addColorStop(1, b.col + '00'); lx.globalAlpha = alpha * tw * .7; lx.fillStyle = g; lx.fillRect(b.x - 130, y - 90, 260, 260); lx.globalAlpha = alpha; }
+    lx.save(); lx.translate(b.x, y); lx.rotate((i % 2 ? 1 : -1) * .12 + .03 * Math.sin(t * 1.3 + i)); lx.scale(.62 * pop, .62 * pop); lx.translate(-50, -4);
+    lx.fillStyle = '#07060B'; lx.fillRect(38, -14, 24, 20);
+    lx.fillStyle = on ? b.col : '#1E1830'; lx.strokeStyle = '#07060B'; lx.lineWidth = 6; lx.fill(pk); lx.stroke(pk);
+    if (on) { lx.globalAlpha = alpha * .55 * tw; lx.fillStyle = '#FFF7F0'; lx.beginPath(); lx.ellipse(36, 30, 10, 16, -.4, 0, 7); lx.fill(); lx.globalAlpha = alpha; }
+    lx.restore();
+  });
+  lx.restore();
+}
+
+// ---------------- camera-roll tiles (the jams nobody posts) ----------------
+const tilesEl = document.getElementById('tiles');
+const DUR = ['0:34', '2:10', '0:58', '4:02', '1:17', '0:41', '3:26', '0:12', '1:49', '5:30', '0:27', '2:44'];
+const TILE_COLS = [['#2a1730', '#FF2E88'], ['#161a33', '#2BE7FF'], ['#2b2510', '#FFE600'], ['#1f1533', '#B47CFF']];
+tilesEl.innerHTML = DUR.map((d, i) => { const [bg, c] = TILE_COLS[i % 4];
+  const dots = Array.from({length: 9}, (_, k) => `<i style="position:absolute;left:${(k * 37 + i * 23) % 200}px;top:${(k * 53 + i * 17) % 230}px;width:${34 + (k * 7) % 30}px;height:${34 + (k * 7) % 30}px;border-radius:50%;background:${[C.hot, C.cyan, C.volt, C.blaze][(k + i) % 4]};filter:blur(9px);opacity:.75"></i>`).join('');
+  return `<div class="tile" style="background:linear-gradient(180deg,${bg},#120d10 70%,#3a2416)">${dots}<span>${d}</span></div>`; }).join('');
+const tiles = [...tilesEl.children];
+
+// ---------------- captions ----------------
+const caps = document.getElementById('caps');
+caps.innerHTML = `
+ <div class="sticker" id="k1">New guitar<br>under the tree?</div>
+ <div class="sticker cy" id="k2">Now your camera<br>roll is all jams.</div>
+ <div class="cap" id="c1">Drop in the jam.</div>
+ <div class="cap" id="c2">It listens to every second.</div>
+ <div class="cap" id="c3">34 seconds of jam, one lick to keep.</div>
+ <div class="sticker sm" id="k3">LickPick picks<br>your best lick.</div>
+ <svg class="stamp" id="stamp" viewBox="0 0 100 100" style="overflow:visible"><path d="${PK}" fill="${C.hot}" transform="translate(7 5)"/><path d="${PK}" fill="${C.volt}" stroke="${C.ink}" stroke-width="5"/><path d="M27 50l15 15 32-34" fill="none" stroke="${C.ink}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const $ = id => document.getElementById(id);
+function place(el, cx, cy, sc, rot, op = 1) { if (sc == null || op <= 0) { el.style.display = 'none'; return; } el.style.display = 'block';
+  el.style.transform = `translate(-50%,-50%) translate(0,0) rotate(${rot}deg) scale(${sc})`; el.style.top = cy + 'px'; el.style.left = cx + 'px'; el.style.opacity = op; }
+
+// ---------------- app screens (real recordings) ----------------
+const SCR = {home: 'screens/home.jpg', empty: 'screens/empty.jpg', done: 'screens/done.jpg', open: 'screens/open.jpg', card: 'screens/card.jpg'};
+for (let i = 0; i < 8; i++) SCR['scan' + i] = `screens/scan${i}.jpg`;
+const imgs = {}; let loaded = 0;
+Object.entries(SCR).forEach(([k, s]) => { const im = new Image(); im.onload = () => { if (++loaded === Object.keys(SCR).length) document.body.dataset.ready = 1; }; im.src = s; imgs[k] = im; });
+const scrImg = $('scrImg'), scr = $('scr'), tap = $('tap'), shot = $('shot');
+// focus: zoom s around a point (fx,fy) given in the 390x844 screen coordinate space
+function showScreen(key, s = 1, fx = 195, fy = 422) {
+  if (scrImg.dataset.k !== key) { scrImg.src = imgs[key].src; scrImg.dataset.k = key; }
+  const k = 540 / 390, px = fx * k, py = fy * k;
+  const tx = 270 - px * s, ty = 584 - py * s;
+  scrImg.style.transform = `translate(${clamp(tx, 540 - 540 * s, 0)}px,${clamp(ty, 1169 - 1169 * s, 0)}px) scale(${s})`;
+}
+
+// ---------------- outro ----------------
+const out = $('out');
+out.innerHTML = `
+  <div id="oLogo" style="position:absolute;left:0;right:0;top:300px;display:flex;flex-direction:column;align-items:center">
+    <div style="transform:rotate(-8deg)">${logoSVG(170)}</div>
+    <div style="margin-top:26px">${LP.wordmark(104)}</div></div>
+  <div id="oLine" style="position:absolute;left:80px;right:80px;top:700px;text-align:center">
+    <div style="font:800 74px/1.04 var(--body);letter-spacing:-.015em">Record every jam<br>this Christmas.</div>
+    <div style="font:800 44px/1.2 var(--body);color:var(--volt);margin-top:22px">LickPick picks your best lick.</div></div>
+  <div id="oBtn" style="position:absolute;left:0;right:0;top:1030px;display:flex;justify-content:center">
+    <div class="btn" style="transform:rotate(-2deg)">Comment <span style="background:var(--ink);color:var(--volt);padding:6px 16px 10px;border-radius:14px">LICK</span></div></div>
+  <div id="oFine" style="position:absolute;left:0;right:0;top:1250px;text-align:center">
+    <div style="font:800 36px/1.3 var(--body)">Founding testers get Pro free, for life.</div>
+    <div style="display:flex;justify-content:center;gap:16px;margin-top:24px">
+      <span class="chip ghost" style="font-size:24px;padding:10px 16px"><span style="width:12px;height:12px;border-radius:50%;background:var(--cyan);margin-right:12px"></span>Closed beta</span>
+      <span class="chip ghost" style="font-size:24px;padding:10px 16px">Android + Chrome</span></div></div>
+  <div style="position:absolute;left:0;right:0;top:1440px;display:flex;flex-direction:column;align-items:center;gap:12px;opacity:.62">
+    <img src="3shamrocks.png" style="height:26px"><div style="font:600 20px/1 var(--body);color:var(--dim)">© 2026 3Shamrocks Studio (Dave Markovich)</div></div>`;
+
+// ---------------- amp-band wipe (4 bands, 0.35 s) ----------------
+const wipe = $('wipe');
+wipe.innerHTML = [C.hot, C.blaze, C.volt, C.cyan].map((c, i) => `<div style="position:absolute;left:0;right:0;top:${i * 480}px;height:482px;background:${c}"></div>`).join('');
+const bands = [...wipe.children];
+function wipeAt(t) { for (const t0 of [T.wipe, T.outro - .2]) { const x = (t - t0) / .35; if (x > 0 && x < 1) return x; } return -1; }
+function doWipe(t) { const x = wipeAt(t); if (x < 0) { wipe.style.display = 'none'; return; } wipe.style.display = 'block';
+  bands.forEach((b, i) => { const l = clamp(x * 1.6 - i * .2); const X = l < .5 ? (1 - ioCubic(l * 2)) * 1080 : -ioCubic((l - .5) * 2) * 1080; b.style.transform = `translateX(${X}px)`; }); }
+
+// ---------------- grain ----------------
+const G = $('grain'), gx = G.getContext('2d'), gimg = gx.createImageData(540, 960);
+function grain(f) { let s = (f * 9301 + 49297) >>> 0; const d = gimg.data;
+  for (let i = 0; i < d.length; i += 4) { s = (s * 1664525 + 1013904223) >>> 0; const v = s >>> 24; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+  gx.putImageData(gimg, 0, 0); }
+
+// ---------------- render ----------------
+function render(t, f) {
+  grain(f);
+  // lights: hang at the top for the whole reel; drop lower in the hook, rise for the app part
+  const hook = t < T.wipe;
+  const y0 = hook ? 120 : (t < T.outro ? 70 : 150), sag = hook ? 120 : 70;
+  drawLights(t, y0, sag, t < T.outro ? 1 : clamp((t - T.outro - .4) / .5));
+  // scene 1/2
+  place($('k1'), 540, 930, slam(t, .12), -2, t < T.s2 ? 1 : 0);
+  const k2s = slam(t, T.s2 + .55); place($('k2'), 540, 1330, k2s, 2, t < T.wipe ? 1 : 0);
+  // tiles flood in on the beat
+  tiles.forEach((el, i) => { const t0 = T.s2 + i * BEAT / 4; const x = seg(t, t0, t0 + .3);
+    if (t < t0 || t >= T.wipe) { el.style.display = 'none'; return; } el.style.display = 'block';
+    const col = i % 4, row = Math.floor(i / 4); const X = 30 + col * 258 + (row % 2 ? 18 : 0), Y = 320 + row * 445 - seg(t, T.s2, T.wipe) * 140;
+    el.style.left = X + 'px'; el.style.top = Y + 'px'; el.style.transform = `scale(${lerp(1.5, 1, oBack(x))}) rotate(${((i * 37) % 7) - 3}deg)`; el.style.opacity = x; });
+  // app part
+  const inApp = t >= T.app && t < T.outro;
+  shot.style.display = inApp ? 'block' : 'none';
+  if (inApp) {
+    const ent = oCubic(seg(t, T.app, T.app + .45));
+    shot.style.transform = `translateY(${(1 - ent) * 900}px) rotate(${lerp(6, -1.5, ent)}deg)`;
+    tap.style.display = 'none';
+    const push = lerp(1, 1.07, seg(t, T.app, T.outro));
+    $('scr').style.transform = `scale(${push})`; $('scr').style.transformOrigin = '310px 500px';
+    let hl = null;
+    if (t < T.app + 1.15) {                       // empty garage, tap "Add jams"
+      showScreen('empty');
+      const tt = t - (T.app + .7); if (tt > 0) { tap.style.display = 'block'; const r = 30 + tt * 260; tap.style.width = tap.style.height = 2 * r + 'px';
+        tap.style.left = (230 + 124 * 620 / 390 - r) + 'px'; tap.style.top = (370 + 205 * 1342 / 844 - r) + 'px'; tap.style.opacity = clamp(1 - tt * 2.2); }
+    } else if (t < T.done) {                      // listening / watching (real progress frames)
+      const x = seg(t, T.app + 1.15, T.done - .15); showScreen('scan' + Math.min(7, Math.floor(x * 8)));
+      hl = [12, 332, 378, 410, T.app + 1.4];
+    } else if (t < T.open) {                      // done: 1 needs your ears, star 0:12
+      showScreen('done'); hl = [8, 352, 382, 430, T.done + .15];
+    } else if (t < T.card) {                      // open: waveform with the Lick A segment
+      showScreen('open'); hl = [168, 418, 322, 476, T.open + .25];
+    } else {                                      // lick card 0:12, 0:16 -> 0:28
+      showScreen('card'); hl = [14, 376, 376, 552, T.card + .2];
+    }
+    const H = $('hl'); if (hl && t >= hl[4]) { const k = 620 / 390, a2 = oBack(seg(t, hl[4], hl[4] + .3)), pad = 6 + 4 * Math.sin((t - hl[4]) * 6);
+      H.style.display = 'block'; H.style.left = (hl[0] * k - pad) + 'px'; H.style.top = (hl[1] * k - pad) + 'px';
+      H.style.width = ((hl[2] - hl[0]) * k + 2 * pad) + 'px'; H.style.height = ((hl[3] - hl[1]) * k + 2 * pad) + 'px'; H.style.opacity = clamp(a2); H.style.transform = `scale(${lerp(1.15, 1, a2)})`; }
+    else H.style.display = 'none';
+  }
+  place($('c1'), 540, 300, t >= T.app + .3 && t < T.app + 1.15 ? 1 : null, 0, seg(t, T.app + .3, T.app + .5));
+  place($('c2'), 540, 300, t >= T.app + 1.15 && t < T.done ? 1 : null, 0, seg(t, T.app + 1.15, T.app + 1.35));
+  place($('c3'), 540, 300, t >= T.done && t < T.keep ? 1 : null, 0, seg(t, T.done, T.done + .2));
+  // payoff
+  const ks = slam(t, T.keep); place($('stamp'), 880, 1440, ks, -8, t < T.outro ? 1 : 0);
+  place($('k3'), 540, 300, slam(t, T.keep + .3), -2, t < T.outro ? 1 : 0);
+  // outro
+  out.style.display = t >= T.outro ? 'block' : 'none';
+  if (t >= T.outro) { const x = oCubic(seg(t, T.outro, T.outro + .5));
+    $('oLogo').style.transform = `scale(${lerp(.6, 1, oBack(seg(t, T.outro, T.outro + .4)))})`;
+    $('oLine').style.opacity = seg(t, T.outro + .3, T.outro + .6); $('oLine').style.transform = `translateY(${(1 - oCubic(seg(t, T.outro + .3, T.outro + .7))) * 40}px)`;
+    const bs = slam(t, T.outro + .9); $('oBtn').style.transform = `scale(${bs ?? 0})`;
+    $('oFine').style.opacity = seg(t, T.outro + 1.3, T.outro + 1.6); }
+  doWipe(t);
+}
+</script></body></html>
