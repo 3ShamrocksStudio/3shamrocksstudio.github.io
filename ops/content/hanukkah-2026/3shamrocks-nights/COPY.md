@@ -1,7 +1,7 @@
 # 3Shamrocks Studio · Hanukkah 2026 · "the window, night by night" (IG @3shamrocks.studio)
 © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
 
-One fixed camera on the brass hanukkiah from the approved v3 carousel (same scene renderer, green 3SDS flames). Each night one more candle, so the grid fills with light. Static posts, no video, so they post under Dave's 25 Nov grant (theme approved with the carousel). Each caption ends with one easy question that invites a comment.
+One fixed camera on the brass hanukkiah from the approved v3 carousel (same scene renderer, green 3SDS flames). Each night one more candle, so the grid fills with light. Static posts, no video, published nightly by the Marketing desk scheduled task, so they post under Dave's 25 Nov grant (theme approved with the carousel). Each caption ends with one easy question that invites a comment.
 Files: `feed/night-N.png` (1080x1350, IG feed) and `story/night-N.png` (1080x1920, Story; text kept inside y 250–1500). Source: `src/build.py` + `src/scene.js` (copy of the carousel renderer, canvas size and flame flicker added). Dates: https://www.hebcal.com/holidays/hanukkah-2026 (night 1 = Fri 4 Dec evening). Facts: https://3shamrocks.com/sprint/ (fact map in `../3shamrocks-studio/COPY.md`).
 
 | Night | Post (Israel) | File |
@@ -12,7 +12,7 @@ Files: `feed/night-N.png` (1080x1350, IG feed) and `story/night-N.png` (1080x192
 | 5 | Tue 8 Dec 20:15 | feed/night-5.png |
 | 6 | Wed 9 Dec 20:15 | feed/night-6.png |
 | 7 | Thu 10 Dec 20:15 | feed/night-7.png |
-| 8 | Fri 11 Dec 12:30 (before Shabbat) | feed/night-8.png |
+| 8 | Fri 11 Dec 20:15 | feed/night-8.png |
 
 ## Captions (Hebrew, Dave's voice, first person)
 **Night 2**

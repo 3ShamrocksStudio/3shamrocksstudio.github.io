@@ -11,10 +11,10 @@ Who celebrates what: 3S founders and SH✡MER communities = Hanukkah (Hebrew, Is
             Sat5  Sun6  Mon7  Tue8  Wed9  Thu10 Fri11 | 13-17 Dec    | 20-24 Dec      | 25 Dec   | 31 Dec
 3S IG       N2    N3    N4    N5    N6    N7    N8    | 15 carousel  | 20 Check       |          | 31 20yrs
 3S LI/Dave        car.        Q&A                     | 15-16 2027   | 20 Check       |          | 31 20yrs
-SH✡MER LI         Cmd   Q&A                           | 13 Command   |                | (skip)   | 31 reel*
+SH✡MER LI         Cmd         Q&A                         | 13 Command   |                | (skip)   | 31 reel*
 LickPick IG                                           | 17 XMAS REEL*| 24 story*      | 25 story*|
 ```
-N2–N8 = nightly hanukkiah post, one more candle each night, 20:15 (Fri 12:30); files `ops/content/hanukkah-2026/3shamrocks-nights/`. car. = scheduled Hanukkah carousel. Cmd = SH✡MER Command image (waiting on verifier). Q&A = engagement question post (`ops/content/hanukkah-2026/ENGAGEMENT-POSTS.md`). * = reel or video, Dave's OK first.
+N2–N8 = nightly hanukkiah post, one more candle each night, 20:15; files `ops/content/hanukkah-2026/3shamrocks-nights/`. car. = scheduled Hanukkah carousel. Cmd = SH✡MER Command image (waiting on verifier). Q&A = engagement question post (`ops/content/hanukkah-2026/ENGAGEMENT-POSTS.md`). * = reel or video, Dave's OK first.
 LickPick is back in for Christmas because Dave asked for its Christmas reel on 5 Dec; it posts only after his OK and the @lickpick.app sign-in (`ops/content/christmas-2026/lickpick/`).
 
 ## Already covered (do not duplicate)
