@@ -91,7 +91,7 @@ p{margin:0}
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>Your moves</h2>
   <div class="moves">
-    <div class="move"><span class="dot g"></span><span class="t">OK the email to Rotem Levi (Yoav council) offering the SH✡MER demo</span><span class="m">1 min</span></div>
+    <div class="move"><span class="dot g"></span><span class="t">Send the ₪1,400 offer to Yafit (draft in dave@3shamrocks.com)</span><span class="m">1 min</span></div>
     <div class="move"><span class="dot a"></span><span class="t">Monday: send Joe a short WhatsApp</span><span class="m">1 min</span></div>
   </div>
   <p class="foot" style="margin-top:10px">Prices are set by me, value first, always above cost. Everything else is mine.</p>
@@ -127,10 +127,9 @@ const max=Math.max(...CH.map(c=>c.n));
 document.getElementById('board').innerHTML=CH.map(c=>`<div class="row"><span class="dot ${c.l}"></span><div class="name">${c.name}<small>${c.sub}</small></div><div class="bar"><span style="width:${Math.round(c.n/max*70)}%"></span><em>${c.n} sent</em></div><div><div class="res">${c.res}</div><div class="verdict ${c.t}">${c.v}</div></div></div>`).join('');
 
 const W=[
- {c:'',t:'Rotem Levi, Yoav council',w:'security head, asked for a SH✡MER demo',nx:'<b>You, now:</b> OK my email offering him 5 demo slots. I send it from dave@3shamrocks.com'},
- {c:'',t:'Megasport',w:'sports chain, website check scored 70',nx:'<b>Me, today:</b> send their full report and a fixed-price fix offer for you to OK'},
- {c:'',t:'Roisman CPA office',w:'accountants, website check scored 75',nx:'<b>Me, today:</b> same as Megasport'},
- {c:'',t:'Yafit Zaken real estate',w:'asked about the AI check, 84 Google reviews',nx:'<b>Me, today:</b> send her AI report and a small paid next step'},
+ {c:'',t:'Yafit Zaken real estate',w:'AI check: ChatGPT names 5 Modi\'in agents, not her, despite 84 reviews',nx:'<b>You, now:</b> press Send on the ₪1,400 offer in your drafts'},
+ {c:'am',t:'Rotem Levi, Yoav council',w:'security head, asked for a SH✡MER demo',nx:'<b>Waiting on him.</b> You wrote to him today'},
+ {c:'am',t:'Roisman CPA office',w:'got findings and a ₪3,900 offer on 1 Dec',nx:'<b>Quiet.</b> Already followed up once; no more emails'},
  {c:'am',t:'Shachar Eliyahu',w:'recruiter, tech and management roles',nx:'<b>Waiting on her:</b> I asked which company and role. CV only if it fits'},
  {c:'am',t:'Joe of All Trades',w:'proposal sent 2 Dec: ₪950, ₪2,800 or ₪4,900, plus ₪149 a month',nx:'<b>Waiting on Joe and his wife.</b> You send him a WhatsApp on Monday'}
 ];
