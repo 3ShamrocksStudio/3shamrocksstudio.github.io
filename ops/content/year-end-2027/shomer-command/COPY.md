@@ -1,4 +1,5 @@
 # SH✡MER Command · Year-end: council 2027 budgets · LinkedIn post (Hebrew)
+Status: built and verified (REVIEW.md PASS). NOT queued: J8NIX lane post|p-shomer is paused (6 Dec), so the insert was refused. Ready to queue for Sun 13 Dec 09:30 once Dave resumes the lane.
 Set: hol-261205-shomer-command · holiday_id `Council 2027 budgets close (approval due by 1 Jan 2027)|shomer-command|2026-12-05`
 Account: the SHOMER.app (SH✡MER) LinkedIn page. Audience: קב"טים, רבש"צים, מזכירויות יישובים, council security staff.
 Slot: Sun 13 Dec 2026, 09:30 IL (the day after Hanukkah ends; councils post at 09:30 on workdays per PLAYBOOK).

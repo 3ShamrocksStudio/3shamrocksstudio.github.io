@@ -1,2161 +1,2161 @@
 {
-  "title": "3Shamrocks Studio holiday marketing calendar",
-  "range": "2026-12-05 to 2027-12-31 (plus the Hanukkah 2026 sets already covered)",
-  "built": "2026-12-04",
-  "copyright": "(c) 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.",
-  "how_to_use": "date_start/date_end are the observance (or the season it names); publish_window is when the set goes out. A scheduled routine picks entries whose (publish_window.start - lead_time_days) is today or earlier and status is 'to-produce', makes the assets per PLAYBOOK.md, and logs the result in j8_runs.",
-  "brands_in_scope": [
-    "3shamrocks-studio",
-    "curb",
-    "3s-check",
-    "a11y-fix",
-    "shomer",
-    "shomer-command"
-  ],
-  "frozen_zero_work": [
-    "LickPick",
-    "Trashure Hunters",
-    "Chore Royale",
-    "Milo",
-    "FaiRent",
-    "Media Network",
-    "WH33LZ",
-    "R&K"
-  ],
-  "rules": {
-    "shabbat": "SH✡MER publishes nothing from Friday sundown to Saturday nightfall. No DMs or emails to people on Saturday; Friday sends only until 13:00 Israel time.",
-    "outreach_email": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
-    "sensitivity_values": {
-      "none": "normal campaign",
-      "respectful-only": "greeting or quiet value, no offer or CTA push",
-      "no-marketing": "nothing goes out on Israeli channels; pause schedulers"
-    },
-    "assets_null_means": "not used for this set",
-    "blackout_entries": "brand 'all' rows are blackouts: their publish_window is the window when nothing goes out on Israeli channels"
+ "title": "3Shamrocks Studio holiday marketing calendar",
+ "range": "2026-12-05 to 2027-12-31 (plus the Hanukkah 2026 sets already covered)",
+ "built": "2026-12-04",
+ "copyright": "(c) 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.",
+ "how_to_use": "date_start/date_end are the observance (or the season it names); publish_window is when the set goes out. A scheduled routine picks entries whose (publish_window.start - lead_time_days) is today or earlier and status is 'to-produce', makes the assets per PLAYBOOK.md, and logs the result in j8_runs.",
+ "brands_in_scope": [
+  "3shamrocks-studio",
+  "curb",
+  "3s-check",
+  "a11y-fix",
+  "shomer",
+  "shomer-command"
+ ],
+ "frozen_zero_work": [
+  "LickPick",
+  "Trashure Hunters",
+  "Chore Royale",
+  "Milo",
+  "FaiRent",
+  "Media Network",
+  "WH33LZ",
+  "R&K"
+ ],
+ "rules": {
+  "shabbat": "SH✡MER publishes nothing from Friday sundown to Saturday nightfall. No DMs or emails to people on Saturday; Friday sends only until 13:00 Israel time.",
+  "outreach_email": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
+  "sensitivity_values": {
+   "none": "normal campaign",
+   "respectful-only": "greeting or quiet value, no offer or CTA push",
+   "no-marketing": "nothing goes out on Israeli channels; pause schedulers"
   },
-  "entries": [
-    {
-      "date_start": "2026-12-04",
-      "date_end": "2026-12-12",
-      "name": "Hanukkah 2026 (from sundown 4 Dec)",
-      "brand": "3shamrocks-studio",
-      "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
-      "why_it_resonates": {
-        "text": "Israel's family festival; eight evenings of public candle lightings and family gatherings.",
-        "source": "https://www.hebcal.com/holidays/chanukah-2026"
-      },
-      "date_source": "https://www.hebcal.com/holidays/chanukah-2026",
-      "publish_window": {
-        "start": "2026-12-04",
-        "end": "2026-12-12"
-      },
-      "angle": "Eight nights, eight Sprint deliverables (carousel already scheduled Sun 6 Dec 08:30 LinkedIn).",
-      "money_link": "Book a Brand Sprint intro call: https://3shamrocks.com/sprint/",
-      "channels": "Dave's LinkedIn (main), 3Shamrocks Studio LinkedIn page, IG @3shamrocks.studio",
-      "assets": {
-        "site_theme": "Hanukkah theme on the brand's pages (light motif in the brand's own world)",
-        "linkedin_post": "see ops/content/hanukkah-2026",
-        "ig_reel_or_carousel": "see ops/content/hanukkah-2026",
-        "outreach_email_angle": null,
-        "whatsapp_group_post": "Short Hebrew greeting with one true product line"
-      },
-      "lead_time_days": 0,
-      "sensitivity": "none",
-      "status": "covered: scheduled / in production (3S carousel + Mini-me reel)",
-      "weekday_start": "Fri",
-      "id": "hol-261204-3shamrocks-studio"
-    },
-    {
-      "date_start": "2026-12-04",
-      "date_end": "2026-12-12",
-      "name": "Hanukkah 2026 (from sundown 4 Dec)",
-      "brand": "shomer",
-      "audience": "Israeli residents and families (HE)",
-      "why_it_resonates": {
-        "text": "Israel's family festival; eight evenings of public candle lightings and family gatherings.",
-        "source": "https://www.hebcal.com/holidays/chanukah-2026"
-      },
-      "date_source": "https://www.hebcal.com/holidays/chanukah-2026",
-      "publish_window": {
-        "start": "2026-12-04",
-        "end": "2026-12-12"
-      },
-      "angle": "A neighbour behind every lit window: one tap tells the people you chose where you are (reel v4).",
-      "money_link": "Install on Android or open the web app: https://www.shomer-app.co.il/",
-      "channels": "IG @shomer.app (20:00-21:30 IL, never on Shabbat), SHOMER.app LinkedIn page, WhatsApp groups (Dave pastes)",
-      "assets": {
-        "site_theme": "Hanukkah theme on the brand's pages (light motif in the brand's own world)",
-        "linkedin_post": "see ops/content/hanukkah-2026",
-        "ig_reel_or_carousel": "see ops/content/hanukkah-2026",
-        "outreach_email_angle": null,
-        "whatsapp_group_post": "Short Hebrew greeting with one true product line"
-      },
-      "lead_time_days": 0,
-      "sensitivity": "none",
-      "status": "covered: in production (reel v4)",
-      "weekday_start": "Fri",
-      "id": "hol-261204-shomer"
-    },
-    {
-      "date_start": "2026-12-04",
-      "date_end": "2026-12-12",
-      "name": "Hanukkah 2026 (from sundown 4 Dec)",
-      "brand": "shomer-command",
-      "audience": "Israeli council heads, municipal security officers and community-safety managers (HE)",
-      "why_it_resonates": {
-        "text": "Israel's family festival; eight evenings of public candle lightings and family gatherings.",
-        "source": "https://www.hebcal.com/holidays/chanukah-2026"
-      },
-      "date_source": "https://www.hebcal.com/holidays/chanukah-2026",
-      "publish_window": {
-        "start": "2026-12-04",
-        "end": "2026-12-12"
-      },
-      "angle": "Eight evenings of candle lightings, one clear picture for the security officer (demo-mode dashboard image).",
-      "money_link": "Watch the guided demo, then book a pilot call: https://3shamrocks.com/shomer-command/",
-      "channels": "SHOMER.app LinkedIn page + Dave's LinkedIn (09:30 IL, Sun-Thu), 1:1 emails to named officials (sales engine)",
-      "assets": {
-        "site_theme": "Hanukkah theme on the brand's pages (light motif in the brand's own world)",
-        "linkedin_post": "see ops/content/hanukkah-2026",
-        "ig_reel_or_carousel": "see ops/content/hanukkah-2026",
-        "outreach_email_angle": null,
-        "whatsapp_group_post": "Short Hebrew greeting with one true product line"
-      },
-      "lead_time_days": 0,
-      "sensitivity": "none",
-      "status": "covered: built, waiting on verifier PASS",
-      "weekday_start": "Fri",
-      "id": "hol-261204-shomer-command"
-    },
-    {
-      "date_start": "2026-12-05",
-      "date_end": "2026-12-31",
-      "name": "Year-end: before 2027, does AI recommend your business?",
-      "brand": "3s-check",
-      "audience": "Israeli small businesses: clinics, accountants, realtors, shops (HE)",
-      "why_it_resonates": {
-        "text": "Year-end is when owners look back at the year and plan January. In Israel, November was the strongest online spending month of 2024 (Maariv).",
-        "source": "https://www.maariv.co.il/economy/israel/article-1247460"
-      },
-      "date_source": "https://www.maariv.co.il/economy/israel/article-1247460",
-      "publish_window": {
-        "start": "2026-12-20",
-        "end": "2026-12-24"
-      },
-      "angle": "Ask ChatGPT who the best accountant in your town is. Are you on the list? One free check, about a minute, before 2027.",
-      "money_link": "Run the free business check: https://3shamrocks.com/check/",
-      "channels": "Dave's LinkedIn (HE, 08:30 IL), IG @3shamrocks.studio (20:00-21:30 IL), WhatsApp groups (Dave pastes)",
-      "assets": {
-        "site_theme": "Check page: year-end band on the lab-results sheet ('בדיקת סוף שנה')",
-        "linkedin_post": "Dave's LinkedIn HE 08:30 Sun, one real anonymised result sheet",
-        "ig_reel_or_carousel": "Carousel 4:5 in the Check look (lab sheet, yellow + teal caps), reel optional",
-        "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
-        "whatsapp_group_post": "Business-owner groups: plain Hebrew, one question, the link"
-      },
-      "lead_time_days": 5,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Sat",
-      "id": "hol-261205-3s-check"
-    },
-    {
-      "date_start": "2026-12-05",
-      "date_end": "2026-12-31",
-      "name": "Year-end: plan your 2027 brand (Q4 budget close)",
-      "brand": "3shamrocks-studio",
-      "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
-      "why_it_resonates": {
-        "text": "Teams often use up remaining budget before it resets at year-end (Digiday), and many plan the next year in December (our reasoning, not from the source).",
-        "source": "https://digiday.com/marketing/irrational-budget-dumping-end-year-means-use-lose-marketing-projects"
-      },
-      "date_source": "https://digiday.com/marketing/irrational-budget-dumping-end-year-means-use-lose-marketing-projects",
-      "publish_window": {
-        "start": "2026-12-15",
-        "end": "2026-12-24"
-      },
-      "angle": "Before 2027 starts, give the brand one rulebook so every screen, deck and AI-made asset stays on brand: a 7-day Sprint in January.",
-      "money_link": "Book a Brand Sprint intro call: https://3shamrocks.com/sprint/",
-      "channels": "Dave's LinkedIn (main), 3Shamrocks Studio LinkedIn page, IG @3shamrocks.studio",
-      "assets": {
-        "site_theme": "3S home: 'Book a January Sprint slot' strip in 3SDS (winter look)",
-        "linkedin_post": "Dave's LinkedIn: HE 08:30 Tue + EN 16:00 Wed, storytelling voice, one real case decision",
-        "ig_reel_or_carousel": "Carousel 4:5, 'Design decision' format: one rule per slide, last slide the Sprint",
-        "outreach_email_angle": "Opted-in subscribers only. Dave contacts past clients and friends himself; the routine sends them nothing",
-        "whatsapp_group_post": "Founder groups: one honest line + link"
-      },
-      "lead_time_days": 7,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Sat",
-      "id": "hol-261205-3shamrocks-studio"
-    },
-    {
-      "date_start": "2026-12-05",
-      "date_end": "2026-12-31",
-      "name": "Council 2027 budgets close (approval due by 1 Jan 2027)",
-      "brand": "shomer-command",
-      "audience": "Israeli council heads, municipal security officers and community-safety managers (HE)",
-      "why_it_resonates": {
-        "text": "Councils must approve the yearly budget by the first day of the fiscal year (1 Jan); drafts went to council by 31 Oct.",
-        "source": "https://www.gov.il/BlobFolder/guide/guides-for-selected1/he/home_main_local-government_Information-guides_commity-guides-finances.pdf"
-      },
-      "date_source": "https://www.gov.il/BlobFolder/guide/guides-for-selected1/he/home_main_local-government_Information-guides_commity-guides-finances.pdf",
-      "publish_window": {
-        "start": "2026-12-13",
-        "end": "2026-12-31"
-      },
-      "angle": "2027 starts with one clear picture: events on a map without names, every response logged, a report the council can read.",
-      "money_link": "Watch the guided demo, then book a pilot call: https://3shamrocks.com/shomer-command/",
-      "channels": "SHOMER.app LinkedIn page + Dave's LinkedIn (09:30 IL, Sun-Thu), 1:1 emails to named officials (sales engine)",
-      "assets": {
-        "site_theme": "Command landing: year-end note 'Start 2027 with a pilot' (no price)",
-        "linkedin_post": "HE post + real demo-mode dashboard screen labelled 'הדגמה · נתונים לדוגמה', Sun-Thu 09:30",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": "1:1 personal emails to named security officers already in the pipeline: 'pilot from January, fits the security line you are approving now'",
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 5,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "note": "Mevaker: many councils approve late, so the same angle holds Jan-Mar 2027 (see 2027-01 entry).",
-      "weekday_start": "Sat",
-      "id": "hol-261205-shomer-command"
-    },
-    {
-      "date_start": "2026-12-10",
-      "date_end": "2026-12-10",
-      "name": "Human Rights Day",
-      "brand": "curb",
-      "audience": "Online store owners and web agencies in the EU, US, UK and Israel (EN)",
-      "why_it_resonates": {
-        "text": "UN day; accessibility is framed as a right of people with disabilities.",
-        "source": "https://www.un.org/en/observances/human-rights-day"
-      },
-      "date_source": "https://www.un.org/en/observances/human-rights-day",
-      "publish_window": {
-        "start": "2026-12-10",
-        "end": "2026-12-10"
-      },
-      "angle": "Can everyone actually use your store? Automated tools catch part of the barriers; start with the free check, then a short manual pass.",
-      "money_link": "Run the free check: https://3shamrocks.com/curb/",
-      "channels": "Dave's LinkedIn (EN, 16:00-18:00 IL), 3Shamrocks Studio LinkedIn page, Curb site",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "EN single image + post, Dave's LinkedIn 16:00 IL (brief mkt-261210-a11y, now carried by Curb)",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": null,
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 3,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Thu",
-      "id": "hol-261210-curb"
-    },
-    {
-      "date_start": "2026-12-25",
-      "date_end": "2027-01-01",
-      "name": "Christmas and New Year: start 2027 accessible",
-      "brand": "curb",
-      "audience": "Online store owners and web agencies in the EU, US, UK and Israel (EN)",
-      "why_it_resonates": {
-        "text": "After the holiday trading peak, January is a natural time for store owners to review and fix their sites (our reasoning; the source only confirms the dates).",
-        "source": "https://www.timeanddate.com/holidays/israel/christmas-day"
-      },
-      "date_source": "https://www.timeanddate.com/holidays/israel/christmas-day",
-      "publish_window": {
-        "start": "2026-12-18",
-        "end": "2027-01-04"
-      },
-      "angle": "The holiday rush is over. Before January sales, put your checkout on the kerb: run the free check and fix what blocks people first.",
-      "money_link": "Run the free check: https://3shamrocks.com/curb/",
-      "channels": "Dave's LinkedIn (EN, 16:00-18:00 IL), 3Shamrocks Studio LinkedIn page, Curb site",
-      "assets": {
-        "site_theme": "Curb: winter kerb theme (snow on the yellow kerb dots) 18 Dec - 4 Jan",
-        "linkedin_post": "EN post, Dave's LinkedIn Mon 28 Dec 16:00 IL (US morning)",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 7,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Fri",
-      "id": "hol-261225-curb"
-    },
-    {
-      "date_start": "2026-12-31",
-      "date_end": "2027-01-01",
-      "name": "New Year 2027: my studio's 20th year",
-      "brand": "3shamrocks-studio",
-      "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
-      "why_it_resonates": {
-        "text": "Calendar year turns; founders set plans for 2027. Studio has run since 2007.",
-        "source": "https://3shamrocks.com/"
-      },
-      "date_source": "https://www.timeanddate.com/holidays/israel/new-year-day",
-      "publish_window": {
-        "start": "2026-12-31",
-        "end": "2027-01-03"
-      },
-      "angle": "2007 to 2027 as one line of real milestones, ending on what I build for founders in 2027 (brief mkt-270101-studio).",
-      "money_link": "Book a Brand Sprint intro call: https://3shamrocks.com/sprint/",
-      "channels": "Dave's LinkedIn (main), 3Shamrocks Studio LinkedIn page, IG @3shamrocks.studio",
-      "assets": {
-        "site_theme": "3S home: '20th year' mark in the footer strip from 1 Jan",
-        "linkedin_post": "EN Thu 31 Dec 16:00, HE Sun 3 Jan 08:30",
-        "ig_reel_or_carousel": "Carousel 4:5, timeline",
-        "outreach_email_angle": "Opted-in subscribers only. Dave contacts past clients and friends himself; the routine sends them nothing",
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 7,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Thu",
-      "id": "hol-261231-3shamrocks-studio"
-    },
-    {
-      "date_start": "2026-12-31",
-      "date_end": "2026-12-31",
-      "name": "New Year's Eve (Silvester)",
-      "brand": "shomer",
-      "audience": "Israeli residents and families (HE)",
-      "why_it_resonates": {
-        "text": "Israelis go out on 31 Dec night; friends head home late.",
-        "source": "https://www.timeanddate.com/holidays/israel/new-year-day"
-      },
-      "date_source": "https://www.timeanddate.com/holidays/israel/new-year-day",
-      "publish_window": {
-        "start": "2026-12-31",
-        "end": "2026-12-31"
-      },
-      "angle": "Going out tonight? Tell your guardians when you should be home (brief mkt-261231-shomer; feature must work on the current build).",
-      "money_link": "Install on Android or open the web app: https://www.shomer-app.co.il/",
-      "channels": "IG @shomer.app (20:00-21:30 IL, never on Shabbat), SHOMER.app LinkedIn page, WhatsApp groups (Dave pastes)",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "SHOMER.app page, same reel",
-        "ig_reel_or_carousel": "Reel 9:16, hyper-real scene, Hebrew, AI label",
-        "outreach_email_angle": null,
-        "whatsapp_group_post": "Friends groups: one warm line + link"
-      },
-      "lead_time_days": 10,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Thu",
-      "id": "hol-261231-shomer"
-    },
-    {
-      "date_start": "2027-01-01",
-      "date_end": "2027-03-31",
-      "name": "Late council budget approvals (Q1)",
-      "brand": "shomer-command",
-      "audience": "Israeli council heads, municipal security officers and community-safety managers (HE)",
-      "why_it_resonates": {
-        "text": "Many councils approve budgets after 1 Jan; a large share ran without an approved budget mid-year in the State Comptroller's review.",
-        "source": "https://library.mevaker.gov.il/sites/DigitalLibrary/Pages/Reports/7497-6.aspx"
-      },
-      "date_source": "https://library.mevaker.gov.il/sites/DigitalLibrary/Pages/Reports/7497-6.aspx",
-      "publish_window": {
-        "start": "2027-01-03",
-        "end": "2027-03-31"
-      },
-      "angle": "Your security line is being finalised now: start a pilot this quarter and show residents a working picture by Passover.",
-      "money_link": "Watch the guided demo, then book a pilot call: https://3shamrocks.com/shomer-command/",
-      "channels": "SHOMER.app LinkedIn page + Dave's LinkedIn (09:30 IL, Sun-Thu), 1:1 emails to named officials (sales engine)",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "Monthly HE post, real demo screen",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": "1:1 personal emails to named officers (sales engine)",
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 7,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Fri",
-      "id": "hol-270101-shomer-command"
-    },
-    {
-      "date_start": "2027-01-04",
-      "date_end": "2027-01-04",
-      "name": "World Braille Day (Hebrew)",
-      "brand": "a11y-fix",
-      "audience": "Israeli businesses and Israeli web studios (HE)",
-      "why_it_resonates": {
-        "text": "UN day for braille and access for blind people.",
-        "source": "https://www.un.org/en/observances/braille-day/background"
-      },
-      "date_source": "https://www.un.org/en/observances/braille-day/background",
-      "publish_window": {
-        "start": "2027-01-04",
-        "end": "2027-01-04"
-      },
-      "angle": "Blind visitors read your site with a screen reader. A week of real fixes in code, not an overlay plugin.",
-      "money_link": "Book the one-week fix: https://3shamrocks.com/a11y/fix/",
-      "channels": "Dave's LinkedIn (HE, 08:30 IL), 3Shamrocks Studio LinkedIn page, WhatsApp groups (Dave pastes)",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "HE post 08:30, one real before/after from a fixed page",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
-        "whatsapp_group_post": "Web-studio groups: one line + link"
-      },
-      "lead_time_days": 4,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Mon",
-      "id": "hol-270104-a11y-fix"
-    },
-    {
-      "date_start": "2027-01-04",
-      "date_end": "2027-01-04",
-      "name": "World Braille Day",
-      "brand": "curb",
-      "audience": "Online store owners and web agencies in the EU, US, UK and Israel (EN)",
-      "why_it_resonates": {
-        "text": "UN day for braille and access for blind people.",
-        "source": "https://www.un.org/en/observances/braille-day/background"
-      },
-      "date_source": "https://www.un.org/en/observances/braille-day/background",
-      "publish_window": {
-        "start": "2027-01-04",
-        "end": "2027-01-04"
-      },
-      "angle": "Braille gave blind readers the page. Alt text gives them your store. The free check flags images with no alt text.",
-      "money_link": "Run the free check: https://3shamrocks.com/curb/",
-      "channels": "Dave's LinkedIn (EN, 16:00-18:00 IL), 3Shamrocks Studio LinkedIn page, Curb site",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "EN post 16:00 IL",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": null,
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 4,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Mon",
-      "id": "hol-270104-curb"
-    },
-    {
-      "date_start": "2027-01-25",
-      "date_end": "2027-01-27",
-      "name": "Cybertech Global Tel Aviv 2027",
-      "brand": "3shamrocks-studio",
-      "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
-      "why_it_resonates": {
-        "text": "Israel's largest cyber conference gathers Israeli cyber founders and buyers in Tel Aviv.",
-        "source": "https://dealroom.co/events/cybertech-global-tel-aviv-2027/"
-      },
-      "date_source": "https://dealroom.co/events/cybertech-global-tel-aviv-2027/",
-      "publish_window": {
-        "start": "2027-01-25",
-        "end": "2027-01-27"
-      },
-      "angle": "Every cyber brand is a padlock and a shield. Show one real decision that made a security product look calm and different.",
-      "money_link": "Book a Brand Sprint intro call: https://3shamrocks.com/sprint/",
-      "channels": "Dave's LinkedIn (main), 3Shamrocks Studio LinkedIn page, IG @3shamrocks.studio",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "Dave's LinkedIn EN Mon 25 Jan 08:30",
-        "ig_reel_or_carousel": "Carousel, 'Design decision' format",
-        "outreach_email_angle": null,
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 7,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Mon",
-      "id": "hol-270125-3shamrocks-studio"
-    },
-    {
-      "date_start": "2027-01-28",
-      "date_end": "2027-01-28",
-      "name": "Data Privacy Day",
-      "brand": "shomer-command",
-      "audience": "Israeli council heads, municipal security officers and community-safety managers (HE)",
-      "why_it_resonates": {
-        "text": "International day for privacy; councils are wary of tools that track residents.",
-        "source": "https://www.staysafeonline.org/press/on-january-28-data-privacy-day-encourages-consumers-to-own-their-privacy-and-businesses-to-improve-their-data-privacy-practices"
-      },
-      "date_source": "https://www.staysafeonline.org/press/on-january-28-data-privacy-day-encourages-consumers-to-own-their-privacy-and-businesses-to-improve-their-data-privacy-practices",
-      "publish_window": {
-        "start": "2027-01-28",
-        "end": "2027-01-28"
-      },
-      "angle": "The dashboard shows events, not people (brief mkt-270128-command; re-check against the published privacy policy).",
-      "money_link": "Watch the guided demo, then book a pilot call: https://3shamrocks.com/shomer-command/",
-      "channels": "SHOMER.app LinkedIn page + Dave's LinkedIn (09:30 IL, Sun-Thu), 1:1 emails to named officials (sales engine)",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "HE post 09:30",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": null,
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 4,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Thu",
-      "id": "hol-270128-shomer-command"
-    },
-    {
-      "date_start": "2027-02-07",
-      "date_end": "2027-02-07",
-      "name": "Family Day (Yom HaMishpacha)",
-      "brand": "shomer",
-      "audience": "Israeli residents and families (HE)",
-      "why_it_resonates": {
-        "text": "Israeli Family Day, 30 Shevat.",
-        "source": "https://www.hebcal.com/holidays/family-day-2027"
-      },
-      "date_source": "https://www.hebcal.com/holidays/family-day-2027",
-      "publish_window": {
-        "start": "2027-02-07",
-        "end": "2027-02-07"
-      },
-      "angle": "Who is in your guardian circle? Three generations add each other (brief mkt-270207-shomer).",
-      "money_link": "Install on Android or open the web app: https://www.shomer-app.co.il/",
-      "channels": "IG @shomer.app (20:00-21:30 IL, never on Shabbat), SHOMER.app LinkedIn page, WhatsApp groups (Dave pastes)",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "SHOMER.app page",
-        "ig_reel_or_carousel": "Reel 9:16, Sunday 19:30",
-        "outreach_email_angle": null,
-        "whatsapp_group_post": "Family groups: one warm line"
-      },
-      "lead_time_days": 10,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Sun",
-      "id": "hol-270207-shomer"
-    },
-    {
-      "date_start": "2027-02-09",
-      "date_end": "2027-02-09",
-      "name": "Safer Internet Day",
-      "brand": "shomer",
-      "audience": "Israeli residents and families (HE)",
-      "why_it_resonates": {
-        "text": "EU-led day for online safety of children and families.",
-        "source": "https://better-internet-for-kids.europa.eu/en/events/safer-internet-day-sid-2027"
-      },
-      "date_source": "https://better-internet-for-kids.europa.eu/en/events/safer-internet-day-sid-2027",
-      "publish_window": {
-        "start": "2027-02-09",
-        "end": "2027-02-09"
-      },
-      "angle": "A safety app that knows less about you: dots, not names (brief mkt-270209-shomer).",
-      "money_link": "Install on Android or open the web app: https://www.shomer-app.co.il/",
-      "channels": "IG @shomer.app (20:00-21:30 IL, never on Shabbat), SHOMER.app LinkedIn page, WhatsApp groups (Dave pastes)",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "SHOMER.app page",
-        "ig_reel_or_carousel": "Carousel 4:5, 20:30",
-        "outreach_email_angle": null,
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 5,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Tue",
-      "id": "hol-270209-shomer"
-    },
-    {
-      "date_start": "2027-03-08",
-      "date_end": "2027-03-08",
-      "name": "International Women's Day",
-      "brand": "shomer",
-      "audience": "Israeli residents and families (HE)",
-      "why_it_resonates": {
-        "text": "UN day for women's rights and safety.",
-        "source": "https://www.un.org/en/observances/womens-day"
-      },
-      "date_source": "https://www.un.org/en/observances/womens-day",
-      "publish_window": {
-        "start": "2027-03-08",
-        "end": "2027-03-08"
-      },
-      "angle": "Walking home late, she chooses who knows where she is. Calm and strong, no fear imagery.",
-      "money_link": "none: respectful-only, no offer or call to action",
-      "channels": "IG @shomer.app (20:00-21:30 IL, never on Shabbat), SHOMER.app LinkedIn page, WhatsApp groups (Dave pastes)",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "SHOMER.app page",
-        "ig_reel_or_carousel": "Reel 9:16, hyper-real, AI label, 20:30",
-        "outreach_email_angle": null,
-        "whatsapp_group_post": "One line + link"
-      },
-      "lead_time_days": 10,
-      "sensitivity": "respectful-only",
-      "status": "to-produce",
-      "weekday_start": "Mon",
-      "id": "hol-270308-shomer"
-    },
-    {
-      "date_start": "2027-03-22",
-      "date_end": "2027-03-24",
-      "name": "Purim: your brand in costume",
-      "brand": "3shamrocks-studio",
-      "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
-      "why_it_resonates": {
-        "text": "Purim's costume tradition; light humour lands well with Israeli founders on LinkedIn.",
-        "source": "https://www.hebcal.com/holidays/purim-2027"
-      },
-      "date_source": "https://www.hebcal.com/holidays/purim-2027",
-      "publish_window": {
-        "start": "2027-03-15",
-        "end": "2027-03-22"
-      },
-      "angle": "Is your product wearing someone else's costume? One real case where I took the costume off.",
-      "money_link": "Book a Brand Sprint intro call: https://3shamrocks.com/sprint/",
-      "channels": "Dave's LinkedIn (main), 3Shamrocks Studio LinkedIn page, IG @3shamrocks.studio",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "Dave's LinkedIn HE, light self-deprecating story",
-        "ig_reel_or_carousel": "Carousel, studio-life (Mini-me allowed, 1 in 9)",
-        "outreach_email_angle": null,
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 7,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Mon",
-      "id": "hol-270322-3shamrocks-studio"
-    },
-    {
-      "date_start": "2027-03-22",
-      "date_end": "2027-03-24",
-      "name": "Purim (from sundown 22 Mar; Shushan Purim 24 Mar in Jerusalem)",
-      "brand": "shomer",
-      "audience": "Israeli residents and families (HE)",
-      "why_it_resonates": {
-        "text": "Costume parties and street celebrations; teens out late. School vacation 23-24 Mar.",
-        "source": "https://www.hebcal.com/holidays/purim-2027"
-      },
-      "date_source": "https://www.hebcal.com/holidays/purim-2027",
-      "publish_window": {
-        "start": "2027-03-21",
-        "end": "2027-03-22"
-      },
-      "angle": "Costume on, guardians on: before the party, set 'tell me I got home'.",
-      "money_link": "Install on Android or open the web app: https://www.shomer-app.co.il/",
-      "channels": "IG @shomer.app (20:00-21:30 IL, never on Shabbat), SHOMER.app LinkedIn page, WhatsApp groups (Dave pastes)",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "SHOMER.app page",
-        "ig_reel_or_carousel": "Reel 9:16, 20:30 on 21 Mar",
-        "outreach_email_angle": null,
-        "whatsapp_group_post": "Parents' groups: one line + link"
-      },
-      "lead_time_days": 10,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Mon",
-      "id": "hol-270322-shomer"
-    },
-    {
-      "date_start": "2027-03-22",
-      "date_end": "2027-03-24",
-      "name": "Purim events: council event nights",
-      "brand": "shomer-command",
-      "audience": "Israeli council heads, municipal security officers and community-safety managers (HE)",
-      "why_it_resonates": {
-        "text": "Councils run public Purim events (Adloyada, street parties) with security teams on duty.",
-        "source": "https://www.hebcal.com/holidays/purim-2027"
-      },
-      "date_source": "https://www.hebcal.com/holidays/purim-2027",
-      "publish_window": {
-        "start": "2027-03-14",
-        "end": "2027-03-18"
-      },
-      "angle": "One map for event night: where help is needed, who answered, logged for the morning report.",
-      "money_link": "Watch the guided demo, then book a pilot call: https://3shamrocks.com/shomer-command/",
-      "channels": "SHOMER.app LinkedIn page + Dave's LinkedIn (09:30 IL, Sun-Thu), 1:1 emails to named officials (sales engine)",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "HE post Sun 14 Mar 09:30, real demo screen",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": "1:1 to officers with an open conversation",
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 7,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Mon",
-      "id": "hol-270322-shomer-command"
-    },
-    {
-      "date_start": "2027-04-21",
-      "date_end": "2027-04-28",
-      "name": "Before Passover: spring-clean your business online",
-      "brand": "3s-check",
-      "audience": "Israeli small businesses: clinics, accountants, realtors, shops (HE)",
-      "why_it_resonates": {
-        "text": "Passover cleaning is a national ritual; Israeli businesses then slow down for the holiday (22-28 Apr, school out 13-28 Apr).",
-        "source": "https://www.hebcal.com/holidays/pesach-2027"
-      },
-      "date_source": "https://www.hebcal.com/holidays/pesach-2027",
-      "publish_window": {
-        "start": "2027-03-28",
-        "end": "2027-04-15"
-      },
-      "angle": "You cleaned the shop for Pesach. Clean how AI and Google see it too: one free check, what to fix first.",
-      "money_link": "Run the free business check: https://3shamrocks.com/check/",
-      "channels": "Dave's LinkedIn (HE, 08:30 IL), IG @3shamrocks.studio (20:00-21:30 IL), WhatsApp groups (Dave pastes)",
-      "assets": {
-        "site_theme": "Check page: Pesach band (lab sheet, 'בדיקת ניקיון')",
-        "linkedin_post": "Dave's LinkedIn HE 08:30",
-        "ig_reel_or_carousel": "Carousel 4:5 + short reel",
-        "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
-        "whatsapp_group_post": "Business-owner groups"
-      },
-      "lead_time_days": 10,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Wed",
-      "id": "hol-270421-3s-check"
-    },
-    {
-      "date_start": "2027-04-21",
-      "date_end": "2027-04-28",
-      "name": "Before Passover: accessible before the holiday",
-      "brand": "a11y-fix",
-      "audience": "Israeli businesses and Israeli web studios (HE)",
-      "why_it_resonates": {
-        "text": "Business slows over Passover; owners and web studios clear small projects before it.",
-        "source": "https://www.hebcal.com/holidays/pesach-2027"
-      },
-      "date_source": "https://www.hebcal.com/holidays/pesach-2027",
-      "publish_window": {
-        "start": "2027-03-28",
-        "end": "2027-04-08"
-      },
-      "angle": "Book the fix before the holiday, come back to a site that passes IS 5568 with a dated re-test.",
-      "money_link": "Book the one-week fix: https://3shamrocks.com/a11y/fix/",
-      "channels": "Dave's LinkedIn (HE, 08:30 IL), 3Shamrocks Studio LinkedIn page, WhatsApp groups (Dave pastes)",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "HE post 08:30",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
-        "whatsapp_group_post": "Web-studio groups"
-      },
-      "lead_time_days": 7,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Wed",
-      "id": "hol-270421-a11y-fix"
-    },
-    {
-      "date_start": "2027-04-21",
-      "date_end": "2027-04-28",
-      "name": "Passover: travel and empty homes",
-      "brand": "shomer",
-      "audience": "Israeli residents and families (HE)",
-      "why_it_resonates": {
-        "text": "Police warn burglars target homes on Seder eve and Chol HaMoed while families travel; don't post live locations.",
-        "source": "https://www.maariv.co.il/news/law/article-1303432"
-      },
-      "date_source": "https://www.hebcal.com/holidays/pesach-2027",
-      "publish_window": {
-        "start": "2027-04-13",
-        "end": "2027-04-20"
-      },
-      "angle": "Going away for the Seder? A neighbour you chose can keep an eye. And keep your live location private: SH✡MER shares it only with your guardians.",
-      "money_link": "Install on Android or open the web app: https://www.shomer-app.co.il/",
-      "channels": "IG @shomer.app (20:00-21:30 IL, never on Shabbat), SHOMER.app LinkedIn page, WhatsApp groups (Dave pastes)",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "SHOMER.app page",
-        "ig_reel_or_carousel": "Reel 9:16, 20:30 on 18 Apr",
-        "outreach_email_angle": null,
-        "whatsapp_group_post": "Neighbourhood groups"
-      },
-      "lead_time_days": 10,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Wed",
-      "id": "hol-270421-shomer"
-    },
-    {
-      "date_start": "2027-04-26",
-      "date_end": "2027-04-26",
-      "name": "ADA Title II web rule: first compliance date (US public entities 50,000+)",
-      "brand": "curb",
-      "audience": "Online store owners and web agencies in the EU, US, UK and Israel (EN)",
-      "why_it_resonates": {
-        "text": "US state and local governments of 50,000+ must meet WCAG 2.1 AA from 26 Apr 2027; agencies that build their sites need proof.",
-        "source": "https://www.ada.gov/title-ii-web-rule/"
-      },
-      "date_source": "https://www.ada.gov/title-ii-web-rule/",
-      "publish_window": {
-        "start": "2027-04-12",
-        "end": "2027-04-26"
-      },
-      "angle": "For web agencies with public-sector clients: run every client site through the free check before the date, then fix the serious issues.",
-      "money_link": "Run the free check: https://3shamrocks.com/curb/",
-      "channels": "Dave's LinkedIn (EN, 16:00-18:00 IL), 3Shamrocks Studio LinkedIn page, Curb site",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "EN post 16:00 IL, 2 weeks before (12 Apr) + on the day",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 14,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "note": "Curb sells to stores and agencies; this date is for agencies only. No legal advice.",
-      "weekday_start": "Mon",
-      "id": "hol-270426-curb"
-    },
-    {
-      "date_start": "2027-05-03",
-      "date_end": "2027-05-04",
-      "name": "Yom HaShoah (Holocaust Remembrance Day), from sundown 3 May",
-      "brand": "all",
-      "audience": "Every Israeli-facing channel of every brand",
-      "why_it_resonates": {
-        "text": "National day of mourning in Israel; commercial content is out of place.",
-        "source": "https://www.hebcal.com/holidays/yom-hashoah-2027"
-      },
-      "date_source": "https://www.hebcal.com/holidays/yom-hashoah-2027",
-      "publish_window": {
-        "start": "2027-05-03",
-        "end": "2027-05-04"
-      },
-      "angle": "No posts, no outreach, no scheduled items on Israeli channels. Pause schedulers.",
-      "money_link": "none: no promotion",
-      "channels": "none",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": null,
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": null,
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 0,
-      "sensitivity": "no-marketing",
-      "status": "to-produce",
-      "weekday_start": "Mon",
-      "id": "hol-270503-all"
-    },
-    {
-      "date_start": "2027-05-10",
-      "date_end": "2027-05-11",
-      "name": "Yom HaZikaron (Memorial Day), from sundown 10 May",
-      "brand": "all",
-      "audience": "Every Israeli-facing channel of every brand",
-      "why_it_resonates": {
-        "text": "Memorial Day for fallen soldiers and victims of terror; the whole country stops.",
-        "source": "https://www.hebcal.com/holidays/yom-hazikaron-2027"
-      },
-      "date_source": "https://www.hebcal.com/holidays/yom-hazikaron-2027",
-      "publish_window": {
-        "start": "2027-05-10",
-        "end": "2027-05-11"
-      },
-      "angle": "No posts, no outreach. Independence Day content may go out only after nightfall on 11 May.",
-      "money_link": "none: no promotion",
-      "channels": "none",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": null,
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": null,
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 0,
-      "sensitivity": "no-marketing",
-      "status": "to-produce",
-      "weekday_start": "Mon",
-      "id": "hol-270510-all"
-    },
-    {
-      "date_start": "2027-05-11",
-      "date_end": "2027-05-12",
-      "name": "Independence Day (from nightfall 11 May)",
-      "brand": "3shamrocks-studio",
-      "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
-      "why_it_resonates": {
-        "text": "National celebration straight after Memorial Day; pride in Israeli-made work.",
-        "source": "https://www.hebcal.com/holidays/yom-haatzmaut-2027"
-      },
-      "date_source": "https://www.hebcal.com/holidays/yom-haatzmaut-2027",
-      "publish_window": {
-        "start": "2027-05-12",
-        "end": "2027-05-12"
-      },
-      "angle": "One quiet post: Israeli products I'm proud of, only after Memorial Day ends.",
-      "money_link": "Book a Brand Sprint intro call: https://3shamrocks.com/sprint/",
-      "channels": "Dave's LinkedIn (main), 3Shamrocks Studio LinkedIn page, IG @3shamrocks.studio",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "HE post 12 May 10:00, no pitch",
-        "ig_reel_or_carousel": "Single image",
-        "outreach_email_angle": null,
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 5,
-      "sensitivity": "respectful-only",
-      "status": "to-produce",
-      "weekday_start": "Tue",
-      "id": "hol-270511-3shamrocks-studio"
-    },
-    {
-      "date_start": "2027-05-11",
-      "date_end": "2027-05-12",
-      "name": "Independence Day events",
-      "brand": "shomer-command",
-      "audience": "Israeli council heads, municipal security officers and community-safety managers (HE)",
-      "why_it_resonates": {
-        "text": "Councils run large public celebrations the night after Memorial Day.",
-        "source": "https://www.hebcal.com/holidays/yom-haatzmaut-2027"
-      },
-      "date_source": "https://www.hebcal.com/holidays/yom-haatzmaut-2027",
-      "publish_window": {
-        "start": "2027-05-11T20:30",
-        "end": "2027-05-12"
-      },
-      "angle": "Do not post on 10-11 May. Before (Sun 2 May): one map for the celebration night.",
-      "money_link": "none: respectful-only, no offer or call to action",
-      "channels": "SHOMER.app LinkedIn page + Dave's LinkedIn (09:30 IL, Sun-Thu), 1:1 emails to named officials (sales engine)",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "HE post on Independence Day evening (after Memorial Day ends), no CTA",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": "1:1 to officers in conversation",
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 10,
-      "sensitivity": "respectful-only",
-      "status": "to-produce",
-      "weekday_start": "Tue",
-      "id": "hol-270511-shomer-command"
-    },
-    {
-      "date_start": "2027-05-20",
-      "date_end": "2027-05-20",
-      "name": "Global Accessibility Awareness Day (Hebrew)",
-      "brand": "a11y-fix",
-      "audience": "Israeli businesses and Israeli web studios (HE)",
-      "why_it_resonates": {
-        "text": "Global day for digital accessibility; a natural, timely reason to talk about accessibility in Hebrew too.",
-        "source": "https://nationaltoday.com/global-accessibility-awareness-day/"
-      },
-      "date_source": "https://nationaltoday.com/global-accessibility-awareness-day/",
-      "publish_window": {
-        "start": "2027-05-20",
-        "end": "2027-05-20"
-      },
-      "angle": "On GAAD, fix it for real: code fixes, accessibility statement and a dated re-test, no overlay plugin.",
-      "money_link": "Book the one-week fix: https://3shamrocks.com/a11y/fix/",
-      "channels": "Dave's LinkedIn (HE, 08:30 IL), 3Shamrocks Studio LinkedIn page, WhatsApp groups (Dave pastes)",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "HE post 08:30",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
-        "whatsapp_group_post": "Web-studio groups"
-      },
-      "lead_time_days": 14,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Thu",
-      "id": "hol-270520-a11y-fix"
-    },
-    {
-      "date_start": "2027-05-20",
-      "date_end": "2027-05-20",
-      "name": "Global Accessibility Awareness Day (GAAD)",
-      "brand": "curb",
-      "audience": "Online store owners and web agencies in the EU, US, UK and Israel (EN)",
-      "why_it_resonates": {
-        "text": "Third Thursday of May; the accessibility world's biggest day, widely covered in tech and e-commerce.",
-        "source": "https://nationaltoday.com/global-accessibility-awareness-day/"
-      },
-      "date_source": "https://nationaltoday.com/global-accessibility-awareness-day/",
-      "publish_window": {
-        "start": "2027-05-13",
-        "end": "2027-05-21"
-      },
-      "angle": "Twenty seconds: paste your store's URL on GAAD and see what blocks people first.",
-      "money_link": "Run the free check: https://3shamrocks.com/curb/",
-      "channels": "Dave's LinkedIn (EN, 16:00-18:00 IL), 3Shamrocks Studio LinkedIn page, Curb site",
-      "assets": {
-        "site_theme": "Curb: GAAD theme (kerb dots in full colour) 13-21 May",
-        "linkedin_post": "EN post Dave's LinkedIn 16:00 IL + Studio page",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 21,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Thu",
-      "id": "hol-270520-curb"
-    },
-    {
-      "date_start": "2027-05-24",
-      "date_end": "2027-05-25",
-      "name": "Lag BaOmer (bonfire night 24 May)",
-      "brand": "shomer",
-      "audience": "Israeli residents and families (HE)",
-      "why_it_resonates": {
-        "text": "Nationwide bonfire night; kids and teens out late in open fields.",
-        "source": "https://www.hebcal.com/holidays/lag-baomer-2027"
-      },
-      "date_source": "https://www.hebcal.com/holidays/lag-baomer-2027",
-      "publish_window": {
-        "start": "2027-05-23",
-        "end": "2027-05-24"
-      },
-      "angle": "Bonfire night: kids out late, parents at home. Their guardians know where the fire is.",
-      "money_link": "Install on Android or open the web app: https://www.shomer-app.co.il/",
-      "channels": "IG @shomer.app (20:00-21:30 IL, never on Shabbat), SHOMER.app LinkedIn page, WhatsApp groups (Dave pastes)",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "SHOMER.app page",
-        "ig_reel_or_carousel": "Reel 9:16, Sun 23 May 20:30 (22 May is Shabbat)",
-        "outreach_email_angle": null,
-        "whatsapp_group_post": "Parents' groups"
-      },
-      "lead_time_days": 10,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Mon",
-      "id": "hol-270524-shomer"
-    },
-    {
-      "date_start": "2027-05-24",
-      "date_end": "2027-05-25",
-      "name": "Lag BaOmer: council bonfire night",
-      "brand": "shomer-command",
-      "audience": "Israeli council heads, municipal security officers and community-safety managers (HE)",
-      "why_it_resonates": {
-        "text": "Councils manage bonfire sites and patrols on the busiest night out of the year.",
-        "source": "https://www.hebcal.com/holidays/lag-baomer-2027"
-      },
-      "date_source": "https://www.hebcal.com/holidays/lag-baomer-2027",
-      "publish_window": {
-        "start": "2027-05-16",
-        "end": "2027-05-20"
-      },
-      "angle": "Every bonfire field on one map, every call answered and logged for the morning.",
-      "money_link": "Watch the guided demo, then book a pilot call: https://3shamrocks.com/shomer-command/",
-      "channels": "SHOMER.app LinkedIn page + Dave's LinkedIn (09:30 IL, Sun-Thu), 1:1 emails to named officials (sales engine)",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "HE post Sun 16 May 09:30",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": "1:1 to officers in conversation",
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 10,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Mon",
-      "id": "hol-270524-shomer-command"
-    },
-    {
-      "date_start": "2027-06-04",
-      "date_end": "2027-06-04",
-      "name": "Jerusalem Day",
-      "brand": "3shamrocks-studio",
-      "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
-      "why_it_resonates": {
-        "text": "National day marking Jerusalem's reunification; Dave marks it. Politically sensitive for some audiences.",
-        "source": "https://www.hebcal.com/holidays/yom-yerushalayim-2027"
-      },
-      "date_source": "https://www.hebcal.com/holidays/yom-yerushalayim-2027",
-      "publish_window": {
-        "start": "2027-06-04",
-        "end": "2027-06-04"
-      },
-      "angle": "Respectful greeting only: Jerusalem stone, light, one line. No product.",
-      "money_link": "none: respectful-only, no offer or call to action",
-      "channels": "Dave's LinkedIn (main), 3Shamrocks Studio LinkedIn page, IG @3shamrocks.studio",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "HE greeting Fri 4 Jun before 13:00",
-        "ig_reel_or_carousel": "Single image",
-        "outreach_email_angle": null,
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 3,
-      "sensitivity": "respectful-only",
-      "status": "to-produce",
-      "weekday_start": "Fri",
-      "id": "hol-270604-3shamrocks-studio"
-    },
-    {
-      "date_start": "2027-06-15",
-      "date_end": "2027-06-30",
-      "name": "Muni Expo 2027 (local-government conference, late June; date TBA)",
-      "brand": "shomer-command",
-      "audience": "Israeli council heads, municipal security officers and community-safety managers (HE)",
-      "why_it_resonates": {
-        "text": "Local government's central annual conference (Expo Tel Aviv in June 2026) with council heads.",
-        "source": "https://www.maariv.co.il/news/politics/article-1337525"
-      },
-      "date_source": "https://www.maariv.co.il/news/politics/article-1337525",
-      "publish_window": {
-        "start": "2027-06-15",
-        "end": "2027-06-30"
-      },
-      "angle": "Meet-me post before the conference; real demo on a phone, no booth spend.",
-      "money_link": "Watch the guided demo, then book a pilot call: https://3shamrocks.com/shomer-command/",
-      "channels": "SHOMER.app LinkedIn page + Dave's LinkedIn (09:30 IL, Sun-Thu), 1:1 emails to named officials (sales engine)",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "HE post the week before",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": "1:1 to officers in conversation: 'meet at Muni Expo?'",
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 21,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "note": "2027 date not published; check the Local Government Center site in April.",
-      "weekday_start": "Tue",
-      "id": "hol-270615-shomer-command"
-    },
-    {
-      "date_start": "2027-06-20",
-      "date_end": "2027-07-01",
-      "name": "Summer vacation starts (secondary ~20 Jun, primary ~30 Jun)",
-      "brand": "shomer",
-      "audience": "Israeli residents and families (HE)",
-      "why_it_resonates": {
-        "text": "School year ends; teens out at beaches and parties at night all summer.",
-        "source": "https://www.karamel.co.il/%D7%9C%D7%95%D7%97_%D7%97%D7%95%D7%A4%D7%A9%D7%95%D7%AA_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%97%D7%99%D7%A0%D7%95%D7%9A.asp"
-      },
-      "date_source": "https://www.karamel.co.il/%D7%9C%D7%95%D7%97_%D7%97%D7%95%D7%A4%D7%A9%D7%95%D7%AA_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%97%D7%99%D7%A0%D7%95%D7%9A.asp",
-      "publish_window": {
-        "start": "2027-06-20",
-        "end": "2027-07-01"
-      },
-      "angle": "Summer nights out: one tap and the people you chose know where you are.",
-      "money_link": "Install on Android or open the web app: https://www.shomer-app.co.il/",
-      "channels": "IG @shomer.app (20:00-21:30 IL, never on Shabbat), SHOMER.app LinkedIn page, WhatsApp groups (Dave pastes)",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "SHOMER.app page",
-        "ig_reel_or_carousel": "Reel 9:16",
-        "outreach_email_angle": null,
-        "whatsapp_group_post": "Parents' groups"
-      },
-      "lead_time_days": 10,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "note": "Source table and text disagree by one day; confirm on the Ministry calendar.",
-      "weekday_start": "Sun",
-      "id": "hol-270620-shomer"
-    },
-    {
-      "date_start": "2027-06-28",
-      "date_end": "2027-06-28",
-      "name": "European Accessibility Act: 2nd anniversary",
-      "brand": "curb",
-      "audience": "Online store owners and web agencies in the EU, US, UK and Israel (EN)",
-      "why_it_resonates": {
-        "text": "The EAA has applied to e-commerce and other services in the EU since 28 Jun 2025.",
-        "source": "https://www.ccpc.ie/business/european-accessibility-act-becomes-law-in-ireland-on-28-june-2025/"
-      },
-      "date_source": "https://www.ccpc.ie/business/european-accessibility-act-becomes-law-in-ireland-on-28-june-2025/",
-      "publish_window": {
-        "start": "2027-06-21",
-        "end": "2027-06-30"
-      },
-      "angle": "Two years of the EAA. Is your EU store still leaving people at the kerb? Free check, serious issues first.",
-      "money_link": "Run the free check: https://3shamrocks.com/curb/",
-      "channels": "Dave's LinkedIn (EN, 16:00-18:00 IL), 3Shamrocks Studio LinkedIn page, Curb site",
-      "assets": {
-        "site_theme": "Curb: EAA anniversary band 21-30 Jun",
-        "linkedin_post": "EN post 10:00 IL (EU morning) + Studio page",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 21,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "note": "Micro-enterprise exemption exists for services; say 'most EU stores', not 'every'.",
-      "weekday_start": "Mon",
-      "id": "hol-270628-curb"
-    },
-    {
-      "date_start": "2027-07-26",
-      "date_end": "2027-07-26",
-      "name": "ADA anniversary (signed 26 July 1990)",
-      "brand": "curb",
-      "audience": "Online store owners and web agencies in the EU, US, UK and Israel (EN)",
-      "why_it_resonates": {
-        "text": "US disability civil-rights law anniversary; US accessibility conversation peaks.",
-        "source": "https://www.ada.gov/topics/intro-to-ada/"
-      },
-      "date_source": "https://www.ada.gov/topics/intro-to-ada/",
-      "publish_window": {
-        "start": "2027-07-26",
-        "end": "2027-07-26"
-      },
-      "angle": "37 years of the ADA. Your store's checkout: can everyone finish it?",
-      "money_link": "Run the free check: https://3shamrocks.com/curb/",
-      "channels": "Dave's LinkedIn (EN, 16:00-18:00 IL), 3Shamrocks Studio LinkedIn page, Curb site",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "EN post 16:00 IL",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": null,
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 7,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Mon",
-      "id": "hol-270726-curb"
-    },
-    {
-      "date_start": "2027-08-01",
-      "date_end": "2027-10-31",
-      "name": "2028 council budget drafting (draft due to council by 31 Oct 2027)",
-      "brand": "shomer-command",
-      "audience": "Israeli council heads, municipal security officers and community-safety managers (HE)",
-      "why_it_resonates": {
-        "text": "The mayor must submit the draft budget at least two months before the fiscal year: by 31 Oct. Line items are set Aug-Oct.",
-        "source": "https://www.gov.il/BlobFolder/guide/guides-for-selected1/he/home_main_local-government_Information-guides_commity-guides-finances.pdf"
-      },
-      "date_source": "https://www.gov.il/BlobFolder/guide/guides-for-selected1/he/home_main_local-government_Information-guides_commity-guides-finances.pdf",
-      "publish_window": {
-        "start": "2027-08-01",
-        "end": "2027-10-31"
-      },
-      "angle": "Put community safety into the 2028 budget: a running pilot now becomes a line item next year.",
-      "money_link": "Watch the guided demo, then book a pilot call: https://3shamrocks.com/shomer-command/",
-      "channels": "SHOMER.app LinkedIn page + Dave's LinkedIn (09:30 IL, Sun-Thu), 1:1 emails to named officials (sales engine)",
-      "assets": {
-        "site_theme": "Command landing: 'Plan 2028' band from 1 Aug",
-        "linkedin_post": "HE post every two weeks Aug-Oct, real demo screens and pilot proof once available",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": "1:1 personal emails to every named officer and council head in the pipeline",
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 45,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "note": "Biggest money window of the year for Command.",
-      "weekday_start": "Sun",
-      "id": "hol-270801-shomer-command"
-    },
-    {
-      "date_start": "2027-08-11",
-      "date_end": "2027-08-12",
-      "name": "Tisha B'Av (fast day), from sundown 11 Aug",
-      "brand": "all",
-      "audience": "Every Israeli-facing channel of every brand",
-      "why_it_resonates": {
-        "text": "Day of mourning; observant audience (SH✡MER) is offline and sombre.",
-        "source": "https://www.hebcal.com/holidays/tisha-bav-2027"
-      },
-      "date_source": "https://www.hebcal.com/holidays/tisha-bav-2027",
-      "publish_window": {
-        "start": "2027-08-11",
-        "end": "2027-08-12"
-      },
-      "angle": "No promotion on Israeli channels. Global Curb posts may run.",
-      "money_link": "none: no promotion",
-      "channels": "none",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": null,
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": null,
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 0,
-      "sensitivity": "no-marketing",
-      "status": "to-produce",
-      "weekday_start": "Wed",
-      "id": "hol-270811-all"
-    },
-    {
-      "date_start": "2027-08-18",
-      "date_end": "2027-08-18",
-      "name": "Tu B'Av (Israeli love day)",
-      "brand": "shomer",
-      "audience": "Israeli residents and families (HE)",
-      "why_it_resonates": {
-        "text": "Israel's day of love; first dates and nights out.",
-        "source": "https://www.hebcal.com/holidays/tu-bav-2027"
-      },
-      "date_source": "https://www.hebcal.com/holidays/tu-bav-2027",
-      "publish_window": {
-        "start": "2027-08-17",
-        "end": "2027-08-18"
-      },
-      "angle": "First date? You have a code word (check the feature on the current build).",
-      "money_link": "Install on Android or open the web app: https://www.shomer-app.co.il/",
-      "channels": "IG @shomer.app (20:00-21:30 IL, never on Shabbat), SHOMER.app LinkedIn page, WhatsApp groups (Dave pastes)",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "SHOMER.app page",
-        "ig_reel_or_carousel": "Reel 9:16, 20:30 on 17 Aug",
-        "outreach_email_angle": null,
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 10,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Wed",
-      "id": "hol-270818-shomer"
-    },
-    {
-      "date_start": "2027-09-01",
-      "date_end": "2027-10-31",
-      "name": "Black Friday / Cyber Monday prep window",
-      "brand": "curb",
-      "audience": "Online store owners and web agencies in the EU, US, UK and Israel (EN)",
-      "why_it_resonates": {
-        "text": "E-commerce peak-season prep runs from July; listings live by end of September.",
-        "source": "https://www.gelato.com/blog/ecommerce-holiday-calendar-2027"
-      },
-      "date_source": "https://www.gelato.com/blog/ecommerce-holiday-calendar-2027",
-      "publish_window": {
-        "start": "2027-09-01",
-        "end": "2027-10-31"
-      },
-      "angle": "Every shopper you block on Black Friday is a sale you never see. Check and fix before the code freeze.",
-      "money_link": "Run the free check: https://3shamrocks.com/curb/",
-      "channels": "Dave's LinkedIn (EN, 16:00-18:00 IL), 3Shamrocks Studio LinkedIn page, Curb site",
-      "assets": {
-        "site_theme": "Curb: 'before the freeze' band Sep-Oct",
-        "linkedin_post": "EN posts every two weeks, 16:00 IL",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 30,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Wed",
-      "id": "hol-270901-curb"
-    },
-    {
-      "date_start": "2027-09-01",
-      "date_end": "2027-09-01",
-      "name": "Back to school (1 Sep 2027)",
-      "brand": "shomer",
-      "audience": "Israeli residents and families (HE)",
-      "why_it_resonates": {
-        "text": "School year opens Wed 1 Sep; many children walk to school alone for the first time.",
-        "source": "https://www.karamel.co.il/%D7%9C%D7%95%D7%97_%D7%97%D7%95%D7%A4%D7%A9%D7%95%D7%AA_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%97%D7%99%D7%A0%D7%95%D7%9A.asp"
-      },
-      "date_source": "https://www.karamel.co.il/%D7%9C%D7%95%D7%97_%D7%97%D7%95%D7%A4%D7%A9%D7%95%D7%AA_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%97%D7%99%D7%A0%D7%95%D7%9A.asp",
-      "publish_window": {
-        "start": "2027-08-29",
-        "end": "2027-08-31"
-      },
-      "angle": "First time walking to school alone. You're in their guardian circle.",
-      "money_link": "Install on Android or open the web app: https://www.shomer-app.co.il/",
-      "channels": "IG @shomer.app (20:00-21:30 IL, never on Shabbat), SHOMER.app LinkedIn page, WhatsApp groups (Dave pastes)",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "SHOMER.app page",
-        "ig_reel_or_carousel": "Reel 9:16, 20:30 on 29 Aug",
-        "outreach_email_angle": null,
-        "whatsapp_group_post": "Parents' groups"
-      },
-      "lead_time_days": 10,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Wed",
-      "id": "hol-270901-shomer"
-    },
-    {
-      "date_start": "2027-09-01",
-      "date_end": "2027-09-01",
-      "name": "Back to school: school routes",
-      "brand": "shomer-command",
-      "audience": "Israeli council heads, municipal security officers and community-safety managers (HE)",
-      "why_it_resonates": {
-        "text": "Councils plan school-route safety for the opening of the school year.",
-        "source": "https://www.karamel.co.il/%D7%9C%D7%95%D7%97_%D7%97%D7%95%D7%A4%D7%A9%D7%95%D7%AA_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%97%D7%99%D7%A0%D7%95%D7%9A.asp"
-      },
-      "date_source": "https://www.karamel.co.il/%D7%9C%D7%95%D7%97_%D7%97%D7%95%D7%A4%D7%A9%D7%95%D7%AA_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%97%D7%99%D7%A0%D7%95%D7%9A.asp",
-      "publish_window": {
-        "start": "2027-08-22",
-        "end": "2027-08-26"
-      },
-      "angle": "Opening week on one map: calls near school routes answered and logged.",
-      "money_link": "Watch the guided demo, then book a pilot call: https://3shamrocks.com/shomer-command/",
-      "channels": "SHOMER.app LinkedIn page + Dave's LinkedIn (09:30 IL, Sun-Thu), 1:1 emails to named officials (sales engine)",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "HE post Sun 22 Aug 09:30",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": "1:1 to officers",
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 10,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Wed",
-      "id": "hol-270901-shomer-command"
-    },
-    {
-      "date_start": "2027-10-01",
-      "date_end": "2027-10-03",
-      "name": "Rosh Hashanah 5788 (from sundown 1 Oct)",
-      "brand": "3s-check",
-      "audience": "Israeli small businesses: clinics, accountants, realtors, shops (HE)",
-      "why_it_resonates": {
-        "text": "Israeli businesses send new-year greetings; a natural moment to look at the year ahead.",
-        "source": "https://www.hebcal.com/holidays/rosh-hashana-2027"
-      },
-      "date_source": "https://www.hebcal.com/holidays/rosh-hashana-2027",
-      "publish_window": {
-        "start": "2027-09-26",
-        "end": "2027-09-30"
-      },
-      "angle": "Shana tova: start the year knowing what AI says about your business.",
-      "money_link": "Run the free business check: https://3shamrocks.com/check/",
-      "channels": "Dave's LinkedIn (HE, 08:30 IL), IG @3shamrocks.studio (20:00-21:30 IL), WhatsApp groups (Dave pastes)",
-      "assets": {
-        "site_theme": "Check page: Rosh Hashanah band (pomegranate red only as the flag ink)",
-        "linkedin_post": "HE post Sun 26 Sep 08:30",
-        "ig_reel_or_carousel": "Carousel 4:5",
-        "outreach_email_angle": "Greeting to existing contacts only, no pitch",
-        "whatsapp_group_post": "One greeting line + link"
-      },
-      "lead_time_days": 7,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Fri",
-      "id": "hol-271001-3s-check"
-    },
-    {
-      "date_start": "2027-10-01",
-      "date_end": "2027-10-03",
-      "name": "Rosh Hashanah 5788: shana tova",
-      "brand": "3shamrocks-studio",
-      "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
-      "why_it_resonates": {
-        "text": "Israeli LinkedIn fills with new-year greetings; founders plan Q4.",
-        "source": "https://www.hebcal.com/holidays/rosh-hashana-2027"
-      },
-      "date_source": "https://www.hebcal.com/holidays/rosh-hashana-2027",
-      "publish_window": {
-        "start": "2027-09-26",
-        "end": "2027-09-30"
-      },
-      "angle": "Shana tova from the studio: one thing I learned this year from a real project. No pitch.",
-      "money_link": "Book a Brand Sprint intro call: https://3shamrocks.com/sprint/",
-      "channels": "Dave's LinkedIn (main), 3Shamrocks Studio LinkedIn page, IG @3shamrocks.studio",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "Dave's LinkedIn HE, storytelling voice",
-        "ig_reel_or_carousel": "Single image",
-        "outreach_email_angle": "Opted-in subscribers only. Dave contacts past clients and friends himself; the routine sends them nothing",
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 5,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Fri",
-      "id": "hol-271001-3shamrocks-studio"
-    },
-    {
-      "date_start": "2027-10-07",
-      "date_end": "2027-10-07",
-      "name": "7 October anniversary (Gregorian date)",
-      "brand": "all",
-      "audience": "Every Israeli-facing channel of every brand",
-      "why_it_resonates": {
-        "text": "Anniversary of the 7 October 2023 attack; Israel marks it with memorials.",
-        "source": "https://www.hebcal.com/holidays/swords-of-iron-war-memorial-day-2027"
-      },
-      "date_source": "https://www.timeanddate.com/holidays/israel/",
-      "publish_window": {
-        "start": "2027-10-07",
-        "end": "2027-10-07"
-      },
-      "angle": "No promotion anywhere in Dave's or a 3S brand's name. SH✡MER: no post at all (a safety app must never look like it profits from this day).",
-      "money_link": "none: no promotion",
-      "channels": "none",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": null,
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": null,
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 0,
-      "sensitivity": "no-marketing",
-      "status": "to-produce",
-      "weekday_start": "Thu",
-      "id": "hol-271007-all"
-    },
-    {
-      "date_start": "2027-10-10",
-      "date_end": "2027-10-11",
-      "name": "Yom Kippur, from sundown 10 Oct",
-      "brand": "all",
-      "audience": "Every Israeli-facing channel of every brand",
-      "why_it_resonates": {
-        "text": "Holiest day; Israel shuts down, no traffic, no screens for many.",
-        "source": "https://www.hebcal.com/holidays/yom-kippur-2027"
-      },
-      "date_source": "https://www.hebcal.com/holidays/yom-kippur-2027",
-      "publish_window": {
-        "start": "2027-10-10",
-        "end": "2027-10-11"
-      },
-      "angle": "No posts, no outreach, no automated sends. Pause every scheduler.",
-      "money_link": "none: no promotion",
-      "channels": "none",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": null,
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": null,
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 0,
-      "sensitivity": "no-marketing",
-      "status": "to-produce",
-      "weekday_start": "Sun",
-      "id": "hol-271010-all"
-    },
-    {
-      "date_start": "2027-10-15",
-      "date_end": "2027-10-23",
-      "name": "Sukkot, from sundown 15 Oct (Chol HaMoed trips and hikes)",
-      "brand": "shomer",
-      "audience": "Israeli residents and families (HE)",
-      "why_it_resonates": {
-        "text": "Families travel and hike across Israel over Chol HaMoed Sukkot.",
-        "source": "https://www.hebcal.com/holidays/sukkot-2027"
-      },
-      "date_source": "https://www.hebcal.com/holidays/sukkot-2027",
-      "publish_window": {
-        "start": "2027-10-12",
-        "end": "2027-10-14"
-      },
-      "angle": "Hiking over the holiday? Your guardians see where you are if you need them.",
-      "money_link": "Install on Android or open the web app: https://www.shomer-app.co.il/",
-      "channels": "IG @shomer.app (20:00-21:30 IL, never on Shabbat), SHOMER.app LinkedIn page, WhatsApp groups (Dave pastes)",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "SHOMER.app page",
-        "ig_reel_or_carousel": "Reel 9:16, 20:30 on 14 Oct",
-        "outreach_email_angle": null,
-        "whatsapp_group_post": "Family groups"
-      },
-      "lead_time_days": 10,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "note": "Post before 15 Oct; nothing on 23 Oct (Simchat Torah) and 25 Oct.",
-      "weekday_start": "Fri",
-      "id": "hol-271015-shomer"
-    },
-    {
-      "date_start": "2027-10-23",
-      "date_end": "2027-10-23",
-      "name": "Simchat Torah / Shmini Atzeret (Israel), Hebrew-calendar anniversary of 7 Oct (4 years); Shabbat",
-      "brand": "all",
-      "audience": "Every Israeli-facing channel of every brand",
-      "why_it_resonates": {
-        "text": "A festival that since 2023 also carries the memory of 7 October.",
-        "source": "https://www.hebcal.com/holidays/shmini-atzeret-2027"
-      },
-      "date_source": "https://www.hebcal.com/holidays/shmini-atzeret-2027",
-      "publish_window": {
-        "start": "2027-10-23",
-        "end": "2027-10-23"
-      },
-      "angle": "Respectful greeting only, if any. No product angle.",
-      "money_link": "none: no promotion",
-      "channels": "none",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": null,
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": null,
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 0,
-      "sensitivity": "respectful-only",
-      "status": "to-produce",
-      "weekday_start": "Sat",
-      "id": "hol-271023-all"
-    },
-    {
-      "date_start": "2027-10-24",
-      "date_end": "2027-11-30",
-      "name": "'Acharei hachagim': Israel's back-to-business window",
-      "brand": "3s-check",
-      "audience": "Israeli small businesses: clinics, accountants, realtors, shops (HE)",
-      "why_it_resonates": {
-        "text": "Many Israeli companies put decisions off until after the Tishrei holidays; business restarts after Sukkot.",
-        "source": "https://www.drushim.co.il/article/604/"
-      },
-      "date_source": "https://www.hebcal.com/holidays/sukkot-2027",
-      "publish_window": {
-        "start": "2027-10-26",
-        "end": "2027-11-30"
-      },
-      "angle": "'Acharei hachagim' is here: one free check, then a clear list of what to fix first.",
-      "money_link": "Run the free business check: https://3shamrocks.com/check/",
-      "channels": "Dave's LinkedIn (HE, 08:30 IL), IG @3shamrocks.studio (20:00-21:30 IL), WhatsApp groups (Dave pastes)",
-      "assets": {
-        "site_theme": "Brand page: 'after the holidays' band from 24 Oct",
-        "linkedin_post": "Dave's LinkedIn HE 08:30, first post Tue 26 Oct (after the 25 Oct memorial day)",
-        "ig_reel_or_carousel": "Carousel 4:5",
-        "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
-        "whatsapp_group_post": "Owner / founder groups"
-      },
-      "lead_time_days": 21,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "note": "Biggest Israeli buying window of the year for 3S services.",
-      "weekday_start": "Sun",
-      "id": "hol-271024-3s-check"
-    },
-    {
-      "date_start": "2027-10-24",
-      "date_end": "2027-11-30",
-      "name": "'Acharei hachagim': Israel's back-to-business window",
-      "brand": "3shamrocks-studio",
-      "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
-      "why_it_resonates": {
-        "text": "Many Israeli companies put decisions off until after the Tishrei holidays; business restarts after Sukkot.",
-        "source": "https://www.drushim.co.il/article/604/"
-      },
-      "date_source": "https://www.hebcal.com/holidays/sukkot-2027",
-      "publish_window": {
-        "start": "2027-10-26",
-        "end": "2027-11-30"
-      },
-      "angle": "After the holidays you said you'd fix the brand. A 7-day Sprint starts the Sunday after Sukkot.",
-      "money_link": "Book a Brand Sprint intro call: https://3shamrocks.com/sprint/",
-      "channels": "Dave's LinkedIn (main), 3Shamrocks Studio LinkedIn page, IG @3shamrocks.studio",
-      "assets": {
-        "site_theme": "Brand page: 'after the holidays' band from 24 Oct",
-        "linkedin_post": "Dave's LinkedIn HE 08:30, first post Tue 26 Oct (after the 25 Oct memorial day)",
-        "ig_reel_or_carousel": "Carousel 4:5",
-        "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
-        "whatsapp_group_post": "Owner / founder groups"
-      },
-      "lead_time_days": 21,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "note": "Biggest Israeli buying window of the year for 3S services.",
-      "weekday_start": "Sun",
-      "id": "hol-271024-3shamrocks-studio"
-    },
-    {
-      "date_start": "2027-10-24",
-      "date_end": "2027-11-30",
-      "name": "'Acharei hachagim': Israel's back-to-business window",
-      "brand": "a11y-fix",
-      "audience": "Israeli businesses and Israeli web studios (HE)",
-      "why_it_resonates": {
-        "text": "Many Israeli companies put decisions off until after the Tishrei holidays; business restarts after Sukkot.",
-        "source": "https://www.drushim.co.il/article/604/"
-      },
-      "date_source": "https://www.hebcal.com/holidays/sukkot-2027",
-      "publish_window": {
-        "start": "2027-10-26",
-        "end": "2027-11-30"
-      },
-      "angle": "After the holidays: one week, real code fixes, accessibility statement, dated re-test.",
-      "money_link": "Book the one-week fix: https://3shamrocks.com/a11y/fix/",
-      "channels": "Dave's LinkedIn (HE, 08:30 IL), 3Shamrocks Studio LinkedIn page, WhatsApp groups (Dave pastes)",
-      "assets": {
-        "site_theme": "Brand page: 'after the holidays' band from 24 Oct",
-        "linkedin_post": "Dave's LinkedIn HE 08:30, first post Tue 26 Oct (after the 25 Oct memorial day)",
-        "ig_reel_or_carousel": "Carousel 4:5",
-        "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
-        "whatsapp_group_post": "Owner / founder groups"
-      },
-      "lead_time_days": 21,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "note": "Biggest Israeli buying window of the year for 3S services.",
-      "weekday_start": "Sun",
-      "id": "hol-271024-a11y-fix"
-    },
-    {
-      "date_start": "2027-10-25",
-      "date_end": "2027-10-25",
-      "name": "Swords of Iron War Memorial Day",
-      "brand": "all",
-      "audience": "Every Israeli-facing channel of every brand",
-      "why_it_resonates": {
-        "text": "Official state memorial day for the fallen of the war that began on 7 Oct 2023.",
-        "source": "https://www.hebcal.com/holidays/swords-of-iron-war-memorial-day-2027"
-      },
-      "date_source": "https://www.hebcal.com/holidays/swords-of-iron-war-memorial-day-2027",
-      "publish_window": {
-        "start": "2027-10-25",
-        "end": "2027-10-25"
-      },
-      "angle": "No promotion on Israeli channels.",
-      "money_link": "none: no promotion",
-      "channels": "none",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": null,
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": null,
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 0,
-      "sensitivity": "no-marketing",
-      "status": "to-produce",
-      "weekday_start": "Mon",
-      "id": "hol-271025-all"
-    },
-    {
-      "date_start": "2027-11-01",
-      "date_end": "2027-11-30",
-      "name": "3Shamrocks Studio: 20 years (founded 2007)",
-      "brand": "3shamrocks-studio",
-      "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
-      "why_it_resonates": {
-        "text": "The studio has run since 2007; a 20-year mark is rare proof of trust.",
-        "source": "https://3shamrocks.com/"
-      },
-      "date_source": "https://3shamrocks.com/",
-      "publish_window": {
-        "start": "2027-11-01",
-        "end": "2027-11-30"
-      },
-      "angle": "20 years, one designer, real products: a month-long series, one decision per year, ending with a client thank-you.",
-      "money_link": "Book a Brand Sprint intro call: https://3shamrocks.com/sprint/",
-      "channels": "Dave's LinkedIn (main), 3Shamrocks Studio LinkedIn page, IG @3shamrocks.studio",
-      "assets": {
-        "site_theme": "3S site: 20-year edition (home, footer mark, work page timeline)",
-        "linkedin_post": "Dave's LinkedIn: weekly story posts HE + EN",
-        "ig_reel_or_carousel": "Reel (proof reel format) + carousel series",
-        "outreach_email_angle": "Opted-in subscribers only. Dave contacts past clients and friends himself; the routine sends them nothing",
-        "whatsapp_group_post": "Personal groups: Dave shares by hand"
-      },
-      "lead_time_days": 60,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "note": "Exact anniversary day: ask Dave once; default 1 Nov.",
-      "weekday_start": "Mon",
-      "id": "hol-271101-3shamrocks-studio"
-    },
-    {
-      "date_start": "2027-11-11",
-      "date_end": "2027-11-29",
-      "name": "Israel's November shopping peak (11.11, Black Friday 26 Nov)",
-      "brand": "3s-check",
-      "audience": "Israeli small businesses: clinics, accountants, realtors, shops (HE)",
-      "why_it_resonates": {
-        "text": "November is Israel's top online-spend month; Black Friday out-spends holiday eves.",
-        "source": "https://www.maariv.co.il/economy/israel/article-1247460"
-      },
-      "date_source": "https://www.gelato.com/blog/ecommerce-holiday-calendar-2027",
-      "publish_window": {
-        "start": "2027-11-10",
-        "end": "2027-11-24"
-      },
-      "angle": "Before the November rush: when shoppers ask AI where to buy, does it name your shop?",
-      "money_link": "Run the free business check: https://3shamrocks.com/check/",
-      "channels": "Dave's LinkedIn (HE, 08:30 IL), IG @3shamrocks.studio (20:00-21:30 IL), WhatsApp groups (Dave pastes)",
-      "assets": {
-        "site_theme": "Check page: November band",
-        "linkedin_post": "HE post Wed 10 Nov 08:30 (not 11 Nov: Rabin Memorial Day)",
-        "ig_reel_or_carousel": "Carousel 4:5",
-        "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
-        "whatsapp_group_post": "Shop-owner groups"
-      },
-      "lead_time_days": 14,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Thu",
-      "id": "hol-271111-3s-check"
-    },
-    {
-      "date_start": "2027-11-11",
-      "date_end": "2027-11-11",
-      "name": "World Usability Day (EN, global)",
-      "brand": "3shamrocks-studio",
-      "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
-      "why_it_resonates": {
-        "text": "Second Thursday of November; designers and product leads share usability work.",
-        "source": "https://en.wikipedia.org/wiki/World_Usability_Day"
-      },
-      "date_source": "https://en.wikipedia.org/wiki/World_Usability_Day",
-      "publish_window": {
-        "start": "2027-11-11",
-        "end": "2027-11-11"
-      },
-      "angle": "One product decision that made a screen easier, with the before and after.",
-      "money_link": "none: Rabin Memorial Day in Israel; one EN usability post for a global audience, no CTA",
-      "channels": "Dave's LinkedIn only, EN, 16:00 IL",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "EN post 16:00 IL only (Israeli audience: Rabin Memorial Day)",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": null,
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 5,
-      "sensitivity": "respectful-only",
-      "status": "to-produce",
-      "weekday_start": "Thu",
-      "id": "hol-271111-3shamrocks-studio"
-    },
-    {
-      "date_start": "2027-11-11",
-      "date_end": "2027-11-11",
-      "name": "Yitzhak Rabin Memorial Day",
-      "brand": "all",
-      "audience": "Every Israeli-facing channel of every brand",
-      "why_it_resonates": {
-        "text": "Official memorial day; politically charged in Israel.",
-        "source": "https://www.hebcal.com/holidays/yitzhak-rabin-memorial-day-2027"
-      },
-      "date_source": "https://www.hebcal.com/holidays/yitzhak-rabin-memorial-day-2027",
-      "publish_window": {
-        "start": "2027-11-11",
-        "end": "2027-11-11"
-      },
-      "angle": "No promotion on Israeli channels that day. Move Hebrew 11.11 (Singles Day) posts to 10 Nov. Global EN Curb post may run.",
-      "money_link": "none: no promotion",
-      "channels": "none",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": null,
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": null,
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 0,
-      "sensitivity": "no-marketing",
-      "status": "to-produce",
-      "weekday_start": "Thu",
-      "id": "hol-271111-all"
-    },
-    {
-      "date_start": "2027-11-11",
-      "date_end": "2027-11-11",
-      "name": "World Usability Day",
-      "brand": "curb",
-      "audience": "Online store owners and web agencies in the EU, US, UK and Israel (EN)",
-      "why_it_resonates": {
-        "text": "Second Thursday of November; a day for usable, accessible products.",
-        "source": "https://en.wikipedia.org/wiki/World_Usability_Day"
-      },
-      "date_source": "https://en.wikipedia.org/wiki/World_Usability_Day",
-      "publish_window": {
-        "start": "2027-11-11",
-        "end": "2027-11-11"
-      },
-      "angle": "Usable for whom? Run your store through the free check on World Usability Day.",
-      "money_link": "none: Rabin Memorial Day in Israel; one EN usability post for a global audience, no CTA",
-      "channels": "3Shamrocks Studio LinkedIn page only, EN, 16:00 IL",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "EN post 16:00 IL",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": null,
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 5,
-      "sensitivity": "respectful-only",
-      "status": "to-produce",
-      "weekday_start": "Thu",
-      "id": "hol-271111-curb"
-    },
-    {
-      "date_start": "2027-11-25",
-      "date_end": "2027-11-25",
-      "name": "Thanksgiving (US)",
-      "brand": "3shamrocks-studio",
-      "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
-      "why_it_resonates": {
-        "text": "US founders and clients pause to give thanks; good moment to thank clients publicly.",
-        "source": "https://www.timeanddate.com/holidays/us/thanksgiving-day"
-      },
-      "date_source": "https://www.timeanddate.com/holidays/us/thanksgiving-day",
-      "publish_window": {
-        "start": "2027-11-25",
-        "end": "2027-11-25"
-      },
-      "angle": "Thank-you post to the founders who trusted me in my 20th year, naming only those who agreed.",
-      "money_link": "Book a Brand Sprint intro call: https://3shamrocks.com/sprint/",
-      "channels": "Dave's LinkedIn (main), 3Shamrocks Studio LinkedIn page, IG @3shamrocks.studio",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "EN post 16:00 IL",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": "Opted-in subscribers only. Dave contacts past clients and friends himself; the routine sends them nothing",
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 5,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Thu",
-      "id": "hol-271125-3shamrocks-studio"
-    },
-    {
-      "date_start": "2027-11-26",
-      "date_end": "2027-11-29",
-      "name": "Black Friday, Small Business Saturday, Cyber Monday",
-      "brand": "curb",
-      "audience": "Online store owners and web agencies in the EU, US, UK and Israel (EN)",
-      "why_it_resonates": {
-        "text": "Biggest e-commerce days of the year (26-29 Nov 2027).",
-        "source": "https://www.gelato.com/blog/ecommerce-holiday-calendar-2027"
-      },
-      "date_source": "https://www.gelato.com/blog/ecommerce-holiday-calendar-2027",
-      "publish_window": {
-        "start": "2027-11-26",
-        "end": "2027-11-29"
-      },
-      "angle": "Light touch only, stores are busy: Small Business Saturday note that accessible checkouts serve every customer.",
-      "money_link": "Run the free check: https://3shamrocks.com/curb/",
-      "channels": "Dave's LinkedIn (EN, 16:00-18:00 IL), 3Shamrocks Studio LinkedIn page, Curb site",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "EN post on the 3Shamrocks Studio page, scheduled Sat 27 Nov 16:00 IL (public post; no DMs that day)",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": null,
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 7,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Fri",
-      "id": "hol-271126-curb"
-    },
-    {
-      "date_start": "2027-11-29",
-      "date_end": "2027-12-31",
-      "name": "Year-end 2027: plan your 2028 brand (Q4 budget close)",
-      "brand": "3shamrocks-studio",
-      "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
-      "why_it_resonates": {
-        "text": "B2B teams spend remaining budget before 31 Dec and lock next year's plans.",
-        "source": "https://digiday.com/marketing/irrational-budget-dumping-end-year-means-use-lose-marketing-projects"
-      },
-      "date_source": "https://digiday.com/marketing/irrational-budget-dumping-end-year-means-use-lose-marketing-projects",
-      "publish_window": {
-        "start": "2027-11-30",
-        "end": "2027-12-22"
-      },
-      "angle": "January Sprint slots for 2028, told through one finished 2027 project.",
-      "money_link": "Book a Brand Sprint intro call: https://3shamrocks.com/sprint/",
-      "channels": "Dave's LinkedIn (main), 3Shamrocks Studio LinkedIn page, IG @3shamrocks.studio",
-      "assets": {
-        "site_theme": "3S home: 'January slots' strip",
-        "linkedin_post": "HE + EN posts",
-        "ig_reel_or_carousel": "Carousel",
-        "outreach_email_angle": "Opted-in subscribers only. Dave contacts past clients and friends himself; the routine sends them nothing",
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 14,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Mon",
-      "id": "hol-271129-3shamrocks-studio"
-    },
-    {
-      "date_start": "2027-12-03",
-      "date_end": "2027-12-03",
-      "name": "International Day of Persons with Disabilities (Hebrew)",
-      "brand": "a11y-fix",
-      "audience": "Israeli businesses and Israeli web studios (HE)",
-      "why_it_resonates": {
-        "text": "UN day for the rights of persons with disabilities; a timely reason to talk about accessible websites.",
-        "source": "https://www.un.org/en/observances/day-of-persons-with-disabilities"
-      },
-      "date_source": "https://www.un.org/en/observances/day-of-persons-with-disabilities",
-      "publish_window": {
-        "start": "2027-12-02",
-        "end": "2027-12-02"
-      },
-      "angle": "Today, fix it for real: Israeli standard IS 5568, code fixes, dated re-test.",
-      "money_link": "Book the one-week fix: https://3shamrocks.com/a11y/fix/",
-      "channels": "Dave's LinkedIn (HE, 08:30 IL), 3Shamrocks Studio LinkedIn page, WhatsApp groups (Dave pastes)",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "HE post Thu 2 Dec 08:30 (3 Dec is Friday)",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
-        "whatsapp_group_post": "Web-studio groups"
-      },
-      "lead_time_days": 7,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Fri",
-      "id": "hol-271203-a11y-fix"
-    },
-    {
-      "date_start": "2027-12-03",
-      "date_end": "2027-12-03",
-      "name": "International Day of Persons with Disabilities",
-      "brand": "curb",
-      "audience": "Online store owners and web agencies in the EU, US, UK and Israel (EN)",
-      "why_it_resonates": {
-        "text": "UN day for the rights of people with disabilities.",
-        "source": "https://www.un.org/en/observances/day-of-persons-with-disabilities"
-      },
-      "date_source": "https://www.un.org/en/observances/day-of-persons-with-disabilities",
-      "publish_window": {
-        "start": "2027-12-03",
-        "end": "2027-12-03"
-      },
-      "angle": "Some of your customers shop with a screen reader or a keyboard only. See what they hit first.",
-      "money_link": "Run the free check: https://3shamrocks.com/curb/",
-      "channels": "Dave's LinkedIn (EN, 16:00-18:00 IL), 3Shamrocks Studio LinkedIn page, Curb site",
-      "assets": {
-        "site_theme": null,
-        "linkedin_post": "EN post 16:00 IL (Fri: schedule)",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": null,
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 5,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "note": "Use only a sourced share figure, or none.",
-      "weekday_start": "Fri",
-      "id": "hol-271203-curb"
-    },
-    {
-      "date_start": "2027-12-24",
-      "date_end": "2028-01-01",
-      "name": "Hanukkah 2027 (from sundown 24 Dec)",
-      "brand": "3s-check",
-      "audience": "Israeli small businesses: clinics, accountants, realtors, shops (HE)",
-      "why_it_resonates": {
-        "text": "Israel's family festival; eight evenings of candle lightings.",
-        "source": "https://www.hebcal.com/holidays/chanukah-2027"
-      },
-      "date_source": "https://www.hebcal.com/holidays/chanukah-2027",
-      "publish_window": {
-        "start": "2027-12-19",
-        "end": "2027-12-26"
-      },
-      "angle": "Eight nights, eight small fixes an Israeli business can make online.",
-      "money_link": "Run the free business check: https://3shamrocks.com/check/",
-      "channels": "Dave's LinkedIn (HE, 08:30 IL), IG @3shamrocks.studio (20:00-21:30 IL), WhatsApp groups (Dave pastes)",
-      "assets": {
-        "site_theme": "Brand Hanukkah theme",
-        "linkedin_post": "Post on a weekday before 24 Dec",
-        "ig_reel_or_carousel": "Reel or carousel",
-        "outreach_email_angle": null,
-        "whatsapp_group_post": "Greeting + one true product line"
-      },
-      "lead_time_days": 30,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "note": "24 Dec is a Friday and 25 Dec is Shabbat: publish Thu 23 Dec or Sun 26 Dec.",
-      "weekday_start": "Fri",
-      "id": "hol-271224-3s-check"
-    },
-    {
-      "date_start": "2027-12-24",
-      "date_end": "2028-01-01",
-      "name": "Hanukkah 2027 (from sundown 24 Dec)",
-      "brand": "3shamrocks-studio",
-      "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
-      "why_it_resonates": {
-        "text": "Israel's family festival; eight evenings of candle lightings.",
-        "source": "https://www.hebcal.com/holidays/chanukah-2027"
-      },
-      "date_source": "https://www.hebcal.com/holidays/chanukah-2027",
-      "publish_window": {
-        "start": "2027-12-19",
-        "end": "2027-12-26"
-      },
-      "angle": "Hanukkah and Christmas share 24-25 Dec this year: one warm greeting for Israeli and global clients.",
-      "money_link": "Book a Brand Sprint intro call: https://3shamrocks.com/sprint/",
-      "channels": "Dave's LinkedIn (main), 3Shamrocks Studio LinkedIn page, IG @3shamrocks.studio",
-      "assets": {
-        "site_theme": "Brand Hanukkah theme",
-        "linkedin_post": "Post on a weekday before 24 Dec",
-        "ig_reel_or_carousel": "Reel or carousel",
-        "outreach_email_angle": null,
-        "whatsapp_group_post": "Greeting + one true product line"
-      },
-      "lead_time_days": 30,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "note": "24 Dec is a Friday and 25 Dec is Shabbat: publish Thu 23 Dec or Sun 26 Dec.",
-      "weekday_start": "Fri",
-      "id": "hol-271224-3shamrocks-studio"
-    },
-    {
-      "date_start": "2027-12-24",
-      "date_end": "2028-01-01",
-      "name": "Hanukkah 2027 (from sundown 24 Dec)",
-      "brand": "shomer",
-      "audience": "Israeli residents and families (HE)",
-      "why_it_resonates": {
-        "text": "Israel's family festival; eight evenings of candle lightings.",
-        "source": "https://www.hebcal.com/holidays/chanukah-2027"
-      },
-      "date_source": "https://www.hebcal.com/holidays/chanukah-2027",
-      "publish_window": {
-        "start": "2027-12-19",
-        "end": "2027-12-26"
-      },
-      "angle": "Neighbours behind every lit window, year two: a new hyper-real Hanukkah scene.",
-      "money_link": "Install on Android or open the web app: https://www.shomer-app.co.il/",
-      "channels": "IG @shomer.app (20:00-21:30 IL, never on Shabbat), SHOMER.app LinkedIn page, WhatsApp groups (Dave pastes)",
-      "assets": {
-        "site_theme": "Brand Hanukkah theme",
-        "linkedin_post": "Post on a weekday before 24 Dec",
-        "ig_reel_or_carousel": "Reel or carousel",
-        "outreach_email_angle": null,
-        "whatsapp_group_post": "Greeting + one true product line"
-      },
-      "lead_time_days": 30,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "note": "24 Dec is a Friday and 25 Dec is Shabbat: publish Thu 23 Dec or Sun 26 Dec.",
-      "weekday_start": "Fri",
-      "id": "hol-271224-shomer"
-    },
-    {
-      "date_start": "2027-12-25",
-      "date_end": "2028-01-01",
-      "name": "Christmas and New Year 2027: start 2028 accessible",
-      "brand": "curb",
-      "audience": "Online store owners and web agencies in the EU, US, UK and Israel (EN)",
-      "why_it_resonates": {
-        "text": "Christmas (Sat 25 Dec) and New Year close the year for EU/US/UK stores.",
-        "source": "https://www.timeanddate.com/holidays/us/christmas-day"
-      },
-      "date_source": "https://www.timeanddate.com/holidays/us/christmas-day",
-      "publish_window": {
-        "start": "2027-12-20",
-        "end": "2028-01-03"
-      },
-      "angle": "Review season: one free check before January sales.",
-      "money_link": "Run the free check: https://3shamrocks.com/curb/",
-      "channels": "Dave's LinkedIn (EN, 16:00-18:00 IL), 3Shamrocks Studio LinkedIn page, Curb site",
-      "assets": {
-        "site_theme": "Curb winter kerb theme",
-        "linkedin_post": "EN post Mon 27 Dec 16:00 IL",
-        "ig_reel_or_carousel": null,
-        "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
-        "whatsapp_group_post": null
-      },
-      "lead_time_days": 14,
-      "sensitivity": "none",
-      "status": "to-produce",
-      "weekday_start": "Sat",
-      "id": "hol-271225-curb"
-    }
-  ]
+  "assets_null_means": "not used for this set",
+  "blackout_entries": "brand 'all' rows are blackouts: their publish_window is the window when nothing goes out on Israeli channels"
+ },
+ "entries": [
+  {
+   "date_start": "2026-12-04",
+   "date_end": "2026-12-12",
+   "name": "Hanukkah 2026 (from sundown 4 Dec)",
+   "brand": "3shamrocks-studio",
+   "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
+   "why_it_resonates": {
+    "text": "Israel's family festival; eight evenings of public candle lightings and family gatherings.",
+    "source": "https://www.hebcal.com/holidays/chanukah-2026"
+   },
+   "date_source": "https://www.hebcal.com/holidays/chanukah-2026",
+   "publish_window": {
+    "start": "2026-12-04",
+    "end": "2026-12-12"
+   },
+   "angle": "Eight nights, eight Sprint deliverables (carousel already scheduled Sun 6 Dec 08:30 LinkedIn).",
+   "money_link": "Book a Brand Sprint intro call: https://3shamrocks.com/sprint/",
+   "channels": "Dave's LinkedIn (main), 3Shamrocks Studio LinkedIn page, IG @3shamrocks.studio",
+   "assets": {
+    "site_theme": "Hanukkah theme on the brand's pages (light motif in the brand's own world)",
+    "linkedin_post": "see ops/content/hanukkah-2026",
+    "ig_reel_or_carousel": "see ops/content/hanukkah-2026",
+    "outreach_email_angle": null,
+    "whatsapp_group_post": "Short Hebrew greeting with one true product line"
+   },
+   "lead_time_days": 0,
+   "sensitivity": "none",
+   "status": "covered: scheduled / in production (3S carousel + Mini-me reel)",
+   "weekday_start": "Fri",
+   "id": "hol-261204-3shamrocks-studio"
+  },
+  {
+   "date_start": "2026-12-04",
+   "date_end": "2026-12-12",
+   "name": "Hanukkah 2026 (from sundown 4 Dec)",
+   "brand": "shomer",
+   "audience": "Israeli residents and families (HE)",
+   "why_it_resonates": {
+    "text": "Israel's family festival; eight evenings of public candle lightings and family gatherings.",
+    "source": "https://www.hebcal.com/holidays/chanukah-2026"
+   },
+   "date_source": "https://www.hebcal.com/holidays/chanukah-2026",
+   "publish_window": {
+    "start": "2026-12-04",
+    "end": "2026-12-12"
+   },
+   "angle": "A neighbour behind every lit window: one tap tells the people you chose where you are (reel v4).",
+   "money_link": "Install on Android or open the web app: https://www.shomer-app.co.il/",
+   "channels": "IG @shomer.app (20:00-21:30 IL, never on Shabbat), SHOMER.app LinkedIn page, WhatsApp groups (Dave pastes)",
+   "assets": {
+    "site_theme": "Hanukkah theme on the brand's pages (light motif in the brand's own world)",
+    "linkedin_post": "see ops/content/hanukkah-2026",
+    "ig_reel_or_carousel": "see ops/content/hanukkah-2026",
+    "outreach_email_angle": null,
+    "whatsapp_group_post": "Short Hebrew greeting with one true product line"
+   },
+   "lead_time_days": 0,
+   "sensitivity": "none",
+   "status": "covered: in production (reel v4)",
+   "weekday_start": "Fri",
+   "id": "hol-261204-shomer"
+  },
+  {
+   "date_start": "2026-12-04",
+   "date_end": "2026-12-12",
+   "name": "Hanukkah 2026 (from sundown 4 Dec)",
+   "brand": "shomer-command",
+   "audience": "Israeli council heads, municipal security officers and community-safety managers (HE)",
+   "why_it_resonates": {
+    "text": "Israel's family festival; eight evenings of public candle lightings and family gatherings.",
+    "source": "https://www.hebcal.com/holidays/chanukah-2026"
+   },
+   "date_source": "https://www.hebcal.com/holidays/chanukah-2026",
+   "publish_window": {
+    "start": "2026-12-04",
+    "end": "2026-12-12"
+   },
+   "angle": "Eight evenings of candle lightings, one clear picture for the security officer (demo-mode dashboard image).",
+   "money_link": "Watch the guided demo, then book a pilot call: https://3shamrocks.com/shomer-command/",
+   "channels": "SHOMER.app LinkedIn page + Dave's LinkedIn (09:30 IL, Sun-Thu), 1:1 emails to named officials (sales engine)",
+   "assets": {
+    "site_theme": "Hanukkah theme on the brand's pages (light motif in the brand's own world)",
+    "linkedin_post": "see ops/content/hanukkah-2026",
+    "ig_reel_or_carousel": "see ops/content/hanukkah-2026",
+    "outreach_email_angle": null,
+    "whatsapp_group_post": "Short Hebrew greeting with one true product line"
+   },
+   "lead_time_days": 0,
+   "sensitivity": "none",
+   "status": "covered: built, waiting on verifier PASS",
+   "weekday_start": "Fri",
+   "id": "hol-261204-shomer-command"
+  },
+  {
+   "date_start": "2026-12-05",
+   "date_end": "2026-12-31",
+   "name": "Year-end: before 2027, does AI recommend your business?",
+   "brand": "3s-check",
+   "audience": "Israeli small businesses: clinics, accountants, realtors, shops (HE)",
+   "why_it_resonates": {
+    "text": "Year-end is when owners look back at the year and plan January. In Israel, November was the strongest online spending month of 2024 (Maariv).",
+    "source": "https://www.maariv.co.il/economy/israel/article-1247460"
+   },
+   "date_source": "https://www.maariv.co.il/economy/israel/article-1247460",
+   "publish_window": {
+    "start": "2026-12-20",
+    "end": "2026-12-24"
+   },
+   "angle": "Ask ChatGPT who the best accountant in your town is. Are you on the list? One free check, about a minute, before 2027.",
+   "money_link": "Run the free business check: https://3shamrocks.com/check/",
+   "channels": "Dave's LinkedIn (HE, 08:30 IL), IG @3shamrocks.studio (20:00-21:30 IL), WhatsApp groups (Dave pastes)",
+   "assets": {
+    "site_theme": "Check page: year-end band on the lab-results sheet ('בדיקת סוף שנה')",
+    "linkedin_post": "Dave's LinkedIn HE 08:30 Sun, one real anonymised result sheet",
+    "ig_reel_or_carousel": "Carousel 4:5 in the Check look (lab sheet, yellow + teal caps), reel optional",
+    "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
+    "whatsapp_group_post": "Business-owner groups: plain Hebrew, one question, the link"
+   },
+   "lead_time_days": 5,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Sat",
+   "id": "hol-261205-3s-check"
+  },
+  {
+   "date_start": "2026-12-05",
+   "date_end": "2026-12-31",
+   "name": "Year-end: plan your 2027 brand (Q4 budget close)",
+   "brand": "3shamrocks-studio",
+   "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
+   "why_it_resonates": {
+    "text": "Teams often use up remaining budget before it resets at year-end (Digiday), and many plan the next year in December (our reasoning, not from the source).",
+    "source": "https://digiday.com/marketing/irrational-budget-dumping-end-year-means-use-lose-marketing-projects"
+   },
+   "date_source": "https://digiday.com/marketing/irrational-budget-dumping-end-year-means-use-lose-marketing-projects",
+   "publish_window": {
+    "start": "2026-12-15",
+    "end": "2026-12-24"
+   },
+   "angle": "Before 2027 starts, give the brand one rulebook so every screen, deck and AI-made asset stays on brand: a 7-day Sprint in January.",
+   "money_link": "Book a Brand Sprint intro call: https://3shamrocks.com/sprint/",
+   "channels": "Dave's LinkedIn (main), 3Shamrocks Studio LinkedIn page, IG @3shamrocks.studio",
+   "assets": {
+    "site_theme": "3S home: 'Book a January Sprint slot' strip in 3SDS (winter look)",
+    "linkedin_post": "Dave's LinkedIn: HE 08:30 Tue + EN 16:00 Wed, storytelling voice, one real case decision",
+    "ig_reel_or_carousel": "Carousel 4:5, 'Design decision' format: one rule per slide, last slide the Sprint",
+    "outreach_email_angle": "Opted-in subscribers only. Dave contacts past clients and friends himself; the routine sends them nothing",
+    "whatsapp_group_post": "Founder groups: one honest line + link"
+   },
+   "lead_time_days": 7,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Sat",
+   "id": "hol-261205-3shamrocks-studio"
+  },
+  {
+   "date_start": "2026-12-05",
+   "date_end": "2026-12-31",
+   "name": "Council 2027 budgets close (approval due by 1 Jan 2027)",
+   "brand": "shomer-command",
+   "audience": "Israeli council heads, municipal security officers and community-safety managers (HE)",
+   "why_it_resonates": {
+    "text": "Councils must approve the yearly budget by the first day of the fiscal year (1 Jan); drafts went to council by 31 Oct.",
+    "source": "https://www.gov.il/BlobFolder/guide/guides-for-selected1/he/home_main_local-government_Information-guides_commity-guides-finances.pdf"
+   },
+   "date_source": "https://www.gov.il/BlobFolder/guide/guides-for-selected1/he/home_main_local-government_Information-guides_commity-guides-finances.pdf",
+   "publish_window": {
+    "start": "2026-12-13",
+    "end": "2026-12-31"
+   },
+   "angle": "2027 starts with one clear picture: events on a map without names, every response logged, a report the council can read.",
+   "money_link": "Watch the guided demo, then book a pilot call: https://3shamrocks.com/shomer-command/",
+   "channels": "SHOMER.app LinkedIn page + Dave's LinkedIn (09:30 IL, Sun-Thu), 1:1 emails to named officials (sales engine)",
+   "assets": {
+    "site_theme": "Command landing: year-end note 'Start 2027 with a pilot' (no price)",
+    "linkedin_post": "HE post + real demo-mode dashboard screen labelled 'הדגמה · נתונים לדוגמה', Sun-Thu 09:30",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": "1:1 personal emails to named security officers already in the pipeline: 'pilot from January, fits the security line you are approving now'",
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 5,
+   "sensitivity": "none",
+   "status": "in-production: year-end note live on /shomer-command/ (6-31 Dec); post + image built and verified (ops/content/year-end-2027/shomer-command/), not queued: lane post|p-shomer paused 6 Dec",
+   "note": "Mevaker: many councils approve late, so the same angle holds Jan-Mar 2027 (see 2027-01 entry).",
+   "weekday_start": "Sat",
+   "id": "hol-261205-shomer-command"
+  },
+  {
+   "date_start": "2026-12-10",
+   "date_end": "2026-12-10",
+   "name": "Human Rights Day",
+   "brand": "curb",
+   "audience": "Online store owners and web agencies in the EU, US, UK and Israel (EN)",
+   "why_it_resonates": {
+    "text": "UN day; accessibility is framed as a right of people with disabilities.",
+    "source": "https://www.un.org/en/observances/human-rights-day"
+   },
+   "date_source": "https://www.un.org/en/observances/human-rights-day",
+   "publish_window": {
+    "start": "2026-12-10",
+    "end": "2026-12-10"
+   },
+   "angle": "Can everyone actually use your store? Automated tools catch part of the barriers; start with the free check, then a short manual pass.",
+   "money_link": "Run the free check: https://3shamrocks.com/curb/",
+   "channels": "Dave's LinkedIn (EN, 16:00-18:00 IL), 3Shamrocks Studio LinkedIn page, Curb site",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "EN single image + post, Dave's LinkedIn 16:00 IL (brief mkt-261210-a11y, now carried by Curb)",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": null,
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 3,
+   "sensitivity": "none",
+   "status": "in-production: LinkedIn post + image built and verified, pending Dave's OK (j8_approvals hol-1210-curb-hrd, Thu 10 Dec 12:30 IL)",
+   "weekday_start": "Thu",
+   "id": "hol-261210-curb"
+  },
+  {
+   "date_start": "2026-12-25",
+   "date_end": "2027-01-01",
+   "name": "Christmas and New Year: start 2027 accessible",
+   "brand": "curb",
+   "audience": "Online store owners and web agencies in the EU, US, UK and Israel (EN)",
+   "why_it_resonates": {
+    "text": "After the holiday trading peak, January is a natural time for store owners to review and fix their sites (our reasoning; the source only confirms the dates).",
+    "source": "https://www.timeanddate.com/holidays/israel/christmas-day"
+   },
+   "date_source": "https://www.timeanddate.com/holidays/israel/christmas-day",
+   "publish_window": {
+    "start": "2026-12-18",
+    "end": "2027-01-04"
+   },
+   "angle": "The holiday rush is over. Before January sales, put your checkout on the kerb: run the free check and fix what blocks people first.",
+   "money_link": "Run the free check: https://3shamrocks.com/curb/",
+   "channels": "Dave's LinkedIn (EN, 16:00-18:00 IL), 3Shamrocks Studio LinkedIn page, Curb site",
+   "assets": {
+    "site_theme": "Curb: winter kerb theme (snow on the yellow kerb dots) 18 Dec - 4 Jan",
+    "linkedin_post": "EN post, Dave's LinkedIn Mon 28 Dec 16:00 IL (US morning)",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 7,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Fri",
+   "id": "hol-261225-curb"
+  },
+  {
+   "date_start": "2026-12-31",
+   "date_end": "2027-01-01",
+   "name": "New Year 2027: my studio's 20th year",
+   "brand": "3shamrocks-studio",
+   "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
+   "why_it_resonates": {
+    "text": "Calendar year turns; founders set plans for 2027. Studio has run since 2007.",
+    "source": "https://3shamrocks.com/"
+   },
+   "date_source": "https://www.timeanddate.com/holidays/israel/new-year-day",
+   "publish_window": {
+    "start": "2026-12-31",
+    "end": "2027-01-03"
+   },
+   "angle": "2007 to 2027 as one line of real milestones, ending on what I build for founders in 2027 (brief mkt-270101-studio).",
+   "money_link": "Book a Brand Sprint intro call: https://3shamrocks.com/sprint/",
+   "channels": "Dave's LinkedIn (main), 3Shamrocks Studio LinkedIn page, IG @3shamrocks.studio",
+   "assets": {
+    "site_theme": "3S home: '20th year' mark in the footer strip from 1 Jan",
+    "linkedin_post": "EN Thu 31 Dec 16:00, HE Sun 3 Jan 08:30",
+    "ig_reel_or_carousel": "Carousel 4:5, timeline",
+    "outreach_email_angle": "Opted-in subscribers only. Dave contacts past clients and friends himself; the routine sends them nothing",
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 7,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Thu",
+   "id": "hol-261231-3shamrocks-studio"
+  },
+  {
+   "date_start": "2026-12-31",
+   "date_end": "2026-12-31",
+   "name": "New Year's Eve (Silvester)",
+   "brand": "shomer",
+   "audience": "Israeli residents and families (HE)",
+   "why_it_resonates": {
+    "text": "Israelis go out on 31 Dec night; friends head home late.",
+    "source": "https://www.timeanddate.com/holidays/israel/new-year-day"
+   },
+   "date_source": "https://www.timeanddate.com/holidays/israel/new-year-day",
+   "publish_window": {
+    "start": "2026-12-31",
+    "end": "2026-12-31"
+   },
+   "angle": "Going out tonight? Tell your guardians when you should be home (brief mkt-261231-shomer; feature must work on the current build).",
+   "money_link": "Install on Android or open the web app: https://www.shomer-app.co.il/",
+   "channels": "IG @shomer.app (20:00-21:30 IL, never on Shabbat), SHOMER.app LinkedIn page, WhatsApp groups (Dave pastes)",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "SHOMER.app page, same reel",
+    "ig_reel_or_carousel": "Reel 9:16, hyper-real scene, Hebrew, AI label",
+    "outreach_email_angle": null,
+    "whatsapp_group_post": "Friends groups: one warm line + link"
+   },
+   "lead_time_days": 10,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Thu",
+   "id": "hol-261231-shomer"
+  },
+  {
+   "date_start": "2027-01-01",
+   "date_end": "2027-03-31",
+   "name": "Late council budget approvals (Q1)",
+   "brand": "shomer-command",
+   "audience": "Israeli council heads, municipal security officers and community-safety managers (HE)",
+   "why_it_resonates": {
+    "text": "Many councils approve budgets after 1 Jan; a large share ran without an approved budget mid-year in the State Comptroller's review.",
+    "source": "https://library.mevaker.gov.il/sites/DigitalLibrary/Pages/Reports/7497-6.aspx"
+   },
+   "date_source": "https://library.mevaker.gov.il/sites/DigitalLibrary/Pages/Reports/7497-6.aspx",
+   "publish_window": {
+    "start": "2027-01-03",
+    "end": "2027-03-31"
+   },
+   "angle": "Your security line is being finalised now: start a pilot this quarter and show residents a working picture by Passover.",
+   "money_link": "Watch the guided demo, then book a pilot call: https://3shamrocks.com/shomer-command/",
+   "channels": "SHOMER.app LinkedIn page + Dave's LinkedIn (09:30 IL, Sun-Thu), 1:1 emails to named officials (sales engine)",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "Monthly HE post, real demo screen",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": "1:1 personal emails to named officers (sales engine)",
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 7,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Fri",
+   "id": "hol-270101-shomer-command"
+  },
+  {
+   "date_start": "2027-01-04",
+   "date_end": "2027-01-04",
+   "name": "World Braille Day (Hebrew)",
+   "brand": "a11y-fix",
+   "audience": "Israeli businesses and Israeli web studios (HE)",
+   "why_it_resonates": {
+    "text": "UN day for braille and access for blind people.",
+    "source": "https://www.un.org/en/observances/braille-day/background"
+   },
+   "date_source": "https://www.un.org/en/observances/braille-day/background",
+   "publish_window": {
+    "start": "2027-01-04",
+    "end": "2027-01-04"
+   },
+   "angle": "Blind visitors read your site with a screen reader. A week of real fixes in code, not an overlay plugin.",
+   "money_link": "Book the one-week fix: https://3shamrocks.com/a11y/fix/",
+   "channels": "Dave's LinkedIn (HE, 08:30 IL), 3Shamrocks Studio LinkedIn page, WhatsApp groups (Dave pastes)",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "HE post 08:30, one real before/after from a fixed page",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
+    "whatsapp_group_post": "Web-studio groups: one line + link"
+   },
+   "lead_time_days": 4,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Mon",
+   "id": "hol-270104-a11y-fix"
+  },
+  {
+   "date_start": "2027-01-04",
+   "date_end": "2027-01-04",
+   "name": "World Braille Day",
+   "brand": "curb",
+   "audience": "Online store owners and web agencies in the EU, US, UK and Israel (EN)",
+   "why_it_resonates": {
+    "text": "UN day for braille and access for blind people.",
+    "source": "https://www.un.org/en/observances/braille-day/background"
+   },
+   "date_source": "https://www.un.org/en/observances/braille-day/background",
+   "publish_window": {
+    "start": "2027-01-04",
+    "end": "2027-01-04"
+   },
+   "angle": "Braille gave blind readers the page. Alt text gives them your store. The free check flags images with no alt text.",
+   "money_link": "Run the free check: https://3shamrocks.com/curb/",
+   "channels": "Dave's LinkedIn (EN, 16:00-18:00 IL), 3Shamrocks Studio LinkedIn page, Curb site",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "EN post 16:00 IL",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": null,
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 4,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Mon",
+   "id": "hol-270104-curb"
+  },
+  {
+   "date_start": "2027-01-25",
+   "date_end": "2027-01-27",
+   "name": "Cybertech Global Tel Aviv 2027",
+   "brand": "3shamrocks-studio",
+   "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
+   "why_it_resonates": {
+    "text": "Israel's largest cyber conference gathers Israeli cyber founders and buyers in Tel Aviv.",
+    "source": "https://dealroom.co/events/cybertech-global-tel-aviv-2027/"
+   },
+   "date_source": "https://dealroom.co/events/cybertech-global-tel-aviv-2027/",
+   "publish_window": {
+    "start": "2027-01-25",
+    "end": "2027-01-27"
+   },
+   "angle": "Every cyber brand is a padlock and a shield. Show one real decision that made a security product look calm and different.",
+   "money_link": "Book a Brand Sprint intro call: https://3shamrocks.com/sprint/",
+   "channels": "Dave's LinkedIn (main), 3Shamrocks Studio LinkedIn page, IG @3shamrocks.studio",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "Dave's LinkedIn EN Mon 25 Jan 08:30",
+    "ig_reel_or_carousel": "Carousel, 'Design decision' format",
+    "outreach_email_angle": null,
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 7,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Mon",
+   "id": "hol-270125-3shamrocks-studio"
+  },
+  {
+   "date_start": "2027-01-28",
+   "date_end": "2027-01-28",
+   "name": "Data Privacy Day",
+   "brand": "shomer-command",
+   "audience": "Israeli council heads, municipal security officers and community-safety managers (HE)",
+   "why_it_resonates": {
+    "text": "International day for privacy; councils are wary of tools that track residents.",
+    "source": "https://www.staysafeonline.org/press/on-january-28-data-privacy-day-encourages-consumers-to-own-their-privacy-and-businesses-to-improve-their-data-privacy-practices"
+   },
+   "date_source": "https://www.staysafeonline.org/press/on-january-28-data-privacy-day-encourages-consumers-to-own-their-privacy-and-businesses-to-improve-their-data-privacy-practices",
+   "publish_window": {
+    "start": "2027-01-28",
+    "end": "2027-01-28"
+   },
+   "angle": "The dashboard shows events, not people (brief mkt-270128-command; re-check against the published privacy policy).",
+   "money_link": "Watch the guided demo, then book a pilot call: https://3shamrocks.com/shomer-command/",
+   "channels": "SHOMER.app LinkedIn page + Dave's LinkedIn (09:30 IL, Sun-Thu), 1:1 emails to named officials (sales engine)",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "HE post 09:30",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": null,
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 4,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Thu",
+   "id": "hol-270128-shomer-command"
+  },
+  {
+   "date_start": "2027-02-07",
+   "date_end": "2027-02-07",
+   "name": "Family Day (Yom HaMishpacha)",
+   "brand": "shomer",
+   "audience": "Israeli residents and families (HE)",
+   "why_it_resonates": {
+    "text": "Israeli Family Day, 30 Shevat.",
+    "source": "https://www.hebcal.com/holidays/family-day-2027"
+   },
+   "date_source": "https://www.hebcal.com/holidays/family-day-2027",
+   "publish_window": {
+    "start": "2027-02-07",
+    "end": "2027-02-07"
+   },
+   "angle": "Who is in your guardian circle? Three generations add each other (brief mkt-270207-shomer).",
+   "money_link": "Install on Android or open the web app: https://www.shomer-app.co.il/",
+   "channels": "IG @shomer.app (20:00-21:30 IL, never on Shabbat), SHOMER.app LinkedIn page, WhatsApp groups (Dave pastes)",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "SHOMER.app page",
+    "ig_reel_or_carousel": "Reel 9:16, Sunday 19:30",
+    "outreach_email_angle": null,
+    "whatsapp_group_post": "Family groups: one warm line"
+   },
+   "lead_time_days": 10,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Sun",
+   "id": "hol-270207-shomer"
+  },
+  {
+   "date_start": "2027-02-09",
+   "date_end": "2027-02-09",
+   "name": "Safer Internet Day",
+   "brand": "shomer",
+   "audience": "Israeli residents and families (HE)",
+   "why_it_resonates": {
+    "text": "EU-led day for online safety of children and families.",
+    "source": "https://better-internet-for-kids.europa.eu/en/events/safer-internet-day-sid-2027"
+   },
+   "date_source": "https://better-internet-for-kids.europa.eu/en/events/safer-internet-day-sid-2027",
+   "publish_window": {
+    "start": "2027-02-09",
+    "end": "2027-02-09"
+   },
+   "angle": "A safety app that knows less about you: dots, not names (brief mkt-270209-shomer).",
+   "money_link": "Install on Android or open the web app: https://www.shomer-app.co.il/",
+   "channels": "IG @shomer.app (20:00-21:30 IL, never on Shabbat), SHOMER.app LinkedIn page, WhatsApp groups (Dave pastes)",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "SHOMER.app page",
+    "ig_reel_or_carousel": "Carousel 4:5, 20:30",
+    "outreach_email_angle": null,
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 5,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Tue",
+   "id": "hol-270209-shomer"
+  },
+  {
+   "date_start": "2027-03-08",
+   "date_end": "2027-03-08",
+   "name": "International Women's Day",
+   "brand": "shomer",
+   "audience": "Israeli residents and families (HE)",
+   "why_it_resonates": {
+    "text": "UN day for women's rights and safety.",
+    "source": "https://www.un.org/en/observances/womens-day"
+   },
+   "date_source": "https://www.un.org/en/observances/womens-day",
+   "publish_window": {
+    "start": "2027-03-08",
+    "end": "2027-03-08"
+   },
+   "angle": "Walking home late, she chooses who knows where she is. Calm and strong, no fear imagery.",
+   "money_link": "none: respectful-only, no offer or call to action",
+   "channels": "IG @shomer.app (20:00-21:30 IL, never on Shabbat), SHOMER.app LinkedIn page, WhatsApp groups (Dave pastes)",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "SHOMER.app page",
+    "ig_reel_or_carousel": "Reel 9:16, hyper-real, AI label, 20:30",
+    "outreach_email_angle": null,
+    "whatsapp_group_post": "One line + link"
+   },
+   "lead_time_days": 10,
+   "sensitivity": "respectful-only",
+   "status": "to-produce",
+   "weekday_start": "Mon",
+   "id": "hol-270308-shomer"
+  },
+  {
+   "date_start": "2027-03-22",
+   "date_end": "2027-03-24",
+   "name": "Purim: your brand in costume",
+   "brand": "3shamrocks-studio",
+   "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
+   "why_it_resonates": {
+    "text": "Purim's costume tradition; light humour lands well with Israeli founders on LinkedIn.",
+    "source": "https://www.hebcal.com/holidays/purim-2027"
+   },
+   "date_source": "https://www.hebcal.com/holidays/purim-2027",
+   "publish_window": {
+    "start": "2027-03-15",
+    "end": "2027-03-22"
+   },
+   "angle": "Is your product wearing someone else's costume? One real case where I took the costume off.",
+   "money_link": "Book a Brand Sprint intro call: https://3shamrocks.com/sprint/",
+   "channels": "Dave's LinkedIn (main), 3Shamrocks Studio LinkedIn page, IG @3shamrocks.studio",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "Dave's LinkedIn HE, light self-deprecating story",
+    "ig_reel_or_carousel": "Carousel, studio-life (Mini-me allowed, 1 in 9)",
+    "outreach_email_angle": null,
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 7,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Mon",
+   "id": "hol-270322-3shamrocks-studio"
+  },
+  {
+   "date_start": "2027-03-22",
+   "date_end": "2027-03-24",
+   "name": "Purim (from sundown 22 Mar; Shushan Purim 24 Mar in Jerusalem)",
+   "brand": "shomer",
+   "audience": "Israeli residents and families (HE)",
+   "why_it_resonates": {
+    "text": "Costume parties and street celebrations; teens out late. School vacation 23-24 Mar.",
+    "source": "https://www.hebcal.com/holidays/purim-2027"
+   },
+   "date_source": "https://www.hebcal.com/holidays/purim-2027",
+   "publish_window": {
+    "start": "2027-03-21",
+    "end": "2027-03-22"
+   },
+   "angle": "Costume on, guardians on: before the party, set 'tell me I got home'.",
+   "money_link": "Install on Android or open the web app: https://www.shomer-app.co.il/",
+   "channels": "IG @shomer.app (20:00-21:30 IL, never on Shabbat), SHOMER.app LinkedIn page, WhatsApp groups (Dave pastes)",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "SHOMER.app page",
+    "ig_reel_or_carousel": "Reel 9:16, 20:30 on 21 Mar",
+    "outreach_email_angle": null,
+    "whatsapp_group_post": "Parents' groups: one line + link"
+   },
+   "lead_time_days": 10,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Mon",
+   "id": "hol-270322-shomer"
+  },
+  {
+   "date_start": "2027-03-22",
+   "date_end": "2027-03-24",
+   "name": "Purim events: council event nights",
+   "brand": "shomer-command",
+   "audience": "Israeli council heads, municipal security officers and community-safety managers (HE)",
+   "why_it_resonates": {
+    "text": "Councils run public Purim events (Adloyada, street parties) with security teams on duty.",
+    "source": "https://www.hebcal.com/holidays/purim-2027"
+   },
+   "date_source": "https://www.hebcal.com/holidays/purim-2027",
+   "publish_window": {
+    "start": "2027-03-14",
+    "end": "2027-03-18"
+   },
+   "angle": "One map for event night: where help is needed, who answered, logged for the morning report.",
+   "money_link": "Watch the guided demo, then book a pilot call: https://3shamrocks.com/shomer-command/",
+   "channels": "SHOMER.app LinkedIn page + Dave's LinkedIn (09:30 IL, Sun-Thu), 1:1 emails to named officials (sales engine)",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "HE post Sun 14 Mar 09:30, real demo screen",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": "1:1 to officers with an open conversation",
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 7,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Mon",
+   "id": "hol-270322-shomer-command"
+  },
+  {
+   "date_start": "2027-04-21",
+   "date_end": "2027-04-28",
+   "name": "Before Passover: spring-clean your business online",
+   "brand": "3s-check",
+   "audience": "Israeli small businesses: clinics, accountants, realtors, shops (HE)",
+   "why_it_resonates": {
+    "text": "Passover cleaning is a national ritual; Israeli businesses then slow down for the holiday (22-28 Apr, school out 13-28 Apr).",
+    "source": "https://www.hebcal.com/holidays/pesach-2027"
+   },
+   "date_source": "https://www.hebcal.com/holidays/pesach-2027",
+   "publish_window": {
+    "start": "2027-03-28",
+    "end": "2027-04-15"
+   },
+   "angle": "You cleaned the shop for Pesach. Clean how AI and Google see it too: one free check, what to fix first.",
+   "money_link": "Run the free business check: https://3shamrocks.com/check/",
+   "channels": "Dave's LinkedIn (HE, 08:30 IL), IG @3shamrocks.studio (20:00-21:30 IL), WhatsApp groups (Dave pastes)",
+   "assets": {
+    "site_theme": "Check page: Pesach band (lab sheet, 'בדיקת ניקיון')",
+    "linkedin_post": "Dave's LinkedIn HE 08:30",
+    "ig_reel_or_carousel": "Carousel 4:5 + short reel",
+    "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
+    "whatsapp_group_post": "Business-owner groups"
+   },
+   "lead_time_days": 10,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Wed",
+   "id": "hol-270421-3s-check"
+  },
+  {
+   "date_start": "2027-04-21",
+   "date_end": "2027-04-28",
+   "name": "Before Passover: accessible before the holiday",
+   "brand": "a11y-fix",
+   "audience": "Israeli businesses and Israeli web studios (HE)",
+   "why_it_resonates": {
+    "text": "Business slows over Passover; owners and web studios clear small projects before it.",
+    "source": "https://www.hebcal.com/holidays/pesach-2027"
+   },
+   "date_source": "https://www.hebcal.com/holidays/pesach-2027",
+   "publish_window": {
+    "start": "2027-03-28",
+    "end": "2027-04-08"
+   },
+   "angle": "Book the fix before the holiday, come back to a site that passes IS 5568 with a dated re-test.",
+   "money_link": "Book the one-week fix: https://3shamrocks.com/a11y/fix/",
+   "channels": "Dave's LinkedIn (HE, 08:30 IL), 3Shamrocks Studio LinkedIn page, WhatsApp groups (Dave pastes)",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "HE post 08:30",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
+    "whatsapp_group_post": "Web-studio groups"
+   },
+   "lead_time_days": 7,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Wed",
+   "id": "hol-270421-a11y-fix"
+  },
+  {
+   "date_start": "2027-04-21",
+   "date_end": "2027-04-28",
+   "name": "Passover: travel and empty homes",
+   "brand": "shomer",
+   "audience": "Israeli residents and families (HE)",
+   "why_it_resonates": {
+    "text": "Police warn burglars target homes on Seder eve and Chol HaMoed while families travel; don't post live locations.",
+    "source": "https://www.maariv.co.il/news/law/article-1303432"
+   },
+   "date_source": "https://www.hebcal.com/holidays/pesach-2027",
+   "publish_window": {
+    "start": "2027-04-13",
+    "end": "2027-04-20"
+   },
+   "angle": "Going away for the Seder? A neighbour you chose can keep an eye. And keep your live location private: SH✡MER shares it only with your guardians.",
+   "money_link": "Install on Android or open the web app: https://www.shomer-app.co.il/",
+   "channels": "IG @shomer.app (20:00-21:30 IL, never on Shabbat), SHOMER.app LinkedIn page, WhatsApp groups (Dave pastes)",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "SHOMER.app page",
+    "ig_reel_or_carousel": "Reel 9:16, 20:30 on 18 Apr",
+    "outreach_email_angle": null,
+    "whatsapp_group_post": "Neighbourhood groups"
+   },
+   "lead_time_days": 10,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Wed",
+   "id": "hol-270421-shomer"
+  },
+  {
+   "date_start": "2027-04-26",
+   "date_end": "2027-04-26",
+   "name": "ADA Title II web rule: first compliance date (US public entities 50,000+)",
+   "brand": "curb",
+   "audience": "Online store owners and web agencies in the EU, US, UK and Israel (EN)",
+   "why_it_resonates": {
+    "text": "US state and local governments of 50,000+ must meet WCAG 2.1 AA from 26 Apr 2027; agencies that build their sites need proof.",
+    "source": "https://www.ada.gov/title-ii-web-rule/"
+   },
+   "date_source": "https://www.ada.gov/title-ii-web-rule/",
+   "publish_window": {
+    "start": "2027-04-12",
+    "end": "2027-04-26"
+   },
+   "angle": "For web agencies with public-sector clients: run every client site through the free check before the date, then fix the serious issues.",
+   "money_link": "Run the free check: https://3shamrocks.com/curb/",
+   "channels": "Dave's LinkedIn (EN, 16:00-18:00 IL), 3Shamrocks Studio LinkedIn page, Curb site",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "EN post 16:00 IL, 2 weeks before (12 Apr) + on the day",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 14,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "note": "Curb sells to stores and agencies; this date is for agencies only. No legal advice.",
+   "weekday_start": "Mon",
+   "id": "hol-270426-curb"
+  },
+  {
+   "date_start": "2027-05-03",
+   "date_end": "2027-05-04",
+   "name": "Yom HaShoah (Holocaust Remembrance Day), from sundown 3 May",
+   "brand": "all",
+   "audience": "Every Israeli-facing channel of every brand",
+   "why_it_resonates": {
+    "text": "National day of mourning in Israel; commercial content is out of place.",
+    "source": "https://www.hebcal.com/holidays/yom-hashoah-2027"
+   },
+   "date_source": "https://www.hebcal.com/holidays/yom-hashoah-2027",
+   "publish_window": {
+    "start": "2027-05-03",
+    "end": "2027-05-04"
+   },
+   "angle": "No posts, no outreach, no scheduled items on Israeli channels. Pause schedulers.",
+   "money_link": "none: no promotion",
+   "channels": "none",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": null,
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": null,
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 0,
+   "sensitivity": "no-marketing",
+   "status": "to-produce",
+   "weekday_start": "Mon",
+   "id": "hol-270503-all"
+  },
+  {
+   "date_start": "2027-05-10",
+   "date_end": "2027-05-11",
+   "name": "Yom HaZikaron (Memorial Day), from sundown 10 May",
+   "brand": "all",
+   "audience": "Every Israeli-facing channel of every brand",
+   "why_it_resonates": {
+    "text": "Memorial Day for fallen soldiers and victims of terror; the whole country stops.",
+    "source": "https://www.hebcal.com/holidays/yom-hazikaron-2027"
+   },
+   "date_source": "https://www.hebcal.com/holidays/yom-hazikaron-2027",
+   "publish_window": {
+    "start": "2027-05-10",
+    "end": "2027-05-11"
+   },
+   "angle": "No posts, no outreach. Independence Day content may go out only after nightfall on 11 May.",
+   "money_link": "none: no promotion",
+   "channels": "none",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": null,
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": null,
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 0,
+   "sensitivity": "no-marketing",
+   "status": "to-produce",
+   "weekday_start": "Mon",
+   "id": "hol-270510-all"
+  },
+  {
+   "date_start": "2027-05-11",
+   "date_end": "2027-05-12",
+   "name": "Independence Day (from nightfall 11 May)",
+   "brand": "3shamrocks-studio",
+   "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
+   "why_it_resonates": {
+    "text": "National celebration straight after Memorial Day; pride in Israeli-made work.",
+    "source": "https://www.hebcal.com/holidays/yom-haatzmaut-2027"
+   },
+   "date_source": "https://www.hebcal.com/holidays/yom-haatzmaut-2027",
+   "publish_window": {
+    "start": "2027-05-12",
+    "end": "2027-05-12"
+   },
+   "angle": "One quiet post: Israeli products I'm proud of, only after Memorial Day ends.",
+   "money_link": "Book a Brand Sprint intro call: https://3shamrocks.com/sprint/",
+   "channels": "Dave's LinkedIn (main), 3Shamrocks Studio LinkedIn page, IG @3shamrocks.studio",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "HE post 12 May 10:00, no pitch",
+    "ig_reel_or_carousel": "Single image",
+    "outreach_email_angle": null,
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 5,
+   "sensitivity": "respectful-only",
+   "status": "to-produce",
+   "weekday_start": "Tue",
+   "id": "hol-270511-3shamrocks-studio"
+  },
+  {
+   "date_start": "2027-05-11",
+   "date_end": "2027-05-12",
+   "name": "Independence Day events",
+   "brand": "shomer-command",
+   "audience": "Israeli council heads, municipal security officers and community-safety managers (HE)",
+   "why_it_resonates": {
+    "text": "Councils run large public celebrations the night after Memorial Day.",
+    "source": "https://www.hebcal.com/holidays/yom-haatzmaut-2027"
+   },
+   "date_source": "https://www.hebcal.com/holidays/yom-haatzmaut-2027",
+   "publish_window": {
+    "start": "2027-05-11T20:30",
+    "end": "2027-05-12"
+   },
+   "angle": "Do not post on 10-11 May. Before (Sun 2 May): one map for the celebration night.",
+   "money_link": "none: respectful-only, no offer or call to action",
+   "channels": "SHOMER.app LinkedIn page + Dave's LinkedIn (09:30 IL, Sun-Thu), 1:1 emails to named officials (sales engine)",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "HE post on Independence Day evening (after Memorial Day ends), no CTA",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": "1:1 to officers in conversation",
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 10,
+   "sensitivity": "respectful-only",
+   "status": "to-produce",
+   "weekday_start": "Tue",
+   "id": "hol-270511-shomer-command"
+  },
+  {
+   "date_start": "2027-05-20",
+   "date_end": "2027-05-20",
+   "name": "Global Accessibility Awareness Day (Hebrew)",
+   "brand": "a11y-fix",
+   "audience": "Israeli businesses and Israeli web studios (HE)",
+   "why_it_resonates": {
+    "text": "Global day for digital accessibility; a natural, timely reason to talk about accessibility in Hebrew too.",
+    "source": "https://nationaltoday.com/global-accessibility-awareness-day/"
+   },
+   "date_source": "https://nationaltoday.com/global-accessibility-awareness-day/",
+   "publish_window": {
+    "start": "2027-05-20",
+    "end": "2027-05-20"
+   },
+   "angle": "On GAAD, fix it for real: code fixes, accessibility statement and a dated re-test, no overlay plugin.",
+   "money_link": "Book the one-week fix: https://3shamrocks.com/a11y/fix/",
+   "channels": "Dave's LinkedIn (HE, 08:30 IL), 3Shamrocks Studio LinkedIn page, WhatsApp groups (Dave pastes)",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "HE post 08:30",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
+    "whatsapp_group_post": "Web-studio groups"
+   },
+   "lead_time_days": 14,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Thu",
+   "id": "hol-270520-a11y-fix"
+  },
+  {
+   "date_start": "2027-05-20",
+   "date_end": "2027-05-20",
+   "name": "Global Accessibility Awareness Day (GAAD)",
+   "brand": "curb",
+   "audience": "Online store owners and web agencies in the EU, US, UK and Israel (EN)",
+   "why_it_resonates": {
+    "text": "Third Thursday of May; the accessibility world's biggest day, widely covered in tech and e-commerce.",
+    "source": "https://nationaltoday.com/global-accessibility-awareness-day/"
+   },
+   "date_source": "https://nationaltoday.com/global-accessibility-awareness-day/",
+   "publish_window": {
+    "start": "2027-05-13",
+    "end": "2027-05-21"
+   },
+   "angle": "Twenty seconds: paste your store's URL on GAAD and see what blocks people first.",
+   "money_link": "Run the free check: https://3shamrocks.com/curb/",
+   "channels": "Dave's LinkedIn (EN, 16:00-18:00 IL), 3Shamrocks Studio LinkedIn page, Curb site",
+   "assets": {
+    "site_theme": "Curb: GAAD theme (kerb dots in full colour) 13-21 May",
+    "linkedin_post": "EN post Dave's LinkedIn 16:00 IL + Studio page",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 21,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Thu",
+   "id": "hol-270520-curb"
+  },
+  {
+   "date_start": "2027-05-24",
+   "date_end": "2027-05-25",
+   "name": "Lag BaOmer (bonfire night 24 May)",
+   "brand": "shomer",
+   "audience": "Israeli residents and families (HE)",
+   "why_it_resonates": {
+    "text": "Nationwide bonfire night; kids and teens out late in open fields.",
+    "source": "https://www.hebcal.com/holidays/lag-baomer-2027"
+   },
+   "date_source": "https://www.hebcal.com/holidays/lag-baomer-2027",
+   "publish_window": {
+    "start": "2027-05-23",
+    "end": "2027-05-24"
+   },
+   "angle": "Bonfire night: kids out late, parents at home. Their guardians know where the fire is.",
+   "money_link": "Install on Android or open the web app: https://www.shomer-app.co.il/",
+   "channels": "IG @shomer.app (20:00-21:30 IL, never on Shabbat), SHOMER.app LinkedIn page, WhatsApp groups (Dave pastes)",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "SHOMER.app page",
+    "ig_reel_or_carousel": "Reel 9:16, Sun 23 May 20:30 (22 May is Shabbat)",
+    "outreach_email_angle": null,
+    "whatsapp_group_post": "Parents' groups"
+   },
+   "lead_time_days": 10,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Mon",
+   "id": "hol-270524-shomer"
+  },
+  {
+   "date_start": "2027-05-24",
+   "date_end": "2027-05-25",
+   "name": "Lag BaOmer: council bonfire night",
+   "brand": "shomer-command",
+   "audience": "Israeli council heads, municipal security officers and community-safety managers (HE)",
+   "why_it_resonates": {
+    "text": "Councils manage bonfire sites and patrols on the busiest night out of the year.",
+    "source": "https://www.hebcal.com/holidays/lag-baomer-2027"
+   },
+   "date_source": "https://www.hebcal.com/holidays/lag-baomer-2027",
+   "publish_window": {
+    "start": "2027-05-16",
+    "end": "2027-05-20"
+   },
+   "angle": "Every bonfire field on one map, every call answered and logged for the morning.",
+   "money_link": "Watch the guided demo, then book a pilot call: https://3shamrocks.com/shomer-command/",
+   "channels": "SHOMER.app LinkedIn page + Dave's LinkedIn (09:30 IL, Sun-Thu), 1:1 emails to named officials (sales engine)",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "HE post Sun 16 May 09:30",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": "1:1 to officers in conversation",
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 10,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Mon",
+   "id": "hol-270524-shomer-command"
+  },
+  {
+   "date_start": "2027-06-04",
+   "date_end": "2027-06-04",
+   "name": "Jerusalem Day",
+   "brand": "3shamrocks-studio",
+   "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
+   "why_it_resonates": {
+    "text": "National day marking Jerusalem's reunification; Dave marks it. Politically sensitive for some audiences.",
+    "source": "https://www.hebcal.com/holidays/yom-yerushalayim-2027"
+   },
+   "date_source": "https://www.hebcal.com/holidays/yom-yerushalayim-2027",
+   "publish_window": {
+    "start": "2027-06-04",
+    "end": "2027-06-04"
+   },
+   "angle": "Respectful greeting only: Jerusalem stone, light, one line. No product.",
+   "money_link": "none: respectful-only, no offer or call to action",
+   "channels": "Dave's LinkedIn (main), 3Shamrocks Studio LinkedIn page, IG @3shamrocks.studio",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "HE greeting Fri 4 Jun before 13:00",
+    "ig_reel_or_carousel": "Single image",
+    "outreach_email_angle": null,
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 3,
+   "sensitivity": "respectful-only",
+   "status": "to-produce",
+   "weekday_start": "Fri",
+   "id": "hol-270604-3shamrocks-studio"
+  },
+  {
+   "date_start": "2027-06-15",
+   "date_end": "2027-06-30",
+   "name": "Muni Expo 2027 (local-government conference, late June; date TBA)",
+   "brand": "shomer-command",
+   "audience": "Israeli council heads, municipal security officers and community-safety managers (HE)",
+   "why_it_resonates": {
+    "text": "Local government's central annual conference (Expo Tel Aviv in June 2026) with council heads.",
+    "source": "https://www.maariv.co.il/news/politics/article-1337525"
+   },
+   "date_source": "https://www.maariv.co.il/news/politics/article-1337525",
+   "publish_window": {
+    "start": "2027-06-15",
+    "end": "2027-06-30"
+   },
+   "angle": "Meet-me post before the conference; real demo on a phone, no booth spend.",
+   "money_link": "Watch the guided demo, then book a pilot call: https://3shamrocks.com/shomer-command/",
+   "channels": "SHOMER.app LinkedIn page + Dave's LinkedIn (09:30 IL, Sun-Thu), 1:1 emails to named officials (sales engine)",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "HE post the week before",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": "1:1 to officers in conversation: 'meet at Muni Expo?'",
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 21,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "note": "2027 date not published; check the Local Government Center site in April.",
+   "weekday_start": "Tue",
+   "id": "hol-270615-shomer-command"
+  },
+  {
+   "date_start": "2027-06-20",
+   "date_end": "2027-07-01",
+   "name": "Summer vacation starts (secondary ~20 Jun, primary ~30 Jun)",
+   "brand": "shomer",
+   "audience": "Israeli residents and families (HE)",
+   "why_it_resonates": {
+    "text": "School year ends; teens out at beaches and parties at night all summer.",
+    "source": "https://www.karamel.co.il/%D7%9C%D7%95%D7%97_%D7%97%D7%95%D7%A4%D7%A9%D7%95%D7%AA_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%97%D7%99%D7%A0%D7%95%D7%9A.asp"
+   },
+   "date_source": "https://www.karamel.co.il/%D7%9C%D7%95%D7%97_%D7%97%D7%95%D7%A4%D7%A9%D7%95%D7%AA_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%97%D7%99%D7%A0%D7%95%D7%9A.asp",
+   "publish_window": {
+    "start": "2027-06-20",
+    "end": "2027-07-01"
+   },
+   "angle": "Summer nights out: one tap and the people you chose know where you are.",
+   "money_link": "Install on Android or open the web app: https://www.shomer-app.co.il/",
+   "channels": "IG @shomer.app (20:00-21:30 IL, never on Shabbat), SHOMER.app LinkedIn page, WhatsApp groups (Dave pastes)",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "SHOMER.app page",
+    "ig_reel_or_carousel": "Reel 9:16",
+    "outreach_email_angle": null,
+    "whatsapp_group_post": "Parents' groups"
+   },
+   "lead_time_days": 10,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "note": "Source table and text disagree by one day; confirm on the Ministry calendar.",
+   "weekday_start": "Sun",
+   "id": "hol-270620-shomer"
+  },
+  {
+   "date_start": "2027-06-28",
+   "date_end": "2027-06-28",
+   "name": "European Accessibility Act: 2nd anniversary",
+   "brand": "curb",
+   "audience": "Online store owners and web agencies in the EU, US, UK and Israel (EN)",
+   "why_it_resonates": {
+    "text": "The EAA has applied to e-commerce and other services in the EU since 28 Jun 2025.",
+    "source": "https://www.ccpc.ie/business/european-accessibility-act-becomes-law-in-ireland-on-28-june-2025/"
+   },
+   "date_source": "https://www.ccpc.ie/business/european-accessibility-act-becomes-law-in-ireland-on-28-june-2025/",
+   "publish_window": {
+    "start": "2027-06-21",
+    "end": "2027-06-30"
+   },
+   "angle": "Two years of the EAA. Is your EU store still leaving people at the kerb? Free check, serious issues first.",
+   "money_link": "Run the free check: https://3shamrocks.com/curb/",
+   "channels": "Dave's LinkedIn (EN, 16:00-18:00 IL), 3Shamrocks Studio LinkedIn page, Curb site",
+   "assets": {
+    "site_theme": "Curb: EAA anniversary band 21-30 Jun",
+    "linkedin_post": "EN post 10:00 IL (EU morning) + Studio page",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 21,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "note": "Micro-enterprise exemption exists for services; say 'most EU stores', not 'every'.",
+   "weekday_start": "Mon",
+   "id": "hol-270628-curb"
+  },
+  {
+   "date_start": "2027-07-26",
+   "date_end": "2027-07-26",
+   "name": "ADA anniversary (signed 26 July 1990)",
+   "brand": "curb",
+   "audience": "Online store owners and web agencies in the EU, US, UK and Israel (EN)",
+   "why_it_resonates": {
+    "text": "US disability civil-rights law anniversary; US accessibility conversation peaks.",
+    "source": "https://www.ada.gov/topics/intro-to-ada/"
+   },
+   "date_source": "https://www.ada.gov/topics/intro-to-ada/",
+   "publish_window": {
+    "start": "2027-07-26",
+    "end": "2027-07-26"
+   },
+   "angle": "37 years of the ADA. Your store's checkout: can everyone finish it?",
+   "money_link": "Run the free check: https://3shamrocks.com/curb/",
+   "channels": "Dave's LinkedIn (EN, 16:00-18:00 IL), 3Shamrocks Studio LinkedIn page, Curb site",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "EN post 16:00 IL",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": null,
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 7,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Mon",
+   "id": "hol-270726-curb"
+  },
+  {
+   "date_start": "2027-08-01",
+   "date_end": "2027-10-31",
+   "name": "2028 council budget drafting (draft due to council by 31 Oct 2027)",
+   "brand": "shomer-command",
+   "audience": "Israeli council heads, municipal security officers and community-safety managers (HE)",
+   "why_it_resonates": {
+    "text": "The mayor must submit the draft budget at least two months before the fiscal year: by 31 Oct. Line items are set Aug-Oct.",
+    "source": "https://www.gov.il/BlobFolder/guide/guides-for-selected1/he/home_main_local-government_Information-guides_commity-guides-finances.pdf"
+   },
+   "date_source": "https://www.gov.il/BlobFolder/guide/guides-for-selected1/he/home_main_local-government_Information-guides_commity-guides-finances.pdf",
+   "publish_window": {
+    "start": "2027-08-01",
+    "end": "2027-10-31"
+   },
+   "angle": "Put community safety into the 2028 budget: a running pilot now becomes a line item next year.",
+   "money_link": "Watch the guided demo, then book a pilot call: https://3shamrocks.com/shomer-command/",
+   "channels": "SHOMER.app LinkedIn page + Dave's LinkedIn (09:30 IL, Sun-Thu), 1:1 emails to named officials (sales engine)",
+   "assets": {
+    "site_theme": "Command landing: 'Plan 2028' band from 1 Aug",
+    "linkedin_post": "HE post every two weeks Aug-Oct, real demo screens and pilot proof once available",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": "1:1 personal emails to every named officer and council head in the pipeline",
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 45,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "note": "Biggest money window of the year for Command.",
+   "weekday_start": "Sun",
+   "id": "hol-270801-shomer-command"
+  },
+  {
+   "date_start": "2027-08-11",
+   "date_end": "2027-08-12",
+   "name": "Tisha B'Av (fast day), from sundown 11 Aug",
+   "brand": "all",
+   "audience": "Every Israeli-facing channel of every brand",
+   "why_it_resonates": {
+    "text": "Day of mourning; observant audience (SH✡MER) is offline and sombre.",
+    "source": "https://www.hebcal.com/holidays/tisha-bav-2027"
+   },
+   "date_source": "https://www.hebcal.com/holidays/tisha-bav-2027",
+   "publish_window": {
+    "start": "2027-08-11",
+    "end": "2027-08-12"
+   },
+   "angle": "No promotion on Israeli channels. Global Curb posts may run.",
+   "money_link": "none: no promotion",
+   "channels": "none",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": null,
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": null,
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 0,
+   "sensitivity": "no-marketing",
+   "status": "to-produce",
+   "weekday_start": "Wed",
+   "id": "hol-270811-all"
+  },
+  {
+   "date_start": "2027-08-18",
+   "date_end": "2027-08-18",
+   "name": "Tu B'Av (Israeli love day)",
+   "brand": "shomer",
+   "audience": "Israeli residents and families (HE)",
+   "why_it_resonates": {
+    "text": "Israel's day of love; first dates and nights out.",
+    "source": "https://www.hebcal.com/holidays/tu-bav-2027"
+   },
+   "date_source": "https://www.hebcal.com/holidays/tu-bav-2027",
+   "publish_window": {
+    "start": "2027-08-17",
+    "end": "2027-08-18"
+   },
+   "angle": "First date? You have a code word (check the feature on the current build).",
+   "money_link": "Install on Android or open the web app: https://www.shomer-app.co.il/",
+   "channels": "IG @shomer.app (20:00-21:30 IL, never on Shabbat), SHOMER.app LinkedIn page, WhatsApp groups (Dave pastes)",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "SHOMER.app page",
+    "ig_reel_or_carousel": "Reel 9:16, 20:30 on 17 Aug",
+    "outreach_email_angle": null,
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 10,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Wed",
+   "id": "hol-270818-shomer"
+  },
+  {
+   "date_start": "2027-09-01",
+   "date_end": "2027-10-31",
+   "name": "Black Friday / Cyber Monday prep window",
+   "brand": "curb",
+   "audience": "Online store owners and web agencies in the EU, US, UK and Israel (EN)",
+   "why_it_resonates": {
+    "text": "E-commerce peak-season prep runs from July; listings live by end of September.",
+    "source": "https://www.gelato.com/blog/ecommerce-holiday-calendar-2027"
+   },
+   "date_source": "https://www.gelato.com/blog/ecommerce-holiday-calendar-2027",
+   "publish_window": {
+    "start": "2027-09-01",
+    "end": "2027-10-31"
+   },
+   "angle": "Every shopper you block on Black Friday is a sale you never see. Check and fix before the code freeze.",
+   "money_link": "Run the free check: https://3shamrocks.com/curb/",
+   "channels": "Dave's LinkedIn (EN, 16:00-18:00 IL), 3Shamrocks Studio LinkedIn page, Curb site",
+   "assets": {
+    "site_theme": "Curb: 'before the freeze' band Sep-Oct",
+    "linkedin_post": "EN posts every two weeks, 16:00 IL",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 30,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Wed",
+   "id": "hol-270901-curb"
+  },
+  {
+   "date_start": "2027-09-01",
+   "date_end": "2027-09-01",
+   "name": "Back to school (1 Sep 2027)",
+   "brand": "shomer",
+   "audience": "Israeli residents and families (HE)",
+   "why_it_resonates": {
+    "text": "School year opens Wed 1 Sep; many children walk to school alone for the first time.",
+    "source": "https://www.karamel.co.il/%D7%9C%D7%95%D7%97_%D7%97%D7%95%D7%A4%D7%A9%D7%95%D7%AA_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%97%D7%99%D7%A0%D7%95%D7%9A.asp"
+   },
+   "date_source": "https://www.karamel.co.il/%D7%9C%D7%95%D7%97_%D7%97%D7%95%D7%A4%D7%A9%D7%95%D7%AA_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%97%D7%99%D7%A0%D7%95%D7%9A.asp",
+   "publish_window": {
+    "start": "2027-08-29",
+    "end": "2027-08-31"
+   },
+   "angle": "First time walking to school alone. You're in their guardian circle.",
+   "money_link": "Install on Android or open the web app: https://www.shomer-app.co.il/",
+   "channels": "IG @shomer.app (20:00-21:30 IL, never on Shabbat), SHOMER.app LinkedIn page, WhatsApp groups (Dave pastes)",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "SHOMER.app page",
+    "ig_reel_or_carousel": "Reel 9:16, 20:30 on 29 Aug",
+    "outreach_email_angle": null,
+    "whatsapp_group_post": "Parents' groups"
+   },
+   "lead_time_days": 10,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Wed",
+   "id": "hol-270901-shomer"
+  },
+  {
+   "date_start": "2027-09-01",
+   "date_end": "2027-09-01",
+   "name": "Back to school: school routes",
+   "brand": "shomer-command",
+   "audience": "Israeli council heads, municipal security officers and community-safety managers (HE)",
+   "why_it_resonates": {
+    "text": "Councils plan school-route safety for the opening of the school year.",
+    "source": "https://www.karamel.co.il/%D7%9C%D7%95%D7%97_%D7%97%D7%95%D7%A4%D7%A9%D7%95%D7%AA_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%97%D7%99%D7%A0%D7%95%D7%9A.asp"
+   },
+   "date_source": "https://www.karamel.co.il/%D7%9C%D7%95%D7%97_%D7%97%D7%95%D7%A4%D7%A9%D7%95%D7%AA_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%97%D7%99%D7%A0%D7%95%D7%9A.asp",
+   "publish_window": {
+    "start": "2027-08-22",
+    "end": "2027-08-26"
+   },
+   "angle": "Opening week on one map: calls near school routes answered and logged.",
+   "money_link": "Watch the guided demo, then book a pilot call: https://3shamrocks.com/shomer-command/",
+   "channels": "SHOMER.app LinkedIn page + Dave's LinkedIn (09:30 IL, Sun-Thu), 1:1 emails to named officials (sales engine)",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "HE post Sun 22 Aug 09:30",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": "1:1 to officers",
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 10,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Wed",
+   "id": "hol-270901-shomer-command"
+  },
+  {
+   "date_start": "2027-10-01",
+   "date_end": "2027-10-03",
+   "name": "Rosh Hashanah 5788 (from sundown 1 Oct)",
+   "brand": "3s-check",
+   "audience": "Israeli small businesses: clinics, accountants, realtors, shops (HE)",
+   "why_it_resonates": {
+    "text": "Israeli businesses send new-year greetings; a natural moment to look at the year ahead.",
+    "source": "https://www.hebcal.com/holidays/rosh-hashana-2027"
+   },
+   "date_source": "https://www.hebcal.com/holidays/rosh-hashana-2027",
+   "publish_window": {
+    "start": "2027-09-26",
+    "end": "2027-09-30"
+   },
+   "angle": "Shana tova: start the year knowing what AI says about your business.",
+   "money_link": "Run the free business check: https://3shamrocks.com/check/",
+   "channels": "Dave's LinkedIn (HE, 08:30 IL), IG @3shamrocks.studio (20:00-21:30 IL), WhatsApp groups (Dave pastes)",
+   "assets": {
+    "site_theme": "Check page: Rosh Hashanah band (pomegranate red only as the flag ink)",
+    "linkedin_post": "HE post Sun 26 Sep 08:30",
+    "ig_reel_or_carousel": "Carousel 4:5",
+    "outreach_email_angle": "Greeting to existing contacts only, no pitch",
+    "whatsapp_group_post": "One greeting line + link"
+   },
+   "lead_time_days": 7,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Fri",
+   "id": "hol-271001-3s-check"
+  },
+  {
+   "date_start": "2027-10-01",
+   "date_end": "2027-10-03",
+   "name": "Rosh Hashanah 5788: shana tova",
+   "brand": "3shamrocks-studio",
+   "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
+   "why_it_resonates": {
+    "text": "Israeli LinkedIn fills with new-year greetings; founders plan Q4.",
+    "source": "https://www.hebcal.com/holidays/rosh-hashana-2027"
+   },
+   "date_source": "https://www.hebcal.com/holidays/rosh-hashana-2027",
+   "publish_window": {
+    "start": "2027-09-26",
+    "end": "2027-09-30"
+   },
+   "angle": "Shana tova from the studio: one thing I learned this year from a real project. No pitch.",
+   "money_link": "Book a Brand Sprint intro call: https://3shamrocks.com/sprint/",
+   "channels": "Dave's LinkedIn (main), 3Shamrocks Studio LinkedIn page, IG @3shamrocks.studio",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "Dave's LinkedIn HE, storytelling voice",
+    "ig_reel_or_carousel": "Single image",
+    "outreach_email_angle": "Opted-in subscribers only. Dave contacts past clients and friends himself; the routine sends them nothing",
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 5,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Fri",
+   "id": "hol-271001-3shamrocks-studio"
+  },
+  {
+   "date_start": "2027-10-07",
+   "date_end": "2027-10-07",
+   "name": "7 October anniversary (Gregorian date)",
+   "brand": "all",
+   "audience": "Every Israeli-facing channel of every brand",
+   "why_it_resonates": {
+    "text": "Anniversary of the 7 October 2023 attack; Israel marks it with memorials.",
+    "source": "https://www.hebcal.com/holidays/swords-of-iron-war-memorial-day-2027"
+   },
+   "date_source": "https://www.timeanddate.com/holidays/israel/",
+   "publish_window": {
+    "start": "2027-10-07",
+    "end": "2027-10-07"
+   },
+   "angle": "No promotion anywhere in Dave's or a 3S brand's name. SH✡MER: no post at all (a safety app must never look like it profits from this day).",
+   "money_link": "none: no promotion",
+   "channels": "none",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": null,
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": null,
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 0,
+   "sensitivity": "no-marketing",
+   "status": "to-produce",
+   "weekday_start": "Thu",
+   "id": "hol-271007-all"
+  },
+  {
+   "date_start": "2027-10-10",
+   "date_end": "2027-10-11",
+   "name": "Yom Kippur, from sundown 10 Oct",
+   "brand": "all",
+   "audience": "Every Israeli-facing channel of every brand",
+   "why_it_resonates": {
+    "text": "Holiest day; Israel shuts down, no traffic, no screens for many.",
+    "source": "https://www.hebcal.com/holidays/yom-kippur-2027"
+   },
+   "date_source": "https://www.hebcal.com/holidays/yom-kippur-2027",
+   "publish_window": {
+    "start": "2027-10-10",
+    "end": "2027-10-11"
+   },
+   "angle": "No posts, no outreach, no automated sends. Pause every scheduler.",
+   "money_link": "none: no promotion",
+   "channels": "none",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": null,
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": null,
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 0,
+   "sensitivity": "no-marketing",
+   "status": "to-produce",
+   "weekday_start": "Sun",
+   "id": "hol-271010-all"
+  },
+  {
+   "date_start": "2027-10-15",
+   "date_end": "2027-10-23",
+   "name": "Sukkot, from sundown 15 Oct (Chol HaMoed trips and hikes)",
+   "brand": "shomer",
+   "audience": "Israeli residents and families (HE)",
+   "why_it_resonates": {
+    "text": "Families travel and hike across Israel over Chol HaMoed Sukkot.",
+    "source": "https://www.hebcal.com/holidays/sukkot-2027"
+   },
+   "date_source": "https://www.hebcal.com/holidays/sukkot-2027",
+   "publish_window": {
+    "start": "2027-10-12",
+    "end": "2027-10-14"
+   },
+   "angle": "Hiking over the holiday? Your guardians see where you are if you need them.",
+   "money_link": "Install on Android or open the web app: https://www.shomer-app.co.il/",
+   "channels": "IG @shomer.app (20:00-21:30 IL, never on Shabbat), SHOMER.app LinkedIn page, WhatsApp groups (Dave pastes)",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "SHOMER.app page",
+    "ig_reel_or_carousel": "Reel 9:16, 20:30 on 14 Oct",
+    "outreach_email_angle": null,
+    "whatsapp_group_post": "Family groups"
+   },
+   "lead_time_days": 10,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "note": "Post before 15 Oct; nothing on 23 Oct (Simchat Torah) and 25 Oct.",
+   "weekday_start": "Fri",
+   "id": "hol-271015-shomer"
+  },
+  {
+   "date_start": "2027-10-23",
+   "date_end": "2027-10-23",
+   "name": "Simchat Torah / Shmini Atzeret (Israel), Hebrew-calendar anniversary of 7 Oct (4 years); Shabbat",
+   "brand": "all",
+   "audience": "Every Israeli-facing channel of every brand",
+   "why_it_resonates": {
+    "text": "A festival that since 2023 also carries the memory of 7 October.",
+    "source": "https://www.hebcal.com/holidays/shmini-atzeret-2027"
+   },
+   "date_source": "https://www.hebcal.com/holidays/shmini-atzeret-2027",
+   "publish_window": {
+    "start": "2027-10-23",
+    "end": "2027-10-23"
+   },
+   "angle": "Respectful greeting only, if any. No product angle.",
+   "money_link": "none: no promotion",
+   "channels": "none",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": null,
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": null,
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 0,
+   "sensitivity": "respectful-only",
+   "status": "to-produce",
+   "weekday_start": "Sat",
+   "id": "hol-271023-all"
+  },
+  {
+   "date_start": "2027-10-24",
+   "date_end": "2027-11-30",
+   "name": "'Acharei hachagim': Israel's back-to-business window",
+   "brand": "3s-check",
+   "audience": "Israeli small businesses: clinics, accountants, realtors, shops (HE)",
+   "why_it_resonates": {
+    "text": "Many Israeli companies put decisions off until after the Tishrei holidays; business restarts after Sukkot.",
+    "source": "https://www.drushim.co.il/article/604/"
+   },
+   "date_source": "https://www.hebcal.com/holidays/sukkot-2027",
+   "publish_window": {
+    "start": "2027-10-26",
+    "end": "2027-11-30"
+   },
+   "angle": "'Acharei hachagim' is here: one free check, then a clear list of what to fix first.",
+   "money_link": "Run the free business check: https://3shamrocks.com/check/",
+   "channels": "Dave's LinkedIn (HE, 08:30 IL), IG @3shamrocks.studio (20:00-21:30 IL), WhatsApp groups (Dave pastes)",
+   "assets": {
+    "site_theme": "Brand page: 'after the holidays' band from 24 Oct",
+    "linkedin_post": "Dave's LinkedIn HE 08:30, first post Tue 26 Oct (after the 25 Oct memorial day)",
+    "ig_reel_or_carousel": "Carousel 4:5",
+    "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
+    "whatsapp_group_post": "Owner / founder groups"
+   },
+   "lead_time_days": 21,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "note": "Biggest Israeli buying window of the year for 3S services.",
+   "weekday_start": "Sun",
+   "id": "hol-271024-3s-check"
+  },
+  {
+   "date_start": "2027-10-24",
+   "date_end": "2027-11-30",
+   "name": "'Acharei hachagim': Israel's back-to-business window",
+   "brand": "3shamrocks-studio",
+   "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
+   "why_it_resonates": {
+    "text": "Many Israeli companies put decisions off until after the Tishrei holidays; business restarts after Sukkot.",
+    "source": "https://www.drushim.co.il/article/604/"
+   },
+   "date_source": "https://www.hebcal.com/holidays/sukkot-2027",
+   "publish_window": {
+    "start": "2027-10-26",
+    "end": "2027-11-30"
+   },
+   "angle": "After the holidays you said you'd fix the brand. A 7-day Sprint starts the Sunday after Sukkot.",
+   "money_link": "Book a Brand Sprint intro call: https://3shamrocks.com/sprint/",
+   "channels": "Dave's LinkedIn (main), 3Shamrocks Studio LinkedIn page, IG @3shamrocks.studio",
+   "assets": {
+    "site_theme": "Brand page: 'after the holidays' band from 24 Oct",
+    "linkedin_post": "Dave's LinkedIn HE 08:30, first post Tue 26 Oct (after the 25 Oct memorial day)",
+    "ig_reel_or_carousel": "Carousel 4:5",
+    "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
+    "whatsapp_group_post": "Owner / founder groups"
+   },
+   "lead_time_days": 21,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "note": "Biggest Israeli buying window of the year for 3S services.",
+   "weekday_start": "Sun",
+   "id": "hol-271024-3shamrocks-studio"
+  },
+  {
+   "date_start": "2027-10-24",
+   "date_end": "2027-11-30",
+   "name": "'Acharei hachagim': Israel's back-to-business window",
+   "brand": "a11y-fix",
+   "audience": "Israeli businesses and Israeli web studios (HE)",
+   "why_it_resonates": {
+    "text": "Many Israeli companies put decisions off until after the Tishrei holidays; business restarts after Sukkot.",
+    "source": "https://www.drushim.co.il/article/604/"
+   },
+   "date_source": "https://www.hebcal.com/holidays/sukkot-2027",
+   "publish_window": {
+    "start": "2027-10-26",
+    "end": "2027-11-30"
+   },
+   "angle": "After the holidays: one week, real code fixes, accessibility statement, dated re-test.",
+   "money_link": "Book the one-week fix: https://3shamrocks.com/a11y/fix/",
+   "channels": "Dave's LinkedIn (HE, 08:30 IL), 3Shamrocks Studio LinkedIn page, WhatsApp groups (Dave pastes)",
+   "assets": {
+    "site_theme": "Brand page: 'after the holidays' band from 24 Oct",
+    "linkedin_post": "Dave's LinkedIn HE 08:30, first post Tue 26 Oct (after the 25 Oct memorial day)",
+    "ig_reel_or_carousel": "Carousel 4:5",
+    "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
+    "whatsapp_group_post": "Owner / founder groups"
+   },
+   "lead_time_days": 21,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "note": "Biggest Israeli buying window of the year for 3S services.",
+   "weekday_start": "Sun",
+   "id": "hol-271024-a11y-fix"
+  },
+  {
+   "date_start": "2027-10-25",
+   "date_end": "2027-10-25",
+   "name": "Swords of Iron War Memorial Day",
+   "brand": "all",
+   "audience": "Every Israeli-facing channel of every brand",
+   "why_it_resonates": {
+    "text": "Official state memorial day for the fallen of the war that began on 7 Oct 2023.",
+    "source": "https://www.hebcal.com/holidays/swords-of-iron-war-memorial-day-2027"
+   },
+   "date_source": "https://www.hebcal.com/holidays/swords-of-iron-war-memorial-day-2027",
+   "publish_window": {
+    "start": "2027-10-25",
+    "end": "2027-10-25"
+   },
+   "angle": "No promotion on Israeli channels.",
+   "money_link": "none: no promotion",
+   "channels": "none",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": null,
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": null,
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 0,
+   "sensitivity": "no-marketing",
+   "status": "to-produce",
+   "weekday_start": "Mon",
+   "id": "hol-271025-all"
+  },
+  {
+   "date_start": "2027-11-01",
+   "date_end": "2027-11-30",
+   "name": "3Shamrocks Studio: 20 years (founded 2007)",
+   "brand": "3shamrocks-studio",
+   "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
+   "why_it_resonates": {
+    "text": "The studio has run since 2007; a 20-year mark is rare proof of trust.",
+    "source": "https://3shamrocks.com/"
+   },
+   "date_source": "https://3shamrocks.com/",
+   "publish_window": {
+    "start": "2027-11-01",
+    "end": "2027-11-30"
+   },
+   "angle": "20 years, one designer, real products: a month-long series, one decision per year, ending with a client thank-you.",
+   "money_link": "Book a Brand Sprint intro call: https://3shamrocks.com/sprint/",
+   "channels": "Dave's LinkedIn (main), 3Shamrocks Studio LinkedIn page, IG @3shamrocks.studio",
+   "assets": {
+    "site_theme": "3S site: 20-year edition (home, footer mark, work page timeline)",
+    "linkedin_post": "Dave's LinkedIn: weekly story posts HE + EN",
+    "ig_reel_or_carousel": "Reel (proof reel format) + carousel series",
+    "outreach_email_angle": "Opted-in subscribers only. Dave contacts past clients and friends himself; the routine sends them nothing",
+    "whatsapp_group_post": "Personal groups: Dave shares by hand"
+   },
+   "lead_time_days": 60,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "note": "Exact anniversary day: ask Dave once; default 1 Nov.",
+   "weekday_start": "Mon",
+   "id": "hol-271101-3shamrocks-studio"
+  },
+  {
+   "date_start": "2027-11-11",
+   "date_end": "2027-11-29",
+   "name": "Israel's November shopping peak (11.11, Black Friday 26 Nov)",
+   "brand": "3s-check",
+   "audience": "Israeli small businesses: clinics, accountants, realtors, shops (HE)",
+   "why_it_resonates": {
+    "text": "November is Israel's top online-spend month; Black Friday out-spends holiday eves.",
+    "source": "https://www.maariv.co.il/economy/israel/article-1247460"
+   },
+   "date_source": "https://www.gelato.com/blog/ecommerce-holiday-calendar-2027",
+   "publish_window": {
+    "start": "2027-11-10",
+    "end": "2027-11-24"
+   },
+   "angle": "Before the November rush: when shoppers ask AI where to buy, does it name your shop?",
+   "money_link": "Run the free business check: https://3shamrocks.com/check/",
+   "channels": "Dave's LinkedIn (HE, 08:30 IL), IG @3shamrocks.studio (20:00-21:30 IL), WhatsApp groups (Dave pastes)",
+   "assets": {
+    "site_theme": "Check page: November band",
+    "linkedin_post": "HE post Wed 10 Nov 08:30 (not 11 Nov: Rabin Memorial Day)",
+    "ig_reel_or_carousel": "Carousel 4:5",
+    "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
+    "whatsapp_group_post": "Shop-owner groups"
+   },
+   "lead_time_days": 14,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Thu",
+   "id": "hol-271111-3s-check"
+  },
+  {
+   "date_start": "2027-11-11",
+   "date_end": "2027-11-11",
+   "name": "World Usability Day (EN, global)",
+   "brand": "3shamrocks-studio",
+   "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
+   "why_it_resonates": {
+    "text": "Second Thursday of November; designers and product leads share usability work.",
+    "source": "https://en.wikipedia.org/wiki/World_Usability_Day"
+   },
+   "date_source": "https://en.wikipedia.org/wiki/World_Usability_Day",
+   "publish_window": {
+    "start": "2027-11-11",
+    "end": "2027-11-11"
+   },
+   "angle": "One product decision that made a screen easier, with the before and after.",
+   "money_link": "none: Rabin Memorial Day in Israel; one EN usability post for a global audience, no CTA",
+   "channels": "Dave's LinkedIn only, EN, 16:00 IL",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "EN post 16:00 IL only (Israeli audience: Rabin Memorial Day)",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": null,
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 5,
+   "sensitivity": "respectful-only",
+   "status": "to-produce",
+   "weekday_start": "Thu",
+   "id": "hol-271111-3shamrocks-studio"
+  },
+  {
+   "date_start": "2027-11-11",
+   "date_end": "2027-11-11",
+   "name": "Yitzhak Rabin Memorial Day",
+   "brand": "all",
+   "audience": "Every Israeli-facing channel of every brand",
+   "why_it_resonates": {
+    "text": "Official memorial day; politically charged in Israel.",
+    "source": "https://www.hebcal.com/holidays/yitzhak-rabin-memorial-day-2027"
+   },
+   "date_source": "https://www.hebcal.com/holidays/yitzhak-rabin-memorial-day-2027",
+   "publish_window": {
+    "start": "2027-11-11",
+    "end": "2027-11-11"
+   },
+   "angle": "No promotion on Israeli channels that day. Move Hebrew 11.11 (Singles Day) posts to 10 Nov. Global EN Curb post may run.",
+   "money_link": "none: no promotion",
+   "channels": "none",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": null,
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": null,
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 0,
+   "sensitivity": "no-marketing",
+   "status": "to-produce",
+   "weekday_start": "Thu",
+   "id": "hol-271111-all"
+  },
+  {
+   "date_start": "2027-11-11",
+   "date_end": "2027-11-11",
+   "name": "World Usability Day",
+   "brand": "curb",
+   "audience": "Online store owners and web agencies in the EU, US, UK and Israel (EN)",
+   "why_it_resonates": {
+    "text": "Second Thursday of November; a day for usable, accessible products.",
+    "source": "https://en.wikipedia.org/wiki/World_Usability_Day"
+   },
+   "date_source": "https://en.wikipedia.org/wiki/World_Usability_Day",
+   "publish_window": {
+    "start": "2027-11-11",
+    "end": "2027-11-11"
+   },
+   "angle": "Usable for whom? Run your store through the free check on World Usability Day.",
+   "money_link": "none: Rabin Memorial Day in Israel; one EN usability post for a global audience, no CTA",
+   "channels": "3Shamrocks Studio LinkedIn page only, EN, 16:00 IL",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "EN post 16:00 IL",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": null,
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 5,
+   "sensitivity": "respectful-only",
+   "status": "to-produce",
+   "weekday_start": "Thu",
+   "id": "hol-271111-curb"
+  },
+  {
+   "date_start": "2027-11-25",
+   "date_end": "2027-11-25",
+   "name": "Thanksgiving (US)",
+   "brand": "3shamrocks-studio",
+   "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
+   "why_it_resonates": {
+    "text": "US founders and clients pause to give thanks; good moment to thank clients publicly.",
+    "source": "https://www.timeanddate.com/holidays/us/thanksgiving-day"
+   },
+   "date_source": "https://www.timeanddate.com/holidays/us/thanksgiving-day",
+   "publish_window": {
+    "start": "2027-11-25",
+    "end": "2027-11-25"
+   },
+   "angle": "Thank-you post to the founders who trusted me in my 20th year, naming only those who agreed.",
+   "money_link": "Book a Brand Sprint intro call: https://3shamrocks.com/sprint/",
+   "channels": "Dave's LinkedIn (main), 3Shamrocks Studio LinkedIn page, IG @3shamrocks.studio",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "EN post 16:00 IL",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": "Opted-in subscribers only. Dave contacts past clients and friends himself; the routine sends them nothing",
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 5,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Thu",
+   "id": "hol-271125-3shamrocks-studio"
+  },
+  {
+   "date_start": "2027-11-26",
+   "date_end": "2027-11-29",
+   "name": "Black Friday, Small Business Saturday, Cyber Monday",
+   "brand": "curb",
+   "audience": "Online store owners and web agencies in the EU, US, UK and Israel (EN)",
+   "why_it_resonates": {
+    "text": "Biggest e-commerce days of the year (26-29 Nov 2027).",
+    "source": "https://www.gelato.com/blog/ecommerce-holiday-calendar-2027"
+   },
+   "date_source": "https://www.gelato.com/blog/ecommerce-holiday-calendar-2027",
+   "publish_window": {
+    "start": "2027-11-26",
+    "end": "2027-11-29"
+   },
+   "angle": "Light touch only, stores are busy: Small Business Saturday note that accessible checkouts serve every customer.",
+   "money_link": "Run the free check: https://3shamrocks.com/curb/",
+   "channels": "Dave's LinkedIn (EN, 16:00-18:00 IL), 3Shamrocks Studio LinkedIn page, Curb site",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "EN post on the 3Shamrocks Studio page, scheduled Sat 27 Nov 16:00 IL (public post; no DMs that day)",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": null,
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 7,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Fri",
+   "id": "hol-271126-curb"
+  },
+  {
+   "date_start": "2027-11-29",
+   "date_end": "2027-12-31",
+   "name": "Year-end 2027: plan your 2028 brand (Q4 budget close)",
+   "brand": "3shamrocks-studio",
+   "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
+   "why_it_resonates": {
+    "text": "B2B teams spend remaining budget before 31 Dec and lock next year's plans.",
+    "source": "https://digiday.com/marketing/irrational-budget-dumping-end-year-means-use-lose-marketing-projects"
+   },
+   "date_source": "https://digiday.com/marketing/irrational-budget-dumping-end-year-means-use-lose-marketing-projects",
+   "publish_window": {
+    "start": "2027-11-30",
+    "end": "2027-12-22"
+   },
+   "angle": "January Sprint slots for 2028, told through one finished 2027 project.",
+   "money_link": "Book a Brand Sprint intro call: https://3shamrocks.com/sprint/",
+   "channels": "Dave's LinkedIn (main), 3Shamrocks Studio LinkedIn page, IG @3shamrocks.studio",
+   "assets": {
+    "site_theme": "3S home: 'January slots' strip",
+    "linkedin_post": "HE + EN posts",
+    "ig_reel_or_carousel": "Carousel",
+    "outreach_email_angle": "Opted-in subscribers only. Dave contacts past clients and friends himself; the routine sends them nothing",
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 14,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Mon",
+   "id": "hol-271129-3shamrocks-studio"
+  },
+  {
+   "date_start": "2027-12-03",
+   "date_end": "2027-12-03",
+   "name": "International Day of Persons with Disabilities (Hebrew)",
+   "brand": "a11y-fix",
+   "audience": "Israeli businesses and Israeli web studios (HE)",
+   "why_it_resonates": {
+    "text": "UN day for the rights of persons with disabilities; a timely reason to talk about accessible websites.",
+    "source": "https://www.un.org/en/observances/day-of-persons-with-disabilities"
+   },
+   "date_source": "https://www.un.org/en/observances/day-of-persons-with-disabilities",
+   "publish_window": {
+    "start": "2027-12-02",
+    "end": "2027-12-02"
+   },
+   "angle": "Today, fix it for real: Israeli standard IS 5568, code fixes, dated re-test.",
+   "money_link": "Book the one-week fix: https://3shamrocks.com/a11y/fix/",
+   "channels": "Dave's LinkedIn (HE, 08:30 IL), 3Shamrocks Studio LinkedIn page, WhatsApp groups (Dave pastes)",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "HE post Thu 2 Dec 08:30 (3 Dec is Friday)",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
+    "whatsapp_group_post": "Web-studio groups"
+   },
+   "lead_time_days": 7,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Fri",
+   "id": "hol-271203-a11y-fix"
+  },
+  {
+   "date_start": "2027-12-03",
+   "date_end": "2027-12-03",
+   "name": "International Day of Persons with Disabilities",
+   "brand": "curb",
+   "audience": "Online store owners and web agencies in the EU, US, UK and Israel (EN)",
+   "why_it_resonates": {
+    "text": "UN day for the rights of people with disabilities.",
+    "source": "https://www.un.org/en/observances/day-of-persons-with-disabilities"
+   },
+   "date_source": "https://www.un.org/en/observances/day-of-persons-with-disabilities",
+   "publish_window": {
+    "start": "2027-12-03",
+    "end": "2027-12-03"
+   },
+   "angle": "Some of your customers shop with a screen reader or a keyboard only. See what they hit first.",
+   "money_link": "Run the free check: https://3shamrocks.com/curb/",
+   "channels": "Dave's LinkedIn (EN, 16:00-18:00 IL), 3Shamrocks Studio LinkedIn page, Curb site",
+   "assets": {
+    "site_theme": null,
+    "linkedin_post": "EN post 16:00 IL (Fri: schedule)",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": null,
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 5,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "note": "Use only a sourced share figure, or none.",
+   "weekday_start": "Fri",
+   "id": "hol-271203-curb"
+  },
+  {
+   "date_start": "2027-12-24",
+   "date_end": "2028-01-01",
+   "name": "Hanukkah 2027 (from sundown 24 Dec)",
+   "brand": "3s-check",
+   "audience": "Israeli small businesses: clinics, accountants, realtors, shops (HE)",
+   "why_it_resonates": {
+    "text": "Israel's family festival; eight evenings of candle lightings.",
+    "source": "https://www.hebcal.com/holidays/chanukah-2027"
+   },
+   "date_source": "https://www.hebcal.com/holidays/chanukah-2027",
+   "publish_window": {
+    "start": "2027-12-19",
+    "end": "2027-12-26"
+   },
+   "angle": "Eight nights, eight small fixes an Israeli business can make online.",
+   "money_link": "Run the free business check: https://3shamrocks.com/check/",
+   "channels": "Dave's LinkedIn (HE, 08:30 IL), IG @3shamrocks.studio (20:00-21:30 IL), WhatsApp groups (Dave pastes)",
+   "assets": {
+    "site_theme": "Brand Hanukkah theme",
+    "linkedin_post": "Post on a weekday before 24 Dec",
+    "ig_reel_or_carousel": "Reel or carousel",
+    "outreach_email_angle": null,
+    "whatsapp_group_post": "Greeting + one true product line"
+   },
+   "lead_time_days": 30,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "note": "24 Dec is a Friday and 25 Dec is Shabbat: publish Thu 23 Dec or Sun 26 Dec.",
+   "weekday_start": "Fri",
+   "id": "hol-271224-3s-check"
+  },
+  {
+   "date_start": "2027-12-24",
+   "date_end": "2028-01-01",
+   "name": "Hanukkah 2027 (from sundown 24 Dec)",
+   "brand": "3shamrocks-studio",
+   "audience": "Israeli startup founders, marketing and product leads; global founders (EN)",
+   "why_it_resonates": {
+    "text": "Israel's family festival; eight evenings of candle lightings.",
+    "source": "https://www.hebcal.com/holidays/chanukah-2027"
+   },
+   "date_source": "https://www.hebcal.com/holidays/chanukah-2027",
+   "publish_window": {
+    "start": "2027-12-19",
+    "end": "2027-12-26"
+   },
+   "angle": "Hanukkah and Christmas share 24-25 Dec this year: one warm greeting for Israeli and global clients.",
+   "money_link": "Book a Brand Sprint intro call: https://3shamrocks.com/sprint/",
+   "channels": "Dave's LinkedIn (main), 3Shamrocks Studio LinkedIn page, IG @3shamrocks.studio",
+   "assets": {
+    "site_theme": "Brand Hanukkah theme",
+    "linkedin_post": "Post on a weekday before 24 Dec",
+    "ig_reel_or_carousel": "Reel or carousel",
+    "outreach_email_angle": null,
+    "whatsapp_group_post": "Greeting + one true product line"
+   },
+   "lead_time_days": 30,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "note": "24 Dec is a Friday and 25 Dec is Shabbat: publish Thu 23 Dec or Sun 26 Dec.",
+   "weekday_start": "Fri",
+   "id": "hol-271224-3shamrocks-studio"
+  },
+  {
+   "date_start": "2027-12-24",
+   "date_end": "2028-01-01",
+   "name": "Hanukkah 2027 (from sundown 24 Dec)",
+   "brand": "shomer",
+   "audience": "Israeli residents and families (HE)",
+   "why_it_resonates": {
+    "text": "Israel's family festival; eight evenings of candle lightings.",
+    "source": "https://www.hebcal.com/holidays/chanukah-2027"
+   },
+   "date_source": "https://www.hebcal.com/holidays/chanukah-2027",
+   "publish_window": {
+    "start": "2027-12-19",
+    "end": "2027-12-26"
+   },
+   "angle": "Neighbours behind every lit window, year two: a new hyper-real Hanukkah scene.",
+   "money_link": "Install on Android or open the web app: https://www.shomer-app.co.il/",
+   "channels": "IG @shomer.app (20:00-21:30 IL, never on Shabbat), SHOMER.app LinkedIn page, WhatsApp groups (Dave pastes)",
+   "assets": {
+    "site_theme": "Brand Hanukkah theme",
+    "linkedin_post": "Post on a weekday before 24 Dec",
+    "ig_reel_or_carousel": "Reel or carousel",
+    "outreach_email_angle": null,
+    "whatsapp_group_post": "Greeting + one true product line"
+   },
+   "lead_time_days": 30,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "note": "24 Dec is a Friday and 25 Dec is Shabbat: publish Thu 23 Dec or Sun 26 Dec.",
+   "weekday_start": "Fri",
+   "id": "hol-271224-shomer"
+  },
+  {
+   "date_start": "2027-12-25",
+   "date_end": "2028-01-01",
+   "name": "Christmas and New Year 2027: start 2028 accessible",
+   "brand": "curb",
+   "audience": "Online store owners and web agencies in the EU, US, UK and Israel (EN)",
+   "why_it_resonates": {
+    "text": "Christmas (Sat 25 Dec) and New Year close the year for EU/US/UK stores.",
+    "source": "https://www.timeanddate.com/holidays/us/christmas-day"
+   },
+   "date_source": "https://www.timeanddate.com/holidays/us/christmas-day",
+   "publish_window": {
+    "start": "2027-12-20",
+    "end": "2028-01-03"
+   },
+   "angle": "Review season: one free check before January sales.",
+   "money_link": "Run the free check: https://3shamrocks.com/curb/",
+   "channels": "Dave's LinkedIn (EN, 16:00-18:00 IL), 3Shamrocks Studio LinkedIn page, Curb site",
+   "assets": {
+    "site_theme": "Curb winter kerb theme",
+    "linkedin_post": "EN post Mon 27 Dec 16:00 IL",
+    "ig_reel_or_carousel": null,
+    "outreach_email_angle": "Existing contacts and opted-in subscribers only (Israel: Communications Law s.30A, no bulk ad email without prior consent)",
+    "whatsapp_group_post": null
+   },
+   "lead_time_days": 14,
+   "sensitivity": "none",
+   "status": "to-produce",
+   "weekday_start": "Sat",
+   "id": "hol-271225-curb"
+  }
+ ]
 }
