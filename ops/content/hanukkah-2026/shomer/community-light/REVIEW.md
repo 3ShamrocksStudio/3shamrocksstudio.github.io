@@ -43,7 +43,7 @@ Takes generated and **not used**:
 - Transitions: two light blooms, a flame dissolve, a dissolve into the crane, and a bloom into the end card. No whooshes, no slideshow moves.
 - Music: an original instrumental arrangement of the traditional melody "Ma'oz Tzur" (public domain), D major, 72 BPM. Felt piano alone with her; soft strings enter with the door and swell as the street fills; a warm cadence on the payoff; three bells (F#, A, D) on the badge.
 - Sound: winter street air, the match strike and flare, the candle catching, a door latch and creak, his footsteps, a soft crowd murmur that rises with the crowd, a sleeve as the hand lands.
-- Loudness: −14.0 LUFS integrated, true peak below −1 dBTP (see the verifier section for the measured values).
+- Loudness: −14.0 LUFS integrated, true peak −4.1 dBTP (both files, measured with ffmpeg ebur128).
 - 4:5 cut: the same edit, reframed per shot; the neighbour shot tilts up from his hanukkiah to the window above, and the payoff tilts down to keep the hand on her shoulder in frame.
 
 ## Honest notes
@@ -54,6 +54,12 @@ Takes generated and **not used**:
 - Parked cars have yellow plates; at this size their characters are not readable. There is no street sign in the film, so no Hebrew in the footage can be garbled.
 
 ## Independent verifier
-(filled in below after the fresh verifier pass)
+Each pass was a fresh `claude -p` run with no memory of the build. It read the files from disk, looked at a frame every 0.5 s (and around every transition), zoomed at native resolution to count every hanukkiah, and measured loudness. Fix-loop cap: 2.
+
+| pass | verdict | what it found | what changed |
+|---|---|---|---|
+| 1 | FAIL | Blockers: (1) in the 4:5 the hand on her shoulder was cropped out; (2) in the crane (then source 1.5–8.9 s at 1.6x) the far lights read like single candles. Minor: a jump cut at 2.4 s, the neighbour's hanukkiah base cut in the 4:5, a too-soft bloom at 21.4 s, and four wrong lines in this table. | Crane now uses the closer part of the take (0.3–5.8 s at 1.2x), where the menorahs read clearly; 4:5 reframes tilt to keep the hand and the menorahs; 2.4 s is a time dissolve; stronger bloom at 21.4 s; table corrected. |
+| 2 | **PASS** | All 10 checks pass. Counted 9 lights (4 + shamash + 4) at 4.0, 11.5, 13.5, 16.0 s and 4 + shamash (rest hidden) at 23–24 s; no single candles, tealights or 7-branch menorahs. −14.0 LUFS, −4.1 dBTP on both files. Minor only: the window mother is cut at the top of the 4:5 at 11 s; the two-shot at 22–23.5 s crops both faces at the edges; her night-one vs the street's eight candles; small crane menorahs; the soldier only as an olive jacket at the edge. | Nothing (cap respected; the minor points are listed for you). |
+
 
 © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
