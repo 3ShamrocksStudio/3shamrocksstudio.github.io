@@ -19,14 +19,15 @@ No song lyric anywhere (screen, caption or sound). The music is instrumental onl
 | s | beat | Grok take (post ID) | source window |
 |---|---|---|---|
 | 0.0–2.4 | Night. She stands alone at her building's entrance, a glass-box hanukkiah beside her, the makolet shutter and parked cars behind. Slow push-in. | A `15cafa99-87ac-496f-8a02-1ac0ef4b6806` | 0.20–2.60 |
+| 2.4 | Short time dissolve (same framing) | | |
 | 2.4–7.2 | She strikes a match, lights the shamash, then one candle. The flame lights her face. | A `15cafa99-…` | 4.10–9.86 at 1.2x |
 | 7.2 | Light bloom out of her flame | | |
 | 7.2–10.4 | Across the street a door opens. An Ethiopian-Israeli neighbour in a kippah steps out with a lit hanukkiah. | B `768cd88b-efa3-4592-8fe2-4ac2548290ff` | 2.60–5.80 |
-| 10.4–13.4 | Close on him and his hanukkiah (4 + shamash + 4). Above him a mother and daughter light one at their window. | B `768cd88b-…` | 10.5–13.5 |
+| 10.4–13.4 | Close on him and his hanukkiah (4 + shamash + 4). Above him a mother and daughter hold a lit one at their window. | B `768cd88b-…` | 10.5–13.5 |
 | 13.4 | Flame dissolve (his flames into theirs, same height in frame) | | |
-| 13.4–16.8 | The street fills: a Yemenite father in a kippah carrying his daughter, a teen in a puffer jacket, a mother in a head scarf, a boy in a kippah, all with lit hanukkiot. | C `16183754-84ca-40ca-9de9-d4eeb7d1145c` | 7.30–10.70 |
-| 16.8–21.4 | Crane up from a balcony family: both pavements lined with neighbours holding hanukkiot, stone blocks, solar heaters, red-and-white kerb. | D `ea6b8cf8-9181-4b84-ac7a-d389b82b025a` | 1.5–8.86 at 1.6x |
-| 21.4 | Light bloom | | |
+| 13.4–16.8 | The street fills: a father in a kippah carrying his daughter, a teen in a puffer jacket, a mother in a head scarf, a boy in a kippah, all with lit hanukkiot. | C `16183754-84ca-40ca-9de9-d4eeb7d1145c` | 7.30–10.70 |
+| 16.8–21.4 | Crane up from a balcony family holding hanukkiot: the pavement below lined with neighbours holding hanukkiot, stone blocks, a red-and-white kerb. | D `ea6b8cf8-9181-4b84-ac7a-d389b82b025a` | 0.30–5.82 at 1.2x |
+| 21.4 | Strong light bloom | | |
 | 21.4–26.0 | Her worry turns to relief and a small smile. A neighbour in a colourful head scarf puts a hand on her shoulder; they look at each other and smile. | E `6491e0a3-7d23-48b4-8347-2c5c87d562a0` | 8.0–12.6 |
 | 26.0–29.6 | End card: real SH✡MER badge PNG, line A, חג אורים שמח 🕎, shomer-app.co.il, © 2026 3Shamrocks Studio | | |
 
@@ -43,11 +44,13 @@ Takes generated and **not used**:
 - Music: an original instrumental arrangement of the traditional melody "Ma'oz Tzur" (public domain), D major, 72 BPM. Felt piano alone with her; soft strings enter with the door and swell as the street fills; a warm cadence on the payoff; three bells (F#, A, D) on the badge.
 - Sound: winter street air, the match strike and flare, the candle catching, a door latch and creak, his footsteps, a soft crowd murmur that rises with the crowd, a sleeve as the hand lands.
 - Loudness: −14.0 LUFS integrated, true peak below −1 dBTP (see the verifier section for the measured values).
-- 4:5 cut: the same edit, reframed per shot; the neighbour shot tilts from the window down to his hanukkiah.
+- 4:5 cut: the same edit, reframed per shot; the neighbour shot tilts up from his hanukkiah to the window above, and the payoff tilts down to keep the hand on her shoulder in frame.
 
 ## Honest notes
 - All people, the street and the hanukkiot are AI footage. The caption says so, and the Instagram "AI info" label should be on when it is posted.
 - The © line on the end card is the studio's standing IP rule. It is the only small text; it can come off if you want the card even cleaner.
+- She lights the first night (shamash and one candle), while the neighbours' hanukkiot have all eight lit. It reads as the whole street adding its light to hers, but an observant viewer may notice the nights differ. Her glass box has the shamash in the middle, and she lights the candle next to it rather than the far-right one. Fixing either needs new Grok takes.
+- In the wide crane, the far lights are too small to show their branches; the near ones read clearly as hanukkiot.
 - Parked cars have yellow plates; at this size their characters are not readable. There is no street sign in the film, so no Hebrew in the footage can be garbled.
 
 ## Independent verifier
