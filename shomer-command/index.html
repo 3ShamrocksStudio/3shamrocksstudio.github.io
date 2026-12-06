@@ -173,7 +173,14 @@
   .allin ul{flex-direction:column;gap:8px}
   .steps h3{font-size:19px}
 }
+/* Year-end 2027 budget note (off unless html.ye27 is set by the date gate in the head) */
+.ye-note{display:none}
+html.ye27 .ye-note{display:flex;gap:12px;align-items:flex-start;margin-top:26px;max-width:34em;padding:12px 16px 12px 0;border-right:2px solid var(--g3,#E0A828);color:#fff;font-size:16px;line-height:1.55}
+html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
+.ye-note a{color:#F5C840;font-weight:700}
 </style>
+<script>/* Year-end 2027 budget note: shows 6-31 Dec 2026 (Asia/Jerusalem) and turns itself off on 1 Jan 2027 00:00. No JS = off. */
+(function(){try{var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jerusalem',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).forEach(function(x){p[x.type]=+x.value});if(p.year!==2026||p.month!==12||p.day<6)return;document.documentElement.classList.add('ye27')}catch(e){}})();</script>
 </head>
 <body>
 <!--SPRITE:start--><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -225,6 +232,7 @@
         <a class="btn" href="checkout/?plan=pilot" data-ab="hero_cta" data-ab-arm="pilot" data-track="select_plan" data-track-x="hero-pilot">להתחיל פיילוט · <bdi>₪2,500</bdi></a>
         <a class="btn-ghost" href="#plans" data-track="view_plans" data-track-x="hero">לתוכניות ומחירים</a>
       </div>
+      <p class="ye-note"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="#E0A828" stroke-width="1.6"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="#E0A828" stroke-width="1.6" stroke-linecap="round"/><path d="m9 15 2 2 4-4.2" fill="none" stroke="#F5C840" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>המועצות מאשרות בימים אלה את תקציב 2027. פיילוט של 90 יום יכול להתחיל כבר בינואר. <a href="demo/" data-track="click_demo" data-track-x="ye27">להדגמה המודרכת</a></span></p>
     </div>
     <ul class="facts">
       <li><b>90 יום</b><span>פיילוט מלא, <bdi>₪2,500</bdi> לקהילה</span></li>
