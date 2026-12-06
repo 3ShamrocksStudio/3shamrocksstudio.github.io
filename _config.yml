@@ -2,6 +2,7 @@
 include:
   - .well-known
 exclude:
+  - ops/status
   - lickpick/android
   - j8-android
   - lickpick/test

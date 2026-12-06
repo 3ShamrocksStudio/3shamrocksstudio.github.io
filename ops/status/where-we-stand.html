@@ -1,0 +1,164 @@
+<title>Where We Stand</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, a status board for one busy founder reading on a phone
+   IDEA a traffic signal: every line of the studio gets one light, green go, amber waiting, red stop
+   PICTURE the channel board: where the 231 messages went, bar per channel, light per verdict
+   COLOUR white ground, near-black ink, signal green / amber / red, one quiet grey
+   TYPE Schibsted Grotesk 800 + Schibsted Grotesk
+   LAYOUT finding and money line on top, channel board full width, then warm people, his moves, products in three lights */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1113);--ink:light-dark(#121416,#eef1f3);--mute:light-dark(#5d656c,#9aa4ad);--line:light-dark(#e4e7ea,#262b30);--soft:light-dark(#f4f6f7,#171b1e);--g:#16a35a;--a:#f0a500;--r:#e2433b;--gt:light-dark(#e6f6ed,#10261a);--at:light-dark(#fdf3dc,#2a2210);--rt:light-dark(#fde8e7,#2c1514)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+h2{font-weight:800;font-size:clamp(22px,3.4vw,30px);line-height:1.1;letter-spacing:-.015em;margin:0 0 14px}
+p{margin:0}
+.lead{font-size:clamp(17px,2.2vw,20px);max-width:62ch;color:var(--ink)}
+.date{color:var(--mute);font-size:14px;margin-bottom:6px}
+.money{margin-top:22px;max-width:640px}
+.mbar{height:14px;border-radius:7px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}
+.mbar i{display:block;height:100%;width:.83%;min-width:6px;background:var(--r)}
+.mrow{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);margin-top:6px}
+.mrow b{color:var(--ink);font-size:18px}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%;flex:none;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.g{background:var(--g)}.a{background:var(--a)}.r{background:var(--r)}.n{background:var(--line)}
+.board{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:28px minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1.3fr);gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.row .name{font-weight:700}
+.row .name small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.bar{display:flex;align-items:center;gap:10px}
+.bar span{height:22px;border-radius:4px;background:var(--ink);opacity:.85}
+.bar em{font-style:normal;font-weight:700;white-space:nowrap}
+.res{font-size:15px}
+.res b{font-weight:700}
+.verdict{font-weight:700;font-size:15px}
+.tg{color:var(--g)}.ta{color:#b77e00}.tr{color:var(--r)}
+:root[data-theme=dark] .ta{color:var(--a)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ta{color:var(--a)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.card{border-radius:12px;padding:16px;background:var(--gt);display:flex;flex-direction:column;gap:6px}
+.card.am{background:var(--at)}
+.card h3{margin:0;font-size:18px;font-weight:800;display:flex;gap:10px;align-items:center}
+.card .who{color:var(--mute);font-size:14px}
+.card .nx{font-size:15px}
+.card .nx b{font-weight:700}
+.moves{display:grid;gap:10px;max-width:760px}
+.move{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border:2px solid var(--ink);border-radius:12px}
+.move .t{font-weight:700}
+.move .m{color:var(--mute);font-size:14px;white-space:nowrap}
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lane{border-radius:12px;padding:16px;background:var(--soft)}
+.lane h3{margin:0 0 4px;font-size:18px;font-weight:800;display:flex;gap:10px;align-items:center}
+.lane .sub{color:var(--mute);font-size:14px;margin-bottom:10px}
+.lane ul{list-style:none;margin:0;padding:0}
+.lane li{padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.lane li b{font-weight:700}
+.now li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);list-style:none}
+.now ul{margin:0;padding:0;max-width:760px}
+.stop{max-width:760px;margin:0;padding:0;list-style:none}
+.stop li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.foot{color:var(--mute);font-size:13px}
+@media(max-width:820px){.lanes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.row{grid-template-columns:24px minmax(0,1fr);row-gap:6px}.row .bar,.row .res,.row .verdict{grid-column:2}.move{grid-template-columns:auto minmax(0,1fr)}.move .m{grid-column:2}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="date">Sunday 6 December 2026, 10:00</div>
+  <h1>Where we stand</h1>
+  <p class="lead">231 messages, applications and posts went out in the last 3 weeks. Most of it came back empty, but 5 people said yes, and none of them got a phone call. That's the leak. Fix it first, then sell more of the one thing that works: a free website check for Israeli businesses.</p>
+  <div class="money">
+    <div class="mbar"><i></i></div>
+    <div class="mrow"><span><b>₪826</b> collected</span><span>goal ₪100,000</span></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Where the 231 went, and what came back</h2>
+  <div class="board" id="board"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Warm right now</h2>
+  <div class="cards" id="warm"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Your moves</h2>
+  <div class="moves">
+    <div class="move"><span class="dot g"></span><span class="t">Call Vadim Shapira today around noon. He asked for a call</span><span class="m">15 min</span></div>
+    <div class="move"><span class="dot g"></span><span class="t">Call Rotem Levi (Yoav council) and book the SH✡MER demo</span><span class="m">10 min</span></div>
+    <div class="move"><span class="dot a"></span><span class="t">OK two prices I send you: Joe's package, and a ₪1,900 website-fix starter</span><span class="m">3 min</span></div>
+  </div>
+  <p class="foot" style="margin-top:10px">Calls need your voice; that's the one thing I can't do. Everything else is mine. From tomorrow a short call sheet waits for you every morning at 08:30.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>What we have</h2>
+  <div class="lanes" id="lanes"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>What I'm stopping</h2>
+  <ul class="stop" id="stop"></ul>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap now">
+  <h2>Running right now</h2>
+  <ul id="now"></ul>
+  <p class="foot" style="margin-top:18px">Numbers come from the studio's send log, 6 Dec 2026. © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</p>
+</div></section>
+
+<script>
+{
+const CH=[
+ {l:'r',name:'Job applications',sub:'company career pages',n:80,res:'<b>32 no</b>, the rest silent. <b>0 interviews</b>',v:'Stop mass-applying',t:'tr'},
+ {l:'g',name:'Free website check emails',sub:'accessibility, Israeli businesses',n:45,res:'<b>2 interested</b>, 1 forwarded inside the company',v:'Do more of this',t:'tg'},
+ {l:'g',name:'"Does AI recommend you" emails',sub:'Israeli small businesses',n:27,res:'<b>1 interested</b>',v:'Keep going',t:'tg'},
+ {l:'a',name:'Emails to councils',sub:'SH✡MER Dashboard pitch',n:26,res:'<b>Yoav council asked for a demo</b> on 25 Nov. Never held',v:'Book that demo',t:'ta'},
+ {l:'r',name:'Social posts',sub:'Instagram 117 and LinkedIn 91 followers',n:20,res:'<b>0 leads</b>',v:'Not a sales tool yet',t:'tr'},
+ {l:'a',name:'Other emails and messages',sub:'replies, partners, recruiters',n:33,res:'Recruiter <b>Shachar replied today</b>',v:'Answered, waiting',t:'ta'}
+];
+const max=Math.max(...CH.map(c=>c.n));
+document.getElementById('board').innerHTML=CH.map(c=>`<div class="row"><span class="dot ${c.l}"></span><div class="name">${c.name}<small>${c.sub}</small></div><div class="bar"><span style="width:${Math.round(c.n/max*70)}%"></span><em>${c.n} sent</em></div><div><div class="res">${c.res}</div><div class="verdict ${c.t}">${c.v}</div></div></div>`).join('');
+
+const W=[
+ {c:'',t:'Vadim Shapira',w:'asked you for a phone call on LinkedIn, 3 Dec',nx:'<b>You, today:</b> call him around noon, as promised'},
+ {c:'',t:'Rotem Levi, Yoav council',w:'security head, asked for a SH✡MER demo',nx:'<b>You, this week:</b> call him and offer to come on site. I prepare the demo and 3 pilot prices'},
+ {c:'',t:'Megasport',w:'sports chain, website check scored 70',nx:'<b>Me, today:</b> send their full report and a fixed-price fix offer for you to OK'},
+ {c:'',t:'Roisman CPA office',w:'accountants, website check scored 75',nx:'<b>Me, today:</b> same as Megasport'},
+ {c:'',t:'Yafit Zaken real estate',w:'asked about the AI check, 84 Google reviews',nx:'<b>Me, today:</b> send her AI report and a small paid next step'},
+ {c:'am',t:'Shachar Eliyahu',w:'recruiter, tech and management roles',nx:'<b>Waiting on her:</b> I asked which company and role. CV only if it fits'},
+ {c:'am',t:'Joe of All Trades',w:'Modi\'in handyman, wants site and brand',nx:'<b>Waiting on you:</b> the price. I send it today'}
+];
+document.getElementById('warm').innerHTML=W.map(x=>`<div class="card ${x.c}"><h3><span class="dot ${x.c?'a':'g'}"></span>${x.t}</h3><div class="who">${x.w}</div><div class="nx">${x.nx}</div></div>`).join('');
+
+const L=[
+ {d:'g',h:'Can sell now',s:'people can pay for these this week',i:[['Website checks','accessibility report + fixes for Israeli sites (the law requires it)'],['AI check (Listd)','"does AI recommend your business" report'],['Design work','brand, product, landing pages, AI video']]},
+ {d:'a',h:'Built, not earning',s:'no sales push until the green ones pay',i:[['SH✡MER app + council dashboard','waiting for one paid pilot; Tnufa grant pending'],['3S Shop kits','on Gumroad, no traffic'],['LickPick','working app, no paying users'],['3Shamrocks website','live']]},
+ {d:'r',h:'Frozen',s:'no time or tokens until money comes in',i:[['Milo, Chore Royale, Trashure Hunters',''],['SH✡MER Nature and iOS',''],['Living posters, Care Helper, expert network',''],['New J8NIX features','']]}
+];
+document.getElementById('lanes').innerHTML=L.map(l=>`<div class="lane"><h3><span class="dot ${l.d}"></span>${l.h}</h3><div class="sub">${l.s}</div><ul>${l.i.map(([a,b])=>`<li><b>${a}</b>${b?'<br>'+b:''}</li>`).join('')}</ul></div>`).join('');
+
+const S=[
+ 'Mass job applications. 80 sent, 0 interviews. From now on: recruiters, referrals and a few hand-picked roles only',
+ 'Posting to sell. The audience is too small to bring clients. Posts continue only for brand, and only after you see them',
+ 'Building new products or J8NIX features. Selling what already works comes first',
+ 'Cold council emails. The one council that answered gets a call and a demo instead',
+ 'Sending booking links to people who said yes. They get a call from you, or a same-day quote from me'
+];
+document.getElementById('stop').innerHTML=S.map(s=>`<li><span class="dot r" style="margin-top:4px"></span><span>${s}</span></li>`).join('');
+
+const N=[
+ ['a','<b>Inbox cleanup</b>, personal Gmail: job alerts, forums and promos to trash; people and bills kept and filed'],
+ ['g','<b>14-day plan, 3 lanes only</b>: close the yeses by phone; sell the website fix to Israeli businesses (new ₪1,900 starter); offer senior design help to agencies and funded startups. Everything else is frozen'],
+ ['a','<b>Hanukkah reel v6</b>: waiting for your "post"']
+];
+document.getElementById('now').innerHTML=N.map(([d,t])=>`<li><span class="dot ${d}" style="margin-top:4px"></span><span>${t}</span></li>`).join('');
+}
+</script>
