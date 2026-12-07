@@ -1,11 +1,11 @@
-// Screenshot the Hanukkah preview hero at 3 moments, desktop (Chromium, alpha webm) and iPhone (WebKit, stacked mp4).
+// Screenshot the Hanukkah preview hero at 3 moments, desktop (Chromium, alpha webm) and iPhone 13 size (Chromium, phone webm).
 // (c) 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
-const { chromium, webkit, devices } = require('playwright');
+const { chromium, devices } = require('playwright');
 const BASE = process.env.BASE || 'http://127.0.0.1:8765';
 const PAGE = BASE + '/ops/content/hanukkah-2026/3shamrocks-site-preview/index.html';
 const LIVE = BASE + '/index.html';
 const OUT = process.argv[2] || '../shots';
-const MOMENTS = [['1-crown-bite', 1.0], ['2-lighting', 6.0], ['3-warm-glow', 10.3]];
+const MOMENTS = [['1-crown-bite', 1.4], ['2-lighting', 6.0], ['3-warm-glow', 10.3]];
 
 async function grab(page, name) {
   // which player path did the page take?
@@ -46,8 +46,11 @@ async function grab(page, name) {
   await l.screenshot({ path: `${OUT}/live-desktop-1440.png` });
   await b1.close();
 
-  const b2 = await webkit.launch();
-  const ctx = await b2.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 2 });
+  // WebKit is not installed here, so the phone runs in Chromium at iPhone 13 size. Chromium has no H.264, so it gets
+  // the phone alpha webm (data-m): same loop, same framing as the iPhone mp4.
+  const b2 = await chromium.launch();
+  const ip = devices['iPhone 13'];
+  const ctx = await b2.newContext({ ...ip, deviceScaleFactor: 2, userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36' });
   const p = await ctx.newPage();
   await p.goto(PAGE, { waitUntil: 'load' }); await p.waitForTimeout(3000);
   await grab(p, 'iphone');
