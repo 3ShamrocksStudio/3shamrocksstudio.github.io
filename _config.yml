@@ -3,9 +3,10 @@ include:
   - .well-known
 exclude:
   - ops/content/hanukkah-2026/shomer/community-light
+  # Hanukkah Mini-me home page preview: for Dave's review only, never published
+  - ops/content/hanukkah-2026/3shamrocks-site-preview
   - ops/status
   - ops/leads
-  - ops/content/hanukkah-2026/3shamrocks-site-preview
   - lickpick/android
   - j8-android
   - lickpick/test
