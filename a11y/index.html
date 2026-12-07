@@ -160,15 +160,8 @@ footer.site a{color:var(--ink-2)}
   .stmt{padding:0}
   a{color:#000}
 }
-/* Hanukkah 2026 seasonal layer (off unless html.chag is set by the date gate in the head) */
-.chag-ft{display:none}
-html.chag .top .logo{position:relative}
-html.chag .top .logo::after{content:"";position:absolute;inset-inline-end:-16px;bottom:2px;width:10px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 26'%3E%3Cpath d='M6 1c1.6 2.8 3.6 4.5 3.6 6.8a3.6 3.6 0 0 1-7.2 0C2.4 5.5 4.4 3.8 6 1z' fill='%23ffc94d' stroke='%23e0a52a' stroke-width='.8'/%3E%3Crect x='3.5' y='13' width='5' height='12' rx='.6' fill='none' stroke='%23b07cff' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat center/contain;pointer-events:none}
-html.chag footer.site .wrap>.chag-ft{display:block;flex:1 0 100%;max-width:none;margin:0;color:#ffc94d;font-weight:700;letter-spacing:.01em}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://3shamrocks.com/a11y/#faq", "inLanguage": "he", "mainEntity": [{"@type": "Question", "name": "האם העסק שלי חייב אתר נגיש בישראל?", "acceptedAnswer": {"@type": "Answer", "text": "אתר שנותן שירות לציבור נדרש לעמוד בתקנות הנגישות לשירות (תקן ישראלי 5568, שמבוסס על WCAG 2.0 ברמה AA) ולפרסם הצהרת נגישות. יש פטורים מסוימים, למשל לעסקים קטנים מאוד."}}, {"@type": "Question", "name": "מה הסיכון אם האתר לא נגיש?", "acceptedAnswer": {"@type": "Answer", "text": "החוק מאפשר לבית המשפט לפסוק פיצוי של עד 50,000 ₪ (צמוד למדד) בלי הוכחת נזק, ויש גם אכיפה של נציבות שוויון זכויות לאנשים עם מוגבלות."}}, {"@type": "Question", "name": "אני מוכר לאירופה. מה זה ה-EAA?", "acceptedAnswer": {"@type": "Answer", "text": "חוק הנגישות האירופי (European Accessibility Act, Directive 2019/882) חל מ-28 ביוני 2025 על מוצרים ושירותים לצרכנים, כולל מסחר מקוון, גם לעסקים מחוץ לאיחוד שמוכרים לצרכנים בו. מיקרו-עסקים (פחות מ-10 עובדים ומחזור שנתי או מאזן של עד 2 מיליון אירו) פטורים בתחום השירותים."}}, {"@type": "Question", "name": "ובארצות הברית?", "acceptedAnswer": {"@type": "Answer", "text": "בארה\"ב הוגשו ב-2025 כ-5,000 תביעות על נגישות דיגיטלית לפי חוק ה-ADA, רובן נגד אתרי מסחר."}}, {"@type": "Question", "name": "יש לי תוסף נגישות. זה לא מספיק?", "acceptedAnswer": {"@type": "Answer", "text": "לא. תוסף (וידג'ט) משנה את התצוגה, אבל לא מתקן את הקוד שמתחת: תמונה בלי alt או טופס בלי תוויות נשארים כאלה. ב-2025 רשות הסחר הפדרלית בארה\"ב (FTC) חייבה את accessiBe לשלם מיליון דולר על טענות מטעות שהכלי שלה הופך כל אתר לעומד בהנחיות WCAG."}}, {"@type": "Question", "name": "האם הבדיקה הזו היא אישור שהאתר שלי עומד בחוק?", "acceptedAnswer": {"@type": "Answer", "text": "לא. היא מראה מה הבדיקות האוטומטיות מצאו בעמוד אחד, ועוזרת לתעדף תיקונים. היא לא מחליפה בדיקה ידנית מלאה, ולא ייעוץ משפטי."}}]}</script>
-<script>/* Hanukkah 2026 seasonal layer: shows 4-12 Dec 2026 (Asia/Jerusalem) and turns itself off on 13 Dec 00:00. No JS = off. */
-(function(){try{var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jerusalem',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=+x.value});if(p.year!==2026||p.month!==12||p.day<4||p.day>12)return;var n=Math.max(0,Math.min(8,p.day-4+(p.hour>=16?1:0))),h=document.documentElement;h.classList.add('chag');h.setAttribute('data-chag-night',n)}catch(e){}})();</script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">דלג לתוכן הראשי</a>
@@ -295,7 +288,6 @@ html.chag footer.site .wrap>.chag-ft{display:block;flex:1 0 100%;max-width:none;
 
 <footer class="site">
   <div class="wrap">
-    <p class="chag-ft" lang="he">חג אורים שמח</p>
     <p>&copy; 2026 <a href="https://3shamrocks.com/">3Shamrocks Studio</a> · <span data-i18n="privacy">אני שומר את שם האתר שנבדק והציון. כדי להגביל את מספר הבדיקות אני שומר גם גיבוב (hash) חד-כיווני עם מלח של כתובת ה-IP, לכ-3 ימים. למי שקנה דוח אני שומר גיבוב של מפתח הרישיון ואת האתר שהוא משויך אליו. למנויי המעקב אני שומר גם את כתובת העמוד שבמעקב, ובכל בדיקה רק תאריך, ציון, מספר הבעיות מכל סוג וגרסת הבודק. את מפתח המנוי אני שומר מוצפן, רק כדי לוודא מול Gumroad שהמנוי עדיין פעיל, ומוחק אותו בבדיקה השבועית הראשונה אחרי שהמנוי מסתיים; ההיסטוריה נמחקת 90 יום אחרי סוף המנוי. בלי שמות ובלי כתובות מייל.</span></p>
     <p><a href="accessibility-statement.html" data-i18n="stmtLink">הצהרת נגישות</a></p>
   </div>
