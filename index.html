@@ -127,7 +127,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .minime-stand{position:relative;z-index:4;margin-left:190px}
 .minime-stand::before{content:none}
 .minime{position:relative;z-index:2;width:clamp(168px,13.4vw,204px);aspect-ratio:445/1009}
-.minime-vid{position:absolute;left:50%;bottom:-.7%;height:101.2%;width:auto;max-width:none;transform:translateX(-50%);opacity:0;transition:opacity .5s ease;pointer-events:none;filter:drop-shadow(0 0 1px rgba(255,255,255,.3))}
+.minime-vid{position:absolute;left:50%;bottom:-.7%;height:120%;width:auto;max-width:none;transform:translateX(-50%);opacity:0;transition:opacity .5s ease;pointer-events:none;filter:drop-shadow(0 0 1px rgba(255,255,255,.3))}
 .minime.vid .minime-vid{opacity:1}
 .minime.vid .minime-img,.minime.vid .minime-eyes{opacity:0;transition:opacity .5s ease}
 .minime-img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 1px rgba(255,255,255,.35))}
@@ -169,7 +169,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
   .hero-character{min-height:0;justify-content:center;align-items:flex-end;flex-wrap:wrap;padding:8px 0 40px;gap:0}
   .lvl{position:relative;top:auto;flex:0 0 100%;max-width:520px;margin:0 auto 34px}
   .hero-dev{position:relative;left:auto;top:auto;transform:rotate(-5deg);--pw:min(160px,38vw);margin-right:-6px}
-  .minime-stand{margin-left:0}
+  .minime-stand{margin-left:0;margin-top:36px}
   .minime{width:min(150px,38vw)}
 }
 @media(max-width:600px){
@@ -190,7 +190,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
   .hero h1{order:2}
 
   .hero-dev{order:3;grid-column:1;justify-self:end;align-self:end;margin:22px -6px 18px 0}
-  .minime-stand{order:3;grid-column:2;justify-self:start;align-self:end;margin:22px 0 18px}
+  .minime-stand{order:3;grid-column:2;justify-self:start;align-self:end;margin:58px 0 18px}
   .minime{width:min(132px,34vw)}
   .hero-dev{--pw:min(146px,36vw)}
   .stats{order:4;margin:6px 0 4px}
@@ -882,7 +882,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:56px
       <div class="minime-stand">
         <div class="minime" id="minime">
           <img src="assets/studio/minime_nobg.webp" alt="Mini Dave, the 3Shamrocks Studio avatar" class="minime-img" width="445" height="1009">
-          <video class="minime-vid" id="minime-vid" muted playsinline loop preload="none" aria-hidden="true" data-src="assets/studio/s9/minime-loop-15s.webm?v=1" data-m="assets/studio/s9/minime-loop-15s-m.webm?v=1" data-ios="assets/studio/s9/minime-loop-15s-ios.mp4?v=1" data-anim="assets/studio/s9/minime-loop-15s.webp?v=1" poster="assets/studio/s9/minime-loop-15s-poster.webp?v=1"></video>
+          <video class="minime-vid" id="minime-vid" muted playsinline loop preload="none" aria-hidden="true" data-src="assets/studio/hanukkah/minime-hanukkah.webm" data-m="assets/studio/hanukkah/minime-hanukkah-m.webm" data-ios="assets/studio/hanukkah/minime-hanukkah-ios.mp4" data-anim="assets/studio/hanukkah/minime-hanukkah.webp" poster="assets/studio/hanukkah/minime-hanukkah-poster.webp"></video>
           <svg class="minime-eyes" id="minime-eyes" viewBox="0 0 445 1009" aria-hidden="true">
             <defs>
               <mask id="eyeMask" maskUnits="userSpaceOnUse" x="0" y="0" width="445" height="1009"><image href="assets/studio/home/minime-eyes-mask.png" x="101" y="152" width="182" height="63"/></mask>
@@ -1470,7 +1470,7 @@ if(trk){const one=IC.map(n=>'<span><svg viewBox="0 0 48 48" aria-hidden="true"><
     addEventListener('load',()=>{const im=new Image();im.className='minime-vid';im.alt='';im.setAttribute('aria-hidden','true');
       im.onload=()=>{vid.replaceWith(im);requestAnimationFrame(()=>requestAnimationFrame(on))};im.src=vid.dataset.anim})}
   else if(vid&&!RM&&SAF&&PH&&vid.dataset.ios&&vid.canPlayType('video/mp4; codecs="avc1.4D401F"')){ /* iPhone: a light H.264 clip, colour on top and its alpha matte below, composited into a canvas */
-    addEventListener('load',()=>{const W=276,H=582,cv=document.createElement('canvas'),off=document.createElement('canvas'),cx=cv.getContext('2d'),ox=off.getContext('2d',{willReadFrequently:true});
+    addEventListener('load',()=>{const W=360,H=690,cv=document.createElement('canvas'),off=document.createElement('canvas'),cx=cv.getContext('2d'),ox=off.getContext('2d',{willReadFrequently:true});
       cv.width=W;cv.height=H;off.width=W;off.height=H*2;cv.className='minime-vid';cv.setAttribute('aria-hidden','true');
       vid.className='';vid.style.cssText='position:absolute;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none';vid.after(cv);
       const fr=()=>{ox.drawImage(vid,0,0,W,H*2);const c=ox.getImageData(0,0,W,H),m=ox.getImageData(0,H,W,H).data,d=c.data;
