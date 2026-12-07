@@ -16,9 +16,16 @@ BOX = (X0, Y0, X1, Y1)
 W, H = 480, 920
 
 
-def key(path):
+def box_for(z=1.0, sole=1170.0):
+    """Canvas window in take pixels. z > 1 undoes Grok's slow camera push-in (figure grown by z) and keeps the
+    soles on the live sole line (canvas y 912) and the shoes on the live centre line."""
+    s = S / z; xc = 217 + (361 - 352) * S
+    return (361 - xc / s, sole - 912 / s, 361 + (W - xc) / s, sole + (H - 912) / s)
+
+
+def key(path, box=BOX, torso=False):
     im = Image.open(path).convert('RGB')
-    im = im.transform((W * 2, H * 2), Image.EXTENT, BOX, Image.BICUBIC)   # key at 2x, downsample later
+    im = im.transform((W * 2, H * 2), Image.EXTENT, box, Image.BICUBIC)   # key at 2x, downsample later
     a = np.asarray(im).astype(np.float32)
     t = a @ U
     res = np.linalg.norm(a - t[..., None] * U, axis=-1)          # distance from the screen-green line (shadows stay "screen")
@@ -43,6 +50,13 @@ def key(path):
         kk = g[mh] - np.maximum(r[mh], b[mh])
         if mh.sum() < 2500 and np.median(kk) < 30:    # small print greens / iris detail, not lit screen
             keep |= m
+    if torso:   # bite frames: the shirt's green shamrock print must stay solid (holes enclosed by the torso)
+        tz = np.zeros_like(holes); tz[int(H * 2 * .45):int(H * 2 * .66), int(W * 2 * .33):int(W * 2 * .67)] = True
+        tl, tn = label(holes & tz)
+        for j in range(1, tn + 1):
+            mj = tl == j
+            if mj.sum() < 6000 and not (np.median(r[mj]) < 12 and np.median(g[mj]) > 140):   # not plain screen
+                keep |= binary_dilation(mj, iterations=1)
     al = np.where(keep, 1.0, al)
     # near the outer edge, anything still green is screen light (candle-glow halo, sugar cloud): fade it and keep it warm
     d = distance_transform_edt(binary_fill_holes(al > 0.5))

@@ -1,6 +1,6 @@
 """Build the Hanukkah Mini-me loop (crown + sufganiyah bite -> lights the hanukkiah -> warm glow) from Grok take1.
-Edit: bite (take 0.00-4.83 s) -> warm light sweep up -> lighting + glow (take 6.92-14.96 s) -> warm light sweep down -> loop.
-The sweep replaces the take's morph (4.9-6.9 s, hanukkiah fading in over the doughnut), which is never shown.
+Edit: bite (take 0.00-4.83 s) -> candle-flash cut -> lighting + glow (take 6.92-14.96 s) -> candle-flash cut -> loop.
+The flash replaces the take's morph (4.9-6.9 s, hanukkiah fading in over the doughnut), which is never shown.
 (c) 2026 3Shamrocks Studio (Dave Markovich). All rights reserved."""
 import os, sys, numpy as np
 from multiprocessing import Pool
@@ -14,10 +14,27 @@ L = 18                           # sweep length, 0.75 s at 24 fps
 W, H = key.W, key.H
 
 
+import json
+M = json.load(open('measure.json')) if os.path.exists('measure.json') else {}
+
+
+def geom(n):
+    """Grok pushes the camera in during the lighting half (figure +6 % by the end, soles 46 px lower). Fit a line
+    to the measured figure height and sole line over the take frames used and undo it, so he keeps the live scale."""
+    if n in A or not M:
+        return key.BOX
+    xs = np.array(B, float); h = np.array([M[str(i)][1] - M[str(i)][0] for i in B], float); so = np.array([M[str(i)][1] for i in B], float)
+    hp = np.polyfit(xs, h, 1); sp = np.polyfit(xs, so, 1)
+    h1 = np.mean([M[str(i)][1] - M[str(i)][0] for i in (1, 2, 3, 4, 5)])
+    s1 = np.mean([M[str(i)][1] for i in (1, 2, 3, 4, 5)])
+    z = np.polyval(hp, n) / h1
+    return key.box_for(z, np.polyval(sp, n) + (1170 - s1) * z)
+
+
 def kf(n):
     p = 'k/%04d.png' % n
     if not os.path.exists(p):
-        key.key('f/%04d.png' % n).save(p)
+        key.key('f/%04d.png' % n, geom(n), torso=n in A).save(p)
     return p
 
 
@@ -53,20 +70,16 @@ def load(n):
 
 
 def sweep(old, new, i, down=False):
-    t = (i + 1) / (L + 1)
-    p = t * t * (3 - 2 * t)                       # ease in-out
-    y = np.arange(H, dtype=np.float32)[:, None, None]
-    if not down:   # bright line rises from below the feet to above the crown; below it, the new pose
-        yb = H * (1.12 - 1.24 * p); m = np.clip((y - yb) / 14 + .5, 0, 1)
-    else:          # back to the doughnut: the line falls from the crown, so no flame is ever left floating
-        yb = H * (-0.12 + 1.24 * p); m = np.clip((yb - y) / 14 + .5, 0, 1)
-    c = old * (1 - m) + new * m
-    e = np.exp(-((y - yb) / 22) ** 2)             # the light band itself, over the seam
-    warm = np.array([1.0, .86, .62], np.float32)
+    """Candle-flash cut: the pose blooms into warm candlelight, cuts on the brightest frame, and the new pose
+    settles out of the light. Never two poses in one frame (no wipe, no cross-fade)."""
+    half = L // 2
+    c = (old if i < half else new).copy()
+    t = (i + 1) / half if i < half else (L - i) / half    # 0 -> 1 -> 0
+    k = .8 * (t * t * (3 - 2 * t))
+    warm = np.array([1.0, .8, .45], np.float32)
     al = c[..., 3:4]
-    c[..., :3] = np.clip(c[..., :3] * (1 + .5 * e) + warm * e * .6 * al, 0, al)
-    # a soft halo of the same light just outside the silhouette
-    halo = gaussian_filter(al[..., 0], 6)[..., None] * e * .35
+    c[..., :3] = np.clip(c[..., :3] * (1 + .4 * k) + warm * al * .75 * k, 0, al)   # light added, detail kept
+    halo = gaussian_filter(al[..., 0], 12)[..., None] * k * .9
     add = np.clip(halo - al, 0, 1)
     c[..., :3] += warm * add
     c[..., 3:4] = al + add
