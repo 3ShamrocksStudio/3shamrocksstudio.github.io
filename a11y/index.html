@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0910">
 <meta name="color-scheme" content="dark">
-<title>בדיקת נגישות לאתר — חינם, תוך 20 שניות | 3Shamrocks</title>
+<title>בדיקת נגישות לאתר: חינם, תוך 20 שניות | 3Shamrocks</title>
 <meta name="description" content="בדיקת נגישות אוטומטית לאתר לפי WCAG 2.x ברמות A/AA (הבסיס של ת״י 5568): ציון, הסבר פשוט לכל בעיה, זיהוי תוסף נגישות והצהרת נגישות. דוח מלא עם תיקונים וטיוטת הצהרת נגישות בעברית ובאנגלית.">
 <link rel="canonical" href="https://3shamrocks.com/a11y/">
 <link rel="alternate" hreflang="he" href="https://3shamrocks.com/a11y/">
@@ -15,7 +15,7 @@
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
-<meta property="og:title" content="בדיקת נגישות לאתר — חינם, תוך 20 שניות">
+<meta property="og:title" content="בדיקת נגישות לאתר: חינם, תוך 20 שניות">
 <meta property="og:description" content="בדיקות אוטומטיות לפי WCAG 2.x ברמות A/AA (הבסיס של ת״י 5568), ציון והסבר פשוט לכל בעיה. בלי הבטחות שווא: מה הבדיקה מוצאת, ומה היא לא יכולה לראות.">
 <meta property="og:url" content="https://3shamrocks.com/a11y/">
 <meta property="og:image" content="https://3shamrocks.com/assets/og/og-home.jpg">
@@ -395,7 +395,7 @@ function applyLang(l){
   document.querySelectorAll("[data-i18n-attr]").forEach(function(el){el.getAttribute("data-i18n-attr").split(";").forEach(function(p){var kv=p.split(":"); el.setAttribute(kv[0],T[l][kv[1]]);});});
   document.querySelectorAll("[data-href-en]").forEach(function(a){a.setAttribute("href",a.getAttribute("data-href-"+l));});
   var b=$("lang-btn"); b.textContent=l==="he"?"English":"עברית"; b.lang=l==="he"?"en":"he";
-  document.title=l==="he"?"בדיקת נגישות לאתר — חינם, תוך 20 שניות | 3Shamrocks":"Website accessibility check — free, in 20 seconds | 3Shamrocks";
+  document.title=l==="he"?"בדיקת נגישות לאתר: חינם, תוך 20 שניות | 3Shamrocks":"Website accessibility check: free, in 20 seconds | 3Shamrocks";
   $("url").placeholder=l==="he"?"example.co.il":"example.com";
   store("a11y-lang",l);
   if(last) render(last, true);
@@ -491,7 +491,7 @@ function renderHistory(m){
   var L=T[lang], h='<section class="panel hist" style="margin-top:28px" aria-labelledby="hist-title"><h3 id="hist-title">'+esc(L.histTitle)+'</h3>';
   if(m.error) return h+'<p class="hint">'+esc(L.histErr)+'</p></section>';
   var name=function(id){var x=m.titles&&m.titles[id];return x?x.title:id;};
-  var list=function(title,ids){return '<div><p><strong>'+esc(title)+' (<bdi>'+ids.length+'</bdi>)</strong></p>'+(ids.length?'<ul>'+ids.map(function(id){return '<li>'+esc(name(id))+'</li>';}).join("")+'</ul>':'<p class="hint">—</p>')+'</div>';};
+  var list=function(title,ids){return '<div><p><strong>'+esc(title)+' (<bdi>'+ids.length+'</bdi>)</strong></p>'+(ids.length?'<ul>'+ids.map(function(id){return '<li>'+esc(name(id))+'</li>';}).join("")+'</ul>':'<p class="hint">-</p>')+'</div>';};
   h+='<p><strong>'+esc(L.histWatch)+'</strong> <span dir="ltr">'+esc(m.watched_url)+'</span></p>';
   h+='<p class="hint">'+esc(L.histNext)+' <bdi>'+esc(fmtDate(m.next_check_at))+'</bdi>. '+esc(L.histNoEmail)+'</p>';
   var st=m.last_auto_status; if(st&&st!=="ok") h+='<p class="hint">'+esc(st==="license_check_failed"?L.histLicFail:st==="moved"?L.histMoved:L.histAutoFail)+'</p>';
@@ -507,7 +507,7 @@ function renderHistory(m){
   h+='<h4>'+esc(L.histAll)+'</h4><ol class="hist-list">';
   hs.forEach(function(e){
     var sc=e.score==null?null:Math.max(0,Math.min(100,e.score));
-    h+='<li>'+(sc==null?'':'<span class="mini" aria-hidden="true"><span style="width:'+sc+'%"></span></span>')+'<bdi>'+esc(fmtDate(e.at))+'</bdi> · '+esc(L.score)+' <bdi>'+(sc==null?"—":sc)+'</bdi> · <bdi>'+(e.issues|0)+'</bdi> '+esc(L.issuesKinds);
+    h+='<li>'+(sc==null?'':'<span class="mini" aria-hidden="true"><span style="width:'+sc+'%"></span></span>')+'<bdi>'+esc(fmtDate(e.at))+'</bdi> · '+esc(L.score)+' <bdi>'+(sc==null?"-":sc)+'</bdi> · <bdi>'+(e.issues|0)+'</bdi> '+esc(L.issuesKinds);
     if(e.compared) h+=' · '+esc(L.histFixed)+' <bdi>'+e.fixed.length+'</bdi> · '+esc(L.histNew)+' <bdi>'+e.new.length+'</bdi>';
     h+=' · '+esc(e.auto?L.histAuto:L.histYou)+'</li>';
   });
