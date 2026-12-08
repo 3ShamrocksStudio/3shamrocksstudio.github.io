@@ -43,6 +43,8 @@ def keyed(t, n, ax, ay, z):
             sz = np.bincount(lab.ravel()); sz[0] = 0; keep = lab == sz.argmax()
             a[..., 3] *= keep
     a[..., 3] *= EDGE
+    if t == 'th':   # the hanukkiah is lowered out past the canvas bottom: fade there (starts 16 px below his soles)
+        a[..., 3] *= np.clip((geom.CH - 1 - yy) / E, 0, 1).astype(np.float32)
     # the take's own frame edges land inside the canvas when the generator zoomed in: fade there too, so a prop
     # rolling out of the generated picture fades instead of being cut by an invisible line
     x0, y0, x1, y1 = geom.box(ax, ay, z); s = geom.CW / (x1 - x0)
