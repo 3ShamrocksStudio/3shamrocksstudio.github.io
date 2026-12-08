@@ -77,3 +77,6 @@ h2 .n{font-size:15px;font-weight:700;color:var(--ink-3)}
 .toast button{all:unset;cursor:pointer;color:var(--act);font-weight:700;padding:8px 4px}
 @media (min-width:960px){.pg .in{padding-top:32px}.money strong{font-size:34px}}
 @media (prefers-reduced-motion:reduce){.toast,.chev{transition:none}}
+
+.ed{display:block;width:100%;min-height:150px;margin:10px 0 4px;padding:10px 12px;box-sizing:border-box;border:1px solid #111;border-radius:3px;background:#fff;color:#111;font:16px/1.5 inherit;font-family:inherit;resize:vertical}
+.ed:focus-visible{outline:3px solid #2563EB;outline-offset:2px}

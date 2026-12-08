@@ -12,11 +12,11 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '19.0.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MAXW = 5, MAXC = 6;
+  var VER = '19.0.2', TZ = 'Asia/Jerusalem', GOAL = 100000, MAXW = 5, MAXC = 6;
   var J = function () { return window.J8 || null; };
   var X = function () { return window.j8x || null; };
   var K = function () { return window.j3 || null; };
-  var S = { mode: 'today', open: {}, all: false, noAll: false, gone: {}, arm: {}, lintAt: 0, fa: '' };
+  var S = { mode: 'today', ed: {}, open: {}, all: false, noAll: false, gone: {}, arm: {}, lintAt: 0, fa: '' };
   var host, sr, W, C, backBtn = null, toastT = 0, undoFn = null, raf = 0, pend = false, ptrDown = false, lastHtml = '';
 
   /* ---------- helpers ---------- */
@@ -181,7 +181,13 @@
         + '</div>';
     }
     if (a.kind === 'design') h += '<div class="acts"><button type="button" class="b ghost" data-x="tools">Choose in All tools</button></div>';
-    else h += '<div class="acts"><button type="button" class="b go" data-x="ok" data-id="' + esc(a.id) + '">' + (hard && armed(hk) ? 'Tap again to OK' : 'OK') + '</button><button type="button" class="b ghost" data-x="no" data-id="' + esc(a.id) + '">No</button></div>';
+    else {
+      var md = S.ed[a.id], di = esc(a.id);
+      /* Dave 8 Dec 2026: approve, stop, edit or comment in one click, right here */
+      if (md === 'edit') h += '<textarea class="ed" data-ed="' + di + '" dir="auto" aria-label="Edit the text">' + esc(tx) + '</textarea><div class="acts"><button type="button" class="b go" data-x="saveed" data-id="' + di + '">Save and OK</button><button type="button" class="b ghost" data-x="cancel" data-id="' + di + '">Cancel</button></div>';
+      else if (md === 'note') h += '<textarea class="ed" data-ed="' + di + '" dir="auto" aria-label="Your comment" placeholder="Your comment to the team about this one"></textarea><div class="acts"><button type="button" class="b go" data-x="sendnote" data-id="' + di + '">Send comment</button><button type="button" class="b ghost" data-x="cancel" data-id="' + di + '">Cancel</button></div>';
+      else h += '<div class="acts"><button type="button" class="b go" data-x="ok" data-id="' + di + '">' + (hard && armed(hk) ? 'Tap again to OK' : 'OK') + '</button><button type="button" class="b ghost" data-x="no" data-id="' + di + '">No</button><button type="button" class="b ghost" data-x="edit" data-id="' + di + '">Edit</button><button type="button" class="b ghost" data-x="note" data-id="' + di + '">Comment</button></div>';
+    }
     return h + '</li>';
   }
   function vWait() {
@@ -280,6 +286,8 @@
     if (x === 'all') { S.all = !S.all; render(true); return; }
     if (x === 'noall') { S.noAll = !S.noAll; render(true); return; }
     if (x === 'towait') { toWait(''); return; }
+    if (x === 'edit' || x === 'note') { S.ed[id] = x; S.open[id] = true; render(true); var t0 = sr.querySelector('textarea[data-ed]'); if (t0) t0.focus(); return; }
+    if (x === 'cancel') { delete S.ed[id]; render(true); return; }
     if (x === 'openap') { S.open[id] = true; if (pending().map(function (a) { return a.id; }).indexOf(id) >= MAXW) S.all = true; toWait(id); return; }
     if (x === 'undo') { if (undoFn) { var fn = undoFn; undoFn = null; var te = sr.getElementById('j5t'); if (te) te.classList.remove('on'); fn(); } return; }
     if (x === 'retry') { if (!j) { location.reload(); return; } var st0 = safe(function () { return j.status(); }, {}) || {}; (st0.org ? j.reload() : j.connect()).then(function () { render(true); }, function () { render(true); }); return; }
@@ -291,6 +299,13 @@
     }
     if (x === 'no') {
       el.disabled = true; j.approvals.kill(id).then(function () { S.gone[id] = 1; delete S.open[id]; faClear(id); render(true); say('Stopped. It will not be sent.', back([id])); }, fail); return;
+    }
+    if (x === 'saveed' || x === 'sendnote') {
+      var ta = null; sr.querySelectorAll('textarea[data-ed]').forEach(function (t) { if (t.getAttribute('data-ed') === id) ta = t; });
+      var v = ta ? String(ta.value || '').trim() : ''; if (!v) { say(x === 'saveed' ? 'The text is empty.' : 'Write a comment first.'); return; }
+      el.disabled = true;
+      if (x === 'saveed') { j.approvals.edit(id, v).then(function () { delete S.ed[id]; S.gone[id] = 1; delete S.open[id]; faClear(id); render(true); say('Saved with your edits. It goes out with the next send.', back([id])); }, fail); return; }
+      var ap0 = apById(id) || {}; j.inbox.send(ap0.product || 'p-general', v, null, id).then(function () { delete S.ed[id]; render(true); say('Comment sent to the team.'); }, fail); return;
     }
     if (x === 'done') { el.disabled = true; j.tasks.done(id).then(function () { S.gone[id] = 1; render(true); say('Done.', back([id], 'task')); }, fail); return; }
   }
