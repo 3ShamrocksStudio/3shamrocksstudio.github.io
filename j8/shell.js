@@ -98,7 +98,7 @@
      front (and every 10 min), read the live page and compare its app version with the one running. Newer: reload once, or show the
      update bar while Dave is typing. One reload try per version per session, so a slow phone cache can never loop. */
   (function () {
-    function mine() { var sc = document.querySelector('script[src*="j40.js?v="]') || document.querySelector('script[src*="j30.js?v="],script[src*="j20.js?v="]'), m = sc && /(j[234]0)\.js\?v=([0-9.]+)/.exec(sc.src); return m ? { f: m[1], v: m[2] } : null; } /* 18.0.0: the J8NIX 18 preview checks its own file */
+    function mine() { var sc = document.querySelector('script[src*="j50.js?v="],script[src*="j40.js?v="]') || document.querySelector('script[src*="j30.js?v="],script[src*="j20.js?v="]'), m = sc && /(j[2345]0)\.js\?v=([0-9.]+)/.exec(sc.src); return m ? { f: m[1], v: m[2] } : null; } /* 18.0.0: the J8NIX 18 preview checks its own file */
     function busyNow() { var ae = document.activeElement; return (ae && /^(TEXTAREA|INPUT)$/.test(ae.tagName)) || [].some.call(document.querySelectorAll('textarea, input[type=email], input[type=text], input[type=search], input[type=password], input:not([type])'), function (t) { return String(t.value || '').trim(); }); }
     function bar() { if (document.getElementById('updbar')) return; var b = document.createElement('div'); b.id = 'updbar'; b.className = 'updbar'; b.setAttribute('role', 'status');
       b.innerHTML = '<span>New version of J8NIX</span><button type="button">Tap to update</button>'; b.querySelector('button').addEventListener('click', function () { location.reload(); }); document.body.appendChild(b); }
