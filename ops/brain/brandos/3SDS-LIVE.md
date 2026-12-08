@@ -26,7 +26,10 @@
 
 Retired: `#8239ea`, `#b07cff`, `#d9c4ff`, `#6a2be0`, violet hero glow `rgba(130,57,234,.30)`, every purple/blue gradient and glow.
 
-## 2. Signature: the press bar
+## 2. Signature: the press bar (RETIRED 8 Dec 2026)
+
+**Dave, 8 Dec 2026: "we don't do print". The registration crosshair and colour bar are no longer part of the 3S identity. Do not use them anywhere. `--press` is set to `none` on live pages.**
+
 
 A registration crosshair (white ring + cross, 1.6px) and a short colour bar: green `#8be36a`, teal `#2fb7c9`, grape `#9b59f7`, white. 152 × 24px (114 × 18 in small footers, 228 × 36 on banners).
 - CSS token `--press` (an inline SVG data URI) on every studio page; use `background:var(--press) no-repeat`.

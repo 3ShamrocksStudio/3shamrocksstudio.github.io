@@ -98,6 +98,9 @@
     }).map(function (o) { return o.a; });
   }
   function myStep() {
+    /* Dave 8 Dec 2026: the step must be doable right here, in one tap. A waiting approval comes first, shown in full with OK and No. */
+    var P = pending();
+    if (P[0]) return { a: P[0] };
     var T = safe(function () { return J().tasks.list(); }, []) || [];
     T = T.filter(function (k) { return String(k.owner || '').toLowerCase() === 'dave' && (!k.status || k.status === 'open') && !S.gone[k.id]; });
     T.sort(function (a, b) { return (pd(b.created_at) || 0) - (pd(a.created_at) || 0); });
@@ -135,7 +138,7 @@
   }
 
   /* ---------- views ---------- */
-  var PRESS = '<svg class="press" viewBox="0 0 152 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 1v22M1 12h22" stroke="currentColor" stroke-width="1.6"/><rect x="32" y="6" width="30" height="12" fill="#8be36a"/><rect x="62" y="6" width="30" height="12" fill="#2fb7c9"/><rect x="92" y="6" width="30" height="12" fill="#9b59f7"/><rect x="122" y="6" width="30" height="12" fill="currentColor"/></svg>';
+  var PRESS = ''; /* Dave 8 Dec 2026: no print crosshair or colour bar */
   function vScore() {
     var s = score(), b = s.booked, p = b == null ? 0 : Math.max(0, Math.min(100, b / GOAL * 100));
     return '<section class="score" aria-label="Score">'
@@ -160,7 +163,7 @@
         + '<button type="button" class="b ' + (u ? 'ghost' : 'go') + '" data-x="done" data-id="' + esc(k.id) + '">Done</button>'
         + '</div></div>';
     } else {
-      var a = m.a; body = '<div class="step"><p class="t" dir="auto">Reply to ' + esc(cut(whoOf(a), 40)) + ' is ready. Read it and tap OK.</p><div class="acts"><button type="button" class="b go" data-x="openap" data-id="' + esc(a.id) + '">Read it</button></div></div>';
+      var a = m.a; S.open[a.id] = true; body = '<ul class="list">' + apRow(a) + '</ul>';
     }
     return '<section class="blk one" aria-labelledby="h-one"><h2 id="h-one">Your one step</h2>' + PRESS + body + '</section>';
   }
@@ -182,7 +185,7 @@
     return h + '</li>';
   }
   function vWait() {
-    var L = pending(), show = S.all ? L : L.slice(0, MAXW);
+    var L = pending().slice(1) /* the first one is Your one step */, show = S.all ? L : L.slice(0, MAXW);
     return '<section class="blk" id="wait" aria-labelledby="h-wait"><h2 id="h-wait">Waiting for your OK' + (L.length ? ' <span class="n">' + L.length + '</span>' : '') + '</h2>'
       + (L.length ? '<ul class="list">' + show.map(apRow).join('') + '</ul>' + (L.length > MAXW ? '<button type="button" class="lnk" data-x="all">' + (S.all ? 'Show fewer' : 'Show all ' + L.length) + '</button>' : '')
         : '<p class="calm">Nothing is waiting for you.</p>') + '</section>';
