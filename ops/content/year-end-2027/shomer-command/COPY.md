@@ -1,5 +1,6 @@
 # SH✡MER Command · Year-end: council 2027 budgets · LinkedIn post (Hebrew)
-Status: built and verified (REVIEW.md PASS). NOT queued: J8NIX lane post|p-shomer is paused (6 Dec), so the insert was refused. Ready to queue for Sun 13 Dec 09:30 once Dave resumes the lane.
+Status: built and verified (REVIEW.md PASS; re-verified 9 Dec by a blind verifier). 9 Dec: inserted in J8NIX as pending (product p-command, SH✡MER Command), waiting for Dave's OK for Sun 13 Dec 09:30. Earlier insert under p-shomer was refused by that paused lane.
+NEEDS YOUR EYES: the year-end note in the live /shomer-command/ hero went live 6 Dec, before Dave's 7 Dec rule, with no recorded OK.
 Set: hol-261205-shomer-command · holiday_id `Council 2027 budgets close (approval due by 1 Jan 2027)|shomer-command|2026-12-05`
 Account: the SHOMER.app (SH✡MER) LinkedIn page. Audience: קב"טים, רבש"צים, מזכירויות יישובים, council security staff.
 Slot: Sun 13 Dec 2026, 09:30 IL (the day after Hanukkah ends; councils post at 09:30 on workdays per PLAYBOOK).
@@ -10,7 +11,7 @@ Site: date-gated year-end note in the hero of 3shamrocks.com/shomer-command/ (ht
 ## Post text
 לפי החוק, רשות מקומית צריכה לאשר את התקציב של השנה הבאה עד תחילת שנת הכספים, כלומר עד 1 בינואר. אז אם אתם קב״טים / רבש״צים / מנהלי ביטחון ביישוב, השבועות האלה, שבהם מאשרים את התקציב, הם זמן טוב לשאול מה ייכנס לסעיף הביטחון של 2027...
 
-דייב מרקוביץ', שבנה את SH✡MER, פיתח את SH✡MER Command בשביל הרגע שאחרי ההחלטה הזו. תושב לוחץ SOS באפליקציה, השומרים שבחר במעגל שלו מקבלים התראה עם מיקום חי, והאירוע מופיע אצלכם על המפה בלי לחשוף שמות. מסמנים "טופל", והכל נשמר ביומן, עם דוח מסודר להנהלת היישוב או למועצה.
+דייב מרקוביץ׳, שבנה את SH✡MER, פיתח את SH✡MER Command בשביל הרגע שאחרי ההחלטה הזו. תושב לוחץ SOS באפליקציה, השומרים שבחר במעגל שלו מקבלים התראה עם מיקום חי, והאירוע מופיע אצלכם על המפה בלי לחשוף שמות. מסמנים "טופל", והכל נשמר ביומן, עם דוח מסודר להנהלת היישוב או למועצה.
 
 אפשר להתחיל בפיילוט של 90 יום כבר בינואר, ולהחליט יחד ביום ה־90 לפי מה שרואים. אין עדיין סעיף תקציבי? את הפיילוט אפשר לממן גם דרך תורם, קרן או תקציב אחריות חברתית של חברה.
 
