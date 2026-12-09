@@ -1,6 +1,8 @@
 # 3shamrocks.com: search engines and AI answer engines are welcome.
 User-agent: *
 Disallow: /drafts/
+Disallow: /ops/
+Disallow: /j8/
 Allow: /
 
 # Named search and AI answer crawlers, allowed explicitly (same rules as above).
@@ -18,6 +20,8 @@ User-agent: ClaudeBot
 User-agent: Claude-SearchBot
 User-agent: Claude-User
 Disallow: /drafts/
+Disallow: /ops/
+Disallow: /j8/
 Allow: /
 
 Sitemap: https://3shamrocks.com/sitemap.xml
