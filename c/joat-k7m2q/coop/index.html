@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Workbench, what's next</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Kalam:wght@700&display=swap">
+<!--
+  © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
+  Coop next steps for Joe Cox and Dave Markovich, after the 2 Dec meeting. Shared in confidence.
+  Concept stage: nothing here is an offer, a term or a commitment. "Workbench" is a working name only.
+  Look: the Workbench pegboard from the 2 Dec deck, with one job sheet pinned to it. Staging only.
+-->
+<style>
+:root{
+  --wb-navy:#14213D; --wb-board:#CDA46A; --wb-board-d:#A77E45; --wb-paper:#FFFCF5;
+  --wb-or:#FF6B2C; --wb-teal:#12A594; --ink:#17140F; --muted:#5A5246; --line:rgba(23,20,15,.16);
+  --wb:"Archivo",-apple-system,"Segoe UI",Arial,sans-serif; --hand:"Kalam","Segoe Print",cursive;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  min-height:100vh;font-family:var(--wb);color:var(--ink);line-height:1.5;
+  background-color:var(--wb-board);
+  background-image:radial-gradient(circle,var(--wb-board-d) 0 3px,transparent 3.5px);
+  background-size:28px 28px;
+  padding:40px 16px 56px;
+}
+h1,h2,p,ul{margin:0}
+h1,h2{text-wrap:balance} p,li{text-wrap:pretty}
+.sheet{
+  position:relative;max-width:680px;margin:0 auto;background:var(--wb-paper);
+  border-radius:3px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 18px 40px -18px rgba(40,25,5,.55);
+  padding:44px 28px 32px;
+}
+.sheet::before,.sheet::after{
+  content:"";position:absolute;top:14px;width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#f2f2ee,#a9aaa5 70%,#7d7e79);
+}
+.sheet::before{left:14px}.sheet::after{right:14px}
+header{border-bottom:2px solid var(--wb-navy);padding-bottom:18px;margin-bottom:6px}
+h1{font-size:clamp(28px,6vw,40px);font-weight:800;font-stretch:88%;color:var(--wb-navy);line-height:1.05}
+.for{margin-top:8px;color:var(--muted);font-size:15px}
+.stamp{
+  display:inline-block;margin-top:14px;font-family:var(--hand);font-size:19px;color:var(--wb-or);
+  border:2px solid var(--wb-or);border-radius:4px;padding:2px 10px;transform:rotate(-2deg);
+}
+section{padding:22px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{font-size:21px;font-weight:750;font-stretch:92%;color:var(--wb-navy);margin-bottom:10px}
+p+p,p+ul,ul+p{margin-top:10px}
+ul.ticks{list-style:none;padding:0}
+ul.ticks li{position:relative;padding-left:30px;margin-top:9px}
+ul.ticks li::before{
+  content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border:2px solid var(--wb-navy);border-radius:2px;
+}
+.two{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
+.two h3{margin:0 0 4px;font-size:16px;font-weight:700}
+.two p{font-size:15px}
+.joe h3{color:var(--wb-teal)} .dave h3{color:var(--wb-or)}
+.note{font-family:var(--hand);font-size:18px;color:var(--wb-navy);margin-top:14px}
+footer{margin-top:22px;padding-top:14px;border-top:2px solid var(--wb-navy);font-size:13px;color:var(--muted)}
+footer p+p{margin-top:4px}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header>
+    <h1>Workbench: what's next</h1>
+    <p class="for">For Joe Cox, from Dave Markovich. After our meeting on 2 December.</p>
+    <p class="stamp">Still an idea. Nothing is set yet.</p>
+  </header>
+
+  <section>
+    <h2>Where it stands</h2>
+    <p>We are still working out what the product is. No shares, roles, prices or dates are agreed, and nothing on this page is an offer. It's here so we both know what comes before any of that.</p>
+    <p>It is separate from your website job. One does not depend on the other.</p>
+  </section>
+
+  <section>
+    <h2>Preparations</h2>
+    <div class="two">
+      <div class="joe">
+        <h3>Joe</h3>
+        <p>The back end and the set-up that runs it, starting from what you already built for your own business. And the first businesses: you know the trades who might use it.</p>
+      </div>
+      <div class="dave">
+        <h3>Dave</h3>
+        <p>The brand, the screens and the experience, and keeping the core of the product clear: what it is for, and why someone pays for it.</p>
+      </div>
+    </div>
+    <p>Before we meet again, it helps to have rough answers to the questions from 2 December:</p>
+    <ul class="ticks">
+      <li>Who built your client area and payments, on what, and who owns the code?</li>
+      <li>Which provider takes your card payments, and does money ever pass through your own system?</li>
+      <li>How many of your clients use the client area, and what do they use most?</li>
+      <li>Which trades you know might pay for this, and what they use now.</li>
+      <li>How many hours a week you could give it.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Expectations</h2>
+    <ul class="ticks">
+      <li>One core, built once and kept protected. Each business picks from set options, so it fits their trade without breaking what makes it work.</li>
+      <li>Payments go straight through a licensed provider. We never hold other people's money, and a lawyer checks the design before anyone pays for it.</li>
+      <li>What each of us brings stays ours, under the mutual NDA.</li>
+      <li>We find out whether other businesses would pay before we build much.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What's next</h2>
+    <ul class="ticks">
+      <li>A short call when you're ready, to go over your answers.</li>
+      <li>Together we pick one of the three shapes from the meeting: your system as the base, a new build with you as first client, or a small Modi'in pilot first.</li>
+      <li>I write a one-page plan for that shape.</li>
+      <li>We ask a handful of local trades whether they would pay a monthly fee for it.</li>
+    </ul>
+    <p class="note">Shares, roles and money come after that, once we know which shape fits.</p>
+  </section>
+
+  <footer>
+    <p>Shared in confidence between Joe Cox and Dave Markovich. "Workbench" is a working name.</p>
+    <p>© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</p>
+  </footer>
+</main>
+</body>
+</html>
