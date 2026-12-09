@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
+<title>J8NIX: what's paused</title>
+<style>
+:root{--mid:#0E1530;--royal:#2F5BEA;--sky:#5EB8FF;--ink:#0E1530;--mute:#5B6478;--line:#DDE3EE;--bg:#F5F7FB;--card:#fff;--ok:#1E9E5A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:24px 16px 48px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+header img{height:28px}
+h1{font-size:22px;margin:0 0 4px}
+p.sub{color:var(--mute);margin:0 0 20px}
+.lane{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px;display:flex;gap:12px;align-items:center}
+.lane .t{flex:1;min-width:0}
+.lane b{display:block}
+.lane small{color:var(--mute)}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 16px;background:var(--royal);color:#fff;cursor:pointer;min-height:44px}
+button:disabled{opacity:.5}
+.done{color:var(--ok);font-weight:600}
+a{color:var(--royal)}
+footer{color:var(--mute);font-size:13px;margin-top:32px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<header><img src="brand/j8nix-wordmark-2026-11-17.svg" alt="J8NIX"></header>
+<h1>What's paused</h1>
+<p class="sub">Tap Resume and the team starts sending in that lane again, within your daily caps.</p>
+<div id="list">Loading...</div>
+<footer>© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</footer>
+</main>
+<script src="vendor/supabase.js?v=2.45.4"></script>
+<script src="j8-data.js?v=17.6.0"></script>
+<script>
+(function(){
+  var L=document.getElementById('list');
+  var NAMES={'T-muni|p-command':'Council emails (SH✡MER Command)','application|p-jobs':'Job applications','T1|p-jobs':'Job applications (template T1)','T8|p-jobs':'Job applications (template T8)','post|p-shomer':'SH✡MER posts','post|p-services':'Studio posts','post|p-site':'Website posts','email|p-services':'Studio emails','outreach|p-services':'Studio outreach','tpl-t10-fractional-intro|p-services':'Founder intro emails (T10)','T2|p-services':'LinkedIn template T2','other|p-ig':'Instagram network'};
+  function txt(el,s){el.textContent=s;return el;}
+  function row(p){
+    var d=document.createElement('div');d.className='lane';
+    var t=document.createElement('div');t.className='t';
+    var w=p.why||{};
+    t.appendChild(txt(document.createElement('b'),NAMES[p.lane]||p.lane));
+    t.appendChild(txt(document.createElement('small'),'Paused '+String(p.paused_at||'').slice(0,10)+(w.reason?': '+w.reason:'')));
+    var b=txt(document.createElement('button'),'Resume');
+    b.onclick=function(){b.disabled=true;J8.laneDecide(p.lane,'resume').then(function(){var s=txt(document.createElement('span'),'Resumed ✓');s.className='done';b.replaceWith(s);}).catch(function(e){b.disabled=false;alertBox('Could not resume: '+((e&&e.message)||(e&&e.code)||'error'));});};
+    d.appendChild(t);d.appendChild(b);return d;
+  }
+  function alertBox(m){var p=document.createElement('p');p.textContent=m;L.prepend(p);}
+  J8.connect().then(function(ok){
+    if(!ok){L.innerHTML='';var p=document.createElement('p');p.innerHTML='Sign in first: <a href="./">open J8NIX</a>, then come back to this page.';L.appendChild(p);return;}
+    return J8.lanePauses(true).then(function(rows){
+      L.innerHTML='';
+      rows=(rows||[]).filter(function(r){return r.status==='paused';});
+      if(!rows.length){L.appendChild(txt(document.createElement('p'),'Nothing is paused.'));return;}
+      rows.sort(function(a,b){var o=['T-muni|p-command','application|p-jobs','T1|p-jobs'];var ia=o.indexOf(a.lane),ib=o.indexOf(b.lane);return (ia<0?9:ia)-(ib<0?9:ib);});
+      rows.forEach(function(r){L.appendChild(row(r));});
+    });
+  }).catch(function(){L.textContent='Could not load. Check your connection and reload.';});
+})();
+</script>
+</body>
+</html>
