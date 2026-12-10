@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<title>ספרינט השקה: מטיוטת AI לאפליקציה באוויר | 3Shamrocks Studio</title>
+<meta name="description" content="דייב מרקוביץ׳, 3Shamrocks Studio, לוקח אפליקציה שנבנתה עם AI ונתקעה, ומביא אותה לאוויר בשמונה ימי עבודה במחיר קבוע.">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/clg6guu.css">
+<!-- PREVIEW (lab). noindex, not linked from the nav. Tokens: ops/brain/brandos/3SDS-LIVE.md.
+     Source object: a laminated pre-flight checklist (challenge ..... response). -->
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#000;--surface:#0d0d0d;--surface-2:#161616;
+  --ink:#f6f4ff;--ink-2:rgba(236,232,255,.76);--ink-3:rgba(236,232,255,.56);
+  --act:#8be36a;--act-2:#8be36a;--press:none;
+  --grape:#9b59f7;--teal:#2fb7c9;--green:#8be36a;
+  --line:rgba(255,255,255,.12);--rad:3px;
+  --font-d:"omnes-hebrew","neutronic-rounded-black",system-ui,sans-serif;
+  --font-b:"forma-djr-hebrew-text",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  /* checklist card: laminated paper */
+  --card:#f3f1ea;--card-ink:#0b0b0b;--card-ink-2:#3d3d3d;--card-line:#0b0b0b;
+  color-scheme:dark;
+}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font-b);overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+[hidden]{display:none!important}
+a{color:var(--act)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--act);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+h1,h2,h3{font-family:var(--font-d);font-weight:900;letter-spacing:-.01em;line-height:1.08}
+h1{font-size:clamp(34px,5.4vw,64px)}
+h2{font-size:clamp(28px,3.6vw,44px)}
+h3{font-size:22px;line-height:1.2}
+.lede{font-size:18px;line-height:1.65;color:var(--ink-2);max-width:34em}
+
+/* top */
+.top{padding:22px 0;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo img{height:22px;width:auto}
+.preview-tag{font-size:13px;color:var(--ink-3)}
+
+/* buttons */
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border-radius:var(--rad);font:700 16px/1 var(--font-b);text-align:center;transition:transform .25s var(--ease),background .2s}
+.btn-primary{background:var(--act);color:#000}
+.btn-primary:hover{background:#a6ee8a;transform:translateY(-2px)}
+.btn-ghost{border:2px solid #fff;color:var(--ink)}
+.btn-ghost:hover{transform:translateY(-2px)}
+
+/* hero */
+.hero{padding:64px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+.hero h1{margin-bottom:22px}
+.hero .lede{margin-bottom:30px}
+.hero .who{margin-top:22px;font-size:14px;color:var(--ink-3)}
+@media (max-width:900px){.hero{padding:40px 0 56px}.hero .wrap{grid-template-columns:1fr;gap:40px}}
+
+/* the checklist card (signature) */
+.card{background:var(--card);color:var(--card-ink);border-radius:var(--rad);padding:22px 22px 18px;position:relative;box-shadow:0 0 0 6px #1a1a1a}
+.card::before{content:"";position:absolute;top:12px;left:50%;width:44px;height:10px;margin-left:-22px;border-radius:5px;background:#000;opacity:.85}
+.card-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:3px solid var(--card-line);padding:18px 0 10px;margin-bottom:6px}
+.card-head b{font:900 22px/1 var(--font-d)}
+.card-head span{font-size:13px;color:var(--card-ink-2)}
+.toggle{display:flex;border:2px solid var(--card-line);border-radius:var(--rad);margin:12px 0 8px}
+.toggle button{all:unset;cursor:pointer;flex:1;text-align:center;padding:11px 8px;min-height:22px;font:700 15px/1.2 var(--font-b);color:var(--card-ink)}
+.toggle button[aria-pressed="true"]{background:var(--card-ink);color:var(--card)}
+.toggle button:focus-visible{outline:2px solid #000;outline-offset:2px}
+.cl{list-style:none}
+.cl li{display:flex;align-items:baseline;gap:8px;padding:11px 0;border-bottom:1px solid rgba(0,0,0,.18);font-size:16px}
+.cl li:last-child{border-bottom:0}
+.cl .box{flex:none;width:18px;height:18px;border:2px solid var(--card-ink);border-radius:2px;align-self:center;position:relative;transition:background .25s var(--ease)}
+.cl .k{font-weight:700;white-space:nowrap}
+.cl .dots{flex:1;min-width:16px;border-bottom:2px dotted rgba(0,0,0,.45);transform:translateY(-4px)}
+.cl .v{font-weight:700;white-space:nowrap;padding:2px 6px;border-radius:2px}
+.card[data-state="before"] .v{outline:2px dashed #6b6b6b;outline-offset:-2px;color:#3d3d3d}
+.card[data-state="after"] .v{background:var(--act);color:#000}
+.card[data-state="after"] .box{background:var(--card-ink)}
+.card[data-state="after"] .box::after{content:"";position:absolute;inset:1px 2px 5px 2px;border:solid var(--act);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.card-foot{margin-top:10px;font-size:13px;color:var(--card-ink-2)}
+
+/* sections */
+.sec{padding:80px 0;border-top:1px solid var(--line)}
+@media (max-width:600px){.sec{padding:56px 0}}
+.sec h2{margin-bottom:16px;max-width:18em}
+.sec .lede{margin-bottom:36px}
+
+/* the full checklist (what you get) */
+.full{background:var(--card);color:var(--card-ink);border-radius:var(--rad);padding:8px 28px 18px;max-width:900px}
+.full dl{display:grid;grid-template-columns:minmax(150px,220px) 1fr;column-gap:28px}
+.full dt,.full dd{padding:16px 0;border-bottom:1px solid rgba(0,0,0,.18)}
+.full dt{font:900 18px/1.3 var(--font-d);display:flex;align-items:flex-start;gap:10px}
+.full dt::before{content:"";flex:none;width:16px;height:16px;border:2px solid var(--card-ink);border-radius:2px;margin-top:3px}
+.full dd{font-size:16px;line-height:1.55;color:#1d1d1d}
+.full dl > :nth-last-child(-n+2){border-bottom:0}
+.out{margin-top:18px;max-width:900px;font-size:15px;color:var(--ink-2);border-inline-start:3px solid var(--grape);padding-inline-start:14px}
+@media (max-width:640px){.full{padding:4px 18px 12px}.full dl{grid-template-columns:1fr}.full dt{border-bottom:0;padding-bottom:4px}.full dd{padding-top:0}.full dl > dt:nth-last-child(2){border-bottom:0}}
+
+/* price: a dispatch slip, plus a smaller care line */
+.price{display:grid;grid-template-columns:1.3fr .9fr;gap:28px;align-items:start}
+.slip{border:2px solid #fff;border-radius:var(--rad);padding:26px 26px 22px}
+.slip h3{margin-bottom:6px}
+.slip .amt{font:900 clamp(30px,3.6vw,40px)/1.1 var(--font-d);margin:14px 0 4px}
+.slip .amt small{font:500 16px/1 var(--font-b);color:var(--ink-2);margin-inline-start:6px}
+.slip p{color:var(--ink-2)}
+.slip ul{list-style:none;margin:18px 0 22px;border-top:1px solid var(--line)}
+.slip li{padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.care{background:var(--surface);border:1px solid var(--line);border-radius:var(--rad);padding:22px}
+.care h3{font-size:20px;margin-bottom:8px}
+.care .amt2{font:900 24px/1.2 var(--font-d);margin:6px 0 10px}
+.care .amt2 small{font:500 15px/1 var(--font-b);color:var(--ink-2);margin-inline-start:6px}
+.care p{color:var(--ink-2);font-size:15px}
+.care ul{margin:12px 0 0;padding-inline-start:18px;color:var(--ink-2);font-size:15px}
+.care li{margin:4px 0}
+@media (max-width:860px){.price{grid-template-columns:1fr}}
+
+/* logbook */
+.log{width:100%;max-width:980px;border-collapse:collapse;font-size:15px}
+.log th{font:700 13px/1.3 var(--font-b);color:var(--ink-3);text-align:start;padding:0 12px 10px 0;border-bottom:2px solid #fff}
+.log td{padding:16px 12px 16px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+.log td:first-child{color:var(--ink);font-weight:700;white-space:nowrap}
+.log td:first-child img{height:28px;width:auto;margin-bottom:6px}
+.log a{white-space:nowrap}
+@media (max-width:700px){
+  .log thead{display:none}
+  .log,.log tbody,.log tr,.log td{display:block;width:100%}
+  .log tr{border-bottom:1px solid var(--line);padding:14px 0}
+  .log td{border:0;padding:4px 0}
+}
+
+/* form */
+.go .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+@media (max-width:900px){.go .wrap{grid-template-columns:1fr;gap:28px}}
+.me{display:flex;gap:18px;align-items:flex-start;margin-top:26px}
+.me img{width:84px;height:84px;border-radius:var(--rad);object-fit:cover;flex:none}
+.me p{color:var(--ink-2);font-size:15px}
+form{display:grid;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--rad);padding:clamp(20px,3vw,30px)}
+label{display:grid;gap:6px;font:600 14px/1.3 var(--font-b);color:var(--ink-2)}
+input,select,textarea{font:400 16px/1.4 var(--font-b);color:var(--ink);background:#000;border:1px solid rgba(255,255,255,.22);border-radius:var(--rad);padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+select{appearance:none;-webkit-appearance:none}
+.err{color:#ffb4a8;font-size:14px}
+.form-foot{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.form-foot p{font-size:14px;color:var(--ink-3);flex:1;min-width:200px}
+.sent{background:var(--surface);border:1px solid var(--line);border-radius:var(--rad);padding:24px;display:grid;gap:14px}
+.sent pre{white-space:pre-wrap;font:400 14px/1.5 var(--font-b);background:#000;border:1px solid var(--line);padding:14px;border-radius:var(--rad);color:var(--ink-2)}
+
+/* footer */
+.foot{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--ink-3)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../../" aria-label="3Shamrocks Studio, לדף הבית"><img src="../../assets/studio/3shamrocks.png" alt="3Shamrocks Studio" width="905" height="133"></a>
+    <span class="preview-tag">טיוטה לבדיקה, לא פורסם</span>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>אני מביא את האפליקציה שבנית עם AI לאוויר בשמונה ימי עבודה</h1>
+      <p class="lede">בנית ב-Lovable, Bolt, Cursor או Claude Code, והכול נראה כמעט מוכן. ואז ההתחברות נשברת, הנתונים פתוחים לכל העולם, והדיפלוי לא זז. אני לוקח את הטיוטה ומשלים אותה עד הסוף, עם אבטחה, דומיין, מדידה וליטוש עיצובי, במחיר קבוע שידוע מראש.</p>
+      <a class="btn btn-primary" href="#go">ספר לי איפה זה נתקע</a>
+      <p class="who">דייב מרקוביץ׳, מייסד 3Shamrocks Studio. מיתוג, UX והשקה באותה יד.</p>
+    </div>
+
+    <div class="card" id="card" data-state="before" aria-live="polite">
+      <div class="card-head"><b>לפני ההמראה</b><span>האפליקציה שלך</span></div>
+      <div class="toggle" role="group" aria-label="מצב האפליקציה">
+        <button type="button" data-s="before" aria-pressed="true">היום</button>
+        <button type="button" data-s="after" aria-pressed="false">אחרי הספרינט</button>
+      </div>
+      <ul class="cl">
+        <li><span class="box" aria-hidden="true"></span><span class="k">התחברות משתמשים</span><span class="dots" aria-hidden="true"></span><span class="v" data-b="נשברת" data-a="עובדת">נשברת</span></li>
+        <li><span class="box" aria-hidden="true"></span><span class="k">הרשאות לנתונים</span><span class="dots" aria-hidden="true"></span><span class="v" data-b="פתוחות" data-a="נעולות">פתוחות</span></li>
+        <li><span class="box" aria-hidden="true"></span><span class="k">כתובת באוויר</span><span class="dots" aria-hidden="true"></span><span class="v" data-b="רק תצוגה מקדימה" data-a="הדומיין שלך">רק תצוגה מקדימה</span></li>
+        <li><span class="box" aria-hidden="true"></span><span class="k">מדידה</span><span class="dots" aria-hidden="true"></span><span class="v" data-b="אין" data-a="רצה">אין</span></li>
+        <li><span class="box" aria-hidden="true"></span><span class="k">מסכים ראשיים</span><span class="dots" aria-hidden="true"></span><span class="v" data-b="טיוטה" data-a="מלוטשים">טיוטה</span></li>
+        <li><span class="box" aria-hidden="true"></span><span class="k">Google Play</span><span class="dots" aria-hidden="true"></span><span class="v" data-b="לא התחיל" data-a="מוכן להגשה">לא התחיל</span></li>
+      </ul>
+      <p class="card-foot">אם האפליקציה היא אתר בלבד, שורת החנות יורדת מהרשימה.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="what">
+  <div class="wrap">
+    <h2>כל מה שנבדק ונסגר לפני ההשקה</h2>
+    <p class="lede">שמונה ימי עבודה, רשימה אחת. כל שורה נסגרת רק כשהיא עובדת אצלך, בחשבונות שלך.</p>
+    <div class="full">
+      <dl>
+        <dt>סקירה ואבחון</dt>
+        <dd>ביום הראשון אני עובר על הקוד, בסיס הנתונים וזרימות המשתמש, ושולח לך דוח קצר בכתב עם מה שבור, מה מסוכן ומה ייסגר בספרינט.</dd>
+        <dt>התחברות ואבטחה</dt>
+        <dd>התחברות שעובדת (מייל או גוגל), כללי גישה לבסיס הנתונים, הגבלת קצב לפעולות רגישות ומפתחות סודיים שיוצאים מהקוד.</dd>
+        <dt>עלייה לאוויר</dt>
+        <dd>האפליקציה על הדומיין שלך עם HTTPS, בחשבונות על שמך, עם דרך לחזור לגרסה הקודמת אם משהו משתבש.</dd>
+        <dt>מדידה</dt>
+        <dd>אנליטיקס שסופר כניסות, הרשמות ופעולה מרכזית אחת שחשובה לך, כדי שתדע מהיום הראשון מה קורה.</dd>
+        <dt>ליטוש UX ומותג</dt>
+        <dd>עד חמישה מסכים מרכזיים מסודרים: היררכיה, טקסטים, מצבי ריק ושגיאה, ובדיקה במובייל. כאן נכנסות 19 השנים שלי בעיצוב מוצר.</dd>
+        <dt>ליווי ל-Google Play</dt>
+        <dd>כשצריך: דף החנות, צילומי מסך, מדיניות פרטיות ומסלול הבדיקה הסגורה עד ההגשה.</dd>
+        <dt>מסירה</dt>
+        <dd>מסמך הפעלה קצר, כל הגישות אצלך, שיחת מסירה של חצי שעה ו-14 יום של תיקוני באגים אחרי העלייה לאוויר.</dd>
+      </dl>
+    </div>
+    <p class="out">לא כלול בספרינט: סליקה ותשלומים, בנייה מחדש מאפס, אפליקציית iOS. אם צריך אחד מהם, תקבל הצעה נפרדת אחרי יום הסקירה.</p>
+  </div>
+</section>
+
+<section class="sec" id="price">
+  <div class="wrap">
+    <h2>מחיר קבוע שידוע לפני שמתחילים</h2>
+    <p class="lede">בלי שעון שרץ ובלי הפתעות באמצע. אם משהו לא נכנס להיקף, אני אומר את זה ביום הראשון.</p>
+    <div class="price">
+      <div class="slip">
+        <h3>ספרינט השקה</h3>
+        <p>שמונה ימי עבודה, מהטיוטה לאפליקציה באוויר</p>
+        <div class="amt">11,900 ₪<small>+ מע״מ</small></div>
+        <ul>
+          <li>כל שבע השורות ברשימה למעלה</li>
+          <li>חצי בפתיחה, חצי במסירה</li>
+          <li>עדכון קצר ממני בסוף כל יום עבודה</li>
+          <li>הקוד, החשבונות והדומיין נשארים שלך</li>
+        </ul>
+        <a class="btn btn-primary" href="#go">לבדוק אם זה מתאים</a>
+      </div>
+      <div class="care">
+        <h3>שומרים אותה באוויר</h3>
+        <p>אחרי הספרינט, למי שרוצה שמישהו ישים עין.</p>
+        <div class="amt2">1,490 ₪<small>+ מע״מ לחודש</small></div>
+        <ul>
+          <li>עד חמש שעות שינויים ותיקונים בחודש</li>
+          <li>ניטור זמינות ושגיאות</li>
+          <li>עדכוני אבטחה ותלויות</li>
+          <li>בדיקת UX חודשית עם המלצה אחת שכדאי לעשות</li>
+          <li>מענה תוך יום עבודה</li>
+        </ul>
+        <p style="margin-top:12px">התחייבות לשלושה חודשים, אחר כך ביטול בהודעה של 30 יום.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="log">
+  <div class="wrap">
+    <h2>מה כבר הבאתי לאוויר בעצמי</h2>
+    <p class="lede">אלה מוצרים של הסטודיו, שבניתי עם AI מהרעיון ועד ההשקה.</p>
+    <table class="log">
+      <thead><tr><th>מוצר</th><th>מה נבנה ונבדק</th><th>איפה הוא עומד</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><img src="../../assets/studio/logos/shomer.png" alt="" width="120" height="28" loading="eager">SH✡MER</td>
+          <td>אפליקציית בטיחות אזרחית מקצה לקצה: התחברות עם Firebase, כללי אבטחה עם הגבלת קצב, בילד אנדרואיד נייטיב.</td>
+          <td>Google Play: בבדיקה סגורה, הגשה לפרודקשן נשלחה</td>
+        </tr>
+        <tr>
+          <td><img src="../../assets/studio/logos/lickpick-lockup.png" alt="" width="120" height="28" loading="eager">LickPick</td>
+          <td>אפליקציית PWA עם התחברות Firebase, מתארחת ב-GitHub Pages.</td>
+          <td>באוויר כגרסת בדיקה</td>
+        </tr>
+        <tr>
+          <td>3shamrocks.com</td>
+          <td>האתר של הסטודיו, כולל הדף הזה.</td>
+          <td><a href="https://3shamrocks.com/">באוויר</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec go" id="go">
+  <div class="wrap">
+    <div>
+      <h2>ספר לי איפה זה נתקע</h2>
+      <p class="lede">ארבע שורות מספיקות. אני עונה תוך יום עבודה עם הערכה כנה, גם אם התשובה היא שאתה לא צריך אותי.</p>
+      <div class="me">
+        <img src="../../assets/studio/dave-portrait.webp" alt="דייב מרקוביץ׳" width="84" height="84">
+        <p>אני <b>דייב מרקוביץ׳</b>, מייסד 3Shamrocks Studio, ממודיעין. 19 שנה במיתוג ועיצוב מוצר ויותר מ-20 שנה עם חברות HealthTech, SaaS וגיימינג. אני בונה עם Claude Code כל יום, ויודע בדיוק איפה טיוטות של AI נשברות, כי שברתי ותיקנתי לא מעט בעצמי 🙂</p>
+      </div>
+    </div>
+    <div>
+      <form id="f" novalidate>
+        <label>השם שלך<input name="name" autocomplete="name" required></label>
+        <label>לינק לאפליקציה או לטיוטה<input name="link" inputmode="url" dir="ltr" placeholder="https://"></label>
+        <label>במה בנית
+          <select name="tool">
+            <option>Lovable</option><option>Bolt</option><option>Cursor</option><option>Claude Code</option><option>Replit</option><option>v0</option><option>משהו אחר</option>
+          </select>
+        </label>
+        <label>מה תקוע כרגע<textarea name="stuck" required placeholder="למשל: ההתחברות עם גוגל לא עובדת אחרי הדיפלוי"></textarea></label>
+        <p class="err" id="err" hidden>צריך רק שם ומה תקוע, וזה יוצא לדרך.</p>
+        <div class="form-foot">
+          <button type="submit" class="btn btn-primary">לשלוח לדייב</button>
+          <p>נפתח במייל שלך, ממוען ל-dave@3shamrocks.com. שום דבר לא נשמר בדף הזה.</p>
+        </div>
+      </form>
+      <div class="sent" id="sent" hidden>
+        <h3>המייל שלך מוכן</h3>
+        <p>לחץ "שלח" באפליקציית המייל. אם היא לא נפתחה, העתק את הטקסט ושלח ל-<a href="mailto:dave@3shamrocks.com?subject=Launch%20Sprint">dave@3shamrocks.com</a>.</p>
+        <pre id="msg"></pre>
+        <div class="form-foot">
+          <button type="button" class="btn btn-ghost" id="copy">העתקת הטקסט</button>
+          <button type="button" class="btn btn-ghost" id="again">עריכה</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span dir="ltr">© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</span>
+    <a href="mailto:dave@3shamrocks.com?subject=Launch%20Sprint">dave@3shamrocks.com</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var card = document.getElementById("card");
+  function setState(s){
+    card.dataset.state = s;
+    card.querySelectorAll(".toggle button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.s === s)); });
+    card.querySelectorAll(".v").forEach(function(v){ v.textContent = s === "after" ? v.dataset.a : v.dataset.b; });
+  }
+  card.querySelectorAll(".toggle button").forEach(function(b){ b.addEventListener("click", function(){ setState(b.dataset.s); }); });
+  var q = new URLSearchParams(location.search).get("state");
+  if (q === "after") setState("after");
+
+  // inquiry: builds an email in the visitor's own mail app; nothing is sent or stored by this page
+  var f = document.getElementById("f"), sent = document.getElementById("sent"), err = document.getElementById("err"), msg = document.getElementById("msg");
+  f.addEventListener("submit", function(e){
+    e.preventDefault();
+    var v = function(n){ return (f.elements[n].value || "").trim(); };
+    if (!v("name") || !v("stuck")) { err.hidden = false; return; }
+    err.hidden = true;
+    var body = "היי דייב,\n\nשם: " + v("name") + "\nלינק: " + (v("link") || "עוד אין") + "\nבניתי ב: " + v("tool") + "\nמה תקוע: " + v("stuck") + "\n\nתודה,\n" + v("name");
+    msg.textContent = body;
+    f.hidden = true; sent.hidden = false;
+    location.href = "mailto:dave@3shamrocks.com?subject=" + encodeURIComponent("Launch Sprint") + "&body=" + encodeURIComponent(body);
+  });
+  document.getElementById("again").addEventListener("click", function(){ sent.hidden = true; f.hidden = false; });
+  document.getElementById("copy").addEventListener("click", function(){
+    var t = "To: dave@3shamrocks.com\nSubject: Launch Sprint\n\n" + msg.textContent, b = this;
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ b.textContent = "הועתק"; }, function(){});
+  });
+})();
+</script>
+</body>
+</html>
