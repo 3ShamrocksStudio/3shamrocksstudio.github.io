@@ -1,5 +1,20 @@
 /* =====================================================================
-   J8NIX Today · 19.1.0 (8 Dec 2026). The default home screen.
+   J8NIX Today · 20.0.0 (12 Dec 2026). The default home screen: "The Pass" (direction A, approved by Dave Markovich 12 Dec 2026, 22:12).
+   © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
+   Source object: the kitchen pass, where the head chef checks every plate before it goes out. Order tickets hang on the steel rail in the
+   order they must leave (j8_approvals: batch, rank, blocked_by); the one under the heat lamp is the plate on the pass, with the real asset
+   inline (image, video, text). Change and Approve sit docked under the thumb. On a picture, Change lets Dave circle the spot in red
+   (direction B's proof mark); on a video, pausing pins the change to that second. Both ride inside his comment text.
+   Top to bottom: For you (rail + plate), Moving now (the kitchen printer strip: the newest j8_runs rows with moved = true), Projects (one
+   line each with the kitchen call, tap to open), then "Rest of Today", which holds every 19.1.0 section unchanged (goal and plan, your steps,
+   every approval with OK / No / Edit / Comment, all projects with comment boxes, your messages, crew). All tools = the 17.x app.
+   Writes, all existing paths, nothing new: Approve = J8.approvals.approve (same as OK, same two-tap guard on flagged items);
+   Change = J8.inbox.send(product, text, null, approvalId) (same as Comment; the approval status is untouched).
+   Assets: attach / extra.media / extra.screenshots / extra.preview. A repo path shows only if it answers on 3shamrocks.com (HEAD check);
+   otherwise the plate says "Asset not uploaded yet". Never a stand-in picture.
+   19.1.0 notes kept below. Revert: git revert.
+   ---------------------------------------------------------------------
+   19.1.0 (8 Dec 2026). The default home screen.
    © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
    Dave, 8 Dec 2026 14:30: every item needs a comment box; a general picture of every project (on, paused, frozen, killed) and of
    what is running; see that his messages were registered; for the goal, the steps that get there, who does each and where it stands;
@@ -18,11 +33,11 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '19.1.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], MAX = 5;
+  var VER = '20.0.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], MAX = 5;
   var J = function () { return window.J8 || null; };
   var X = function () { return window.j8x || null; };
   var K = function () { return window.j3 || null; };
-  var S = { mode: 'today', ed: {}, open: {}, more: {}, dr: {}, gone: {}, arm: {}, lintAt: 0, fa: '' };
+  var S = { mode: 'today', ed: {}, open: {}, more: {}, dr: {}, gone: {}, arm: {}, lintAt: 0, fa: '', cur: '', chg: {}, tc: {}, pin: {}, sent: {}, okd: [], rest: false };
   var host, sr, W, C, backBtn = null, toastT = 0, undoFn = null, raf = 0, pend = false, ptrDown = false, lastHtml = '';
 
   /* ---------- helpers ---------- */
@@ -338,6 +353,192 @@
           + (op && s ? '<div class="more" dir="auto">' + esc(s) + '</div>' : '') + '</li>';
       }).join('') + '</ul>' + moreBtn('crew', L.length) : '<p class="calm">No crew yet.</p>') + '</section>';
   }
+  /* ---------- 20.0.0 The Pass: For you rail + the plate under the heat lamp, Moving now, Projects ---------- */
+  var IMG = /\.(png|jpe?g|webp|gif|avif|svg)(\?|#|$)/i, VID = /\.(mp4|webm|mov|m4v)(\?|#|$)/i, PDF = /\.pdf(\?|#|$)/i, PAGE = /\.html?(\?|#|$)/i;
+  var REACH = {};
+  function paths(v) {
+    if (v == null || v === '') return [];
+    if (Array.isArray(v)) return v.reduce(function (o, x) { return o.concat(paths(x)); }, []);
+    if (typeof v === 'object') return paths(v.url || v.src || v.image || v.path);
+    var s = String(v).trim(); if (/^\[/.test(s)) { try { return paths(JSON.parse(s)); } catch (e) { return []; } }
+    return s ? [s] : [];
+  }
+  /* a web address for an asset: https stays; a repo path becomes 3shamrocks.com/<path>; a path on a computer (/home, /Users...) has none */
+  function webUrl(p) {
+    p = String(p || '').trim();
+    if (/^https:\/\/[^\s"'<>`\\]+$/i.test(p)) return p;
+    if (!p || /^\/(home|root|tmp|mnt|Users|var|private)\//i.test(p) || /\.\.|^[a-z][a-z0-9+.-]*:|[\s"'<>`\\]/i.test(p)) return '';
+    return location.origin + '/' + p.replace(/^\.?\/+/, '').split('/').map(encodeURIComponent).join('/');
+  }
+  function fileName(p) { return String(p || '').split(/[\\/]/).pop(); }
+  function sameSite(u) { return u.indexOf(location.origin + '/') === 0; }
+  /* is the file really on the web? one HEAD request per address (same site only; the page CSP allows nothing else) */
+  function reach(u) {
+    if (!u) return 'no'; if (!sameSite(u)) return 'ok';
+    if (REACH[u]) return REACH[u]; REACH[u] = 'wait';
+    if (!window.fetch) { REACH[u] = 'ok'; return 'ok'; }
+    fetch(u, { method: 'HEAD', cache: 'no-store', credentials: 'omit' }).then(function (r) { REACH[u] = r.ok ? 'ok' : 'no'; soon(); }, function () { REACH[u] = 'no'; soon(); });
+    return 'wait';
+  }
+  function assetsOf(a) {
+    var seen = {}, L = [], mt = String(a.media_type || '').toLowerCase();
+    paths(a.attach).concat(paths(a.media), paths(a.screenshots), paths(a.preview)).forEach(function (p) {
+      if (seen[p]) return; seen[p] = 1;
+      var t = VID.test(p) ? 'vid' : IMG.test(p) ? 'img' : PDF.test(p) ? 'pdf' : PAGE.test(p) ? 'page' : mt === 'video' ? 'vid' : mt === 'image' ? 'img' : 'file';
+      L.push({ p: p, u: webUrl(p), t: t });
+    });
+    return L;
+  }
+  function tcOf(s) { s = Math.max(0, Math.floor(Number(s) || 0)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  var KIND = { email: 'Email', site: 'Site page', store: 'Store page', brand: 'Brand sheet', image: 'Images', reel_script: 'Reel script', reel_cut: 'Rough cut', reel_final: 'Final reel', whatsapp: 'WhatsApp', press: 'Press note', release: 'Release', template: 'Saved message', application: 'Job application', design: 'Design pick', outreach: 'Message' };
+  function whatOf(a) {
+    var k = String(a.kind || '').toLowerCase(), ch = String(a.channel || '');
+    if (k === 'post') return (/instagram/i.test(ch) ? 'Instagram ' : /linkedin/i.test(ch) ? 'LinkedIn ' : /facebook/i.test(ch) ? 'Facebook ' : '') + 'post';
+    if (liveReply(a)) return 'Your reply';
+    return KIND[k] || (k ? k.charAt(0).toUpperCase() + k.slice(1).replace(/_/g, ' ') : 'Message');
+  }
+  var BRAND = { '3s-check': '3S Check', 'shomer': 'SH✡MER', 'shomer-command': 'SH✡MER Command', 'curb': 'Curb', '3s': '3Shamrocks' };
+  function ownerOf(a) {
+    var k = String(a.kind || '').toLowerCase();
+    if (k === 'email' || k === 'application' || k === 'outreach' || liveReply(a)) return words(whoOf(a), 3);
+    var pn = projName(a.product).replace(/\s*\([^)]*\)\s*/g, ' ').trim(), b = String(a.brand || '').toLowerCase();
+    return pn || BRAND[b] || clean(String(a.brand || '').replace(/[-_]+/g, ' ')) || words(whoOf(a), 3);
+  }
+  function whenOf(a) {
+    var s = String(a.scheduled_for || ''); if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(s)) return ''; var t = pd(s); if (isNaN(t) || t < Date.now()) return '';
+    try { return new Date(t).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: TZ }).replace(/,(?=\s\d\d:)/, ' at'); } catch (e) { return ''; }
+  }
+  function openIds() { var o = {}; (safe(function () { return J().approvals.pending(); }, []) || []).forEach(function (a) { if (!S.gone[a.id]) o[a.id] = 1; }); return o; }
+  function blockerOf(a, op) {
+    var B = Array.isArray(a.blocked_by) ? a.blocked_by : [];
+    for (var i = 0; i < B.length; i++) {
+      var b = String(B[i]); if (op[b]) return apById(b);
+      var t = safe(function () { return J().tasks.get(b); }, null); if (t && (!t.status || t.status === 'open')) return { id: b, label: t.title, kind: 'task' };
+    }
+    return null;
+  }
+  /* Dave already sent a change note on this item after its last update: from j8_messages (approval_id), or this session */
+  function noteSent(a) {
+    if (S.sent[a.id]) return true; var up = pd(a.updated_at);
+    return (safe(function () { return J().inbox.list(); }, []) || []).some(function (m) { return m.approval_id === a.id && !isNaN(pd(m.at)) && (isNaN(up) || pd(m.at) > up); });
+  }
+  /* the rail: open items in release order (batch, then rank), each with its state */
+  function passList() {
+    var op = openIds(), L = pending().map(function (a, i) { return { a: a, i: i }; });
+    L.sort(function (x, y) {
+      var bx = x.a.batch ? 0 : 1, by = y.a.batch ? 0 : 1; if (bx !== by) return bx - by;
+      if (bx === 0 && x.a.batch !== y.a.batch) return String(x.a.batch).localeCompare(String(y.a.batch));
+      var rx = typeof x.a.rank === 'number' ? x.a.rank : 999, ry = typeof y.a.rank === 'number' ? y.a.rank : 999;
+      return (bx === 0 ? rx - ry : 0) || x.i - y.i;
+    });
+    return L.map(function (o) { var bl = blockerOf(o.a, op); return { a: o.a, wait: bl, sent: noteSent(o.a) }; });
+  }
+  function onPass(L) {
+    var by = function (id) { return L.filter(function (x) { return x.a.id === id; })[0]; };
+    return (S.cur && by(S.cur)) || (S.fa && by(S.fa)) || L.filter(function (x) { return !x.wait && !x.sent; })[0] || L.filter(function (x) { return !x.wait; })[0] || L[0] || null;
+  }
+  function vGoalLine() {
+    var b = booked(); if (b == null) return '';
+    var pg = Math.min(100, b / GOAL * 100);
+    return '<div class="goal1"><b>' + esc(ils(b)) + '</b><span class="bar1" role="progressbar" aria-valuemin="0" aria-valuemax="' + GOAL + '" aria-valuenow="' + Math.round(b) + '" aria-label="Collected toward ' + esc(ils(GOAL)) + '"><i style="width:' + (b ? Math.max(0.8, pg).toFixed(1) : 0) + '%"></i></span><span>of ' + esc(ils(GOAL)) + '</span></div>';
+  }
+  function ticket(x, cur, nextId) {
+    var a = x.a, id = a.id, now = cur && cur.a.id === id, st = now ? 'On the pass' : x.wait ? 'Waits' : x.sent ? 'Change sent' : id === nextId ? 'Next' : (whenOf(a) ? whenOf(a).replace(/ at .*/, '') : '');
+    var sn = cut(clean(a.subject || textOf(a) || ''), 30);
+    return '<li class="tik' + (now ? ' now' : '') + (x.wait ? ' hold' : '') + (x.sent ? ' sent' : '') + '"><button type="button" data-x="pick" data-id="' + esc(id) + '"' + (now ? ' aria-current="true"' : '') + '>'
+      + '<b dir="auto">' + esc(cut(ownerOf(a), 26)) + '</b><span class="wk">' + esc(whatOf(a)) + '</span>' + (sn ? '<span class="sn" dir="auto">' + esc(sn) + '</span>' : '') + (st ? '<span class="st">' + esc(st) + '</span>' : '') + '</button></li>';
+  }
+  function assetHtml(a, chg) {
+    var L = assetsOf(a), id = a.id, out = '', miss = [], wait = 0, links = '', pin = S.pin[id], vis = 0;
+    L.forEach(function (x, i) {
+      var r = x.u ? reach(x.u) : 'no';
+      if (r === 'no') { miss.push(fileName(x.p)); return; }
+      if (r === 'wait') { wait++; return; }
+      if (x.t === 'img') {
+        vis++;
+        out += '<figure class="shot' + (chg ? ' pinnable' : '') + '"' + (chg ? ' data-x="pin" data-id="' + i + '" role="button" tabindex="0" aria-label="Tap to circle the spot to change"' : '') + '><img src="' + esc(x.u) + '" alt="' + esc(fileName(x.p)) + '" loading="lazy" decoding="async">'
+          + (pin && pin.i === i ? '<span class="ring" style="left:' + pin.x.toFixed(1) + '%;top:' + pin.y.toFixed(1) + '%" aria-hidden="true"></span>' : '') + '</figure>';
+      } else if (x.t === 'vid' && sameSite(x.u)) {
+        vis++;
+        var po = webUrl(a.poster || ''), pok = po && reach(po) === 'ok';
+        out += '<div class="vid"><video data-v="' + esc(id) + '" src="' + esc(x.u) + '" controls playsinline preload="metadata"' + (pok ? ' poster="' + esc(po) + '"' : '') + '></video></div>';
+      } else {
+        links += '<a class="lnk ext" href="' + esc(x.u) + '" target="_blank" rel="noopener noreferrer">' + esc(x.t === 'pdf' ? 'Open the PDF' : x.t === 'page' ? 'Open the preview page' : x.t === 'vid' ? 'Open the video' : 'Open ' + cut(fileName(x.p), 30)) + '</a>';
+      }
+    });
+    if (wait) out += '<p class="miss chk">Checking ' + plural(wait, 'file', 'files') + '…</p>';
+    if (miss.length) out += '<div class="miss"><b>Asset not uploaded yet.</b> ' + esc(miss.length === 1 ? miss[0] + ' is not on the web yet, so it cannot show here.' : miss.length + ' files are not on the web yet (' + miss.slice(0, 3).join(', ') + (miss.length > 3 ? ', …' : '') + '), so they cannot show here.') + '</div>';
+    return { html: out + (links ? '<p class="links">' + links + '</p>' : ''), vis: vis, any: L.length };
+  }
+  function vPlate(x) {
+    var a = x.a, id = a.id, di = esc(id), chg = !!S.chg[id], tx = textOf(a), u = link(a.link), hard = lintOf(a).hard, why = clean(a.why || a.channel || ''), when = whenOf(a);
+    var as = assetHtml(a, chg), hasVid = /<video/.test(as.html), pin = S.pin[id], tc = S.tc[id];
+    var h = '<article class="plate" id="pl-' + di + '" aria-labelledby="plh"><h3 class="plh" id="plh" dir="auto">' + esc(cut(ownerOf(a), 40)) + ', ' + esc(whatOf(a).toLowerCase()) + '</h3>'
+      + (why || when ? '<p class="why" dir="auto">' + esc(cut(why, 110)) + (why && when ? '. ' : '') + (when ? 'Goes out ' + esc(when) + '.' : '') + '</p>' : '')
+      + (a.asset_version != null && a.asset_version !== '' ? '<p class="ver"><b>' + esc(/^\d+$/.test(String(a.asset_version)) ? 'Version ' + a.asset_version + '.' : clean(a.asset_version) + '.') + '</b> ' + esc(clean(a.changed_line || '')) + '</p>' : '')
+      + (x.wait ? '<p class="gate">Waits on <b dir="auto">' + esc(cut(clean(x.wait.label || x.wait.subject || x.wait.id), 60)) + '</b>. Approve that first.</p>' : '')
+      + (x.sent && !chg ? '<p class="gate">You sent a change on this one. The crew is on it.</p>' : '')
+      + (hard ? '<p class="warn">The checker flagged this one. Read it before you approve.</p>' : '')
+      + as.html
+      + (a.subject ? '<p class="sub" dir="auto">' + esc(clean(a.subject)) + '</p>' : '')
+      + (tx ? '<div class="txt" dir="auto">' + esc(tx).replace(/\n/g, '<br>') + '</div>' : '')
+      + (!as.any && !tx ? '<p class="calm">Nothing attached to look at yet.</p>' : '')
+      + (u ? '<a class="lnk" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">Open the link</a>' : '');
+    if (chg) {
+      var lab = hasVid ? (tc != null ? 'Change at ' + tcOf(tc) : 'Pause the video where it should change') : as.vis && !hasVid ? (pin ? 'Change at the red circle' : 'Tap the picture to circle the spot') : 'What should change?';
+      h += '<div class="note"><label for="pcn" id="pcl">' + esc(lab) + '</label><textarea id="pcn" class="ed" data-cm="pc:' + di + '" data-ed="' + di + '" dir="auto" rows="3" placeholder="Write the change for the crew">' + esc(S.dr['pc:' + id] || '') + '</textarea>'
+        + (pin ? '<button type="button" class="lnk" data-x="unpin" data-id="' + di + '">Remove the circle</button>' : '') + '</div>';
+    } else h += '<button type="button" class="lnk quiet" data-x="openap" data-id="' + di + '">Stop it or edit the text</button>';
+    return h + '</article>';
+  }
+  function vPass() {
+    var L = passList(), cur = onPass(L), T = myTasks();
+    var lab = cur && cur.a.batch_label ? clean(cur.a.batch_label) + ', ' + L.filter(function (x) { return x.a.batch === cur.a.batch; }).length + ' left' : L.length ? plural(L.length, 'waiting', 'waiting') : '';
+    var nextId = ''; if (cur) { var ci = L.indexOf(cur); for (var i = ci + 1; i < L.length; i++) if (!L[i].wait) { nextId = L[i].a.id; break; } }
+    var done = S.okd.map(function (id) { var a = apById(id); return a ? '<li class="tik done"><span><b dir="auto">' + esc(cut(ownerOf(a), 26)) + '</b><span class="wk">' + esc(whatOf(a)) + '</span><span class="st">Approved ✓</span></span></li>' : ''; }).join('');
+    var h = '<section class="blk fy" aria-labelledby="h-fy"><h2 id="h-fy">For you' + (lab ? ' <span class="n">' + esc(lab) + '</span>' : '') + '</h2>';
+    if (!L.length) h += '<p class="calm">Nothing on the pass. The crew brings the next one here.</p>';
+    else h += '<div class="rail1" id="rail1"><ul class="tix">' + done + L.map(function (x) { return ticket(x, cur, nextId); }).join('') + '</ul></div><div class="lamp" aria-hidden="true"></div>' + vPlate(cur);
+    if (T.length) h += '<button type="button" class="yst" data-x="rest" data-id="h-steps"><span><b>Your steps</b> <span dir="auto">' + esc(cut(clean(T[0].title), 46)) + '</span>' + (T.length > 1 ? ', and ' + (T.length - 1) + ' more' : '') + '</span>' + chev() + '</button>';
+    return h + '</section>';
+  }
+  function vDock() {
+    var cur = onPass(passList()); if (!cur) return '';
+    var a = cur.a, di = esc(a.id), hk = 'hb-' + a.id, hard = lintOf(a).hard;
+    if (S.chg[a.id]) return '<nav class="dock" aria-label="Your change"><button type="button" class="b ghost" data-x="pcancel" data-id="' + di + '">Cancel</button><button type="button" class="b go" data-x="psend" data-id="' + di + '">Send change</button></nav>';
+    if (a.kind === 'design') return '<nav class="dock" aria-label="Your call"><button type="button" class="b go" data-x="tools">Choose in All tools</button></nav>';
+    return '<nav class="dock" aria-label="Your call"><button type="button" class="b ghost" data-x="pchg" data-id="' + di + '" id="pchgB">Change</button>'
+      + (cur.wait ? '<button type="button" class="b go" disabled>Waits</button>' : '<button type="button" class="b go" data-x="ok" data-id="' + di + '">' + (hard && armed(hk) ? 'Tap again to approve' : 'Approve') + '</button>') + '</nav>';
+  }
+  function runLine(r) { var t = cut(clean(r.dave_line || String(r.summary || '').replace(/^\s*\[[^\]]{1,40}\]\s*/, '')), 78); return t.charAt(0).toUpperCase() + t.slice(1); }
+  function hhmm(t) {
+    try { return dayKey(t) === dayKey(Date.now()) ? new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: TZ }) : new Date(t).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', timeZone: TZ }); } catch (e) { return ''; }
+  }
+  function vMoving() {
+    var R = (safe(function () { return J().runs.list(); }, []) || []).filter(function (r) { return r.moved === true && String(r.status || '') !== 'failed'; })
+      .map(function (r) { return { r: r, t: runT(r) }; }).filter(function (o) { return !isNaN(o.t); }).sort(function (x, y) { return y.t - x.t; }).slice(0, 3);
+    return '<section class="blk mv" aria-labelledby="h-mv"><h2 id="h-mv">Moving now</h2>'
+      + (R.length ? '<div class="strip">' + R.map(function (o) { return '<p><time>' + esc(hhmm(o.t)) + '</time><span dir="auto">' + esc(runLine(o.r)) + '</span></p>'; }).join('') + '</div>' : '<p class="calm">Nothing moved yet.</p>')
+      + '<button type="button" class="lnk" data-x="rest" data-id="h-crew">Everything the crew did</button></section>';
+  }
+  var PCALL = { active: 'Firing', waiting: 'On hold', parked: 'Frozen', killed: "86'd", done: 'Plated' }, PORD = { active: 0, waiting: 1, parked: 2, killed: 3, done: 4 };
+  function vProjects() {
+    var A = projAll(), you = function (p) { return grpOf(p) === 'active' && !nothing(p.you); };
+    A.sort(function (x, y) { return (you(y) - you(x)) || (PORD[grpOf(x)] - PORD[grpOf(y)]) || byOrder(x, y); });
+    var vis = A.filter(function (p) { return !p.hidden; }), all = !!S.more.pl2, L = all ? A : vis.slice(0, 6);
+    return '<section class="blk pj2" aria-labelledby="h-pj2"><h2 id="h-pj2">Projects</h2><ul class="plines">' + L.map(function (p) {
+      var k = 'pl2:' + p.id, op = !!S.open[k], y = you(p), yl = link(p.you_link);
+      return '<li class="pline' + (y ? ' you' : '') + ' ' + grpOf(p) + '"><button type="button" class="prow" data-x="exp" data-id="' + esc(k) + '" aria-expanded="' + op + '"><span class="nm" dir="auto">' + esc(clean(p.name).replace(/\s*\([^)]*\)\s*/g, ' ').trim() || clean(p.name)) + '</span><span class="call">' + esc(y ? 'Your step' : PCALL[grpOf(p)]) + '</span>' + chev() + '</button>'
+        + (op ? '<div class="more" dir="auto">' + (!nothing(p.now) ? '<p><b>Now:</b> ' + esc(clean(p.now)) + '</p>' : '') + (!nothing(p.next) ? '<p><b>Next:</b> ' + esc(clean(p.next)) + '</p>' : '')
+          + (y ? '<p><b>Your step:</b> ' + esc(clean(p.you)) + '</p>' : '') + (p.milestone ? '<p><b>Milestone:</b> ' + esc(clean(p.milestone)) + (p.milestone_at ? ', ' + esc(dShort(p.milestone_at)) : '') + '</p>' : '')
+          + (yl ? '<p><a class="b ghost" href="' + esc(yl) + '" target="_blank" rel="noopener noreferrer">' + esc(cut(clean(p.you_link_text) || 'Open the link', 28)) + '</a></p>' : '') + stageMark(p) + cbox('p:' + p.id, 'Comment on ' + clean(p.name)) + '</div>' : '') + '</li>';
+    }).join('') + '</ul>' + (A.length > vis.slice(0, 6).length ? '<button type="button" class="lnk" data-x="more" data-id="pl2">' + (all ? 'Show fewer' : 'All ' + A.length + ' projects') + '</button>' : '') + '</section>';
+  }
+  function vRest() {
+    return '<section class="blk restb"><button type="button" class="rbar" data-x="restt" aria-expanded="' + S.rest + '"><span>Rest of Today</span><span class="rs">Goal plan, your steps, every approval, messages, crew</span>' + chev() + '</button></section>'
+      + (S.rest ? '<div class="rest">' + '<div class="cols"><div class="c1">' + vGoal() + '</div><div class="c2">' + vSteps() + '</div></div>' + vRail() + '<div class="cols"><div class="c1">' + vMsgs() + '</div><div class="c2">' + vCrew() + '</div></div></div>' : '');
+  }
+
   function vTop() {
     return '<header class="top"><div class="in"><img class="logo" src="brand/j8nix-wordmark-2026-11-17.svg" alt="J8NIX" width="63" height="22"><span class="date">' + esc(dateLine()) + '</span>'
       + '<button type="button" class="tools" data-x="tools">All tools</button></div></header>';
@@ -348,7 +549,7 @@
       var st = J() ? safe(function () { return J().status(); }, {}) : {};
       return st.error === 'offline' ? '<p class="calm">Could not load. <button type="button" class="lnk" data-x="retry">Try again</button></p>' : '<p class="calm">Loading…</p>';
     }
-    return '<div class="cols"><div class="c1">' + vGoal() + '</div><div class="c2">' + vSteps() + '</div></div>' + vRail() + '<div class="cols"><div class="c1">' + vMsgs() + '</div><div class="c2">' + vCrew() + '</div></div>';
+    return '<div class="pass2">' + vGoalLine() + vPass() + vMoving() + vProjects() + '</div>' + vRest();
   }
 
   /* ---------- render (only when the HTML changes; never while typing or while a pointer is down) ---------- */
@@ -362,9 +563,20 @@
     if (!force && (busyTyping() || ptrDown)) { pend = true; return; }
     pend = false; pull();
     var y = window.scrollY;
-    var html = vTop() + '<main class="pg" id="j5main" tabindex="-1"><div class="in">' + vBody() + vFoot() + '</div></main>';
-    if (html !== lastHtml) { lastHtml = html; C.innerHTML = html; }
+    var dk = loaded() ? vDock() : '';
+    var html = vTop() + '<main class="pg' + (dk ? ' hasdock' : '') + '" id="j5main" tabindex="-1"><div class="in">' + vBody() + vFoot() + '</div></main>' + dk;
+    if (html !== lastHtml) { lastHtml = html; C.innerHTML = html; W.classList.toggle('dk', !!dk); afterRender(); }
     window.scrollTo(0, y);
+  }
+  /* after a new paint: keep the plate's ticket in view on the rail; a re-made video goes back to Dave's paused second */
+  function afterRender() {
+    var r = sr.getElementById('rail1'), n = r && r.querySelector('.tik.now'), b = n && n.querySelector('[data-id]'), cid = b ? b.getAttribute('data-id') : '';
+    if (r && n && S.railAt !== cid) { S.railAt = cid; r.scrollLeft = Math.max(0, n.offsetLeft - 16); }
+    sr.querySelectorAll('video[data-v]').forEach(function (v) {
+      var t = S.tc[v.getAttribute('data-v')]; if (t == null) return;
+      var go = function () { try { v.currentTime = t; } catch (e) {} };
+      if (v.readyState >= 1) go(); else v.addEventListener('loadedmetadata', go, { once: true });
+    });
   }
   function soon() { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; render(false); }); }
   function say(msg, undo) {
@@ -376,7 +588,7 @@
   function fail(e) { render(true); say('Could not save. Nothing changed.' + (e && (e.message || e.code) ? ' (' + cut(e.message || e.code, 60) + ')' : '')); }
   function faClear(id) { if (S.fa && String(S.fa) === String(id)) { S.fa = ''; try { sessionStorage.removeItem('j8:fa'); } catch (e) {} } }
   function toWait(id) {
-    render(true);
+    S.rest = true; render(true);
     var el = sr.getElementById(id ? 'ap-' + id : 'wait'); if (el) try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { el.scrollIntoView(); }
   }
 
@@ -397,9 +609,28 @@
   }
 
   /* ---------- actions ---------- */
-  function act(x, el) {
+  function act(x, el, ev) {
     var id = el.getAttribute('data-id') || '', j = J();
     if (x === 'tools') { tools(); return; }
+    /* 20.0.0 the pass (screen only; the writes are ok / psend below) */
+    if (x === 'pick') { S.cur = id; render(true); return; }
+    if (x === 'restt') { S.rest = !S.rest; render(true); return; }
+    if (x === 'rest') { S.rest = true; render(true); var tg = sr.getElementById(id); if (tg) try { tg.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { tg.scrollIntoView(); } return; }
+    if (x === 'pchg') {
+      var pv0 = sr.querySelector('video[data-v="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
+      if (pv0) { try { pv0.pause(); } catch (e) {} S.tc[id] = pv0.currentTime || 0; }
+      S.chg[id] = 1; S.cur = id; render(true); var pt = sr.getElementById('pcn');
+      if (pt && pv0) { try { pt.scrollIntoView({ block: 'center' }); } catch (e) {} } else if (pt && !sr.querySelector('.plate .shot')) pt.focus(); return;
+    }
+    if (x === 'pcancel') { delete S.chg[id]; delete S.pin[id]; render(true); return; }
+    if (x === 'unpin') { delete S.pin[id]; render(true); return; }
+    if (x === 'pin') {
+      var pl = el.closest('.plate'), pid = pl ? pl.id.slice(3) : '', im = el.querySelector('img'), rc = (im || el).getBoundingClientRect();
+      if (!pid || !S.chg[pid] || !rc.width || !ev) return;
+      var px = Math.max(0, Math.min(100, (ev.clientX - rc.left) / rc.width * 100)), py = Math.max(0, Math.min(100, (ev.clientY - rc.top) / rc.height * 100));
+      var fn = im ? String(im.getAttribute('alt') || '') : '';
+      S.pin[pid] = { i: Number(id), x: px, y: py, f: fn }; render(true); return;
+    }
     if (x === 'exp') { S.open[id] = !S.open[id]; render(true); return; }
     if (x === 'more') { S.more[id] = !S.more[id]; render(true); return; }
     if (x === 'towait') { toWait(''); return; }
@@ -409,10 +640,23 @@
     if (x === 'undo') { if (undoFn) { var fn = undoFn; undoFn = null; var te = sr.getElementById('j5t'); if (te) te.classList.remove('on'); fn(); } return; }
     if (x === 'retry') { if (!j) { location.reload(); return; } var st0 = safe(function () { return j.status(); }, {}) || {}; (st0.org ? j.reload() : j.connect()).then(function () { render(true); }, function () { render(true); }); return; }
     if (!j || !on()) { say('Not connected. Try again in a moment.'); return; }
-    var back = function (ids, how) { return function () { (how === 'task' ? Promise.all(ids.map(function (i) { return j.tasks.undo(i); })) : Promise.all(ids.map(function (i) { return j.approvals.undo(i); }))).then(function () { ids.forEach(function (i) { delete S.gone[i]; }); render(true); say('Back on your list.'); }, fail); }; };
+    var back = function (ids, how) { return function () { (how === 'task' ? Promise.all(ids.map(function (i) { return j.tasks.undo(i); })) : Promise.all(ids.map(function (i) { return j.approvals.undo(i); }))).then(function () { ids.forEach(function (i) { delete S.gone[i]; }); S.okd = S.okd.filter(function (k) { return ids.indexOf(k) < 0; }); render(true); say('Back on your list.'); }, fail); }; };
+    if (x === 'psend') {
+      /* Change = the same write as Comment: one j8_messages row tagged to this approval (status untouched). The paused second or the red circle rides in the text. */
+      var pta = sr.getElementById('pcn'), pv = String(pta ? pta.value : S.dr['pc:' + id] || '').trim();
+      if (!pv) { say('Write the change first.'); if (pta) pta.focus(); return; }
+      var pa = apById(id) || {}, pn = S.pin[id], pre = '';
+      if (sr.querySelector('.plate video[data-v]') && S.tc[id] != null) pre = 'Change at ' + tcOf(S.tc[id]) + ': ';
+      else if (pn) pre = 'Red circle on ' + (pn.f || 'the picture') + ' at ' + Math.round(pn.x) + '% across, ' + Math.round(pn.y) + '% down: ';
+      el.disabled = true;
+      j.inbox.send(pa.product || 'p-general', pre + pv, null, id).then(function () {
+        delete S.chg[id]; delete S.dr['pc:' + id]; delete S.pin[id]; S.sent[id] = Date.now(); if (S.cur === id) S.cur = ''; faClear(id);
+        render(true); window.scrollTo(0, 0); say('Change sent to the crew. The next one is on the pass.');
+      }, fail); return;
+    }
     if (x === 'ok') {
       var a1 = apById(id); if (!a1) return; if (lintOf(a1).hard) { var hk = 'hb-' + id; if (!armed(hk)) { arm(hk); return; } delete S.arm[hk]; }
-      el.disabled = true; j.approvals.approve(id).then(function () { S.gone[id] = 1; delete S.open[id]; faClear(id); render(true); say('OK. It goes out with the next send.', back([id])); }, fail); return;
+      el.disabled = true; j.approvals.approve(id).then(function () { S.gone[id] = 1; delete S.open[id]; delete S.chg[id]; if (S.cur === id) S.cur = ''; if (S.okd.indexOf(id) < 0) S.okd.push(id); faClear(id); render(true); say('Approved. It goes out with the next send.', back([id])); }, fail); return;
     }
     if (x === 'no') {
       el.disabled = true; j.approvals.kill(id).then(function () { S.gone[id] = 1; delete S.open[id]; faClear(id); render(true); say('Stopped. It will not be sent.', back([id])); }, fail); return;
@@ -442,7 +686,7 @@
     var x = new URL(u, location.href), ap = x.searchParams.get('approve');
     if (ap && /^[A-Za-z0-9._-]{1,120}$/.test(ap)) { S.fa = ap; S.open[ap] = true; try { sessionStorage.setItem('j8:fa', ap); } catch (e) {} }
     if (S.mode !== 'today') backToday();
-    toWait(ap && apById(ap) ? ap : '');
+    if (ap && apById(ap)) { S.cur = ap; render(true); window.scrollTo(0, 0); } else toWait('');
   }
 
   function boot() {
@@ -472,7 +716,12 @@
     /* comment drafts survive a re-render (realtime updates, show all, another ticket opening) */
     sr.addEventListener('input', function (e) { var t = e.target; if (t && t.getAttribute && t.getAttribute('data-cm') != null) S.dr[t.getAttribute('data-cm')] = t.value; }, true);
     sr.addEventListener('focusout', function () { setTimeout(function () { if (pend && !busyTyping()) render(false); }, 0); }, true);
-    sr.addEventListener('click', function (e) { var el = e.target.closest && e.target.closest('[data-x]'); if (!el) return; e.preventDefault(); act(el.getAttribute('data-x'), el); });
+    sr.addEventListener('click', function (e) { var el = e.target.closest && e.target.closest('[data-x]'); if (!el) return; e.preventDefault(); act(el.getAttribute('data-x'), el, e); });
+    /* a paused video pins the change to that second (Frame.io style): the Change button and the note label show it */
+    var vstop = function (e) { var v = e.target; if (!v || v.tagName !== 'VIDEO' || !v.paused) return; var id = v.getAttribute('data-v'); if (!id) return; S.tc[id] = v.currentTime || 0;
+      var l = sr.getElementById('pcl'), b = sr.getElementById('pchgB'); if (l && S.chg[id]) l.textContent = 'Change at ' + tcOf(v.currentTime); if (b && !S.chg[id]) b.textContent = 'Change at ' + tcOf(v.currentTime); };
+    sr.addEventListener('pause', vstop, true); sr.addEventListener('seeked', vstop, true);
+    sr.addEventListener('play', function (e) { var b = sr.getElementById('pchgB'); if (b && e.target && e.target.tagName === 'VIDEO') b.textContent = 'Change'; }, true);
     /* while Today is in front it owns the keyboard, so the 17.x app underneath never acts on a key */
     window.addEventListener('keydown', function (e) { if (S.mode !== 'today' || !document.body.classList.contains('j5')) return; e.stopImmediatePropagation(); }, true);
     var j = J();
@@ -483,7 +732,6 @@
       new MutationObserver(function () { var b = document.body; if (S.mode === 'today' && b.classList.contains('j5') && (b.classList.contains('j2') || b.classList.contains('jx'))) sync(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
     }
     sync(); render(true);
-    if (S.fa) setTimeout(function () { if (apById(S.fa)) toWait(S.fa); }, 800);
     setInterval(function () { if (!document.hidden && S.mode === 'today' && document.body.classList.contains('j5') && !sr.querySelector('.toast.on')) render(false); }, 60000);
   }
   window.j5 = { version: VER, ui: 5, state: S, render: function () { render(true); }, today: backToday, tools: tools };

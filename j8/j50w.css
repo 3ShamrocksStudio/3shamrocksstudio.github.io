@@ -1,4 +1,4 @@
-/* J8NIX Today 19.1.0 (8 Dec 2026). Shadow-root styles for j50.js.
+/* J8NIX Today 20.0.0 (12 Dec 2026): The Pass, appended at the end. 19.1.0 (8 Dec 2026). Shadow-root styles for j50.js.
    © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
    Source object: a restaurant kitchen pass. A calm stainless surface, warm paper order tickets with a perforated tear edge clipped to a
    steel rail, the kitchen's calls (Firing, On hold, Frozen, 86'd, Plated) printed on the ticket. One action colour, 3SDS green #8be36a with
@@ -164,3 +164,103 @@ button.bar2{cursor:pointer}
   h2{font-size:30px}
   .have strong{font-size:48px}
 }
+
+/* ===== 20.0.0 The Pass (direction A, approved 12 Dec 2026). Same tokens, same kitchen.
+   The rail: order tickets hang from a steel bar in the order they must leave. The plate: the one ticket under the heat lamp, with the
+   real asset on it. The dock: Change and Approve under the thumb. Moving now: the kitchen printer's thermal strip. Projects: one hung line each. */
+.pass2{max-width:760px;margin:0 auto}
+.pass2>.blk:first-child,.goal1+.blk{margin-top:22px}
+.goal1{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink-2)}
+.goal1 b{color:var(--ink);font-size:16px}
+.bar1{flex:1;height:8px;background:#D6DAD9;border-radius:3px;overflow:hidden}
+.bar1 i{display:block;height:100%;background:var(--act);border-inline-end:2px solid var(--ink)}
+/* rail of tickets */
+.rail1{position:relative;margin:0 -16px;padding:0 16px 14px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.rail1::-webkit-scrollbar{display:none}
+.tix{position:relative;list-style:none;margin:0;padding:0;display:flex;gap:8px;width:max-content;min-width:100%}
+.tix::before{content:"";position:absolute;left:-16px;right:-16px;top:10px;height:8px;background:linear-gradient(#DADFDE,#9FA9AB);border-top:1px solid #fff;border-bottom:1px solid var(--rail-2)}
+.tik{flex:none;position:relative;margin-top:6px;width:116px}
+.tik>button,.tik>span{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;width:100%;min-height:104px;padding:16px 10px 9px;background:var(--paper);border:1px solid var(--edge);border-radius:0 0 3px 3px;font-size:13px;line-height:1.25;color:var(--ink-2);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tik>span{cursor:default}
+.tik>button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.tik::before{content:"";position:absolute;left:50%;top:-2px;z-index:1;width:22px;height:12px;margin-left:-11px;background:#8E989A;border-radius:2px 2px 4px 4px}
+.tik b{display:block;font:800 13px/1.15 var(--fd);text-transform:uppercase;color:var(--ink);overflow-wrap:anywhere}
+.tik .wk{color:var(--ink-2)}
+.tik .sn{color:var(--ink-3);font-size:12px;line-height:1.3;max-height:2.6em;overflow:hidden}
+.tik .st{margin-top:auto;padding-top:4px;font-weight:700;color:var(--ink-3)}
+.tik.now>button{border:2px solid var(--ink);border-top:6px solid var(--act);transform:translateY(8px);color:var(--ink)}
+.tik.now .st{color:var(--ink)}
+.tik.done>span{background:#F2EEE2}
+.tik.done b,.tik.done .wk{color:var(--ink-3)}
+.tik.done .st{color:var(--ink)}
+.tik.hold>button{background:#F4F1E8;border-style:dashed}
+.tik.sent .st{color:var(--ink)}
+.lamp{height:22px;margin:6px 30px 0;background:radial-gradient(ellipse at 50% 0,rgba(255,196,92,.55),rgba(255,196,92,0) 70%)}
+/* the plate */
+.plate{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:3px;padding:16px 14px 10px}
+.plate::before{content:"";position:absolute;left:8px;right:8px;top:4px;height:4px;background:radial-gradient(circle,var(--steel) 1.6px,transparent 2px) 0 0/9px 4px repeat-x}
+.plh{margin:2px 0 4px;font:900 20px/1.15 var(--fd);text-transform:uppercase;letter-spacing:-.005em;display:block}
+.plate .why{margin:0 0 10px;color:var(--ink-2);font-size:16px;line-height:1.4}
+.plate .ver{margin:0 0 10px;font-size:15px;color:var(--ink-2)}
+.plate .ver b{color:var(--ink)}
+.gate{margin:0 0 10px;padding:8px 10px;border-inline-start:4px solid var(--ink);background:#F4F1E8;font-size:15px;color:var(--ink)}
+.plate .sub{margin:10px 0 4px;font-weight:700;color:var(--ink)}
+.plate .txt{max-height:300px}
+.shot{position:relative;margin:0 0 10px;border:1px solid var(--edge);border-radius:3px;background:#fff;overflow:hidden;line-height:0}
+.shot img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#F3F1EA}
+.shot.pinnable{cursor:crosshair;outline:2px dashed var(--red);outline-offset:-2px}
+.ring{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border:4px solid var(--red);border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.85),inset 0 0 0 2px rgba(255,255,255,.85);pointer-events:none}
+.vid{margin:0 0 10px;background:#0E1622;border-radius:3px;overflow:hidden;line-height:0}
+.vid video{display:block;width:100%;max-height:58vh;background:#0E1622}
+.miss{margin:0 0 10px;padding:12px 14px;border:2px dashed var(--rail-2);border-radius:3px;background:#F4F1E8;color:var(--ink-2);font-size:15px;line-height:1.45}
+.miss b{color:var(--ink)}
+.miss.chk{border-style:dotted}
+.links{margin:0 0 6px;display:flex;flex-wrap:wrap;gap:0 18px}
+.lnk.quiet{color:var(--ink-3);font-weight:400;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.note{margin:10px 0 4px;padding:10px 12px;border:2px solid var(--ink);border-radius:3px;background:var(--paper)}
+.note label{display:block;font-weight:700;font-size:16px}
+.note .ed{min-height:96px;margin:8px 0 2px}
+.yst{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:12px 14px;min-height:52px;background:var(--paper);border:1px solid var(--edge);border-inline-start:5px solid var(--ink);border-radius:3px;font-size:16px;color:var(--ink-2);cursor:pointer}
+.yst>span:first-child{flex:1;min-width:0}
+.yst b{color:var(--ink)}
+.yst .chev{transform:rotate(-45deg);margin-top:0}
+.yst:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+/* the dock */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--paper);border-top:4px solid var(--rail);padding:10px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center}
+.dock .b{flex:1;max-width:340px;min-height:54px;font-size:17px}
+.dock .b.go{flex:1.4;max-width:420px}
+.pg.hasdock .in{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.w.dk .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+/* moving now: the thermal strip */
+.strip{position:relative;background:#fff;border:1px solid #D9D9D2;border-radius:3px 3px 0 0;padding:8px 14px 18px;font-size:15px;
+  -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 8px) no-repeat,conic-gradient(from 135deg at top,#000 90deg,transparent 0) bottom/14px 8px repeat-x;
+  mask:linear-gradient(#000,#000) top/100% calc(100% - 8px) no-repeat,conic-gradient(from 135deg at top,#000 90deg,transparent 0) bottom/14px 8px repeat-x}
+.strip p{margin:0;padding:6px 0;display:grid;grid-template-columns:52px 1fr;gap:8px;border-bottom:1px dotted #CFCFC7;line-height:1.4}
+.strip p:last-child{border:0}
+.strip time{color:var(--ink-3);font-size:14px;padding-top:1px}
+/* projects: one hung line each */
+.plines{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid var(--edge);border-top:4px solid var(--rail-2);border-radius:3px}
+.pline{border-top:1px dashed var(--edge)}
+.pline:first-child{border-top:0}
+.prow{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.prow:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.prow .nm{flex:1;min-width:0;font-weight:700;font-size:16px;line-height:1.3}
+.prow .call{padding-top:0}
+.prow .chev{margin-top:-3px}
+.prow[aria-expanded="true"] .chev{margin-top:4px}
+.pline.you{border-inline-start:5px solid var(--ink)}
+.pline.you .prow{padding-inline-start:9px}
+.pline.you .call,.pline.active .call{color:var(--ink)}
+.pline.parked .nm,.pline.done .nm{color:var(--ink-2)}
+.pline.killed .nm{color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1px}
+.pline .more{padding:0 14px 12px}
+.pline .stg{margin:0 0 4px}
+/* rest of today */
+.restb{max-width:760px;margin-inline:auto}
+.rbar{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;width:100%;min-height:56px;padding:10px 14px;background:var(--rail);border-top:3px solid var(--rail-2);border-radius:3px;cursor:pointer}
+.rbar>span:first-child{font:900 18px/1.1 var(--fd);text-transform:uppercase;color:var(--ink)}
+.rbar .rs{grid-column:1;font-size:14px;color:var(--ink-2)}
+.rbar .chev{grid-column:2;grid-row:1/span 2;border-color:var(--ink)}
+.rbar:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.rest{margin-top:8px}
+@media (min-width:1100px){.dock .b{min-height:52px}.plh{font-size:22px}}
