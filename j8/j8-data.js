@@ -19,6 +19,7 @@
    16.5 adds:      lanePauses() (j8_lane_pauses, read-only: lanes the server paused) + laneDecide(lane, 'keep'|'resume'|'pause') (rpc j8_lane_decide)
    16.12 adds:     autopilotReady() (rpc j8_autopilot_ready, read-only: per template sends, complaints, % sent as written, ready)
    16.11 adds:     receipts(days) (j8_receipts, read-only, immutable: one receipt per send, application, post, change and run)
+   17.6.1 adds:    files.sign('j8-review', path) (read-only: a short-lived signed URL for a private review asset; storage RLS checks membership)
    14.1 adds:      approvals.setAutopilot(id, 'ask'|'hold'|'off') (j8_template_autopilot: templates only, extra.autopilot only)
    Writes are optimistic and return Promises; on failure they reject with {code}.
    Needs vendor/supabase.js loaded first. Shapes: ops/brain/ARMS-CONTRACT.md.
@@ -586,6 +587,15 @@ var J8 = (function () {
         var p = {}; ['item_ids', 'kind', 'title', 'fp', 'status', 'come_back_at', 'choice'].forEach(function (k) { if (k in patch) p[k] = patch[k]; });
         if (data.later[id]) return update('later', id, p);
         return insert('later', id, Object.assign({ status: 'later', item_ids: [] }, p)); /* "by" = auth.uid() by default; the policy checks it */
+      }
+    },
+
+    /* 17.6.1: private review assets (bucket j8-review, path starts with the org id). Read-only; storage RLS lets only org members sign. */
+    files: {
+      sign: async function (bucket, path, ttl) {
+        if (!/^[a-z0-9-]{1,40}$/.test(String(bucket || '')) || !path) return rej('bad_path');
+        var r = await sb.storage.from(bucket).createSignedUrl(String(path), ttl || 3600);
+        if (r.error || !r.data || !r.data.signedUrl) return rej('no_sign'); return r.data.signedUrl;
       }
     },
 

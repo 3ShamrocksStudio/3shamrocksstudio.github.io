@@ -1,5 +1,5 @@
 /* =====================================================================
-   J8NIX Today · 20.0.1 (12 Dec 2026; 20.0.1: the rail keeps the plate's ticket in view after a repaint). The default home screen: "The Pass" (direction A, approved by Dave Markovich 12 Dec 2026, 22:12).
+   J8NIX Today · 20.0.2 (12 Dec 2026; 20.0.2: private review assets, sb://j8-review/<path>, show through a short-lived signed URL (J8.files.sign); 20.0.1: the rail keeps the plate's ticket in view after a repaint). The default home screen: "The Pass" (direction A, approved by Dave Markovich 12 Dec 2026, 22:12).
    © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
    Source object: the kitchen pass, where the head chef checks every plate before it goes out. Order tickets hang on the steel rail in the
    order they must leave (j8_approvals: batch, rank, blocked_by); the one under the heat lamp is the plate on the pass, with the real asset
@@ -33,7 +33,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '20.0.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], MAX = 5;
+  var VER = '20.0.2', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], MAX = 5;
   var J = function () { return window.J8 || null; };
   var X = function () { return window.j8x || null; };
   var K = function () { return window.j3 || null; };
@@ -355,7 +355,17 @@
   }
   /* ---------- 20.0.0 The Pass: For you rail + the plate under the heat lamp, Moving now, Projects ---------- */
   var IMG = /\.(png|jpe?g|webp|gif|avif|svg)(\?|#|$)/i, VID = /\.(mp4|webm|mov|m4v)(\?|#|$)/i, PDF = /\.pdf(\?|#|$)/i, PAGE = /\.html?(\?|#|$)/i;
-  var REACH = {};
+  var REACH = {}, SIGN = {};
+  /* 20.0.2: a private asset (sb://bucket/path) gets a signed URL from J8.files.sign, cached 50 minutes (it lives 60) */
+  var SBP = /^sb:\/\/([a-z0-9-]{1,40})\/([^\s"'<>`\\]+)$/;
+  function signed(p) {
+    var m = SBP.exec(p), c = SIGN[p]; if (!m) return { s: 'no' };
+    if (c && (c.s === 'wait' || (c.s === 'no' && Date.now() - c.at < 6e4) || (c.s === 'ok' && Date.now() - c.at < 3e6))) return c;
+    var f = safe(function () { return J().files.sign; }, null); if (!f) return { s: 'no' };
+    SIGN[p] = { s: 'wait', u: c && c.u, at: Date.now() };
+    f(m[1], m[2], 3600).then(function (u) { SIGN[p] = /^https:\/\//.test(u) ? { s: 'ok', u: u, at: Date.now() } : { s: 'no', at: Date.now() }; soon(); }, function () { SIGN[p] = { s: 'no', at: Date.now() }; soon(); });
+    return c && c.u ? { s: 'ok', u: c.u } : SIGN[p];
+  }
   function paths(v) {
     if (v == null || v === '') return [];
     if (Array.isArray(v)) return v.reduce(function (o, x) { return o.concat(paths(x)); }, []);
@@ -385,6 +395,7 @@
     paths(a.attach).concat(paths(a.media), paths(a.screenshots), paths(a.preview)).forEach(function (p) {
       if (seen[p]) return; seen[p] = 1;
       var t = VID.test(p) ? 'vid' : IMG.test(p) ? 'img' : PDF.test(p) ? 'pdf' : PAGE.test(p) ? 'page' : mt === 'video' ? 'vid' : mt === 'image' ? 'img' : 'file';
+      if (SBP.test(p)) { var g = signed(p); L.push({ p: p, u: g.s === 'ok' ? g.u : '', t: t, sb: g.s }); return; }
       L.push({ p: p, u: webUrl(p), t: t });
     });
     return L;
@@ -451,7 +462,7 @@
   function assetHtml(a, chg) {
     var L = assetsOf(a), id = a.id, out = '', miss = [], wait = 0, links = '', pin = S.pin[id], vis = 0;
     L.forEach(function (x, i) {
-      var r = x.u ? reach(x.u) : 'no';
+      var r = x.sb === 'wait' ? 'wait' : x.u ? reach(x.u) : 'no';
       if (r === 'no') { miss.push(fileName(x.p)); return; }
       if (r === 'wait') { wait++; return; }
       if (x.t === 'img') {
