@@ -1,5 +1,5 @@
 /* =====================================================================
-   J8NIX Today · 20.0.0 (12 Dec 2026). The default home screen: "The Pass" (direction A, approved by Dave Markovich 12 Dec 2026, 22:12).
+   J8NIX Today · 20.0.1 (12 Dec 2026; 20.0.1: the rail keeps the plate's ticket in view after a repaint). The default home screen: "The Pass" (direction A, approved by Dave Markovich 12 Dec 2026, 22:12).
    © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
    Source object: the kitchen pass, where the head chef checks every plate before it goes out. Order tickets hang on the steel rail in the
    order they must leave (j8_approvals: batch, rank, blocked_by); the one under the heat lamp is the plate on the pass, with the real asset
@@ -33,7 +33,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '20.0.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], MAX = 5;
+  var VER = '20.0.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], MAX = 5;
   var J = function () { return window.J8 || null; };
   var X = function () { return window.j8x || null; };
   var K = function () { return window.j3 || null; };
@@ -571,7 +571,8 @@
   /* after a new paint: keep the plate's ticket in view on the rail; a re-made video goes back to Dave's paused second */
   function afterRender() {
     var r = sr.getElementById('rail1'), n = r && r.querySelector('.tik.now'), b = n && n.querySelector('[data-id]'), cid = b ? b.getAttribute('data-id') : '';
-    if (r && n && S.railAt !== cid) { S.railAt = cid; r.scrollLeft = Math.max(0, n.offsetLeft - 16); }
+    /* a new plate: bring its ticket into view; the same plate after a repaint: put the rail back where Dave left it */
+    if (r && n) { if (S.railAt !== cid) { S.railAt = cid; S.railX = Math.max(0, n.offsetLeft - 16); } r.scrollLeft = S.railX || 0; }
     sr.querySelectorAll('video[data-v]').forEach(function (v) {
       var t = S.tc[v.getAttribute('data-v')]; if (t == null) return;
       var go = function () { try { v.currentTime = t; } catch (e) {} };
@@ -720,6 +721,7 @@
     /* a paused video pins the change to that second (Frame.io style): the Change button and the note label show it */
     var vstop = function (e) { var v = e.target; if (!v || v.tagName !== 'VIDEO' || !v.paused) return; var id = v.getAttribute('data-v'); if (!id) return; S.tc[id] = v.currentTime || 0;
       var l = sr.getElementById('pcl'), b = sr.getElementById('pchgB'); if (l && S.chg[id]) l.textContent = 'Change at ' + tcOf(v.currentTime); if (b && !S.chg[id]) b.textContent = 'Change at ' + tcOf(v.currentTime); };
+    sr.addEventListener('scroll', function (e) { if (e.target && e.target.id === 'rail1') S.railX = e.target.scrollLeft; }, true);
     sr.addEventListener('pause', vstop, true); sr.addEventListener('seeked', vstop, true);
     sr.addEventListener('play', function (e) { var b = sr.getElementById('pchgB'); if (b && e.target && e.target.tagName === 'VIDEO') b.textContent = 'Change'; }, true);
     /* while Today is in front it owns the keyboard, so the 17.x app underneath never acts on a key */
