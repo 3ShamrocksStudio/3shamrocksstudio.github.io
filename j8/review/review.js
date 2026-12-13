@@ -1,5 +1,9 @@
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
-   J8NIX review 1.3.0 (13 Dec 2026, Dave Markovich: "you want users to go and find shit? no. J8NIX must provide links to anything
+   J8NIX review 1.6.0 (13 Dec 2026, Dave Markovich: "J8NIX ... must also upgrade to a >97/100 rate and grade"): nothing opens a new tab
+   (pages and PDFs show inside the card, other sites in a small popup window); a draft waits for Dave as soon as the team marks his note
+   done; "with the team" stays folded below the draft and each item there takes a note; the receipt and end screen say what happens
+   next with one clear button; the sign-in keeps what you typed.
+   1.3.0 (13 Dec 2026, Dave Markovich: "you want users to go and find shit? no. J8NIX must provide links to anything
    and everything ... always in one window or popup window for quick handling"): ?id=<draft> opens straight on that one draft,
    ?p=<project> shows only that project's drafts, ?embed=1 (inside a J8NIX popup) closes the popup when you are done.
    1.2.0 (13 Dec 2026, Dave Markovich: "the text box resets on me and I don't even know if J8NIX saw what I wrote"):
@@ -15,7 +19,7 @@
 (function () {
   'use strict';
   var stage = document.getElementById('stage'), toast = document.getElementById('toast'), undoBtn = document.getElementById('undo');
-  var items = [], done = {}, i = 0, ready = false, drafts = {}, receipt = null;   /* 1.2.0: drafts = your unsent words per item; receipt = the note you just sent */
+  var items = [], done = {}, i = 0, ready = false, drafts = {}, receipt = null, signedOut = false, mail = '';   /* 1.2.0: drafts = your unsent words per item; receipt = the note you just sent */
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var Q = new URLSearchParams(location.search), ONE = Q.get('id'), PROJ = Q.get('p'), EMBED = Q.get('embed') === '1' && window.parent !== window;
   function closeMe() { try { window.parent.postMessage({ j8: 'close' }, location.origin); } catch (e) { } }
@@ -31,6 +35,14 @@
     if (/^https:\/\//.test(p)) return p;
     return 'https://3shamrocks.com/' + p.replace(/^\/+/, '');
   }
+  /* 1.4.0: same plain-words rule as J8NIX Today: no system prefixes, no role codes, no long dashes */
+  function plain(x) {
+    return String(x || '').replace(/^(Change request|Pinned comments|About post [\w-]+) on "[^"]*"[^:]*:\s*/i, '').replace(/^About post [\w-]+ \([^)]*\):\s*/i, '')
+      .replace(/(\d)\s*[\u2013\u2014]\s*(?=\d)/g, '$1-').replace(/\s*[\u2013\u2014]\s*/g, ', ')
+      .replace(/\bCRO\b/g, 'sales lead').replace(/\bCMO\b/g, 'marketing lead').replace(/\bCTO\b/g, 'tech lead').replace(/\bCOO\b/g, 'operations lead')
+      .replace(/\b(?:on|to) staging\b/gi, 'on a private test page').replace(/\bstaging\b/gi, 'private test page').replace(/\b(?:in )?the repo\b/gi, 'in our files').replace(/,?\s*\bbuild \d+\b/gi, '')
+      .replace(/\bas [\w.]+ \(([^)]+)\) page\b/i, ', $1 page').replace(/\b(?:post|prop|hol|ap)-\d{3,4}-[\w-]+\b/gi, 'this draft').trim();
+  }
   function list(v) { return v == null ? [] : Array.isArray(v) ? v : [v]; }
   function when(s) {
     if (!s) return '';
@@ -39,7 +51,7 @@
     var t = d.toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem' });
     return (d < new Date() ? 'Was planned for ' : 'Goes out ') + t;
   }
-  function where(a) { return String(a.channel || '').replace(/\s*\((Dave posts it|upload[^)]*)\)\s*/ig, ' ').trim(); }
+  function where(a) { return plain(String(a.channel || '').replace(/\s*\((Dave posts it|upload[^)]*)\)\s*/ig, ' ')).replace(/\s+,/g, ',').trim(); }
   function byHand(a) { return /dave posts it|upload the pdf|send by hand/i.test((a.channel || '') + ' ' + (a.label || '')); }
   function dirOf(t) { return /[֐-׿]/.test(String(t || '').slice(0, 200)) ? 'rtl' : 'ltr'; }
   function text(a) { return J8.approvals.textOf(a); }
@@ -57,7 +69,9 @@
     if (a.link && /^https:\/\//.test(a.link)) out.push(['Open the page', a.link]);
     var pv = a.preview || ex.preview; if (pv) { var u = imgUrl(pv); if (u) out.push(['Open the preview', u]); }
     P.files.forEach(function (f) { out.push(['Open the PDF', f]); });
-    return out.map(function (l) { return '<a class="open" href="' + esc(l[1]) + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-open"/></svg>' + esc(l[0]) + '</a>'; }).join(' ');
+    return out.map(function (l) { var same = /^https:\/\/3shamrocks\.com\//.test(l[1]);
+      var hn = ''; try { hn = new URL(l[1]).hostname.replace(/^www\./, ''); } catch (e) { }
+      return '<a class="open" href="' + esc(l[1]) + '" data-a="' + (same ? 'frame' : 'win') + '"><svg aria-hidden="true"><use href="#i-open"/></svg>' + esc(same ? l[0] : 'Open ' + hn + ' in a small window') + '</a>'; }).join(' ') + '<div class="inl" hidden></div>';
   }
   /* a page on this site can be shown live, with pinned comments (Dave 13 Dec 2026: "pin comments on relevant areas") */
   function liveUrl(a) {
@@ -69,7 +83,7 @@
   function view(a) {
     var P = pics(a), body = text(a), kind = a.kind || '', lu = liveUrl(a);
     if (lu && (kind === 'site' || !body)) return '<div class="view live"><div class="vbar"><button type="button" class="vb" data-a="pin" aria-pressed="false">Pin a comment</button>'
-      + '<span class="vhint">Tap the page where something should change</span><span class="vsp"></span><a class="vb" href="' + esc(lu) + '" target="_blank" rel="noopener">Open full size</a></div>'
+      + '<span class="vhint">Tap the page where something should change</span><span class="vsp"></span></div>'
       + '<div class="frame"><iframe src="' + esc(lu) + '" title="Live preview of the page" loading="lazy"></iframe><div class="pins"></div></div></div>';
     var shots = P.imgs.length ? '<div class="shots">' + P.imgs.map(function (u, k) { return '<img loading="lazy" src="' + esc(u) + '" alt="Image ' + (k + 1) + ' of ' + P.imgs.length + '">'; }).join('') + '</div>' : '';
     var links = openLinks(a, P);
@@ -88,16 +102,16 @@
     var plat = (/linkedin/i.exec(w) || /instagram/i.exec(w) || /facebook/i.exec(w) || [])[0];
     var page = String(w || a.link || '').replace(/^https:\/\//, '').split(/\s+\(/)[0];
     var ex0 = a.extra || {}, ask = a.ask || ex0.ask, asked = a.asked || ex0.asked;
-    if (ask) s = esc(ask);
+    if (ask) s = esc(plain(ask));
     else if (k === 'post') s = 'Approve this post for <strong>' + esc(plat ? { linkedin: 'LinkedIn', instagram: 'Instagram', facebook: 'Facebook' }[plat.toLowerCase()] : (w || 'social')) + '</strong>.';
     else if (k === 'site') s = 'Approve this change on <strong>' + esc(page || 'the site') + '</strong>.';
     else if (a.to) s = 'Approve this message to <strong>' + esc(a.to) + '</strong>.';
-    else s = esc(String(a.label || 'Approve this').replace(/:\s*needs your OK/i, '')) + '.';
+    else s = esc(plain(String(a.label || 'Approve this').replace(/:\s*needs your OK/i, ''))) + '.';
     var ex = a.extra || {}, note = [productName(a)];
-    if (asked) note.unshift('You asked for ' + String(asked).slice(0, 140));
-    var wn = when(a.scheduled_for || ex.scheduled_for); if (wn) note.push(wn);
+    if (asked) note.unshift('You asked for ' + plain(asked));
+    var wn = when(a.scheduled_for || ex.scheduled_for); if (wn && !ask) note.push(wn);
     if (byHand(a)) note.push('You post it after you approve');
-    var dn = doneNote(a), back = dn ? '<small class="back" dir="auto">Redone after your note: ' + esc(short(dn.text, 110)) + '</small>' : '';
+    var dn = doneNote(a), back = dn ? '<small class="back" dir="auto">Redone after your note: ' + esc(plain(dn.text)) + '</small>' : '';
     return '<div class="why"><p>' + s + '</p><small>' + esc(note.join('. ')) + '.</small>' + back + '</div>';
   }
 
@@ -108,12 +122,12 @@
   function t(s) { var d = new Date(s); return isNaN(d) ? null : d.getTime(); }
   function notes(a) {   /* your comments on this draft (a person wrote them: author is set) */
     return (J8.inbox.forApproval(a.id) || []).filter(function (m) { return m.author; })
-      .map(function (m) { var ex = m.extra || {}; return { at: t(m.at), text: String(m.text || ''), reply: String(m.reply || ''), replied: t(ex.answered_at) || t(m.updated_at) }; })
+      .map(function (m) { var ex = m.extra || {}; return { at: t(m.at), text: String(m.text || ''), reply: String(m.reply || ''), status: m.status, replied: t(ex.answered_at) || t(m.updated_at) }; })
       .filter(function (m) { return m.at; }).sort(function (x, y) { return x.at - y.at; });
   }
   function lastLine(r) { var L = String(r || '').split('\n').map(function (l) { return l.replace(/^\d{1,2}:\d{2}\s*[\u2014-]\s*/, '').trim(); }).filter(Boolean); return L[L.length - 1] || ''; }
   /* once j8_approvals.revised_at exists it alone decides; until then the team's reply saying it changed the draft counts */
-  function handled(a, m) { if ('revised_at' in a) { var rv = t(a.revised_at); return !!rv && rv > m.at; } return CHANGED.test(lastLine(m.reply)); }
+  function handled(a, m) { var rv = t(a.revised_at); return m.status === 'done' || (!!rv && rv > m.at); }   /* 1.4.0: the team marks the note done, or the draft is redone after it */
   function openNote(a) { var N = notes(a).filter(function (m) { return !handled(a, m); }); return N[N.length - 1] || null; }
   function doneNote(a) { var N = notes(a).filter(function (m) { return handled(a, m); }); return N[N.length - 1] || null; }
   function endOfToday() { var s = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jerusalem' }); return t(s + 'T23:59:59+02:00'); }
@@ -140,22 +154,37 @@
     var a = (J8.raw('approvals') || {})[ONE]; if (!a) return { h: 'This draft is gone', p: 'It was removed or replaced. Nothing waits for you here.' };
     var st = a.status || 'pending', W = { sent: ['Already sent', 'It went out. Nothing to do.'], approved: ['Already approved', 'It goes out on its planned time.'], edited: ['Already approved', 'It goes out with your change.'],
       queued: ['Already in the send line', 'Nothing to do.'], killed: ['Stopped', 'This draft will not go out.'] }[st];
-    return W ? { h: W[0], p: W[1], a: a } : null;
+    var at = t(a.sent_at || a.decided_at), lb = plain(String(a.ask || (a.extra || {}).ask || a.label || '').replace(/:\s*needs your OK/i, '').replace(/\?$/, ''));
+    var on = at ? ' on ' + new Date(at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem' }).replace(',', ' at') : '';
+    var P = { sent: 'This draft went out' + on + '. Nothing to do.', approved: 'You approved it' + on + '. It goes out on its planned time.', edited: 'You approved it with your change' + on + '.', queued: 'It is in the send line. Nothing to do.', killed: 'You stopped it' + on + '. It will not go out.' }[st];
+    lb = lb || title(a);
+    return W ? { h: W[0], p: (lb ? '"' + short(lb, 90) + '". ' : '') + P, a: a } : null;
   }
   function pending() { return order(all().filter(function (a) { return !openNote(a) || done[a.id] === 'ok'; })); }
   function withTeam() { return all().filter(function (a) { return openNote(a) && done[a.id] !== 'ok'; }); }
   function short(s, n) { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '\u2026' : s; }
-  function title(a) { return String(a.ask || (a.extra || {}).ask || a.label || 'Draft').replace(/:\s*needs your OK/i, '').replace(/\?$/, ''); }
+  function title(a) { if (/^send by\b|^post\b$/i.test(String(a.ask || (a.extra || {}).ask || a.label || '').trim()) && (a.subject || a.to)) return plain(a.subject ? a.subject + (a.to ? ', to ' + a.to : '') : 'Email to ' + a.to); return plain(String(a.ask || (a.extra || {}).ask || a.label || '').replace(/:\s*needs your OK/i, '').replace(/\?$/, '')) || productName(a); }
   function team() {
-    var box = document.getElementById('team'), L = withTeam(); if (!box.dataset.seen && L.length) { box.dataset.seen = '1'; box.classList.add('open'); } var open = box.classList.contains('open');
+    var box = document.getElementById('team'), L = withTeam(), open = box.classList.contains('open');
+    if (box.querySelector('textarea') && [].some.call(box.querySelectorAll('textarea'), function (x) { return x.value.trim() || document.activeElement === x; })) return;
     box.hidden = !ready || !L.length; if (box.hidden) { box.innerHTML = ''; return; }
     box.innerHTML = '<button type="button" aria-expanded="' + open + '">' + L.length + ' with the team, back after your notes are done</button><ul>'
       + L.map(function (a) { var m = openNote(a), r = lastLine(m.reply);
-        return '<li><button type="button"><b dir="auto">' + esc(short(title(a), 70)) + '</b><span dir="auto">You wrote at ' + esc(hm(m.at)) + ': ' + esc(short(m.text.replace(/^(Change request|Pinned comments) on "[^"]*"[^:]*:\s*/, ''), 80)) + '</span><p dir="auto">' + esc(r ? 'Team: ' + r : 'The team has not answered yet.') + '</p></button></li>'; }).join('') + '</ul>';
+        var x = openT[a.id] ? ' class="x"' : '';
+        return '<li' + x + ' data-id="' + esc(a.id) + '"><button type="button" aria-expanded="' + !!openT[a.id] + '"><b dir="auto">' + esc(title(a)) + '</b><span dir="auto">You wrote at ' + esc(hm(m.at)) + ': ' + esc(plain(m.text)) + '</span></button>'
+          + '<div class="tx"><p dir="auto">' + esc(r ? 'Team: ' + plain(r) : 'The team has not answered yet.') + '</p>' + (r && /\b(your home|home screen|today)\b|\bone question\b/i.test(r) ? '<p><a class="lnk" href="../v21/#today" data-a="today">Open Today, where the question waits</a></p>' : '') + '<form class="tn"><textarea name="t" rows="1" placeholder="Add to your note" aria-label="Add to your note on ' + esc(title(a)) + '"></textarea><button type="submit" class="ico send" aria-label="Send"><svg aria-hidden="true"><use href="#i-send"/></svg></button></form></div></li>'; }).join('') + '</ul>';
   }
+  var openT = {};
+  document.addEventListener('click', function (e) { var g = e.target.closest('[data-a=today]'); if (!g || !EMBED) return; e.preventDefault(); try { window.parent.postMessage({ j8: 'go', to: '#today' }, location.origin); } catch (e2) { } });
   document.getElementById('team').addEventListener('click', function (e) {
-    var li = e.target.closest('li'); if (li) { li.classList.toggle('x'); return; }
+    var lb = e.target.closest('li>button'); if (lb) { var id = lb.parentNode.dataset.id; openT[id] = !openT[id]; team(); return; }
     if (e.target.closest('.team>button')) { var b = e.currentTarget; b.classList.toggle('open'); team(); }
+  });
+  document.getElementById('team').addEventListener('submit', function (e) {
+    e.preventDefault(); var f = e.target, li = f.closest('li'), v = f.elements.t.value.trim(); if (!v) return;
+    var a = all().filter(function (x) { return x.id === li.dataset.id; })[0]; if (!a) return; f.querySelector('button').disabled = true;
+    J8.inbox.send(a.product || 'p-general', v, null, a.id).then(function () { f.elements.t.value = ''; show('Saved at ' + hm(Date.now()) + '. The team has it'); team(); },
+      function () { f.querySelector('button').disabled = false; show('Not sent. Your words are still in the box. Try again', null, true); });
   });
   function refresh() {
     var cur = items[i] && items[i].id;
@@ -174,8 +203,8 @@
   function progress() {
     team();
     var n = items.length, l = left();
-    document.getElementById('count').textContent = !ready ? 'Loading' : !n ? 'Nothing to review' : ONE ? (l ? 'One draft for your OK' : 'Done') : l ? (items.indexOf(items[i]) + 1) + ' of ' + n + ' to review' : 'All ' + n + ' reviewed';
-    var fl = document.querySelector('.all'); if (fl && EMBED) fl.hidden = true;
+    document.getElementById('count').textContent = !ready ? (signedOut ? 'Sign in' : 'Opening') : !n ? 'Nothing to review' : ONE ? (l ? 'One draft for your OK' : 'Done') : l ? (items.indexOf(items[i]) + 1) + ' of ' + n + (n - l ? ', ' + (n - l) + ' done' : ' to review') : 'All ' + n + ' reviewed';
+    var fl = document.querySelector('.all'); if (fl) fl.hidden = EMBED || signedOut;
     document.getElementById('bar').innerHTML = items.map(function (a, k) { return '<i class="' + (done[a.id] ? 'done' : k === i && l ? 'now' : '') + '"></i>'; }).join('');
   }
   function render(dir) {
@@ -183,12 +212,15 @@
     if (!ready) return;
     if (receipt) { showReceipt(); return; }
     if (!left()) {
-      var c = ONE && !items.length ? closed() : null, h = c ? c.h : ONE || PROJ ? 'Done here' : 'All clear', p = c ? c.p : ONE ? 'Your answer is saved. J8 takes it from here.' : 'Nothing waits for you. J8 takes it from here.';
+      var c = ONE && !items.length ? closed() : null, h = c ? c.h : ONE || PROJ ? 'Done here' : 'All clear', p = c ? c.p : last && done[last.a.id] === 'ok' ? 'Approved at ' + hm(last.at) + ': "' + short(title(last.a), 70) + '". ' + last.to + '.' : ONE ? 'Your answer is saved. J8 takes it from here.' : 'Nothing waits for you. J8 takes it from here.';
+      var nb = (c && (c.a || ONE)) || (ONE && last), undoL = !c && last && done[last.a.id] === 'ok' && !last.sent;
       var more = (ONE || PROJ) && J8.approvals.pending().filter(function (a) { return a.kind !== 'template' && !openNote(a); }).length;
-      stage.innerHTML = '<div class="end"><span class="mk"><img src="mark-8.svg" alt=""></span><h1>' + esc(h) + '</h1><p>' + esc(p) + '</p>'
-        + (EMBED ? '<button type="button" class="btn ok" data-a="close"><svg aria-hidden="true"><use href="#i-ok"/></svg>Close</button>' : '')
-        + (more ? '<p><a href="./' + (EMBED ? '?embed=1' : '') + '">' + more + ' more ' + (more === 1 ? 'draft waits' : 'drafts wait') + ' for your OK</a></p>' : EMBED ? '' : '<p><a href="../">Open J8NIX</a></p>') + '</div>';
-      if (EMBED) { var cb = stage.querySelector('[data-a=close]'); if (cb) cb.focus(); }
+      stage.innerHTML = '<div class="end"><img class="wm" src="../brand/j8nix-wordmark-2026-11-17.svg" alt="J8NIX" width="138" height="48"><h1>' + esc(h) + '</h1><p>' + esc(p) + '</p>'
+        + (more ? '<a class="btn ok" href="./' + (EMBED ? '?embed=1' : '') + '"><svg aria-hidden="true"><use href="#i-send"/></svg>Review the next ' + (more === 1 ? 'draft' : more + ' drafts') + '</a>' : '')
+        + (undoL ? '<p><button type="button" class="undo" data-a="undo">Undo the approval</button></p>' : '')
+        + (cnSaved ? '<p class="cnok" role="status">' + esc(cnSaved) + '</p>' : nb ? '<form class="cn" autocomplete="off"><label for="cnt">Something to add or fix? Tell the team.</label><div class="cnr"><textarea id="cnt" name="t" rows="2" maxlength="400" placeholder="For example: post it again next week">' + esc(drafts.cn || '') + '</textarea><button type="submit" class="btn chg"><svg aria-hidden="true"><use href="#i-send"/></svg>Send</button></div></form>' : '')
+        + (EMBED ? '<button type="button" class="btn ' + (more ? 'ghost' : 'ok') + '" data-a="close"><svg aria-hidden="true"><use href="#i-ok"/></svg>Close</button>' : more ? '' : '<p><a href="../v21/#today">Back to Today</a></p>') + '</div>';
+      var cb = stage.querySelector('.end .btn'); if (cb && !nb) cb.focus();
       return;
     }
     if (done[items[i].id]) i = next(1);
@@ -196,7 +228,7 @@
     var el = document.createElement('article');
     el.className = 'item' + (dir ? (dir > 0 ? ' in-r' : ' in-l') : '');
     el.setAttribute('aria-label', productName(a)); el.dataset.id = a.id;
-    el.innerHTML = view(a) + why(a)
+    el.innerHTML = (last && done[last.a.id] === 'ok' ? '<p class="lastok" role="status"><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Approved at ' + esc(hm(last.at)) + ': <b dir="auto">' + esc(short(title(last.a), 60)) + '</b></span><button type="button" class="undo" data-a="undo">Undo</button></p>' : '') + view(a) + why(a)
       + '<div class="acts"><button class="btn ok" data-a="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Approve</button>'
       + '<button class="btn chg" data-a="chg"><svg aria-hidden="true"><use href="#i-chg"/></svg>Comment or change</button></div>'
       + '<form class="ask" autocomplete="off"><input name="t" maxlength="400" placeholder="What should change?" aria-label="What should change?">'
@@ -231,20 +263,25 @@
   }
   function busy(on) { stage.querySelectorAll('.btn,.ico').forEach(function (b) { b.disabled = on; }); }
 
+  var last = null;   /* the newest decision, shown above the next draft until the next one */
+  function undoLast() { var a = last && last.a; if (!a) return; last = null; cnSaved = null;
+    J8.approvals.undo(a.id).then(function () { delete done[a.id]; var k = items.findIndex(function (x) { return x.id === a.id; }); if (k < 0) { items.push(a); k = items.length - 1; } i = k; render(-1); show('Back in your list'); }, function () { show('Could not undo. It may be sent already', null, true); }); }
   function approve() {
     var a = items[i]; busy(true);
     done[a.id] = 'ok';   /* set first: the store updates (and notifies) before the save returns */
     J8.approvals.approve(a.id).then(function () {
-      show(byHand(a) ? 'Approved. You post it' : 'Approved', function () {
-        J8.approvals.undo(a.id).then(function () { delete done[a.id]; var k = items.findIndex(function (x) { return x.id === a.id; }); if (k < 0) { items.push(a); k = items.length - 1; } i = k; render(-1); show('Back in your list'); }, function () { show('Could not undo. It may be sent already', null, true); });
-      });
-      go(1);
+      var wn = when(a.scheduled_for || (a.extra || {}).scheduled_for), plat = (/linkedin|instagram|facebook/i.exec(where(a)) || [])[0];
+      var to = a.to ? 'It goes to ' + a.to : plat ? 'It posts on ' + ({ linkedin: 'LinkedIn', instagram: 'Instagram', facebook: 'Facebook' })[plat.toLowerCase()] : 'It goes out';
+      try { window.parent.postMessage({ j8: 'decided', id: a.id }, location.origin); } catch (e2) { }
+      last = { a: a, at: Date.now(), to: byHand(a) ? 'You post it yourself' : to + (wn && wn.indexOf('Goes out ') === 0 ? ', ' + wn.slice(9) : '') };
+      go(1);   /* 1.5.0: the line above the next draft (or the end screen) says what happened, with Undo; no toast on top of it */
     }, function (e) { delete done[a.id]; busy(false); show(e && e.code === 'conflict' ? 'Changed elsewhere. Reloading' : 'Not saved. Try again', null, true); J8.reload().catch(function () {}); });
   }
   function change(t) {
     var a = items[i]; busy(true); done[a.id] = 'chg';
     J8.inbox.send(a.product || 'p-general', 'Change request on "' + (a.label || a.id) + '": ' + t, null, a.id).then(function () {
-      done[a.id] = 'chg'; delete drafts[a.id]; receipt = { a: a, text: t, at: Date.now() }; show('Saved'); showReceipt();
+      done[a.id] = 'chg'; delete drafts[a.id]; last = null; receipt = { a: a, text: t, at: Date.now() }; show('Saved'); showReceipt();
+      try { window.parent.postMessage({ j8: 'decided', id: a.id }, location.origin); } catch (e2) { }
     }, function () { delete done[a.id]; busy(false); show('Not sent. Your words are still in the box. Try again', null, true); });
   }
 
@@ -297,6 +334,12 @@
     var b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
     var el = b.closest('.item');
     if (b.dataset.a === 'close') { closeMe(); return; }
+    if (b.dataset.a === 'undo') { undoLast(); return; }
+    if (b.dataset.a === 'win') { e.preventDefault(); var w = Math.min(980, screen.availWidth - 40), h = Math.min(900, screen.availHeight - 60);
+      window.open(b.getAttribute('href'), 'j8win', 'popup=yes,width=' + w + ',height=' + h + ',left=' + Math.round((screen.availWidth - w) / 2) + ',top=30,noopener'); return; }
+    if (b.dataset.a === 'frame') { e.preventDefault(); var box = el.querySelector('.inl'), u = b.getAttribute('href');
+      if (box.dataset.u === u && !box.hidden) { box.hidden = true; return; }
+      box.dataset.u = u; box.hidden = false; box.innerHTML = '<iframe src="' + esc(u) + '" title="' + esc(b.textContent) + '"></iframe>'; return; }
     if (b.dataset.a === 'next') { receipt = null; if (left()) i = next(1); render(1); return; }
     if (b.dataset.a === 'ok') approve();
     if (b.dataset.a === 'chg') { el.classList.add('asking'); el.querySelector('.ask input').focus(); }
@@ -305,10 +348,17 @@
     if (b.dataset.a === 'pins-send') sendPins();
   });
   stage.addEventListener('input', function (e) { var it = e.target.closest('.item'); if (it && e.target.name === 't') drafts[it.dataset.id] = e.target.value; });
-  function typing() { var f = stage.querySelector('.ask input'); return !!(f && (f.value.trim() || document.activeElement === f)) || !!stage.querySelector('.pin-ed'); }
+  function typing() { var f = stage.querySelector('.ask input, .end textarea'); return !!(f && (f.value.trim() || document.activeElement === f)) || !!stage.querySelector('.pin-ed'); }
+  var cnSaved = null;   /* the receipt for a note on a closed draft: kept across refreshes */
+  stage.addEventListener('input', function (e) { if (e.target.closest('.cn')) drafts.cn = e.target.value; });
   stage.addEventListener('submit', function (e) {
     e.preventDefault();
     if (e.target.classList.contains('ask')) { var f = e.target.elements.t, v = f.value.trim(); if (!v) { f.focus(); return; } change(v); }
+    if (e.target.classList.contains('cn')) { var cf = e.target, ct = cf.elements.t, cv = ct.value.trim(), ca = (J8.raw('approvals') || {})[ONE]; if (!cv) { ct.focus(); return; }
+      cf.querySelector('button').disabled = true;
+      J8.inbox.send((ca && ca.product) || (last && last.a.product) || 'p-general', cv, null, ONE).then(function () {
+        delete drafts.cn; cnSaved = 'Saved at ' + hm(Date.now()) + '. The team has your note and usually answers within the hour.'; cf.outerHTML = '<p class="cnok" role="status">' + esc(cnSaved) + '</p>';
+      }, function () { cf.querySelector('button').disabled = false; show('Not sent. Your words are still in the box. Try again', null, true); }); }
   });
   function dictate(btn, input) {
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -333,19 +383,20 @@
   }, { passive: true });
 
   /* ---------- sign in (same account and session as the full J8NIX) ---------- */
-  function gate(step, msg) {
-    progress();
-    var saved = ''; try { saved = localStorage.getItem('j8v4:email') || ''; } catch (e) { }
-    stage.innerHTML = '<div class="gate"><span class="mk"><img src="mark-8.svg" alt=""></span><h1>Sign in to J8NIX</h1>'
-      + (step === 'code' ? '<p>Type the code from the email we just sent.</p><form id="f"><input name="v" inputmode="numeric" autocomplete="one-time-code" placeholder="Code" aria-label="Code" required>'
+  function gate(step, msg, typed) {
+    signedOut = true; progress();
+    var saved = typed || ''; if (!saved) try { saved = localStorage.getItem('j8v4:email') || ''; } catch (e) { }
+    stage.innerHTML = '<div class="gate"><img class="wm" src="../brand/j8nix-wordmark-2026-11-17.svg" alt="J8NIX" width="138" height="48"><h1>Sign in to J8NIX</h1>'
+      + (step === 'code' ? '<p>We sent a code to <b>' + esc(mail || 'your email') + '</b>. Type it here. <button type="button" class="lnk" id="chg">Change email</button></p><form id="f"><input name="v" inputmode="numeric" autocomplete="one-time-code" placeholder="Code" aria-label="Code" value="' + esc(step === 'code' ? (typed || '') : '') + '" required>'
         : '<p>We email you a short code. No password.</p><form id="f"><input name="v" type="email" autocomplete="email" placeholder="Your email" aria-label="Your email" value="' + esc(saved) + '" required>')
       + '<button class="btn ok" type="submit"><svg aria-hidden="true"><use href="#i-send"/></svg>' + (step === 'code' ? 'Sign in' : 'Email me a code') + '</button></form><div class="msg" role="alert">' + esc(msg || '') + '</div></div>';
-    var f = document.getElementById('f');
-    f.v.focus();
+    var f = document.getElementById('f'), cg = document.getElementById('chg');
+    f.elements.v.focus(); if (cg) cg.onclick = function () { gate('email', '', mail); };
+    var al = document.querySelector('.all'); if (al) al.hidden = true;
     f.onsubmit = function (e) {
-      e.preventDefault(); var v = f.v.value.trim(); f.querySelector('button').disabled = true;
-      if (step === 'code') J8.auth.verifyCode(null, v).then(function (ok) { if (ok) start(); else gate('code', 'That code did not work. Try again.'); }, function () { gate('code', 'That code did not work. Try again.'); });
-      else J8.auth.sendLink(v).then(function () { gate('code'); }, function () { gate('email', 'Could not send the email. Check the address.'); });
+      e.preventDefault(); var v = f.elements.v.value.trim(); f.querySelector('button').disabled = true;
+      if (step === 'code') J8.auth.verifyCode(null, v).then(function (ok) { if (ok) { signedOut = false; start(); } else gate('code', 'That code did not work. Check it and try again.', v); }, function () { gate('code', 'That code did not work. Check it and try again.', v); });
+      else J8.auth.sendLink(v).then(function () { mail = v; gate('code'); }, function () { gate('email', 'Could not send the email. Check the address.', v); });
     };
   }
 
