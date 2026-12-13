@@ -1,5 +1,5 @@
 /* =====================================================================
-   J8NIX Today · 20.0.2 (12 Dec 2026; 20.0.2: private review assets, sb://j8-review/<path>, show through a short-lived signed URL (J8.files.sign); 20.0.1: the rail keeps the plate's ticket in view after a repaint). The default home screen: "The Pass" (direction A, approved by Dave Markovich 12 Dec 2026, 22:12).
+   J8NIX Today · 20.1.0 (13 Dec 2026: one approvals path, Home links to /j8/review/; blue action colour, no green; plain project words. 20.0.2, 12 Dec 2026; 20.0.2: private review assets, sb://j8-review/<path>, show through a short-lived signed URL (J8.files.sign); 20.0.1: the rail keeps the plate's ticket in view after a repaint). The default home screen: "The Pass" (direction A, approved by Dave Markovich 12 Dec 2026, 22:12).
    © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
    Source object: the kitchen pass, where the head chef checks every plate before it goes out. Order tickets hang on the steel rail in the
    order they must leave (j8_approvals: batch, rank, blocked_by); the one under the heat lamp is the plate on the pass, with the real asset
@@ -33,7 +33,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '20.0.2', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], MAX = 5;
+  var VER = '20.1.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], MAX = 5;
   var J = function () { return window.J8 || null; };
   var X = function () { return window.j8x || null; };
   var K = function () { return window.j3 || null; };
@@ -292,10 +292,9 @@
     var T = myTasks(), A = pending();
     return '<section class="blk steps" aria-labelledby="h-steps"><h2 id="h-steps">Your steps' + (T.length ? ' <span class="n">' + T.length + '</span>' : '') + '</h2>'
       + (T.length ? '<ul class="list">' + cap('tasks', T).map(taskTk).join('') + '</ul>' + moreBtn('tasks', T.length) : '<p class="calm">No open steps for you.</p>')
-      + '<div id="wait"><h3>Waiting for your OK' + (A.length ? ' <span class="n">' + A.length + '</span>' : '') + '</h3>'
-      + (A.length ? '<ul class="list">' + cap('wait', A).map(apRow).join('') + '</ul>' + moreBtn('wait', A.length) : '<p class="calm">Nothing is waiting for you.</p>') + '</div></section>';
+      + '</section>' + vReview('b');
   }
-  var GROUPS = [['active', 'Firing', 0], ['waiting', 'On hold', 0], ['parked', 'Frozen', 1], ['killed', "86'd", 1], ['done', 'Plated', 1]];
+  var GROUPS = [['active', 'Active', 0], ['waiting', 'Waiting', 0], ['parked', 'Paused', 1], ['killed', 'Stopped', 1], ['done', 'Done', 1]];
   function grpOf(p) { var s = String(p.status || 'active'); return GROUPS.some(function (g) { return g[0] === s; }) ? s : 'active'; }
   function stageMark(p) {
     var n = Number(p.stage); if (p.stage == null || isNaN(n)) return '';
@@ -502,6 +501,26 @@
     } else h += '<button type="button" class="lnk quiet" data-x="openap" data-id="' + di + '">Stop it or edit the text</button>';
     return h + '</article>';
   }
+  /* 20.1.0 (13 Dec 2026): one approvals path. Every approval is decided on /j8/review/ (one at a time, money and today first,
+     items Dave commented on wait with the team until redone). Home shows only how many and a Start button. Same rule as review.js 1.1.0. */
+  var CHANGED = /\b(fixed|rewr[io]te|rewritten|cut|shortened|now says|changed|updated the|new version|redone|replaced)\b/i;
+  function tms(v) { var d = new Date(v); return isNaN(d) ? null : d.getTime(); }
+  function lastL(r) { var L = String(r || '').split('\n').map(function (l) { return l.replace(/^\d{1,2}:\d{2}\s*[—-]\s*/, '').trim(); }).filter(Boolean); return L[L.length - 1] || ''; }
+  function openNote(a) {
+    var N = (safe(function () { return J().inbox.forApproval(a.id); }, []) || []).filter(function (m) { return m.author && tms(m.at); });
+    return N.some(function (m) { if ('revised_at' in a) { var rv = tms(a.revised_at); return !(rv && rv > tms(m.at)); } return !CHANGED.test(lastL(m.reply)); });
+  }
+  function queue() {
+    var L = (safe(function () { return J().approvals.pending(); }, []) || []).filter(function (a) { return a.kind !== 'template'; });
+    var team = L.filter(openNote); return { mine: L.length - team.length, team: team.length };
+  }
+  function vReview(tag) {
+    var q = queue(), n = q.mine;
+    return '<section class="blk rvq" aria-labelledby="h-rv' + tag + '"><h2 id="h-rv' + tag + '">Your approvals</h2>'
+      + (n ? '<a class="rvc" href="review/"><span class="rvn">' + n + '</span><span class="rvt"><b>' + (n === 1 ? 'draft waits for your OK' : 'drafts wait for your OK') + '</b><span>One at a time. Most urgent first.</span></span><span class="b go">Start</span></a>'
+           : '<p class="calm">Nothing waits for your OK.</p>')
+      + (q.team ? '<p class="rvs">' + q.team + ' with the team, back after your notes are done.</p>' : '') + '</section>';
+  }
   function vPass() {
     var L = passList(), cur = onPass(L), T = myTasks();
     var lab = cur && cur.a.batch_label ? clean(cur.a.batch_label) + ', ' + L.filter(function (x) { return x.a.batch === cur.a.batch; }).length + ' left' : L.length ? plural(L.length, 'waiting', 'waiting') : '';
@@ -513,7 +532,12 @@
     if (T.length) h += '<button type="button" class="yst" data-x="rest" data-id="h-steps"><span><b>Your steps</b> <span dir="auto">' + esc(cut(clean(T[0].title), 46)) + '</span>' + (T.length > 1 ? ', and ' + (T.length - 1) + ' more' : '') + '</span>' + chev() + '</button>';
     return h + '</section>';
   }
+  function vYour() {
+    var T = myTasks(); if (!T.length) return '';
+    return '<button type="button" class="yst" data-x="rest" data-id="h-steps"><span><b>Your steps</b> <span dir="auto">' + esc(cut(clean(T[0].title), 46)) + '</span>' + (T.length > 1 ? ', and ' + (T.length - 1) + ' more' : '') + '</span>' + chev() + '</button>';
+  }
   function vDock() {
+    return '';   /* 20.1.0: approvals moved to /j8/review/, no dock on Home */
     var cur = onPass(passList()); if (!cur) return '';
     var a = cur.a, di = esc(a.id), hk = 'hb-' + a.id, hard = lintOf(a).hard;
     if (S.chg[a.id]) return '<nav class="dock" aria-label="Your change"><button type="button" class="b ghost" data-x="pcancel" data-id="' + di + '">Cancel</button><button type="button" class="b go" data-x="psend" data-id="' + di + '">Send change</button></nav>';
@@ -532,7 +556,7 @@
       + (R.length ? '<div class="strip">' + R.map(function (o) { return '<p><time>' + esc(hhmm(o.t)) + '</time><span dir="auto">' + esc(runLine(o.r)) + '</span></p>'; }).join('') + '</div>' : '<p class="calm">Nothing moved yet.</p>')
       + '<button type="button" class="lnk" data-x="rest" data-id="h-crew">Everything the crew did</button></section>';
   }
-  var PCALL = { active: 'Firing', waiting: 'On hold', parked: 'Frozen', killed: "86'd", done: 'Plated' }, PORD = { active: 0, waiting: 1, parked: 2, killed: 3, done: 4 };
+  var PCALL = { active: 'Active', waiting: 'Waiting', parked: 'Paused', killed: 'Stopped', done: 'Done' }, PORD = { active: 0, waiting: 1, parked: 2, killed: 3, done: 4 };
   function vProjects() {
     var A = projAll(), you = function (p) { return grpOf(p) === 'active' && !nothing(p.you); };
     A.sort(function (x, y) { return (you(y) - you(x)) || (PORD[grpOf(x)] - PORD[grpOf(y)]) || byOrder(x, y); });
@@ -546,7 +570,7 @@
     }).join('') + '</ul>' + (A.length > vis.slice(0, 6).length ? '<button type="button" class="lnk" data-x="more" data-id="pl2">' + (all ? 'Show fewer' : 'All ' + A.length + ' projects') + '</button>' : '') + '</section>';
   }
   function vRest() {
-    return '<section class="blk restb"><button type="button" class="rbar" data-x="restt" aria-expanded="' + S.rest + '"><span>Rest of Today</span><span class="rs">Goal plan, your steps, every approval, messages, crew</span>' + chev() + '</button></section>'
+    return '<section class="blk restb"><button type="button" class="rbar" data-x="restt" aria-expanded="' + S.rest + '"><span>Rest of Today</span><span class="rs">Goal plan, your steps, messages, crew</span>' + chev() + '</button></section>'
       + (S.rest ? '<div class="rest">' + '<div class="cols"><div class="c1">' + vGoal() + '</div><div class="c2">' + vSteps() + '</div></div>' + vRail() + '<div class="cols"><div class="c1">' + vMsgs() + '</div><div class="c2">' + vCrew() + '</div></div></div>' : '');
   }
 
@@ -560,7 +584,7 @@
       var st = J() ? safe(function () { return J().status(); }, {}) : {};
       return st.error === 'offline' ? '<p class="calm">Could not load. <button type="button" class="lnk" data-x="retry">Try again</button></p>' : '<p class="calm">Loading…</p>';
     }
-    return '<div class="pass2">' + vGoalLine() + vPass() + vMoving() + vProjects() + '</div>' + vRest();
+    return '<div class="pass2">' + vGoalLine() + vReview('a') + vYour() + vMoving() + vProjects() + '</div>' + vRest();
   }
 
   /* ---------- render (only when the HTML changes; never while typing or while a pointer is down) ---------- */

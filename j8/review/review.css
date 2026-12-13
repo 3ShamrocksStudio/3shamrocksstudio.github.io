@@ -1,10 +1,10 @@
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
    J8NIX review: one decision at a time. Brand J8NIX v6: Mist page, Midnight ink, Royal action, Indigo + Sky for J8's voice,
-   Green = done, Heebo, radius 6 px, the J8 notch on J8's line only. */
-@font-face{font-family:"Heebo";src:url(../vendor/fonts/heebo-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
-@font-face{font-family:"Heebo";src:url(../vendor/fonts/heebo-hebrew.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
+   Sky = done (1.1.0, 13 Dec 2026: no green anywhere, Dave found it unexplained), Heebo, radius 6 px, the J8 notch on J8's line only. */
+@font-face{font-family:"Heebo";src:url(../../vendor/fonts/heebo-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Heebo";src:url(../../vendor/fonts/heebo-hebrew.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
 :root{--page:#F2F5FC;--card:#FFFFFF;--line:#E4E8F3;--line-2:#C9D0E4;--ink:#060833;--ink-2:#3A4266;--ink-3:#586475;
-  --royal:#2A44C6;--sky:#2AB9FF;--indigo:#202663;--green:#32CC00;--orange:#FF9700;--red:#C8283A;--r:6px;--std:cubic-bezier(.4,0,.2,1)}
+  --royal:#2A44C6;--sky:#2AB9FF;--indigo:#202663;--orange:#FF9700;--red:#C8283A;--r:6px;--std:cubic-bezier(.4,0,.2,1)}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{background:var(--page);color:var(--ink);font:400 16px/1.5 "Heebo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;overflow-x:hidden}
@@ -19,7 +19,7 @@ button,input{font:inherit;color:inherit}
 .mk img{width:14px;height:30px}
 .prog .bar{flex:1;display:flex;gap:4px;min-width:40px}
 .prog .bar i{flex:1;height:4px;border-radius:2px;background:var(--line-2)}
-.prog .bar i.done{background:var(--green)}
+.prog .bar i.done{background:var(--sky)}
 .prog .bar i.now{background:var(--royal)}
 .all{font-size:14px;font-weight:600;color:var(--royal);text-decoration:none;white-space:nowrap;padding:8px 4px}
 .all:hover{text-decoration:underline}
@@ -59,7 +59,7 @@ button,input{font:inherit;color:inherit}
 .btn svg{width:26px;height:26px;flex:none}
 .btn:active{transform:scale(.98)}
 .btn[disabled]{opacity:.5;cursor:default}
-.ok{background:var(--ink);color:#fff;--j8-accent:var(--green)}
+.ok{background:var(--ink);color:#fff;--j8-accent:var(--sky)}
 .chg{background:var(--card);color:var(--ink);--j8-accent:var(--royal)}
 @media (hover:hover){.ok:hover{background:#121752}.chg:hover{background:#E9EDF7}}
 
@@ -75,7 +75,7 @@ button,input{font:inherit;color:inherit}
 
 .toast{position:fixed;left:50%;top:max(64px,calc(env(safe-area-inset-top) + 50px));transform:translate(-50%,-12px);white-space:nowrap;opacity:0;pointer-events:none;
   background:var(--ink);color:#fff;border-radius:var(--r);padding:10px 12px 10px 14px;display:flex;align-items:center;gap:10px;font-weight:600;
-  transition:transform .25s var(--std),opacity .25s var(--std);--j8-accent:var(--green);z-index:9}
+  transition:transform .25s var(--std),opacity .25s var(--std);--j8-accent:var(--sky);z-index:9}
 .toast svg{width:24px;height:24px}
 .toast.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .toast.err{background:var(--red);--j8-accent:#fff}
@@ -119,3 +119,18 @@ button,input{font:inherit;color:inherit}
 .pin-ed{position:absolute;display:flex;gap:6px;width:min(340px,80%);background:#fff;padding:6px;border-radius:var(--r);box-shadow:0 6px 20px rgba(6,8,51,.25);z-index:2}
 .pin-ed input{flex:1;min-width:0;height:44px;border:2px solid var(--royal);border-radius:var(--r);padding:0 10px;font-size:15px}
 .pin-ed .ico{width:44px;height:44px}
+
+/* 1.1.0: items you already commented on wait with the team, out of your way, until they are redone */
+.team{margin-top:6px}
+.team>button{background:none;border:0;padding:6px 0;color:var(--ink-2);font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.team>button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.team>button[aria-expanded="true"]{color:var(--ink)}
+.team ul{list-style:none;margin:4px 0 0;padding:0;display:none;flex-direction:column;gap:6px}
+.team.open ul{display:flex}
+.team li{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.team li button{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 12px;cursor:pointer}
+.team li b{display:block;font-weight:600;font-size:15px}
+.team li span{display:block;font-size:14px;color:var(--ink-3)}
+.team li p{display:none;margin:8px 0 0;font-size:14px;color:var(--ink-2);white-space:pre-line}
+.team li.x p{display:block}
+.back{display:block;margin-top:6px;font-size:14px;color:#D6DBF5}

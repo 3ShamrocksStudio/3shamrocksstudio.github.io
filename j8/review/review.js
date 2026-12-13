@@ -1,5 +1,9 @@
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
-   J8NIX review 1.0.0 (13 Dec 2026). One pending item at a time, live from j8_approvals through j8-data.js (window.J8):
+   J8NIX review 1.1.0 (13 Dec 2026, staging at /j8/review/next/): one clear path. Order = due today or late first, then income work
+   (SH✡MER Command, 3Shamrocks services), then by date; an item that waits for another goes right after it. An item you commented on
+   leaves your list and waits "with the team" until it is redone (revised_at after your note, or the team's reply says it changed);
+   then it comes back with your note on it. No green: Sky marks done.
+   1.0.0 (13 Dec 2026). One pending item at a time, live from j8_approvals through j8-data.js (window.J8):
    Approve = J8.approvals.approve (the same write as the full app, signed in as you); Change it = a note on that draft
    (J8.inbox.send with the approval id) for the team to redo, the draft itself is left untouched. Nothing is sent from here. */
 (function () {
@@ -85,21 +89,65 @@
     if (asked) note.unshift('You asked for ' + String(asked).slice(0, 140));
     var wn = when(a.scheduled_for || ex.scheduled_for); if (wn) note.push(wn);
     if (byHand(a)) note.push('You post it after you approve');
-    return '<div class="why"><p>' + s + '</p><small>' + esc(note.join('. ')) + '.</small></div>';
+    var dn = doneNote(a), back = dn ? '<small class="back" dir="auto">Redone after your note: ' + esc(short(dn.text, 110)) + '</small>' : '';
+    return '<div class="why"><p>' + s + '</p><small>' + esc(note.join('. ')) + '.</small>' + back + '</div>';
   }
 
   /* ---------- flow ---------- */
-  function pending() {
-    return J8.approvals.pending().filter(function (a) { return a.kind !== 'template'; });
+  /* ---------- what is yours now, what is with the team, in what order ---------- */
+  var INCOME = { 'p-command': 1, 'p-services': 1 };   /* engine A council pilots, engine B Launch Sprint (operating brief, 13 Dec 2026) */
+  var CHANGED = /\b(fixed|rewr[io]te|rewritten|cut|shortened|now says|changed|updated the|new version|redone|replaced)\b/i;
+  function t(s) { var d = new Date(s); return isNaN(d) ? null : d.getTime(); }
+  function notes(a) {   /* your comments on this draft (a person wrote them: author is set) */
+    return (J8.inbox.forApproval(a.id) || []).filter(function (m) { return m.author; })
+      .map(function (m) { var ex = m.extra || {}; return { at: t(m.at), text: String(m.text || ''), reply: String(m.reply || ''), replied: t(ex.answered_at) || t(m.updated_at) }; })
+      .filter(function (m) { return m.at; }).sort(function (x, y) { return x.at - y.at; });
   }
+  function lastLine(r) { var L = String(r || '').split('\n').map(function (l) { return l.replace(/^\d{1,2}:\d{2}\s*[\u2014-]\s*/, '').trim(); }).filter(Boolean); return L[L.length - 1] || ''; }
+  /* once j8_approvals.revised_at exists it alone decides; until then the team's reply saying it changed the draft counts */
+  function handled(a, m) { if ('revised_at' in a) { var rv = t(a.revised_at); return !!rv && rv > m.at; } return CHANGED.test(lastLine(m.reply)); }
+  function openNote(a) { var N = notes(a).filter(function (m) { return !handled(a, m); }); return N[N.length - 1] || null; }
+  function doneNote(a) { var N = notes(a).filter(function (m) { return handled(a, m); }); return N[N.length - 1] || null; }
+  function endOfToday() { var s = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jerusalem' }); return t(s + 'T23:59:59+02:00'); }
+  function dueOf(a) {
+    var ex = a.extra || {}, v = a.due_at || a.scheduled_for || ex.scheduled_for || ex.due_at; if (!v) return null;
+    var d = t(v); if (d) return d;
+    return /^\s*(today|tonight)\b/i.test(String(v)) ? endOfToday() : null;   /* free text like 'today 13:00' counts as today */
+  }
+  function order(L) {
+    var eod = endOfToday();
+    var k = function (a) { var d = dueOf(a); return { g: d != null && d <= eod ? 0 : INCOME[a.product] ? 1 : 2, d: d == null ? Infinity : d, m: INCOME[a.product] ? 0 : 1 }; };
+    var S = L.map(function (a, n) { return { a: a, n: n, k: k(a) }; }).sort(function (x, y) { return x.k.g - y.k.g || x.k.m - y.k.m || x.k.d - y.k.d || x.n - y.n; }).map(function (o) { return o.a; });
+    var ids = {}; S.forEach(function (a) { ids[a.id] = 1; });   /* waits for another item: goes right after it */
+    var after = function (a) { return list(a.blocked_by).concat(list((a.extra || {}).blocked_until)).filter(function (b) { return ids[b]; }); };
+    var out = [], later = S.filter(function (a) { return after(a).length; });
+    S.forEach(function (a) { if (later.indexOf(a) < 0) out.push(a); });
+    later.forEach(function (a) { var at = -1; after(a).forEach(function (b) { var j = out.findIndex(function (x) { return x.id === b; }); if (j > at) at = j; }); out.splice(at + 1, 0, a); });
+    return out;
+  }
+  function all() { return J8.approvals.pending().filter(function (a) { return a.kind !== 'template'; }); }
+  function pending() { return order(all().filter(function (a) { return !openNote(a) || done[a.id] === 'ok'; })); }
+  function withTeam() { return all().filter(function (a) { return openNote(a) && done[a.id] !== 'ok'; }); }
+  function short(s, n) { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '\u2026' : s; }
+  function title(a) { return String(a.ask || (a.extra || {}).ask || a.label || 'Draft').replace(/:\s*needs your OK/i, '').replace(/\?$/, ''); }
+  function team() {
+    var box = document.getElementById('team'), L = withTeam(), open = box.classList.contains('open');
+    box.hidden = !ready || !L.length; if (box.hidden) { box.innerHTML = ''; return; }
+    box.innerHTML = '<button type="button" aria-expanded="' + open + '">' + L.length + ' with the team, back after your notes are done</button><ul>'
+      + L.map(function (a) { var m = openNote(a), r = lastLine(m.reply);
+        return '<li><button type="button"><b dir="auto">' + esc(short(title(a), 70)) + '</b><span dir="auto">You said: ' + esc(short(m.text, 80)) + '</span><p dir="auto">' + esc(r ? 'Team: ' + r : 'The team has not answered yet.') + '</p></button></li>'; }).join('') + '</ul>';
+  }
+  document.getElementById('team').addEventListener('click', function (e) {
+    var li = e.target.closest('li'); if (li) { li.classList.toggle('x'); return; }
+    if (e.target.closest('.team>button')) { var b = e.currentTarget; b.classList.toggle('open'); team(); }
+  });
   function refresh() {
     var cur = items[i] && items[i].id;
     var fresh = pending(), keep = {};
     fresh.forEach(function (a) { keep[a.id] = 1; });
-    /* keep the order you are working in; new items join at the end */
-    var known = items.filter(function (a) { return keep[a.id] || done[a.id]; }).map(function (a) { return fresh.filter(function (f) { return f.id === a.id; })[0] || a; });
-    fresh.forEach(function (a) { if (!known.some(function (x) { return x.id === a.id; })) known.push(a); });
-    items = known;
+    /* 1.1.0: what you decided stays where it was; what is left always follows the money-first order */
+    var decided = items.filter(function (a) { return done[a.id] && !keep[a.id]; });
+    items = decided.concat(fresh);
     var ni = items.findIndex(function (a) { return a.id === cur; });
     i = ni >= 0 ? ni : Math.max(0, items.findIndex(function (a) { return !done[a.id]; }));
     var el = stage.querySelector('.item');
@@ -107,6 +155,7 @@
   }
   function left() { return items.filter(function (a) { return !done[a.id]; }).length; }
   function progress() {
+    team();
     var n = items.length, l = left();
     document.getElementById('count').textContent = !ready ? 'Loading' : !n ? 'Nothing to review' : l ? (items.indexOf(items[i]) + 1) + ' of ' + n + ' to review' : 'All ' + n + ' reviewed';
     document.getElementById('bar').innerHTML = items.map(function (a, k) { return '<i class="' + (done[a.id] ? 'done' : k === i && l ? 'now' : '') + '"></i>'; }).join('');
@@ -159,7 +208,7 @@
   function change(t) {
     var a = items[i]; busy(true); done[a.id] = 'chg';
     J8.inbox.send(a.product || 'p-general', 'Change request on "' + (a.label || a.id) + '": ' + t, null, a.id).then(function () {
-      done[a.id] = 'chg'; show('Sent to the team. J8 will bring it back'); go(1);
+      done[a.id] = 'chg'; show('Sent. It waits with the team until it is redone'); go(1);
     }, function () { delete done[a.id]; busy(false); show('Not sent. Try again', null, true); });
   }
 
@@ -219,7 +268,7 @@
   });
   stage.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (e.target.classList.contains('ask')) { var v = e.target.t.value.trim(); if (!v) { e.target.t.focus(); return; } change(v); }
+    if (e.target.classList.contains('ask')) { var f = e.target.elements.t, v = f.value.trim(); if (!v) { f.focus(); return; } change(v); }
   });
   function dictate(btn, input) {
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -261,7 +310,7 @@
 
   var wired = false;
   function start() {
-    if (!wired) { wired = true; J8.on('approvals', function () { if (ready) refresh(); }); J8.on('projects', function () { if (ready) render(0); }); }
+    if (!wired) { wired = true; J8.on('approvals', function () { if (ready) refresh(); }); J8.on('comments', function () { if (ready) refresh(); }); J8.on('projects', function () { if (ready) render(0); }); }
     J8.connect().then(function (ok) {
       var st = J8.status();
       if (!ok && st.error === 'signed_out') { gate('email'); return; }
