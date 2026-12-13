@@ -1,5 +1,5 @@
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
-   J8NIX review 1.6.0 (13 Dec 2026, Dave Markovich: "J8NIX ... must also upgrade to a >97/100 rate and grade"): nothing opens a new tab
+   J8NIX review 1.20.0 (13 Dec 2026, the link-fix buttons stay in view on phones and the skipped question keeps its Answer link; 1.19.0: the receipt says where the post goes; 1.18.0: posts you share yourself say so under the question; 1.17.0: receipts say when the link stayed in the text; 1.16.0: one-line receipt, the link reason sits under the question; 1.15.0: drafts that wait on the question go last after Answer later; 1.14.0: the beta question is answered right on the draft that needs it; 1.13.0: link fix is the main button, one heading on the question; 1.12.0: Approve always in reach, why folded, drafts that hang on the open question wait for it; 1.11.0: the team question on its own screen first, one-tap link fix, real hide of Back to Today; 1.10.0: Approve first and the question after it, link-rule warning, notes folded; 1.9.0: receipts name the draft, the team question on top, one Close; 1.8.0: answers in place, plain names; was 1.7.0, Dave Markovich: "J8NIX ... must also upgrade to a >97/100 rate and grade"): nothing opens a new tab
    (pages and PDFs show inside the card, other sites in a small popup window); a draft waits for Dave as soon as the team marks his note
    done; "with the team" stays folded below the draft and each item there takes a note; the receipt and end screen say what happens
    next with one clear button; the sign-in keeps what you typed.
@@ -22,6 +22,7 @@
   var items = [], done = {}, i = 0, ready = false, drafts = {}, receipt = null, signedOut = false, mail = '';   /* 1.2.0: drafts = your unsent words per item; receipt = the note you just sent */
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var Q = new URLSearchParams(location.search), ONE = Q.get('id'), PROJ = Q.get('p'), EMBED = Q.get('embed') === '1' && window.parent !== window;
+  if (EMBED) document.documentElement.classList.add('embedded');   /* 1.10.0: the popup bar already shows J8NIX */
   function closeMe() { try { window.parent.postMessage({ j8: 'close' }, location.origin); } catch (e) { } }
   var PRODUCT = { 'p-command': 'SH✡MER Command', 'p-services': '3Shamrocks services', 'p-general': '3Shamrocks Studio' };
 
@@ -40,8 +41,10 @@
     return String(x || '').replace(/^(Change request|Pinned comments|About post [\w-]+) on "[^"]*"[^:]*:\s*/i, '').replace(/^About post [\w-]+ \([^)]*\):\s*/i, '')
       .replace(/(\d)\s*[\u2013\u2014]\s*(?=\d)/g, '$1-').replace(/\s*[\u2013\u2014]\s*/g, ', ')
       .replace(/\bCRO\b/g, 'sales lead').replace(/\bCMO\b/g, 'marketing lead').replace(/\bCTO\b/g, 'tech lead').replace(/\bCOO\b/g, 'operations lead')
-      .replace(/\b(?:on|to) staging\b/gi, 'on a private test page').replace(/\bstaging\b/gi, 'private test page').replace(/\b(?:in )?the repo\b/gi, 'in our files').replace(/,?\s*\bbuild \d+\b/gi, '')
-      .replace(/\bas [\w.]+ \(([^)]+)\) page\b/i, ', $1 page').replace(/\b(?:post|prop|hol|ap)-\d{3,4}-[\w-]+\b/gi, 'this draft').trim();
+      .replace(/\b(?:is |was )?a file in (?:the repo|our files)\b/gi, 'is not on a link yet').replace(/\bThe 404\b/g, 'The broken link').replace(/\b404\b/g, 'broken link').replace(/\bYour Home\b/g, 'Today').replace(/\byour home screen\b/gi, 'Today').replace(/\b(?:on|to) staging\b/gi, 'on a private test page').replace(/\bstaging\b/gi, 'private test page').replace(/\b(?:in )?the repo\b/gi, 'in our files').replace(/,?\s*\bbuild \d+\b/gi, '')
+      .replace(/\bas [\w.]+ \(([^)]+)\) page\b/i, ', $1 page').replace(/\b(?:post|prop|hol|ap)-\d{3,4}-[\w-]+\b/gi, 'this draft')
+      .replace(/\b(?:Income hunter|Mac sender|Reply desk|Council hunter|Focus run|Comment desk|Holiday desk|Startup hunter|Agency hunter|Inbox watcher)\b/g, 'the team')
+      .replace(/\bToday has one question about ([^.]+)\. When you tap it,/g, 'There is one question about $1 at the top of your drafts. When you answer it,').replace(/\bIt was planned for this morning\./g, 'It was set for this morning, so it goes out soon after you approve.').replace(/^Post this /, 'Post the ').replace(/^(?:Re|Fwd?):\s*/i, '').replace(/\s+\u00b7\s+/g, ', ').replace(/([.!?]\s+)([a-z])/g, function (m0, a0, b0) { return a0 + b0.toUpperCase(); }).trim().replace(/^[a-z]/, function (c) { return c.toUpperCase(); });
   }
   function list(v) { return v == null ? [] : Array.isArray(v) ? v : [v]; }
   function when(s) {
@@ -51,7 +54,7 @@
     var t = d.toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem' });
     return (d < new Date() ? 'Was planned for ' : 'Goes out ') + t;
   }
-  function where(a) { return plain(String(a.channel || '').replace(/\s*\((Dave posts it|upload[^)]*)\)\s*/ig, ' ')).replace(/\s+,/g, ',').trim(); }
+  function where(a) { var c0 = String(a.channel || ''), pdf = /upload the pdf/i.test(c0); return plain(c0.replace(/\s*\((Dave posts it|[^)]*upload[^)]*)\)\s*/ig, ' ').replace(/\bDave['\u2019]s personal profile\b/i, 'your profile').replace(/\bDave['\u2019]s profile\b/i, 'your profile')).replace(/\s+,/g, ',').trim() + (pdf ? ', with a PDF' : ''); }
   function byHand(a) { return /dave posts it|upload the pdf|send by hand/i.test((a.channel || '') + ' ' + (a.label || '')); }
   function dirOf(t) { return /[֐-׿]/.test(String(t || '').slice(0, 200)) ? 'rtl' : 'ltr'; }
   function text(a) { return J8.approvals.textOf(a); }
@@ -85,12 +88,12 @@
     if (lu && (kind === 'site' || !body)) return '<div class="view live"><div class="vbar"><button type="button" class="vb" data-a="pin" aria-pressed="false">Pin a comment</button>'
       + '<span class="vhint">Tap the page where something should change</span><span class="vsp"></span></div>'
       + '<div class="frame"><iframe src="' + esc(lu) + '" title="Live preview of the page" loading="lazy"></iframe><div class="pins"></div></div></div>';
-    var shots = P.imgs.length ? '<div class="shots">' + P.imgs.map(function (u, k) { return '<img loading="lazy" src="' + esc(u) + '" alt="Image ' + (k + 1) + ' of ' + P.imgs.length + '">'; }).join('') + '</div>' : '';
+    var shots = P.imgs.length ? '<div class="shots">' + P.imgs.map(function (u, k) { return '<img loading="lazy" src="' + esc(u) + '" alt="' + esc('Image in the draft: ' + pname(a) + (P.imgs.length > 1 ? ', ' + (k + 1) + ' of ' + P.imgs.length : '')) + '">'; }).join('') + '</div>' : '';
     var links = openLinks(a, P);
     if (kind === 'site' && !body && P.imgs.length) return '<div class="view pics">' + shots + (links ? '<p>' + links + '</p>' : '') + '</div>';
     var head;
-    var pg = /\bas\s+([^@(]+?)\s+(?:\([^)]*\)\s*)?page\b/i.exec(a.channel || ''), ig = /as\s+(@[\w.]+)/i.exec(a.channel || '');
-    var author = pg ? pg[1] : ig ? ig[1] : 'Dave Markovich', ini = pg || ig ? author.replace(/^@/, '').slice(0, 2).toUpperCase() : 'DM';
+    var pg = /\bas\s+([^@(]+?)\s+(?:\(([^)]*)\)\s*)?page\b/i.exec(a.channel || ''), ig = /as\s+(@[\w.]+)/i.exec(a.channel || '');
+    var author = pg ? (pg[2] || pg[1]) : ig ? ig[1] : 'Dave Markovich', ini = pg || ig ? author.replace(/^@/, '').slice(0, 2).toUpperCase() : 'DM';
     if (kind === 'post') head = '<div class="who"><span class="av">' + esc(ini) + '</span><div><b>' + esc(author) + '</b><span>' + esc(where(a) || 'Post') + '</span></div></div>';
     else if (a.to) head = '<div class="who"><span class="av">' + esc(String(a.to).trim().charAt(0).toUpperCase() || '@') + '</span><div><b>To ' + esc(a.to) + '</b><span>' + esc(where(a) || a.channel || '') + '</span></div></div>';
     else head = '<div class="who"><span class="av">J8</span><div><b>' + esc(productName(a)) + '</b><span>' + esc(where(a) || a.link || '') + '</span></div></div>';
@@ -107,12 +110,17 @@
     else if (k === 'site') s = 'Approve this change on <strong>' + esc(page || 'the site') + '</strong>.';
     else if (a.to) s = 'Approve this message to <strong>' + esc(a.to) + '</strong>.';
     else s = esc(plain(String(a.label || 'Approve this').replace(/:\s*needs your OK/i, ''))) + '.';
-    var ex = a.extra || {}, note = [productName(a)];
-    if (asked) note.unshift('You asked for ' + plain(asked));
+    var pn = String(productName(a)).replace(/\s*\([^)]*\)\s*/g, ' ').trim(), ex = a.extra || {}, note = [];
+    if (asked) { var as = plain(asked).replace(/\s*\((\d{1,2} [A-Z][a-z]{2})\)/, ' on $1').replace(/^[A-Z](?=[a-z])/, function (c) { return c.toLowerCase(); }); note.push('You asked for ' + as + (as.indexOf(pn) < 0 ? ', for ' + pn : '')); }
+    else note.push('For ' + pn);
     var wn = when(a.scheduled_for || ex.scheduled_for); if (wn && !ask) note.push(wn);
-    if (byHand(a)) note.push('You post it after you approve');
-    var dn = doneNote(a), back = dn ? '<small class="back" dir="auto">Redone after your note: ' + esc(plain(dn.text)) + '</small>' : '';
-    return '<div class="why"><p>' + s + '</p><small>' + esc(note.join('. ')) + '.</small>' + back + '</div>';
+    var self = byHand(a) ? '<p class="selfp">You post this one yourself. After you approve, the text is ready to copy here.</p>' : '';
+    var dn = doneNote(a), back = dn ? '<details class="back"><summary>Changed after your note</summary><p dir="auto">You wrote: \u201c' + esc(plain(dn.text)) + '\u201d</p></details>' : '';
+    var body0 = a.kind === 'post' ? String(text(a) || '') : '', lnk = /linkedin/i.test(w + ' ' + (a.channel || '')) && /https?:\/\/\S+/.test(body0);
+    LNK = lnk; var warn = lnk ? '<p class="attn">The link is in the post text. Your rule puts links in the first comment.</p>' : '';
+    s = s.replace(/^Post the (.+? post) (on|in) /, 'Share the $1 $2 ');
+    var dn2 = doneNote(a);
+    return '<div class="why"><p>' + s + '</p>' + self + warn + '<details class="whyd"><summary>Why this draft</summary><p>' + esc(note.join('. ')) + '.</p>' + (dn2 ? '<p dir="auto">Changed after your note: \u201c' + esc(plain(dn2.text)) + '\u201d</p>' : '') + '</details></div>';
   }
 
   /* ---------- flow ---------- */
@@ -151,31 +159,65 @@
     return J8.approvals.pending().filter(function (a) { return a.kind !== 'template' && (!ONE || a.id === ONE) && (!PROJ || a.product === PROJ); });
   }
   function closed() {   /* the draft a link points at is no longer waiting for you: say what happened to it */
-    var a = (J8.raw('approvals') || {})[ONE]; if (!a) return { h: 'This draft is gone', p: 'It was removed or replaced. Nothing waits for you here.' };
-    var st = a.status || 'pending', W = { sent: ['Already sent', 'It went out. Nothing to do.'], approved: ['Already approved', 'It goes out on its planned time.'], edited: ['Already approved', 'It goes out with your change.'],
-      queued: ['Already in the send line', 'Nothing to do.'], killed: ['Stopped', 'This draft will not go out.'] }[st];
-    var at = t(a.sent_at || a.decided_at), lb = plain(String(a.ask || (a.extra || {}).ask || a.label || '').replace(/:\s*needs your OK/i, '').replace(/\?$/, ''));
-    var on = at ? ' on ' + new Date(at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem' }).replace(',', ' at') : '';
-    var P = { sent: 'This draft went out' + on + '. Nothing to do.', approved: 'You approved it' + on + '. It goes out on its planned time.', edited: 'You approved it with your change' + on + '.', queued: 'It is in the send line. Nothing to do.', killed: 'You stopped it' + on + '. It will not go out.' }[st];
-    lb = lb || title(a);
-    return W ? { h: W[0], p: (lb ? '"' + short(lb, 90) + '". ' : '') + P, a: a } : null;
+    var AP = J8.raw('approvals') || {}, a = AP[ONE];
+    if (!a) {
+      var nv = Object.keys(AP).map(function (k) { return Object.assign({ id: k }, AP[k]); }).filter(function (x) { return x.extra && x.extra.replaces === ONE; })[0];
+      if (nv && (nv.status || 'pending') === 'pending') return { h: 'There is a new version', p: 'The team replaced this draft with a new version. It waits for your OK.', gone: true, nv: nv.id };
+      if (nv) return { h: 'This draft was replaced', what: title(nv), p: 'The team replaced it with a new version, which is already ' + ({ sent: 'sent', approved: 'approved', edited: 'approved', queued: 'in the send line', killed: 'stopped' }[nv.status] || 'decided') + '.', gone: true };
+      return { h: 'This draft is not here any more', p: 'It was taken out of J8NIX, so nothing will go out from this link.', gone: true, hint: 'For example: what happened to this draft?' };
+    }
+    var st = a.status || 'pending', H = { sent: 'Already sent', approved: 'Already approved', edited: 'Already approved', queued: 'Already in the send line', killed: 'Stopped' }[st];
+    if (!H) return null;
+    var at = t(a.sent_at || a.decided_at), dt = at ? new Date(at) : null, today = dt && dt.toDateString() === new Date().toDateString();
+    var on = dt ? (today ? ' today' : ' on ' + dt.toLocaleString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Asia/Jerusalem' })) + ' at ' + hm(at) : '';
+    var nm = a.kind === 'application' && a.to ? pname(a) : '', what = nm ? '' : a.kind === 'email' && a.subject ? plain(a.subject) : title(a);
+    var lead = nm || 'It', P = { sent: lead + ' went out' + on + '. You’re all set here.', approved: 'You approved it' + on + '. It goes out on its planned time.', edited: 'You approved it with your change' + on + '. It goes out on its planned time.', queued: lead + ' is in the send line. You’re all set here.', killed: 'You stopped it' + on + '. It will not go out.' }[st];
+    if (a.kind === 'email' && a.to) P = (st === 'sent' || st === 'queued' ? 'Email to ' : 'Your email to ') + plain(a.to) + '. ' + P;
+    return { h: H, what: what ? short(what, 120) : '', p: P, a: a };
+  }
+  function subj(a) {   /* "Is this Launch Sprint page ready ...?" reads as "The Launch Sprint page" */
+    var x = first(title(a)).replace(/\?$/, ''), m = /^(?:is|are) (?:this|the) (.+?) (?:ready|ok|good|right|done)\b/i.exec(x) || /^Post (?:this|the) (.+?)(?: on | in | right after|$)/i.exec(x);
+    return m ? 'The ' + m[1] : short(x, 90);
   }
   function pending() { return order(all().filter(function (a) { return !openNote(a) || done[a.id] === 'ok'; })); }
   function withTeam() { return all().filter(function (a) { return openNote(a) && done[a.id] !== 'ok'; }); }
   function short(s, n) { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '\u2026' : s; }
-  function title(a) { if (/^send by\b|^post\b$/i.test(String(a.ask || (a.extra || {}).ask || a.label || '').trim()) && (a.subject || a.to)) return plain(a.subject ? a.subject + (a.to ? ', to ' + a.to : '') : 'Email to ' + a.to); return plain(String(a.ask || (a.extra || {}).ask || a.label || '').replace(/:\s*needs your OK/i, '').replace(/\?$/, '')) || productName(a); }
+  function first(x) { x = String(x || ''); var m = /^(.{12,}?[.?!])\s/.exec(x); return m ? m[1] : x; }
+  function recName(a) { var w = where(a) || a.channel || '', pl = (/linkedin|instagram|facebook/i.exec(w) || [])[0], k = a.kind === 'post' ? (pl ? { linkedin: 'LinkedIn', instagram: 'Instagram', facebook: 'Facebook' }[pl.toLowerCase()] + ' post' : 'Post') : a.kind === 'email' ? 'Email' + (a.to ? ' to ' + plain(String(a.to).split(/\s*[\u00b7,(]/)[0]) : '') : a.kind === 'application' ? 'Job application' : 'Draft'; return k; }
+  function pname(a) {   /* 1.9.0: "the 2027 council budget post", "your job application to MIND" */
+    var ask = plain(String(a.ask || (a.extra || {}).ask || a.label || '')), m = /^Post (?:this|the) (.+?)(?: on | in | right after|\?|$)/i.exec(ask);
+    if (m) return 'The ' + m[1].replace(/\s*\([^)]*\)/g, '') + (/\bpost$/i.test(m[1]) ? '' : ' post');
+    if (a.kind === 'application' && a.to) return 'Your job application to ' + plain(a.to).replace(/,\s*/, ' (').replace(/^([^(]+\(.*)$/, '$1)');
+    if (a.kind === 'email' && a.to) return 'Your email to ' + plain(String(a.to).split(/\s*[\u00b7,(]/)[0]);
+    return recName(a);
+  }
+  function hint(a) { var k = a && a.kind; return k === 'email' || k === 'application' ? 'For example: follow up next week' : k === 'site' ? 'For example: add the price table' : k === 'post' ? 'For example: post it again next week' : 'For example: make it shorter'; }
+  function title(a) { if ((a.kind === 'email' || /^send by\b|^post\b$/i.test(String(a.ask || (a.extra || {}).ask || a.label || '').trim())) && (a.subject || a.to)) return plain(a.subject ? a.subject + (a.to ? ', to ' + a.to : '') : 'Email to ' + a.to); if (a.kind === 'application' && a.to) return plain('Job application to ' + a.to); return plain(String(a.ask || (a.extra || {}).ask || a.label || '').replace(/:\s*needs your OK/i, '').replace(/\?$/, '')) || productName(a); }
   function team() {
     var box = document.getElementById('team'), L = withTeam(), open = box.classList.contains('open');
     if (box.querySelector('textarea') && [].some.call(box.querySelectorAll('textarea'), function (x) { return x.value.trim() || document.activeElement === x; })) return;
-    box.hidden = !ready || !L.length; if (box.hidden) { box.innerHTML = ''; return; }
-    box.innerHTML = '<button type="button" aria-expanded="' + open + '">' + L.length + ' with the team, back after your notes are done</button><ul>'
+    box.hidden = !ready || !L.length || !!stage.querySelector('.qfirst') || !!(ONE && !items.length && L.some(function (a) { return a.id === ONE; })); if (box.hidden) { box.innerHTML = ''; return; }
+    box.innerHTML = '<button type="button" aria-expanded="' + open + '">' + L.length + (L.length === 1 ? ' draft is' : ' drafts are') + ' being redone after your notes. They come back here.</button><ul>'
       + L.map(function (a) { var m = openNote(a), r = lastLine(m.reply);
         var x = openT[a.id] ? ' class="x"' : '';
         return '<li' + x + ' data-id="' + esc(a.id) + '"><button type="button" aria-expanded="' + !!openT[a.id] + '"><b dir="auto">' + esc(title(a)) + '</b><span dir="auto">You wrote at ' + esc(hm(m.at)) + ': ' + esc(plain(m.text)) + '</span></button>'
-          + '<div class="tx"><p dir="auto">' + esc(r ? 'Team: ' + plain(r) : 'The team has not answered yet.') + '</p>' + (r && /\b(your home|home screen|today)\b|\bone question\b/i.test(r) ? '<p><a class="lnk" href="../v21/#today" data-a="today">Open Today, where the question waits</a></p>' : '') + '<form class="tn"><textarea name="t" rows="1" placeholder="Add to your note" aria-label="Add to your note on ' + esc(title(a)) + '"></textarea><button type="submit" class="ico send" aria-label="Send"><svg aria-hidden="true"><use href="#i-send"/></svg></button></form></div></li>'; }).join('') + '</ul>';
+          + '<div class="tx"><p dir="auto">' + esc(r ? 'Team: ' + plain(r) : 'The team has not answered yet.') + '</p>' + '' + '<form class="tn"><textarea name="t" rows="1" placeholder="Add to your note" aria-label="Add to your note on ' + esc(title(a)) + '"></textarea><button type="submit" class="ico send" aria-label="Send"><svg aria-hidden="true"><use href="#i-send"/></svg></button></form></div></li>'; }).join('') + '</ul>';
   }
-  var openT = {};
-  document.addEventListener('click', function (e) { var g = e.target.closest('[data-a=today]'); if (!g || !EMBED) return; e.preventDefault(); try { window.parent.postMessage({ j8: 'go', to: '#today' }, location.origin); } catch (e2) { } });
+  var openT = {}, qSaved = '';
+  function qTask() { var T = J8.raw('tasks') || {}; return Object.keys(T).map(function (k) { return Object.assign({ id: k }, T[k]); }).filter(function (k) { return String(k.owner || '').toLowerCase() === 'dave' && (k.status || 'open') === 'open' && k.extra && k.extra.ask && k.extra.ask.options && !k.extra.routine; }).sort(function (a, b) { return String(b.created || b.updated_at || '').localeCompare(String(a.created || a.updated_at || '')); })[0]; }
+  function qBox() {   /* 1.8.0: the team's one question is answered right here, no jump to another screen */
+    if (qSaved) return '<p class="qok" role="status">' + esc(qSaved) + '</p>';
+    var k = qTask(); if (!k) return '';
+    return '<div class="qa"><p dir="auto"><b>' + esc(plain(k.title)) + '</b></p><div class="qo">' + k.extra.ask.options.map(function (v) { return '<button type="button" class="btn ghost" data-a="qans" data-id="' + esc(k.id) + '" data-v="' + esc(String(v)) + '">' + esc(String(v)) + '</button>'; }).join('') + '</div></div>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-a=qans]'); if (!b) return; e.preventDefault();
+    var id = b.dataset.id, v = b.dataset.v, k = (J8.raw('tasks') || {})[id] || {};
+    [].forEach.call(b.parentNode.querySelectorAll('button'), function (z) { z.disabled = true; });
+    J8.inbox.send(k.project_id || 'p-general', v, id).then(function () { return J8.tasks.done(id); }).then(function () { qSaved = 'Saved: "' + v + '". The team takes it from here.'; team(); if (ready && !ONE && !receipt) render(0); }, function () { [].forEach.call(b.parentNode.querySelectorAll('button'), function (z) { z.disabled = false; }); });
+  });
+  function qHash() { var T = J8.raw('tasks') || {}, L = Object.keys(T).map(function (k) { return Object.assign({ id: k }, T[k]); }).filter(function (k) { return String(k.owner || '').toLowerCase() === 'dave' && (k.status || 'open') === 'open' && k.extra && k.extra.ask; }).sort(function (a, b) { return String(b.created || b.updated_at || '').localeCompare(String(a.created || a.updated_at || '')); }); return L[0] && /^[\w-]{1,80}$/.test(L[0].id) ? '/' + L[0].id : ''; }
+  document.addEventListener('click', function (e) { var g = e.target.closest('[data-a=today]'); if (!g || !EMBED) return; e.preventDefault(); try { window.parent.postMessage({ j8: 'go', to: '#today' + qHash() }, location.origin); } catch (e2) { } });
   document.getElementById('team').addEventListener('click', function (e) {
     var lb = e.target.closest('li>button'); if (lb) { var id = lb.parentNode.dataset.id; openT[id] = !openT[id]; team(); return; }
     if (e.target.closest('.team>button')) { var b = e.currentTarget; b.classList.toggle('open'); team(); }
@@ -189,6 +231,7 @@
   function refresh() {
     var cur = items[i] && items[i].id;
     var fresh = pending(), keep = {};
+    if (qSkip && !qSaved) fresh = fresh.filter(function (a) { return !hangs(a); }).concat(fresh.filter(hangs));   /* 1.15.0 */
     fresh.forEach(function (a) { keep[a.id] = 1; });
     /* 1.1.0: what you decided stays where it was; what is left always follows the money-first order */
     var decided = items.filter(function (a) { return done[a.id] && !keep[a.id]; });
@@ -203,7 +246,7 @@
   function progress() {
     team();
     var n = items.length, l = left();
-    document.getElementById('count').textContent = !ready ? (signedOut ? 'Sign in' : 'Opening') : !n ? 'Nothing to review' : ONE ? (l ? 'One draft for your OK' : 'Done') : l ? (items.indexOf(items[i]) + 1) + ' of ' + n + (n - l ? ', ' + (n - l) + ' done' : ' to review') : 'All ' + n + ' reviewed';
+    document.getElementById('count').textContent = !ready ? (signedOut ? '' : 'Opening') : !n ? (ONE ? 'This draft' : 'Nothing to review') : ONE ? (l ? 'One draft for your OK' : 'Done') : l ? (items.indexOf(items[i]) + 1) + ' of ' + n + (n - l ? ', ' + (n - l) + ' done' : ' to review') : 'All ' + n + ' reviewed';
     var fl = document.querySelector('.all'); if (fl) fl.hidden = EMBED || signedOut;
     document.getElementById('bar').innerHTML = items.map(function (a, k) { return '<i class="' + (done[a.id] ? 'done' : k === i && l ? 'now' : '') + '"></i>'; }).join('');
   }
@@ -212,32 +255,54 @@
     if (!ready) return;
     if (receipt) { showReceipt(); return; }
     if (!left()) {
-      var c = ONE && !items.length ? closed() : null, h = c ? c.h : ONE || PROJ ? 'Done here' : 'All clear', p = c ? c.p : last && done[last.a.id] === 'ok' ? 'Approved at ' + hm(last.at) + ': "' + short(title(last.a), 70) + '". ' + last.to + '.' : ONE ? 'Your answer is saved. J8 takes it from here.' : 'Nothing waits for you. J8 takes it from here.';
+      var c = ONE && !items.length ? closed() : null, wt = !c && ONE && !last && withTeam().filter(function (a) { return a.id === ONE; })[0];
+      if (wt) { var wn0 = openNote(wt), wr = lastLine(wn0.reply); var by = /\bby (\d{1,2} [A-Z][a-z]{2})\b/.exec(wr || ''); c = { h: 'With the team', p: subj(wt) + ' is with the team after your note. ' + (by ? 'It comes back to you by ' + by[1] + '.' : 'It comes back here for your OK.'), a: wt, full: wn0.text ? 'You wrote at ' + hm(wn0.at) + ': ' + plain(wn0.text) + (wr ? '\nTeam: ' + plain(wr) : '') : '', fullT: wr ? 'Read your note and the team\u2019s answer' : 'Read your note' }; }
+      var h = c ? c.h : last && done[last.a.id] === 'ok' ? 'Approved' : ONE || PROJ ? 'Done here' : 'All clear', p = c ? c.p : last && done[last.a.id] === 'ok' ? pname(last.a) + ' was approved at ' + hm(last.at) + (last.lnk || '') + '. ' + last.to + '.' : ONE ? 'Your answer is saved. J8 takes it from here.' : 'Nothing waits for you. J8 takes it from here.';
       var nb = (c && (c.a || ONE)) || (ONE && last), undoL = !c && last && done[last.a.id] === 'ok' && !last.sent;
       var more = (ONE || PROJ) && J8.approvals.pending().filter(function (a) { return a.kind !== 'template' && !openNote(a); }).length;
-      stage.innerHTML = '<div class="end"><img class="wm" src="../brand/j8nix-wordmark-2026-11-17.svg" alt="J8NIX" width="138" height="48"><h1>' + esc(h) + '</h1><p>' + esc(p) + '</p>'
-        + (more ? '<a class="btn ok" href="./' + (EMBED ? '?embed=1' : '') + '"><svg aria-hidden="true"><use href="#i-send"/></svg>Review the next ' + (more === 1 ? 'draft' : more + ' drafts') + '</a>' : '')
+      stage.innerHTML = '<div class="end"><h1>' + esc(h) + '</h1>' + (c && c.what ? '<p class="what" dir="auto"><bdi>' + esc(c.what) + '</bdi></p>' : '') + '<p>' + esc(p).replace(/&quot;([^&]{1,200}?)&quot;|"([^"]{1,200}?)"/, function (m0, x, y) { return '"<bdi>' + (x || y) + '</bdi>"'; }) + '</p>'
+        + (c && c.full ? '<details class="full"><summary>' + esc(c.fullT || 'Read the team\u2019s full answer') + '</summary><p dir="auto">' + esc(c.full) + '</p></details>' : '')
+        + (c && c.nv ? '<a class="btn ok" href="./?id=' + encodeURIComponent(c.nv) + (EMBED ? '&embed=1' : '') + '"><svg aria-hidden="true"><use href="#i-send"/></svg>Open the new version</a>' : c && c.gone && !more ? '<a class="btn ok" href="./' + (EMBED ? '?embed=1' : '') + '"><svg aria-hidden="true"><use href="#i-send"/></svg>Open your drafts</a>' : '')
+        + (more ? '<a class="btn ok" href="./' + (EMBED ? '?embed=1' : '') + '"><svg aria-hidden="true"><use href="#i-send"/></svg>' + (qTask() && !qSaved ? 'Review 1 question and ' + (more === 1 ? '1 draft' : more + ' drafts') : 'Review the next ' + (more === 1 ? 'draft' : more + ' drafts')) + '</a>' : '')
         + (undoL ? '<p><button type="button" class="undo" data-a="undo">Undo the approval</button></p>' : '')
-        + (cnSaved ? '<p class="cnok" role="status">' + esc(cnSaved) + '</p>' : nb ? '<form class="cn" autocomplete="off"><label for="cnt">Something to add or fix? Tell the team.</label><div class="cnr"><textarea id="cnt" name="t" rows="2" maxlength="400" placeholder="For example: post it again next week">' + esc(drafts.cn || '') + '</textarea><button type="submit" class="btn chg"><svg aria-hidden="true"><use href="#i-send"/></svg>Send</button></div></form>' : '')
-        + (EMBED ? '<button type="button" class="btn ' + (more ? 'ghost' : 'ok') + '" data-a="close"><svg aria-hidden="true"><use href="#i-ok"/></svg>Close</button>' : more ? '' : '<p><a href="../v21/#today">Back to Today</a></p>') + '</div>';
+        + (cnSaved ? '<p class="cnok" role="status">' + esc(cnSaved) + '</p>' : nb ? '<form class="cn" autocomplete="off"><label for="cnt">Something to add or fix? Tell the team.</label><div class="cnr"><textarea id="cnt" name="t" rows="2" maxlength="400" placeholder="' + esc((c && c.hint) || hint((c && c.a) || (last && last.a))) + '">' + esc(drafts.cn || '') + '</textarea><button type="submit" class="btn chg"><svg aria-hidden="true"><use href="#i-send"/></svg>Send</button></div></form>' : '')
+        + (EMBED ? '' : more ? '' : '<p><a href="../v21/#today">Back to Today</a></p>') + '</div>';
       var cb = stage.querySelector('.end .btn'); if (cb && !nb) cb.focus();
       return;
     }
+    if (!ONE && !qSkip && !qSaved && qTask()) { renderQ(); return; }
     if (done[items[i].id]) i = next(1);
     var a = items[i];
     var el = document.createElement('article');
     el.className = 'item' + (dir ? (dir > 0 ? ' in-r' : ' in-l') : '');
     el.setAttribute('aria-label', productName(a)); el.dataset.id = a.id;
-    el.innerHTML = (last && done[last.a.id] === 'ok' ? '<p class="lastok" role="status"><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Approved at ' + esc(hm(last.at)) + ': <b dir="auto">' + esc(short(title(last.a), 60)) + '</b></span><button type="button" class="undo" data-a="undo">Undo</button></p>' : '') + view(a) + why(a)
-      + '<div class="acts"><button class="btn ok" data-a="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Approve</button>'
+    var qb = !ONE ? qBox() : '';
+    el.innerHTML = (qSaved && !last ? qb : '') + (last && done[last.a.id] === 'ok' ? '<p class="lastok" role="status"><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Approved at ' + esc(hm(last.at)) + ': <b dir="auto">' + esc(pname(last.a)) + '</b>. ' + esc(last.to + (last.lnk || '')) + '.</span>' + (byHand(last.a) ? '<button type="button" class="undo" data-a="copy">Copy post</button>' + (/linkedin/i.test(where(last.a) || last.a.channel || '') ? '<a class="undo" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">Open LinkedIn</a>' : '') : '') + '<button type="button" class="undo" data-a="undo">Undo</button></p>' : '') + view(a) + why(a)
+      + (hangs(a) ? '<div class="acts hold"><p>This draft talks about the beta. Answer this first, then Approve shows here:</p>' + qBox() + (items.filter(function (z) { return !done[z.id]; }).length > 1 ? '<button type="button" class="btn ghost" data-a="later">Skip this draft for now</button>' : '') : LNK ? '<div class="acts lnkfix"><button class="btn ok" data-a="mvlink"><svg aria-hidden="true"><use href="#i-chg"/></svg>Send back to move the link</button><button class="btn ghost" data-a="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Approve with the link in the text</button>' : '<div class="acts"><button class="btn ok" data-a="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Approve</button>')
       + '<button class="btn chg" data-a="chg"><svg aria-hidden="true"><use href="#i-chg"/></svg>Comment or change</button></div>'
+
       + '<form class="ask" autocomplete="off"><input name="t" maxlength="400" placeholder="What should change?" aria-label="What should change?">'
       + '<button type="button" class="ico mic" data-a="mic" aria-label="Say it"><svg aria-hidden="true"><use href="#i-mic"/></svg></button>'
-      + '<button type="submit" class="ico send" aria-label="Send change"><svg aria-hidden="true"><use href="#i-send"/></svg></button></form>';
+      + '<button type="submit" class="ico send" aria-label="Send change"><svg aria-hidden="true"><use href="#i-send"/></svg></button></form>'
+      + (!ONE && qSkip && !qSaved && qTask() && !(items[i] && hangs(items[i])) ? '<p class="selfh">The team\u2019s question still waits for you. <button type="button" class="lnk" data-a="qback">Answer it now</button></p>' : '');
     stage.replaceChildren(el);
     if (drafts[a.id]) { el.classList.add('asking'); el.querySelector('.ask input').value = drafts[a.id]; }
     wireFrame(el);
     if (dir) requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.remove('in-r', 'in-l'); }); });
+  }
+  var qSkip = false, LNK = false;
+  function hangs(a) {   /* 1.12.0: the open question is about the beta, and this draft speaks about the beta */
+    var k = !ONE && !qSaved && qTask(); if (!k || !/\bbeta\b/i.test(k.title || '')) return false;
+    return /\bbeta\b|closed test|\u05d1\u05d8\u05d0|\u05d1\u05d3\u05d9\u05e7\u05d4 \u05e1\u05d2\u05d5\u05e8\u05d4/i.test(String(text(a) || ''));
+  }
+  function renderQ() {   /* 1.11.0: the team's question gets its own screen, before the drafts it changes */
+    var c = document.getElementById('count'); if (c) c.textContent = 'One question first';
+    var bq = document.getElementById('bar'); if (bq) bq.innerHTML = '<i class="now q"></i>' + bq.innerHTML.replace(/ class="now"/g, '');
+    stage.innerHTML = '<article class="item qfirst">' + qBox()
+      + '<p class="rw">The team needs your answer before the drafts that depend on it.</p>'
+      + '<form class="qn" autocomplete="off"><label for="qnt">Something else? Tell the team.</label><div class="cnr"><textarea id="qnt" name="t" rows="1" maxlength="400" placeholder="For example: production goes live on 20 Dec"></textarea><button type="submit" class="btn chg"><svg aria-hidden="true"><use href="#i-send"/></svg>Send</button></div></form>'
+      + '<p><button type="button" class="lnk" data-a="qskip">Answer later and see the drafts</button></p></article>';
+    team();
   }
   function hm(ms) { try { return new Date(ms).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Jerusalem' }); } catch (e) { return ''; } }
   function showReceipt() {   /* 1.2.0: proof that J8NIX has your note; stays until you tap Next */
@@ -271,9 +336,10 @@
     done[a.id] = 'ok';   /* set first: the store updates (and notifies) before the save returns */
     J8.approvals.approve(a.id).then(function () {
       var wn = when(a.scheduled_for || (a.extra || {}).scheduled_for), plat = (/linkedin|instagram|facebook/i.exec(where(a)) || [])[0];
-      var to = a.to ? 'It goes to ' + a.to : plat ? 'It posts on ' + ({ linkedin: 'LinkedIn', instagram: 'Instagram', facebook: 'Facebook' })[plat.toLowerCase()] : 'It goes out';
+      var P0 = plat ? ({ linkedin: 'LinkedIn', instagram: 'Instagram', facebook: 'Facebook' })[plat.toLowerCase()] : '', pgm = /\bas\s+[^@(]+?\s+(?:\(([^)]*)\)\s*)?page\b/i.exec(a.channel || '') || /,\s*([^,]+?) page\b/i.exec(where(a));
+      var to = a.to ? 'It goes to ' + a.to : plat ? 'It goes up on ' + (pgm && pgm[1] ? 'the ' + pgm[1] + ' ' + P0 + ' page' : P0) : 'It goes out';
       try { window.parent.postMessage({ j8: 'decided', id: a.id }, location.origin); } catch (e2) { }
-      last = { a: a, at: Date.now(), to: byHand(a) ? 'You post it yourself' : to + (wn && wn.indexOf('Goes out ') === 0 ? ', ' + wn.slice(9) : '') };
+      last = { lnk: LNK && stage.querySelector('.acts.lnkfix') ? ' with the link in the post text' : '', a: a, at: Date.now(), to: byHand(a) ? 'Now copy it and post it on your ' + (P0 || 'page') : to + (wn && wn.indexOf('Goes out ') === 0 ? ', ' + wn.slice(9) : '') };
       go(1);   /* 1.5.0: the line above the next draft (or the end screen) says what happened, with Undo; no toast on top of it */
     }, function (e) { delete done[a.id]; busy(false); show(e && e.code === 'conflict' ? 'Changed elsewhere. Reloading' : 'Not saved. Try again', null, true); J8.reload().catch(function () {}); });
   }
@@ -334,7 +400,13 @@
     var b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
     var el = b.closest('.item');
     if (b.dataset.a === 'close') { closeMe(); return; }
+    if (b.dataset.a === 'qskip') { qSkip = true; var hq = items.filter(function (a) { return !done[a.id] && hangs(a); }); items = items.filter(function (a) { return hq.indexOf(a) < 0; }).concat(hq); i = Math.max(0, items.findIndex(function (a) { return !done[a.id]; })); render(0); return; }
+    if (b.dataset.a === 'later') { go(1); return; }
+    if (b.dataset.a === 'qback') { qSkip = false; render(0); return; }
+    if (b.dataset.a === 'mvlink' && items[i]) { change('Move the link to the first comment, as my rule says.'); return; }
     if (b.dataset.a === 'undo') { undoLast(); return; }
+    if (b.dataset.a === 'copyc' && items[i]) { var tc = text(items[i]) || ''; try { navigator.clipboard.writeText(tc).then(function () { b.textContent = 'Copied'; }, function () { b.textContent = 'Copy failed'; }); } catch (e4) { b.textContent = 'Copy failed'; } return; }
+    if (b.dataset.a === 'copy' && last) { var tx = text(last.a) || ''; var ok = function () { b.textContent = 'Copied'; }; try { navigator.clipboard.writeText(tx).then(ok, function () { b.textContent = 'Copy failed'; }); } catch (e3) { b.textContent = 'Copy failed'; } return; }
     if (b.dataset.a === 'win') { e.preventDefault(); var w = Math.min(980, screen.availWidth - 40), h = Math.min(900, screen.availHeight - 60);
       window.open(b.getAttribute('href'), 'j8win', 'popup=yes,width=' + w + ',height=' + h + ',left=' + Math.round((screen.availWidth - w) / 2) + ',top=30,noopener'); return; }
     if (b.dataset.a === 'frame') { e.preventDefault(); var box = el.querySelector('.inl'), u = b.getAttribute('href');
@@ -353,6 +425,10 @@
   stage.addEventListener('input', function (e) { if (e.target.closest('.cn')) drafts.cn = e.target.value; });
   stage.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (e.target.classList.contains('qn')) { var qf = e.target, qv = qf.elements.t.value.trim(), qk = qTask(); if (!qv || !qk) { qf.elements.t.focus(); return; }
+      qf.querySelector('button').disabled = true;
+      J8.inbox.send(qk.project_id || 'p-general', qv, qk.id).then(function () { qSaved = 'Saved at ' + hm(Date.now()) + ': "' + qv + '". The team takes it from here.'; render(0); }, function () { qf.querySelector('button').disabled = false; show('Not sent. Your words are still in the box. Try again', null, true); });
+      return; }
     if (e.target.classList.contains('ask')) { var f = e.target.elements.t, v = f.value.trim(); if (!v) { f.focus(); return; } change(v); }
     if (e.target.classList.contains('cn')) { var cf = e.target, ct = cf.elements.t, cv = ct.value.trim(), ca = (J8.raw('approvals') || {})[ONE]; if (!cv) { ct.focus(); return; }
       cf.querySelector('button').disabled = true;
@@ -386,7 +462,7 @@
   function gate(step, msg, typed) {
     signedOut = true; progress();
     var saved = typed || ''; if (!saved) try { saved = localStorage.getItem('j8v4:email') || ''; } catch (e) { }
-    stage.innerHTML = '<div class="gate"><img class="wm" src="../brand/j8nix-wordmark-2026-11-17.svg" alt="J8NIX" width="138" height="48"><h1>Sign in to J8NIX</h1>'
+    stage.innerHTML = '<div class="gate"><h1>Sign in to J8NIX</h1>'
       + (step === 'code' ? '<p>We sent a code to <b>' + esc(mail || 'your email') + '</b>. Type it here. <button type="button" class="lnk" id="chg">Change email</button></p><form id="f"><input name="v" inputmode="numeric" autocomplete="one-time-code" placeholder="Code" aria-label="Code" value="' + esc(step === 'code' ? (typed || '') : '') + '" required>'
         : '<p>We email you a short code. No password.</p><form id="f"><input name="v" type="email" autocomplete="email" placeholder="Your email" aria-label="Your email" value="' + esc(saved) + '" required>')
       + '<button class="btn ok" type="submit"><svg aria-hidden="true"><use href="#i-send"/></svg>' + (step === 'code' ? 'Sign in' : 'Email me a code') + '</button></form><div class="msg" role="alert">' + esc(msg || '') + '</div></div>';

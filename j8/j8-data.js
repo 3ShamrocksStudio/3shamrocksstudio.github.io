@@ -600,12 +600,12 @@ var J8 = (function () {
     },
 
     runs: {
-      list: function () { return list('runs').sort(function (a, b) { return String(b.ended || b.started || '').localeCompare(String(a.ended || a.started || '')); }); },
+      list: function () { var tm = function (r) { var x = Date.parse(r.ended || r.started || r.updated_at || ''); return isNaN(x) ? 0 : x; }; return list('runs').sort(function (a, b) { return tm(b) - tm(a); }); },   /* 13 Dec: real time order; runs that log no start or end use updated_at */
       lastByArm: function () { var by = {}; api.runs.list().forEach(function (r) { if (r.arm && !by[r.arm]) by[r.arm] = r; }); return by; },
       forProject: function (p) { return api.runs.list().filter(function (r) { return r.project === p || (r.projects || []).indexOf(p) > -1; }); },
       health: function (r, staleHours) {
         if (!r) return 'none'; if (r.status === 'failed') return 'failed'; if (r.status === 'nothing') return 'nothing';
-        var t = new Date(r.ended || r.started); return (Date.now() - t) / 36e5 > (staleHours || 48) ? 'stale' : 'ok';
+        var t = new Date(r.ended || r.started || r.updated_at); return (Date.now() - t) / 36e5 > (staleHours || 48) ? 'stale' : 'ok';
       }
     },
 
