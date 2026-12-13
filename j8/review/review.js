@@ -47,8 +47,18 @@
     P.files.forEach(function (f) { out.push(['Open the PDF', f]); });
     return out.map(function (l) { return '<a class="open" href="' + esc(l[1]) + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-open"/></svg>' + esc(l[0]) + '</a>'; }).join(' ');
   }
+  /* a page on this site can be shown live, with pinned comments (Dave 13 Dec 2026: "pin comments on relevant areas") */
+  function liveUrl(a) {
+    var ex = a.extra || {}, pv = a.preview || ex.preview, m;
+    if (pv && !/^[a-z]+:/i.test(pv) && pv.indexOf('/home/') !== 0 && pv.indexOf('/tmp/') !== 0) return '/' + String(pv).replace(/^\/+/, '');
+    m = /^https:\/\/3shamrocks\.com(\/[^\s"'<>]*)$/.exec(String(a.link || ''));
+    return m ? m[1] : null;
+  }
   function view(a) {
-    var P = pics(a), body = text(a), kind = a.kind || '';
+    var P = pics(a), body = text(a), kind = a.kind || '', lu = liveUrl(a);
+    if (lu && (kind === 'site' || !body)) return '<div class="view live"><div class="vbar"><button type="button" class="vb" data-a="pin" aria-pressed="false">Pin a comment</button>'
+      + '<span class="vhint">Tap the page where something should change</span><span class="vsp"></span><a class="vb" href="' + esc(lu) + '" target="_blank" rel="noopener">Open full size</a></div>'
+      + '<div class="frame"><iframe src="' + esc(lu) + '" title="Live preview of the page" loading="lazy"></iframe><div class="pins"></div></div></div>';
     var shots = P.imgs.length ? '<div class="shots">' + P.imgs.map(function (u, k) { return '<img loading="lazy" src="' + esc(u) + '" alt="Image ' + (k + 1) + ' of ' + P.imgs.length + '">'; }).join('') + '</div>' : '';
     var links = openLinks(a, P);
     if (kind === 'site' && !body && P.imgs.length) return '<div class="view pics">' + shots + (links ? '<p>' + links + '</p>' : '') + '</div>';
@@ -65,11 +75,14 @@
     var k = a.kind || '', w = where(a), s;
     var plat = (/linkedin/i.exec(w) || /instagram/i.exec(w) || /facebook/i.exec(w) || [])[0];
     var page = String(w || a.link || '').replace(/^https:\/\//, '').split(/\s+\(/)[0];
-    if (k === 'post') s = 'Approve this post for <strong>' + esc(plat ? { linkedin: 'LinkedIn', instagram: 'Instagram', facebook: 'Facebook' }[plat.toLowerCase()] : (w || 'social')) + '</strong>.';
+    var ex0 = a.extra || {}, ask = a.ask || ex0.ask, asked = a.asked || ex0.asked;
+    if (ask) s = esc(ask);
+    else if (k === 'post') s = 'Approve this post for <strong>' + esc(plat ? { linkedin: 'LinkedIn', instagram: 'Instagram', facebook: 'Facebook' }[plat.toLowerCase()] : (w || 'social')) + '</strong>.';
     else if (k === 'site') s = 'Approve this change on <strong>' + esc(page || 'the site') + '</strong>.';
     else if (a.to) s = 'Approve this message to <strong>' + esc(a.to) + '</strong>.';
     else s = esc(String(a.label || 'Approve this').replace(/:\s*needs your OK/i, '')) + '.';
     var ex = a.extra || {}, note = [productName(a)];
+    if (asked) note.unshift('You asked for ' + String(asked).slice(0, 140));
     var wn = when(a.scheduled_for || ex.scheduled_for); if (wn) note.push(wn);
     if (byHand(a)) note.push('You post it after you approve');
     return '<div class="why"><p>' + s + '</p><small>' + esc(note.join('. ')) + '.</small></div>';
@@ -112,11 +125,12 @@
     el.setAttribute('aria-label', productName(a)); el.dataset.id = a.id;
     el.innerHTML = view(a) + why(a)
       + '<div class="acts"><button class="btn ok" data-a="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Approve</button>'
-      + '<button class="btn chg" data-a="chg"><svg aria-hidden="true"><use href="#i-chg"/></svg>Change it</button></div>'
+      + '<button class="btn chg" data-a="chg"><svg aria-hidden="true"><use href="#i-chg"/></svg>Comment or change</button></div>'
       + '<form class="ask" autocomplete="off"><input name="t" maxlength="400" placeholder="What should change?" aria-label="What should change?">'
       + '<button type="button" class="ico mic" data-a="mic" aria-label="Say it"><svg aria-hidden="true"><use href="#i-mic"/></svg></button>'
       + '<button type="submit" class="ico send" aria-label="Send change"><svg aria-hidden="true"><use href="#i-send"/></svg></button></form>';
     stage.replaceChildren(el);
+    wireFrame(el);
     if (dir) requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.remove('in-r', 'in-l'); }); });
   }
   function next(d) {
@@ -157,13 +171,51 @@
     toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('show'); }, undo ? 5000 : 2200);
   }
 
+  /* ---------- pinned comments on a live page ---------- */
+  var pins = {};   /* item id -> [{y: document px, x: % of width, t: text}] */
+  function frameScroll(fr) { try { return fr.contentWindow.scrollY || 0; } catch (e) { return 0; } }
+  function drawPins(el) {
+    var a = items[i], box = el.querySelector('.pins'), fr = el.querySelector('iframe'); if (!box || !fr) return;
+    var sy = frameScroll(fr), list = pins[a.id] || [];
+    box.querySelectorAll('.pin').forEach(function (n) { n.remove(); });
+    list.forEach(function (p, k) { var d = document.createElement('span'); d.className = 'pin'; d.textContent = k + 1; d.title = p.t;
+      d.style.left = p.x + '%'; d.style.top = (p.y - sy) + 'px'; d.hidden = (p.y - sy) < 0 || (p.y - sy) > box.clientHeight; box.appendChild(d); });
+    var send = el.querySelector('[data-a=pins-send]');
+    if (list.length && !send) { var b = document.createElement('button'); b.type = 'button'; b.className = 'vb vb-send'; b.dataset.a = 'pins-send'; el.querySelector('.vbar').insertBefore(b, el.querySelector('.vsp')); send = b; }
+    if (send) send.textContent = 'Send ' + list.length + ' pinned comment' + (list.length === 1 ? '' : 's');
+  }
+  function wireFrame(el) {
+    var fr = el.querySelector('iframe'); if (!fr) return;
+    fr.addEventListener('load', function () { try { fr.contentWindow.addEventListener('scroll', function () { drawPins(el); }, { passive: true }); } catch (e) { } drawPins(el); });
+    el.querySelector('.pins').addEventListener('click', function (e) {
+      if (!el.classList.contains('pinning') || e.target.closest('.pin-ed')) return;
+      var box = e.currentTarget, r = box.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, yv = e.clientY - r.top;
+      var old = box.querySelector('.pin-ed'); if (old) old.remove();
+      var f = document.createElement('form'); f.className = 'pin-ed'; f.style.left = Math.min(x, 60) + '%'; f.style.top = yv + 'px';
+      f.innerHTML = '<input maxlength="300" placeholder="What should change here?" aria-label="Comment for this spot"><button type="submit" class="ico send" aria-label="Add pin"><svg aria-hidden="true"><use href="#i-send"/></svg></button>';
+      box.appendChild(f); f.querySelector('input').focus();
+      f.onsubmit = function (ev) { ev.preventDefault(); ev.stopPropagation(); var t = f.querySelector('input').value.trim(); f.remove(); if (!t) return;
+        (pins[items[i].id] = pins[items[i].id] || []).push({ x: Math.round(x), y: Math.round(yv + frameScroll(el.querySelector('iframe'))), t: t }); drawPins(el); };
+    });
+  }
+  function sendPins() {
+    var a = items[i], list = pins[a.id] || []; if (!list.length) return;
+    var lu = liveUrl(a), lines = list.map(function (p, k) { return (k + 1) + ') ' + p.t + '  [spot: ' + p.x + '% across, ' + p.y + 'px down the page]'; });
+    busy(true); done[a.id] = 'chg';
+    J8.inbox.send(a.product || 'p-general', 'Pinned comments on "' + (a.label || a.id) + '" (' + lu + '):\n' + lines.join('\n'), null, a.id).then(function () {
+      delete pins[a.id]; show('Sent ' + list.length + ' pinned comment' + (list.length === 1 ? '' : 's') + '. J8 is on it'); go(1);
+    }, function () { delete done[a.id]; busy(false); show('Not sent. Try again', null, true); });
+  }
+
   stage.addEventListener('error', function (e) { if (e.target && e.target.tagName === 'IMG') e.target.remove(); }, true);   /* a missing image is hidden, never a broken icon */
   stage.addEventListener('click', function (e) {
     var b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
     var el = b.closest('.item');
     if (b.dataset.a === 'ok') approve();
-    if (b.dataset.a === 'chg') { el.classList.add('asking'); el.querySelector('input').focus(); }
-    if (b.dataset.a === 'mic') dictate(b, el.querySelector('input'));
+    if (b.dataset.a === 'chg') { el.classList.add('asking'); el.querySelector('.ask input').focus(); }
+    if (b.dataset.a === 'mic') dictate(b, el.querySelector('.ask input'));
+    if (b.dataset.a === 'pin') { var on = !el.classList.contains('pinning'); el.classList.toggle('pinning', on); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Done pinning' : 'Pin a comment'; }
+    if (b.dataset.a === 'pins-send') sendPins();
   });
   stage.addEventListener('submit', function (e) {
     e.preventDefault();

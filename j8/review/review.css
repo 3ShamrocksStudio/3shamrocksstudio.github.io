@@ -101,3 +101,21 @@ button,input{font:inherit;color:inherit}
   .why p{font-size:21px}
 }
 @media (prefers-reduced-motion:reduce){.item,.toast,.btn{transition:none}}
+
+/* live page preview with pinned comments (Dave 13 Dec 2026) */
+.view.live{padding:0;display:flex;flex-direction:column;overflow:hidden}
+.vbar{display:flex;align-items:center;gap:8px;padding:8px;border-bottom:1px solid var(--line);background:var(--page);flex:none;flex-wrap:wrap}
+.vb{min-height:40px;padding:0 14px;border-radius:var(--r);border:2px solid var(--line-2);background:#fff;color:var(--royal);font-weight:600;font-size:15px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none}
+.vb[aria-pressed="true"]{background:var(--royal);border-color:var(--royal);color:#fff}
+.vb-send{background:var(--ink);border-color:var(--ink);color:#fff}
+.vhint{display:none;font-size:14px;color:var(--ink-2)}
+.pinning .vhint{display:inline}
+.vsp{flex:1}
+.frame{position:relative;flex:1;min-height:0}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pinning .pins{pointer-events:auto;cursor:crosshair;background:rgba(42,68,198,.06)}
+.pin{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50% 50% 50% 0;background:var(--royal);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(6,8,51,.4);pointer-events:auto}
+.pin-ed{position:absolute;display:flex;gap:6px;width:min(340px,80%);background:#fff;padding:6px;border-radius:var(--r);box-shadow:0 6px 20px rgba(6,8,51,.25);z-index:2}
+.pin-ed input{flex:1;min-width:0;height:44px;border:2px solid var(--royal);border-radius:var(--r);padding:0 10px;font-size:15px}
+.pin-ed .ico{width:44px;height:44px}
