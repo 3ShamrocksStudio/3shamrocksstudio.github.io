@@ -1,5 +1,5 @@
 # SH✡MER Command · Year-end 2027 budget LinkedIn image (Hebrew, 1200x1500).
-# Tokens: shomer-app/BRAND.md (navy, gold, platinum; red only for SOS) · Frank Ruhl Libre (headline) + Heebo (text) + Inter (numbers)
+# Tokens: shomer-app/BRAND.md (navy, gold, platinum; red only for SOS) · Frank Ruhl Libre (headline, incl. its numbers: Dave 13 Dec, one font in the title) + Heebo (text) + Inter (other numbers)
 # Facts: https://3shamrocks.com/shomer-command/ (read 6 Dec 2026) · budget date: gov.il local-government finance guide
 # Screen: the live demo (full capture not kept; only the blurred crop src/dash-crop.png), taken 6 Dec 2026 19:46 IL from https://www.shomer-app.co.il/shomer-command/?demo=1&terr=yavne
 # with src/capture_demo.py (no rewrite), cropped to the top of the dashboard; the two demo coordinate fields are visibly blurred (dash-crop.png)
@@ -34,7 +34,8 @@ background:radial-gradient(80% 50% at 50% 0%,rgba(36,52,96,.85),transparent 70%)
 .brand .wm span{{font:600 22px/1 'Inter';letter-spacing:.32em;color:var(--p3);direction:ltr;text-align:right}}
 .col{{position:absolute;top:250px;right:96px;left:96px;display:flex;flex-direction:column}}
 h1{{font:900 66px/1.18 'Frank Ruhl Libre';letter-spacing:-.01em;text-wrap:balance}}
-h1 i,.sub i{{font-style:normal;font-family:'Inter';font-weight:700}}
+h1 i{{font-style:normal}}
+.sub i{{font-style:normal;font-family:'Inter';font-weight:700}}
 .sub{{margin-top:26px;font:400 33px/1.5 'Heebo';color:var(--tx1);text-wrap:pretty}}
 .sub i{{font-weight:600}}
 .chip{{align-self:flex-start;margin-top:44px;background:var(--n2);border:1px solid var(--g2);color:var(--g4);
