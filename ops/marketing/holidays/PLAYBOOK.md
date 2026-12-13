@@ -67,6 +67,14 @@ Frozen, zero work: LickPick, Trashure Hunters, Chore Royale, Milo, FaiRent, Medi
 6. **Publish.** Native schedulers (Meta Business Suite, LinkedIn). Times per audience (below). Save the post URL as proof.
 7. **Measure.** After 72 hours, log the result (rule below).
 
+## Site looks end by themselves (Dave, 13 Dec 2026)
+Hanukkah 2026 stayed on 3shamrocks.com after it ended, and Dave had to point it out. From now on:
+- Every holiday look on a live page carries its last day: `data-hol-until="YYYY-MM-DD"` (Israel calendar day, inclusive), plus `data-hol-from` if it goes up early.
+- Mini-me header clip: keep the normal loop in `data-src` / `data-m` / `data-ios` / `data-anim` and put the holiday clip in `data-hol-src`, `data-hol-m`, `data-hol-ios`, `data-hol-anim`, `data-hol-poster`, with `data-hol-wh` (iPhone canvas size, e.g. `360x690`) and `data-hol-h` (clip height, e.g. `120%`). The page plays the holiday clip only inside its dates.
+- Any other holiday piece: put `data-hol-until` on the element and load `js/holiday-window.js`. Outside its dates the element is removed.
+- Daily check: `.github/workflows/holiday-check.yml` runs `node ops/tools/holiday-check.mjs` at 00:17 Israel time and on every push. It fails, and opens a "Holiday look past its end date" issue, when a look is past its date or has no date.
+- After the holiday, the next session takes the holiday attributes and files out; the visitor never sees the old look in the meantime.
+
 ## Timing
 - Israeli LinkedIn: 08:30, Sunday to Thursday.
 - Israeli Instagram: 20:00 to 21:30.

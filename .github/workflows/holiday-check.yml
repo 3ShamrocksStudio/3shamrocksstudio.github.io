@@ -1,0 +1,43 @@
+# Daily holiday check (c) 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
+# Flags any holiday look on 3shamrocks.com that is past its end date or has none (Dave, 13 Dec 2026).
+name: Holiday check
+on:
+  schedule:
+    - cron: '17 22 * * *'   # 00:17 Israel time, every day
+  push:
+    branches: [main]
+    paths: ['**.html', '**.css', '**.js', 'ops/tools/holiday-check.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check holiday looks
+        id: run
+        run: |
+          set +e
+          node ops/tools/holiday-check.mjs . > holiday-check.json
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat holiday-check.json
+      - name: Open or update the alert issue
+        if: steps.run.outputs.code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "A holiday look on 3shamrocks.com is past its end date, or has no end date."
+            echo
+            node -e 'const j=JSON.parse(require("fs").readFileSync("holiday-check.json"));for(const f of j.findings)console.log("- "+f.file+" line "+f.line+": "+f.why)'
+            echo
+            echo "Fix: remove it, or give it data-hol-until (see ops/marketing/holidays/PLAYBOOK.md)."
+          } > body.md
+          n=$(gh issue list --state open --search "Holiday look past its end date in:title" --json number --jq '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file body.md; else gh issue create --title "Holiday look past its end date" --body-file body.md; fi
+          exit 1
