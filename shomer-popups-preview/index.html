@@ -2079,7 +2079,7 @@ function _respMenim(e,m){
 }
 var _shareSel={};
 function closeShare(){ var o=document.getElementById('share-ov'); if(o)o.remove(); }
-function _shareToggle(k,el){ _shareSel[k]=!_shareSel[k]; if(el)el.classList.toggle('on'); _shareUpdateCount(); }
+function _shareToggle(k,el){ _shareSel[k]=!_shareSel[k]; if(el)el.classList.toggle('on'); try{ var _w=document.getElementById('share-warn'); if(_w)_w.style.display='none'; }catch(e){} _shareUpdateCount(); }
 function _shareUpdateCount(){
   /* no recipient counts: there is no real recipient directory or push dispatch connected to the dashboard */
 }
@@ -2096,7 +2096,7 @@ function respSendAlert(id){
 function respShareLoc(lat,lng,id){
   try{
     if(document.getElementById('share-ov'))return;
-    _shareSel={shomrim:true}; window._shareRad=(typeof _respRadius==='number'?_respRadius:1.5);
+    _shareSel={}; window._shareRad=(typeof _respRadius==='number'?_respRadius:1.5);
     var addrEl=document.getElementById('resp-addr'); var addr=addrEl?(addrEl.textContent||'').trim():'';
     var mapUrl='https://www.google.com/maps?q='+lat.toFixed(5)+','+lng.toFixed(5);
     var chip=function(k,col,lbl){ return '<button class="shr-ck'+(_shareSel[k]?' on':'')+'" style="--cc:'+col+'" onclick="_shareToggle(\''+k+'\',this)"><i></i>'+lbl+'</button>'; };
@@ -2229,8 +2229,9 @@ function closeEvEdit(){ var o=document.getElementById('ev-ov'); if(o)o.remove();
 var EV_TYPES=[['event|עבירות כלפי הרכוש','רכוש'],['event|עבירות נגד גוף','אלימות'],['event|עבירות סדר ציבורי','סדר ציבורי'],['event|עבירות כלפי המוסר','מוסר'],['event|עבירות מרמה','מרמה'],['event|עבירות כלכליות','כלכלי'],['sos|','SOS'],['missing|','אדם נעדר'],['abduct|','חשד לחטיפה']];
 /* v448: one branded dialog for every question the board asks. It replaces the browser's grey
    confirm / alert / prompt boxes, which gave no context, and each button says what it does. */
+var _askKey=null;
 function shAsk(o){
- o=o||{}; try{ var old=document.getElementById('ask-ov'); if(old) old.remove(); }catch(e){}
+ o=o||{}; try{ if(_askKey) document.removeEventListener('keydown',_askKey,true); _askKey=null; var old=document.getElementById('ask-ov'); if(old) old.remove(); }catch(e){}
  var hasIn=(o.input!=null), ov=document.createElement('div'); ov.id='ask-ov'; ov.className='acct-ov'; ov.style.zIndex='100005';
  ov.innerHTML='<div class="acct-card ev-form ask-card" role="alertdialog" aria-modal="true" aria-labelledby="ask-h"'+(o.text?' aria-describedby="ask-tx"':'')+' style="max-width:420px"><div class="acct-head"><h3 id="ask-h">'+ESC(o.title||'')+'</h3><button type="button" class="acct-x" aria-label="סגירה" id="ask-x">✕</button></div>'
   +(o.text?'<div class="ask-tx" id="ask-tx">'+ESC(o.text).replace(/\n/g,'<br>')+'</div>':'')
@@ -2240,13 +2241,13 @@ function shAsk(o){
  function done(ok){
   var v=hasIn?String((document.getElementById('ask-in')||{}).value||'').trim():true;
   if(ok&&hasIn&&!v){ var er=document.getElementById('ask-err'); if(er) er.textContent=o.inputErr||'מלאו את השדה.'; return; }
-  try{ ov.remove(); }catch(e){} document.removeEventListener('keydown',key,true);
+  try{ ov.remove(); }catch(e){} document.removeEventListener('keydown',key,true); if(_askKey===key) _askKey=null;
   try{ if(ok){ if(o.onOk) o.onOk(v); } else if(o.onCancel) o.onCancel(); }catch(e){}
  }
  function key(ev){ if(!document.getElementById('ask-ov')) return;
   if(ev.key==='Escape'){ ev.preventDefault(); ev.stopPropagation(); done(!!o.escOk); }
   else if(ev.key==='Enter'&&hasIn&&document.activeElement&&document.activeElement.id==='ask-in'){ ev.preventDefault(); done(true); } }
- document.addEventListener('keydown',key,true);
+ document.addEventListener('keydown',key,true); _askKey=key;
  document.getElementById('ask-ok').onclick=function(){ done(true); };
  var n=document.getElementById('ask-no'); if(n) n.onclick=function(){ done(false); };
  document.getElementById('ask-x').onclick=function(){ done(!!o.escOk); };
