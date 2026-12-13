@@ -8,7 +8,7 @@ import {join,relative} from 'node:path';
 const root=process.argv[2]||'.';
 const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'}).format(new Date());
 // not public, or dated by its own code: previews, drafts, the ops desk, client pages with their own holiday calendar, vendored bundles
-const SKIP=/^(ops|drafts|node_modules|\.git|\.github|c\/joat-k7m2q|th-mvp|th-mvp-android|lickpick|media\/relay\.html)(\/|$)|(^|\/)(preview|staging)[^/]*$|-preview(\/|$)/;
+const SKIP=/^(ops|drafts|review|node_modules|\.git|\.github|c\/joat-k7m2q|th-mvp|th-mvp-android|lickpick|media\/relay\.html)(\/|$)|(^|\/)(preview|staging)[^/]*$|-preview(\/|$)/;
 const WORDS=/\b(hanukkah|chanukah|hanukkiah|menorah|sufganiy|dreidel|purim|pesach|passover|sukkot|rosh ?hashana|yom ha'?atzmaut|shavuot|lag ba'?omer|tu ?bishvat|christmas|xmas|santa|thanksgiving|halloween|valentine|new year'?s|easter)\b|חנוכה|פורים|ראש השנה|ל"ג בעומר|ט"ו בשבט|assets\/[^"' )]*\/(hanukkah|purim|pesach|passover|sukkot|christmas|xmas|holiday|hol)\//i;
 const out=[];
 function walk(dir){for(const n of readdirSync(dir)){const p=join(dir,n),r=relative(root,p).replace(/\\/g,'/');if(SKIP.test(r))continue;
