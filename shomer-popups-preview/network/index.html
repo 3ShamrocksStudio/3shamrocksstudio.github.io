@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
+<meta name="robots" content="noindex,nofollow">
 <meta charset="UTF-8">
 <meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
-<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://shomergency-default-rtdb.firebaseio.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.googleapis.com https://www.gstatic.com https://nominatim.openstreetmap.org; frame-src 'self' https://shomergency.firebaseapp.com https://accounts.google.com https://www.google.com; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests">
@@ -2113,6 +2113,22 @@ function closeEvEdit(){ var o=document.getElementById('ev-ov'); if(o)o.remove();
 var EV_TYPES=[['event|עבירות כלפי הרכוש','רכוש'],['event|עבירות נגד גוף','אלימות'],['event|עבירות סדר ציבורי','סדר ציבורי'],['event|עבירות כלפי המוסר','מוסר'],['event|עבירות מרמה','מרמה'],['event|עבירות כלכליות','כלכלי'],['sos|','SOS'],['missing|','אדם נעדר'],['abduct|','חשד לחטיפה']];
 /* v448: one branded dialog for every question the board asks. It replaces the browser's grey
    confirm / alert / prompt boxes, which gave no context, and each button says what it does. */
+/* v449 (Dave, 13 Dec 2026: "must always keep users in the command center"). Every link that leaves
+   Command opens in a small window on top of it, never in place of it and never as a new tab. */
+function _popFeat(w,h){ var sw=(screen&&screen.availWidth)||1280, sh=(screen&&screen.availHeight)||800; w=Math.min(w,sw-40); h=Math.min(h,sh-60);
+ return 'popup=yes,width='+w+',height='+h+',left='+Math.round((sw-w)/2+(screen.availLeft||0))+',top='+Math.round((sh-h)/2+(screen.availTop||0))+',resizable=yes,scrollbars=yes'; }
+function _copyText(t,done){ function fb(){ try{ var a=document.createElement('textarea'); a.value=t; a.setAttribute('readonly',''); a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); }catch(e){} if(done) done(); }
+ try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ if(done) done(); },fb); } else fb(); }catch(e){ fb(); } }
+function shOut(url,o){ o=o||{};
+ try{ var w=window.open(url,o.name||'sh_out',_popFeat(o.w||560,o.h||720)); if(w){ try{ w.opener=null; }catch(e){} try{ w.focus(); }catch(e){} return true; } }catch(e){}
+ shAsk({title:'הדפדפן חסם את החלון הקטן',text:'אפשר לאשר חלונות קופצים לאתר הזה ולנסות שוב, או להעתיק את הקישור ולהדביק אותו.',ok:'העתקת הקישור',cancel:'סגירה',onOk:function(){ _copyText(url); }});
+ return false; }
+document.addEventListener('click',function(ev){ try{
+ var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null; if(!a||ev.defaultPrevented||ev.button!==0||ev.metaKey||ev.ctrlKey||ev.shiftKey) return;
+ var h=a.getAttribute('href')||''; if(!/^https?:\/\//i.test(h)) return;
+ var u; try{ u=new URL(h,location.href); }catch(e){ return; } if(u.origin===location.origin&&a.target!=='_blank') return;
+ ev.preventDefault(); shOut(u.href,{name:/wa\.me|whatsapp/i.test(u.hostname)?'sh_wa':'sh_out'});
+}catch(e){} },true);
 var _askKey=null;
 function shAsk(o){
  o=o||{}; try{ if(_askKey) document.removeEventListener('keydown',_askKey,true); _askKey=null; var old=document.getElementById('ask-ov'); if(old) old.remove(); }catch(e){}
@@ -2781,7 +2797,7 @@ function buildReportHtml(){
 function exportReport(){
  try{
   var html=buildReportHtml(); if(!html){ try{window.print();}catch(_){} return; }
-  var w=window.open('','_blank'); if(!w){ try{ shAsk({title:'הדפדפן חסם את חלון הדוח',text:'הדוח נפתח בחלון חדש. אפשרו חלונות קופצים לאתר הזה (סמל החלון החסום בשורת הכתובת), ואז לחצו שוב על ייצוא.',ok:'הבנתי'}); }catch(_){} return; }
+  var w=window.open('','sh_report',_popFeat(900,1000)); if(!w){ try{ shAsk({title:'הדפדפן חסם את חלון הדוח',text:'הדוח נפתח בחלון חדש. אפשרו חלונות קופצים לאתר הזה (סמל החלון החסום בשורת הכתובת), ואז לחצו שוב על ייצוא.',ok:'הבנתי'}); }catch(_){} return; }
   w.document.open(); w.document.write(html); w.document.close();
  }catch(e){ try{console.error(e);window.print();}catch(_){} }
 }
