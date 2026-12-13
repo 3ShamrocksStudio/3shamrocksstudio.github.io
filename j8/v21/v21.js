@@ -1,5 +1,5 @@
 /* =====================================================================
-   J8NIX 21 · 21.0.0 (staging, 13 Dec 2026). © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
+   J8NIX 21 · 21.0.1 (live 13 Dec 2026; 21.0.0 staging). © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
    Dave Markovich, 13 Dec 2026: the whole layout is "ugly and useless"; he liked the light blue one-decision review screen.
    Five screens in one window, same look as /j8/review/:
      Today     what needs you now: approvals (hero, opens /j8/review/), your top steps, money so far, projects that need you
@@ -12,7 +12,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '21.0.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '21.0.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'today', open: {}, more: {}, undo: null, ready: false };
   var pg = document.getElementById('pg');
 
@@ -234,11 +234,18 @@
       else J().auth.sendLink(v).then(function () { gate('code'); }, function () { gate('email', 'Could not send the email. Check the address.'); });
     };
   }
+  /* 21.0.1: a sign-in link from the email lands here (/j8/ forwards its token); finish it, then clean the address */
+  function linkIn() {
+    var s = location.search, h = location.hash;
+    if (!/[?&]token_hash=/.test(s) && h.indexOf('refresh_token=') < 0) return Promise.resolve();
+    var go = safe(function () { return J().auth.signInWithLink(location.href); }, null);
+    return Promise.resolve(go).catch(function () {}).then(function () { history.replaceState(null, '', location.pathname); });
+  }
   var wired = false;
   function start() {
     if (!wired) { wired = true; ['approvals', 'comments', 'projects', 'tasks', 'runs', 'routines', 'money'].forEach(function (c) { J().on(c, function () { render(false); }); }); }
     nav(); pg.innerHTML = '<p class="calm">Loading…</p>';
-    J().connect().then(function (ok) {
+    linkIn().then(function () { return J().connect(); }).then(function (ok) {
       var st = J().status();
       if (!ok && st.error === 'signed_out') { gate('email'); return; }
       if (!ok && st.error === 'no_org') { pg.innerHTML = '<div class="gate"><h1>No workspace</h1><p>This account is not in the 3Shamrocks workspace.</p></div>'; return; }
