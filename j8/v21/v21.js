@@ -1,5 +1,13 @@
 /* =====================================================================
-   J8NIX 21 · 21.0.3 (13 Dec 2026, Dave Markovich: "the text box resets on me and I don't even know if J8NIX saw what I wrote"): your notes now
+   J8NIX 21 · 21.1.0 (13 Dec 2026, Dave Markovich: ""active projects" is unclear ... you want users to go and find shit? no. J8NIX must provide
+   links to anything and everything ... always in one window or popup window ... make sure "there's always something to do""):
+     - every step and project has an Open button straight to the exact item; J8NIX pages (drafts, site pages) open in a popup, other sites
+       in a new tab; a generic "J8NIX opens on Approve" link is resolved to the draft itself (review ?id=) or to that project's drafts (?p=)
+     - an active project shows its stage (N of 6 and what comes next), one next step with who does it (You or Team), then Now; notes fold away
+     - Today opens on one "Your next step" card; when nothing waits on you it says what the team is pushing, unless the goal is reached
+     - one colour per meaning everywhere: Royal = your move, Sky = progress and done, Indigo = the team has it, Red = late. No orange.
+     - "This week": your decisions (approved, stopped, done, notes), each saved with its time for the team.
+   21.0.3 (13 Dec 2026, Dave Markovich: "the text box resets on me and I don't even know if J8NIX saw what I wrote"): your notes now
    show under the step or project they belong to, with the time saved and the team's answer; a confirmation stays on screen; nothing
    you are typing is ever wiped by a background refresh. 21.0.1 (live 13 Dec 2026; 21.0.0 staging). © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
    Dave Markovich, 13 Dec 2026: the whole layout is "ugly and useless"; he liked the light blue one-decision review screen.
@@ -14,7 +22,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '21.0.3', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '21.1.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'today', open: {}, more: {}, undo: null, ready: false };
   var pg = document.getElementById('pg');
 
@@ -52,6 +60,53 @@
     var team = L.filter(openNote).length; return { mine: L.length - team, team: team };
   }
 
+  /* ---------- 21.1.0: every step links straight to its item ---------- */
+  var GENERIC = /^https:\/\/3shamrocks\.com\/j8\/?(?:#\/?(?:approve|next|today))?$|^https:\/\/3shamrocks\.com\/j8\/review\/?$/i;
+  function mineAp(proj) { return (safe(function () { return J().approvals.pending(); }, []) || []).filter(function (a) { return a.kind !== 'template' && !openNote(a) && (!proj || a.product === proj); }); }
+  function host(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
+  function target(link, proj, text) {
+    link = String(link || '').trim(); if (!/^https:\/\//i.test(link)) return null;
+    var T = text ? clean(text) : '';
+    if (GENERIC.test(link)) {
+      var A = mineAp(proj);
+      if (A.length === 1) return { href: '../review/?id=' + encodeURIComponent(A[0].id) + '&embed=1', pop: true, label: 'Open the draft', id: A[0].id };
+      if (A.length > 1) return { href: '../review/?p=' + encodeURIComponent(proj) + '&embed=1', pop: true, label: 'Open ' + A.length + ' drafts' };
+      return queue().mine ? { href: '../review/?embed=1', pop: true, label: 'Open your approvals' } : null;
+    }
+    var m = /^https:\/\/3shamrocks\.com(\/[^\s"'<>]*)$/i.exec(link);
+    if (m) {
+      var path = m[1];
+      if (/^\/j8\/review\//.test(path)) { var id = (/[?&]id=([^&#]+)/.exec(path) || [])[1]; return { href: path + (path.indexOf('?') < 0 ? '?' : '&') + 'embed=1', pop: true, label: id ? 'Open the draft' : 'Open your approvals', id: id && decodeURIComponent(id) }; }
+      if (/^\/j8\//.test(path)) return { href: link, pop: false, label: T || 'Open' };
+      return { href: path, pop: true, full: link, label: T || 'Open the page' };
+    }
+    return { href: link, pop: false, label: T || 'Open ' + host(link) };
+  }
+  function openBtn(tg, title, cls) {
+    if (!tg) return '';
+    return tg.pop ? '<a class="btn go ' + (cls || '') + '" href="' + esc(tg.href) + '" data-x="pop" data-t="' + esc(title) + '"' + (tg.full ? ' data-full="' + esc(tg.full) + '"' : '') + '>' + icon('open') + '<span dir="auto">' + esc(cut(tg.label, 40)) + '</span></a>'
+      : '<a class="btn go ' + (cls || '') + '" href="' + esc(tg.href) + '" target="_blank" rel="noopener">' + icon('open') + '<span dir="auto">' + esc(cut(tg.label, 40)) + '</span></a>';
+  }
+  /* a step written as "open J8NIX, then find X" loses those lines once the button opens X itself */
+  function tidy(txt, tg) {
+    var L = String(txt || '').replace(/[–—]/g, ',').split('\n');
+    if (tg && tg.id) L = L.filter(function (l) { return !/open the link:?\s*j8nix opens on approve/i.test(l) && !/^\s*(\d+[.)]\s*)?find\b/i.test(l); });
+    var n = 0; return L.map(function (l) { return /^\s*\d+[.)]\s+/.test(l) ? (++n) + '. ' + l.replace(/^\s*\d+[.)]\s+/, '') : l; }).join('\n').trim();
+  }
+  function openPop(href, title, full) {
+    closePop(true);
+    var m = document.createElement('div'); m.className = 'pop';
+    m.innerHTML = '<div class="pbox" role="dialog" aria-modal="true" aria-label="' + esc(title) + '"><div class="pbar"><b dir="auto">' + esc(cut(title, 70)) + '</b>'
+      + '<a href="' + esc(full || href.replace(/[?&]embed=1/, '')) + '" target="_blank" rel="noopener">New tab</a><button type="button" class="px">Close</button></div>'
+      + '<iframe src="' + esc(href) + '" title="' + esc(title) + '"></iframe></div>';
+    document.body.appendChild(m); document.body.classList.add('popped');
+    m.addEventListener('click', function (e) { if (e.target === m || e.target.closest('.px')) closePop(); });
+    m.querySelector('.px').focus();
+  }
+  function closePop(quiet) { var m = document.querySelector('.pop'); if (!m) return; m.remove(); document.body.classList.remove('popped'); if (!quiet) render(true); }
+  window.addEventListener('message', function (e) { if (e.origin === location.origin && e.data && e.data.j8 === 'close') closePop(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.querySelector('.pop')) closePop(); });
+
   /* ---------- your steps: most urgent first ---------- */
   function steps() {
     var me = safe(function () { return J().tasks.open(); }, []) || [];
@@ -64,15 +119,23 @@
   function stepRow(x, ctx) {
     var k = x.k, key = ctx + ':' + k.id, op = !!S.open[key];
     var chip = x.late ? '<span class="chip late">Late since ' + esc(dShort(x.d)) + '</span>' : x.today ? '<span class="chip you">Today</span>' : k.minutes ? '<span class="chip">' + esc(k.minutes) + ' min</span>' : '';
+    var tg = op ? target(k.link, k.project_id, k.link_text) : null;
     return '<li><button type="button" class="row" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (x.late ? 'late' : 'you') + '"></span><span class="ttl" dir="auto">' + esc(clean(k.title)) + '</span>' + chip + chev() + '</button>'
-      + (op ? '<div class="det" dir="auto">' + (k.action ? '<div class="steps">' + esc(String(k.action).replace(/[–—]/g, ',')) + '</div>' : '')
-        + '<p>' + esc(projName(k.project_id)) + (k.minutes ? ', about ' + esc(k.minutes) + ' min' : '') + '</p>'
-        + '<div class="acts"><button type="button" class="btn pri" data-x="done" data-id="' + esc(k.id) + '">' + icon('ok') + 'Done</button></div>'
-        + note('t:' + k.id, 'Note to the team about this step') + '</div>' : '') + '</li>';
+      + (op ? '<div class="det" dir="auto">' + stepBody(k, tg) + notes('t:' + k.id, 'Note to the team about this step') + '</div>' : '') + '</li>';
   }
-  function mine(key) {   /* 21.0.3: your notes on this step (t:ID) or project (p:ID), oldest first */
+  function stepBody(k, tg) {
+    var a = tidy(k.action, tg);
+    return (a ? '<div class="steps">' + esc(a) + '</div>' : '')
+      + '<p>' + esc(projName(k.project_id)) + (k.minutes ? ', about ' + esc(k.minutes) + ' min' : '') + '</p>'
+      + '<div class="acts">' + openBtn(tg, clean(k.title), 'pri') + '<button type="button" class="btn ' + (tg ? '' : 'pri') + '" data-x="done" data-id="' + esc(k.id) + '">' + icon('ok') + 'Done</button></div>';
+  }
+  function notes(key, ph) {   /* 21.1.0: notes fold away under one small toggle */
+    var n = mine(key, 99).length, op = !!S.open['n:' + key];
+    return '<button type="button" class="ntog" data-x="open" data-id="n:' + esc(key) + '" aria-expanded="' + op + '">' + chev() + (n ? 'Your notes (' + n + ')' : 'Write to the team') + '</button>' + (op ? note(key, ph) : '');
+  }
+  function mine(key, max) {   /* 21.0.3: your notes on this step (t:ID) or project (p:ID), oldest first */
     var id = key.slice(2), L = safe(function () { return J().inbox.list(); }, []) || [];
-    return L.filter(function (m) { return m.author && (key[0] === 't' ? m.task_id === id : m.p === id && !m.task_id && !m.approval_id); }).slice(0, 3).reverse();
+    return L.filter(function (m) { return m.author && (key[0] === 't' ? m.task_id === id : m.p === id && !m.task_id && !m.approval_id); }).slice(0, max || 3).reverse();
   }
   function note(key, ph) {
     var N = mine(key);
@@ -85,29 +148,75 @@
   var GRP = [['active', 'Active'], ['waiting', 'Waiting'], ['parked', 'Paused'], ['killed', 'Stopped'], ['done', 'Done']];
   function grp(p) { var s = String(p.status || 'active'); return GRP.some(function (g) { return g[0] === s; }) ? s : 'active'; }
   function you(p) { return grp(p) === 'active' && !nothing(p.you); }
+  function stg(p) { var n = Number(p.stage); if (p.stage == null || p.stage === '' || isNaN(n)) return null; var ST = safe(function () { return J().projects.STAGES; }, null) || ['Concept', 'Build', 'Staged', 'Validate', 'Monetize', 'Paying']; return { i: Math.max(0, Math.min(5, n)), ST: ST }; }
   function stages(p) {
-    var n = Number(p.stage); if (p.stage == null || isNaN(n)) return '';
-    var ST = safe(function () { return J().projects.STAGES; }, null) || ['Concept', 'Build', 'Staged', 'Validate', 'Monetize', 'Paying'], i = Math.max(0, Math.min(5, n));
-    return '<span class="stg" role="img" aria-label="Stage ' + (i + 1) + ' of 6, ' + esc(ST[i]) + '" title="' + esc(ST[i]) + '">' + [0, 1, 2, 3, 4, 5].map(function (j) { return '<i' + (j <= i ? ' class="on"' : '') + '></i>'; }).join('') + '</span>';
+    var g = stg(p); if (!g) return '';
+    return '<span class="stg" role="img" aria-label="Stage ' + (g.i + 1) + ' of 6, ' + esc(g.ST[g.i]) + '" title="Stage ' + (g.i + 1) + ' of 6: ' + esc(g.ST[g.i]) + '">' + [0, 1, 2, 3, 4, 5].map(function (j) { return '<i' + (j < g.i ? ' class="on"' : j === g.i ? ' class="now"' : '') + '></i>'; }).join('') + '</span>';
+  }
+  function stageLine(p) {
+    var g = stg(p); if (!g) return '';
+    return '<div class="stgl"><span>Stage ' + (g.i + 1) + ' of 6: <b>' + esc(g.ST[g.i]) + '</b></span><span>' + (g.i < 5 ? 'Next stage: ' + esc(g.ST[g.i + 1]) : 'Last stage') + '</span>'
+      + '<div class="sbar" aria-hidden="true">' + [0, 1, 2, 3, 4, 5].map(function (j) { return '<i' + (j < g.i ? ' class="on"' : j === g.i ? ' class="now"' : '') + '></i>'; }).join('') + '</div></div>';
+  }
+  function projTarget(p) {   /* your step's button: its own link, else your open step in this project that has one */
+    var tg = target(p.you_link, p.id, p.you_link_text); if (tg) return tg;
+    var s = steps().filter(function (x) { return x.k.project_id === p.id && x.k.link; })[0];
+    return s ? target(s.k.link, p.id, s.k.link_text) : null;
   }
   function projRow(p, ctx) {
     var key = ctx + ':' + p.id, op = !!S.open[key], y = you(p), g = grp(p);
-    var chip = y ? '<span class="chip you">Your step</span>' : '<span class="chip ' + (g === 'active' ? 'act' : g === 'done' ? 'done' : 'off') + '">' + esc(GRP.filter(function (x) { return x[0] === g; })[0][1]) + '</span>';
+    var chip = y ? '<span class="chip you">Your step</span>' : g === 'active' ? '<span class="chip act">Team on it</span>' : '<span class="chip ' + (g === 'done' ? 'done' : 'off') + '">' + esc(GRP.filter(function (x) { return x[0] === g; })[0][1]) + '</span>';
     return '<li><button type="button" class="row" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (y ? 'you' : g === 'active' ? 'act' : g === 'done' ? 'done' : '') + '"></span><span class="ttl" dir="auto">' + esc(short(p.name)) + '</span>' + stages(p) + chip + chev() + '</button>'
-      + (op ? '<div class="det" dir="auto">'
-        + (y ? '<p><b>Your step:</b> ' + esc(clean(p.you)) + '</p>' : '')
+      + (op ? '<div class="det" dir="auto">' + stageLine(p)
+        + (y ? '<div class="nx you"><span class="who">Your step</span><p dir="auto">' + esc(clean(p.you)) + '</p>' + (function () { var tg = projTarget(p); return tg ? '<div class="acts">' + openBtn(tg, short(p.name), 'pri') + '</div>' : ''; })() + '</div>'
+             : g === 'active' ? '<div class="nx team"><span class="who">Team on it</span><p dir="auto">' + esc(nothing(p.next) ? 'The team is working on it.' : clean(p.next)) + '</p><small>Nothing needed from you now.</small></div>' : '')
         + (!nothing(p.now) ? '<p><b>Now:</b> ' + esc(noStamp(p.now)) + '</p>' : '')
-        + (!nothing(p.next) ? '<p><b>Next:</b> ' + esc(clean(p.next)) + '</p>' : '')
+        + (y && !nothing(p.next) ? '<p><b>After that:</b> ' + esc(clean(p.next)) + '</p>' : '')
         + (p.milestone ? '<p><b>Milestone:</b> ' + esc(clean(p.milestone)) + (p.milestone_at ? ', ' + esc(dShort(p.milestone_at)) : '') + '</p>' : '')
-        + note('p:' + p.id, 'Note to the team about ' + short(p.name)) + '</div>' : '') + '</li>';
+        + notes('p:' + p.id, 'Note to the team about ' + short(p.name)) + '</div>' : '') + '</li>';
   }
   function byOrder(a, b) { var x = Number(a.order), y = Number(b.order); return (isNaN(x) ? 99 : x) - (isNaN(y) ? 99 : y) || String(a.name).localeCompare(String(b.name)); }
 
   /* ---------- views ---------- */
+  function nextUp() {   /* 21.1.0: the one thing to do now */
+    var q = queue(), L = steps(), s = L[0];
+    if (s && s.k.sev === 'r' && (s.late || s.today)) return { step: s };
+    if (q.mine) return { ap: q.mine };
+    if (s) return { step: s };
+    return null;
+  }
+  function vNext(nx) {
+    var h = '<section class="sec"><h2>Your next step</h2>';
+    if (nx && nx.ap) return h + heroAp(nx.ap) + '</section>';
+    if (nx && nx.step) {
+      var k = nx.step.k, tg = target(k.link, k.project_id, k.link_text), x = nx.step;
+      var when = x.late ? 'Late since ' + dShort(x.d) : x.today ? 'Due today' : '';
+      return h + '<div class="next"><p class="nt" dir="auto">' + esc(clean(k.title)) + '</p>' + (when ? '<p class="nw' + (x.late ? ' late' : '') + '">' + esc(when) + '</p>' : '')
+        + '<div class="det">' + stepBody(k, tg) + '</div></div></section>';
+    }
+    var m = safe(function () { return J().money.summary(); }, null);
+    if (m && Number(m.booked_ils) >= GOAL) return h + '<div class="next calm2"><p class="nt">Goal reached</p><p class="nw">' + ils(m.booked_ils) + ' collected. Set the next goal with the team in Talk.</p></div></section>';
+    var T = projAll().filter(function (p) { return !p.hidden && grp(p) === 'active' && !you(p) && !nothing(p.next); }).sort(byOrder).slice(0, 3);
+    return h + '<div class="next calm2"><p class="nt">Nothing waits on you right now</p><p class="nw">The team is pushing these forward:</p>'
+      + (T.length ? '<ul class="push">' + T.map(function (p) { return '<li dir="auto"><b>' + esc(short(p.name)) + ':</b> ' + esc(cut(p.next, 120)) + '</li>'; }).join('') + '</ul>' : '') + '</div></section>';
+  }
+  function heroAp(n) {
+    return '<a class="hero" href="../review/?embed=1" data-x="pop" data-t="Your approvals"><span class="big">' + n + '</span><span class="t"><b>' + (n === 1 ? 'draft waits for your OK' : 'drafts wait for your OK') + '</b><span>One at a time. Most urgent first.</span></span><span class="go">Start' + icon('send') + '</span></a>';
+  }
+  function vWeek() {   /* 21.1.0: your decisions this week, each saved with its time */
+    var since = Date.now() - 7 * 864e5, u = safe(function () { return J().user(); }, null), uid = u && u.id;
+    var D = (safe(function () { return J().approvals.decided(); }, []) || []).filter(function (a) { return t(a.decided_at) > since && (!uid || !a.decided_by || a.decided_by === uid); });
+    var ok = D.filter(function (a) { return /approved|edited|queued|sent/.test(a.status || ''); }).length, no = D.filter(function (a) { return a.status === 'killed'; }).length;
+    var dn = (safe(function () { return J().tasks.list(); }, []) || []).filter(function (k) { return k.status === 'done' && t(k.done_at) > since && String(k.owner || '').toLowerCase() === 'dave'; }).length;
+    var nt = (safe(function () { return J().inbox.list(); }, []) || []).filter(function (m) { return m.author && (!uid || m.author === uid) && t(m.at) > since; }).length;
+    if (!ok && !no && !dn && !nt) return '';
+    var P = [[ok, 'approved'], [no, 'stopped'], [dn, 'steps done'], [nt, 'notes']].filter(function (x) { return x[0]; });
+    return '<section class="sec"><h2>Your week</h2><div class="week">' + P.map(function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div><p class="sub">Each decision is saved with its time, so the team learns what you want.</p></section>';
+  }
   function vHero() {
     var q = queue(), n = q.mine;
     return '<section class="sec"><h2>Approvals</h2>'
-      + (n ? '<a class="hero" href="../review/"><span class="big">' + n + '</span><span class="t"><b>' + (n === 1 ? 'draft waits for your OK' : 'drafts wait for your OK') + '</b><span>One at a time. Most urgent first.</span></span><span class="go">Start' + icon('send') + '</span></a>'
+      + (n ? heroAp(n)
            : '<div class="hero none"><span class="big">0</span><span class="t"><b>Nothing waits for your OK</b><span>New drafts show up here.</span></span></div>')
       + (q.team ? '<p class="sub">' + q.team + ' more with the team, back after your notes are done.</p>' : '') + '</section>';
   }
@@ -117,9 +226,9 @@
     return '<section class="sec"><h2>Money collected</h2><div class="goal"><div class="top"><b>' + ils(b) + '</b><small>next mark ' + ils(nx) + ', goal ' + ils(GOAL) + '</small></div>'
       + '<div class="track" role="img" aria-label="' + Math.round(pc) + '% of ' + ils(nx) + '"><i style="width:' + pc.toFixed(1) + '%"></i></div></div></section>';
   }
-  function vSteps(all) {
-    var L = steps(), shown = all || S.more.steps ? L : L.slice(0, TOP);
-    return '<section class="sec"><h2>Your steps <span class="c">' + L.length + '</span></h2>'
+  function vSteps(all, skip) {
+    var L = steps().filter(function (x) { return !skip || x.k.id !== skip; }), shown = all || S.more.steps ? L : L.slice(0, TOP);
+    return '<section class="sec"><h2>' + (skip ? 'After that' : 'Your steps') + ' <span class="c">' + L.length + '</span></h2>'
       + (L.length ? '<ul class="list">' + shown.map(function (x) { return stepRow(x, 's'); }).join('') + '</ul>' + (!all && L.length > TOP ? '<button type="button" class="more" data-x="more" data-id="steps">' + (S.more.steps ? 'Show fewer' : 'Show all ' + L.length) + '</button>' : '')
          : '<p class="calm">No steps for you right now.</p>') + '</section>';
   }
@@ -135,7 +244,11 @@
     var hi = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
     return '<div class="hello"><h1>' + hi + ', Dave Markovich</h1><p>' + esc(d) + '. ' + (n ? n + (n === 1 ? ' thing needs' : ' things need') + ' you today.' : 'Nothing urgent needs you today.') + '</p></div>';
   }
-  function vToday() { return hello() + '<div class="cols"><div>' + vHero() + vSteps(false) + '</div><div>' + vGoal() + vProjNeed() + '</div></div>'; }
+  function vToday() {
+    var nx = nextUp(), q = queue();
+    return hello() + '<div class="cols"><div>' + vNext(nx) + (nx && nx.ap ? (q.team ? '<p class="sub">' + q.team + ' more with the team, back after your notes are done.</p>' : '') : q.mine ? vHero() : '')
+      + vSteps(false, nx && nx.step ? nx.step.k.id : null) + '</div><div>' + vGoal() + vProjNeed() + vWeek() + '</div></div>';
+  }
   function vProjects() {
     var A = projAll().sort(byOrder), h = '<div class="hello"><h1>Projects</h1><p>One line each. Tap a project for where it stands.</p></div>';
     GRP.forEach(function (g) {
@@ -150,8 +263,8 @@
   function msgState(m) {
     var real = String(m.reply || '').split('\n').map(function (l) { return l.replace(/^\d{1,2}:\d{2}\s*[—-]\s*/, '').trim(); }).filter(function (l) { return l && !/picks this up within the hour/i.test(l); });
     if (m.status === 'done') return { c: 'done', w: 'Done', last: real[real.length - 1] || '' };
-    if (real.length || (m.extra && m.extra.answered_at)) return { c: 'act', w: 'Answered', last: real[real.length - 1] || '' };
-    return { c: 'you', w: 'Received', last: '' };
+    if (real.length || (m.extra && m.extra.answered_at)) return { c: 'you', w: 'Answered', last: real[real.length - 1] || '' };
+    return { c: 'act', w: 'Received', last: '' };
   }
   function vTalk() {
     var u = safe(function () { return J().user(); }, null), L = (safe(function () { return J().inbox.list(); }, []) || []).filter(function (m) { return m.author && (!u || !u.id || m.author === u.id); }).slice(0, S.more.msgs ? 60 : 12);
@@ -210,6 +323,7 @@
   pg.addEventListener('click', function (e) {
     var b = e.target.closest('[data-x]'); if (!b) return;
     var x = b.getAttribute('data-x'), id = b.getAttribute('data-id');
+    if (x === 'pop') { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); openPop(b.getAttribute('href'), b.getAttribute('data-t') || 'J8NIX', b.getAttribute('data-full')); return; }
     if (x === 'open') { S.open[id] = !S.open[id]; render(true); return; }
     if (x === 'more') { S.more[id] = !S.more[id]; render(true); return; }
     if (x === 'done') {

@@ -1,5 +1,8 @@
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
-   J8NIX review 1.2.0 (13 Dec 2026, Dave Markovich: "the text box resets on me and I don't even know if J8NIX saw what I wrote"):
+   J8NIX review 1.3.0 (13 Dec 2026, Dave Markovich: "you want users to go and find shit? no. J8NIX must provide links to anything
+   and everything ... always in one window or popup window for quick handling"): ?id=<draft> opens straight on that one draft,
+   ?p=<project> shows only that project's drafts, ?embed=1 (inside a J8NIX popup) closes the popup when you are done.
+   1.2.0 (13 Dec 2026, Dave Markovich: "the text box resets on me and I don't even know if J8NIX saw what I wrote"):
    what you type is kept per draft and is never wiped by a background refresh; after you send a note the screen shows a receipt
    that stays (your words, saved time, what happens next) until you tap Next; "with the team" opens by default and shows each note
    with its saved time. 1.1.0 (13 Dec 2026, staging at /j8/review/next/): one clear path. Order = due today or late first, then income work
@@ -14,6 +17,8 @@
   var stage = document.getElementById('stage'), toast = document.getElementById('toast'), undoBtn = document.getElementById('undo');
   var items = [], done = {}, i = 0, ready = false, drafts = {}, receipt = null;   /* 1.2.0: drafts = your unsent words per item; receipt = the note you just sent */
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var Q = new URLSearchParams(location.search), ONE = Q.get('id'), PROJ = Q.get('p'), EMBED = Q.get('embed') === '1' && window.parent !== window;
+  function closeMe() { try { window.parent.postMessage({ j8: 'close' }, location.origin); } catch (e) { } }
   var PRODUCT = { 'p-command': 'SH✡MER Command', 'p-services': '3Shamrocks services', 'p-general': '3Shamrocks Studio' };
 
   function productName(a) {
@@ -128,7 +133,15 @@
     later.forEach(function (a) { var at = -1; after(a).forEach(function (b) { var j = out.findIndex(function (x) { return x.id === b; }); if (j > at) at = j; }); out.splice(at + 1, 0, a); });
     return out;
   }
-  function all() { return J8.approvals.pending().filter(function (a) { return a.kind !== 'template'; }); }
+  function all() {   /* 1.3.0: ?id = that one draft; ?p = that project's drafts */
+    return J8.approvals.pending().filter(function (a) { return a.kind !== 'template' && (!ONE || a.id === ONE) && (!PROJ || a.product === PROJ); });
+  }
+  function closed() {   /* the draft a link points at is no longer waiting for you: say what happened to it */
+    var a = (J8.raw('approvals') || {})[ONE]; if (!a) return { h: 'This draft is gone', p: 'It was removed or replaced. Nothing waits for you here.' };
+    var st = a.status || 'pending', W = { sent: ['Already sent', 'It went out. Nothing to do.'], approved: ['Already approved', 'It goes out on its planned time.'], edited: ['Already approved', 'It goes out with your change.'],
+      queued: ['Already in the send line', 'Nothing to do.'], killed: ['Stopped', 'This draft will not go out.'] }[st];
+    return W ? { h: W[0], p: W[1], a: a } : null;
+  }
   function pending() { return order(all().filter(function (a) { return !openNote(a) || done[a.id] === 'ok'; })); }
   function withTeam() { return all().filter(function (a) { return openNote(a) && done[a.id] !== 'ok'; }); }
   function short(s, n) { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '\u2026' : s; }
@@ -161,7 +174,8 @@
   function progress() {
     team();
     var n = items.length, l = left();
-    document.getElementById('count').textContent = !ready ? 'Loading' : !n ? 'Nothing to review' : l ? (items.indexOf(items[i]) + 1) + ' of ' + n + ' to review' : 'All ' + n + ' reviewed';
+    document.getElementById('count').textContent = !ready ? 'Loading' : !n ? 'Nothing to review' : ONE ? (l ? 'One draft for your OK' : 'Done') : l ? (items.indexOf(items[i]) + 1) + ' of ' + n + ' to review' : 'All ' + n + ' reviewed';
+    var fl = document.querySelector('.all'); if (fl && EMBED) fl.hidden = true;
     document.getElementById('bar').innerHTML = items.map(function (a, k) { return '<i class="' + (done[a.id] ? 'done' : k === i && l ? 'now' : '') + '"></i>'; }).join('');
   }
   function render(dir) {
@@ -169,7 +183,12 @@
     if (!ready) return;
     if (receipt) { showReceipt(); return; }
     if (!left()) {
-      stage.innerHTML = '<div class="end"><span class="mk"><img src="mark-8.svg" alt=""></span><h1>All clear</h1><p>Nothing waits for you. J8 takes it from here.</p><p><a href="../">Open the full J8NIX</a></p></div>';
+      var c = ONE && !items.length ? closed() : null, h = c ? c.h : ONE || PROJ ? 'Done here' : 'All clear', p = c ? c.p : ONE ? 'Your answer is saved. J8 takes it from here.' : 'Nothing waits for you. J8 takes it from here.';
+      var more = (ONE || PROJ) && J8.approvals.pending().filter(function (a) { return a.kind !== 'template' && !openNote(a); }).length;
+      stage.innerHTML = '<div class="end"><span class="mk"><img src="mark-8.svg" alt=""></span><h1>' + esc(h) + '</h1><p>' + esc(p) + '</p>'
+        + (EMBED ? '<button type="button" class="btn ok" data-a="close"><svg aria-hidden="true"><use href="#i-ok"/></svg>Close</button>' : '')
+        + (more ? '<p><a href="./' + (EMBED ? '?embed=1' : '') + '">' + more + ' more ' + (more === 1 ? 'draft waits' : 'drafts wait') + ' for your OK</a></p>' : EMBED ? '' : '<p><a href="../">Open J8NIX</a></p>') + '</div>';
+      if (EMBED) { var cb = stage.querySelector('[data-a=close]'); if (cb) cb.focus(); }
       return;
     }
     if (done[items[i].id]) i = next(1);
@@ -196,7 +215,7 @@
       + '<p class="rw">On: <b dir="auto">' + esc(short(title(r.a), 90)) + '</b></p>'
       + '<blockquote dir="auto">' + esc(r.text) + '</blockquote>'
       + '<p class="rw">The team usually answers within the hour. This draft comes back here with the change. Until then it is listed under "with the team".</p>'
-      + '<div class="acts"><button class="btn ok" data-a="next"><svg aria-hidden="true"><use href="#i-send"/></svg>' + (left() ? 'Next draft' : 'Done') + '</button></div></article>';
+      + '<div class="acts"><button class="btn ok" data-a="' + (EMBED && !left() ? 'close' : 'next') + '"><svg aria-hidden="true"><use href="#i-send"/></svg>' + (left() ? 'Next draft' : EMBED ? 'Close' : 'Done') + '</button></div></article>';
     var b = stage.querySelector('[data-a=next]'); if (b) b.focus();
   }
   function next(d) {
@@ -277,6 +296,7 @@
   stage.addEventListener('click', function (e) {
     var b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
     var el = b.closest('.item');
+    if (b.dataset.a === 'close') { closeMe(); return; }
     if (b.dataset.a === 'next') { receipt = null; if (left()) i = next(1); render(1); return; }
     if (b.dataset.a === 'ok') approve();
     if (b.dataset.a === 'chg') { el.classList.add('asking'); el.querySelector('.ask input').focus(); }
@@ -302,6 +322,7 @@
   }
   addEventListener('keydown', function (e) {
     if (e.target.matches('input')) { if (e.key === 'Escape') { var it = e.target.closest('.item'); if (it) it.classList.remove('asking'); } return; }
+    if (e.key === 'Escape' && EMBED) { closeMe(); return; }
     if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1);
   });
   var sx = null, sy = 0;

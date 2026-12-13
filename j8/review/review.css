@@ -4,7 +4,7 @@
 @font-face{font-family:"Heebo";src:url(../../vendor/fonts/heebo-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
 @font-face{font-family:"Heebo";src:url(../../vendor/fonts/heebo-hebrew.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
 :root{--page:#F2F5FC;--card:#FFFFFF;--line:#E4E8F3;--line-2:#C9D0E4;--ink:#060833;--ink-2:#3A4266;--ink-3:#586475;
-  --royal:#2A44C6;--sky:#2AB9FF;--indigo:#202663;--orange:#FF9700;--red:#C8283A;--r:6px;--std:cubic-bezier(.4,0,.2,1)}
+  --royal:#2A44C6;--sky:#2AB9FF;--indigo:#202663;--red:#C8283A;--r:6px;--std:cubic-bezier(.4,0,.2,1)}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{background:var(--page);color:var(--ink);font:400 16px/1.5 "Heebo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;overflow-x:hidden}
@@ -71,7 +71,7 @@ button,input{font:inherit;color:inherit}
 .ico{width:60px;height:60px;flex:none;border-radius:var(--r);border:2px solid var(--line-2);background:#fff;display:grid;place-items:center;cursor:pointer;--j8-accent:var(--royal)}
 .ico svg{width:28px;height:28px}
 .ico.send{background:var(--royal);border-color:var(--royal);color:#fff;--j8-accent:var(--sky)}
-.ico.mic.on{border-color:var(--orange);color:var(--orange)}
+.ico.mic.on{border-color:var(--royal);color:var(--royal)}
 
 .toast{position:fixed;left:50%;top:max(64px,calc(env(safe-area-inset-top) + 50px));transform:translate(-50%,-12px);white-space:nowrap;opacity:0;pointer-events:none;
   background:var(--ink);color:#fff;border-radius:var(--r);padding:10px 12px 10px 14px;display:flex;align-items:center;gap:10px;font-weight:600;
@@ -123,7 +123,7 @@ button,input{font:inherit;color:inherit}
 /* 1.1.0: items you already commented on wait with the team, out of your way, until they are redone */
 .team{margin-top:6px}
 .team>button{background:none;border:0;padding:6px 0;color:var(--ink-2);font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.team>button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.team>button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--indigo)}
 .team>button[aria-expanded="true"]{color:var(--ink)}
 .team ul{list-style:none;margin:4px 0 0;padding:0;display:none;flex-direction:column;gap:6px}
 .team.open ul{display:flex}
@@ -142,3 +142,6 @@ button,input{font:inherit;color:inherit}
 .rcpt h1{margin:0;font-size:22px;line-height:1.25}
 .rcpt .rw{margin:0;color:var(--ink-2);font-size:15px;line-height:1.45}
 .rcpt blockquote{margin:0;padding:12px 14px;background:var(--card,#fff);border:1px solid var(--line);border-inline-start:4px solid var(--royal,#2A44C6);border-radius:var(--r);white-space:pre-line;font-size:16px;line-height:1.45}
+
+/* 1.3.0: Close button when this screen is a popup inside J8NIX */
+.end .btn{width:100%;margin:14px 0 10px}

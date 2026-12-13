@@ -1,11 +1,11 @@
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
    J8NIX 21 (staging, 13 Dec 2026). Same family as the review screen Dave liked: Mist page, white surfaces, Midnight ink,
-   Royal = act, Sky = done, Orange = waits for you, Red = late. No green. Heebo. Radius 6. One J8 notch per screen (the hero card).
+   21.1.0 colours, one meaning each: Royal = your move, Sky = progress and done, Indigo = the team has it, Red = late. No green, no orange. Heebo. Radius 6. One J8 notch per screen (the hero card).
    Every row is one short line; tap opens the detail in place. Phone first; at 960 px+ Today splits in two columns and the tabs move up. */
 @font-face{font-family:"Heebo";src:url(../vendor/fonts/heebo-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AA}
 @font-face{font-family:"Heebo";src:url(../vendor/fonts/heebo-hebrew.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
 :root{--page:#F2F5FC;--card:#fff;--line:#E4E8F3;--line-2:#C9D0E4;--ink:#060833;--ink-2:#3A4266;--ink-3:#5A6478;
-  --royal:#2A44C6;--royal-2:#E8ECFB;--sky:#2AB9FF;--sky-2:#E3F5FF;--indigo:#202663;--orange:#E07F00;--orange-2:#FFF1DC;--red:#C8283A;--red-2:#FCE8EA;
+  --royal:#2A44C6;--royal-2:#E8ECFB;--sky:#2AB9FF;--sky-2:#E3F5FF;--indigo:#202663;--indigo-2:#ECEDF7;--red:#C8283A;--red-2:#FCE8EA;
   --r:6px;--std:cubic-bezier(.4,0,.2,1)}
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -30,7 +30,7 @@ svg.ic{width:24px;height:24px;flex:none}
 .tab svg{width:22px;height:22px}
 .tab:hover{background:#E9EDF7}
 .tab[aria-current="page"]{background:var(--ink);color:#fff}
-.tab .n{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--orange);color:#fff;font-size:13px;font-weight:700;display:inline-grid;place-items:center}
+.tab .n{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--royal);color:#fff;font-size:13px;font-weight:700;display:inline-grid;place-items:center}
 
 /* bottom dock on phones */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
@@ -38,7 +38,7 @@ svg.ic{width:24px;height:24px;flex:none}
 .dock a svg{width:26px;height:26px}
 .dock a[aria-current="page"]{color:var(--ink);font-weight:700}
 .dock a[aria-current="page"]::before{content:"";position:absolute;top:-5px;width:28px;height:3px;border-radius:2px;background:var(--royal)}
-.dock .n{position:absolute;top:2px;left:calc(50% + 8px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--orange);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.dock .n{position:absolute;top:2px;left:calc(50% + 8px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--royal);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
 
 /* page */
 .pg{max-width:1180px;margin:0 auto;padding:18px 16px calc(96px + env(safe-area-inset-bottom));outline:none}
@@ -55,7 +55,7 @@ svg.ic{width:24px;height:24px;flex:none}
 .hero{display:flex;align-items:center;gap:16px;padding:18px 18px 18px 22px;background:var(--indigo);color:#fff;border-radius:var(--r);text-decoration:none;
   clip-path:polygon(16px 0,100% 0,100% 100%,0 100%,0 16px);transition:transform .15s var(--std)}
 .hero:active{transform:scale(.99)}
-.hero .big{font:800 46px/1 "Heebo",sans-serif;color:var(--sky);min-width:52px;text-align:center}
+.hero .big{font:800 46px/1 "Heebo",sans-serif;color:#fff;min-width:52px;text-align:center}
 .hero .t{flex:1;display:flex;flex-direction:column;gap:2px}
 .hero .t b{font-size:19px;font-weight:600;line-height:1.3}
 .hero .t span{font-size:14px;color:#B8BFE0}
@@ -72,7 +72,8 @@ svg.ic{width:24px;height:24px;flex:none}
 .goal b{font:700 24px/1 "Heebo",sans-serif}
 .goal small{color:var(--ink-3);font-size:14px}
 .track{margin-top:10px;height:8px;border-radius:4px;background:var(--royal-2);overflow:hidden}
-.track i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--sky),var(--royal));min-width:6px}
+.track{background:var(--sky-2)}
+.track i{display:block;height:100%;border-radius:4px;background:var(--sky);min-width:6px}
 
 /* rows: one short line, tap to open */
 .list{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
@@ -85,16 +86,17 @@ svg.ic{width:24px;height:24px;flex:none}
 .row[aria-expanded="true"] .chev{transform:rotate(90deg)}
 .row[aria-expanded="true"] .ttl{white-space:normal}
 .dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--line-2)}
-.dot.you{background:var(--orange)}.dot.late{background:var(--red)}.dot.act{background:var(--royal)}.dot.done{background:var(--sky)}
+.dot.you{background:var(--royal)}.dot.late{background:var(--red)}.dot.act{background:var(--indigo);opacity:.55}.dot.done{background:var(--sky)}
 .chip{flex:none;font-size:13px;font-weight:600;line-height:1;padding:6px 8px;border-radius:4px;white-space:nowrap;background:#EEF1F8;color:var(--ink-2)}
-.chip.you{background:var(--orange-2);color:#8A4B00}
+.chip.you{background:var(--royal);color:#fff}
 .chip.late{background:var(--red-2);color:var(--red)}
-.chip.act{background:var(--royal-2);color:var(--royal)}
+.chip.act{background:var(--indigo-2);color:var(--indigo)}
 .chip.done{background:var(--sky-2);color:#0A6E9E}
 .chip.off{background:#F1F2F5;color:var(--ink-3)}
 .stg{display:inline-flex;gap:3px;flex:none}
 .stg i{width:8px;height:8px;border-radius:2px;background:var(--line-2)}
-.stg i.on{background:var(--royal)}
+.stg i.on{background:var(--sky)}
+.stg i.now{background:var(--sky);box-shadow:0 0 0 2px var(--sky-2)}
 
 /* detail opened in place */
 .det{padding:2px 14px 14px 36px;font-size:15px;line-height:1.55;color:var(--ink-2);overflow-wrap:anywhere}
@@ -162,3 +164,48 @@ svg.ic{width:24px;height:24px;flex:none}
 
 /* 21.0.3: long confirmations wrap */
 .toast{white-space:normal;width:max-content;max-width:min(92vw,520px)}
+
+/* 21.1.0: stage line, one next step with who does it, notes folded */
+.stgl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:14px;color:var(--ink-3);margin:0 0 10px}
+.stgl b{color:var(--ink);font-weight:600}
+.sbar{flex-basis:100%;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.sbar i{height:6px;border-radius:3px;background:var(--line)}
+.sbar i.on,.sbar i.now{background:var(--sky)}
+.nx{border-radius:var(--r);padding:10px 12px;margin:0 0 10px;border:1px solid var(--line);border-inline-start:4px solid var(--royal);background:#fff}
+.nx .who{display:block;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--royal);margin-bottom:2px}
+.nx p{margin:0;color:var(--ink);font-weight:500}
+.nx small{display:block;margin-top:4px;color:var(--ink-3);font-size:13px}
+.nx.team{border-inline-start-color:var(--indigo);background:var(--indigo-2)}
+.nx.team .who{color:var(--indigo)}
+.nx .acts{margin-top:10px}
+.btn.go svg{--j8-accent:var(--sky)}
+.btn.go span{max-width:28ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ntog{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:14px;font-weight:600;color:var(--ink-3);padding:6px 0}
+.ntog .chev{width:16px;height:16px;transition:transform .2s var(--std)}
+.ntog[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.ntog:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:4px}
+
+/* 21.1.0: Today opens on your next step */
+.next{background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--royal);border-radius:var(--r);padding:14px 16px}
+.next .nt{margin:0;font:600 19px/1.3 "Heebo",sans-serif;color:var(--ink)}
+.next .nw{margin:4px 0 0;font-size:14px;color:var(--ink-3)}
+.next .det{padding:10px 0 0}
+.next.calm2{border-inline-start-color:var(--sky)}
+.push{margin:8px 0 0;padding-inline-start:18px;font-size:15px;color:var(--ink-2)}
+.push li{margin:0 0 4px}.push b{color:var(--ink);font-weight:600}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.week div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
+.week b{display:block;font:700 24px/1.1 "Heebo",sans-serif;color:var(--ink)}
+.week span{font-size:13px;color:var(--ink-3)}
+
+/* 21.1.0: popup for J8NIX items (drafts, site pages); other sites open in a new tab */
+body.popped{overflow:hidden}
+.pop{position:fixed;inset:0;z-index:30;background:rgba(6,8,51,.45);display:grid;place-items:center;padding:12px}
+.pbox{width:min(760px,100%);height:min(92dvh,900px);background:var(--page);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(6,8,51,.3)}
+.pbar{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;background:#fff;border-bottom:1px solid var(--line)}
+.pbar b{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbar a{font-size:14px;font-weight:600;color:var(--royal);text-decoration:none}
+.px{min-height:40px;padding:0 14px;border-radius:var(--r);border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;cursor:pointer}
+.pbox iframe{flex:1;width:100%;border:0;background:var(--page)}
+@media (max-width:600px){.pop{padding:0}.pbox{height:100dvh;border-radius:0}}
+.next .nw.late{color:var(--red);font-weight:600}
