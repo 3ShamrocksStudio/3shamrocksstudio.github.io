@@ -1,5 +1,6 @@
 /* =====================================================================
-   J8NIX 21 · 21.1.0 (13 Dec 2026, Dave Markovich: ""active projects" is unclear ... you want users to go and find shit? no. J8NIX must provide
+   J8NIX 21 · 21.1.1: a step with no draft or page to open gets "Answer here" (opens the note box in place), never a button to the whole queue.
+   21.1.0 (13 Dec 2026, Dave Markovich: ""active projects" is unclear ... you want users to go and find shit? no. J8NIX must provide
    links to anything and everything ... always in one window or popup window ... make sure "there's always something to do""):
      - every step and project has an Open button straight to the exact item; J8NIX pages (drafts, site pages) open in a popup, other sites
        in a new tab; a generic "J8NIX opens on Approve" link is resolved to the draft itself (review ?id=) or to that project's drafts (?p=)
@@ -22,7 +23,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '21.1.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '21.1.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'today', open: {}, more: {}, undo: null, ready: false };
   var pg = document.getElementById('pg');
 
@@ -71,7 +72,7 @@
       var A = mineAp(proj);
       if (A.length === 1) return { href: '../review/?id=' + encodeURIComponent(A[0].id) + '&embed=1', pop: true, label: 'Open the draft', id: A[0].id };
       if (A.length > 1) return { href: '../review/?p=' + encodeURIComponent(proj) + '&embed=1', pop: true, label: 'Open ' + A.length + ' drafts' };
-      return queue().mine ? { href: '../review/?embed=1', pop: true, label: 'Open your approvals' } : null;
+      return null;   /* no draft of this project waits: no button that sends you looking */
     }
     var m = /^https:\/\/3shamrocks\.com(\/[^\s"'<>]*)$/i.exec(link);
     if (m) {
@@ -159,7 +160,7 @@
       + '<div class="sbar" aria-hidden="true">' + [0, 1, 2, 3, 4, 5].map(function (j) { return '<i' + (j < g.i ? ' class="on"' : j === g.i ? ' class="now"' : '') + '></i>'; }).join('') + '</div></div>';
   }
   function projTarget(p) {   /* your step's button: its own link, else your open step in this project that has one */
-    var tg = target(p.you_link, p.id, p.you_link_text); if (tg) return tg;
+    var tg = target(p.you_link, p.id, p.you_link_text); if (tg || p.you_link) return tg;
     var s = steps().filter(function (x) { return x.k.project_id === p.id && x.k.link; })[0];
     return s ? target(s.k.link, p.id, s.k.link_text) : null;
   }
@@ -168,7 +169,7 @@
     var chip = y ? '<span class="chip you">Your step</span>' : g === 'active' ? '<span class="chip act">Team on it</span>' : '<span class="chip ' + (g === 'done' ? 'done' : 'off') + '">' + esc(GRP.filter(function (x) { return x[0] === g; })[0][1]) + '</span>';
     return '<li><button type="button" class="row" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (y ? 'you' : g === 'active' ? 'act' : g === 'done' ? 'done' : '') + '"></span><span class="ttl" dir="auto">' + esc(short(p.name)) + '</span>' + stages(p) + chip + chev() + '</button>'
       + (op ? '<div class="det" dir="auto">' + stageLine(p)
-        + (y ? '<div class="nx you"><span class="who">Your step</span><p dir="auto">' + esc(clean(p.you)) + '</p>' + (function () { var tg = projTarget(p); return tg ? '<div class="acts">' + openBtn(tg, short(p.name), 'pri') + '</div>' : ''; })() + '</div>'
+        + (y ? '<div class="nx you"><span class="who">Your step</span><p dir="auto">' + esc(clean(p.you)) + '</p>' + (function () { var tg = projTarget(p); return '<div class="acts">' + (tg ? openBtn(tg, short(p.name), 'pri') : S.open['n:p:' + p.id] ? '' : '<button type="button" class="btn pri" data-x="open" data-id="n:p:' + esc(p.id) + '">' + icon('talk') + 'Answer here</button>') + '</div>'; })() + '</div>'
              : g === 'active' ? '<div class="nx team"><span class="who">Team on it</span><p dir="auto">' + esc(nothing(p.next) ? 'The team is working on it.' : clean(p.next)) + '</p><small>Nothing needed from you now.</small></div>' : '')
         + (!nothing(p.now) ? '<p><b>Now:</b> ' + esc(noStamp(p.now)) + '</p>' : '')
         + (y && !nothing(p.next) ? '<p><b>After that:</b> ' + esc(clean(p.next)) + '</p>' : '')
