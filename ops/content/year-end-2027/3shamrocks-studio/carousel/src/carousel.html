@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
+<title>Year-end 2027 carousel: one brand rulebook (source)</title>
+<!-- Carousel source for Dave's review. Tokens: ops/brain/brandos/3SDS-LIVE.md (v5-live). Source object: a page from a brand rulebook. Render: ?lang=he|en&s=1..6 at 1080x1350. -->
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/clg6guu.css">
+<style>
+:root{--bg:#000;--surface:#0d0d0d;--surface-2:#161616;--ink:#f6f4ff;--ink-2:rgba(236,232,255,.76);--ink-3:rgba(236,232,255,.56);--green:#8be36a;--act-3:#c6f0b3;--line:rgba(255,255,255,.12);--rad:3px;
+--font-d:"neutronic-rounded-black","neutronic-rounded","omnes-hebrew",system-ui,sans-serif;--font-b:"forma-djr-hebrew-text",system-ui,sans-serif}
+html[lang="he"]{--font-d:"omnes-hebrew","neutronic-rounded-black",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:var(--font-b);color:var(--ink)}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:#000;padding:96px 88px 0;display:flex;flex-direction:column}
+/* the rulebook page: a hairline sheet with a margin rule, like a printed spec page */
+.slide::before{content:"";position:absolute;inset:40px;border:1px solid var(--line);border-radius:var(--rad);pointer-events:none}
+h1{font:900 82px/1.04 var(--font-d);letter-spacing:-.01em;text-wrap:balance;max-width:900px}
+html[lang="en"] h1{text-transform:uppercase;font-size:78px;line-height:1.02}
+.cover h1{font-size:96px}
+html[lang="en"] .cover h1{font-size:88px}
+p.why{margin-top:30px;font:400 34px/1.5 var(--font-b);color:var(--ink-2);max-width:880px;text-wrap:pretty}
+.art{margin-top:52px;flex:1;display:flex;align-items:flex-start;gap:36px;min-height:0}
+.foot{position:absolute;left:88px;right:88px;bottom:78px;display:flex;justify-content:space-between;align-items:flex-end;direction:ltr}
+.foot img{height:38px;width:auto}
+.foot small{font:400 17px/1.3 var(--font-b);color:var(--ink-3);letter-spacing:.01em}
+.frame{border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;background:var(--surface)}
+/* slide 1 */
+.sheet{width:100%;border:1px solid var(--line);border-radius:var(--rad);background:var(--surface);padding:40px 44px;display:flex;flex-direction:column;gap:0}
+.sheet .r{display:flex;align-items:baseline;gap:32px;padding:38px 0;border-top:1px solid var(--line);font:500 40px/1.35 var(--font-b);color:var(--ink)}
+.sheet .r:first-child{border-top:0}
+.sheet .r b{font:700 22px/1 var(--font-b);color:var(--ink-3);min-width:120px;direction:ltr;text-align:start;letter-spacing:.02em}
+.sheet .r span{color:var(--ink-2);font-weight:400}
+/* slide 2 */
+.sos{width:450px;height:700px;flex:none}
+.sos img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block}
+.sw{flex:1;display:flex;flex-direction:column;gap:18px;direction:ltr}
+.chip{display:flex;align-items:center;gap:20px;border:1px solid var(--line);border-radius:var(--rad);padding:16px;background:var(--surface)}
+.chip i{width:84px;height:84px;border-radius:var(--rad);flex:none}
+.chip div{font:700 26px/1.25 var(--font-b)}
+.chip div small{display:block;font:400 22px/1.3 var(--font-b);color:var(--ink-3);font-family:var(--font-b)}
+.chip.red{border-color:#CC1426}
+/* slide 3 */
+.logo3{flex-direction:column;align-items:stretch;gap:28px}
+.logo3 .frame{display:flex;align-items:center;justify-content:center;padding:40px}
+.logo3 .wm{height:260px;background:#0A1628}
+.logo3 .wm img{width:82%;height:auto}
+.logo3 .row{display:flex;gap:28px}
+.logo3 .bd{width:460px;height:460px;flex:none;background:#0A1628}
+.logo3 .bd img{width:100%;height:auto}
+.logo3 .note{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;font:400 28px/1.45 var(--font-b);color:var(--ink-2)}
+.logo3 .note b{color:var(--ink);font-weight:700}
+/* slide 4 */
+.tok{flex-direction:column;gap:30px;align-items:stretch}.tok .code{font-size:28px}
+.code{direction:ltr;text-align:left;font:500 31px/1.75 ui-monospace,"SFMono-Regular",Menlo,monospace;color:var(--ink-2);padding:36px 40px}
+.code .k{color:var(--ink)}.code .v{color:var(--green)}.code .c{color:var(--ink-3)}
+.uses{display:flex;gap:34px;align-items:center;padding:60px 44px}
+.btn{background:var(--green);color:#000;font:700 32px/1 var(--font-b);padding:26px 34px;border-radius:var(--rad);white-space:nowrap}
+.lnk{color:var(--green);font:500 32px/1 var(--font-b);text-decoration:underline;text-underline-offset:6px}
+.focus{border:2px solid var(--green);outline-offset:0;padding:20px 26px;border-radius:var(--rad);font:500 30px/1 var(--font-b);color:var(--ink);box-shadow:0 0 0 3px #000,0 0 0 5px var(--green)}
+/* slide 5 */
+.rb{flex-direction:column;gap:30px;align-items:stretch}
+blockquote{border-inline-start:3px solid var(--green);padding:6px 28px;font:400 30px/1.45 var(--font-b);color:var(--ink-2)}
+blockquote cite{display:block;margin-top:10px;font:400 22px/1.3 var(--font-b);font-style:normal;color:var(--ink-3)}
+/* slide 6 */
+.sprint{flex-direction:column;gap:0;align-items:stretch}
+.sprint .sheet .r{padding:24px 0;font-size:36px}.sprint .sheet{padding:24px 44px}
+.cta{margin-top:36px;display:flex;align-items:center;gap:30px}
+.cta .btn{direction:ltr;font-size:36px}
+.cta .sig{font:500 30px/1.3 var(--font-b);color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script>
+const q=new URLSearchParams(location.search);const L=q.get('lang')==='en'?'en':'he';const S=+(q.get('s')||1);
+document.documentElement.lang=L;document.documentElement.dir=L==='he'?'rtl':'ltr';
+const nb=s=>s.replace(/ (\S+)$/,' $1');
+const T={
+he:{
+1:{h:'לפני 2027, תנו למותג שלכם ספר חוקים אחד',p:'כל מסך, מצגת ותוכן שנוצר ב-AI יוצאים מאותם חוקים. הנה ארבעה חוקים מהמותגים שלי.',rows:[['SH✡MER','אדום רק ל-SOS'],['SH✡MER','ה-✡ מחליף את ה-O'],['3S','צבע פעולה אחד: ירוק'],['3S','גם ה-AI קורא את הספר']]},
+2:{h:'באדום יש עבודה אחת: כפתור ה-SOS',p:'ב-SH✡MER האדום שמור ל-SOS בלבד, והכפתור אף פעם לא מחליף צבע. מי שלוחץ עליו נמצא ברגע הכי לחוץ שלו, והעין צריכה למצוא אותו מיד.'},
+3:{h:'ה-✡ מחליף את ה-O',p:'בתג, בלוגו ובשם עצמו.',n:['<b>בתג</b>, במרכז הכוכב','<b>בלוגו</b>, במקום ה-O','<b>בשם</b>, גם כשהוא כתוב בטקסט']},
+4:{h:'בסטודיו שלי יש צבע פעולה אחד: ירוק',p:'הוא כתוב פעם אחת כטוקן, וממנו יוצאים הכפתור, הקישורים וטבעת הפוקוס. ככה הוא נראה אותו דבר באתר, במצגת ובקוד.',b:'להתחיל פרויקט',l:'כל העבודות',f:'פוקוס'},
+5:{h:'ה-AI עובד לפי הספר, לא לפי מצב הרוח',p:'החוקים שכתבתי כאן הם קבצים ש-Claude ו-Figma קוראים, כך שגם תוכן שנוצר מהר נשאר במותג.',qt:'25% ממנהלי השיווק מודים שהם מפרסמים לעיתים קרובות או תמיד תוכן AI שהם יודעים שאינו מלא במותג כשהדדליין לוחץ.',ct:'מקור: Optimizely/Savanta, 2026'},
+6:{h:'ספרינט מותג מוכן ל-AI, בינואר',p:'7 ימי עבודה, היקף קבוע, בלי חיוב לפי שעה. כל קובץ עובר אצלי לאישור.',rows:['אודיט מותג: איפה המותג מחזיק ואיפה נשבר','זהות מחודדת וקבצים סופיים','מערכת טוקנים ל-Figma ולקוד','ספר חוקים ל-AI','20 נכסי השקה על המערכת'],sig:'דייב מרקוביץ׳'}
+},
+en:{
+1:{h:'Before 2027, give your brand one rulebook',p:'Every screen, deck and AI-made asset comes out of the same rules. Here are four rules from my own brands.',rows:[['SH✡MER','Red is for SOS only'],['SH✡MER','The ✡ replaces the O'],['3S','One action colour: green'],['3S','The AI reads the book too']]},
+2:{h:'Red has one job: the SOS button',p:'In SH✡MER, red is kept for SOS only, and the button never changes colour. Whoever presses it is in the worst moment of their day. The eye has to find it at once.'},
+3:{h:'The ✡ replaces the O',p:'In the badge, the wordmark and the name itself.',n:['<b>Badge</b>: the centre of the star','<b>Wordmark</b>: in place of the O','<b>Name</b>: even in running text']},
+4:{h:'My studio has one action colour: green',p:'It is written once, as a token. The main button, links and the focus ring all come from it, so it looks the same on the site, in a deck and in code.',b:'Start a project',l:'All work',f:'Focus'},
+5:{h:'The AI follows the book, not the mood',p:'The rules are files that Claude and Figma read, so even content made in a hurry stays on brand.',qt:'25% of marketing leaders admit they frequently or always publish AI content they know is not fully on-brand when a deadline hits.',ct:'Source: Optimizely/Savanta, 2026'},
+6:{h:'An AI-Ready Brand Sprint in January',p:'7 working days, fixed scope, no hourly billing. I sign off every file myself.',rows:['Brand audit: where it holds and where it breaks','Refined identity, final files','Token system for Figma and code','AI rulebook','20 launch assets built on the system'],sig:'Dave Markovich'}
+}};
+const t=T[L][S];
+const foot=`<div class="foot"><img src="3shamrocks.png" alt=""><small>© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</small></div>`;
+let art='';
+if(S===1)art=`<div class="art"><div class="sheet">${t.rows.map(r=>`<div class="r"><b>${r[0]}</b>${r[1]}</div>`).join('')}</div></div>`;
+if(S===2)art=`<div class="art"><div class="frame sos"><img src="app-map.webp" alt=""></div><div class="sw">
+<div class="chip"><i style="background:#0A1628;border:1px solid var(--line)"></i><div>Navy<small>#0A1628, calm</small></div></div>
+<div class="chip"><i style="background:#E0A828"></i><div>Gold<small>#E0A828, trust</small></div></div>
+<div class="chip red"><i style="background:#CC1426"></i><div>SOS red<small>#CC1426, SOS only</small></div></div></div></div>`;
+if(S===3)art=`<div class="art logo3"><div class="frame wm"><img src="shomer-logo.png" alt=""></div><div class="row"><div class="frame bd"><img src="badge.webp" alt=""></div><div class="note">${t.n.map(x=>`<div>${x}</div>`).join('')}</div></div></div>`;
+if(S===4)art=`<div class="art tok"><div class="frame code"><span class="k">--act</span>: <span class="v">#8be36a</span>; <span class="c">/* the one action colour */</span><br><span class="k">.btn-primary</span> { background: var(--act) }<br><span class="k">a</span> { color: var(--act) }<br><span class="k">:focus-visible</span> { outline: 2px solid var(--act) }</div><div class="frame uses" style="direction:${L==='he'?'rtl':'ltr'}"><span class="btn">${t.b}</span><span class="lnk">${t.l}</span><span class="focus">${t.f}</span></div></div>`;
+if(S===5)art=`<div class="art rb"><div class="frame code"><span class="c"># brand rules (summary)</span><br><span class="k">action colour</span>: <span class="v">#8be36a</span> only<br><span class="k">corner radius</span>: <span class="v">3px</span> everywhere<br><span class="k">dash</span>: plain hyphen with spaces, never —<br><span class="k">voice</span>: first person "I", never "we"</div><blockquote>${t.qt}<cite>${t.ct}</cite></blockquote></div>`;
+if(S===6)art=`<div class="art sprint"><div class="sheet">${t.rows.map(r=>`<div class="r">${r}</div>`).join('')}</div><div class="cta"><span class="btn">3shamrocks.com/sprint</span><span class="sig">${t.sig}</span></div></div>`;
+document.getElementById('out').innerHTML=`<section class="slide ${S===1?'cover':''}"><h1>${nb(t.h)}</h1><p class="why">${nb(t.p)}</p>${art}${foot}</section>`;
+document.fonts.ready.then(()=>document.body.setAttribute('data-ready','1'));
+</script>
+</body>
+</html>
