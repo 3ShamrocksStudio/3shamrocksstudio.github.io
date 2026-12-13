@@ -150,3 +150,6 @@ svg.ic{width:24px;height:24px;flex:none}
 .alltools{font-size:14px;font-weight:600;color:var(--royal);text-decoration:none;white-space:nowrap;padding:10px 2px}
 .alltools:hover{text-decoration:underline}
 .alltools:focus-visible{outline:3px solid var(--royal);outline-offset:2px;border-radius:4px}
+
+/* 21.0.2: the J8 mark file is white; on the light sign-in page draw it in ink */
+.gate img{filter:brightness(0)}
