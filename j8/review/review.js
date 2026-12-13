@@ -134,19 +134,19 @@
 
   function approve() {
     var a = items[i]; busy(true);
+    done[a.id] = 'ok';   /* set first: the store updates (and notifies) before the save returns */
     J8.approvals.approve(a.id).then(function () {
-      done[a.id] = 'ok';
       show(byHand(a) ? 'Approved. You post it' : 'Approved', function () {
-        J8.approvals.undo(a.id).then(function () { delete done[a.id]; i = items.indexOf(a); render(-1); show('Back in your list'); }, function () { show('Could not undo. It may be sent already', null, true); });
+        J8.approvals.undo(a.id).then(function () { delete done[a.id]; var k = items.findIndex(function (x) { return x.id === a.id; }); if (k < 0) { items.push(a); k = items.length - 1; } i = k; render(-1); show('Back in your list'); }, function () { show('Could not undo. It may be sent already', null, true); });
       });
       go(1);
-    }, function (e) { busy(false); show(e && e.code === 'conflict' ? 'Changed elsewhere. Reloading' : 'Not saved. Try again', null, true); J8.reload().catch(function () {}); });
+    }, function (e) { delete done[a.id]; busy(false); show(e && e.code === 'conflict' ? 'Changed elsewhere. Reloading' : 'Not saved. Try again', null, true); J8.reload().catch(function () {}); });
   }
   function change(t) {
-    var a = items[i]; busy(true);
+    var a = items[i]; busy(true); done[a.id] = 'chg';
     J8.inbox.send(a.product || 'p-general', 'Change request on "' + (a.label || a.id) + '": ' + t, null, a.id).then(function () {
       done[a.id] = 'chg'; show('Sent to the team. J8 will bring it back'); go(1);
-    }, function () { busy(false); show('Not sent. Try again', null, true); });
+    }, function () { delete done[a.id]; busy(false); show('Not sent. Try again', null, true); });
   }
 
   var tt;
