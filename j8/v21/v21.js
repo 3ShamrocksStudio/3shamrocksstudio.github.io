@@ -1,5 +1,7 @@
 /* =====================================================================
-   J8NIX 21 · 21.0.1 (live 13 Dec 2026; 21.0.0 staging). © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
+   J8NIX 21 · 21.0.3 (13 Dec 2026, Dave Markovich: "the text box resets on me and I don't even know if J8NIX saw what I wrote"): your notes now
+   show under the step or project they belong to, with the time saved and the team's answer; a confirmation stays on screen; nothing
+   you are typing is ever wiped by a background refresh. 21.0.1 (live 13 Dec 2026; 21.0.0 staging). © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
    Dave Markovich, 13 Dec 2026: the whole layout is "ugly and useless"; he liked the light blue one-decision review screen.
    Five screens in one window, same look as /j8/review/:
      Today     what needs you now: approvals (hero, opens /j8/review/), your top steps, money so far, projects that need you
@@ -12,7 +14,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '21.0.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '21.0.3', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'today', open: {}, more: {}, undo: null, ready: false };
   var pg = document.getElementById('pg');
 
@@ -68,8 +70,15 @@
         + '<div class="acts"><button type="button" class="btn pri" data-x="done" data-id="' + esc(k.id) + '">' + icon('ok') + 'Done</button></div>'
         + note('t:' + k.id, 'Note to the team about this step') + '</div>' : '') + '</li>';
   }
+  function mine(key) {   /* 21.0.3: your notes on this step (t:ID) or project (p:ID), oldest first */
+    var id = key.slice(2), L = safe(function () { return J().inbox.list(); }, []) || [];
+    return L.filter(function (m) { return m.author && (key[0] === 't' ? m.task_id === id : m.p === id && !m.task_id && !m.approval_id); }).slice(0, 3).reverse();
+  }
   function note(key, ph) {
-    return '<form class="note" data-k="' + esc(key) + '"><textarea name="t" placeholder="' + esc(ph) + '" aria-label="' + esc(ph) + '" rows="1"></textarea><button class="btn pri" type="submit" aria-label="Send">' + icon('send') + '</button></form>';
+    var N = mine(key);
+    return (N.length ? '<ul class="mine">' + N.map(function (m) { var st = msgState(m);
+        return '<li dir="auto"><span class="w">You, ' + esc(hhmm(t(m.at))) + '</span>' + esc(cut(m.text, 160)) + '<span class="a ' + st.c + '">' + (st.last ? 'Team: ' + esc(cut(st.last, 160)) : 'Saved. The team usually answers within the hour.') + '</span></li>'; }).join('') + '</ul>' : '')
+      + '<form class="note" data-k="' + esc(key) + '"><textarea name="t" placeholder="' + esc(ph) + '" aria-label="' + esc(ph) + '" rows="1"></textarea><button class="btn pri" type="submit" aria-label="Send">' + icon('send') + '</button></form>';
   }
 
   /* ---------- projects ---------- */
@@ -184,6 +193,7 @@
   function render(force) {
     if (!S.ready) return;
     var a = document.activeElement; if (!force && a && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) return;
+    if (!force && [].some.call(pg.querySelectorAll('textarea'), function (x) { return x.value.trim(); })) return;   /* 21.0.3: never wipe unsent words */
     var h = S.tab === 'projects' ? vProjects() : S.tab === 'talk' ? vTalk() : S.tab === 'team' ? vTeam() : vToday();
     nav(); if (h !== last || force) { last = h; pg.innerHTML = h; }
   }
@@ -191,10 +201,10 @@
 
   /* ---------- actions ---------- */
   var tt;
-  function toast(msg, undo, err) {
+  function toast(msg, undo, err, ms) {
     var el = document.getElementById('toast'), ub = document.getElementById('undo');
     el.querySelector('span').textContent = msg; el.className = 'toast show' + (err ? ' err' : ''); ub.hidden = !undo; S.undo = undo || null;
-    clearTimeout(tt); tt = setTimeout(function () { el.className = 'toast'; S.undo = null; }, undo ? 6000 : 3000);
+    clearTimeout(tt); tt = setTimeout(function () { el.className = 'toast'; S.undo = null; }, ms || (undo ? 6000 : 3000));
   }
   document.getElementById('undo').addEventListener('click', function () { var u = S.undo; S.undo = null; document.getElementById('toast').className = 'toast'; if (u) u(); });
   pg.addEventListener('click', function (e) {
@@ -215,8 +225,8 @@
     if (f.id === 'ask') proj = f.elements.p.value;
     else if (k.indexOf('p:') === 0) proj = k.slice(2);
     else if (k.indexOf('t:') === 0) { task = k.slice(2); var tk = safe(function () { return J().tasks.get(task); }, null); proj = (tk && tk.project_id) || 'p-general'; }
-    J().inbox.send(proj, txt, task).then(function () { f.elements.t.value = ''; btn.disabled = false; toast('Sent. The team answers in Talk.'); render(true); },
-      function () { btn.disabled = false; toast('Not sent. Try again.', null, true); });
+    J().inbox.send(proj, txt, task).then(function () { f.elements.t.value = ''; btn.disabled = false; render(true); toast('Saved at ' + hhmm(Date.now()) + '. Your note is shown above. The team usually answers within the hour.', null, false, 9000); },
+      function () { btn.disabled = false; toast('Not sent. Your words are still in the box. Try again.', null, true); });
   });
   window.addEventListener('hashchange', route);
 

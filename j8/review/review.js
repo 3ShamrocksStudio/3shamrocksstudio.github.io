@@ -1,5 +1,8 @@
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
-   J8NIX review 1.1.0 (13 Dec 2026, staging at /j8/review/next/): one clear path. Order = due today or late first, then income work
+   J8NIX review 1.2.0 (13 Dec 2026, Dave Markovich: "the text box resets on me and I don't even know if J8NIX saw what I wrote"):
+   what you type is kept per draft and is never wiped by a background refresh; after you send a note the screen shows a receipt
+   that stays (your words, saved time, what happens next) until you tap Next; "with the team" opens by default and shows each note
+   with its saved time. 1.1.0 (13 Dec 2026, staging at /j8/review/next/): one clear path. Order = due today or late first, then income work
    (SH✡MER Command, 3Shamrocks services), then by date; an item that waits for another goes right after it. An item you commented on
    leaves your list and waits "with the team" until it is redone (revised_at after your note, or the team's reply says it changed);
    then it comes back with your note on it. No green: Sky marks done.
@@ -9,7 +12,7 @@
 (function () {
   'use strict';
   var stage = document.getElementById('stage'), toast = document.getElementById('toast'), undoBtn = document.getElementById('undo');
-  var items = [], done = {}, i = 0, ready = false;
+  var items = [], done = {}, i = 0, ready = false, drafts = {}, receipt = null;   /* 1.2.0: drafts = your unsent words per item; receipt = the note you just sent */
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var PRODUCT = { 'p-command': 'SH✡MER Command', 'p-services': '3Shamrocks services', 'p-general': '3Shamrocks Studio' };
 
@@ -131,11 +134,11 @@
   function short(s, n) { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '\u2026' : s; }
   function title(a) { return String(a.ask || (a.extra || {}).ask || a.label || 'Draft').replace(/:\s*needs your OK/i, '').replace(/\?$/, ''); }
   function team() {
-    var box = document.getElementById('team'), L = withTeam(), open = box.classList.contains('open');
+    var box = document.getElementById('team'), L = withTeam(); if (!box.dataset.seen && L.length) { box.dataset.seen = '1'; box.classList.add('open'); } var open = box.classList.contains('open');
     box.hidden = !ready || !L.length; if (box.hidden) { box.innerHTML = ''; return; }
     box.innerHTML = '<button type="button" aria-expanded="' + open + '">' + L.length + ' with the team, back after your notes are done</button><ul>'
       + L.map(function (a) { var m = openNote(a), r = lastLine(m.reply);
-        return '<li><button type="button"><b dir="auto">' + esc(short(title(a), 70)) + '</b><span dir="auto">You said: ' + esc(short(m.text, 80)) + '</span><p dir="auto">' + esc(r ? 'Team: ' + r : 'The team has not answered yet.') + '</p></button></li>'; }).join('') + '</ul>';
+        return '<li><button type="button"><b dir="auto">' + esc(short(title(a), 70)) + '</b><span dir="auto">You wrote at ' + esc(hm(m.at)) + ': ' + esc(short(m.text.replace(/^(Change request|Pinned comments) on "[^"]*"[^:]*:\s*/, ''), 80)) + '</span><p dir="auto">' + esc(r ? 'Team: ' + r : 'The team has not answered yet.') + '</p></button></li>'; }).join('') + '</ul>';
   }
   document.getElementById('team').addEventListener('click', function (e) {
     var li = e.target.closest('li'); if (li) { li.classList.toggle('x'); return; }
@@ -151,6 +154,7 @@
     var ni = items.findIndex(function (a) { return a.id === cur; });
     i = ni >= 0 ? ni : Math.max(0, items.findIndex(function (a) { return !done[a.id]; }));
     var el = stage.querySelector('.item');
+    if (receipt || typing()) { progress(); return; }   /* 1.2.0: never wipe a receipt or words you are typing */
     if (!el || (!el.classList.contains('asking') && el.dataset.id !== (items[i] && items[i].id))) render(0); else progress();
   }
   function left() { return items.filter(function (a) { return !done[a.id]; }).length; }
@@ -163,6 +167,7 @@
   function render(dir) {
     progress();
     if (!ready) return;
+    if (receipt) { showReceipt(); return; }
     if (!left()) {
       stage.innerHTML = '<div class="end"><span class="mk"><img src="mark-8.svg" alt=""></span><h1>All clear</h1><p>Nothing waits for you. J8 takes it from here.</p><p><a href="../">Open the full J8NIX</a></p></div>';
       return;
@@ -179,8 +184,20 @@
       + '<button type="button" class="ico mic" data-a="mic" aria-label="Say it"><svg aria-hidden="true"><use href="#i-mic"/></svg></button>'
       + '<button type="submit" class="ico send" aria-label="Send change"><svg aria-hidden="true"><use href="#i-send"/></svg></button></form>';
     stage.replaceChildren(el);
+    if (drafts[a.id]) { el.classList.add('asking'); el.querySelector('.ask input').value = drafts[a.id]; }
     wireFrame(el);
     if (dir) requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.remove('in-r', 'in-l'); }); });
+  }
+  function hm(ms) { try { return new Date(ms).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Jerusalem' }); } catch (e) { return ''; } }
+  function showReceipt() {   /* 1.2.0: proof that J8NIX has your note; stays until you tap Next */
+    var r = receipt; progress();
+    stage.innerHTML = '<article class="item rcpt" role="status"><span class="rk"><svg aria-hidden="true"><use href="#i-ok"/></svg></span>'
+      + '<h1>Saved at ' + esc(hm(r.at)) + '. The team has your note.</h1>'
+      + '<p class="rw">On: <b dir="auto">' + esc(short(title(r.a), 90)) + '</b></p>'
+      + '<blockquote dir="auto">' + esc(r.text) + '</blockquote>'
+      + '<p class="rw">The team usually answers within the hour. This draft comes back here with the change. Until then it is listed under "with the team".</p>'
+      + '<div class="acts"><button class="btn ok" data-a="next"><svg aria-hidden="true"><use href="#i-send"/></svg>' + (left() ? 'Next draft' : 'Done') + '</button></div></article>';
+    var b = stage.querySelector('[data-a=next]'); if (b) b.focus();
   }
   function next(d) {
     var n = items.length;
@@ -208,8 +225,8 @@
   function change(t) {
     var a = items[i]; busy(true); done[a.id] = 'chg';
     J8.inbox.send(a.product || 'p-general', 'Change request on "' + (a.label || a.id) + '": ' + t, null, a.id).then(function () {
-      done[a.id] = 'chg'; show('Sent. It waits with the team until it is redone'); go(1);
-    }, function () { delete done[a.id]; busy(false); show('Not sent. Try again', null, true); });
+      done[a.id] = 'chg'; delete drafts[a.id]; receipt = { a: a, text: t, at: Date.now() }; show('Saved'); showReceipt();
+    }, function () { delete done[a.id]; busy(false); show('Not sent. Your words are still in the box. Try again', null, true); });
   }
 
   var tt;
@@ -252,7 +269,7 @@
     var lu = liveUrl(a), lines = list.map(function (p, k) { return (k + 1) + ') ' + p.t + '  [spot: ' + p.x + '% across, ' + p.y + 'px down the page]'; });
     busy(true); done[a.id] = 'chg';
     J8.inbox.send(a.product || 'p-general', 'Pinned comments on "' + (a.label || a.id) + '" (' + lu + '):\n' + lines.join('\n'), null, a.id).then(function () {
-      delete pins[a.id]; show('Sent ' + list.length + ' pinned comment' + (list.length === 1 ? '' : 's') + '. J8 is on it'); go(1);
+      delete pins[a.id]; receipt = { a: a, text: list.map(function (p, k) { return (k + 1) + ') ' + p.t; }).join('\n'), at: Date.now() }; show('Saved'); showReceipt();
     }, function () { delete done[a.id]; busy(false); show('Not sent. Try again', null, true); });
   }
 
@@ -260,12 +277,15 @@
   stage.addEventListener('click', function (e) {
     var b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
     var el = b.closest('.item');
+    if (b.dataset.a === 'next') { receipt = null; if (left()) i = next(1); render(1); return; }
     if (b.dataset.a === 'ok') approve();
     if (b.dataset.a === 'chg') { el.classList.add('asking'); el.querySelector('.ask input').focus(); }
     if (b.dataset.a === 'mic') dictate(b, el.querySelector('.ask input'));
     if (b.dataset.a === 'pin') { var on = !el.classList.contains('pinning'); el.classList.toggle('pinning', on); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Done pinning' : 'Pin a comment'; }
     if (b.dataset.a === 'pins-send') sendPins();
   });
+  stage.addEventListener('input', function (e) { var it = e.target.closest('.item'); if (it && e.target.name === 't') drafts[it.dataset.id] = e.target.value; });
+  function typing() { var f = stage.querySelector('.ask input'); return !!(f && (f.value.trim() || document.activeElement === f)) || !!stage.querySelector('.pin-ed'); }
   stage.addEventListener('submit', function (e) {
     e.preventDefault();
     if (e.target.classList.contains('ask')) { var f = e.target.elements.t, v = f.value.trim(); if (!v) { f.focus(); return; } change(v); }
@@ -310,7 +330,7 @@
 
   var wired = false;
   function start() {
-    if (!wired) { wired = true; J8.on('approvals', function () { if (ready) refresh(); }); J8.on('comments', function () { if (ready) refresh(); }); J8.on('projects', function () { if (ready) render(0); }); }
+    if (!wired) { wired = true; J8.on('approvals', function () { if (ready) refresh(); }); J8.on('comments', function () { if (ready) refresh(); }); J8.on('projects', function () { if (ready && !receipt && !typing()) render(0); }); }
     J8.connect().then(function (ok) {
       var st = J8.status();
       if (!ok && st.error === 'signed_out') { gate('email'); return; }

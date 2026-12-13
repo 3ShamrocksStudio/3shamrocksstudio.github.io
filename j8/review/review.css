@@ -134,3 +134,11 @@ button,input{font:inherit;color:inherit}
 .team li p{display:none;margin:8px 0 0;font-size:14px;color:var(--ink-2);white-space:pre-line}
 .team li.x p{display:block}
 .back{display:block;margin-top:6px;font-size:14px;color:#D6DBF5}
+
+/* 1.2.0: the receipt after you send a note: it stays until you tap Next */
+.rcpt{text-align:left;gap:12px}
+.rcpt .rk{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--royal,#2A44C6);color:#fff}
+.rcpt .rk svg{width:26px;height:26px;--j8-accent:#2AB9FF}
+.rcpt h1{margin:0;font-size:22px;line-height:1.25}
+.rcpt .rw{margin:0;color:var(--ink-2);font-size:15px;line-height:1.45}
+.rcpt blockquote{margin:0;padding:12px 14px;background:var(--card,#fff);border:1px solid var(--line);border-inline-start:4px solid var(--royal,#2A44C6);border-radius:var(--r);white-space:pre-line;font-size:16px;line-height:1.45}

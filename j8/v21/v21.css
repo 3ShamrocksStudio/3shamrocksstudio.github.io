@@ -153,3 +153,12 @@ svg.ic{width:24px;height:24px;flex:none}
 
 /* 21.0.2: the J8 mark file is white; on the light sign-in page draw it in ink */
 .gate img{filter:brightness(0)}
+
+/* 21.0.3: your notes under the item they belong to */
+.mine{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.mine li{background:#fff;border:1px solid var(--line);border-inline-start:3px solid var(--royal);border-radius:6px;padding:8px 10px;font-size:15px;line-height:1.4;color:var(--ink)}
+.mine .w{display:block;font-size:13px;font-weight:600;color:var(--ink-3)}
+.mine .a{display:block;margin-top:4px;font-size:14px;color:var(--ink-2)}
+
+/* 21.0.3: long confirmations wrap */
+.toast{white-space:normal;width:max-content;max-width:min(92vw,520px)}
