@@ -99,36 +99,77 @@ function scSciPush(){
   /* breastbone */
   var st=[]; for(var x2=56;x2<=146;x2+=15){ var y2; for(var j2=0;j2<top.length-1;j2++) if(x2>=top[j2][0]&&x2<=top[j2+1][0]) y2=top[j2][1]+(top[j2+1][1]-top[j2][1])*(x2-top[j2][0])/(top[j2+1][0]-top[j2][0]); st.push([x2,y2+12.4]); }
   o+=scBreath(st,false,'stroke="#5C6B82" stroke-width="5.4"',mv)+scBreath(st,false,'stroke="url(#scBone)" stroke-width="4.2"',mv);
-  /* rescuer's arms, elbows locked, hands on the lower half of the breastbone */
-  var arms='<g>'
-   +'<path d="M101 -4L104.4 30H122.4L126.2 -4Z" fill="url(#scSleeve)"/>'
-   +'<path d="M107 -4L109.4 24M118 4L116.6 26" stroke="#5C6B82" stroke-opacity=".5" stroke-width=".5"/>'
-   +'<path d="M104.4 30H122.4V31.8H104.4Z" fill="#E0A828"/>'
-   +'<path d="M105.2 31.8L106.4 33.6H120.6L121.6 31.8Z" fill="#9A6C1A" fill-opacity=".6"/>'
-   +'<path d="M99.6 40.6Q99 34 106.4 33.4H120.8Q127 34 126.6 39.2L126 41.4Q113 43.6 99.6 40.6Z" fill="url(#scGold)" stroke="#9A6C1A" stroke-width=".6"/>'
-   +'<path d="M103.6 38Q112 36.4 123.6 37.6M104.4 35.8Q112 34.6 121 35.4" stroke="#9A6C1A" stroke-opacity=".7" stroke-width=".5"/>'
-   +'<path d="M101 39.6Q113 41.6 125 40.2" stroke="#F5C840" stroke-width=".6"/>'
-   +(mv?'<animateTransform attributeName="transform" type="translate" values="0 0;0 '+scN((SC_B-40.4)*SC_K)+';0 0"'+SC_AN+'/>':'')
-   +'</g>';
-  o+=arms;
-  o+='<path d="M92 8V24M87.2 19.4L92 24.4L96.8 19.4" stroke="#E0A828" stroke-width="2.2">'+(mv?'<animate attributeName="stroke-opacity" values="1;.2;1" keyTimes="0;.55;1" dur="'+SC_T+'s" repeatCount="indefinite"/>':'')+'</path>';
+/* side-on hands, heel of the lower hand at (0,0); y up is negative; units = plate units */
+function scHands(){
+  var OUT='stroke="#5C6B82" stroke-width=".6" stroke-linejoin="round"';
+  function skin(d,extra){ return '<path d="'+d+'" fill="#F0F4FF"/><path d="'+d+'" fill="url(#scHandSk)" '+OUT+(extra||'')+'/>'; }
+  var defs='<defs><linearGradient id="scHandSk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5C840" stop-opacity=".16"/><stop offset="1" stop-color="#E0A828" stop-opacity=".42"/></linearGradient>'
+   +'<linearGradient id="scArmG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2E4070"/><stop offset=".45" stop-color="#1C2C4E"/><stop offset="1" stop-color="#101E34"/></linearGradient></defs>';
+  /* far arm: the lower hand's arm, a little behind and to the right */
+  var farArm='<path d="M5 -80H21V-20H5Z" fill="#101E34"/>';
+  /* lower hand: palm down, wrist bent back, fingers lifted off the chest */
+  var low='M21 -20V-9C21 -4 17 -1 10 -.4L3.4 0C-2 .4 -8 -.2 -14 -1.6C-20 -3 -26 -5.4 -32 -8.6C-36 -10.8 -40 -12.6 -43 -13.6C-45.4 -14.4 -46.2 -16.6 -44.6 -17.6C-43 -18.6 -40 -18 -36 -17C-31 -15.8 -25 -15 -19 -15.2L-6 -15.6L5 -20Z';
+  var lowLines='<path d="M-43.4 -17.4C-42 -17.9 -40.6 -17.6 -39.8 -16.8" stroke="#5C6B82" stroke-width=".45"/>'
+   +'<path d="M-30 -10.6C-34 -12.4 -38 -14.2 -42 -15.6M-28 -12.6C-32 -13.8 -36 -15.2 -40 -16.4" stroke="#9A6C1A" stroke-opacity=".35" stroke-width=".45"/>'
+   +'<path d="M-36.6 -12C-37 -13.4 -36.6 -14.6 -35.8 -15.6M-27.6 -8.2C-28 -10 -27.4 -11.6 -26.4 -12.8" stroke="#9A6C1A" stroke-opacity=".5" stroke-width=".45"/>';
+  /* near arm: the upper hand's arm */
+  var nearArm='<path d="M-1 -80H15V-34H-1Z" fill="url(#scArmG)"/><path d="M-1 -34H15V-31.6H-1Z" fill="#060F1E"/>';
+  /* upper hand: palm on the back of the lower hand, fingers curled down through the lower fingers */
+  var up='M15 -31.6V-24C15 -19 11 -16 5 -15.6L-6 -15.6C-12 -15.6 -17 -15.4 -21 -15C-23.4 -14.6 -24.6 -12.8 -25.4 -10.6C-26 -8.8 -27.6 -8.6 -28.6 -9.8C-30 -11.8 -30.6 -15 -30.2 -18.2C-29.8 -21.6 -28 -24.4 -25 -26.4C-21 -29 -15 -30.6 -8 -31.4C-4 -31.8 0 -32 4 -31.8Z';
+  var upLines='<path d="M-24.6 -25.4C-27 -22.6 -27.8 -19 -27.2 -15.6M-21.6 -27.4C-24.4 -24.8 -25.4 -21.4 -25 -18.2" stroke="#9A6C1A" stroke-opacity=".5" stroke-width=".45"/>'
+   +'<path d="M-28.4 -12.8C-27.2 -12.2 -26.4 -11.2 -26.2 -10.2" stroke="#5C6B82" stroke-width=".45"/>'
+   +'<path d="M-6 -30.6C-12 -29.8 -18 -28.4 -22.6 -26.2" stroke="#F0F4FF" stroke-width="1.1" stroke-opacity=".9"/>'
+   +'<path d="M-2 -23C2 -22.6 6 -22.8 9 -24" stroke="#9A6C1A" stroke-opacity=".35" stroke-width=".45"/>';
+  /* thumb of the upper hand, along the side */
+  var th='M1.6 -25.4C-3 -24.4 -8 -23.6 -12.6 -23.2C-15 -23 -15.8 -21 -14.4 -20.2C-12.6 -19.4 -8 -19.8 -3.6 -20.6C-.6 -21.2 1.6 -22.2 2.6 -23.4Z';
+  var thLines='<path d="M-14.2 -22.4C-13.4 -22.6 -12.4 -22.2 -12 -21.4" stroke="#5C6B82" stroke-width=".4"/>';
+  /* contact: heel of the hand on the breastbone */
+  var contact='<path d="M-8 .2C-3 .9 1 .8 5 -.2" stroke="#E0A828" stroke-width="1.6" stroke-linecap="round"/>';
+  return defs+farArm+skin(low)+lowLines+nearArm+skin(up)+upLines+skin(th)+thLines+contact;
+}
+  var HX=112.5, HY=39.9, HK=.88;
+  o+='<g><g transform="translate('+HX+' '+HY+') scale('+HK+')">'+scHands()+'</g>'+(mv?'<animateTransform attributeName="transform" type="translate" values="0 0;0 '+scN((SC_B-HY)*SC_K)+';0 0"'+SC_AN+'/>':'')+'</g>';
+  var SK='fill="#F0F4FF"', SKW='fill="#E0A828" fill-opacity=".26"', OUT='stroke="#5C6B82" stroke-width=".55"';
+  /* detail: the hands from above, on the lower half of the breastbone */
+  var IC=[25,26], IR=18;
+  o+='<defs><clipPath id="scIc"><circle cx="'+IC[0]+'" cy="'+IC[1]+'" r="'+IR+'"/></clipPath></defs>';
+  o+='<path d="M44.2 25L95 21.6" stroke="#5C6B82" stroke-opacity=".6" stroke-width=".5" stroke-dasharray="1.6 1.4"/><circle cx="96" cy="21.5" r="1" fill="#5C6B82"/>';
+  o+='<circle cx="'+IC[0]+'" cy="'+IC[1]+'" r="'+(IR+1.2)+'" fill="#F0F4FF" stroke="#5C6B82" stroke-width=".7"/>';
+  var ig='<g clip-path="url(#scIc)"><g transform="translate(25 26) scale(1.12) translate(-26 -31.6)">'
+   +'<rect x="8" y="6" width="46" height="46" fill="#E6ECF6"/>'
+   +'<path d="M14 8C17 16 17.6 30 16 52M48 8C45 16 44.4 30 46 52" stroke="#B6C2D6" stroke-width=".7"/>'
+   +'<path d="M18 14Q31 19 44 14M17.6 20Q31 25 44.4 20M17.4 26Q31 31 44.6 26M17.6 32Q31 37 44.4 32M18 38Q31 43 44 38" stroke="#B6C2D6" stroke-opacity=".8" stroke-width=".9"/>'
+   +'<path d="M31 11V41" stroke="#B6C2D6" stroke-width="3.4"/><path d="M29.6 41.8L31 44.4L32.4 41.8Z" fill="#B6C2D6"/>'
+   +'<path d="M24 20.2Q31 22.4 38 20.2" stroke="#5C6B82" stroke-opacity=".5" stroke-width=".5" stroke-dasharray="1 1"/>'
+   +'<circle cx="31" cy="32.4" r="4.6" stroke="#E0A828" stroke-width="1"/>'
+   +'<g transform="translate(33.6 32.4)">'
+   +'<path d="M0 -4.6C-3.6 -5.6 -8 -5.8 -11.6 -5L-11.6 5C-8 5.8 -3.6 5.6 0 4.6Z" '+SK+'/><path d="M0 -4.6C-3.6 -5.6 -8 -5.8 -11.6 -5L-11.6 5C-8 5.8 -3.6 5.6 0 4.6Z" '+SKW+' '+OUT+'/>'
+   +'<rect x="-15.8" y="-4" width="5" height="1.9" rx=".95" fill="#E0A828" fill-opacity=".45" stroke="#5C6B82" stroke-width=".35"/>'
+   +'<rect x="-16.4" y="-1.2" width="5.6" height="1.9" rx=".95" fill="#E0A828" fill-opacity=".45" stroke="#5C6B82" stroke-width=".35"/>'
+   +'<rect x="-16" y="1.6" width="5.2" height="1.9" rx=".95" fill="#E0A828" fill-opacity=".45" stroke="#5C6B82" stroke-width=".35"/>'
+   +'<path d="M-11.4 -4.6H-20.6A1.2 1.2 0 0 1 -20.6 -2.6H-11.4M-11.4 -1.8H-21.6A1.2 1.2 0 0 1 -21.6 .2H-11.4M-11.4 1H-21.2A1.2 1.2 0 0 1 -21.2 3H-11.4M-11.4 3.6H-19.4A1.2 1.2 0 0 1 -19.4 5.4H-11.4" '+SK+' '+OUT+'/>'
+   +'<path d="M-11.4 -4.6H-20.6A1.2 1.2 0 0 1 -20.6 -2.6H-11.4M-11.4 -1.8H-21.6A1.2 1.2 0 0 1 -21.6 .2H-11.4M-11.4 1H-21.2A1.2 1.2 0 0 1 -21.2 3H-11.4M-11.4 3.6H-19.4A1.2 1.2 0 0 1 -19.4 5.4H-11.4" '+SKW+'/>'
+   +'<path d="M-4 -4.8C-7 -6.4 -10 -7.8 -12.4 -8.4C-13.4 -8.6 -13.6 -7.4 -12.8 -7C-10.4 -5.8 -7.6 -4.6 -5.2 -3.6Z" '+SK+'/><path d="M-4 -4.8C-7 -6.4 -10 -7.8 -12.4 -8.4C-13.4 -8.6 -13.6 -7.4 -12.8 -7C-10.4 -5.8 -7.6 -4.6 -5.2 -3.6Z" '+SKW+' '+OUT+'/>'
+   +'<path d="M0 -4.6H22V4.6H0Z" fill="url(#scSleeve)"/><path d="M0 -4.6H1.4V4.6H0Z" fill="#1C2C4E"/>'
+   +'</g></g></g>';
+  o+=ig;
   /* depth gauge: from the resting chest to the pushed chest */
-  var d0=40.6, d1=scN(d0+(SC_B-d0)*SC_K);
-  o+='<path d="M131 '+d0+'H137M131 '+d1+'H137M134 '+d0+'V'+d1+'" stroke="#9A6C1A" stroke-width="1"/>';
-  o+='<text x="146" y="'+scN(d0+6)+'" text-anchor="middle" fill="#1C2C4E" '+SC_F+' font-size="7" font-weight="800" direction="ltr">5-6</text>';
-  o+='<text x="146" y="'+scN(d0+12.4)+'" text-anchor="middle" fill="#5C6B82" '+SC_F+' font-size="5">'+scW('cm')+'</text>';
+  var d0=39.7, d1=scN(d0+(SC_B-d0)*SC_K);
+  o+='<path d="M138 '+d0+'H144M138 '+d1+'H144M141 '+d0+'V'+d1+'" stroke="#9A6C1A" stroke-width="1"/>';
+  o+='<text x="153" y="'+scN(d0+6)+'" text-anchor="middle" fill="#1C2C4E" '+SC_F+' font-size="7" font-weight="800" direction="ltr">5-6</text>';
+  o+='<text x="153" y="'+scN(d0+12.4)+'" text-anchor="middle" fill="#5C6B82" '+SC_F+' font-size="5">'+scW('cm')+'</text>';
   /* rate */
   o+='<circle cx="150.5" cy="11.8" r="2.6" fill="#E8182C">'+(mv?'<animate attributeName="r" values="3.4;1.8;3.4" keyTimes="0;.4;1" dur="'+SC_T+'s" repeatCount="indefinite"/>':'')+'</circle>';
   o+='<text x="176" y="15.4" text-anchor="middle" fill="#9A6C1A" '+SC_F+' font-size="10" font-weight="800" direction="ltr">100-120</text>';
   o+='<text x="176" y="22.6" text-anchor="middle" fill="#5C6B82" '+SC_F+' font-size="5">'+scW('min')+'</text>';
   function lab(px,py,lx,ly,tx,ty,k,anc){ return '<path d="M'+px+' '+py+'L'+lx+' '+ly+'" stroke="#1C2C4E" stroke-opacity=".6" stroke-width=".45"/><circle cx="'+px+'" cy="'+py+'" r="1" fill="#1C2C4E"/>'
     +'<text x="'+tx+'" y="'+ty+'" text-anchor="middle" fill="#1C2C4E" '+SC_F+' font-size="5.6" font-weight="600">'+scW(k)+'</text>'; }
-  o+=lab(70,53,56,34,56,31,'bone');
+  o+=lab(70,53,60,36.6,60,33,'bone');
   o+=lab(128,74,168,72,182,74,'heart');
   o+=lab(150,105,150,121,150,127.4,'spine');
   o+='<path d="M14 52.6L4 57.4L14 61.8" stroke="#E8182C" stroke-width="1.2"/>';
-  o+='<text x="30" y="49" text-anchor="middle" fill="#E8182C" '+SC_F+' font-size="5.2" font-weight="700">'+scW('brain2')+'</text>';
-  o+='<text x="4" y="7.6" fill="#8392AB" '+SC_F+' font-size="4.6" direction="ltr">© SH✡MER 3Shamrocks</text>';
+  o+='<text x="30" y="51" text-anchor="middle" fill="#E8182C" '+SC_F+' font-size="5.2" font-weight="700">'+scW('brain2')+'</text>';
+  o+='<text x="4" y="127.4" fill="#8392AB" '+SC_F+' font-size="4.6" direction="ltr">© SH✡MER 3Shamrocks</text>';
   return o+'</g>';
 }
 if(typeof module!=='undefined') module.exports={scSciPush:scSciPush};
