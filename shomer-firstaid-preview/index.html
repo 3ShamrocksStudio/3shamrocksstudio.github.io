@@ -2,6 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta name="robots" content="noindex,nofollow">
+<style>/* PREVIEW ONLY */ body.pv-guide #ob{display:none!important}</style>
 <meta charset="UTF-8">
 <meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -21130,8 +21131,8 @@ function drillRenderProfile(){
  var h=(location.hash||'').slice(1).split('&'); if(!h[0]) return;
  try{ if(h[2]!=='abroad') window.tzCountry=function(){ return 'IL'; }; }catch(e){}
  try{ if(h[1]) setLang(h[1]); }catch(e){}
- try{ var o=document.getElementById('ob'); if(o) o.style.display='none'; }catch(e){}
+ document.body.classList.add('pv-guide');
  try{ openGuide(); if(h[0]==='signs') guideSymptoms(); else if(h[0]!=='guide') openGuideTopic(h[0]); document.title='PREVIEW OK'; }catch(e){ document.title='PREVIEW ERR '+e.message; } }
- setTimeout(go,2500); })();</script>
+ setTimeout(go,4000); })();</script>
 </body>
 </html>
