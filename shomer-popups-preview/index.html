@@ -710,7 +710,8 @@ body.emg .c-map{animation:emgIn .22s cubic-bezier(.2,.8,.3,1)}
 .ev-form textarea:focus{border-color:var(--gold)}
 .ev-form input,.ev-form select{height:40px;font-size:14px}
 .ev-row2{display:flex;flex-wrap:wrap;gap:10px}.ev-row2>div:has(>input[type="datetime-local"]){flex:1 1 100%}.ev-row2>div{flex:1;min-width:0}
-.ev-btns{display:flex;gap:8px;margin-top:14px}.acct-ov>.acct-card{max-height:calc(100vh - 44px);max-height:calc(100dvh - 44px);overflow-y:auto;overscroll-behavior:contain}.ev-form .ev-btns{position:sticky;bottom:-16px;z-index:2;margin:14px -20px 0;padding:12px 20px 14px;background:#0f1218;border-top:1px solid #2a3450}
+.ev-btns{display:flex;gap:8px;margin-top:14px}.acct-ov>.acct-card{max-height:calc(100vh - 44px);max-height:calc(100dvh - 44px);overflow-y:auto;overscroll-behavior:contain}
+.acct-ov>.acct-card{scrollbar-width:thin;scrollbar-color:#3a4766 transparent}.acct-ov>.acct-card::-webkit-scrollbar{width:8px}.acct-ov>.acct-card::-webkit-scrollbar-track{background:transparent}.acct-ov>.acct-card::-webkit-scrollbar-thumb{background:#3a4766;border-radius:8px}.ev-form .ev-btns{position:sticky;bottom:-16px;z-index:2;margin:14px -20px 0;padding:12px 20px 14px;background:#0f1218;border-top:1px solid #2a3450}
 .ev-btns button{flex:1;height:40px;border-radius:9px;font:700 13.5px var(--font);cursor:pointer;border:1px solid var(--blue-2);background:var(--navy-2);color:var(--tx)}
 .ev-btns .pri{background:var(--gold);border-color:var(--gold);color:#1a1204}
 .ev-btns .del{background:transparent;border-color:rgba(239,72,83,.5);color:#ff8f98}
@@ -3632,6 +3633,8 @@ function scGuideSync(){
   if(top){ _scG=top.id; if(!_scStore[top.id]) _scStore[top.id]={at:{},ts:Date.now()}; cur=_scStore[top.id]; _scSave(); }
  }
  if(cur&&!cur.closed){ var rv=B.reviews[_scG]; if(rv&&(rv.status==='handled'||rv.status==='closed')&&!cur.at.resolve){ cur.at.resolve=rv.at||Date.now(); _scSave(); } }
+ /* v452: closing the event in its pop-up (outcome recorded) also completes the checklist and returns the banner to normal */
+ if(cur&&!cur.closed){ var rv2=B.reviews[_scG]; if(rv2&&rv2.status==='closed'){ if(!cur.at.file) cur.at.file=rv2.at||Date.now(); cur.closed=true; _scSave(); cur=null; } }
  var st='ok'; if(cur&&!cur.closed){ st=!cur.at.resolve?'emerg':(!cur.at.file?'after':'done'); }
  _scBanner(st); _scRender();
 }
