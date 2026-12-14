@@ -75,7 +75,8 @@ window.J8V22_NO_AUTOSTART = true;
   Object.keys(D.ls).forEach(function (pid) { data.approvals['sent-' + pid] = { kind: 'outreach', product: pid, status: 'sent', sent_at: D.ls[pid] }; });
   /* last 7 days, as counted from the live drafts when the snapshot was taken: sent at each project's last send time (so "last move" is unchanged), answers an hour before the snapshot */
   (D.wk || []).forEach(function (r) { var at = new Date(new Date(D.at).getTime() - 36e5).toISOString(), s = D.ls[r[0]] || new Date(new Date(D.at).getTime() - 864e5).toISOString();
-    for (var i = 0; i < r[1]; i++) data.approvals['wk-' + r[0] + '-' + i] = { kind: 'outreach', product: r[0], status: 'sent', sent_at: s, extra: i < r[2] ? { replied_at: at, outcome: i < r[3] ? 'interest' : 'other' } : {} }; });
+    var own = D.ls[r[0]] && new Date(D.at) - new Date(D.ls[r[0]]) < 7 * 864e5 ? 1 : 0;   /* that project's last send is already one of them */
+    for (var i = 0; i < r[1] - own; i++) data.approvals['wk-' + r[0] + '-' + i] = { kind: 'outreach', product: r[0], status: 'sent', sent_at: s, extra: i < r[2] ? { replied_at: at, outcome: i < r[3] ? 'interest' : 'other' } : {} }; });
   D.ms.forEach(function (r) { data.comments['m' + (n++)] = { approval_id: r[0], at: r[1], status: r[2], author: 'dave', text: '' }; });
   Object.keys(D.rn).forEach(function (pid) { data.runs['r-' + pid] = { project: pid, projects: [pid], ended: D.rn[pid], moved: true, arm: 'run-' + pid }; });
   for (var k = 0; k < D.rt[1]; k++) data.routines['h' + k] = { name: 'Helper ' + (k + 1), enabled: k < D.rt[0] };
