@@ -1822,7 +1822,7 @@ function closeResponse(abandonOk){
         if(pn && !pn.querySelector('.resp-ask')){
           var _n = done===1 ? 'סימנתם צעד אחד והוא נשמר.' : done ? 'סימנתם '+done+' צעדים והם נשמרו.' : 'עוד לא סומן בו אף צעד.';
           var ask=document.createElement('div'); ask.className='resp-ask'; ask.setAttribute('role','alertdialog'); ask.setAttribute('aria-labelledby','resp-ask-h');
-          ask.innerHTML='<div class="ra-card"><h4 id="resp-ask-h">האירוע עדיין פתוח</h4><p>'+_n+' אם תצאו, הוא יישאר בלוח כ״בטיפול, לא הושלם״ ותוכלו לחזור אליו.</p>'
+          ask.innerHTML='<div class="ra-card"><h4 id="resp-ask-h">האירוע עדיין פתוח</h4><p>'+_n+' אם תצאו, הוא יישאר בלוח כ״בטיפול״ ותוכלו לחזור אליו.</p>'
             +'<div class="ra-b"><button type="button" class="ra-stay">חזרה לאירוע</button><button type="button" class="ra-go">יציאה, האירוע נשאר פתוח</button></div></div>';
           pn.appendChild(ask);
           ask.querySelector('.ra-stay').onclick=function(){ ask.remove(); };
