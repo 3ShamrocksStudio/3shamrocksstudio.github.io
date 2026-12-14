@@ -164,7 +164,7 @@ function scHands(){
   o+='<text x="176" y="22.6" text-anchor="middle" fill="#5C6B82" '+SC_F+' font-size="5">'+scW('min')+'</text>';
   function lab(px,py,lx,ly,tx,ty,k,anc){ return '<path d="M'+px+' '+py+'L'+lx+' '+ly+'" stroke="#1C2C4E" stroke-opacity=".6" stroke-width=".45"/><circle cx="'+px+'" cy="'+py+'" r="1" fill="#1C2C4E"/>'
     +'<text x="'+tx+'" y="'+ty+'" text-anchor="middle" fill="#1C2C4E" '+SC_F+' font-size="5.6" font-weight="600">'+scW(k)+'</text>'; }
-  o+=lab(70,53,60,36.6,60,33,'bone');
+  o+=lab(70,53,58.6,39,57,35.4,'bone');
   o+=lab(128,74,168,72,182,74,'heart');
   o+=lab(150,105,150,121,150,127.4,'spine');
   o+='<path d="M14 52.6L4 57.4L14 61.8" stroke="#E8182C" stroke-width="1.2"/>';
