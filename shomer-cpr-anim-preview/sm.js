@@ -9,6 +9,8 @@ var SM_DEFS='<defs>'
  +'<radialGradient id="smHead" cx="32%" cy="28%" r="78%"><stop offset="0" stop-color="#9FB0CC"/><stop offset=".45" stop-color="#3A4E86"/><stop offset="1" stop-color="#101E34"/></radialGradient>'
  +'<linearGradient id="smGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE38A"/><stop offset=".45" stop-color="#E0A828"/><stop offset="1" stop-color="#9A6C1A"/></linearGradient>'
  +'<linearGradient id="smRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5C840" stop-opacity=".95"/><stop offset="1" stop-color="#F5C840" stop-opacity="0"/></linearGradient>'
+ +'<linearGradient id="smRimV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5C840" stop-opacity=".95"/><stop offset=".7" stop-color="#F5C840" stop-opacity=".15"/><stop offset="1" stop-color="#F5C840" stop-opacity="0"/></linearGradient>'
+ +'<radialGradient id="smChestHi" cx="45%" cy="30%" r="60%"><stop offset="0" stop-color="#5A70A8" stop-opacity=".55"/><stop offset="1" stop-color="#5A70A8" stop-opacity="0"/></radialGradient>'
  +'<radialGradient id="smGlow"><stop offset="0" stop-color="#F5C840" stop-opacity=".75"/><stop offset="1" stop-color="#F5C840" stop-opacity="0"/></radialGradient>'
  +'<radialGradient id="smShadow"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>'
  +'</defs>';
@@ -24,19 +26,23 @@ var SM_P={
  rimHead:function(cx,cy,r,op){ return '<path d="M'+(cx-r*.92)+' '+(cy+r*.1)+' A'+r+' '+r+' 0 0 1 '+(cx+r*.2)+' '+(cy-r*.98)+' A'+(r*1.05)+' '+(r*1.05)+' 0 0 0 '+(cx-r*.7)+' '+(cy-r*.05)+' Z" fill="url(#smRim)" opacity="'+(op||1)+'"/>'; },
  patient:'<g><rect x="110" y="100" width="70" height="12.5" rx="6.2" fill="url(#smPat)"/><rect x="174" y="96.5" width="8" height="16" rx="4" fill="#243460"/>'
   +'<g class="sm-a sm-chest"><path d="M44 113V101Q44 93 55 92.5L104 93Q114 94 114 102V113Z" fill="url(#smPat)"/><path d="M52 93.4L104 93.9" stroke="#B6C2D6" stroke-opacity=".55" stroke-width="1" stroke-linecap="round"/></g>'
-  +'<path d="M36 99.5L46 98.5V107.5L36 107Z" fill="#1C2C4E"/><circle cx="30" cy="103" r="9.5" fill="url(#smHead)"/></g>',
+  +'<path d="M52 105.5Q76 104 100 106.5" stroke="#3A4E86" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M52 104Q76 102.6 100 105" stroke="#8392AB" stroke-opacity=".45" stroke-width=".8" stroke-linecap="round" fill="none"/>'
+  +'<path d="M36 99.5L46 98.5V107.5L36 107Z" fill="#1C2C4E"/><circle cx="30" cy="103.5" r="9.5" fill="url(#smHead)"/>'
+  +'<path d="M24 95.8A9.5 9.5 0 0 1 31 94" stroke="#B6C2D6" stroke-opacity=".55" stroke-width=".9" stroke-linecap="round" fill="none"/></g>',
  rescuer:function(){ return '<path d="M58 84Q54 104 60 113H102Q107 104 103 84Z" fill="#162440"/>'
   +'<g class="sm-a sm-push">'
-  +'<path d="M75 38L76 30H84L85 38Z" fill="#1C2C4E"/>'
+  +'<path d="M75 39Q76 33 77 30H84Q85 34 86 39Z" fill="#162440"/>'
   +'<path d="M59 50Q60 40 71 38H89Q100 40 101 50L102 62Q101 78 99 91H61Q59 78 58 62Z" fill="url(#smBody)"/>'
-  +'<path d="M58.6 60L59.2 50Q60.4 40.6 71 38.6H86" fill="none" stroke="url(#smRim)" stroke-width="1.4" stroke-linecap="round"/>'
-  +'<circle cx="80" cy="23" r="10" fill="url(#smHead)"/>'+SM_P.rimHead(80,23,10)
+  +'<path d="M59 50Q60 40 71 38H89Q100 40 101 50L102 62Q101 78 99 91H61Q59 78 58 62Z" fill="url(#smChestHi)"/>'
+  +'<path d="M58.3 72Q58 62 58.6 52Q60 40.8 71 38.7H88" fill="none" stroke="url(#smRimV)" stroke-width="1.5" stroke-linecap="round"/>'
+  +'<circle cx="80.5" cy="24" r="10" fill="url(#smHead)"/>'+SM_P.rimHead(80.5,24,10)
   /* arms from the shoulders, elbows locked, meeting over the lower breastbone */
   +'<g fill="none" stroke-linecap="round"><path d="M62.5 47L76.5 86" stroke="#0A1628" stroke-width="10" stroke-opacity=".45"/><path d="M97.5 47L83.5 86" stroke="#0A1628" stroke-width="10" stroke-opacity=".45"/>'
   +'<path d="M62.5 47L76.5 86" stroke="url(#smArm)" stroke-width="7.6"/><path d="M97.5 47L83.5 86" stroke="url(#smArm)" stroke-width="7.6"/>'
   +'<path d="M60 48.5L73.8 85.5" stroke="#F5C840" stroke-opacity=".7" stroke-width=".9"/></g>'
   +'<ellipse cx="80" cy="91.2" rx="10.5" ry="3.6" fill="#9A6C1A"/><rect x="70.5" y="83.5" width="19" height="8" rx="4" fill="url(#smGold)"/>'
-  +'<path d="M73 85.2H87" stroke="#FFF6D6" stroke-opacity=".9" stroke-width="1" stroke-linecap="round"/></g>'; },
+  +'<path d="M73 85.2H87" stroke="#FFF6D6" stroke-opacity=".9" stroke-width="1" stroke-linecap="round"/>'
+  +'<path d="M75.5 87.2V90M78.5 87.2V90.2M81.5 87.2V90.2M84.5 87.2V90" stroke="#9A6C1A" stroke-opacity=".8" stroke-width=".8" stroke-linecap="round"/></g>'; },
  ring:function(cx,cy){ return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="16" ry="5" fill="url(#smGlow)" class="sm-a sm-glow"/>'
   +'<ellipse cx="'+cx+'" cy="'+cy+'" rx="8" ry="2.4" fill="none" stroke="#F5C840" stroke-width="1.1" class="sm-a sm-ring"/>'
   +'<ellipse cx="'+cx+'" cy="'+cy+'" rx="8" ry="2.4" fill="none" stroke="#F5C840" stroke-width=".9" class="sm-a sm-ring sm-ring2"/>'; },
