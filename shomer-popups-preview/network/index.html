@@ -707,6 +707,14 @@ body.emg .c-map{animation:emgIn .22s cubic-bezier(.2,.8,.3,1)}
 .feed .item.calm i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
 .feed .item.ex .nm{color:var(--tx2)}
 .ex-tag{display:inline-block;font-size:9.5px;font-weight:700;border:1px dashed var(--gold-l);color:var(--gold);border-radius:10px;padding:0 6px;margin-inline-start:6px;vertical-align:1px}
+.ev-seg.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ev-next{margin:8px 0 2px;padding:9px 12px;border-radius:10px;background:rgba(79,195,232,.08);border:1px solid rgba(79,195,232,.28);color:var(--tx);font-size:12.5px;line-height:1.5}
+.ev-files{display:flex;flex-direction:column;gap:5px;margin-bottom:6px}.ev-file{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:6px 8px;border-radius:8px;background:var(--navy-0)}
+.ev-fn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx)}.ev-fs{color:var(--tx3);font-size:11px}
+.ev-file button{background:none;border:1px solid var(--line-2,#26406f);color:var(--tx2);border-radius:7px;padding:3px 8px;font:inherit;font-size:11.5px;cursor:pointer}.ev-file button.del{color:#ff9aa4}
+.ev-fempty{font-size:12px;color:var(--tx3)}.ev-up{display:inline-flex!important;align-items:center;gap:6px;margin:0!important;padding:7px 12px;border-radius:9px;border:1px dashed var(--gold);color:var(--gold);font-size:12.5px;font-weight:700;cursor:pointer}
+.ev-up input{position:absolute;width:1px;height:1px;opacity:0}.ev-up:focus-within{outline:2px solid var(--gold);outline-offset:2px}.ev-fnote{font-size:11.5px;color:var(--tx3);margin-top:4px}
+.st-inprog{background:rgba(79,195,232,.15);color:#4fc3e8}
 .st-chip{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;flex:0 0 auto;white-space:nowrap}
 .st-open{background:rgba(239,72,83,.15);color:#ff9aa4}.st-handled{background:var(--gold-s);color:var(--gold)}.st-closed{background:rgba(43,196,126,.15);color:#5fdca2}.st-live{background:#ef4853;color:#fff}
 .ib{background:none;border:1px solid transparent;color:var(--tx3);border-radius:6px;width:22px;height:22px;cursor:pointer;flex:0 0 auto;font-size:12px;line-height:1;font-family:inherit;padding:0}
@@ -1524,7 +1532,7 @@ function _liveMeta(e){
    return {i:P.icon(sub?P.TYPES[sub].icon:'sos',17),t:e.nm||('קריאת SOS'+(sub?', '+P.label(sub):'')),c:'#FF1A40',sos:true,at:'sos',sub:sub,pol:sub?(APP2POL[sub]||null):null}; }
  return {i:P.icon(P.TYPES[at].icon,17),t:e.nm||(at==='new'?(catShort(e.t||e.type)||'דיווח'):P.label(at)),c:P.color(at),at:at,pol:APP2POL[at]||null}; }
 function _pinIcon(m,dim){ var P=window.SHOMER_PINS;
- return L.divIcon({className:'sp-pin'+(m.sos?' sp-sos':'')+(dim?' sp-dim':''),html:m.sos?P.sosPin(m.sub):P.eventPin(m.at),iconSize:[40,50],iconAnchor:[20,48],popupAnchor:[0,-46],tooltipAnchor:[0,-44]}); }
+ return L.divIcon({className:'sp-pin'+(m.sos&&!dim?' sp-sos':'')+(dim?' sp-dim':''),html:m.sos?P.sosPin(m.sub):P.eventPin(m.at),iconSize:[40,50],iconAnchor:[20,48],popupAnchor:[0,-46],tooltipAnchor:[0,-44]}); }
 /* pie / category focus: the map keeps only that category. SOS, abduction and missing-person events always stay. */
 function _applyCatFilter(){ var k=_focus||null;
  [typeof liveLayer!=='undefined'?liveLayer:null, window._newsLayer, typeof cityLayer!=='undefined'?cityLayer:null].forEach(function(g){ if(!g||!g.eachLayer) return;
@@ -1650,7 +1658,7 @@ function respFinish(id){
     try{ var _B=_boardLoad(); _B.reviews=_B.reviews||{};
       var _pv=_B.reviews[id]||{}, _lg=(_pv.log||[]).slice(-49);
       if(_pv.status!=='handled') _lg.push({ts:Date.now(),st:'handled',note:_pv.note||''});
-      _B.reviews[id]={status:'handled',note:_pv.note||'',at:Date.now(),log:_lg,resp:(o&&o._log?o._log.slice(-50):_pv.resp)};
+      _B.reviews[id]={status:'handled',note:_pv.note||'',at:Date.now(),log:_lg,resp:(o&&o._log?o._log.slice(-50):_pv.resp),d:_pv.d};
       _boardSave(_B); }catch(e){}
     try{ _alarmId=null; _alarmSilenced=false; }catch(e){}
     try{ _respClearProgress(id); _respOpenId=null; }catch(e){}
@@ -1698,7 +1706,7 @@ function _respMarkInProgress(id,sel){ if(!id) return;
     var pv=B.reviews[id]||{}; if(pv.status==='handled'||pv.status==='closed') return;
     var lg=(pv.log||[]).slice(-49);
     if(pv.status!=='inprog') lg.push({ts:Date.now(),st:'inprog',note:'נפתח ולא הושלם'});
-    B.reviews[id]={status:'inprog',note:pv.note||'',at:Date.now(),log:lg,resp:pv.resp};
+    B.reviews[id]={status:'inprog',note:pv.note||'',at:Date.now(),log:lg,resp:pv.resp,d:pv.d};
     _boardSave(B); }catch(e){}
   try{ boardRefresh(); }catch(e){}
   _respNagArm();
@@ -2066,7 +2074,7 @@ function respGeocode(lat,lng,demo){
 /* ===== events board · examples + operator review (status / outcome note) =====
    Stored ONLY in this browser (localStorage, every access in try/catch) — never written to Firebase.
    Examples are clearly tagged "דוגמה", editable/removable, and excluded from the exported report. */
-var BOARD_KEY='shomer_dash_board_v1', ST_LBL={open:'פתוח',inprog:'בטיפול · לא הושלם',handled:'טופל',closed:'נסגר'};
+var BOARD_KEY='shomer_dash_board_v1', ST_LBL={open:'פתוח',inprog:'בטיפול',handled:'הסתיים, חסר דוח',closed:'סגור'};
 function _boardSeed(){ var now=Date.now(),H=36e5,D=864e5;
  return [
   {id:'ex1',type:'event',t:'עבירות סדר ציבורי',nm:'רעש והתקהלות בגינה ציבורית',ts:now-20*H,status:'open',note:''},
@@ -2095,7 +2103,7 @@ function _boardRow(r){
  var e=r.e,m=r.m,isLive=r.live&&r.status==='open',id=_jsq(r.id);
  var st=isLive?'<span class="st-chip st-live">חי</span>':'<span class="st-chip st-'+r.status+'">'+ST_LBL[r.status]+'</span>';
  var src=r.ex?'':(r.demo?' · הדגמה':' · רשת שומרים');
- var meta=_ago(e.ts)+src+(r.note?' · '+ESC(r.note):(isLive?'':' · ללא הערת תוצאה'));
+ var B0, _dw=r.ex?'':((((B0=window._board)&&B0.reviews&&B0.reviews[r.id]&&B0.reviews[r.id].d)||{}).who||''); var meta=_ago(e.ts)+src+(r.note?' · '+ESC(r.note):(isLive?'':' · ללא הערת תוצאה'))+(_dw?(', מטפל: '+ESC(_dw)):'');
  var click=isLive?"openResponse('"+id+"')":"openEvEdit('"+id+"')";
  return '<div class="item fi'+(isLive?' lv':'')+(r.ex?' ex':'')+'" data-id="'+ESC(r.id)+'" onclick="'+click+'" title="'+ESC(m.t+(r.note?' — '+r.note:''))+'">'
   +'<span class="sev" style="background:'+m.c+'"></span><div class="dot" style="color:'+m.c+'">'+m.i+'</div>'
@@ -2166,20 +2174,65 @@ function shareCopy(url,id){
    The screen says what saving does and where it shows, and the time to handling is read from the
    event record (report time to first status change, the same number the export uses), never typed. */
 var EV_OUT=['טופל במקום','הועבר למשטרה','פונה לטיפול רפואי','אזעקת שווא','אחר'];
-var EV_ST_HINT={open:'עוד מטפלים בו',handled:'הגיעו ופעלו',closed:'הסתיים, אין צורך בהמשך'};
-var EV_ST_BTN={open:'שמירה, האירוע נשאר פתוח',handled:'סימון כטופל',closed:'סגירת האירוע'};
-var EV_ST_AFTER={open:'האירוע יישאר ברשימת הפתוחים בלוח, עם ההערה שלכם.',handled:'האירוע יעבור ל״טופל״ בלוח. התוצאה וזמן הטיפול ייכנסו לדוח המיוצא.',closed:'האירוע ייסגר ויירד מרשימת הפתוחים. התוצאה וזמן הטיפול ייכנסו לדוח המיוצא.'};
+/* v450 (Dave, 14 Dec 2026: "I marked them טופל and נסגר but they still appear on the map... what's the
+   difference?"). Four clear states, each with its meaning and the next step a council officer takes:
+   open = no one on it yet, inprog = someone is on it, handled = under control but not documented,
+   closed = documented. A closed event leaves the map; a handled one shows as an amber ring until closed.
+   Handling details (who, handed to, case number, files) are kept with the event and go into the export. */
+var EV_STS=['open','inprog','handled','closed'];
+var EV_ST_HINT={open:'התקבל, עוד אין מטפל',inprog:'מישהו בדרך או במקום',handled:'המצב בשליטה, נשאר לתעד',closed:'מתועד, אין צורך בהמשך'};
+var EV_NEXT={open:'רשמו מי מטפל. אם יש סכנה לחיים, התקשרו קודם למשטרה 100 או למד״א 101.',
+ inprog:'רשמו למי הועבר וצרפו תמונות או מסמכים מהשטח. כשהמצב בשליטה, עברו ל״הסתיים, חסר דוח״.',
+ handled:'בחרו איך זה הסתיים כדי לסגור. אפשר גם אחר כך: האירוע מסומן במפה בעיגול כתום עד שייסגר.',
+ closed:'בחרו איך זה הסתיים. אחרי השמירה האירוע יורד מהמפה ונשאר ברשימה ובדוח המיוצא.'};
+var EV_ST_BTN={open:'שמירה',inprog:'שמירה, בטיפול',handled:'שמירה, נשאר לסגור',closed:'סגירת האירוע'};
+var EV_ST_AFTER={open:'האירוע נשאר פתוח בלוח ובמפה.',inprog:'האירוע מסומן ״בטיפול״ בלוח ונשאר במפה.',handled:'האירוע עובר לעיגול כתום במפה, עד שתבחרו איך הסתיים ותסגרו.',closed:'האירוע יורד מהמפה. התוצאה, הפרטים וזמן הטיפול נכנסים לדוח המיוצא.'};
+var EV_TO=['משטרה 100','מד״א 101','כבאות 102','ביטחון העירייה','לא הועבר'];
+function _evDetTxt(id){ var d=(((_boardLoad().reviews||{})[id]||{}).d)||{}, a=[]; if(d.who)a.push('מטפל: '+d.who); if(d.to&&d.to.length)a.push('הועבר: '+d.to.join(', ')); if(d.ref)a.push('מספר פנייה: '+d.ref); if(d.files&&d.files.length)a.push('קבצים: '+d.files.join(', ')); return a.join(', '); }
+function _evDetGet(pd){ pd=pd||{}; var f=window._evForm||{}, d={};
+ var who=String((document.getElementById('ev-who')||{}).value||'').trim().slice(0,60), ref=String((document.getElementById('ev-ref')||{}).value||'').trim().slice(0,40);
+ var to=[].map.call(document.querySelectorAll('#ev-tow .ev-chips button.on'),function(b){ return b.getAttribute('data-v'); });
+ if(who)d.who=who; if(to.length)d.to=to; if(ref&&to.some(function(x){ return x!=='לא הועבר'; }))d.ref=ref;
+ var fl=f.files||pd.files; if(fl&&fl.length)d.files=fl.slice(0,20); return d; }
+function evToPick(b){ try{ var on=!b.classList.contains('on'), v=b.getAttribute('data-v'), g=b.parentNode;
+ [].forEach.call(g.children,function(x){ var xv=x.getAttribute('data-v'); if(on&&x!==b&&(v==='לא הועבר'||xv==='לא הועבר')){ x.classList.remove('on'); x.setAttribute('aria-pressed','false'); } });
+ b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); }catch(e){} try{ _evRefresh(); }catch(e){} }
+/* files and evidence: kept in this browser (IndexedDB), never uploaded; their names go into the export */
+var _EVDB=null;
+function _evDb(cb){ if(_EVDB) return cb(_EVDB); try{ var q=indexedDB.open('shomer_ev_files',1);
+ q.onupgradeneeded=function(){ var s=q.result.createObjectStore('f',{keyPath:'k',autoIncrement:true}); s.createIndex('ev','ev'); };
+ q.onsuccess=function(){ _EVDB=q.result; cb(_EVDB); }; q.onerror=function(){ cb(null); }; }catch(e){ cb(null); } }
+function _evFilesList(id,cb){ _evDb(function(db){ if(!db) return cb([]); try{ var out=[], r=db.transaction('f').objectStore('f').index('ev').openCursor(IDBKeyRange.only(id));
+ r.onsuccess=function(){ var c=r.result; if(c){ out.push(c.value); c.continue(); } else cb(out); }; r.onerror=function(){ cb([]); }; }catch(e){ cb([]); } }); }
+function _evKb(n){ return n<1048576?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1)+' MB'; }
+function _evFilesDraw(){ var f=window._evForm||{}, el=document.getElementById('ev-files'); if(!el||!f.id||f.ex) return;
+ _evFilesList(f.id,function(L){ f.files=L.map(function(x){ return x.name; });
+  el.innerHTML=L.length?L.map(function(x){ return '<div class="ev-file"><span class="ev-fn" dir="auto">'+ESC(x.name)+'</span><span class="ev-fs" dir="ltr">'+_evKb(x.size||0)+'</span><button type="button" onclick="evFileOpen('+(+x.k)+')">פתיחה</button><button type="button" class="del" aria-label="הסרת '+ESC(x.name)+'" onclick="evFileDel('+(+x.k)+')">הסרה</button></div>'; }).join(''):'<div class="ev-fempty">עוד לא צורפו קבצים.</div>';
+  try{ var B=_boardLoad(), rv=B.reviews[f.id]; if(rv){ var d=rv.d||{}; if(JSON.stringify(d.files||[])!==JSON.stringify(f.files)){ if(f.files.length) d.files=f.files.slice(0,20); else delete d.files; rv.d=d; _boardSave(B); } } }catch(e){} }); }
+function evFilesAdd(inp){ var f=window._evForm||{}, fs=[].slice.call(inp.files||[]), er=document.getElementById('ev-err'), MX=15*1048576; if(!f.id||!fs.length) return;
+ var big=fs.filter(function(x){ return x.size>MX; }); fs=fs.filter(function(x){ return x.size<=MX; });
+ if(big.length&&er) er.textContent=big.map(function(x){ return x.name; }).join(', ')+': גדול מ-15MB ולא צורף.';
+ _evDb(function(db){ if(!db){ if(er) er.textContent='הדפדפן הזה לא מאפשר לשמור קבצים. אפשר לרשום בהערה איפה הקבצים נשמרו.'; return; }
+  var n=fs.length; if(!n){ inp.value=''; return; }
+  fs.forEach(function(x){ function dn(){ if(--n===0){ inp.value=''; _evFilesDraw(); } }
+   try{ var t=db.transaction('f','readwrite'); t.objectStore('f').add({ev:f.id,name:String(x.name).slice(0,120),type:x.type,size:x.size,ts:Date.now(),blob:x}); t.oncomplete=dn; t.onerror=dn; t.onabort=dn; }catch(e){ dn(); } }); }); }
+function evFileOpen(k){ _evDb(function(db){ if(!db) return; try{ var r=db.transaction('f').objectStore('f').get(k); r.onsuccess=function(){ var v=r.result; if(!v) return; var u=URL.createObjectURL(v.blob); shOut(u,{name:'sh_file',w:900,h:800}); setTimeout(function(){ try{ URL.revokeObjectURL(u); }catch(e){} },120000); }; }catch(e){} }); }
+function evFileDel(k){ shAsk({title:'להסיר את הקובץ?',text:'הקובץ יימחק מהאירוע, במחשב הזה.',ok:'הסרה',cancel:'ביטול',danger:true,onOk:function(){ _evDb(function(db){ if(!db) return; try{ var t=db.transaction('f','readwrite'); t.objectStore('f').delete(k); t.oncomplete=_evFilesDraw; }catch(e){} }); }}); }
 function _evDur(a,b){ var m=Math.max(0,Math.round((b-a)/60000)); if(m<60) return m+' דק׳'; var h=Math.floor(m/60); if(h<48) return h+' שע׳'+(m%60?' ו-'+(m%60)+' דק׳':''); return Math.round(h/24)+' ימים'; }
 function _evWhen(ts){ return ilDate(ts)+', '+ilHM(ts)+((Date.now()-ts)<48*36e5?', '+_ago(ts):''); }
 function evChipPick(b,hid){ try{ var g=b.parentNode; [].forEach.call(g.children,function(x){ var on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-checked',on?'true':'false'); }); var h=document.getElementById(hid); if(h) h.value=b.getAttribute('data-v'); var er=document.getElementById(hid==='ev-out'?'ev-err':'scr-err'); if(er) er.textContent=''; }catch(e){} }
 function _evRefresh(){
  var f=window._evForm||{}, st=(document.getElementById('ev-st')||{}).value||'open';
- var w=document.getElementById('ev-q2w'); if(w) w.hidden=(st==='open');
+ function sh(id,on){ var x=document.getElementById(id); if(x) x.hidden=!on; }
+ sh('ev-q2w',st==='handled'||st==='closed'); sh('ev-tow',st!=='open'); sh('ev-fw',st!=='open'&&!f.ex);
+ sh('ev-refw',[].some.call(document.querySelectorAll('#ev-tow .ev-chips button.on'),function(b){ return b.getAttribute('data-v')!=='לא הועבר'; }));
+ var q=document.getElementById('ev-q2o'); if(q) q.textContent=(st==='closed')?'חובה':'אפשר גם אחר כך';
+ var nx=document.getElementById('ev-next'); if(nx) nx.textContent=EV_NEXT[st]||'';
  var b=document.getElementById('ev-save'); if(b) b.textContent=EV_ST_BTN[st]||'שמירה';
  var a=document.getElementById('ev-after'); if(a) a.innerHTML=f.ex?'אירוע דוגמה: נשמר בדפדפן זה בלבד ולא נכנס לדוח המיוצא.':'<b>אחרי השמירה:</b> '+EV_ST_AFTER[st];
- var n=document.getElementById('ev-note'); if(n) n.placeholder=(st==='open')?'מה נעשה עד עכשיו? למשל: סיור בדרך למקום':'פרט שיעזור בדוח. למשל: סיור הגיע תוך 6 דק׳';
+ var n=document.getElementById('ev-note'); if(n) n.placeholder=(st==='open')?'מה ידוע עד עכשיו? למשל: התקבלה שיחה מתושבת':(st==='inprog')?'מה נעשה עד עכשיו? למשל: סיור בדרך למקום':'פרט שיעזור בדוח. למשל: סיור הגיע תוך 6 דק׳';
  var t=document.getElementById('ev-time'); if(t){ var s='';
-   if(f.first&&f.ts) s='זמן עד הטיפול: <b>'+_evDur(f.ts,f.first)+'</b>. נמדד אוטומטית, מהדיווח ועד הסימון הראשון ב-'+ilHM(f.first)+'.';
+   if(f.first&&f.ts) s='זמן עד הטיפול: <b>'+_evDur(f.ts,f.first)+'</b>. נמדד אוטומטית, מהדיווח ועד העדכון הראשון ב-'+ilHM(f.first)+'.';
    else if(st!=='open'&&f.ts) s='זמן עד הטיפול שיירשם: <b>'+_evDur(f.ts,Date.now())+'</b>. נמדד אוטומטית, מהדיווח ועד עכשיו.';
    t.innerHTML=s; t.hidden=!s; }
  var er=document.getElementById('ev-err'); if(er) er.textContent='';
@@ -2191,31 +2244,36 @@ function openEvEdit(id){
  var dtv=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'T'+p2(d.getHours())+':'+p2(d.getMinutes());
  var curT=(e.type==='event'?'event|'+(e.t||''):(e.type+'|'));
  var rv=ex?{}:(((_boardLoad().reviews)||{})[id]||{});
- var _cur=(r.status==='handled'||r.status==='closed')?r.status:'open';
+ var _cur=EV_STS.indexOf(r.status)>=0?r.status:'open';
  var note=String(r.note||''), out=rv.out||'';
  if(!out) EV_OUT.forEach(function(o){ if(!out&&(note===o||note.indexOf(o+', ')===0)) out=o; });
  if(out&&(note===out||note.indexOf(out+', ')===0)) note=note.slice(out.length).replace(/^, /,'');
  var _first=(rv.log||[]).filter(function(x){ return x&&x.st&&x.st!=='open'; })[0];
  window._evForm={id:id,ts:ex?null:(e.ts||null),first:_first?_first.ts:null,ex:ex};
- var stSel='<input type="hidden" id="ev-st" value="'+_cur+'"><div class="ev-seg" role="radiogroup" aria-labelledby="ev-q1">'+['open','handled','closed'].map(function(v){ return '<button type="button" role="radio" aria-checked="'+(v===_cur)+'" class="'+(v===_cur?'on':'')+'" data-v="'+v+'" onclick="evSegPick(this)"><b>'+(v==='open'?'עדיין פתוח':ST_LBL[v])+'</b><span>'+EV_ST_HINT[v]+'</span></button>'; }).join('')+'</div>';
+ var stSel='<input type="hidden" id="ev-st" value="'+_cur+'"><div class="ev-seg four" role="radiogroup" aria-labelledby="ev-q1">'+EV_STS.map(function(v){ return '<button type="button" role="radio" aria-checked="'+(v===_cur)+'" class="'+(v===_cur?'on':'')+'" data-v="'+v+'" onclick="evSegPick(this)"><b>'+ST_LBL[v]+'</b><span>'+EV_ST_HINT[v]+'</span></button>'; }).join('')+'</div>';
  var outSel='<input type="hidden" id="ev-out" value="'+ESC(out)+'"><div class="ev-chips" role="radiogroup" aria-labelledby="ev-q2">'+EV_OUT.map(function(o){ return '<button type="button" role="radio" aria-checked="'+(o===out)+'" class="'+(o===out?'on':'')+'" data-v="'+ESC(o)+'" onclick="evChipPick(this,\'ev-out\')">'+ESC(o)+'</button>'; }).join('')+'</div>';
+ var _d=rv.d||{}, _whoL={}; try{ var _R=_boardLoad().reviews||{}; Object.keys(_R).forEach(function(k){ var w=_R[k]&&_R[k].d&&_R[k].d.who; if(w)_whoL[w]=1; }); }catch(_w){}
+ var det=ex?'':('<label for="ev-who" class="ev-q">מי מטפל? <span class="ev-opt">שם הסייר, המוקדן או הצוות</span></label><input id="ev-who" dir="auto" maxlength="60" autocomplete="off" list="ev-who-l" value="'+ESC(_d.who||'')+'"><datalist id="ev-who-l">'+Object.keys(_whoL).slice(0,30).map(function(w){ return '<option value="'+ESC(w)+'">'; }).join('')+'</datalist>'
+  +'<div id="ev-tow"><label id="ev-toq" class="ev-q">למי הועבר? <span class="ev-opt">אפשר לבחור כמה</span></label><div class="ev-chips" role="group" aria-labelledby="ev-toq">'+EV_TO.map(function(o){ var on=(_d.to||[]).indexOf(o)>=0; return '<button type="button" aria-pressed="'+on+'" class="'+(on?'on':'')+'" data-v="'+ESC(o)+'" onclick="evToPick(this)">'+ESC(o)+'</button>'; }).join('')+'</div>'
+  +'<div id="ev-refw"><label for="ev-ref" class="ev-q">מספר פנייה או תיק <span class="ev-opt">לא חובה</span></label><input id="ev-ref" dir="auto" maxlength="40" autocomplete="off" value="'+ESC(_d.ref||'')+'"></div></div>');
+ var fil=ex?'':('<div id="ev-fw"><label class="ev-q">קבצים וראיות <span class="ev-opt">תמונות, וידאו או PDF, עד 15MB לקובץ</span></label><div id="ev-files" class="ev-files"></div><label class="ev-up"><input type="file" id="ev-file" multiple accept="image/*,video/*,application/pdf" onchange="evFilesAdd(this)">+ צירוף קובץ</label><div class="ev-fnote">נשמר מיד, במחשב הזה בלבד. שמות הקבצים נכנסים לדוח המיוצא.</div></div>');
  var lg=rv.log||[];
  var top=ex?('<div class="acct-sub" style="margin-bottom:4px"><span class="ex-tag" style="margin:0 0 0 6px">דוגמה</span>נשמר בדפדפן זה בלבד, לא נכלל בדוח המיוצא.</div>'
    +'<label for="ev-nm">תיאור</label><input id="ev-nm" maxlength="80" value="'+ESC(e.nm||'')+'">'
    +'<div class="ev-row2"><div><label for="ev-ty">סוג</label><select id="ev-ty">'+EV_TYPES.map(function(t){return '<option value="'+ESC(t[0])+'"'+(t[0]===curT?' selected':'')+'>'+t[1]+'</option>';}).join('')+'</select></div>'
    +'<div><label for="ev-dt">מועד</label><input id="ev-dt" type="datetime-local" dir="ltr" value="'+dtv+'"></div></div>')
    :('<div class="ev-who"><span class="ev-ic" style="color:'+r.m.c+'">'+r.m.i+'</span><div><b>'+ESC(r.m.t)+'</b><span>'+_evWhen(e.ts||Date.now())+', '+(r.demo?'הדגמה':'רשת שומרים')+'</span></div></div>'
-     +'<div class="ev-guide">בחרו מה המצב עכשיו. אם האירוע הסתיים, בחרו גם איך. ההערה לא חובה.</div>');
+     +'<div class="ev-guide">בחרו מה המצב עכשיו. מתחת יופיע הצעד הבא, ורק השדות שצריך במצב הזה.</div>');
  var rec=ex?'':('<details class="ev-more"><summary>פרטי הרישום'+(lg.length?' והיסטוריית עדכונים ('+lg.length+')':'')+'</summary><div class="ev-rec"><div><span>נרשם</span><b dir="ltr">'+ilFull(e.ts||Date.now())+'</b> שעון ישראל</div>'
      +((e.lat!=null&&e.lng!=null)?'<div><span>מיקום</span><b dir="ltr">'+(+e.lat).toFixed(4)+', '+(+e.lng).toFixed(4)+'</b></div>':'')
      +'<div><span>מזהה</span><b dir="ltr" style="font-size:11px">'+ESC(id)+'</b></div>'
      +(lg.length?('<div class="ev-hist"><span>היסטוריית עדכונים</span>'+lg.map(function(x){ return '<i><b dir="ltr">'+ilFull(x.ts)+'</b>, '+ESC(ST_LBL[x.st]||x.st)+(x.note?', '+ESC(x.note):'')+'</i>'; }).join('')+'</div>'):'')
      +'</div></details>');
  var ov=document.createElement('div'); ov.id='ev-ov'; ov.className='acct-ov';
- ov.innerHTML='<div class="acct-card ev-form" role="dialog" aria-modal="true" aria-labelledby="ev-h" style="max-width:480px"><div class="acct-head"><h3 id="ev-h">'+(ex?'עריכת אירוע לדוגמה':'סגירת אירוע')+'</h3><button type="button" class="acct-x" aria-label="סגירה" onclick="closeEvEdit()">✕</button></div>'
+ ov.innerHTML='<div class="acct-card ev-form" role="dialog" aria-modal="true" aria-labelledby="ev-h" style="max-width:480px"><div class="acct-head"><h3 id="ev-h">'+(ex?'עריכת אירוע לדוגמה':'ניהול אירוע')+'</h3><button type="button" class="acct-x" aria-label="סגירה" onclick="closeEvEdit()">✕</button></div>'
   +top
-  +'<label id="ev-q1" class="ev-q">מה המצב עכשיו?</label>'+stSel
-  +'<div id="ev-q2w"'+(_cur==='open'?' hidden':'')+'><label id="ev-q2" class="ev-q">איך זה הסתיים?</label>'+outSel+'</div>'
+  +'<label id="ev-q1" class="ev-q">מה המצב עכשיו?</label>'+stSel+'<div class="ev-next" id="ev-next" role="status"></div>'+det
+  +'<div id="ev-q2w"'+((_cur==='open'||_cur==='inprog')?' hidden':'')+'><label id="ev-q2" class="ev-q">איך זה הסתיים? <span class="ev-opt" id="ev-q2o"></span></label>'+outSel+'</div>'+fil
   +(ex?'':'<div class="ev-time" id="ev-time" hidden></div>')
   +'<label for="ev-note" class="ev-q">הערה <span class="ev-opt">לא חובה</span></label><textarea id="ev-note" maxlength="300">'+ESC(note)+'</textarea>'
   +'<div class="ev-after" id="ev-after"></div>'
@@ -2226,23 +2284,24 @@ function openEvEdit(id){
   +'</div>';
  document.body.appendChild(ov); ov.addEventListener('click',function(ev){ if(ev.target===ov)closeEvEdit(); });
  ov.addEventListener('keydown',function(ev){ if(ev.key==='Escape'){ ev.stopPropagation(); closeEvEdit(); } });
- _evRefresh();
+ _evRefresh(); try{ _evFilesDraw(); }catch(_fd){}
  setTimeout(function(){ try{ var b=ov.querySelector('.ev-seg button.on'); if(b) b.focus({preventScroll:true}); }catch(_f){} },30);
 }
 function evSegPick(b){ try{ var g=b.parentNode; [].forEach.call(g.children,function(x){ var on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-checked',on?'true':'false'); }); document.getElementById('ev-st').value=b.getAttribute('data-v'); }catch(e){} try{ _evRefresh(); }catch(e){} }
 function saveEvEdit(id){
  var r=_boardFind(id); if(!r)return; var B=_boardLoad();
  var st=(document.getElementById('ev-st')||{}).value||'open'; if(!ST_LBL[st])st='open';
- var out=st==='open'?'':String((document.getElementById('ev-out')||{}).value||'').trim();
- if(st!=='open'&&EV_OUT.indexOf(out)<0){ var er=document.getElementById('ev-err'); if(er) er.textContent='בחרו איך האירוע הסתיים. אם אף תשובה לא מתאימה, בחרו ״אחר״ וכתבו הערה.'; try{ document.querySelector('#ev-q2w .ev-chips button').focus(); }catch(e){} return; }
+ var out=(st==='open'||st==='inprog')?'':String((document.getElementById('ev-out')||{}).value||'').trim();
+ if((st==='closed'&&EV_OUT.indexOf(out)<0)||(out&&EV_OUT.indexOf(out)<0)){ var er=document.getElementById('ev-err'); if(er) er.textContent='בחרו איך האירוע הסתיים. אם אף תשובה לא מתאימה, בחרו ״אחר״ וכתבו הערה.'; try{ document.querySelector('#ev-q2w .ev-chips button').focus(); }catch(e){} return; }
  var txt=String((document.getElementById('ev-note')||{}).value||'').trim();
+ if(st==='closed'&&out==='אחר'&&!txt){ var er2=document.getElementById('ev-err'); if(er2) er2.textContent='בחרתם ״אחר״. כתבו בהערה במשפט אחד איך האירוע הסתיים.'; try{ document.getElementById('ev-note').focus(); }catch(e){} return; }
  var note=(out?(out+(txt?', '+txt:'')):txt).slice(0,300);
  if(r.ex){ var x=B.examples.filter(function(y){return y.id===id;})[0]; if(x){
    var nm=String((document.getElementById('ev-nm')||{}).value||'').trim().slice(0,80); if(nm)x.nm=nm;
    var ty=String((document.getElementById('ev-ty')||{}).value||'event|').split('|'); x.type=ty[0]||'event'; x.t=ty[1]||'';
    var ts=Date.parse((document.getElementById('ev-dt')||{}).value||''); if(!isNaN(ts))x.ts=ts;
    x.status=st; x.note=note; } }
- else { var _pv=B.reviews[id]||{}, _lg=(_pv.log||[]).slice(-49), _ch=(_pv.status!==st||(_pv.note||'')!==note); if(_ch) _lg.push({ts:Date.now(),st:st,note:note}); B.reviews[id]={status:st,note:note,out:out,at:_ch?Date.now():(_pv.at||Date.now()),log:_lg,resp:_pv.resp}; }   /* every change is kept with its time - a filing trail */
+ else { var _pv=B.reviews[id]||{}, _lg=(_pv.log||[]).slice(-49), _dt=_evDetGet(_pv.d), _ch=(_pv.status!==st||(_pv.note||'')!==note||JSON.stringify(_pv.d||{})!==JSON.stringify(_dt)); if(_ch) _lg.push({ts:Date.now(),st:st,note:[note,(function(){ var a=[]; if(_dt.who)a.push('מטפל: '+_dt.who); if(_dt.to)a.push('הועבר: '+_dt.to.join(', ')); return a.join(', '); })()].filter(Boolean).join(', ')}); B.reviews[id]={status:st,note:note,out:out,at:_ch?Date.now():(_pv.at||Date.now()),log:_lg,resp:_pv.resp,d:_dt}; }   /* every change is kept with its time - a filing trail */
  _boardSave(B); closeEvEdit(); boardRefresh();
 }
 function renderLive(c,list,opts){
@@ -2253,13 +2312,14 @@ function renderLive(c,list,opts){
  _lgClear('live');
  list=(list||[]).slice().sort(function(a,b){return (b.ts||0)-(a.ts||0);});
  var newSos=null;
- var _topSos=list.filter(function(e){return _liveMeta(e).sos;})[0];
+ var _topSos=list.filter(function(e){return _liveMeta(e).sos&&!/^(handled|closed)$/.test((B.reviews[_evId(e)]||{}).status||'');})[0];
  var _topSosId=_topSos?_evId(_topSos):null;
  var liveRows=[], revRows=[];
  list.slice(0,40).forEach(function(e){
   var m=_liveMeta(e), id=_evId(e);
   _liveEvents[id]={e:e,m:m,demo:!!opts.demo};
-  if(liveLayer){
+  var _rs=(B.reviews[id]||{}).status;   /* v450: a handled or closed event is no longer drawn as live */
+  if(liveLayer&&_rs!=='handled'&&_rs!=='closed'){
    /* the active event (top SOS) always gets the pulsing beacon exactly on its location */
    var mk=window.SHOMER_PINS?L.marker([e.lat,e.lng],{icon:_pinIcon(m),zIndexOffset:(m.sos||id===_topSosId)?1200:1000,keyboard:true,title:m.t})
      :((m.sos||id===_topSosId)?L.marker([e.lat,e.lng],{icon:_sosIcon(),zIndexOffset:1200}):L.circleMarker([e.lat,e.lng],{radius:9,color:'#fff',weight:2.5,fillColor:m.c,fillOpacity:1}));
@@ -2279,19 +2339,20 @@ function renderLive(c,list,opts){
    revRows.push({id:id,e:e,m:m,status:(rv&&ST_LBL[rv.status])?rv.status:(e.status==='resolved'?'closed':'open'),note:(rv&&rv.note)||''}); }); }
  B.examples.forEach(function(x){ var e={id:x.id,type:x.type,t:x.t,nm:x.nm,ts:x.ts}; revRows.push({id:x.id,e:e,m:_liveMeta(e),ex:true,status:ST_LBL[x.status]?x.status:'open',note:x.note||''}); });
  liveRows.sort(function(a,b){ return ((b.m.sos?1:0)-(a.m.sos?1:0))||((b.e.ts||0)-(a.e.ts||0)); });
- revRows.sort(function(a,b){ return ((a.status==='open'?0:1)-(b.status==='open'?0:1))||((b.e.ts||0)-(a.e.ts||0)); });
+ var _so={open:0,inprog:1,handled:2,closed:3}; revRows.sort(function(a,b){ return ((_so[a.status]||0)-(_so[b.status]||0))||((b.e.ts||0)-(a.e.ts||0)); });
  window._boardRows={live:liveRows,rev:revRows,all:liveRows.concat(revRows),demo:!!opts.demo};
  /* Past events (last 30 days) are on the map too - smaller and dimmer than live ones. Hover
     previews them, a click opens the full record: when, where, status, notes and history. */
- if(liveLayer){ var _pastN=0; revRows.forEach(function(r){ var e=r.e; if(r.ex||r.live||e.lat==null||e.lng==null||liveLayer._byId[r.id]) return;
+ if(liveLayer){ var _pastN=0, _hN=0; revRows.forEach(function(r){ var e=r.e; if(r.ex||r.status==='closed'||e.lat==null||e.lng==null||liveLayer._byId[r.id]) return;   /* v450: closed events leave the map */
+   if(r.status==='handled'){ var hm=L.circleMarker([+e.lat,+e.lng],{radius:8,color:'#E0A828',weight:3,fillColor:'#E0A828',fillOpacity:.18}); hm._pol=r.m.pol||null; hm._always=true; hm.bindTooltip(_evTip(r.m,e,'הסתיים, חסר דוח. לחצו כדי לסגור'),{direction:'top',offset:[0,-6]}); hm.on('click',(function(eid){return function(){ openEvEdit(eid); };})(r.id)); hm.addTo(liveLayer); liveLayer._byId[r.id]=hm; _hN++; return; }
    var pm=window.SHOMER_PINS?L.marker([+e.lat,+e.lng],{icon:_pinIcon(r.m,true),zIndexOffset:600,keyboard:true,title:r.m.t})
      :L.circleMarker([+e.lat,+e.lng],{radius:6,color:'#c9d4e6',weight:1.5,dashArray:'2 2',fillColor:r.m.c,fillOpacity:.45});
    pm._pol=r.m.pol||null; pm._always=!!(r.m.sos||r.m.at==='abduct'||r.m.at==='missing');
    pm.bindTooltip(_evTip(r.m,e,ST_LBL[r.status]+' · לחצו לתיעוד המלא'),{direction:'top',offset:[0,0]});
    pm.on('click',(function(eid){return function(){ openEvEdit(eid); };})(r.id)); pm.addTo(liveLayer); liveLayer._byId[r.id]=pm; _pastN++; });
-   if(_pastN) _lgAdd('live','#9aa6bb','אירוע קודם (30 יום) · לחצו לתיעוד'); try{ _applyCatFilter(); }catch(_f){} }
+   if(_pastN) _lgAdd('live','#9aa6bb','אירוע קודם (30 יום) · לחצו לתיעוד'); if(_hN) _lgAdd('live','#E0A828','הסתיים, חסר דוח, לחצו כדי לסגור'); try{ _applyCatFilter(); }catch(_f){} }
  window._demoLiveCount=opts.demo?liveRows.length:null;
- var openRev=revRows.filter(function(r){return r.status==='open';}).length;
+ var openRev=revRows.filter(function(r){return r.status!=='closed';}).length;
  var h='<div class="fsec live fi">חי עכשיו · לטיפול מיידי<span class="sp"></span>'+liveRows.length+'</div>'
   +(liveRows.length?liveRows.map(_boardRow).join(''):'<div class="item calm fi"><i></i>אין אירוע חי עד 18 ק״מ ממרכז העיר</div>')
   +'<div class="fsec fi">אירועים קודמים · לסקירה<span class="sp"></span>פתוחים: '+openRev+'</div>'
@@ -2389,6 +2450,32 @@ function _presDay(e){ var m=String(e.status||'').match(/^d1:[0-9a-f]+:(\d{4}-\d{
 function _ilDay(ts){ try{ return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ts)); }catch(e){ return new Date(ts).toISOString().slice(0,10); } }
 /* sample network counts for demo mode only - labelled 'הדגמה' wherever shown */
 var DEMO_NET={onlineNow:38,activeToday:214,territoryActive:126,onlineTerr:21,activeEvents:0,reportersTerr:9,outTerr24:88,demo:true};
+/* scale 1214: the live board used to download the WHOLE 90-day feed every 12 s, so each open board
+   cost grew with every user's daily marker (~150 bytes x daily users x 90, every 12 s). Now: one full
+   read, then every poll fetches only rows written since the last one (beats rewrite their row with a
+   new ts, so they show up), and a full re-read once a minute catches resolved alarms and deleted rows.
+   Same object shape as before, so nothing downstream changes. A failed read returns null (shown as "-"). */
+var _FEED={rows:null,lastAt:0,fullAt:0};
+/* scale 1214: a full 90-day read at most once a minute (catches resolved SOS, deleted rows and phones with a slow clock);
+   in between only rows stamped since this screen's own last poll, minus 3 minutes. The start never follows a phone's clock. */
+function _feedGet(DB){
+  var now=Date.now(), win=now-90*864e5-36e5, full=!_FEED.rows||(now-_FEED.fullAt)>6e4||(now-_FEED.lastAt)>12e4;
+  var url=DB+'/dashfeed.json?orderBy=%22ts%22&startAt='+(full?win:Math.max(win,_FEED.lastAt-18e4));
+  return fetch(url,{cache:'no-store'}).then(function(r){ return r.ok?r.json().then(function(j){ return {ok:1,j:j}; }):{ok:0}; }).catch(function(){ return {ok:0}; }).then(function(res){
+    if(!res.ok) return null;   /* a failed read is shown as "-", never as old numbers */
+    var obj=res.j;
+    if(!obj||typeof obj!=='object'){ if(full) return null; _FEED.lastAt=now; return _feedCopy(win); }   /* no new rows since the last poll */
+    if(full){ _FEED.rows={}; _FEED.fullAt=now; }
+    _FEED.lastAt=now;
+    Object.keys(obj).forEach(function(k){ var v=obj[k]; if(!v||typeof v!=='object') return; _FEED.rows[k]=v; });
+    return _feedCopy(win);
+  });
+}
+function _feedCopy(win){
+  var out={}, R=_FEED.rows||{};
+  Object.keys(R).forEach(function(k){ var v=R[k]; if(!v) return; if(typeof v.ts==='number'&&v.ts<win){ delete R[k]; return; } var o={}; for(var f in v) o[f]=v[f]; out[k]=o; });
+  return out;
+}
 function loadLive(c){
   _curCityObj=c;
   var demo=!!(CLIENT&&CLIENT.demo);
@@ -2396,7 +2483,7 @@ function loadLive(c){
   if(demo){ window._revReal=[]; demoLive(c); }
   var DB='https://shomergency-default-rtdb.firebaseio.com';
   var initial=!_liveInitDone, reqC=c;
-  fetch(DB+'/dashfeed.json?orderBy=%22ts%22&startAt='+(Date.now()-90*864e5-36e5),{cache:'no-store'})   /* scale: only the 90-day retention window downloads (indexed on ts); nothing older is kept or shown */.then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(obj){
+  _feedGet(DB)   /* scale 1214: full 90-day window at most once a minute, only new rows in between (see _feedGet) */.then(function(obj){
     if(_curCityObj!==reqC) return; /* territory changed while loading */
     var now=Date.now(), DAY=864e5, ONLINE=15e4; /* 150s = "online": the app beats every 30-40s on screen and its background service every 60s */
     var evList=[], revReal=[], presTerr=[], presAll=[], active24={}, onlineUsers={}, onlineTerrUsers={}, active24Terr={}, reps={};
@@ -2694,7 +2781,7 @@ function buildReportHtml(){
  var exCount=(BR.all||[]).filter(function(r){return r.ex;}).length;
  function evLog(r){ var rv=(_boardLoad().reviews||{})[r.id]; var L=(rv&&rv.resp&&rv.resp.length)?rv.resp:(((_liveEvents[r.id]||{})._log)||[]); return L.length?L.join(' | '):''; }
  var evTable=evRows.length?('<table><thead><tr><th>נרשם (שעון ישראל)</th><th>סוג</th><th>מיקום</th><th>מצב</th><th>הערת תוצאה / יומן תגובה</th><th>עדכון אחרון</th><th>מקור</th><th>מזהה</th></tr></thead><tbody>'
-   +evRows.map(function(r){ var st=(r.live&&r.status==='open')?'<b style="color:#b3202d">חי · פתוח</b>':ST_LBL[r.status]; var note=[r.note,evLog(r)].filter(Boolean).join(' · ');
+   +evRows.map(function(r){ var st=(r.live&&r.status==='open')?'<b style="color:#b3202d">חי · פתוח</b>':ST_LBL[r.status]; var note=[r.note,_evDetTxt(r.id),evLog(r)].filter(Boolean).join(' · ');
      var _rv=(_boardLoad().reviews||{})[r.id]||{}, _hist=(_rv.log||[]).map(function(x){ return dt(x.ts)+' '+(ST_LBL[x.st]||x.st)+(x.note?' – '+x.note:''); }).join(' | ');
      if(_hist) note=[note,'היסטוריה: '+_hist].filter(Boolean).join(' · ');
      var _loc=(r.e.lat!=null&&r.e.lng!=null)?((+r.e.lat).toFixed(4)+', '+(+r.e.lng).toFixed(4)):'—';
@@ -2878,8 +2965,8 @@ function openImprove(){
   +'<div class="acct-sub">מה משתנה עכשיו בטריטוריה בזכות הרשת והלוח. נתוני הפשיעה הרשמיים מתפרסמים פעם בשנה, ולכן אינם חלק מהמדד.'+((CLIENT&&CLIENT.demo)?'<br><b style="color:var(--gold)">במצב דמו: המדד מחושב מנתוני הרשת האמיתיים בלבד · אירועי ההדגמה לא נספרים.</b>':'')+'</div>'
   +impChart(I)
   +row('כיסוי רשת',cov,'מכשירים פעילים ביום (ממוצע 7 ימים, עד 18 ק״מ ממרכז העיר) · '+covSub)
-  +row('אירועים שטופלו',I.rate!=null?I.rate+'%':'—',I.ev?(I.handled+' מתוך '+I.ev+' אירועים ב-30 הימים האחרונים סומנו "טופל" או "נסגר"'):'אין עדיין אירועי רשת בטריטוריה')
-  +row('זמן עד טיפול',I.med!=null?I.med+' דק׳':'—',I.medN?('חציון, מתוך '+I.medN+' אירועים שעודכנו בלוח בדפדפן זה'):'יופיע אחרי שאירוע יסומן "טופל" בלוח')
+  +row('אירועים שטופלו',I.rate!=null?I.rate+'%':'—',I.ev?(I.handled+' מתוך '+I.ev+' אירועים ב-30 הימים האחרונים סומנו "הסתיים" או "סגור"'):'אין עדיין אירועי רשת בטריטוריה')
+  +row('זמן עד טיפול',I.med!=null?I.med+' דק׳':'—',I.medN?('חציון, מתוך '+I.medN+' אירועים שעודכנו בלוח בדפדפן זה'):'יופיע אחרי שאירוע יסומן "בטיפול" או "הסתיים" בלוח')
   +'<div class="acct-sub" style="margin-top:10px">כל הספירות בשעון ישראל · נספרים מאז 22.10.2026 · מתעדכן עם כל רענון נתונים.</div></div>';
  document.body.appendChild(ov); ov.addEventListener('click',function(ev){ if(ev.target===ov) ov.remove(); });
 }
@@ -3303,8 +3390,8 @@ function riSvg(p,sz){ sz=sz||15; return '<svg viewBox="0 0 24 24" width="'+sz+'"
 function trendArrow(up,sz){ sz=sz||16; return '<svg viewBox="0 0 24 24" width="'+sz+'" height="'+sz+'" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px">'+(up?'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>':'<path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/>')+'</svg>'; }
 function recItems(idx,fk,noEx){
  var c=cityAt(idx), cities=DATA._sorted, out=[], S=window._liveStats||{}, BR=window._boardRows||{rev:[],live:[]};
- var openRev=(BR.rev||[]).filter(function(r){return r.status==='open'&&!(noEx&&r.ex);}), openEx=openRev.filter(function(r){return r.ex;}).length;
- if(openRev.length) out.push({cls:'flag wait',i:riSvg(RI_IC.wait),t:(openRev.length===1?'אירוע אחד ממתין לסגירה':openRev.length+' אירועים ממתינים לסגירה')+(openEx?(openEx===openRev.length?' · דוגמה':' (מתוכם '+openEx+' דוגמה)'):''),d:'לעבור על לוח האירועים, לסמן "טופל" או "נסגר" ולכתוב מה היה הסוף — כך האירוע נכנס לדוח.',why:'לוח האירועים · מצבים שסומנו בדפדפן זה',go:'openFeedAll()'});
+ var openRev=(BR.rev||[]).filter(function(r){return r.status!=='closed'&&!(noEx&&r.ex);}), openEx=openRev.filter(function(r){return r.ex;}).length;
+ if(openRev.length) out.push({cls:'flag wait',i:riSvg(RI_IC.wait),t:(openRev.length===1?'אירוע אחד ממתין לסגירה':openRev.length+' אירועים ממתינים לסגירה')+(openEx?(openEx===openRev.length?' · דוגמה':' (מתוכם '+openEx+' דוגמה)'):''),d:'לעבור על לוח האירועים, לסמן "הסתיים" או "סגור" ולכתוב מה היה הסוף — כך האירוע נכנס לדוח.',why:'לוח האירועים · מצבים שסומנו בדפדפן זה',go:'openFeedAll()'});
  if(!hasStats(c)){
    out.push({cls:'info',i:riSvg(RI_IC.info),t:'אין נתוני פשיעה רשמיים ל'+c.city,d:'נתוני משטרת ישראל קיימים לערי ישראל בלבד. כאן מוצגים נתוני הרשת והאירועים מהשטח.',why:'המאגר הרשמי שנטען: '+(DATA.source||'')+' · '+(DATA.period||'')});
    if(c.intl) out.push({cls:'info',i:riSvg(RI_IC.phone),t:'מספרי חירום: לפי המדינה',d:'להעביר אירוע חירום למספר החירום המקומי (112 / 911 וכדומה). אין שיגור אוטומטי מהמערכת.'});
