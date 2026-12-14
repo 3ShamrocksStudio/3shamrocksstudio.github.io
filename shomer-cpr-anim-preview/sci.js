@@ -1,0 +1,134 @@
+/* SH✡MER first-aid scientific plates (c) 2026 3Shamrocks Studio / Dave Markovich.
+   Textbook cut-through views on graph paper, brand palette only; the action (hands) is gold. */
+var SC_T=0.545; /* one push at 110 a minute */
+function scL(){ try{ return gdLang(); }catch(e){ return (typeof SM_LANG!=='undefined'?SM_LANG:'en'); } }
+function scW(k){ var L=scL(), W={
+  min:{he:'בדקה',ar:'في الدقيقة',en:'a minute'}, cm:{he:'ס״מ',ar:'سم',en:'cm'},
+  heart:{he:'לב',ar:'القلب',en:'Heart'}, bone:{he:'עצם החזה',ar:'عظم القص',en:'Breastbone'},
+  spine:{he:'עמוד השדרה',ar:'العمود الفقري',en:'Spine'}, brain:{he:'מוח',ar:'الدماغ',en:'Brain'}, brain2:{he:'דם למוח',ar:'دم إلى الدماغ',en:'Blood to the brain'}};
+  return W[k][L]||W[k].en; }
+function scMotion(){ try{ return !(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){ return true; } }
+var SC_F='font-family="Heebo,Inter,system-ui,sans-serif"';
+/* chest compression: everything above the spine moves toward the back, most under the hands */
+var SC_CX=112, SC_K=.22, SC_B=106;
+function scS(x){ return 1-SC_K*Math.exp(-Math.pow((x-SC_CX)/46,2)); }
+function scP(p,on){ return on?[p[0],SC_B-(SC_B-p[1])*scS(p[0])]:p; }
+function scN(v){ return Math.round(v*10)/10; }
+function scCR(pts,closed){ var n=pts.length, d='M'+scN(pts[0][0])+' '+scN(pts[0][1]);
+  for(var i=0;i<(closed?n:n-1);i++){ var p0=pts[(i-1+n)%n], p1=pts[i], p2=pts[(i+1)%n], p3=pts[(i+2)%n];
+    if(!closed){ if(i===0)p0=p1; if(i+2>=n)p3=p2; }
+    d+='C'+scN(p1[0]+(p2[0]-p0[0])/6)+' '+scN(p1[1]+(p2[1]-p0[1])/6)+' '+scN(p2[0]-(p3[0]-p1[0])/6)+' '+scN(p2[1]-(p3[1]-p1[1])/6)+' '+scN(p2[0])+' '+scN(p2[1]); }
+  return d+(closed?'Z':''); }
+function scMap(pts,on){ var r=[]; for(var i=0;i<pts.length;i++) r.push(scP(pts[i],on)); return r; }
+var SC_AN=' dur="'+SC_T+'s" repeatCount="indefinite" keyTimes="0;.38;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"';
+function scDA(a,b,mv){ return mv?'<animate attributeName="d" values="'+a+';'+b+';'+a+'"'+SC_AN+'/>':''; }
+function scBreath(pts,closed,attrs,mv,extra){ var a=scCR(scMap(pts,false),closed), b=scCR(scMap(pts,true),closed);
+  return '<path d="'+a+'" '+attrs+'>'+scDA(a,b,mv)+(extra||'')+'</path>'; }
+/* rotate+scale local points into place; squeeze = how much the heart flattens toward the spine */
+function scPlace(P,ox,oy,ang,sc,sq){ var c=Math.cos(ang), s=Math.sin(ang), r=[];
+  for(var i=0;i<P.length;i++){ var x=P[i][0]*sc, y=P[i][1]*sc, X=ox+x*c-y*s, Y=oy+x*s+y*c;
+    if(sq) Y=SC_B-6-(SC_B-6-Y)*sq; r.push([X,Y]); } return r; }
+var SC_HEART=[[-30,4],[-28,-9],[-18,-17],[-4,-19],[12,-16],[26,-9],[37,0],[33,6],[20,13],[4,17],[-12,18],[-25,13]];
+var SC_LA=[[-31,2],[-34,-6],[-28,-12],[-20,-10],[-18,0],[-24,6]];
+function scSciPush(){
+  var mv=scMotion(), o='', SQ=.74;
+  o+='<defs>'
+   +'<pattern id="scGrid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#B6C2D6" stroke-opacity=".5" stroke-width=".35"/></pattern>'
+   +'<linearGradient id="scSkin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0F4FF"/><stop offset="1" stop-color="#E6ECF6"/></linearGradient>'
+   +'<radialGradient id="scHeartG" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#E8182C" stop-opacity=".55"/><stop offset=".45" stop-color="#E8182C" stop-opacity=".92"/><stop offset="1" stop-color="#E8182C"/></radialGradient>'
+   +'<radialGradient id="scShade" cx="40%" cy="25%" r="80%"><stop offset=".55" stop-color="#060F1E" stop-opacity="0"/><stop offset="1" stop-color="#060F1E" stop-opacity=".38"/></radialGradient>'
+   +'<linearGradient id="scBone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0F4FF"/><stop offset="1" stop-color="#B6C2D6"/></linearGradient>'
+   +'<linearGradient id="scGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5C840"/><stop offset=".5" stop-color="#E0A828"/><stop offset="1" stop-color="#9A6C1A"/></linearGradient>'
+   +'<linearGradient id="scSleeve" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2E4070"/><stop offset=".55" stop-color="#1C2C4E"/><stop offset="1" stop-color="#101E34"/></linearGradient>'
+   +'<linearGradient id="scMus" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8182C" stop-opacity=".26"/><stop offset="1" stop-color="#E8182C" stop-opacity=".12"/></linearGradient>'
+   +'</defs>';
+  o+='<g fill="none" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">';
+  o+='<rect width="200" height="130" fill="#F0F4FF"/><rect width="200" height="130" fill="url(#scGrid)"/>';
+  var h=''; for(var x=2;x<200;x+=5) h+='M'+x+' 122l3.4 -4.4';
+  o+='<path d="M0 117.6H200" stroke="#5C6B82" stroke-width=".9"/><path d="'+h+'" stroke="#8392AB" stroke-opacity=".6" stroke-width=".5"/>';
+  /* skin, fat and chest muscle */
+  var top=[[-4,72],[18,63],[44,51],[72,42.5],[98,38.5],[124,40],[150,45.5],[176,53],[204,59]];
+  var skin=top.concat([[204,117.2],[-4,117.2]]);
+  o+=scBreath(skin,true,'fill="url(#scSkin)" stroke="#5C6B82" stroke-width=".9"',mv);
+  var off=function(d){ var r=[]; for(var i=0;i<top.length;i++) r.push([top[i][0],top[i][1]+d]); return r; };
+  var band=function(a,b){ return off(a).concat(off(b).reverse()); };
+  o+=scBreath(band(1.2,4.4),true,'fill="#E6ECF6" stroke="none"',mv);
+  o+=scBreath(band(4.4,10.2),true,'fill="url(#scMus)" stroke="#E8182C" stroke-opacity=".28" stroke-width=".4"',mv);
+  for(var f=0;f<4;f++){ var mm=[]; for(var i=1;i<top.length-1;i++) mm.push([top[i][0],top[i][1]+5.8+f*1.15]); o+=scBreath(mm,false,'stroke="#E8182C" stroke-opacity=".2" stroke-width=".35"',mv); }
+  /* chest cavity */
+  o+=scBreath(off(10.4).concat([[204,99.5],[-4,99.5]]),true,'fill="#F0F4FF" stroke="none"',mv);
+  o+=scBreath(off(10.4),false,'stroke="#B6C2D6" stroke-width=".5"',mv);
+  /* resting chest line, so the push depth shows */
+  o+='<path d="'+scCR(top,false)+'" stroke="#5C6B82" stroke-opacity=".55" stroke-width=".6" stroke-dasharray="2 1.6"/>';
+  /* lungs */
+  var lung=[[8,90],[22,74],[44,62],[72,54],[100,51],[128,53],[154,59],[176,67],[194,76],[196,96],[150,97],[100,97.5],[40,97],[10,96]];
+  o+=scBreath(lung,true,'fill="#8392AB" fill-opacity=".16" stroke="#8392AB" stroke-opacity=".5" stroke-width=".5"',mv);
+  var br=[[[40,94],[58,86],[72,88]],[[56,87],[64,78],[74,75]],[[178,92],[162,84],[150,86]],[[164,85],[158,75],[146,72]]];
+  for(var i=0;i<br.length;i++) o+=scBreath(br[i],false,'stroke="#8392AB" stroke-opacity=".45" stroke-width=".5"',mv);
+  /* ribs: bone toward the spine, cartilage toward the breastbone */
+  for(var r=0;r<9;r++){ var sx=34+r*17, t=top, sy; for(var j=0;j<t.length-1;j++) if(sx>=t[j][0]&&sx<=t[j+1][0]) sy=t[j][1]+(t[j+1][1]-t[j][1])*(sx-t[j][0])/(t[j+1][0]-t[j][0]);
+    sy+=12; var mid=[sx+9,sy+14], end=[sx+16,99.5];
+    o+=scBreath([[sx,sy],[sx+4,sy+5],mid],false,'stroke="#B6C2D6" stroke-width="2.2" stroke-opacity=".75" stroke-dasharray="0"',mv);
+    o+=scBreath([mid,[sx+13,sy+22],end],false,'stroke="#B6C2D6" stroke-width="2.6"',mv); }
+  /* spine */
+  for(var vx=-6;vx<204;vx+=12.4){
+    o+='<rect x="'+scN(vx)+'" y="100.2" width="10.2" height="9.2" rx="2.2" fill="url(#scBone)" stroke="#5C6B82" stroke-width=".55"/>'
+     +'<path d="M'+scN(vx+3.2)+' 109.4L'+scN(vx+5.6)+' 115.2L'+scN(vx+8)+' 109.4Z" fill="#B6C2D6" stroke="#5C6B82" stroke-width=".45"/>'
+     +'<rect x="'+scN(vx+10.4)+'" y="101.2" width="1.8" height="7.2" rx=".9" fill="#E6ECF6" stroke="#8392AB" stroke-width=".35"/>'; }
+  /* aorta: out of the heart, over the arch, down along the spine */
+  var aor=[[70,80],[60,68],[50,63.5],[40,66],[36,76],[40,88],[54,95.2],[90,96.8],[140,97],[204,97.2]];
+  o+=scBreath(aor,false,'stroke="#E8182C" stroke-opacity=".5" stroke-width="5.2"',mv);
+  o+=scBreath(aor,false,'stroke="#E8182C" stroke-opacity=".9" stroke-width="2.6"',mv);
+  /* artery to the brain, leaving the frame */
+  var car=[[47,63.6],[34,58],[18,56],[0,57]];
+  o+=scBreath(car,false,'stroke="#E8182C" stroke-opacity=".5" stroke-width="3.4"',mv);
+  if(mv){ var fl=' stroke="#F0F4FF" stroke-opacity=".9" stroke-width="1.1" stroke-dasharray="2 7"', fa='<animate attributeName="stroke-dashoffset" values="18;0" dur="'+(SC_T*2)+'s" repeatCount="indefinite"/>';
+    o+=scBreath(aor,false,fl,mv,fa)+scBreath(car,false,fl,mv,fa); }
+  /* heart: base toward the head and back, apex toward the feet and front */
+  var HO=[104,74], HA=-0.36, HS=1;
+  var hA=scCR(scPlace(SC_HEART,HO[0],HO[1],HA,HS,0),true), hB=scCR(scPlace(SC_HEART,HO[0],HO[1],HA,HS,SQ),true);
+  var lA=scCR(scPlace(SC_LA,HO[0],HO[1],HA,HS,0),true), lB=scCR(scPlace(SC_LA,HO[0],HO[1],HA,HS,SQ),true);
+  o+='<path d="'+lA+'" fill="#E8182C" fill-opacity=".7" stroke="#9A6C1A" stroke-width=".5">'+scDA(lA,lB,mv)+'</path>';
+  o+='<path d="'+hA+'" fill="url(#scHeartG)" stroke="#9A6C1A" stroke-width=".7">'+scDA(hA,hB,mv)+'</path>';
+  o+='<path d="'+hA+'" fill="url(#scShade)">'+scDA(hA,hB,mv)+'</path>';
+  var grooves=[[[-14,-17],[-4,-4],[10,8],[26,8]],[[-6,-18],[2,-10],[16,-6],[30,-6]],[[8,-17],[14,-12],[22,-11]]];
+  for(var g=0;g<grooves.length;g++){ var ga=scCR(scPlace(grooves[g],HO[0],HO[1],HA,HS,0),false), gb=scCR(scPlace(grooves[g],HO[0],HO[1],HA,HS,SQ),false);
+    o+='<path d="'+ga+'" stroke="#060F1E" stroke-opacity="'+(g?'.22':'.35')+'" stroke-width="'+(g?'.6':'.9')+'">'+scDA(ga,gb,mv)+'</path>'; }
+  var hi=[[-20,-10],[-8,-15],[6,-15]], ha=scCR(scPlace(hi,HO[0],HO[1],HA,HS,0),false), hb=scCR(scPlace(hi,HO[0],HO[1],HA,HS,SQ),false);
+  o+='<path d="'+ha+'" stroke="#F0F4FF" stroke-opacity=".6" stroke-width="1.4">'+scDA(ha,hb,mv)+'</path>';
+  /* breastbone */
+  var st=[]; for(var x2=56;x2<=146;x2+=15){ var y2; for(var j2=0;j2<top.length-1;j2++) if(x2>=top[j2][0]&&x2<=top[j2+1][0]) y2=top[j2][1]+(top[j2+1][1]-top[j2][1])*(x2-top[j2][0])/(top[j2+1][0]-top[j2][0]); st.push([x2,y2+12.4]); }
+  o+=scBreath(st,false,'stroke="#5C6B82" stroke-width="5.4"',mv)+scBreath(st,false,'stroke="url(#scBone)" stroke-width="4.2"',mv);
+  /* rescuer's arms, elbows locked, hands on the lower half of the breastbone */
+  var arms='<g>'
+   +'<path d="M101 -4L104.4 30H122.4L126.2 -4Z" fill="url(#scSleeve)"/>'
+   +'<path d="M107 -4L109.4 24M118 4L116.6 26" stroke="#5C6B82" stroke-opacity=".5" stroke-width=".5"/>'
+   +'<path d="M104.4 30H122.4V31.8H104.4Z" fill="#E0A828"/>'
+   +'<path d="M105.2 31.8L106.4 33.6H120.6L121.6 31.8Z" fill="#9A6C1A" fill-opacity=".6"/>'
+   +'<path d="M99.6 40.6Q99 34 106.4 33.4H120.8Q127 34 126.6 39.2L126 41.4Q113 43.6 99.6 40.6Z" fill="url(#scGold)" stroke="#9A6C1A" stroke-width=".6"/>'
+   +'<path d="M103.6 38Q112 36.4 123.6 37.6M104.4 35.8Q112 34.6 121 35.4" stroke="#9A6C1A" stroke-opacity=".7" stroke-width=".5"/>'
+   +'<path d="M101 39.6Q113 41.6 125 40.2" stroke="#F5C840" stroke-width=".6"/>'
+   +(mv?'<animateTransform attributeName="transform" type="translate" values="0 0;0 '+scN((SC_B-40.4)*SC_K)+';0 0"'+SC_AN+'/>':'')
+   +'</g>';
+  o+=arms;
+  o+='<path d="M92 8V24M87.2 19.4L92 24.4L96.8 19.4" stroke="#E0A828" stroke-width="2.2">'+(mv?'<animate attributeName="stroke-opacity" values="1;.2;1" keyTimes="0;.55;1" dur="'+SC_T+'s" repeatCount="indefinite"/>':'')+'</path>';
+  /* depth gauge: from the resting chest to the pushed chest */
+  var d0=40.6, d1=scN(d0+(SC_B-d0)*SC_K);
+  o+='<path d="M131 '+d0+'H137M131 '+d1+'H137M134 '+d0+'V'+d1+'" stroke="#9A6C1A" stroke-width="1"/>';
+  o+='<text x="146" y="'+scN(d0+6)+'" text-anchor="middle" fill="#1C2C4E" '+SC_F+' font-size="7" font-weight="800" direction="ltr">5-6</text>';
+  o+='<text x="146" y="'+scN(d0+12.4)+'" text-anchor="middle" fill="#5C6B82" '+SC_F+' font-size="5">'+scW('cm')+'</text>';
+  /* rate */
+  o+='<circle cx="150.5" cy="11.8" r="2.6" fill="#E8182C">'+(mv?'<animate attributeName="r" values="3.4;1.8;3.4" keyTimes="0;.4;1" dur="'+SC_T+'s" repeatCount="indefinite"/>':'')+'</circle>';
+  o+='<text x="176" y="15.4" text-anchor="middle" fill="#9A6C1A" '+SC_F+' font-size="10" font-weight="800" direction="ltr">100-120</text>';
+  o+='<text x="176" y="22.6" text-anchor="middle" fill="#5C6B82" '+SC_F+' font-size="5">'+scW('min')+'</text>';
+  function lab(px,py,lx,ly,tx,ty,k,anc){ return '<path d="M'+px+' '+py+'L'+lx+' '+ly+'" stroke="#1C2C4E" stroke-opacity=".6" stroke-width=".45"/><circle cx="'+px+'" cy="'+py+'" r="1" fill="#1C2C4E"/>'
+    +'<text x="'+tx+'" y="'+ty+'" text-anchor="middle" fill="#1C2C4E" '+SC_F+' font-size="5.6" font-weight="600">'+scW(k)+'</text>'; }
+  o+=lab(70,53,56,34,56,31,'bone');
+  o+=lab(128,74,168,72,182,74,'heart');
+  o+=lab(150,105,150,121,150,127.4,'spine');
+  o+='<path d="M14 52.6L4 57.4L14 61.8" stroke="#E8182C" stroke-width="1.2"/>';
+  o+='<text x="30" y="49" text-anchor="middle" fill="#E8182C" '+SC_F+' font-size="5.2" font-weight="700">'+scW('brain2')+'</text>';
+  o+='<text x="4" y="7.6" fill="#8392AB" '+SC_F+' font-size="4.6" direction="ltr">© SH✡MER 3Shamrocks</text>';
+  return o+'</g>';
+}
+if(typeof module!=='undefined') module.exports={scSciPush:scSciPush};
