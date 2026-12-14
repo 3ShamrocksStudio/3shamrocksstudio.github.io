@@ -52,10 +52,17 @@
    Writes are switched off: nothing on this page can change J8NIX. © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved. */
 window.J8V22_NO_AUTOSTART = true;
 (async function () {
-  var m = /#snap=([A-Za-z0-9_-]+)/.exec(location.hash), D;
-  if (!m) { document.getElementById('pg').innerHTML = '<p class="calm">Preview needs a data snapshot.</p>'; return; }
-  var b64 = m[1].replace(/-/g, '+').replace(/_/g, '/'), bin = atob(b64), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-  D = JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+  /* #k=<key>: snap.bin is the snapshot locked with AES-GCM; only the key in the address opens it. #snap=<gzip base64> also works. */
+  function bytes(s) { var b = atob(s.replace(/-/g, '+').replace(/_/g, '/')), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  var m = /#snap=([A-Za-z0-9_-]+)/.exec(location.hash), k = /[#&]k=([A-Za-z0-9_-]+)/.exec(location.hash), tab = (/[#&]tab=(\w+)/.exec(location.hash) || [])[1], u, D;
+  try {
+    if (m) u = bytes(m[1]);
+    else if (k) { var buf = new Uint8Array(await (await fetch('snap.bin?v=' + Date.now())).arrayBuffer()), key = await crypto.subtle.importKey('raw', bytes(k[1]), 'AES-GCM', false, ['decrypt']);
+      u = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, key, buf.slice(12))); }
+    else throw 0;
+    D = JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+  } catch (e) { document.getElementById('pg').innerHTML = '<p class="calm">This preview needs its data key.</p>'; return; }
+  if (tab) D.tab = tab;
   history.replaceState(null, '', location.pathname + location.search + '#' + (D.tab || 'home'));
   var data = { projects: {}, tasks: {}, approvals: {}, comments: {}, runs: {}, routines: {} }, n = 0;
   D.pj.forEach(function (p) { data.projects[p.id] = p; });
