@@ -1749,7 +1749,7 @@ function respFinish(id){
     try{ _alarmId=null; _alarmSilenced=false; }catch(e){}
     try{ _respClearProgress(id); _respOpenId=null; }catch(e){}
     try{ boardRefresh(); }catch(e){}
-    try{ var _t=document.createElement('div'); _t.className='rfin-toast'; _t.setAttribute('role','status'); _t.textContent='✓ האירוע נסגר ונשמר ב"אירועים קודמים". הדוח שהפקתם נשאר אצלכם כ-PDF.'; document.body.appendChild(_t); setTimeout(function(){ _t.remove(); },6000); }catch(e){}
+    try{ var _t=document.createElement('div'); _t.className='rfin-toast'; _t.setAttribute('role','status'); _t.textContent='✓ הטיפול הסתיים. בחרו איך זה הסתיים כדי לסגור את האירוע.'; document.body.appendChild(_t); setTimeout(function(){ _t.remove(); },6000); }catch(e){}
     try{ var st=document.getElementById('live-strip'); if(st){ st.classList.add('attended'); st.style.display='none'; } }catch(e){}
     try{ document.body.classList.remove('sc-emerg'); }catch(e){}
     try{ stopAlarm(); }catch(e){}
@@ -1760,6 +1760,9 @@ function respFinish(id){
        log records it. Dead call removed rather than a new toast component built for it. */
   }catch(e){}
   try{ closeResponse(); }catch(e){}
+  /* v451: finishing the response leaves the event as 'הסתיים, חסר דוח'. Open the event form on 'סגור'
+     so the operator records how it ended there and then, and it leaves the map. */
+  try{ setTimeout(function(){ try{ openEvEdit(id); var _cb=document.querySelector('#ev-ov [data-v="closed"]'); if(_cb) _cb.click(); }catch(e){} },450); }catch(e){}
 }
 /* ══ v436, AN EVENT IS NEVER LEFT HALF-MANAGED ══
    The response panel could be opened, worked halfway and closed again, and the board said
@@ -2035,8 +2038,8 @@ function openResponse(id){
       board back, so the operator was left sitting inside an incident with no way out except the
       X. An event has a beginning and an end; this is the end. */
    +'  <div class="rfin">'
-   +'    <button class="rfin-btn" onclick="respFinish(\''+id+'\')">✓ סגור אירוע וחזור ללוח</button>'
-   +'    <div class="rfin-h">הסגירה תירשם ביומן האירוע, הלוח המלא יחזור</div>'
+   +'    <button class="rfin-btn" onclick="respFinish(\''+id+'\')">✓ סיום הטיפול ותיעוד</button>'
+   +'    <div class="rfin-h">בשלב הבא בוחרים איך זה הסתיים, והאירוע יורד מהמפה</div>'
    +'  </div>'
    +'</div>';
   document.body.appendChild(p);
