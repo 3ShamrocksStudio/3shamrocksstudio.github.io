@@ -1718,8 +1718,8 @@ function _respNagArm(){ try{ if(_respNagT) return;
     var open=Object.keys(rv).filter(function(k){ return rv[k] && rv[k].status==='inprog'; });
     if(!open.length){ clearInterval(_respNagT); _respNagT=null; return; }
     if(document.getElementById('resp')) return;        /* already back inside one */
-    toast(open.length===1 ? 'אירוע נפתח ולא הושלם · חזרו אליו דרך ״ניהול אירוע״'
-                          : open.length+' אירועים נפתחו ולא הושלמו · חזרו אליהם דרך ״ניהול אירוע״','amb');
+    toast(open.length===1 ? 'אירוע עדיין בטיפול. חזרו אליו דרך ״ניהול אירוע״'
+                          : open.length+' אירועים עדיין בטיפול. חזרו אליהם דרך ״ניהול אירוע״','amb');
   }catch(e){} }, 60000); }catch(e){} }
 try{ setTimeout(_respNagArm,4000); }catch(e){}
 function closeResponse(abandonOk){
@@ -1731,8 +1731,8 @@ function closeResponse(abandonOk){
       if(st!=='handled' && st!=='closed'){
         var _n = done===1 ? 'סומן צעד אחד' : 'סומנו '+done+' צעדים';
         var msg = done
-          ? 'האירוע לא נסגר.\n\n'+_n+', אבל לא בוצעה סגירת אירוע.\nהוא יישאר פתוח בלוח ומסומן ״בטיפול · לא הושלם״, והצעדים שסימנתם יישמרו.\n\nלחזור לאירוע?'
-          : 'האירוע לא נסגר ולא בוצע בו דבר.\n\nהוא יישאר פתוח בלוח ומסומן ״בטיפול · לא הושלם״.\n\nלחזור לאירוע?';
+          ? 'האירוע לא נסגר.\n\n'+_n+', אבל לא בוצעה סגירת אירוע.\nהוא יישאר פתוח בלוח ומסומן ״בטיפול״, והצעדים שסימנתם יישמרו.\n\nלחזור לאירוע?'
+          : 'האירוע לא נסגר ולא בוצע בו דבר.\n\nהוא יישאר פתוח בלוח ומסומן ״בטיפול״.\n\nלחזור לאירוע?';
         shAsk({title:'האירוע עוד לא נסגר',text:msg.replace(/\n\nלחזור לאירוע\?$/,'').replace(/^האירוע לא נסגר(\.| ולא בוצע בו דבר\.)\n\n/,function(m,a){ return a===' ולא בוצע בו דבר.'?'לא בוצע בו דבר עד עכשיו.\n':''; }),ok:'חזרה לאירוע',cancel:'יציאה, האירוע נשאר פתוח',escOk:true,onCancel:function(){ try{ _respSaveProgress(id,_respSel); _respMarkInProgress(id,_respSel); }catch(_e){} closeResponse(true); }});
         return;                                        /* v448: branded question; leaving happens from its button */
       }

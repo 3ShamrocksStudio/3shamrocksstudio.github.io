@@ -1804,8 +1804,8 @@ function _respNagArm(){ try{ if(_respNagT) return;
     var open=Object.keys(rv).filter(function(k){ return rv[k] && rv[k].status==='inprog'; });
     if(!open.length){ clearInterval(_respNagT); _respNagT=null; return; }
     if(document.getElementById('resp')) return;        /* already back inside one */
-    toast(open.length===1 ? 'אירוע נפתח ולא הושלם, חזרו אליו דרך ״ניהול אירוע״'
-                          : open.length+' אירועים נפתחו ולא הושלמו, חזרו אליהם דרך ״ניהול אירוע״','amb');
+    toast(open.length===1 ? 'אירוע עדיין בטיפול. חזרו אליו דרך ״ניהול אירוע״'
+                          : open.length+' אירועים עדיין בטיפול. חזרו אליהם דרך ״ניהול אירוע״','amb');
   }catch(e){} }, 60000); }catch(e){} }
 try{ setTimeout(_respNagArm,4000); }catch(e){}
 function closeResponse(abandonOk){
