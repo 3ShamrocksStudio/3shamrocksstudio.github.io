@@ -3,14 +3,14 @@
    a gold signal ring (the map's pulse) marks the exact spot. */
 var SM_DEFS='<defs>'
  +'<radialGradient id="smBg" cx="40%" cy="45%" r="75%"><stop offset="0" stop-color="#243460"/><stop offset=".5" stop-color="#101E34"/><stop offset="1" stop-color="#060F1E"/></radialGradient>'
- +'<linearGradient id="smBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A4E86"/><stop offset=".55" stop-color="#1C2C4E"/><stop offset="1" stop-color="#101E34"/></linearGradient>'
- +'<linearGradient id="smArm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8FA0BE"/><stop offset=".4" stop-color="#4A5C86"/><stop offset="1" stop-color="#1C2C4E"/></linearGradient>'
+ +'<linearGradient id="smBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E4070"/><stop offset=".55" stop-color="#1C2C4E"/><stop offset="1" stop-color="#101E34"/></linearGradient>'
+ +'<linearGradient id="smArm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8392AB"/><stop offset=".4" stop-color="#5C6B82"/><stop offset="1" stop-color="#1C2C4E"/></linearGradient>'
  +'<linearGradient id="smPat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5C6B82"/><stop offset=".22" stop-color="#2E4070"/><stop offset="1" stop-color="#162440"/></linearGradient>'
- +'<radialGradient id="smHead" cx="32%" cy="28%" r="78%"><stop offset="0" stop-color="#9FB0CC"/><stop offset=".45" stop-color="#3A4E86"/><stop offset="1" stop-color="#101E34"/></radialGradient>'
- +'<linearGradient id="smGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE38A"/><stop offset=".45" stop-color="#E0A828"/><stop offset="1" stop-color="#9A6C1A"/></linearGradient>'
+ +'<radialGradient id="smHead" cx="32%" cy="28%" r="78%"><stop offset="0" stop-color="#B6C2D6"/><stop offset=".45" stop-color="#2E4070"/><stop offset="1" stop-color="#101E34"/></radialGradient>'
+ +'<linearGradient id="smGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5C840"/><stop offset=".45" stop-color="#E0A828"/><stop offset="1" stop-color="#9A6C1A"/></linearGradient>'
  +'<linearGradient id="smRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5C840" stop-opacity=".95"/><stop offset="1" stop-color="#F5C840" stop-opacity="0"/></linearGradient>'
  +'<linearGradient id="smRimV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5C840" stop-opacity=".95"/><stop offset=".7" stop-color="#F5C840" stop-opacity=".15"/><stop offset="1" stop-color="#F5C840" stop-opacity="0"/></linearGradient>'
- +'<radialGradient id="smChestHi" cx="45%" cy="30%" r="60%"><stop offset="0" stop-color="#5A70A8" stop-opacity=".55"/><stop offset="1" stop-color="#5A70A8" stop-opacity="0"/></radialGradient>'
+ +'<radialGradient id="smChestHi" cx="45%" cy="30%" r="60%"><stop offset="0" stop-color="#5C6B82" stop-opacity=".55"/><stop offset="1" stop-color="#5C6B82" stop-opacity="0"/></radialGradient>'
  +'<radialGradient id="smGlow"><stop offset="0" stop-color="#F5C840" stop-opacity=".75"/><stop offset="1" stop-color="#F5C840" stop-opacity="0"/></radialGradient>'
  +'<radialGradient id="smShadow"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>'
  +'</defs>';
@@ -26,7 +26,7 @@ var SM_P={
  rimHead:function(cx,cy,r,op){ return '<path d="M'+(cx-r*.92)+' '+(cy+r*.1)+' A'+r+' '+r+' 0 0 1 '+(cx+r*.2)+' '+(cy-r*.98)+' A'+(r*1.05)+' '+(r*1.05)+' 0 0 0 '+(cx-r*.7)+' '+(cy-r*.05)+' Z" fill="url(#smRim)" opacity="'+(op||1)+'"/>'; },
  patient:'<g><rect x="110" y="100" width="70" height="12.5" rx="6.2" fill="url(#smPat)"/><rect x="174" y="96.5" width="8" height="16" rx="4" fill="#243460"/>'
   +'<g class="sm-a sm-chest"><path d="M44 113V101Q44 93 55 92.5L104 93Q114 94 114 102V113Z" fill="url(#smPat)"/><path d="M52 93.4L104 93.9" stroke="#B6C2D6" stroke-opacity=".55" stroke-width="1" stroke-linecap="round"/></g>'
-  +'<path d="M52 105.5Q76 104 100 106.5" stroke="#3A4E86" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M52 104Q76 102.6 100 105" stroke="#8392AB" stroke-opacity=".45" stroke-width=".8" stroke-linecap="round" fill="none"/>'
+  +'<path d="M52 105.5Q76 104 100 106.5" stroke="#2E4070" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M52 104Q76 102.6 100 105" stroke="#8392AB" stroke-opacity=".45" stroke-width=".8" stroke-linecap="round" fill="none"/>'
   +'<path d="M36 99.5L46 98.5V107.5L36 107Z" fill="#1C2C4E"/><circle cx="30" cy="103.5" r="9.5" fill="url(#smHead)"/>'
   +'<path d="M24 95.8A9.5 9.5 0 0 1 31 94" stroke="#B6C2D6" stroke-opacity=".55" stroke-width=".9" stroke-linecap="round" fill="none"/></g>',
  rescuer:function(){ return '<path d="M58 84Q54 104 60 113H102Q107 104 103 84Z" fill="#162440"/>'
@@ -41,7 +41,7 @@ var SM_P={
   +'<path d="M62.5 47L76.5 86" stroke="url(#smArm)" stroke-width="7.6"/><path d="M97.5 47L83.5 86" stroke="url(#smArm)" stroke-width="7.6"/>'
   +'<path d="M60 48.5L73.8 85.5" stroke="#F5C840" stroke-opacity=".7" stroke-width=".9"/></g>'
   +'<ellipse cx="80" cy="91.2" rx="10.5" ry="3.6" fill="#9A6C1A"/><rect x="70.5" y="83.5" width="19" height="8" rx="4" fill="url(#smGold)"/>'
-  +'<path d="M73 85.2H87" stroke="#FFF6D6" stroke-opacity=".9" stroke-width="1" stroke-linecap="round"/>'
+  +'<path d="M73 85.2H87" stroke="#E6ECF6" stroke-opacity=".9" stroke-width="1" stroke-linecap="round"/>'
   +'<path d="M75.5 87.2V90M78.5 87.2V90.2M81.5 87.2V90.2M84.5 87.2V90" stroke="#9A6C1A" stroke-opacity=".8" stroke-width=".8" stroke-linecap="round"/></g>'; },
  ring:function(cx,cy){ return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="16" ry="5" fill="url(#smGlow)" class="sm-a sm-glow"/>'
   +'<ellipse cx="'+cx+'" cy="'+cy+'" rx="8" ry="2.4" fill="none" stroke="#F5C840" stroke-width="1.1" class="sm-a sm-ring"/>'
