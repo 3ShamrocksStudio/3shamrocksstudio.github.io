@@ -84,7 +84,7 @@ function scFlat4(L,mv){
   var rtl=(L!=='en');
   o+='<rect x="128" y="12" width="60" height="30" rx="5" fill="#0A1628"/>';
   o+='<text x="158" y="23" text-anchor="middle" fill="#E6ECF6" font-family="Heebo,Assistant,Arial,sans-serif" font-size="6.4" font-weight="600">'+f4w('push',L)+'</text>';
-  o+='<text x="158" y="36" text-anchor="middle" fill="#F5C840" font-family="Heebo,Assistant,Arial,sans-serif" font-size="10.5" font-weight="800"'+(rtl?'':' direction="ltr"')+'>'+f4w('cm',L)+'</text>';
+  o+='<text x="158" y="36" text-anchor="middle" fill="#F5C840" font-family="Heebo,Assistant,Arial,sans-serif" font-size="10.5" font-weight="800"'+(rtl?' direction="rtl" unicode-bidi="embed"':' direction="ltr"')+'>'+f4w('cm',L)+'</text>';
   o+='<path d="M124 42V58M118.6 53.4L124 60L129.4 53.4" stroke="#0A1628" stroke-width="3.2"/>';
   o+='<path d="M124 42V58M118.6 53.4L124 60L129.4 53.4" stroke="#F0F4FF" stroke-width="1.4"/>';
   /* rate chip */
