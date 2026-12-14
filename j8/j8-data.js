@@ -19,6 +19,7 @@
    16.5 adds:      lanePauses() (j8_lane_pauses, read-only: lanes the server paused) + laneDecide(lane, 'keep'|'resume'|'pause') (rpc j8_lane_decide)
    16.12 adds:     autopilotReady() (rpc j8_autopilot_ready, read-only: per template sends, complaints, % sent as written, ready)
    16.11 adds:     receipts(days) (j8_receipts, read-only, immutable: one receipt per send, application, post, change and run)
+   17.7.0 adds:    approvals.held() (pending drafts with a future hold_until); approvals.pending() leaves them out
    17.6.1 adds:    files.sign('j8-review', path) (read-only: a short-lived signed URL for a private review asset; storage RLS checks membership)
    14.1 adds:      approvals.setAutopilot(id, 'ask'|'hold'|'off') (j8_template_autopilot: templates only, extra.autopilot only)
    Writes are optimistic and return Promises; on failure they reject with {code}.
@@ -209,6 +210,7 @@ var J8 = (function () {
   function uuid() { try { if (crypto.randomUUID) return crypto.randomUUID(); } catch (e) {} return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (ch) { var r = Math.random() * 16 | 0; return (ch === 'x' ? r : (r & 3 | 8)).toString(16); }); }
   function decide(patch) { return Object.assign({ decided_at: now(), decided_by: state.user && state.user.id }, patch); }
   function byRank(a, b) { return (typeof a.rank === 'number' ? a.rank : 999) - (typeof b.rank === 'number' ? b.rank : 999) || String(a.created || '').localeCompare(String(b.created || '')); }
+  function heldNow(a) { var h = Date.parse((a && a.hold_until) || ''); return !isNaN(h) && h > Date.now(); }
   function num(x) { return x == null || x === '' ? null : Number(x); }
   function byLine() { return 'J8NIX app · ' + (state.user ? state.user.email : ''); }
   var capQ = Promise.resolve();
@@ -404,7 +406,9 @@ var J8 = (function () {
 
     approvals: {
       list: function () { return list('approvals').sort(byRank); },
-      pending: function () { return api.approvals.list().filter(function (a) { return (!a.status || a.status === 'pending') && a.source !== 'j8nix-app'; }); },
+      pending: function () { return api.approvals.list().filter(function (a) { return (!a.status || a.status === 'pending') && a.source !== 'j8nix-app' && !heldNow(a); }); },
+      /* 17.7: held drafts (hold_until in the future) wait on a date, not on Dave: they leave pending() until the date passes */
+      held: function () { return api.approvals.list().filter(function (a) { return (!a.status || a.status === 'pending') && a.source !== 'j8nix-app' && heldNow(a); }); },
       /* 11.2: your draft ideas (source 'j8nix-app'): J8 writes the real draft from them; they are never approved as they are */
       ideas: function () { return api.approvals.list().filter(function (a) { return (!a.status || a.status === 'pending') && a.source === 'j8nix-app'; }); },
       addIdea: function (id, doc) { if (data.approvals[id]) return rej('exists'); return insert('approvals', id, Object.assign({ kind: 'outreach', status: 'pending', source: 'j8nix-app', created: now(), batch: 'app-ideas', batch_label: 'Your draft ideas' }, doc)); },
