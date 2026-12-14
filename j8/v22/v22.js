@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '22.0.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '22.0.2', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };   /* typed: what you wrote and have not sent, per box */
   var pg = document.getElementById('pg');
 
@@ -582,7 +582,7 @@
     return '<li class="brow ' + pc + (op ? ' open' : '') + '"><button type="button" class="bline" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '">'
       + '<span class="bn"><span class="pdot"></span><span class="nm" dir="auto">' + esc(short(p.name)) + '</span>' + (ph ? '<span class="ph" dir="auto">' + esc(cut(ph, 70)) + '</span>' : '') + '</span>'
       + trackHtml(p)
-      + '<span class="mv">' + esc(grp(p) === 'active' ? ago(mv.ts) : w.w) + '</span>'
+      + '<span class="mv">' + esc(grp(p) === 'active' ? ago(mv.ts) : 'Last update ' + (upd(p) || 'not recorded')) + '</span>'
       + '<span class="wo ' + w.c + '">' + (w.c === 'you' ? 'You (' + w.n + ')' : esc(w.w)) + '</span>' + chev() + '</button>' + det + '</li>';
   }
   function vProgress() {
