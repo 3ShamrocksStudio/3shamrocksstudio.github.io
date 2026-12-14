@@ -356,12 +356,12 @@ a{color:var(--ink)}
 .brow.wait .pdot{background:transparent;border:2px solid var(--indigo);opacity:.45;box-sizing:border-box}
 .nm{font-weight:600;font-size:16px;line-height:1.3}
 .ph{font-size:13.5px;color:var(--ink-3);line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.trk{grid-area:trk;display:grid;gap:3px;align-items:end}
-.trk i{display:block;height:6px;border-radius:3px;background:var(--line);position:relative}
+.trk{grid-area:trk;display:flex;flex-direction:column;gap:6px;min-width:0}
+.trk .bars{display:grid;gap:3px;align-items:center}
+.trk i{display:block;height:6px;border-radius:3px;background:var(--line)}
 .trk i.on{background:var(--sky)}
 .trk i.now{background:var(--royal);height:8px}
-.trk i b{position:absolute;bottom:11px;left:0;font:600 11.5px/1 "Heebo",sans-serif;color:var(--royal);white-space:nowrap}
-.trk{padding-top:15px}
+.trk .sl{font-size:12.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mv{grid-area:mv;font-size:13px;color:var(--ink-3)}
 .brow.stuck .mv{color:var(--red);font-weight:500}
 .wo{grid-area:wo;font-size:13px;font-weight:600;padding:4px 10px;border-radius:var(--r);white-space:nowrap}
@@ -386,11 +386,7 @@ a{color:var(--ink)}
 }
 @media (min-width:960px){
   .bhead{display:grid;grid-template-columns:minmax(180px,1.1fr) 2fr 130px 120px 20px;gap:16px;padding:0 16px 8px;font-size:12px;color:var(--ink-3);font-weight:500}
-  .bhead .sh{display:grid;gap:3px}
-  .bhead .sh i{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .bline{grid-template-columns:minmax(180px,1.1fr) 2fr 130px 120px 20px;grid-template-areas:"bn trk mv wo ch";gap:16px}
-  .trk{padding-top:0}
-  .trk i b{display:none}
   .wo{justify-self:start}
   .facts{grid-template-columns:repeat(4,1fr)}
 }

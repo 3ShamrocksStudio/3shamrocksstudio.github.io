@@ -545,7 +545,7 @@
   }
   function pace(p, mv) {   /* sky = moving (2 days), indigo = slow (3 to 6), red = stuck (7+ or never) */
     if (grp(p) !== 'active') return 'wait';
-    var d = isNaN(mv.ts) ? 99 : (Date.now() - mv.ts) / DAY; return d <= 2 ? 'go' : d < 7 ? 'slow' : 'stuck';
+    var d = isNaN(mv.ts) ? 99 : Math.floor((Date.now() - mv.ts) / DAY); return d <= 2 ? 'go' : d < 7 ? 'slow' : 'stuck';   /* same whole days as the words */
   }
   function waits(p) {
     var a = mineAp(p.id).length, s = steps().filter(function (x) { return x.k.project_id === p.id; }).length, n = a + s + (!a && !s && (you(p) || (grp(p) === 'active' && !stale(p) && asks(p))) ? 1 : 0);
@@ -561,8 +561,8 @@
   function STN() { return safe(function () { return stg({ stage: 1 }).ST; }, ['Idea', 'Building', 'Ready to test', 'Testing with users', 'Selling', 'Paying customers']); }
   function trackHtml(p) {
     var g = stg(p), ST = g ? g.ST : STN(), o = '';
-    for (var j = 0; j < ST.length; j++) o += '<i class="' + (!g ? '' : j < g.i ? 'on' : j === g.i ? 'now' : '') + '">' + (g && j === g.i ? '<b>' + esc(ST[j]) + '</b>' : '') + '</i>';
-    return '<span class="trk" role="img" aria-label="' + esc(g ? 'Stage ' + (g.i + 1) + ' of ' + g.N + ': ' + g.ST[g.i] : 'No stage set') + '" style="grid-template-columns:repeat(' + ST.length + ',1fr)">' + o + '</span>';
+    for (var j = 0; j < ST.length; j++) o += '<i class="' + (!g ? '' : j < g.i ? 'on' : j === g.i ? 'now' : '') + '"></i>';
+    return '<span class="trk"><span class="bars" aria-hidden="true" style="grid-template-columns:repeat(' + ST.length + ',1fr)">' + o + '</span><span class="sl">' + esc(g ? (g.i + 1) + ' of ' + g.N + ': ' + g.ST[g.i] : 'Not started') + '</span></span>';
   }
   function boardRow(p) {
     var key = 'pg:' + p.id, op = !!S.open[key], mv = moved(p), pc = pace(p, mv), w = waits(p), g = stg(p), ph = nothing(p.next) ? '' : first(p.next);
@@ -605,10 +605,9 @@
     /* the one thing to do now (was Today) */
     h += vNext(nextUp());
     /* the board */
-    var ST = STN();
     h += '<section class="sec board"><h2>Where every project stands <span class="c">' + act.length + '</span></h2>'
       + '<p class="sum">' + [go ? go + ' moving' : '', slow ? slow + ' slow' : '', stuck ? stuck + ' stuck' : ''].filter(Boolean).join(', ') + '</p>'
-      + '<div class="bhead" aria-hidden="true"><span>Project</span><span class="sh" style="grid-template-columns:repeat(' + ST.length + ',1fr)">' + ST.map(function (s) { return '<i>' + esc(s) + '</i>'; }).join('') + '</span><span>Last move</span><span>Waits on</span><span></span></div>'
+      + '<div class="bhead" aria-hidden="true"><span>Project</span><span>Stage</span><span>Last move</span><span>Waits on</span><span></span></div>'
       + (act.length ? '<ul class="blist">' + act.map(boardRow).join('') + '</ul>' : '<p class="calm">No active projects.</p>')
       + '<p class="key bkey"><span><i class="dot done"></i>Moved in the last 2 days</span><span><i class="dot act"></i>Quiet 3 to 6 days</span><span><i class="dot late"></i>Quiet a week or more</span><span><i class="dot you"></i>Waits on you</span></p>';
     if (rest.length || hid.length) {
