@@ -1986,7 +1986,7 @@ function _flSet(id,k,val,label){ var o=_liveEvents[id]; if(!o) return; var F0=_f
  if(k==='loc') try{ _scMark(id,'locate'); }catch(e){}
  if(k==='disp'||k.indexOf('n_')===0) try{ _scMark(id,'contact'); }catch(e){}
  var s1=_flCur(o,F);
- if(s1>s0){ _flView=s1; _flMiss=null;
+ if(s1>s0){ _flView=Math.min(s1,3); _flMiss=null;
   if(s0===0&&s1>=1) _flStatus(id,'inprog','שלב הקליטה הושלם');
   if(s1>=3&&s0<3){ _flStatus(id,'handled','שלב הטיפול הושלם, נשאר לתעד ולסגור'); try{ _scMark(id,'resolve'); }catch(e){} }
   if(s1<4) _flSay('שלב '+FL_ST[s0].t+' הושלם. עכשיו: '+FL_ST[s1].t); else _flSay('כל השלבים הושלמו. אפשר לסגור את האירוע.');
@@ -2034,7 +2034,7 @@ function _flItemHtml(o,id,F,it,s){ var x=F.v[it.k], ok=_flOk(it,o,F), q=_jsq(id)
   +(ok&&!edit?'<span class="fl-sr">, בוצע</span>':'<span class="fl-req">'+(it.na?'חובה, או לא רלוונטי':'חובה')+'</span>')+'</div>';
  if(ok&&!edit){ h+='<div class="fl-done"><span class="fl-v" dir="auto">'+ESC(_flVal(it,x))+'</span><span class="fl-tm" dir="ltr">'+ilHM(x.ts)+'</span>'
    +('<button type="button" class="fl-ed" onclick="flEdit(\''+q+'\',\''+it.k+'\')" aria-label="שינוי: '+ESC(it.t)+'">שינוי</button>')+'</div>';
-   if(it.ty==='upd'){ h+='<div class="fl-ctl fl-row"><input id="fl-in-upd" dir="auto" maxlength="160" placeholder="עדכון נוסף מהשטח" aria-label="עדכון נוסף מהשטח"><button type="button" class="fl-b" onclick="flUpd(\''+q+'\')">הוספה</button></div>'; }
+   if(it.ty==='upd'){ h+='<div class="fl-ctl fl-row"><input id="fl-in-upd" dir="auto" maxlength="160" placeholder="עדכון נוסף מהשטח" aria-label="עדכון נוסף מהשטח" onkeydown="if(event.key===\'Enter\'){event.preventDefault();flUpd(\''+q+'\');}"><button type="button" class="fl-b" onclick="flUpd(\''+q+'\')">הוספה</button></div>'; }
    return h+'</div>'; }
  if(it.h) h+='<div class="fl-h">'+ESC(it.h)+'</div>';
  h+='<div class="fl-ctl">';
@@ -2055,16 +2055,16 @@ function _flItemHtml(o,id,F,it,s){ var x=F.v[it.k], ok=_flOk(it,o,F), q=_jsq(id)
  if(it.ty==='disp'){ var g=_respGroups(o.e||{});
   h+='<div class="fl-chips" role="group" aria-label="'+ESC(it.t)+'">'+g.map(function(z){ return '<button type="button" data-v="'+z.k+'" aria-pressed="false" onclick="flMultiTog(this)">'+z.i+' '+ESC(z.t)+'</button>'; }).join('')+'</div>'
    +'<div class="fl-row"><input id="fl-in-disp" dir="auto" maxlength="60" placeholder="שם הסייר או הצוות (לא חובה)" aria-label="שם הסייר או הצוות"><button type="button" class="fl-b" onclick="flDispSave(\''+q+'\')">רישום מי יצא</button></div>'; }
- if(it.ty==='upd') h+='<div class="fl-row"><input id="fl-in-upd" dir="auto" maxlength="160" placeholder="'+ESC(it.ph)+'" aria-label="'+ESC(it.t)+'"><button type="button" class="fl-b" onclick="flUpd(\''+q+'\')">הוספה</button></div><div class="fl-stale" id="fl-stale" role="status"></div>';
+ if(it.ty==='upd') h+='<div class="fl-row"><input id="fl-in-upd" dir="auto" maxlength="160" placeholder="'+ESC(it.ph)+'" aria-label="'+ESC(it.t)+'" onkeydown="if(event.key===\'Enter\'){event.preventDefault();flUpd(\''+q+'\');}"><button type="button" class="fl-b" onclick="flUpd(\''+q+'\')">הוספה</button></div><div class="fl-stale" id="fl-stale" role="status"></div>';
  h+='</div>';
  if(it.na){ h+='<button type="button" class="fl-nab" onclick="flNaOpen(\''+it.k+'\')" aria-expanded="false">לא רלוונטי כאן?</button><div class="fl-na" id="fl-na-'+it.k+'" hidden><div class="fl-h" style="margin:0 0 6px">בחרו סיבה. היא נרשמת ביומן.</div><div class="fl-chips">'
    +it.na.map(function(r,i){ return '<button type="button" onclick="flNa(\''+q+'\',\''+it.k+'\','+i+')">'+ESC(r)+'</button>'; }).join('')+'</div>'
    +'<div class="fl-row"><input id="fl-nar-'+it.k+'" dir="auto" maxlength="120" placeholder="סיבה אחרת" aria-label="סיבה אחרת"><button type="button" class="fl-b2" onclick="flNa(\''+q+'\',\''+it.k+'\')">שמירת הסיבה</button></div></div>'; }
- h+='<div class="fl-er" id="fl-er-'+it.k+'" role="alert">'+(miss?'חסר. צריך לבצע את זה, או לסמן ״לא רלוונטי״ עם סיבה.':'')+'</div>';
+ h+='<div class="fl-er" id="fl-er-'+it.k+'" role="alert">'+(miss?(it.ty==='text'&&it.k==='nat'?'חסר. בודקים את הטקסט ולוחצים ״שמירה״ כדי לאשר.':(it.na?'חסר. צריך לבצע את זה, או לסמן ״לא רלוונטי״ עם סיבה.':'חסר. זה צעד חובה, אי אפשר לדלג עליו.')):'')+'</div>';
  return h+'</div>'; }
 function _flRender(id){ var w=document.getElementById('fl-wrap'), o=_liveEvents[id]; if(!w||!o) return;
  if(!o._log){ try{ o._log=(((_boardLoad().reviews||{})[id]||{}).resp||[]).slice(); }catch(e){ o._log=[]; } }
- var F=_flGet(id), c=_flCur(o,F), v=(_flView==null||_flView>c)?Math.min(c,3):_flView; _flView=v; var q=_jsq(id);
+ var F=_flGet(id), c=_flCur(o,F), v=(_flView==null||_flView>c)?Math.min(c,3):Math.min(_flView,3); _flView=v; var q=_jsq(id);
  var h='<div class="fl-top" role="list" aria-label="שלבי הטיפול באירוע">'+FL_ST.map(function(S,i){ var st=i<c?'ok':(i===c?'now':'lock');
    return '<button type="button" role="listitem" class="fl-sg '+st+(i===v?' view':'')+'"'+(i===v?' aria-current="step"':'')+(st==='lock'?' aria-disabled="true"':'')+' onclick="flGo(\''+q+'\','+i+')"><span class="fl-sgi" aria-hidden="true">'+(st==='ok'?'✓':(st==='lock'?'🔒':'●'))+'</span><b>'+S.t+'</b><span class="fl-sgs">'+(st==='ok'?'הושלם':(st==='now'?'עכשיו':'נעול'))+'</span></button>'; }).join('')+'</div>';
  var items=_flItems(o,F,v), nOk=items.filter(function(it){ return _flOk(it,o,F); }).length;
@@ -2073,7 +2073,7 @@ function _flRender(id){ var w=document.getElementById('fl-wrap'), o=_liveEvents[
  if(v===2) h+='<details class="rfold"><summary>העברת ראיות לגורם מוסמך</summary><div id="resp-evid">'+_evidenceHtml(o,id)+'</div></details>';
  if(v===1) h+='<details class="rfold"><summary>מענה מוכח לסוג אירוע זה</summary>'+_respMenim(o.e||{},o.m||{})+'</details>';
  h+='</div>';
- if(v<3){ var ok=nOk===items.length; h+='<button type="button" id="fl-next" class="fl-next'+(ok?' go':'')+'" onclick="flNext(\''+q+'\')">'+(ok?'המשך לשלב '+(v+2)+': '+FL_ST[v+1].t+' ←':'כדי להמשיך לשלב '+FL_ST[v+1].t+' חסרים '+(items.length-nOk)+' צעדים')+'</button>'; }
+ if(v<3){ var ok=nOk===items.length; h+='<button type="button" id="fl-next" class="fl-next'+(ok?' go':'')+'" onclick="flNext(\''+q+'\')">'+(ok?'המשך לשלב '+(v+2)+': '+FL_ST[v+1].t+' ←':'כדי להמשיך לשלב '+FL_ST[v+1].t+((items.length-nOk)===1?' חסר צעד אחד':' חסרים '+(items.length-nOk)+' צעדים'))+'</button>'; }
  else { var all=(c>=4);
   h+='<div class="rfin"><button type="button" id="fl-next" class="rfin-btn'+(all?'':' fl-off')+'" aria-disabled="'+(!all)+'" onclick="flClose(\''+q+'\')">✓ סגירת האירוע</button>'
    +'<div class="rfin-h">'+(all?'האירוע יירד מהמפה, והכול נשמר ביומן ובדוח המיוצא.':'אפשר לסגור רק כשכל הצעדים בארבעת השלבים בוצעו או סומנו ״לא רלוונטי״ עם סיבה.')+'</div>'
