@@ -1729,7 +1729,7 @@ try{ setTimeout(_respNagArm,4000); }catch(e){}
 function closeResponse(abandonOk){
   /* leaving with work started and nothing finished is the case worth stopping on */
   try{
-    var id=_respOpenId, done=_respDone(_respSel);
+    var id=_respOpenId, done=(typeof _flCount==='function'?_flCount(id):_respDone(_respSel));
     if(id && !abandonOk){
       var B=_boardLoad(), st=((B.reviews||{})[id]||{}).status;
       if(st!=='handled' && st!=='closed'){
@@ -1878,6 +1878,270 @@ function emgEnter(){ try{ if(document.body.classList.contains('emg')) return;
 function emgLeave(){ try{ clearTimeout(window._emgT); document.body.classList.remove('emg','emg-out');
   if(window.MAP&&MAP.invalidateSize) setTimeout(function(){ try{MAP.invalidateSize(true);}catch(_){} },60);
  }catch(e){} }
+/* ══ v460, GUIDED EVENT FLOW (Dave, 14 Dec 2026: "users cannot skip steps in event handling") ══
+   Four stages: קליטה, הערכה, טיפול, סגירה ותיעוד. Every step in a stage is either done or marked
+   "not relevant" with a reason. The next stage opens only when the one before it is complete, and
+   the event closes only when all four are. Nothing is skipped silently: every step is written to the
+   event log with its time, and the board status follows the flow (stage 1 done = בטיפול, stage 3
+   done = הסתיים, חסר דוח, close = נסגר).
+   Based on: Interior Ministry security-officer guide (events log, shift handover), Data Security
+   Regulations 2017, Penal Law 368ד, and NENA / APCO call-handling standards (best practice). */
+var FL_ST=[{k:'rcv',t:'קליטה',d:'מה קרה ואיפה. מוודאים את הפרטים לפני שפועלים.'},
+ {k:'ass',t:'הערכה',d:'כמה זה דחוף ולמי חובה להודיע.'},
+ {k:'act',t:'טיפול',d:'מי יצא לשטח, מי עודכן ומה קורה במקום.'},
+ {k:'cls',t:'סגירה ותיעוד',d:'איך זה הסתיים ומה נשאר לחוק ולמשמרת הבאה.'}];
+var FL_DANGER=[['none','אין סכנה מיידית'],['life','סכנת חיים'],['injured','יש פצועים'],['weapon','נשק'],['child','מעורב ילד'],['fire','אש או עשן']];
+var FL_BODY={p100:'משטרה 100',m101:'מד״א 101',f102:'כבאות 102',sec:'ביטחון העירייה',wel:'רווחה עירונית',hfc:'פיקוד העורף 104'};
+var FL_TEL={p100:'100',m101:'101',f102:'102',hfc:'104'};
+var FL_EVTO={p100:'משטרה 100',m101:'מד״א 101',f102:'כבאות 102',sec:'ביטחון העירייה'};
+var _flView=null, _flMiss=null, _flTick=null, _flTmp={};
+function _flKind(o){ var e=(o&&o.e)||{}, t=e.type||e.k||''; if(t==='sos'||t==='abduct'||t==='missing') return t;
+ var c=String(e.t||''); if(/גוף/.test(c)) return 'violence'; if(/רכוש/.test(c)) return 'property'; if(/סדר/.test(c)) return 'disorder'; return 'other'; }
+function _flGet(id){ var B=_boardLoad(); B.flow=B.flow||{}; return B.flow[id]||{v:{}}; }
+function _flPut(id,k,val){ var B=_boardLoad(); B.flow=B.flow||{}; var F=B.flow[id]||(B.flow[id]={v:{},at:Date.now()});
+ if(val==null) delete F.v[k]; else { val.ts=Date.now(); F.v[k]=val; } _boardSave(B); return F; }
+function _flDg(F){ return ((F.v.danger||{}).v)||[]; }
+/* bodies the desk MUST notify, from the event type and the danger answers. They cannot be unticked. */
+function _flLocks(o,F){ var k=_flKind(o), dg=_flDg(F), L={};
+ function add(b,why){ if(!L[b]) L[b]=why; }
+ if(k==='missing'||k==='abduct') add('p100','נעדר או חשד לחטיפה: מדווחים למשטרה מיד');
+ if(k==='violence') add('p100','אלימות: מדווחים למשטרה');
+ if(dg.indexOf('weapon')>=0) add('p100','יש נשק במקום');
+ if(dg.indexOf('life')>=0||dg.indexOf('injured')>=0) add('m101','סכנת חיים או פצועים');
+ if(dg.indexOf('fire')>=0) add('f102','אש או עשן');
+ return L; }
+function _flNotified(F){ var n=(F.v.notify||{}).v; return Array.isArray(n)?n:[]; }
+/* the steps of one stage, for this event */
+function _flItems(o,F,s){ var k=_flKind(o), I=[];
+ if(s===0){
+  I.push({k:'loc',t:'המיקום אומת',ty:'choice',opts:['אומת מול המדווח','אומת מהמפה ומהמערכת'],h:'בודקים שהנקודה במפה היא המקום הנכון, לפני ששולחים מישהו.',loc:true});
+  I.push({k:'cb',t:'מספר טלפון לחזרה',ty:'text',ph:'למשל 050-1234567',dir:'ltr',h:'אם השיחה תתנתק, צריך לדעת לאן לחזור.',na:['מספר מאומת באפליקציה','המדווח לא השאיר מספר']});
+  I.push({k:'who',t:'מי מדווח',ty:'text',ph:'שם המדווח',na:['מדווח אנונימי','דיווח אוטומטי מהמערכת']});
+  I.push({k:'nat',t:'מה קורה, במשפט אחד',ty:'text',ph:'למשל: אישה קוראת לעזרה ליד הגן',min:4});
+  I.push({k:'danger',t:'יש סכנה מיידית?',ty:'multi',opts:FL_DANGER,h:'התשובה קובעת למי חובה להודיע בשלב הבא.'});
+  I.push({k:'dup',t:'אירוע חדש או המשך לאירוע קיים?',ty:'choice',opts:['אירוע חדש','המשך לאירוע שכבר פתוח'],h:'כך לא שולחים כוח פעמיים לאותו מקום.'});
+ }
+ if(s===1){
+  var top=(k==='sos'||k==='abduct'||_flDg(F).some(function(x){ return x==='life'||x==='weapon'; }));
+  I.push({k:'prio',t:'דחיפות',ty:'choice',opts:['דחוף מאוד','דחוף','רגיל'],h:top?'מומלץ: דחוף מאוד, לפי סוג האירוע והסכנה.':'בוחרים לפי הסכנה שסימנתם בשלב הקליטה.'});
+  I.push({k:'notify',t:'למי חובה להודיע',ty:'bodies',h:'הגורמים המסומנים בנעילה הם חובה לפי סוג האירוע. אפשר להוסיף עוד.'});
+  if(k==='missing'||k==='abduct') I.push({k:'q_last',t:'מתי ואיפה נראה לאחרונה, ומה לבש',ty:'text',ph:'למשל: 16:40 ליד בית הספר, חולצה אדומה',min:4});
+  if(k==='abduct'){ I.push({k:'q_susp',t:'חשוד, רכב וכיוון',ty:'text',ph:'למשל: רכב לבן, נסע צפונה',na:['אין פרטים על חשוד']});
+   I.push({k:'q_phone',t:'לא מתקשרים לטלפון של הילד',ty:'ack',b:'הבנתי, לא נתקשר',h:'שיחה יכולה לחשוף את הילד. רק המשטרה מחליטה על זה.'}); }
+  if(k==='violence') I.push({k:'q_safe',t:'התוקף עדיין במקום?',ty:'choice',opts:['עדיין במקום','עזב את המקום','לא ידוע']});
+  if(k==='property') I.push({k:'q_pres',t:'המדווח התבקש לא לגעת בזירה',ty:'ack',b:'נאמר למדווח',h:'שומרים על הזירה עד שהמשטרה מגיעה.',na:['אין זירה לשמור']});
+  if(k==='disorder') I.push({k:'q_pow',t:'פקחים אוכפים רק בנוכחות שוטר',ty:'ack',b:'הבנתי',h:'סמכות האכיפה של פקחים עירוניים חלה רק כשיש שוטר במקום.',na:['לא נשלחים פקחים']});
+  if(k==='sos') I.push({k:'q_ans',t:'המדווח עונה?',ty:'choice',opts:['ענה ודיבר איתנו','אין מענה']});
+ }
+ if(s===2){
+  I.push({k:'disp',t:'מי יוצא לשטח',ty:'disp',h:'השיגור עצמו נעשה בקשר או בטלפון. כאן רושמים מי יצא.',na:['לא נדרש כוח בשטח','הטיפול הועבר לגורם חיצוני']});
+  _flNotified(F).forEach(function(b){ I.push({k:'n_'+b,t:'עודכן: '+FL_BODY[b],ty:'text',ph:'מספר פנייה, או שם מי שקיבל את הדיווח',body:b,min:2,b:'נרשם'}); });
+  I.push({k:'upd',t:'עדכון מהשטח',ty:'upd',ph:'למשל: הסיור הגיע, המצב רגוע',h:'רושמים מה קורה במקום. אם אין עדכון 10 דקות אחרי השיגור, זה מסומן.',na:['לא נשלח כוח לשטח']});
+  I.push({k:'evid',t:'ראיות ותיעוד',ty:'choice',opts:['צולמו תמונות או וידאו','התבקשו צילומי מצלמות'],na:['אין מה לתעד']});
+ }
+ if(s===3){
+  I.push({k:'out',t:'איך זה הסתיים',ty:'choice',opts:EV_OUT});
+  I.push({k:'sum',t:'סיכום קצר לדוח',ty:'text',ph:'למשל: הסיור הגיע תוך 6 דקות, לא נדרש פינוי',min:5});
+  I.push({k:'loop',t:'המדווח עודכן איך זה הסתיים',ty:'ack',b:'עודכן',na:['מדווח אנונימי','אין דרך ליצור איתו קשר']});
+  if(_flDg(F).indexOf('child')>=0) I.push({k:'law368',t:'חובת דיווח על קטין (סעיף 368ד)',ty:'choice',opts:['דווח לפקיד סעד או למשטרה'],h:'אם עולה חשד לפגיעה בקטין, חלה חובת דיווח. היועץ המשפטי של הרשות יאשר את הנוהל.',na:['לא עולה חשד לפגיעה בקטין']});
+  I.push({k:'hand',t:'מה עובר למשמרת הבאה',ty:'text',ph:'למשל: לחזור לתושבת מחר בבוקר',na:['אין מה להעביר']});
+  var hi=((F.v.prio||{}).v==='דחוף מאוד');
+  I.push({k:'deb',t:'תחקיר',ty:'choice',opts:['תחקיר נקבע','תחקיר בוצע'],h:hi?'באירוע דחוף מאוד תחקיר הוא חובה.':'',na:hi?null:['אירוע שגרתי, אין צורך']});
+ }
+ return I; }
+function _flOk(it,o,F){ var x=F.v[it.k]; if(!x) return false; if(x.na) return !!(it.na&&String(x.na).trim().length>1);
+ var v=x.v;
+ if(it.ty==='text') return String(v||'').trim().length>=(it.min||2);
+ if(it.ty==='multi') return Array.isArray(v)&&v.length>0;
+ if(it.ty==='bodies'){ var L=_flLocks(o,F), n=Array.isArray(v)?v:[]; return Object.keys(L).every(function(b){ return n.indexOf(b)>=0; }); }
+ if(it.ty==='upd'||it.ty==='disp') return Array.isArray(v)&&v.length>0;
+ return v!=null&&v!==''; }
+function _flStageOk(o,F,s){ return _flItems(o,F,s).every(function(it){ return _flOk(it,o,F); }); }
+function _flCur(o,F){ for(var s=0;s<4;s++){ if(!_flStageOk(o,F,s)) return s; } return 4; }
+function _flCount(id){ try{ var o=_liveEvents[id], F=_flGet(id), n=0; for(var s=0;s<4;s++) _flItems(o,F,s).forEach(function(it){ if(_flOk(it,o,F)) n++; }); return n; }catch(e){ return 0; } }
+function _flDoneTo(id,n){ try{ var o=_liveEvents[id]; if(!o) return true; var F=_flGet(id); for(var s=0;s<n;s++){ if(!_flStageOk(o,F,s)) return false; } return true; }catch(e){ return true; } }
+function _flVal(it,x){ if(!x) return ''; if(x.na) return 'לא רלוונטי: '+x.na; var v=x.v;
+ if(it.ty==='multi') return v.map(function(k){ var d=FL_DANGER.filter(function(z){ return z[0]===k; })[0]; return d?d[1]:k; }).join(', ');
+ if(it.ty==='bodies') return v.length?v.map(function(b){ return FL_BODY[b]||b; }).join(', '):'אין גורם חיצוני';
+ if(it.ty==='disp') return v.join(', ');
+ if(it.ty==='upd') return v.length+(v.length===1?' עדכון':' עדכונים')+', אחרון: '+v[v.length-1].t;
+ if(it.ty==='ack') return it.b||'בוצע';
+ return String(v); }
+/* the board record follows the flow, with who handled and who was told, for the export */
+function _flD(id,pd){ var F=_flGet(id), d={}; pd=pd||{}; var dsp=((F.v.disp||{}).v)||[];
+ if(dsp.length) d.who=dsp.join(', ').slice(0,60); else if(pd.who) d.who=pd.who;
+ var to=_flNotified(F).map(function(b){ return FL_EVTO[b]; }).filter(Boolean); d.to=to.length?to:['לא הועבר'];
+ var refs=_flNotified(F).map(function(b){ var x=F.v['n_'+b]; return x&&x.v?(FL_BODY[b]+' '+x.v):''; }).filter(Boolean).join(', ');
+ if(refs) d.ref=refs.slice(0,120); if(pd.files) d.files=pd.files; return d; }
+function _flStatus(id,st,note){ try{ var B=_boardLoad(); B.reviews=B.reviews||{}; var pv=B.reviews[id]||{}, R={open:0,inprog:1,handled:2,closed:3};
+ if((R[pv.status]||0)>=R[st]) return; var lg=(pv.log||[]).slice(-49); lg.push({ts:Date.now(),st:st,note:note||''});
+ B.reviews[id]={status:st,note:note||pv.note||'',out:pv.out,at:Date.now(),log:lg,resp:pv.resp,d:_flD(id,pv.d)}; _boardSave(B); }catch(e){}
+ try{ boardRefresh(); }catch(e){} }
+function _flSay(t){ var a=document.getElementById('fl-live'); if(a){ a.textContent=''; setTimeout(function(){ a.textContent=t; },40); } }
+function _flToast(html,ms){ try{ var t=document.createElement('div'); t.className='rfin-toast fl-toast'; t.setAttribute('role','status'); t.innerHTML=html; document.body.appendChild(t); setTimeout(function(){ try{ t.remove(); }catch(e){} },ms||7000); }catch(e){} }
+/* save one step, log it, move the board status, and re-draw */
+function _flSet(id,k,val,label){ var o=_liveEvents[id]; if(!o) return; var F0=_flGet(id), s0=_flCur(o,F0);
+ var F=_flPut(id,k,val), it=null; for(var s=0;s<4&&!it;s++) it=_flItems(o,F,s).filter(function(z){ return z.k===k; })[0];
+ try{ respLog(id,(it?it.t:k)+': '+(label||_flVal(it||{},F.v[k]))); }catch(e){}
+ if(k==='loc') try{ _scMark(id,'locate'); }catch(e){}
+ if(k==='disp'||k.indexOf('n_')===0) try{ _scMark(id,'contact'); }catch(e){}
+ var s1=_flCur(o,F);
+ if(s1>s0){ _flView=s1; _flMiss=null;
+  if(s0===0&&s1>=1) _flStatus(id,'inprog','שלב הקליטה הושלם');
+  if(s1>=3&&s0<3){ _flStatus(id,'handled','שלב הטיפול הושלם, נשאר לתעד ולסגור'); try{ _scMark(id,'resolve'); }catch(e){} }
+  if(s1<4) _flSay('שלב '+FL_ST[s0].t+' הושלם. עכשיו: '+FL_ST[s1].t); else _flSay('כל השלבים הושלמו. אפשר לסגור את האירוע.');
+ } else _flSay('נשמר: '+(it?it.t:''));
+ if(_flMiss) _flMiss=_flMiss.filter(function(x){ return x!==k; });
+ _flRender(id); _flFocusNext(); }
+function flChoose(id,k,i){ var o=_liveEvents[id]; if(!o) return; var F=_flGet(id), it=null; for(var s=0;s<4&&!it;s++) it=_flItems(o,F,s).filter(function(z){ return z.k===k; })[0];
+ if(!it) return; var v=it.opts[i]; if(k==='loc'&&v==='אומת מהמפה ומהמערכת') try{ flyToLive(+o.e.lat,+o.e.lng,id); }catch(e){}
+ _flSet(id,k,{v:v}); }
+function flText(id,k){ var el=document.getElementById('fl-in-'+k), v=String((el||{}).value||'').trim().slice(0,200), o=_liveEvents[id]; if(!o) return;
+ var F=_flGet(id), it=null; for(var s=0;s<4&&!it;s++) it=_flItems(o,F,s).filter(function(z){ return z.k===k; })[0];
+ if(v.length<((it&&it.min)||2)){ _flErr(k,'כתבו כאן כמה מילים, או סמנו ״לא רלוונטי״ אם זה לא מתאים.'); try{ el.focus(); }catch(e){} return; }
+ _flSet(id,k,{v:v}); }
+function flAck(id,k){ _flSet(id,k,{v:1}); }
+function flMultiTog(b,k){ var on=!b.classList.contains('on'), v=b.getAttribute('data-v'), g=b.parentNode;
+ [].forEach.call(g.children,function(x){ var xv=x.getAttribute('data-v'); if(on&&x!==b&&(v==='none'||xv==='none')){ x.classList.remove('on'); x.setAttribute('aria-pressed','false'); } });
+ b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); }
+function flMultiSave(id,k){ var v=[].map.call(document.querySelectorAll('#fl-it-'+k+' .fl-chips button.on'),function(b){ return b.getAttribute('data-v'); });
+ if(!v.length){ _flErr(k,'בחרו לפחות תשובה אחת. אם אין סכנה, בחרו ״אין סכנה מיידית״.'); return; } _flSet(id,k,{v:v}); }
+function flBodiesSave(id){ var v=[].map.call(document.querySelectorAll('#fl-it-notify .fl-chips button.on'),function(b){ return b.getAttribute('data-v'); }); _flSet(id,'notify',{v:v}); }
+function flDispSave(id){ var o=_liveEvents[id]; if(!o) return; var g=_respGroups(o.e||{}), v=[].map.call(document.querySelectorAll('#fl-it-disp .fl-chips button.on'),function(b){ var k=b.getAttribute('data-v'), x=g.filter(function(z){ return z.k===k; })[0]; return x?x.t:k; });
+ var ex=String((document.getElementById('fl-in-disp')||{}).value||'').trim().slice(0,60); if(ex) v.push(ex);
+ if(!v.length){ _flErr('disp','סמנו מי יצא, או בחרו ״לא רלוונטי״ עם הסיבה.'); return; } _flSet(id,'disp',{v:v}); }
+function flUpd(id){ var el=document.getElementById('fl-in-upd'), t=String((el||{}).value||'').trim().slice(0,160); if(t.length<3){ _flErr('upd','כתבו מה קורה בשטח, במשפט אחד.'); return; }
+ var F=_flGet(id), a=(((F.v.upd||{}).v)||[]).slice(-19); a.push({ts:Date.now(),t:t}); _flSet(id,'upd',{v:a},t); }
+function flNaOpen(k){ var w=document.getElementById('fl-na-'+k); if(w){ w.hidden=!w.hidden; if(!w.hidden) try{ w.querySelector('button,input').focus(); }catch(e){} } }
+function flNa(id,k,i){ var o=_liveEvents[id]; if(!o) return; var F=_flGet(id), it=null; for(var s=0;s<4&&!it;s++) it=_flItems(o,F,s).filter(function(z){ return z.k===k; })[0];
+ var r=(i==null)?String((document.getElementById('fl-nar-'+k)||{}).value||'').trim().slice(0,120):(it&&it.na?it.na[i]:'');
+ if(r.length<3){ _flErr(k,'כתבו בכמה מילים למה זה לא רלוונטי.'); return; } _flSet(id,k,{na:r}); }
+function flEdit(id,k){ _flTmp[k]=1; _flRender(id); try{ var x=document.querySelector('#fl-it-'+k+' button,#fl-it-'+k+' input'); if(x) x.focus(); }catch(e){} }
+function _flErr(k,t){ var e=document.getElementById('fl-er-'+k); if(e){ e.textContent=t; } _flSay(t); }
+function flGo(id,s){ var o=_liveEvents[id]; if(!o) return; var F=_flGet(id), c=_flCur(o,F);
+ if(s<=c){ _flView=s; _flMiss=null; _flRender(id); try{ document.getElementById('fl-body').scrollIntoView({block:'nearest',behavior:'smooth'}); }catch(e){} return; }
+ /* locked: say exactly what is missing and take them to it */
+ _flView=c; _flMiss=_flItems(o,F,c).filter(function(it){ return !_flOk(it,o,F); }).map(function(it){ return it.k; });
+ _flRender(id); var n=_flMiss.length;
+ _flSay('אי אפשר לעבור לשלב '+FL_ST[s].t+' עדיין. בשלב '+FL_ST[c].t+' '+(n===1?'חסר צעד אחד':'חסרים '+n+' צעדים')+', הם מסומנים באדום.');
+ _flFocusNext(); }
+function flNext(id){ var o=_liveEvents[id]; if(!o) return; var s=(_flView==null?_flCur(o,_flGet(id)):_flView); flGo(id,s+1); }
+function _flFocusNext(){ setTimeout(function(){ try{ var x=document.querySelector('#fl-body .fl-it.miss .fl-ctl button, #fl-body .fl-it.miss .fl-ctl input, #fl-body .fl-it.todo .fl-ctl button, #fl-body .fl-it.todo .fl-ctl input, #fl-next');
+ if(x){ x.focus({preventScroll:true}); var r=x.closest('.fl-it')||x; if(r.scrollIntoView) r.scrollIntoView({block:'nearest',behavior:'smooth'}); } }catch(e){} },60); }
+function _flItemHtml(o,id,F,it,s){ var x=F.v[it.k], ok=_flOk(it,o,F), q=_jsq(id), edit=!!_flTmp[it.k], miss=(_flMiss||[]).indexOf(it.k)>=0;
+ var h='<div class="fl-it '+(ok&&!edit?'ok':(miss?'miss todo':'todo'))+'" id="fl-it-'+it.k+'">'
+  +'<div class="fl-ih"><span class="fl-mk" aria-hidden="true">'+(ok&&!edit?'✓':'')+'</span><span class="fl-t">'+ESC(it.t)+'</span>'
+  +(ok&&!edit?'<span class="fl-sr">, בוצע</span>':'<span class="fl-req">'+(it.na?'חובה, או לא רלוונטי':'חובה')+'</span>')+'</div>';
+ if(ok&&!edit){ h+='<div class="fl-done"><span class="fl-v" dir="auto">'+ESC(_flVal(it,x))+'</span><span class="fl-tm" dir="ltr">'+ilHM(x.ts)+'</span>'
+   +('<button type="button" class="fl-ed" onclick="flEdit(\''+q+'\',\''+it.k+'\')" aria-label="שינוי: '+ESC(it.t)+'">שינוי</button>')+'</div>';
+   if(it.ty==='upd'){ h+='<div class="fl-ctl fl-row"><input id="fl-in-upd" dir="auto" maxlength="160" placeholder="עדכון נוסף מהשטח" aria-label="עדכון נוסף מהשטח"><button type="button" class="fl-b" onclick="flUpd(\''+q+'\')">הוספה</button></div>'; }
+   return h+'</div>'; }
+ if(it.h) h+='<div class="fl-h">'+ESC(it.h)+'</div>';
+ h+='<div class="fl-ctl">';
+ var cur=x&&x.v;
+ if(it.ty==='choice') h+='<div class="fl-chips" role="group" aria-label="'+ESC(it.t)+'">'+it.opts.map(function(op,i){ var on=(cur===op); return '<button type="button" aria-pressed="'+on+'" class="'+(on?'on':'')+'" onclick="flChoose(\''+q+'\',\''+it.k+'\','+i+')">'+ESC(op)+'</button>'; }).join('')+'</div>';
+ if(it.loc) h+='<div class="fl-row fl-sub"><button type="button" class="fl-b2" onclick="flyToLive('+(+o.e.lat)+','+(+o.e.lng)+',\''+q+'\')">זום לרחוב</button><button type="button" class="fl-b2" onclick="'+(typeof respWaLoc==='function'?'respWaLoc':'respShareLoc')+'('+(+o.e.lat)+','+(+o.e.lng)+',\''+q+'\')">שליחת המיקום בוואטסאפ</button></div>';
+ if(it.ty==='text'){ var tv=(x&&x.v)?String(x.v):''; if(!tv&&it.k==='nat') tv=(o.m&&o.m.t)||'';
+  h+='<div class="fl-row"><input id="fl-in-'+it.k+'" '+(it.dir?'dir="'+it.dir+'"':'dir="auto"')+' maxlength="200" value="'+ESC(tv)+'" placeholder="'+ESC(it.ph||'')+'" aria-label="'+ESC(it.t)+'" onkeydown="if(event.key===\'Enter\'){event.preventDefault();flText(\''+q+'\',\''+it.k+'\');}">'
+   +'<button type="button" class="fl-b" onclick="flText(\''+q+'\',\''+it.k+'\')">'+(it.b||'שמירה')+'</button></div>';
+  if(it.body&&FL_TEL[it.body]) h+='<div class="fl-row fl-sub"><a class="fl-b2" href="tel:'+FL_TEL[it.body]+'">התקשרות ל-'+FL_TEL[it.body]+'</a><span class="fl-h" style="margin:0">רושמים את מספר הפנייה שנותנים לכם בשיחה.</span></div>'; }
+ if(it.ty==='ack') h+='<button type="button" class="fl-b" onclick="flAck(\''+q+'\',\''+it.k+'\')">'+ESC(it.b||'בוצע')+'</button>';
+ if(it.ty==='multi'){ var mv=(x&&x.v)||[]; h+='<div class="fl-chips" role="group" aria-label="'+ESC(it.t)+'">'+it.opts.map(function(op){ var on=mv.indexOf(op[0])>=0; return '<button type="button" aria-pressed="'+on+'" class="'+(on?'on':'')+(op[0]==='none'?'':' warn')+'" data-v="'+op[0]+'" onclick="flMultiTog(this)">'+ESC(op[1])+'</button>'; }).join('')+'</div><button type="button" class="fl-b" onclick="flMultiSave(\''+q+'\',\''+it.k+'\')">אישור התשובה</button>'; }
+ if(it.ty==='bodies'){ var L=_flLocks(o,F), bv=(x&&x.v)||Object.keys(L);
+  h+='<div class="fl-chips" role="group" aria-label="'+ESC(it.t)+'">'+Object.keys(FL_BODY).map(function(b){ var lk=!!L[b], on=lk||bv.indexOf(b)>=0;
+   return '<button type="button" data-v="'+b+'" aria-pressed="'+on+'" class="'+(on?'on':'')+(lk?' lock':'')+'"'+(lk?' aria-disabled="true" title="'+ESC(L[b])+'"':' onclick="flMultiTog(this)"')+'>'+(lk?'🔒 ':'')+ESC(FL_BODY[b])+'</button>'; }).join('')+'</div>';
+  var lw=Object.keys(L).map(function(b){ return '<div class="fl-lock">🔒 '+ESC(FL_BODY[b])+': '+ESC(L[b])+'</div>'; }).join('');
+  h+=lw+'<button type="button" class="fl-b" onclick="flBodiesSave(\''+q+'\')">אישור רשימת הגורמים</button>'; }
+ if(it.ty==='disp'){ var g=_respGroups(o.e||{});
+  h+='<div class="fl-chips" role="group" aria-label="'+ESC(it.t)+'">'+g.map(function(z){ return '<button type="button" data-v="'+z.k+'" aria-pressed="false" onclick="flMultiTog(this)">'+z.i+' '+ESC(z.t)+'</button>'; }).join('')+'</div>'
+   +'<div class="fl-row"><input id="fl-in-disp" dir="auto" maxlength="60" placeholder="שם הסייר או הצוות (לא חובה)" aria-label="שם הסייר או הצוות"><button type="button" class="fl-b" onclick="flDispSave(\''+q+'\')">רישום מי יצא</button></div>'; }
+ if(it.ty==='upd') h+='<div class="fl-row"><input id="fl-in-upd" dir="auto" maxlength="160" placeholder="'+ESC(it.ph)+'" aria-label="'+ESC(it.t)+'"><button type="button" class="fl-b" onclick="flUpd(\''+q+'\')">הוספה</button></div><div class="fl-stale" id="fl-stale" role="status"></div>';
+ h+='</div>';
+ if(it.na){ h+='<button type="button" class="fl-nab" onclick="flNaOpen(\''+it.k+'\')" aria-expanded="false">לא רלוונטי כאן?</button><div class="fl-na" id="fl-na-'+it.k+'" hidden><div class="fl-h" style="margin:0 0 6px">בחרו סיבה. היא נרשמת ביומן.</div><div class="fl-chips">'
+   +it.na.map(function(r,i){ return '<button type="button" onclick="flNa(\''+q+'\',\''+it.k+'\','+i+')">'+ESC(r)+'</button>'; }).join('')+'</div>'
+   +'<div class="fl-row"><input id="fl-nar-'+it.k+'" dir="auto" maxlength="120" placeholder="סיבה אחרת" aria-label="סיבה אחרת"><button type="button" class="fl-b2" onclick="flNa(\''+q+'\',\''+it.k+'\')">שמירת הסיבה</button></div></div>'; }
+ h+='<div class="fl-er" id="fl-er-'+it.k+'" role="alert">'+(miss?'חסר. צריך לבצע את זה, או לסמן ״לא רלוונטי״ עם סיבה.':'')+'</div>';
+ return h+'</div>'; }
+function _flRender(id){ var w=document.getElementById('fl-wrap'), o=_liveEvents[id]; if(!w||!o) return;
+ if(!o._log){ try{ o._log=(((_boardLoad().reviews||{})[id]||{}).resp||[]).slice(); }catch(e){ o._log=[]; } }
+ var F=_flGet(id), c=_flCur(o,F), v=(_flView==null||_flView>c)?Math.min(c,3):_flView; _flView=v; var q=_jsq(id);
+ var h='<div class="fl-top" role="list" aria-label="שלבי הטיפול באירוע">'+FL_ST.map(function(S,i){ var st=i<c?'ok':(i===c?'now':'lock');
+   return '<button type="button" role="listitem" class="fl-sg '+st+(i===v?' view':'')+'"'+(i===v?' aria-current="step"':'')+(st==='lock'?' aria-disabled="true"':'')+' onclick="flGo(\''+q+'\','+i+')"><span class="fl-sgi" aria-hidden="true">'+(st==='ok'?'✓':(st==='lock'?'🔒':'●'))+'</span><b>'+S.t+'</b><span class="fl-sgs">'+(st==='ok'?'הושלם':(st==='now'?'עכשיו':'נעול'))+'</span></button>'; }).join('')+'</div>';
+ var items=_flItems(o,F,v), nOk=items.filter(function(it){ return _flOk(it,o,F); }).length;
+ h+='<div class="fl-body" id="fl-body"><div class="fl-bh"><b>שלב '+(v+1)+' מתוך 4: '+FL_ST[v].t+'</b><span>'+nOk+' מתוך '+items.length+' צעדים</span></div><div class="fl-bd">'+FL_ST[v].d+'</div>';
+ h+=items.map(function(it){ return _flItemHtml(o,id,F,it,v); }).join('');
+ if(v===2) h+='<details class="rfold"><summary>העברת ראיות לגורם מוסמך</summary><div id="resp-evid">'+_evidenceHtml(o,id)+'</div></details>';
+ if(v===1) h+='<details class="rfold"><summary>מענה מוכח לסוג אירוע זה</summary>'+_respMenim(o.e||{},o.m||{})+'</details>';
+ h+='</div>';
+ if(v<3){ var ok=nOk===items.length; h+='<button type="button" id="fl-next" class="fl-next'+(ok?' go':'')+'" onclick="flNext(\''+q+'\')">'+(ok?'המשך לשלב '+(v+2)+': '+FL_ST[v+1].t+' ←':'כדי להמשיך לשלב '+FL_ST[v+1].t+' חסרים '+(items.length-nOk)+' צעדים')+'</button>'; }
+ else { var all=(c>=4);
+  h+='<div class="rfin"><button type="button" id="fl-next" class="rfin-btn'+(all?'':' fl-off')+'" aria-disabled="'+(!all)+'" onclick="flClose(\''+q+'\')">✓ סגירת האירוע</button>'
+   +'<div class="rfin-h">'+(all?'האירוע יירד מהמפה, והכול נשמר ביומן ובדוח המיוצא.':'אפשר לסגור רק כשכל הצעדים בארבעת השלבים בוצעו או סומנו ״לא רלוונטי״ עם סיבה.')+'</div>'
+   +(typeof incidentReport==='function'?'<button type="button" class="fl-b2" style="margin-top:8px" onclick="incidentReport(\''+q+'\')">תצוגת דוח האירוע (PDF)</button>':'')+'</div>'; }
+ h+='<details class="rfold"><summary>יומן האירוע, כל צעד עם השעה</summary><div class="resp-log" id="resp-log">'+_respLogHtml(o._log||[])+'</div></details><div class="fl-sr" id="fl-live" aria-live="polite"></div>';
+ _flTmp={}; w.innerHTML=h; _flStale(id);
+ if(!_flTick) _flTick=setInterval(function(){ try{ if(!document.getElementById('fl-wrap')){ clearInterval(_flTick); _flTick=null; return; } _flStale(_respOpenId); }catch(e){} },30000); }
+/* no word from the field 10 minutes after dispatch: the update step turns amber and says so */
+function _flStale(id){ var el=document.getElementById('fl-stale'); if(!el||!id) return; var F=_flGet(id), d=F.v.disp, u=((F.v.upd||{}).v)||[];
+ if(!d||d.na){ el.textContent=''; return; } var last=u.length?u[u.length-1].ts:d.ts, m=Math.floor((Date.now()-last)/60000);
+ el.textContent=m>=10?('עברו '+m+' דקות בלי עדכון מהשטח. כדאי ליצור קשר עם הכוח בשטח.'):''; el.classList.toggle('on',m>=10); }
+function flClose(id){ var o=_liveEvents[id]; if(!o) return; var F=_flGet(id), c=_flCur(o,F);
+ if(c<4){ var miss=[]; for(var s=0;s<4;s++) _flItems(o,F,s).forEach(function(it){ if(!_flOk(it,o,F)) miss.push(FL_ST[s].t+': '+it.t); });
+  _flView=c; _flMiss=_flItems(o,F,c).filter(function(it){ return !_flOk(it,o,F); }).map(function(it){ return it.k; }); _flRender(id);
+  _flSay('אי אפשר לסגור עדיין. חסר: '+miss.slice(0,4).join('; ')+(miss.length>4?' ועוד '+(miss.length-4):'')); _flFocusNext(); return; }
+ var out=(F.v.out||{}).v||'אחר', sum=String((F.v.sum||{}).v||''), note=(out+(sum?', '+sum:'')).slice(0,300);
+ try{ respLog(id,'האירוע נסגר. כל ארבעת השלבים הושלמו'); }catch(e){}
+ try{ var B=_boardLoad(); B.reviews=B.reviews||{}; var pv=B.reviews[id]||{}, lg=(pv.log||[]).slice(-49); lg.push({ts:Date.now(),st:'closed',note:note});
+  B.reviews[id]={status:'closed',note:note,out:out,at:Date.now(),log:lg,resp:(o._log||pv.resp||[]).slice(-50),d:_flD(id,pv.d)}; B.flow=B.flow||{}; if(B.flow[id]) B.flow[id].closed=Date.now(); _boardSave(B); }catch(e){}
+ try{ _scMark(id,'resolve'); _scMark(id,'file'); }catch(e){}
+ try{ o.closed=true; _alarmId=null; _alarmSilenced=false; }catch(e){}
+ try{ _respClearProgress(id); }catch(e){}
+ try{ var st=document.getElementById('live-strip'); if(st){ st.classList.add('attended'); st.style.display='none'; } }catch(e){}
+ try{ document.body.classList.remove('sc-emerg'); }catch(e){}
+ try{ stopAlarm(); }catch(e){} try{ _playResolveTone(); }catch(e){}
+ _respOpenId=null; try{ closeResponse(true); }catch(e){}
+ try{ boardRefresh(); }catch(e){}
+ _flToast('✓ האירוע נסגר ויורד מהמפה. כל הצעדים נשמרו ביומן.'+(typeof incidentReport==='function'?' <button type="button" class="fl-b2" onclick="incidentReport(\''+_jsq(id)+'\')">דוח PDF</button>':''),9000); }
+/* the event pop-up: a live event moves to "הסתיים" or "נסגר" only through the guided flow */
+function _flEvGate(st){ var f=window._evForm||{}, id=f.id, sb=document.getElementById('ev-save'); if(sb){ sb.removeAttribute('aria-disabled'); sb.classList.remove('fl-off'); }
+ if(!id||f.ex||!_liveEvents[id]) return false;
+ var need=st==='closed'?4:(st==='handled'?3:0); if(!need||_flDoneTo(id,need)) return false;
+ var o=_liveEvents[id], F=_flGet(id), c=_flCur(o,F), nx=document.getElementById('ev-next');
+ if(nx) nx.innerHTML='כדי לסמן ״'+ESC(ST_LBL[st])+'״ צריך להשלים את שלבי הטיפול באירוע. עכשיו: שלב '+(c+1)+', '+FL_ST[Math.min(c,3)].t+'. <button type="button" class="fl-b" style="margin-top:7px" onclick="closeEvEdit();openResponse(\''+_jsq(id)+'\')">המשך בשלב '+FL_ST[Math.min(c,3)].t+' ←</button>';
+ var q2=document.getElementById('ev-q2w'); if(q2) q2.hidden=true;
+ var b=document.getElementById('ev-save'); if(b){ b.setAttribute('aria-disabled','true'); b.classList.add('fl-off'); }
+ return true; }
+/* the SOS checklist next to the map shows the same four stages, and one button to continue */
+function _flScRender(box,card){ var cur=_scG&&_scStore[_scG], o=_scG&&_liveEvents[_scG]; if(!cur||cur.closed||!o) return false;
+ var F=_flGet(_scG), c=_flCur(o,F), sig='fl|'+_scG+'|'+c; if(!box.hidden&&box._sig===sig) return true; box._sig=sig;
+ var h='<div class="scg-h"><span class="scg-t">מה עושים עכשיו</span><span class="scg-ev">'+ESC(o.m.t)+(o.demo?' (דוגמה)':'')+'</span><span class="scg-n">'+Math.min(c,4)+' / 4</span></div><ol class="scg-list">';
+ FL_ST.forEach(function(S,i){ var done=i<c, on=i===c;
+  h+='<li class="scg-s '+(done?'done':(on?'on':'wait'))+'"'+(on?' aria-current="step"':'')+'><span class="scg-num" aria-hidden="true">'+(done?'✓':(i+1))+'</span><div><div class="scg-st">'+S.t+(done?'<span class="fl-sr">, הושלם</span>':'')+'</div>'
+   +(on?'<div class="scg-d">'+S.d+'</div><div class="scg-btns"><button type="button" class="scg-go" onclick="openResponse(\''+_jsq(_scG)+'\')">המשך בשלב '+S.t+'</button></div>':'')+'</div></li>'; });
+ h+='</ol>'; if(c>=4) h+='<div class="scg-done"><b>כל השלבים הושלמו</b>נשאר ללחוץ ״סגירת האירוע״ בניהול האירוע.<div class="scg-btns"><button type="button" class="scg-go" onclick="openResponse(\''+_jsq(_scG)+'\')">לסגירת האירוע</button></div></div>';
+ box.innerHTML=h; box.hidden=false; if(card) card.classList.add('sc-on'); return true; }
+(function(){ try{ var css='.fl{margin-top:12px}.fl-top{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:10px}'
+ +'.fl-sg{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 4px;border-radius:11px;border:1px solid #232c40;background:rgba(255,255,255,.02);color:#8e99ad;font:700 12.5px Heebo,system-ui,sans-serif;cursor:pointer;min-height:58px}'
+ +'.fl-sg b{font-size:13px}.fl-sgi{font-size:13px;line-height:1.2}.fl-sgs{font-size:10.5px;font-weight:600;opacity:.85}'
+ +'.fl-sg.ok{border-color:#2e7d4f;color:#8fe0b0;background:rgba(43,196,126,.07)}.fl-sg.now{border-color:#E0A828;color:#f5d98a;background:rgba(224,168,40,.08)}.fl-sg.lock{opacity:.6;cursor:not-allowed}'
+ +'.fl-sg.view{box-shadow:0 0 0 2px #4fc3e8 inset}.fl-sg:focus-visible,.fl-b:focus-visible,.fl-b2:focus-visible,.fl-chips button:focus-visible,.fl-next:focus-visible{outline:3px solid #4fc3e8;outline-offset:2px}'
+ +'.fl-body{border:1px solid #2f3d5c;border-radius:13px;background:rgba(79,195,232,.035);padding:12px}.fl-bh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;color:#eef1f7;font-size:14px}.fl-bh span{font-size:12px;color:#8e99ad}.fl-bd{font-size:12.5px;color:#aab4c6;margin:3px 0 10px}'
+ +'.fl-it{border:1px solid #232c40;border-radius:11px;padding:9px 10px;margin:0 0 8px;background:rgba(10,14,24,.35)}.fl-it.ok{border-color:#24543a}.fl-it.miss{border-color:#FF4D6A;background:rgba(255,26,64,.06)}'
+ +'.fl-ih{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;color:#eef1f7}.fl-mk{width:18px;height:18px;border-radius:50%;border:1.5px solid #4a5672;display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex:none}'
+ +'.fl-it.ok .fl-mk{background:#1d4d33;border-color:#2e7d4f;color:#8fe0b0}.fl-t{flex:1}.fl-req{font-size:11px;font-weight:700;color:#f0c75a}.fl-it.miss .fl-req{color:#ff8a9c}'
+ +'.fl-done{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#cdd6e8;margin-top:4px;padding-inline-start:25px}.fl-v{flex:1}.fl-tm{color:#8e99ad;font-size:11.5px}.fl-ed{background:none;border:0;color:#4fc3e8;font:700 12px Heebo,sans-serif;cursor:pointer;text-decoration:underline;padding:4px}'
+ +'.fl-h{font-size:12px;color:#9aa6ba;margin:4px 0 7px;line-height:1.5}.fl-ctl{margin-top:4px}.fl-row{display:flex;gap:6px;align-items:center;margin-top:7px;flex-wrap:wrap}.fl-row input{flex:1;min-width:150px;background:#0d1320;border:1px solid #2a3450;border-radius:9px;color:#eef1f7;font:500 14px Heebo,sans-serif;padding:9px 10px;min-height:40px}'
+ +'.fl-chips{display:flex;flex-wrap:wrap;gap:6px}.fl-chips button{background:#121a2a;border:1px solid #2a3450;color:#cdd6e8;border-radius:9px;padding:8px 11px;font:600 13px Heebo,sans-serif;cursor:pointer;min-height:40px}'
+ +'.fl-chips button.on{background:#1a3350;border-color:#4fc3e8;color:#fff}.fl-chips button.on::before{content:"✓ "}.fl-chips button.warn.on{background:#4a1822;border-color:#FF4D6A}.fl-chips button.lock{cursor:not-allowed;border-color:#E0A828;background:#3a2c0a;color:#f5d98a}.fl-chips button.lock::before{content:""}'
+ +'.fl-lock{font-size:12px;color:#f0c75a;margin:6px 0 0}.fl-b{background:linear-gradient(135deg,#C09020,#E0A828 60%,#F5C840);color:#23170a;border:0;border-radius:9px;padding:9px 14px;font:800 13.5px Heebo,sans-serif;cursor:pointer;min-height:40px;margin-top:7px}'
+ +'.fl-b2{display:inline-flex;align-items:center;background:#15202f;border:1px solid #2a3450;color:#cdd6e8;border-radius:9px;padding:8px 12px;font:700 12.5px Heebo,sans-serif;cursor:pointer;min-height:38px;text-decoration:none}.fl-sub{margin-top:8px}'
+ +'.fl-nab{background:none;border:0;color:#8e99ad;font:600 12px Heebo,sans-serif;cursor:pointer;text-decoration:underline;padding:6px 0 0}.fl-na{margin-top:6px;padding:8px;border:1px dashed #3a4562;border-radius:9px}'
+ +'.fl-er{font-size:12px;color:#ff8a9c;font-weight:700;min-height:0}.fl-er:empty{display:none}.fl-stale{font-size:12px;color:#f0c75a;font-weight:700;margin-top:6px}.fl-stale:empty{display:none}'
+ +'.fl-next{width:100%;margin-top:10px;padding:12px;border-radius:11px;border:1px dashed #3a4562;background:#121a2a;color:#9aa6ba;font:700 14px Heebo,sans-serif;cursor:pointer;min-height:46px}.fl-next.go{border:0;background:linear-gradient(135deg,#C09020,#E0A828 60%,#F5C840);color:#23170a;font-weight:800}'
+ +'.fl-off{opacity:.55;filter:grayscale(.4)}.fl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.fl-toast .fl-b2{margin-inline-start:8px;min-height:30px;padding:4px 10px}'
+ +'@media (prefers-reduced-motion:reduce){.fl *{transition:none!important}}@media (max-width:520px){.fl-top{grid-template-columns:repeat(2,1fr)}}';
+ var s=document.createElement('style'); s.id='fl-css'; s.textContent=css; document.head.appendChild(s); }catch(e){} })();
+
 function openResponse(id){
  try{
   var o=_liveEvents[id]; if(!o){ return; }
@@ -1913,60 +2177,12 @@ function openResponse(id){
    +'    <div class="rkey-a" id="resp-addr"><span class="rloc-sp"></span>מאתר כתובת מדויקת…</div>'
    +'    <div class="rkey-m"><span dir="ltr">'+coord+'</span> · נרשם <span dir="ltr">'+hh+'</span> · '+accTxt+'</div></div>'
 
-   /* ── STEP 1 · WHERE ─────────────────────────────── */
-   +'  <div class="rstep on" id="rstep1"><div class="rstep-h" onclick="respStep(1)"><span class="rstep-n">1</span>אימות מקום וקריאה לשירותי חירום</div>'
-   +'    <div class="rstep-b">'
-   +'      <div class="rloc-btns"><button class="rlb rlb-p" onclick="flyToLive('+lat+','+lng+',\''+id+'\')">זום לרחוב</button><button class="rlb" onclick="respShareLoc('+lat+','+lng+',\''+id+'\')">שתף מיקום</button></div>'
-   +'      '+natBtns
-   +'      <div class="rsec-hint" style="margin:9px 0 0">אין שיגור אוטומטי. ההעברה לשירותי החירום ידנית.</div>'
-   /* v426: this was a full-width primary CTA sitting directly under "שתף מיקום אירוע", so two
-      buttons of equal weight offered what looked like the same thing. Only one of them is an
-      action; this one is just navigation to the next step, so it stops competing and looks like
-      what it is. */
-   +'      <button class="rstep-next" onclick="respStep(2)">המשך לשלב 2 · שיגור ←</button>'
-   +'    </div></div>'
-
-   /* ── STEP 2 · DISPATCH ──────────────────────────── */
-   +'  <div class="rstep" id="rstep2"><div class="rstep-h" onclick="respStep(2)"><span class="rstep-n">2</span>שיגור לכוחות<span class="rstep-v" id="resp-rv">1.5 ק"מ</span></div>'
-   +'    <div class="rstep-b">'
-   +'      <div class="rsec-hint">1 · טווח ההתראה — מסומן על המפה בעיגול מקווקו:</div>'
-   +'      <input class="resp-slider" type="range" min="0.2" max="5" step="0.1" value="1.5" oninput="respSetRadius(this.value)" onchange="respFitRadius()"><div class="resp-reach" id="resp-reach"></div>'
-   +'      <div class="rsec-hint" style="margin-top:11px">2 · למי לשגר:</div>'
-   +'      <div class="rg">'+gHtml+'</div>'
-   /* v426: the button used to be labelled "סמן לשיגור · שיגור אוטומטי טרם חובר" - a primary CTA
-      that admits in its own label that it does nothing. In a live incident an operator presses
-      that and believes forces were sent. Nothing is sent. The button now says what it actually
-      does (records who is going, in the log), and the caveat lives in the hint where it belongs
-      rather than inside the thing you click. "בקש תגבור" was removed outright: its own tooltip
-      said the update "טרם חובר", so it was a button that did nothing at all. */
-   +'      <button class="resp-send" onclick="respDispatch(\''+id+'\')">✓ סמן מי יוצא לאירוע</button>'
-   +'      <div class="rsec-hint" style="margin-top:7px">נרשם ביומן האירוע בלבד. השיגור עצמו נעשה בקשר/בטלפון — אין שיגור אוטומטי.</div>'
-   +'      <div class="resp-two" style="margin-top:9px"><div class="resp-bc" onclick="respLog(\''+id+'\',\'הודעה לקבוצה — לא נשלחה (שליחה מהדשבורד טרם חוברה)\')">📢 הודעה לקבוצה</div></div>'
-   +'      <details class="rfold"><summary>מענה מוכח לסוג אירוע זה</summary>'+_respMenim(e,m)+'</details>'
-   +'    </div></div>'
-
-   /* ── STEP 3 · TRACK ─────────────────────────────── */
-   +'  <div class="rstep" id="rstep3"><div class="rstep-h" onclick="respStep(3)"><span class="rstep-n">3</span>מעקב אירוע<span class="rstep-v">מתועד</span></div>'
-   +'    <div class="rstep-b">'
-   +'      <div class="resp-log" id="resp-log"><div>• '+hh+' — אותר ע״י רשת שומרים</div></div>'
-   +'      <button class="resp-send" style="margin-top:10px;background:#15202f;border:1px solid #2a3450;color:#cdd6e8" onclick="respStep(4)">סיום טיפול ←</button>'
-   +'    </div></div>'
-
-   /* ── STEP 4 · CLOSE ─────────────────────────────── */
-   +'  <div class="rstep" id="rstep4"><div class="rstep-h" onclick="respStep(4)"><span class="rstep-n">4</span>סגירה והעברה חוקית</div>'
-   +'    <div class="rstep-b">'
-   +'      <div id="resp-evid">'+_evidenceHtml(o,id)+'</div>'
-   +'      <div class="resp-nat" style="margin-top:9px">העברת ראיות לאכיפה ('+(isIntl(curC())?'רשויות האכיפה המקומיות':'משטרה 100 / פרקליטות')+') מתבצעת ידנית ע״י הרשות, עם בסיס חוקי ותיעוד מלא. <span style="color:#f0c75a">אין שיגור אוטומטי.</span> העברה לגורמי ביטחון לאומי — בערוצים משפטיים פורמליים בלבד, לא דרך כלי זה.</div>'
-   +'    </div></div>'
-   /* v427: the flow used to stop dead at step 4 - nothing closed the event, nothing brought the
-      board back, so the operator was left sitting inside an incident with no way out except the
-      X. An event has a beginning and an end; this is the end. */
-   +'  <div class="rfin">'
-   +'    <button class="rfin-btn" onclick="respFinish(\''+id+'\')">✓ סיום הטיפול ותיעוד</button>'
-   +'    <div class="rfin-h">בשלב הבא בוחרים איך זה הסתיים, והאירוע יורד מהמפה</div>'
-   +'  </div>'
+   /* v460: emergency numbers stay one tap away above the stages; the flow never blocks a call */
+   +'  '+natBtns
+   +'  <div class="fl" id="fl-wrap"></div>'
    +'</div>';
   document.body.appendChild(p);
+  try{ _flView=null; _flMiss=null; _flRender(id); }catch(_f){ try{console.error(_f);}catch(e){} }
   setTimeout(function(){ p.classList.add('on'); respSetRadius(1.5); try{respGeocode(lat,lng,o.demo);}catch(e){} },20);
  }catch(err){ try{console.error(err);}catch(e){} }
 }
@@ -2240,6 +2456,7 @@ function _evRefresh(){
    else if(st!=='open'&&f.ts) s='זמן עד הטיפול שיירשם: <b>'+_evDur(f.ts,Date.now())+'</b>. נמדד אוטומטית, מהדיווח ועד עכשיו.';
    t.innerHTML=s; t.hidden=!s; }
  var er=document.getElementById('ev-err'); if(er) er.textContent='';
+ try{ _flEvGate(st); }catch(e){}
 }
 function openEvEdit(id){
  var r=_boardFind(id); if(!r)return; closeEvEdit();
@@ -2295,6 +2512,13 @@ function evSegPick(b){ try{ var g=b.parentNode; [].forEach.call(g.children,funct
 function saveEvEdit(id){
  var r=_boardFind(id); if(!r)return; var B=_boardLoad();
  var st=(document.getElementById('ev-st')||{}).value||'open'; if(!ST_LBL[st])st='open';
+ /* v460: no skipping. A live event reaches הסתיים or נסגר only through the guided stages; any other event needs who handled it, who it went to, and a police case number (or why none). */
+ if(!r.ex&&_flEvGate(st)){ var _ge=document.getElementById('ev-err'); if(_ge) _ge.textContent='אי אפשר לדלג: השלימו קודם את שלבי הטיפול באירוע.'; return; }
+ if(!r.ex&&!_liveEvents[id]){ var _d0=_evDetGet({}), _ge2=document.getElementById('ev-err'), _m='';
+  if(st!=='open'&&!_d0.who) _m='רשמו מי מטפל באירוע.';
+  else if((st==='handled'||st==='closed')&&!(_d0.to&&_d0.to.length)) _m='בחרו למי הועבר, או ״לא הועבר״.';
+  else if(st==='closed'&&(_d0.to||[]).indexOf('משטרה 100')>=0&&!_d0.ref&&!String((document.getElementById('ev-note')||{}).value||'').trim()) _m='הועבר למשטרה: רשמו את מספר הפנייה, או כתבו בהערה למה אין.';
+  if(_m){ if(_ge2) _ge2.textContent=_m; try{ var _fx=document.getElementById(/מטפל/.test(_m)?'ev-who':(/פנייה/.test(_m)?'ev-ref':'ev-tow')); if(_fx&&_fx.focus) _fx.focus(); }catch(e){} return; } }
  var out=(st==='open'||st==='inprog')?'':String((document.getElementById('ev-out')||{}).value||'').trim();
  if((st==='closed'&&EV_OUT.indexOf(out)<0)||(out&&EV_OUT.indexOf(out)<0)){ var er=document.getElementById('ev-err'); if(er) er.textContent='בחרו איך האירוע הסתיים. אם אף תשובה לא מתאימה, בחרו ״אחר״ וכתבו הערה.'; try{ document.querySelector('#ev-q2w .ev-chips button').focus(); }catch(e){} return; }
  var txt=String((document.getElementById('ev-note')||{}).value||'').trim();
