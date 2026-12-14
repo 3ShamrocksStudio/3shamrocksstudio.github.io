@@ -1,0 +1,745 @@
+/* =====================================================================
+   J8NIX 22.0.0 (14 Dec 2026, staging). Dave Markovich: "3S management of all projects and processes is getting away from me on a daily
+   basis ... users must have a clear, easy to follow visually stunning and well crafted UXUI layout modernized dashboard of progress to
+   show users where they are in the process of things." Nothing is removed (J8NIX keeps its powers); it is regrouped around three places:
+     Progress  the home: money collected toward 100k, what waits for you, this week's sending, your next step, and a board of every
+               active project on its stage track with how long since it really moved and who it waits on. Tap a project for the rest.
+     Approve   /j8/review/ in the popup, unchanged.
+     Talk      write to the team.
+   Old routes still open (#today, #projects, #team) so no link breaks. © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
+   ===================================================================== */
+/* =====================================================================
+   J8NIX 21 · 21.2.0 (13 Dec 2026, Dave Markovich: "J8NIX ... must also upgrade to a >97/100 rate and grade"): fixes from an independent
+   review against a 20-point scorecard built from Dave's own rules: everything opens inside J8NIX (Approvals in the popup, other sites
+   in a small popup window), a draft waits for Dave as soon as the team marks his note done, stale steps say the team is checking them,
+   one primary action per screen, answer buttons on questions, plain words (no ids, no role codes), notes on every item, 44px targets,
+   a colour key, a plain status for each helper.
+   21.1.1: a step with no draft or page to open gets "Answer here" (opens the note box in place), never a button to the whole queue.
+   21.1.0 (13 Dec 2026, Dave Markovich: ""active projects" is unclear ... you want users to go and find shit? no. J8NIX must provide
+   links to anything and everything ... always in one window or popup window ... make sure "there's always something to do""):
+     - every step and project has an Open button straight to the exact item; J8NIX pages (drafts, site pages) open in a popup, other sites
+       in a new tab; a generic "J8NIX opens on Approve" link is resolved to the draft itself (review ?id=) or to that project's drafts (?p=)
+     - an active project shows its stage (N of 6 and what comes next), one next step with who does it (You or Team), then Now; notes fold away
+     - Today opens on one "Your next step" card; when nothing waits on you it says what the team is pushing, unless the goal is reached
+     - one colour per meaning everywhere: Royal = your move, Sky = progress and done, Indigo = the team has it, Red = late. No orange.
+     - "This week": your decisions (approved, stopped, done, notes), each saved with its time for the team.
+   21.0.3 (13 Dec 2026, Dave Markovich: "the text box resets on me and I don't even know if J8NIX saw what I wrote"): your notes now
+   show under the step or project they belong to, with the time saved and the team's answer; a confirmation stays on screen; nothing
+   you are typing is ever wiped by a background refresh. 21.0.1 (live 13 Dec 2026; 21.0.0 staging). © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
+   Dave Markovich, 13 Dec 2026: the whole layout is "ugly and useless"; he liked the light blue one-decision review screen.
+   Five screens in one window, same look as /j8/review/:
+     Today     what needs you now: approvals (hero, opens /j8/review/), your top steps, money so far, projects that need you
+     Approvals /j8/review/ (one at a time, most urgent first)
+     Projects  every project, one line each (status + stage), tap for now / next / your step and a comment box
+     Talk      write to the team about any project; your messages with their state and the team's last line
+     Team      every routine, on or off, and when it last ran
+   Writes, existing paths only: J8.tasks.done / undo, J8.inbox.send(project, text, taskId). No new tables, no new permissions.
+   Every number is read live from J8 (j8-data.js). Nothing is invented: an empty list says so.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var VER = '22.0.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };   /* typed: what you wrote and have not sent, per box */
+  var pg = document.getElementById('pg');
+
+  /* ---------- helpers ---------- */
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"'`]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;' }[c]; }); }
+  function safe(fn, d) { try { var v = fn(); return v == null ? d : v; } catch (e) { return d; } }
+  function clean(s) { return cap(clean0(s)); }
+  function cap(s) { return s.replace(/^\s+/, '').replace(/^[a-z]/, function (c) { return c.toUpperCase(); }); }
+  function clean0(s) {
+    return String(s || '').replace(/[\u{1F534}\u{1F7E0}\u{1F7E1}\u{1F7E2}⚪✅❌💰📤📥🎯]️?\s*/gu, '').replace(/\s*\((trig|session|run)_[^)]*\)/gi, '')
+      .replace(/(\d)\s*[–—]\s*(?=\d)/g, '$1-').replace(/\s*[–—]\s*/g, ', ')
+      .replace(/\s*\((?:J8NIX approvals,\s*)?[a-z]{2,8}-\d{3,4}-[\w-]+\)/g, '').replace(/\b(?:commit|sha)\s+[0-9a-f]{7,40}\b/gi, '').replace(/\s*\(?\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b\)?/g, '').replace(/\s*\bv\d+\.\d+(?:\.\d+)?\b/g, '').replace(/\s*·?\s*\blane\s+[\w|-]+(\s+paused)?/gi, '')
+      .replace(/^[A-Z][A-Z' !]{5,}[A-Z][,:!]\s*/, '').replace(/\b(?:is |was )?a file in (?:the repo|our files)\b/gi, 'is not on a link yet').replace(/\b(?:Income hunter|Mac sender|Reply desk|Council hunter|Focus run|Comment desk|Holiday desk|Startup hunter|Agency hunter|Inbox watcher)\b/g, 'the team').replace(/([.!?]\s+)([a-z])/g, function (m0, a0, b0) { return a0 + b0.toUpperCase(); }).replace(/\bThe 404\b/g, 'The broken link').replace(/\b404\b/g, 'broken link').replace(/\s+:(?=\s)/g, ':').replace(/\bA\/B tests?\b/g, 'page tests').replace(/\s*(?:at |on )?(?:https?:\/\/)?(?:www\.)?3shamrocks\.com\/[^\s,;)]*/g, '').replace(/\brows? retimed\b/gi, 'send times moved').replace(/\b(\d+)\s*cold\s*\/\s*day\b/gi, '$1 new contacts a day').replace(/\bcold\s*\/\s*day\b/gi, 'new contacts a day').replace(/\bbatches\b/g, 'groups of emails').replace(/\bbatch\b/g, 'group').replace(/\bCRO\b/g, 'sales lead').replace(/\bCMO\b/g, 'marketing lead').replace(/\bCTO\b/g, 'tech lead').replace(/\bCOO\b/g, 'operations lead')
+      .replace(/^(Change request|Pinned comments) on "[^"]*"[^:]*:\s*/i, '').replace(/\s*\((?:task|approval|id)\s+[\w-]+\)/gi, '').replace(/^About (?:post|draft) [\w-]+ \([^)]*\):\s*/i, '').replace(/\b(?:post|prop|hol|ap)-\d{3,4}-[\w-]+\b/gi, 'this draft').replace(/\b(?:on|to) staging\b/gi, 'on a private test page').replace(/\bstaging\b/gi, 'private test page').replace(/\b(?:in )?the repo\b/gi, 'in our files').replace(/,?\s*\bbuild \d+\b/gi, '').replace(/\bv2\b,?\s*/g, '').replace(/\byou killed it\b/gi, 'you stopped it').replace(/\bsame-thread\b/gi, 'same email thread').replace(/\s*→\s*/g, ', then ').replace(/\s+/g, ' ').trim();
+  }
+  function cut(s, n) { s = clean(s); return s.length <= n ? s : s.slice(0, n - 1).replace(/[\s,;:.(]+\S*$/, '') + '…'; }
+  function noStamp(s) { return clean(s).replace(/^\d{1,2}\s+[A-Z][a-z]{2}(\s+\d{1,2}:\d{2})?:\s*/, ''); }
+  function nothing(s) { s = clean(s); return !s || /^(nothing|none|no step|nothing yet|nothing now|nothing from you)\b/i.test(s); }
+  function t(v) { if (!v) return NaN; var d = new Date(String(v).length === 10 ? v + 'T23:59:00+02:00' : v); return d.getTime(); }
+  function day(ts) { try { return new Date(ts).toLocaleDateString('en-CA', { timeZone: TZ }); } catch (e) { return ''; } }
+  function dShort(ts) { try { return new Date(ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: TZ }); } catch (e) { return ''; } }
+  function hhmm(ts) { try { return day(ts) === day(Date.now()) ? new Date(ts).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: TZ }) : dShort(ts); } catch (e) { return ''; } }
+  function ils(n) { return '₪' + Math.round(Number(n) || 0).toLocaleString('en-US'); }
+  function J() { return window.J8; }
+  function projAll() { var o = safe(function () { return J().raw('projects'); }, {}) || {}; return Object.keys(o).map(function (k) { return Object.assign({ id: k }, o[k]); }); }
+  function projName(id) { var p = (safe(function () { return J().raw('projects'); }, {}) || {})[id]; return p ? short(p.name) : 'General'; }
+  function short(n) {   /* drop (notes) from names; a code-like name such as "Project3I (Gateway guide app)" shows the plain words instead */
+    var c = clean(n), m = c.match(/\(([^)]+)\)/), s = c.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+:/g, ':').replace(/\s+/g, ' ').trim();
+    if (m && /^[A-Za-z]*\d[A-Za-z0-9]*$/.test(s) && !/^N?\d+$/.test(m[1])) return cap(m[1]);
+    return s || c;
+  }
+  function chev() { return '<svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>'; }
+  function icon(id) { return '<svg class="ic" aria-hidden="true"><use href="#i-' + id + '"/></svg>'; }
+
+  /* ---------- approvals: same rule as /j8/review/ 1.1.0 (a draft you commented on waits with the team until it is redone) ---------- */
+  var CHANGED = /\b(fixed|rewr[io]te|rewritten|cut|shortened|now says|changed|updated the|new version|redone|replaced)\b/i;
+  function lastL(r) { var L = String(r || '').split('\n').map(function (l) { return l.replace(/^\d{1,2}:\d{2}\s*[—-]\s*/, '').trim(); }).filter(Boolean); return L[L.length - 1] || ''; }
+  /* 21.2.0: a note on a draft is open until the team marks it done (or the draft is revised after it). No guessing from the reply's words. */
+  function openNote(a) {
+    var N = (safe(function () { return J().inbox.forApproval(a.id); }, []) || []).filter(function (m) { return m.author && !isNaN(t(m.at)); });
+    return N.some(function (m) { var rv = t(a.revised_at); return m.status !== 'done' && !(rv > t(m.at)); });
+  }
+  function queue() {
+    var L = (safe(function () { return J().approvals.pending(); }, []) || []).filter(function (a) { return a.kind !== 'template'; });
+    var team = L.filter(openNote).length; return { mine: L.length - team, team: team };
+  }
+
+  /* ---------- 21.1.0: every step links straight to its item ---------- */
+  var GENERIC = /^https:\/\/3shamrocks\.com\/j8\/?(?:#\/?(?:approve|next|today))?$|^https:\/\/3shamrocks\.com\/j8\/review\/?$/i;
+  function mineAp(proj) { return (safe(function () { return J().approvals.pending(); }, []) || []).filter(function (a) { return a.kind !== 'template' && !openNote(a) && (!proj || a.product === proj); }); }
+  function host(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
+  function target(link, proj, text) {
+    link = String(link || '').trim(); if (!/^https:\/\//i.test(link)) return null;
+    var T = text ? clean(text) : '';
+    if (GENERIC.test(link)) {
+      var A = mineAp(proj);
+      if (A.length === 1) return { href: '../review/?id=' + encodeURIComponent(A[0].id) + '&embed=1', pop: true, label: 'Open the draft', id: A[0].id };
+      if (A.length > 1) return { href: '../review/?p=' + encodeURIComponent(proj) + '&embed=1', pop: true, label: 'Open ' + A.length + ' drafts' };
+      return null;   /* no draft of this project waits: no button that sends you looking */
+    }
+    var m = /^https:\/\/3shamrocks\.com(\/[^\s"'<>]*)$/i.exec(link);
+    if (m) {
+      var path = m[1];
+      if (/^\/j8\/review\//.test(path)) { var id = (/[?&]id=([^&#]+)/.exec(path) || [])[1]; return { href: path + (path.indexOf('?') < 0 ? '?' : '&') + 'embed=1', pop: true, label: id ? 'Open the draft' : 'Open your approvals', id: id && decodeURIComponent(id) }; }
+      if (/^\/j8\//.test(path)) return { href: path, pop: true, label: T || 'Open' };
+      return { href: path, pop: true, full: link, label: T || 'Open the page' };
+    }
+    if (/^https:\/\/mail\.google\.com\//i.test(link)) return { href: link, pop: false, label: 'Open the email in Gmail' };
+    return { href: link, pop: false, label: !T ? 'Open ' + host(link) : VERB.test(T) ? T : 'Open ' + (/^(the|your|a|an)\b/i.test(T) ? '' : 'the ') + T };
+  }
+  var VERB = /^(open|read|see|view|go|sign|call|reply|send|watch|check|pick|add|fill|start|join|book|apply|answer|approve|try|copy|download|finish|review|tap|write|upload|look|listen|play|edit|choose|post)\b/i;
+  function openBtn(tg, title, cls) {
+    if (!tg) return '';
+    return tg.pop ? '<a class="btn go ' + (cls || '') + '" href="' + esc(tg.href) + '" data-x="pop" data-t="' + esc(title) + '"' + (tg.full ? ' data-full="' + esc(tg.full) + '"' : '') + '>' + icon('open') + '<span dir="auto">' + esc(cut(tg.label, 40)) + '</span></a>'
+      : '<a class="btn go ' + (cls || '') + '" href="' + esc(tg.href) + '" data-x="sheet" data-t="' + esc(title) + '" rel="noopener">' + icon('open') + '<span dir="auto">' + esc(cut(tg.label, 40)) + '</span></a>';
+  }
+  /* a step written as "open J8NIX, then find X" loses those lines once the button opens X itself */
+  function tidy(txt, tg) {
+    var L = String(txt || '').replace(/[–—]/g, ',').split('\n');
+    if (tg && tg.id) L = L.filter(function (l) { return !/open the link:?\s*j8nix opens on approve/i.test(l) && !/^\s*(\d+[.)]\s*)?find\b/i.test(l); });
+    var n = 0; return L.map(function (l) { return /^\s*\d+[.)]\s+/.test(l) ? (++n) + '. ' + l.replace(/^\s*\d+[.)]\s+/, '') : l; }).join('\n').trim();
+  }
+  function openPop(href, title, full) {
+    closePop(true);
+    var m = document.createElement('div'); m.className = 'pop';
+    m.innerHTML = '<div class="pbox" role="dialog" aria-modal="true" aria-label="' + esc(title) + '"><div class="pbar"><b dir="auto">' + esc(clean(title)) + '</b>'
+      + '<button type="button" class="px">Close</button></div>'
+      + '<iframe src="' + esc(href) + '" title="' + esc(title) + '"></iframe></div>';
+    document.body.appendChild(m); document.body.classList.add('popped');
+    m.addEventListener('click', function (e) { if (e.target === m || e.target.closest('.px')) tryClose(); });
+    m.querySelector('.px').focus();
+  }
+  /* 21.2.0: a step on another site opens as a card inside J8NIX (what to do, the link, Done); the site itself is the second button */
+  function PHONE() { try { return matchMedia('(max-width: 700px)').matches || matchMedia('(display-mode: standalone)').matches; } catch (e) { return false; } }
+  function openSheet(href, title, tid) {
+    closePop(true);
+    var k = tid ? safe(function () { return J().tasks.get(tid); }, null) : null, a = k ? tidy(k.action, null) : '';
+    var m = document.createElement('div'); m.className = 'pop';
+    m.innerHTML = '<div class="pbox sheet" role="dialog" aria-modal="true" aria-label="' + esc(title) + '"><div class="pbar"><b dir="auto">' + esc(clean(title)) + '</b><button type="button" class="px">Close</button></div>'
+      + '<div class="sbody"><p class="sh">This step is on ' + esc(host(href)) + '. That site cannot open inside J8NIX, so it opens in a small window on top. On a phone it may open that site\'s app. Come back here and tap Done.</p>'
+      + (a ? '<div class="steps" dir="auto">' + esc(a) + '</div>' : '')
+      + '<div class="acts"><a class="btn pri" href="' + esc(href) + '" data-w="1">' + icon('open') + 'Open ' + esc(host(href)) + '</a>'
+      + '<button type="button" class="btn" data-cp="' + esc(href) + '">' + icon('ok') + 'Copy link</button>'
+      + (tid ? '<button type="button" class="btn" data-d="' + esc(tid) + '">' + icon('ok') + 'Done</button>' : '') + '</div>'
+      + '<p class="sh small">Link: <span dir="ltr">' + esc(href) + '</span></p></div></div>';
+    document.body.appendChild(m); document.body.classList.add('popped');
+    m.addEventListener('click', function (e) {
+      if (e.target === m || e.target.closest('.px')) { closePop(); return; }
+      var cp = e.target.closest('[data-cp]'); if (cp) { try { navigator.clipboard.writeText(cp.getAttribute('data-cp')).then(function () { cp.textContent = 'Link copied'; }); } catch (e3) { } return; }
+      var w = e.target.closest('[data-w]'); if (w) { e.preventDefault(); openWin(w.getAttribute('href')); return; }
+      var d = e.target.closest('[data-d]'); if (d) { d.disabled = true; var id = d.getAttribute('data-d');
+        J().tasks.done(id).then(function () { closePop(); toast('Done. Next step is on top.', function () { J().tasks.undo(id).then(function () { render(true); }); }); }, function () { d.disabled = false; toast('Not saved. Try again.', null, true); }); }
+    });
+    m.querySelector('.px').focus();
+  }
+  function openWin(href) {   /* other sites refuse to show inside J8NIX: a small popup window on top, never a new tab */
+    var w = Math.min(980, screen.availWidth - 40), h = Math.min(900, screen.availHeight - 60);
+    window.open(href, 'j8win', 'popup=yes,width=' + w + ',height=' + h + ',left=' + Math.round((screen.availWidth - w) / 2) + ',top=30,noopener');
+  }
+  function unsent(m) { var fr = m.querySelector('iframe'); try { return [].some.call(fr.contentDocument.querySelectorAll('input[name=t],textarea'), function (x) { return x.value.trim(); }); } catch (e) { return false; } }
+  function tryClose() { var m = document.querySelector('.pop'); if (!m) return; if (unsent(m)) { toast('You have a note that is not sent yet. Send it or clear it, then close.', null, true, 5000); return; } closePop(); }
+  function closePop(quiet) { var m = document.querySelector('.pop'); if (!m) return; m.remove(); document.body.classList.remove('popped'); if (!quiet) render(true); }
+  window.addEventListener('message', function (e) {
+    if (e.origin !== location.origin || !e.data) return;
+    if (e.data.j8 === 'close') tryClose();
+    if (e.data.j8 === 'go' && /^#[a-z]+(\/[\w-]{1,80})?$/.test(e.data.to || '')) { closePop(); location.hash = e.data.to; }
+    if (e.data.j8 === 'decided') Promise.resolve(safe(function () { return J().reload(); }, null)).catch(function () {}).then(function () { if (!document.querySelector('.pop')) render(true); });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.querySelector('.pop')) tryClose(); });
+
+  /* ---------- your steps: most urgent first ---------- */
+  function qAsk() {   /* 21.11.0: the newest open question with answer buttons; Approve shows it first, before the drafts */
+    if (!queue().mine) return null;
+    return (safe(function () { return J().tasks.open(); }, []) || []).filter(function (k) { return String(k.owner || '').toLowerCase() === 'dave' && k.extra && k.extra.ask && k.extra.ask.options && !k.extra.routine; })
+      .sort(function (a, b) { return String(b.created || b.updated_at || '').localeCompare(String(a.created || a.updated_at || '')); })[0] || null;
+  }
+  function steps() {
+    var me = safe(function () { return J().tasks.open(); }, []) || [], qa0 = qAsk();
+    var eod = t(day(Date.now()));
+    var AP = safe(function () { return J().raw('approvals'); }, {}) || {};
+    return me.filter(function (k) {
+      if (String(k.owner || '').toLowerCase() !== 'dave' || (qa0 && k.id === qa0.id)) return false;
+      var id = (/\/j8\/review\/\?(?:[^#\s]*&)?id=([^&#\s]+)/.exec(String(k.link || '')) || [])[1], a = id && AP[decodeURIComponent(id)];
+      return !(a && a.status && a.status !== 'pending');   /* its draft was decided: the step is finished */
+    }).map(function (k) {
+      var d = t(k.due), late = !isNaN(d) && d < eod - 864e5 + 1, today = !isNaN(d) && day(d) === day(Date.now()), old = late && d < eod - 7 * 864e5;
+      return { k: k, d: d, late: late && !old, old: old, today: today, w: (old ? 10 : 0) + (k.sev === 'r' ? 0 : 3) + (late ? 0 : today ? 1 : 2) };
+    }).sort(function (a, b) { return a.w - b.w || (isNaN(a.d) ? 1 : isNaN(b.d) ? -1 : a.d - b.d) || (a.k.minutes || 99) - (b.k.minutes || 99); });
+  }
+  function stepRow(x, ctx) {
+    var k = x.k, key = ctx + ':' + k.id, op = !!S.open[key];
+    var chip = x.old ? '<span class="chip off">Still needed?</span><span class="lu">due ' + esc(dShort(x.d)) + '</span>' : x.late ? '<span class="chip late">Late since ' + esc(dShort(x.d)) + '</span>' : x.today ? '<span class="chip you">Today</span>' : k.minutes && !/\bmin(?:utes)? each\b/i.test(k.title || '') ? '<span class="chip min">' + esc(k.minutes) + ' min</span>' : '';
+    var tg = op ? target(k.link, k.project_id, k.link_text) : null;
+    return '<li><button type="button" class="row" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (x.old ? '' : x.late ? 'late' : 'you') + '"></span><span class="ttl" dir="auto">' + esc(clean(k.title)) + '</span>' + chip + chev() + '</button>'
+      + (op ? '<div class="det" dir="auto">' + (x.old ? '<p class="oldq">This was due on ' + esc(dShort(x.d)) + '. Still needed? Do it, tap Done, or ask the team to drop it.</p>' : '') + stepBody(k, tg) + notes('t:' + k.id, 'Note to the team about this step') + '</div>' : '') + '</li>';
+  }
+  /* 21.2.0: a question gets its answers as buttons (from the task's own options, or the quoted words in "Reply "a", "b" or "c"") */
+  function opts(k) {
+    var ex = k.extra || {}, a = ex.ask && ex.ask.options; if (a && a.length) return { q: clean(ex.ask.q || ''), o: a.map(String) };
+    var m = /^\s*reply\s+((?:"[^"]+"(?:\s*(?:,|or)\s*)?)+)/i.exec(String(k.action || ''));
+    if (m) { var o = (m[1].match(/"[^"]+"/g) || []).map(function (x) { var v = x.slice(1, -1); return v.charAt(0).toUpperCase() + v.slice(1); }); if (o.length) return { q: '', o: o, reply: true }; }
+    return null;
+  }
+  function optLabel(v) { if (/github/i.test(v)) return 'Online, in a private space the team sets up (free)'; if (/^My Google Drive/i.test(v)) return String(v).replace(/^My/, 'In my'); if (/^Hold for now$/i.test(v)) return 'Not now'; return String(v).replace(/\bTeam creates a free private GitHub repo\b[\w\s-]*/i, 'A free private GitHub space (the team sets it up)').replace(/\s+\b[a-z0-9]+(?:-[a-z0-9]+)+\b(?![@.])/g, '').replace(/\brepo(?:sitory)?\b/gi, 'storage'); }
+  function stepBody(k, tg, fold) {
+    var O = opts(k), a = tidy(k.action, tg);
+    if (O && O.reply) a = a.replace(/^\s*reply\s+(?:"[^"]+"(?:\s*(?:,|or)\s*)?)+/i, '').trim();
+    if (O && !O.reply) a = '';
+    var how = a ? (fold ? '<button type="button" class="ntog" data-x="open" data-id="h:' + esc(k.id) + '" aria-expanded="' + !!S.open['h:' + k.id] + '">' + chev() + 'How to do it</button>' + (S.open['h:' + k.id] ? '<div class="steps">' + esc(a) + '</div>' : '') : '<div class="steps">' + esc(a) + '</div>') : '';
+    var acts;
+    if (O) acts = (O.q ? '<p class="q" dir="auto">' + esc(O.q) + '</p>' : '') + '<div class="acts opts">' + O.o.map(function (v) { return '<button type="button" class="btn opt" data-x="answer" data-id="' + esc(k.id) + '" data-v="' + esc(v) + '">' + esc(cut(optLabel(v), 60)) + '</button>'; }).join('') + '</div>'
+      + (tg ? '<div class="acts">' + openBtn(tg, clean(k.title), '') + '</div>' : '');
+    else if (tg) acts = '<div class="acts">' + openBtn(tg, clean(k.title), 'pri').replace('data-x="sheet"', 'data-x="sheet" data-k="' + esc(k.id) + '"') + '<button type="button" class="btn txt" data-x="done" data-id="' + esc(k.id) + '">' + icon('ok') + 'Mark done</button></div>';
+    else acts = '<div class="acts">' + (S.open['n:t:' + k.id] ? '' : '<button type="button" class="btn pri" data-x="open" data-id="n:t:' + esc(k.id) + '">' + icon('talk') + 'Answer here</button>') + '<button type="button" class="btn txt" data-x="done" data-id="' + esc(k.id) + '">' + icon('ok') + 'Mark done</button></div>';
+    var tel = /(?:\+972|0)[\d\s-]{8,13}\d/.exec(String(k.action || '') + ' ' + String(k.title || '')), x = '';
+    if (tel) x += '<a class="btn" href="tel:' + esc(tel[0].replace(/[\s-]/g, '')) + '">' + icon('talk') + 'Call ' + esc(tel[0]) + '</a>';
+    if (/^\s*(approve|tap ok|ok)\b/i.test(clean(k.title)) && !(tg && tg.pop)) { var D = mineAp(k.project_id); if (D.length) x += openBtn({ href: '../review/?p=' + encodeURIComponent(k.project_id) + '&embed=1', pop: true, label: D.length === 1 ? 'Open the draft' : 'Open ' + D.length + ' drafts' }, clean(k.title), ''); }
+    if (x) acts += '<div class="acts">' + x + '</div>';
+    return '<p class="meta">' + esc(projName(k.project_id)) + (k.minutes && fold ? ', about ' + esc(k.minutes) + ' min' : '') + '</p>' + acts + how;
+  }
+  function notes(key, ph, lb) {   /* 21.1.0: notes fold away under one small toggle */
+    var n = mine(key, 99).length, op = !!S.open['n:' + key] || !!S.typed[key];
+    return '<button type="button" class="ntog" data-x="open" data-id="n:' + esc(key) + '" aria-expanded="' + op + '">' + chev() + (lb || (n ? 'Write to the team \u00b7 ' + n + (n === 1 ? ' earlier note' : ' earlier notes') : 'Write to the team')) + '</button>' + (op ? note(key, ph) : '');
+  }
+  function mine(key, max) {   /* 21.0.3: your notes on this step (t:ID) or project (p:ID), oldest first */
+    var id = key.slice(2), L = safe(function () { return J().inbox.list(); }, []) || [];
+    if (key[0] === 'r') { var r = (safe(function () { return J().routines.list(); }, []) || []).filter(function (x) { return x.id === id; })[0], pre = r ? clean(r.name || r.arm) + ': ' : '\u0000';
+      return L.filter(function (m) { return m.author && String(m.text || '').indexOf(pre) === 0; }).slice(0, max || 3).reverse(); }
+    return L.filter(function (m) { return m.author && (key[0] === 't' ? m.task_id === id : m.p === id && !m.task_id && !m.approval_id); }).slice(0, max || 3).reverse();
+  }
+  var NOTOPIC = /^(OK|Okay|The|Team|You|Your|I|We|It|This|That|These|There|Done|Yes|No|Proof|Dave|J8NIX|AI|ML|US|UK|CV|IL|Mon|Tue|Wed|Thu|Fri|Sat|Sun|Dec|Nov|Jan|Next|Now|Today|Nothing|Sure|Thanks|Good|Got|Saved|All|Both|One|Two)$/;
+  function about(x) {   /* 21.13.0: the name a team answer is about (Guesty, Massive), so it never reads as about the step above */
+    var m, re = /(^|[^.!?:]\s)([A-Z][a-zA-Z]{2,})\b/g, s0 = clean(x);
+    while ((m = re.exec(s0))) { if (!NOTOPIC.test(m[2]) && m.index + m[1].length > 0) return m[2]; }
+    return '';
+  }
+  function note(key, ph) {
+    var N = mine(key, 99);
+    return (N.length ? '<ul class="mine">' + N.map(function (m) { var st = msgState(m);
+        return '<li dir="auto"><span class="w">You, ' + esc(hhmm(t(m.at))) + '</span>' + esc(cut(m.text, 160)) + '<span class="a ' + st.c + '">' + (st.last ? 'Team' + (st.at ? ', ' + esc(hhmm(st.at)) : '') + (about(st.last) ? ', about ' + esc(about(st.last)) : '') + ': ' + esc(clean(st.last)) : 'Saved. The team usually answers within the hour.') + '</span></li>'; }).join('') + '</ul>' : '')
+      + '<form class="note" data-k="' + esc(key) + '"><textarea name="t" placeholder="' + esc(ph) + '" aria-label="' + esc(ph) + '" rows="1"></textarea><button class="btn" type="submit" aria-label="Send">' + icon('send') + '</button></form>';
+  }
+
+  /* ---------- projects ---------- */
+  var GRP = [['active', 'Moving now'], ['check', 'Needs check'], ['waiting', 'Waiting'], ['parked', 'Paused or frozen'], ['killed', 'Stopped'], ['done', 'Done']];
+  function grp(p) { var s = String(p.status || 'active'); return s !== 'check' && GRP.some(function (g) { return g[0] === s; }) ? s : 'active'; }
+  /* 21.2.0: a "your step" older than 3 days, or one whose draft no longer waits, is shown as the team checking it, never as your move */
+  function stale(p) {
+    if (grp(p) !== 'active' || nothing(p.you)) return false;
+    if (oldUp(p)) return true;
+    var L = String(p.you_link || '').trim(), id = (/[?&]id=([^&#]+)/.exec(L) || [])[1];
+    if (id) return !mineAp().some(function (a) { return a.id === decodeURIComponent(id); });
+    if (GENERIC.test(L)) return !mineAp(p.id).length;
+    return false;
+  }
+  function you(p) { return grp(p) === 'active' && !nothing(p.you) && !stale(p); }
+  /* a team project whose own text asks something of Dave: that line, so it never says "nothing needed" next to it */
+  function asks(p) {
+    var you0 = String(p.you || '').trim(); if (you0) return '';   /* the team's own "you" line wins, an explicit Nothing included */
+    if (false) { var R2 = /\b(?:still )?waits? (?:on|for) your (?:\d+ |two |three )?(?:answers?|ok|reply|decision|pick)\b/i;
+      return [p.now, p.next].map(noStamp).join('. ').split(/(?<=[.!?])\s+/).filter(function (x) { return R2.test(x); })[0] || ''; }
+    var R = /\b(waits? (?:on|for) (?:you|your|dave)|your (?:answers?|ok|call|pick|reply|decision)|needs? (?:you|your|dave)|dave (?:to|picks|decides|answers)|you (?:contact|send|call|reply|write|sign|check|pick|decide|answer)\b[^.]*yourself|you (?:contact|call|write to) )\b/i;
+    var L = [p.next, p.now].map(noStamp).join('. ').split(/(?<=[.!?])\s+/);
+    return L.filter(function (x) { return R.test(x); })[0] || '';
+  }
+  /* 21.5.0: a "needs check" mark from a data check keeps the real last-update date until the team updates the project again */
+  function chk(p) { var c = p.extra && p.extra.check; if (!c || !c.at) return null; var u = t(p.updated_at || p.updated), a = t(c.at); return isNaN(a) || isNaN(u) || u < a + 2 * 864e5 ? c : null; }
+  function realUp(p) { var c = chk(p); return c && c.since ? t(c.since) : t(p.updated_at || p.updated); }
+  function oldUp(p) { var up = realUp(p); return !!chk(p) || (!isNaN(up) && Date.now() - up > 3 * 864e5); }
+  function frozen(p) { return grp(p) === 'parked' && p.extra && p.extra.frozen_at ? String(p.extra.frozen || 'Frozen') : ''; }
+  function first(x) { var c = clean(x), m = /^(.{12,140}?)(?:[;.!?](?:\s|$)|\s+then\s)/.exec(c); return m ? m[1].replace(/[,:\s]+$/, '') + '.' : cut(c, 140); }
+  function slW(p) { return oldUp(p) ? 'Needs check: no update since ' + upd(p) : 'Draft answered'; }
+  function upd(p) { var u = realUp(p); return isNaN(u) ? '' : dShort(u); }
+  var SNAME = { Concept: 'Idea', Build: 'Building', Staged: 'Ready to test', Validate: 'Testing with users', Monetize: 'Selling', Paying: 'Paying customers' };
+  function stg(p) {   /* 21.7.0: stages are 1-based in the data (1 = first stage); a project may bring its own stage list */
+    var n = Number(p.stage); if (p.stage == null || p.stage === '' || isNaN(n)) return null;
+    var own = p.extra && Array.isArray(p.extra.stages) && p.extra.stages.length > 1 ? p.extra.stages : null;
+    var ST = (own || safe(function () { return J().projects.STAGES; }, null) || ['Concept', 'Build', 'Staged', 'Validate', 'Monetize', 'Paying']).map(function (x) { return SNAME[x] || x; });
+    return { i: Math.max(0, Math.min(ST.length - 1, n - 1)), ST: ST, N: ST.length };
+  }
+  function bars(g) { var o = ''; for (var j = 0; j < g.N; j++) o += '<i' + (j < g.i ? ' class="on"' : j === g.i ? ' class="now"' : '') + '></i>'; return o; }
+  function stages(p) {
+    var g = stg(p); if (!g) return '<span class="stgn none">Not started</span>';
+    return '<span class="stgn">' + (g.i + 1) + '/' + g.N + '</span><span class="stg" role="img" aria-label="Stage ' + (g.i + 1) + ' of ' + g.N + ', ' + esc(g.ST[g.i]) + '" title="Stage ' + (g.i + 1) + ' of ' + g.N + ': ' + esc(g.ST[g.i]) + '">' + bars(g) + '</span>';
+  }
+  function stageLine(p) {
+    var g = stg(p); if (!g) return '<div class="stgl"><span>Not started yet. Work begins when it leaves the pause.</span></div>';
+    return '<div class="stgl"><span>Stage ' + (g.i + 1) + ' of ' + g.N + ': <b>' + esc(g.ST[g.i]) + '</b></span><span>' + (g.i < g.N - 1 ? 'Next stage: ' + esc(g.ST[g.i + 1]) : 'Last stage') + '</span>'
+      + '<div class="sbar" aria-hidden="true" style="grid-template-columns:repeat(' + g.N + ',1fr)">' + bars(g) + '</div></div>';
+  }
+  function projTarget(p) {   /* your step's button: its own link, else your open step in this project that has one */
+    var tg = target(p.you_link, p.id, p.you_link_text); if (tg || p.you_link) return tg;
+    var s = steps().filter(function (x) { return x.k.project_id === p.id && x.k.link; })[0];
+    return s ? target(s.k.link, p.id, s.k.link_text) : null;
+  }
+  function projRow(p, ctx) {
+    var key = ctx + ':' + p.id, op = !!S.open[key], y = you(p), g = grp(p), ms = !y && g === 'active' ? myStep(p) : null;
+    var sl = stale(p), ak = !y && !sl && g === 'active' && !!asks(p), mt = t(p.milestone_at), mlate = !isNaN(mt) && mt < Date.now() && g === 'active';
+    var chip = y || ms ? '<span class="chip you">Your step</span>' : ak ? '<span class="chip you">Your answer</span>' : g === 'active' && oldUp(p) ? '<span class="chip off">Needs check</span><span class="lu">last ' + esc(upd(p)) + '</span>' : g === 'active' ? '<span class="chip act">Team on it</span>' : '<span class="chip ' + (g === 'done' ? 'done' : 'wait') + '">' + esc(frozen(p) ? 'Frozen' : g === 'parked' ? 'Paused' : GRP.filter(function (x) { return x[0] === g; })[0][1]) + '</span>';
+    return '<li><button type="button" class="row" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (y || ms || ak ? 'you' : g === 'active' && oldUp(p) ? '' : g === 'active' ? 'act' : g === 'done' ? 'done' : 'wait') + '"></span><span class="ttl" dir="auto">' + esc(short(p.name)) + '</span>' + stages(p) + chip + chev() + '</button>'
+      + (op ? '<div class="det" dir="auto">' + stageLine(p)
+        + (y ? '<div class="nx you"><span class="who">Your step</span><p dir="auto">' + esc(clean(p.you)) + '</p>' + (function () { var tg = projTarget(p); return '<div class="acts">' + (tg ? openBtn(tg, short(p.name), S.nextHref && tg.href === S.nextHref ? '' : 'pri') : S.open['n:p:' + p.id] ? '' : '<button type="button" class="btn pri" data-x="open" data-id="n:p:' + esc(p.id) + '">' + icon('talk') + 'Answer here</button>') + '</div>'; })() + '</div>'
+             : ms ? '<div class="nx you"><span class="who">Your step' + (ms.n > 1 ? ', 1 of ' + ms.n : '') + '</span><p dir="auto"><b>' + esc(clean(ms.s.k.title)) + '</b></p><div class="det">' + stepBody(ms.s.k, target(ms.s.k.link, ms.s.k.project_id, ms.s.k.link_text)).replace(/<p class="meta">[^<]*<\/p>/, '') + notes('t:' + ms.s.k.id, 'Note to the team about this step', 'Write to the team about this step') + '</div>'
+               + (ms.n > 1 ? '<p class="sub2">Also yours here:</p><ul class="list sub">' + ms.L.slice(1).map(function (x) { return stepRow(x, 'ps'); }).join('') + '</ul>' : '') + '</div>'
+             : sl && oldUp(p) ? '<div class="nx old"><span class="who">' + esc(slW(p)) + '</span><p dir="auto">The team is checking where this stands. Nothing from you until then.</p></div>'
+             : g === 'active' && asks(p) ? '<div class="nx you"><span class="who">Your answer</span><p dir="auto">' + esc(cut(asks(p), 200)) + '</p><div class="acts">' + (S.open['n:p:' + p.id] || S.typed['p:' + p.id] ? '' : '<button type="button" class="btn pri" data-x="open" data-id="n:p:' + esc(p.id) + '">' + icon('talk') + 'Answer here</button>') + '</div></div>'
+             : g === 'active' ? '<div class="nx team"><span class="who">Team on it</span><p dir="auto">' + esc(nothing(p.next) ? 'The team is working on it.' : clean(p.next)) + '</p><small>' + esc(nothing(p.you) && clean(p.you).length > 12 ? clean(p.you).replace(/^nothing( (from you|yet|now))?[:.,]?\s*/i, 'Nothing from you. ').replace(/^(Nothing from you\. )(\w)/, function (m0, a0, b0) { return a0 + b0.toUpperCase(); }) : 'Nothing needed from you now.') + '</small></div>'
+             : frozen(p) ? '<div class="nx frz"><span class="who">Frozen</span><p dir="auto">' + esc(clean(frozen(p))) + '</p><small>Nothing needed from you.</small></div>'
+             : g === 'waiting' ? '<div class="nx team"><span class="who">Waiting</span><p dir="auto">' + esc(nothing(p.next) ? 'Waiting for an outside answer. The team checks on it.' : clean(p.next)) + '</p><small>Last update ' + esc(upd(p) || 'not recorded') + '.' + (chk(p) ? ' Needs check.' : '') + '</small></div>' : '')
+        + (!nothing(p.now) ? '<p><b>' + (frozen(p) ? 'Before the freeze' : 'Now' + (upd(p) ? ' (' + esc(upd(p)) + ')' : '')) + ':</b> ' + esc(noStamp(p.now)) + '</p>' : '')
+        + (y && !nothing(p.next) ? '<p><b>After that:</b> ' + esc(clean(p.next)) + '</p>' : '')
+        + (p.milestone ? '<p' + (mlate ? ' class="late"' : '') + '><b>Milestone:</b> ' + esc(clean(p.milestone)) + (p.milestone_at ? (mlate ? ', late since ' : ', ') + esc(dShort(mt)) : '') + (p.milestone_by ? ' (owner: ' + esc(String(p.milestone_by).toLowerCase() === 'dave' ? 'you' : 'the team') + ')' + (mlate && String(p.milestone_by).toLowerCase() === 'dave' ? '. The date passed, so the team checks if it still matters.' : '') : mlate ? ' (the team owns it)' : '') + '</p>' : '')
+        + notes('p:' + p.id, 'Note to the team about ' + short(p.name)) + '</div>' : '') + '</li>';
+  }
+  function myStep(p) { var L = steps().filter(function (x) { return x.k.project_id === p.id && !x.old; }); return L.length ? { s: L[0], n: L.length, L: L } : null; }
+  function need(p) { return you(p) || (grp(p) === 'active' && myStep(p)) || (grp(p) === 'active' && !stale(p) && !!asks(p)) ? 1 : 0; }
+  function byOrder(a, b) { var x = Number(a.order), y = Number(b.order); return (isNaN(x) ? 99 : x) - (isNaN(y) ? 99 : y) || String(a.name).localeCompare(String(b.name)); }
+
+  /* ---------- views ---------- */
+  function nextUp() {   /* 21.1.0: the one thing to do now */
+    var q = queue(), L = steps(), s = L[0];
+    if (s && s.k.sev === 'r' && (s.late || s.today)) return { step: s };
+    if (q.mine) return { ap: q.mine };
+    if (s) return { step: s };
+    return null;
+  }
+  function vNext(nx) {
+    S.nextHref = nx && nx.ap ? '../review/?embed=1' : null;
+    var h = '<section class="sec"><h2>Your next step</h2>';
+    if (nx && nx.ap) return h + heroAp(nx.ap) + '</section>';
+    if (nx && nx.step) {
+      var k = nx.step.k, tg = target(k.link, k.project_id, k.link_text), x = nx.step; S.nextHref = tg && tg.href;
+      var when = x.late ? 'Late since ' + dShort(x.d) : x.today ? 'Due today' : '';
+      return h + '<div class="next"><p class="nt" dir="auto">' + esc(clean(k.title)) + '</p>' + (when ? '<p class="nw' + (x.late ? ' late' : '') + '">' + esc(when) + '</p>' : '')
+        + '<div class="det">' + stepBody(k, tg, true) + notes('t:' + k.id, 'Note to the team about this step') + '</div></div></section>';
+    }
+    var m = safe(function () { return J().money.summary(); }, null);
+    if (m && Number(m.booked_ils) >= GOAL) return h + '<div class="next calm2"><p class="nt">Goal reached</p><p class="nw">' + ils(m.booked_ils) + ' collected. Set the next goal with the team in Talk.</p></div></section>';
+    var T = projAll().filter(function (p) { return !p.hidden && grp(p) === 'active' && !you(p) && !nothing(p.next); }).sort(byOrder).slice(0, 3);
+    return h + '<div class="next calm2"><p class="nt">Nothing waits on you right now</p><p class="nw">The team is pushing these forward:</p>'
+      + (T.length ? '<ul class="push">' + T.map(function (p) { return '<li dir="auto"><b>' + esc(short(p.name)) + ':</b> ' + esc(cut(p.next, 120)) + '</li>'; }).join('') + '</ul>' : '') + '</div></section>';
+  }
+  function anyOpen() {   /* 21.19.0: the next-step box goes quiet only when what you opened has your own step in it */
+    return Object.keys(S.open).some(function (k) {
+      if (!S.open[k] || /^(n|h|m|r):/.test(k)) return false;
+      if (k.indexOf('pj:') === 0) { var id = k.slice(3); return steps().some(function (x) { return x.k.project_id === id; }) || !!mineAp(id).length; }
+      return true;
+    });
+  }
+  function heroAp(n) {
+    return '<a class="hero' + (anyOpen() ? ' quiet' : '') + '" href="../review/?embed=1" data-x="pop" data-t="Your approvals"><span class="big">' + (n + (qAsk() ? 1 : 0)) + '</span><span class="t"><b>' + (qAsk() ? '1 question and ' + n + (n === 1 ? ' draft wait for you' : ' drafts wait for you') : n === 1 ? 'draft waits for your OK' : 'drafts wait for your OK') + '</b><span>' + (qAsk() ? 'The question first, then one draft at a time.' : 'One at a time. Most urgent first.') + '</span></span><span class="go">Start' + icon('send') + '</span></a>';
+  }
+  function vWeek() {   /* 21.1.0: your decisions this week, each saved with its time */
+    var since = Date.now() - 7 * 864e5, u = safe(function () { return J().user(); }, null), uid = u && u.id;
+    var D = (safe(function () { return J().approvals.decided(); }, []) || []).filter(function (a) { return uid && a.decided_by === uid && t(a.decided_at) > since; });
+    var ok = D.filter(function (a) { return /approved|edited|queued|sent/.test(a.status || ''); }).length, no = D.filter(function (a) { return a.status === 'killed'; }).length;
+    var dn = (safe(function () { return J().tasks.list(); }, []) || []).filter(function (k) { return k.status === 'done' && t(k.done_at) > since && String(k.owner || '').toLowerCase() === 'dave'; }).length;
+    var nt = (safe(function () { return J().inbox.list(); }, []) || []).filter(function (m) { return uid && m.author === uid && t(m.at) > since; }).length;
+    if (!ok && !no && !dn && !nt) return '';
+    var P = [[ok, 'approved'], [no, 'stopped'], [dn, 'steps done'], [nt, 'notes']].filter(function (x) { return x[0]; });
+    return '<section class="sec"><h2>Your week</h2><div class="week">' + P.map(function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div><p class="sub">Each decision is saved with its time, so the team learns what you want.</p></section>';
+  }
+  function vHero() {
+    var q = queue(), n = q.mine;
+    return '<section class="sec"><h2>Approvals</h2>'
+      + (n ? heroAp(n)
+           : '<div class="hero none"><span class="big">0</span><span class="t"><b>Nothing waits for your OK</b><span>New drafts show up here.</span></span></div>')
+      + (q.team ? '<p class="sub">' + q.team + (q.team === 1 ? ' more draft is' : ' more drafts are') + ' being redone after your notes. They come back here.</p>' : '') + '</section>';
+  }
+  function apRow(n) {
+    return '<section class="sec"><h2>Approvals</h2><ul class="list"><li><a class="row" href="../review/?embed=1" data-x="pop" data-t="Your approvals"><span class="dot you"></span><span class="ttl">'
+      + (n === 1 ? '1 draft waits for your OK' : n + ' drafts wait for your OK') + '</span><span class="chip you">' + n + '</span>' + chev() + '</a></li></ul></section>';
+  }
+  function legend() { return '<p class="key" aria-label="Colour key"><span><i class="dot you"></i>Your step</span><span><i class="dot act"></i>Team on it</span><span><i class="dot done"></i>Done</span><span><i class="dot late"></i>Late</span><span><i class="dot"></i>Needs check</span><span><i class="dot wait"></i>Waiting, paused or frozen</span></p>'; }
+  function vGoal() {
+    var m = safe(function () { return J().money.summary(); }, null); if (!m || m.booked_ils == null) return '';
+    var b = Number(m.booked_ils), nx = MILES.filter(function (x) { return x > b; })[0] || GOAL, pc = Math.min(100, b / nx * 100), ut = t(m.updated_at), age = isNaN(ut) ? 0 : Math.floor((Date.now() - ut) / 864e5);
+    if (age > 7) return '<section class="sec"><h2>Money collected</h2><div class="goal old"><p class="nt">The money figure is ' + age + ' days old. The team is checking it.</p><p class="asof">Last figure: ' + ils(b) + ' on ' + esc(dShort(ut)) + '. Goal ' + ils(GOAL) + '.</p></div></section>';
+    return '<section class="sec"><h2>Money collected</h2><div class="goal"><div class="top"><b>' + ils(b) + '</b><small>next mark ' + ils(nx) + ', goal ' + ils(GOAL) + '</small></div>' + (t(m.updated_at) ? '<p class="asof">Last checked ' + esc(dShort(t(m.updated_at))) + (Date.now() - t(m.updated_at) > 3 * 864e5 ? ' (' + Math.floor((Date.now() - t(m.updated_at)) / 864e5) + ' days ago). The team updates it when money comes in.' : '') + '</p>' : '')
+      + '<div class="track" role="img" aria-label="' + Math.round(pc) + '% of ' + ils(nx) + '"><i style="width:' + pc.toFixed(1) + '%"></i></div></div></section>';
+  }
+  function vSteps(all, skip) {
+    var L = steps().filter(function (x) { return !skip || x.k.id !== skip; }), shown = all || S.more.steps ? L : L.slice(0, TOP);
+    return '<section class="sec"><h2>' + (skip ? 'After that' : 'Your steps') + ' <span class="c">' + L.length + '</span></h2>'
+      + (L.length ? '<ul class="list">' + shown.map(function (x) { return stepRow(x, 's'); }).join('') + '</ul>' + (!all && L.length > TOP ? '<button type="button" class="more" data-x="more" data-id="steps">' + (S.more.steps ? 'Show fewer' : 'Show all ' + L.length) + '</button>' : '')
+         : '<p class="calm">No steps for you right now.</p>') + '</section>';
+  }
+  function vProjNeed() {
+    var A = projAll().filter(function (p) { return !p.hidden && grp(p) === 'active' && !(oldUp(p) && !you(p)); }).sort(function (a, b) { return (need(b) - need(a)) || byOrder(a, b); });
+    return '<section class="sec"><h2>Projects moving now <span class="c">' + A.length + '</span></h2>'
+      + (A.length ? '<ul class="list">' + A.map(function (p) { return projRow(p, 'tp'); }).join('') + '</ul><a class="more" href="#projects">All projects</a>' : '<p class="calm">No active projects.</p>') + '</section>';
+  }
+  function hello() {
+    var q = queue(), L = steps(), linked = {};
+    L.forEach(function (x) { var id = (/[?&]id=([^&#\s]+)/.exec(String(x.k.link || '')) || [])[1]; if (id) linked[decodeURIComponent(id)] = 1; });
+    var ids = {}; mineAp().forEach(function (a) { ids[a.id] = 1; });
+    var dr = q.mine; L = L.filter(function (x) { var id = (/[?&]id=([^&#\s]+)/.exec(String(x.k.link || '')) || [])[1]; return !(id && ids[decodeURIComponent(id)]); }); var qn0 = qAsk() ? 1 : 0, n = L.length + dr + qn0;   /* a step that is only "approve this draft" counts once, as the draft */
+    var d = safe(function () { return new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: TZ }); }, '');
+    var h = Number(safe(function () { return new Date().toLocaleTimeString('en-GB', { hour: '2-digit', hour12: false, timeZone: TZ }); }, '12'));
+    var hi = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+    return '<div class="hello"><h1>' + hi + ', Dave Markovich</h1><p>' + esc(d) + '. ' + (n ? n + (n === 1 ? ' thing waits' : ' things wait') + ' for you: ' + (function (P0) { return P0.length > 1 ? P0.slice(0, -1).join(', ') + ' and ' + P0[P0.length - 1] : P0[0]; })([qn0 ? '1 question' : '', dr ? dr + (dr === 1 ? ' draft' : ' drafts') : '', L.length ? L.length + (L.length === 1 ? ' step' : ' steps') : ''].filter(Boolean)) + '. Start at the top.' : 'Nothing waits for you today.') + '</p></div>';
+  }
+  function vToday() {
+    var nx = nextUp(), q = queue();
+    return hello() + '<div class="cols"><div>' + vNext(nx) + (nx && nx.ap ? '' : q.mine ? apRow(q.mine) : '')
+      + legend() + vSteps(false, nx && nx.step ? nx.step.k.id : null) + '</div><div>' + vGoal() + vProjNeed() + vWeek() + '</div></div>';
+  }
+  function vProjects() {
+    var A = projAll().sort(function (a, b) { return (need(b) - need(a)) || byOrder(a, b); }), h = '<div class="hello"><h1>Projects</h1><p>Your steps first. Tap a project for where it stands.</p></div>' + vNext(nextUp()) + legend();
+    GRP.forEach(function (g) {
+      var L = A.filter(function (p) { var gg = grp(p) === 'active' && oldUp(p) && !you(p) ? 'check' : grp(p); return gg === g[0] && ((gg !== 'active' && gg !== 'check') || !p.hidden || S.more['hid']); });
+      if (!L.length) return;
+      var fold = g[0] !== 'active' && g[0] !== 'waiting' && g[0] !== 'check', open = !fold || S.more['g:' + g[0]];
+      h += '<div class="grp">' + esc(g[1]) + ' · ' + L.length + '</div>' + (open ? '<ul class="list">' + L.map(function (p) { return projRow(p, 'pj'); }).join('') + '</ul>' : '')
+        + (fold ? '<button type="button" class="more" data-x="more" data-id="g:' + g[0] + '">' + (open ? 'Hide' : 'Show ' + L.length) + '</button>' : '');
+    });
+    return h;
+  }
+  function msgState(m) {
+    var real = String(m.reply || '').split('\n').map(function (l) { return l.replace(/^\d{1,2}:\d{2}\s*[—-]\s*/, '').trim(); }).filter(function (l) { return l && !/picks this up within the hour/i.test(l); });
+    var lw = real[real.length - 1] || '';
+    if (lw && /\b(waits? for your (ok|answer|pick)|(back )?in your approvals|your approvals)\b/i.test(lw) && queue().mine) return { c: 'you', w: 'Waits for your OK', last: lw, at: t(m.extra && m.extra.answered_at), ok: 1 };
+    if (m.status === 'done') return { c: 'done', w: 'Done', last: real[real.length - 1] || '', at: t(m.extra && m.extra.answered_at) };
+    if (real.length) { var lq = real[real.length - 1]; return /\?|\b(your (answer|pick|ok|call|decision)|tap one|pick one|choose|which do you|can you|could you|please (send|tell|confirm|pick|check))\b/i.test(lq) ? { c: 'you', w: 'Your answer', last: lq } : { c: 'ans', w: 'Team answered', last: lq, at: t(m.extra && m.extra.answered_at) }; }
+    return { c: 'act', w: 'Received', last: '' };
+  }
+  function msgBtn(m, st) {   /* a message about a draft or step opens it; a reply that points to your approvals opens them */
+    var tg = m.approval_id ? target('https://3shamrocks.com/j8/review/?id=' + encodeURIComponent(m.approval_id), m.p) : null;
+    if (!tg && m.task_id) { var k = safe(function () { return J().tasks.get(m.task_id); }, null); tg = k && target(k.link, k.project_id, k.link_text); }
+    if (!tg && /\b(approvals?|drafts?)\b/i.test(st.last || '') && queue().mine) tg = { href: '../review/?embed=1', pop: true, label: 'Open your approvals' };
+    return tg ? '<div class="acts">' + openBtn(tg, st.c === 'you' ? 'Your approvals' : cut(m.text, 60), st.c === 'you' && !st.ok ? 'pri' : '') + '</div>' : '';   /* 21.21.0: drafts that wait for your OK share the one main button at the top */
+  }
+  function wcut(x, n) { x = clean(x).replace(/\s+/g, ' '); return x.length > n ? x.slice(0, n).replace(/[\s,.;:!?]+\S*$/, '') + '\u2026' : x; }
+  function vTalk() {
+    var u = safe(function () { return J().user(); }, null), L = (safe(function () { return J().inbox.list(); }, []) || []).filter(function (m) { return m.author && (!u || !u.id || m.author === u.id); }).slice(0, S.more.msgs ? 60 : 12);
+    L = L.filter(function (m) { return msgState(m).c === 'you'; }).concat(L.filter(function (m) { return msgState(m).c !== 'you'; }));   /* 21.19.0: what waits for you comes first */
+    var wy = L.filter(function (m) { return msgState(m).ok; }).length;
+    var P = projAll().filter(function (p) { return grp(p) === 'active' && !p.hidden; }).sort(byOrder);
+    var h = '<div class="hello"><h1>Talk to the team</h1><p>Write anything. The team answers here, usually within the hour.</p></div>'
+      + (wy && queue().mine ? '<section class="sec"><div class="nx you"><span class="who">Waits for you</span><p dir="auto">' + (queue().mine === 1 ? '1 draft waits for your OK.' : queue().mine + ' drafts wait for your OK.') + ' The answers below say what changed.' + '</p><div class="acts">' + openBtn({ href: '../review/?embed=1', pop: true, label: 'Open your approvals' }, 'Your approvals', 'pri') + '</div></div></section>' : '')
+      + '<section class="sec"><form class="ask" id="ask"><textarea name="t" placeholder="What do you need?" aria-label="Your message" dir="auto"></textarea><div class="ft"><select name="p" aria-label="About">'
+      + '<option value="p-general">General</option>' + P.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(short(p.name)) + '</option>'; }).join('')
+      + '</select><button class="btn pri" type="submit">' + icon('send') + 'Send</button></div></form></section>'
+      + '<section class="sec"><h2>Your messages</h2><p class="key" aria-label="Colour key"><span><i class="dot you"></i>Waits for you</span><span><i class="dot act"></i>Received, the team has it</span><span><i class="dot ans"></i>Team answered</span><span><i class="dot done"></i>Done</span></p>' + (L.length ? '<ul class="list">' + L.map(function (m) {
+        var st = msgState(m), key = 'm:' + m.id, op = !!S.open[key];
+        return '<li><button type="button" class="row" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + st.c + '"></span><span class="ttl" dir="auto">' + (st.last ? '' : 'You: ') + esc((st.last ? clean(st.last) : clean(m.text)).replace(/\s+/g, ' '))
+          + '</span>' + (st.last ? '<span class="yw" dir="auto">You, ' + esc(hhmm(t(m.at))) + ': ' + esc(clean(m.text).replace(/\s+/g, ' ')) + '</span>' : '') + '<span class="dt">' + esc(hhmm(t(m.at))) + '</span><span class="chip ' + st.c + '">' + st.w + '</span>' + chev() + '</button>'
+          + (op ? '<div class="det" dir="auto">' + (st.last ? '' : '<p>The team has it.</p>') + '<p>' + esc(projName(m.p)) + '</p>' + msgBtn(m, st) + (m.task_id ? notes('t:' + m.task_id, 'Reply to the team', 'Reply') : notes('p:' + (m.p || 'p-general'), 'Reply to the team', 'Reply')) + '</div>' : '') + '</li>';
+      }).join('') + '</ul><button type="button" class="more" data-x="more" data-id="msgs">' + (S.more.msgs ? 'Show fewer' : 'Show older') + '</button>' : '<p class="calm">No messages yet.</p>') + '</section>';
+    return h;
+  }
+  function health(sum, ts) {   /* 21.2.0: a plain status from the helper's own colour mark */
+    var x = String(sum || '');
+    if (/\u{1F534}|❌/u.test(x)) return { c: 'late', w: 'Problem found' };
+    if (/\u{1F7E0}|\u{1F7E1}/u.test(x)) return { c: 'chk', w: 'Note for the team' };
+    if (/\u{1F7E2}|✅/u.test(x)) return { c: 'done', w: 'All fine' };
+    return { c: 'done', w: 'Worked ' + hhmm(ts) };
+  }
+  function tellBox() {   /* the box first, labelled Send; only your newest note under it, older ones on request */
+    var N = mine('p:p-general', S.more.tn ? 20 : 1).reverse().filter(function (m) { return S.more.tn || Date.now() - t(m.at) < 7 * 864e5; });
+    return '<form class="note tell" data-k="p:p-general"><textarea name="t" placeholder="For example: stop the holiday desk, or check messages twice a day" aria-label="Tell the team what to change" rows="2"></textarea><button class="btn pri" type="submit">' + icon('send') + 'Send</button></form>'
+      + (N.length ? '<ul class="mine">' + N.map(function (m) { var st = msgState(m);
+          return '<li dir="auto"><span class="w">You, ' + esc(hhmm(t(m.at))) + '</span>' + esc(cut(m.text, 160)) + '<span class="a ' + st.c + '">' + (st.last ? 'Team: ' + esc(cut(st.last, 160)) : 'Saved. The team usually answers within the hour.') + '</span></li>'; }).join('') + '</ul>'
+          + '<button type="button" class="more" data-x="more" data-id="tn">' + (S.more.tn ? 'Show only the newest' : 'Show older notes') + '</button>' : mine('p:p-general', 1).length ? '<p class="calm">No notes from the last 7 days.</p><button type="button" class="more" data-x="more" data-id="tn">Show older notes</button>' : '');
+  }
+  var RN = { sender: 'Sends approved posts and emails', 'mac-sender': 'Sends approved posts and emails' }, RN2 = { builder: 'Builds J8NIX', 'rating-panel': 'Rates J8NIX screens', 'task-replies': 'Answers your notes on steps', focus: 'Moves your projects forward every day', 'income-hunter': 'Applies for jobs for you, 3 a day', 'client-hunter': 'Finds councils for SH✡MER Command', 'reply-desk': 'Answers replies to your emails', 'holiday-desk': 'Plans holiday posts', 'comment-desk': 'Answers your comments on drafts', inbox: 'Checks your messages', 'learn-study': 'Learns from your decisions', health: 'Checks that everything runs', 'ai-answers': 'Checks how AI tools describe you', backup: 'Backs up your data every week', 'inbox-keeper': 'Cleans your inboxes', 'startup-hunter': 'Finds startups for the accessibility check', 'agency-hunter': 'Finds web studios to work with', 'email-sender': 'Sends emails', 'a11y-prospector': 'Finds shops for the accessibility check', 'social-desk': 'Writes social posts' };
+  function rname(r) { if (RN2[r.arm] || RN2[r.id]) return RN2[r.arm] || RN2[r.id]; var n = clean(r.name || r.arm); return RN[r.arm] && /^(send|sender)$/i.test(n) ? RN[r.arm] : /^send$/i.test(n) ? 'Sends approved posts and emails' : n; }
+  function davePick(arm) { return (safe(function () { return J().tasks.list(); }, []) || []).filter(function (k) { return k.status === 'open' && String(k.owner || '').toLowerCase() === 'dave' && k.extra && k.extra.ask && String(k.extra.routine || '').toLowerCase() === String(arm || '').toLowerCase(); })[0] || null; }
+  function teamFix(arm) { return (safe(function () { return J().tasks.list(); }, []) || []).filter(function (k) { return k.status === 'open' && k.extra && String(k.extra.fix_routine || '').toLowerCase() === String(arm || '').toLowerCase(); })[0] || null; }
+  function teamCheck(arm) { var a0 = String(arm || '').toLowerCase(); return (safe(function () { return J().tasks.list(); }, []) || []).filter(function (k) { return k.status === 'open' && k.extra && Array.isArray(k.extra.check_routines) && k.extra.check_routines.some(function (x) { return String(x).toLowerCase() === a0; }); })[0] || null; }
+  function vTeam() {
+    var R = safe(function () { return J().routines.list(); }, []) || [], last = safe(function () { return J().runs.lastByArm(); }, {}) || {};
+    var on = R.filter(function (r) { return r.enabled !== false; }), offN = R.length - on.length;
+    var idle = on.filter(function (r) { var run = last[r.arm], ts = run ? t(run.ended || run.started || run.updated_at) : NaN; return !isNaN(ts) && Date.now() - ts > 2 * 864e5; }).length;
+    var never = on.filter(function (r) { var run = last[r.arm]; return !run || isNaN(t(run.ended || run.started || run.updated_at)); }).length;
+    var bad = on.filter(function (r) { var run = last[r.arm], ts = run ? t(run.ended || run.started || run.updated_at) : NaN; return !isNaN(ts) && Date.now() - ts <= 2 * 864e5 && health(run.summary, ts).c === 'late'; });
+    var mineBad = bad.filter(function (r) { return !teamFix(r.arm) && !teamFix(r.id); }), fixed = bad.filter(function (r) { return teamFix(r.arm) || teamFix(r.id); });
+    var pickR = bad.filter(function (r) { return davePick(r.arm) || davePick(r.id); })[0], pk = pickR && (davePick(pickR.arm) || davePick(pickR.id)), fx = pickR && (teamFix(pickR.arm) || teamFix(pickR.id));
+    var top = pk ? '<div class="nx you"><span class="who">Your step</span><div class="det">' + stepBody(pk, null).replace(/<p class="meta">[^<]*<\/p>/, '').replace('<p class="q" dir="auto">', '<p class="q" dir="auto"><b>').replace(/(<p class="q" dir="auto"><b>[^<]*)<\/p>/, '$1</b></p>') + '</div><small>' + esc((/backup/i.test(pickR.arm + ' ' + pickR.id) ? 'Your weekly safe copy starts once you pick.' : rname(pickR) + ' starts once you pick.') + (fx ? ' The team sets it up' + (fx.due ? ' by ' + dShort(t(fx.due)) : '') + '.' : '')) + '</small>' + notes('t:' + pk.id, 'Something else? Tell the team.', 'Something else? Tell the team') + '</div>'
+      : mineBad.length ? '<div class="nx you"><span class="who">Your step</span><p dir="auto">' + esc(mineBad.length === 1 ? rname(mineBad[0]) + ' found a problem, and nobody is fixing it yet.' : mineBad.length + ' helpers found a problem, and nobody is fixing them yet.') + '</p><div class="acts">' + (S.typed['r:' + mineBad[0].id] ? '<p class="calm">Sent. The team fixes it.</p>' : '<button type="button" class="btn pri" data-x="fix" data-id="r:' + esc(mineBad[0].id) + '" data-n="' + esc(rname(mineBad[0])) + '">' + icon('talk') + 'Ask the team to fix it</button>') + '</div></div>'
+      : fixed.length ? '<div class="nx team"><span class="who">Team on it</span><p dir="auto">' + esc(fixed.map(function (r) { var k = teamFix(r.arm) || teamFix(r.id); return clean(k.title) + (k.due ? ', by ' + dShort(t(k.due)) : ''); }).join('. ')) + '.</p><small>Nothing needed from you.</small>' + (function () { var k0 = teamFix(fixed[0].arm) || teamFix(fixed[0].id); return notes('t:' + k0.id, 'Note to the team about this fix', 'Write to the team about this fix'); })() + '</div>'
+      : '<div class="nx team"><span class="who">Nothing needs you here</span><p dir="auto">Every helper reports to the team. Tap one to see its last run or write about it.</p></div>';
+    if (!mineBad.length && !pk) { var qn = queue().mine; if (qn) top += '<div class="tnext"><h2>Your next step</h2>' + heroAp(qn) + '</div>'; }
+    var rank = { you: 0, late: 1, chk: 2, done: 3, wait: 4, off: 5 };
+    var rows = R.map(function (r) {
+      var run = last[r.arm], ts = run ? t(run.ended || run.started || run.updated_at) : NaN, off = r.enabled === false;
+      var quiet = !off && (isNaN(ts) || Date.now() - ts > 2 * 864e5), h = off ? { c: 'off', w: 'Off' } : quiet ? (isNaN(ts) ? { c: 'wait', w: 'Not started yet' } : { c: 'chk', w: 'No run since ' + dShort(ts) + (teamCheck(r.arm) ? ', team checking' : ''), q: 1 }) : health(run && run.summary, ts);
+      if (h.c === 'late' && (davePick(r.arm) || davePick(r.id))) h = { c: 'you', w: 'Waits for your pick' };
+      else if (h.c === 'late' && (teamFix(r.arm) || teamFix(r.id))) h = { c: 'late', w: 'Being fixed' };
+      return { r: r, run: run, ts: ts, h: h };
+    }).sort(function (a, b) { return rank[a.h.c] - rank[b.h.c] || (a.r.sort || 99) - (b.r.sort || 99); });
+    function row(x) {
+      var r = x.r, key = 'r:' + r.id, op = !!S.open[key], why = x.run && x.run.summary ? clean(cut(x.run.summary, 220)) : '';
+      var dc = x.h.c === 'chk' ? '' : x.h.c === 'off' ? 'wait' : x.h.c;
+      return '<li><button type="button" class="row" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + dc + '"></span><span class="ttl" dir="auto">' + esc(rname(r)) + '</span>'
+        + '<span class="chip ' + (x.h.c === 'chk' ? 'off' : x.h.c) + '">' + esc(x.h.w) + '</span>' + chev() + '</button>'
+        + (op ? '<div class="det" dir="auto">' + (x.h.c === 'late' && x.h.w !== 'Being fixed' && !S.typed[key] ? '<div class="acts"><button type="button" class="btn pri" data-x="fix" data-id="' + esc(key) + '" data-n="' + esc(rname(r)) + '">' + icon('talk') + 'Ask the team to fix it</button></div>' : '')
+          + (why ? '<p><b>Last report, ' + esc(hhmm(x.ts)) + ':</b> ' + esc(why) + '</p>' : r.enabled === false ? '<p>This helper is switched off.</p>' : '<p>It has not run yet.</p>') + notes('r:' + r.id, 'Write to the team about this helper', 'Write to the team about this helper') + '</div>' : '') + '</li>';
+    }
+    var A = rows.filter(function (x) { return x.h.c !== 'off'; }), O = rows.filter(function (x) { return x.h.c === 'off'; });
+    return '<div class="hello"><h1>Your team</h1><p>' + (function () { var c = function (f) { return rows.filter(f).length; }, ok = c(function (x) { return x.h.c === 'done'; }), nt = c(function (x) { return x.h.c === 'chk' && !x.h.q; }), nr = c(function (x) { return x.h.q; }), pb = c(function (x) { return x.h.c === 'late' || x.h.c === 'you'; });
+        var yp = c(function (x) { return x.h.c === 'you'; }), rd = c(function (x) { return x.h.c === 'late'; }), rest = never + offN;
+        if (yp && !rd) return (yp === 1 ? '1 pick waits for you.' : yp + ' picks wait for you.') + ' Everything else is with the team.';
+        return (yp ? yp + (yp === 1 ? ' helper waits' : ' helpers wait') + ' for your pick. ' : '') + (rd ? rd + (rd === 1 ? ' has a problem the team is fixing. ' : ' have a problem the team is fixing. ') : '') + ok + ' all fine' + (nt ? ', ' + nt + ' left a note' : '') + (nr ? ', ' + nr + (nr === 1 ? ' has' : ' have') + ' not run lately' : '') + '.' + (rest ? ' ' + rest + ' not started or off.' : ''); })() + '</p></div>'
+      + '<section class="sec">' + top + '</section>'
+      + '<p class="key" aria-label="Colour key"><span><i class="dot late"></i>Problem</span><span><i class="dot"></i>Note for the team or not run lately</span><span><i class="dot done"></i>All fine</span><span><i class="dot wait"></i>Not started or off</span></p>' + '<p class="hint">Tap a helper to read its last report or write to the team.</p>'
+      + (A.length ? '<ul class="list">' + A.map(row).join('') + '</ul>' : '<p class="calm">No helpers yet.</p>')
+      + (O.length ? '<div class="grp">Off · ' + O.length + '</div>' + (S.more.toff ? '<ul class="list">' + O.map(row).join('') + '</ul>' : '') + '<button type="button" class="more" data-x="more" data-id="toff">' + (S.more.toff ? 'Hide' : 'Show ' + O.length) + '</button>' : '')
+      ;
+  }
+
+  /* ---------- 22.0.0 (14 Dec 2026, Dave Markovich: "users must have a clear, easy to follow, visually stunning ... dashboard of progress
+     to show users where they are in the process of things"): Progress is the home. One board, every project on its stage track,
+     how long since it really moved (worked out from the data: a step done, a message sent, a team run that moved it),
+     who it waits on, and this week's sending. Tap a project for the full story and your step. Nothing typed in by hand is shown
+     as progress; an empty value says so. ---------- */
+  var DAY = 864e5;
+  function fun() {   /* 7-day sending per project, from J8.funnel() (j8_funnel view); fetched once a minute */
+    if (!S.fun || Date.now() - S.fun.t > 6e4) {
+      if (!S.funBusy) { S.funBusy = true; Promise.resolve(safe(function () { return J().funnel(); }, null)).then(function (v) { S.funBusy = false; S.fun = { t: Date.now(), v: v || [] }; render(false); }, function () { S.funBusy = false; S.fun = { t: Date.now(), v: [] }; }); }
+    }
+    return S.fun ? S.fun.v : null;
+  }
+  function flow(id) {   /* id null = whole studio */
+    var F = fun(); if (!F) return null; var o = { sent: 0, replied: 0, calls: 0, paid: 0 };
+    F.forEach(function (r) { if (r.window !== '7d' || (id && r.engine !== id)) return; o.sent += +r.sent || 0; o.replied += +r.replied || 0; o.calls += +r.calls || 0; o.paid += +r.paid || 0; });
+    return o;
+  }
+  var MV = {};
+  function moved(p) { if (!MV[p.id]) MV[p.id] = moved0(p); return MV[p.id]; }
+  function moved0(p) {   /* the last real move: newest of a step done, a message sent, a team run that moved it. Lead cards are left out: the daily
+     due-date check rewrites them every morning, which is not progress. */
+    var best = { ts: NaN, what: '' };
+    function take(ts, what) { if (!isNaN(ts) && ts <= Date.now() + 6e4 && (isNaN(best.ts) || ts > best.ts)) best = { ts: ts, what: what }; }
+    (safe(function () { return J().tasks.list(); }, []) || []).forEach(function (k) { if (k.project_id === p.id && k.status === 'done') take(t(k.done_at), 'step done'); });
+    (safe(function () { return J().approvals.list(); }, []) || []).forEach(function (a) { if (a.product === p.id && a.status === 'sent') take(t(a.sent_at), 'message sent'); });
+    (safe(function () { return J().runs.list(); }, []) || []).forEach(function (r) { if (r.moved && (r.project === p.id || (r.projects || []).indexOf(p.id) >= 0)) take(t(r.ended || r.started), 'team moved it'); });
+    return best;
+  }
+  function ago(ts) {
+    if (isNaN(ts)) return 'No move recorded';
+    var m = Math.max(0, Date.now() - ts), h = Math.floor(m / 36e5), d = Math.floor(m / DAY);
+    return h < 1 ? 'Moved just now' : h < 24 ? 'Moved ' + h + 'h ago' : d === 1 ? 'Moved yesterday' : 'Moved ' + d + ' days ago';
+  }
+  function pace(p, mv) {   /* sky = moving (2 days), indigo = slow (3 to 6), red = stuck (7+ or never) */
+    if (grp(p) !== 'active') return 'wait';
+    var d = isNaN(mv.ts) ? 99 : (Date.now() - mv.ts) / DAY; return d <= 2 ? 'go' : d < 7 ? 'slow' : 'stuck';
+  }
+  function waits(p) {
+    var a = mineAp(p.id).length, s = steps().filter(function (x) { return x.k.project_id === p.id; }).length, n = a + s + (!a && !s && (you(p) || (grp(p) === 'active' && !stale(p) && asks(p))) ? 1 : 0);
+    if (n) return { c: 'you', w: 'You', n: n, a: a, s: s };
+    if (grp(p) === 'waiting') return { c: 'out', w: 'Outside answer' };
+    if (grp(p) === 'active') return { c: 'team', w: 'Team' };
+    return { c: 'off', w: frozen(p) ? 'Frozen' : grp(p) === 'done' ? 'Done' : 'Paused' };
+  }
+  function work(p) {   /* steps done of all steps in this project (dropped steps left out) */
+    var L = (safe(function () { return J().tasks.list(); }, []) || []).filter(function (k) { return k.project_id === p.id; });
+    return { done: L.filter(function (k) { return k.status === 'done'; }).length, all: L.length };
+  }
+  function STN() { return safe(function () { return stg({ stage: 1 }).ST; }, ['Idea', 'Building', 'Ready to test', 'Testing with users', 'Selling', 'Paying customers']); }
+  function trackHtml(p) {
+    var g = stg(p), ST = g ? g.ST : STN(), o = '';
+    for (var j = 0; j < ST.length; j++) o += '<i class="' + (!g ? '' : j < g.i ? 'on' : j === g.i ? 'now' : '') + '">' + (g && j === g.i ? '<b>' + esc(ST[j]) + '</b>' : '') + '</i>';
+    return '<span class="trk" role="img" aria-label="' + esc(g ? 'Stage ' + (g.i + 1) + ' of ' + g.N + ': ' + g.ST[g.i] : 'No stage set') + '" style="grid-template-columns:repeat(' + ST.length + ',1fr)">' + o + '</span>';
+  }
+  function boardRow(p) {
+    var key = 'pg:' + p.id, op = !!S.open[key], mv = moved(p), pc = pace(p, mv), w = waits(p), g = stg(p), ph = nothing(p.next) ? '' : first(p.next);
+    var det = '';
+    if (op) {
+      var wk = work(p), f = flow(p.id), full;
+      S.open['pgx:' + p.id] = true; full = projRow(p, 'pgx'); delete S.open['pgx:' + p.id];
+      var inner = (/<div class="det"[\s\S]*<\/div><\/li>$/.exec(full) || [''])[0].replace(/<\/li>$/, '').replace(stageLine(p), '');
+      det = '<div class="drill">'
+        + '<div class="facts">'
+        + '<div><span>Stage</span><b>' + (g ? (g.i + 1) + ' of ' + g.N + ', ' + esc(g.ST[g.i]) : 'Not set') + '</b>' + (g && g.i < g.N - 1 ? '<small>Next: ' + esc(g.ST[g.i + 1]) + '</small>' : '') + '</div>'
+        + '<div><span>Steps done</span><b>' + (wk.all ? wk.done + ' of ' + wk.all : 'None listed') + '</b>' + (wk.all ? '<em class="mini"><i style="width:' + Math.round(wk.done / wk.all * 100) + '%"></i></em>' : '') + '</div>'
+        + '<div><span>Last real move</span><b>' + (isNaN(mv.ts) ? 'None recorded' : esc(dShort(mv.ts))) + '</b>' + (mv.what ? '<small>' + esc(mv.what) + '</small>' : '') + '</div>'
+        + '<div><span>This week</span><b>' + (!f ? '…' : f.sent ? f.sent + ' sent, ' + f.replied + (f.replied === 1 ? ' reply' : ' replies') : 'Nothing sent') + '</b>' + (f && (f.calls || f.paid) ? '<small>' + f.calls + ' calls, ' + f.paid + ' paid</small>' : '') + '</div>'
+        + '</div>' + inner + '</div>';
+    }
+    return '<li class="brow ' + pc + (op ? ' open' : '') + '"><button type="button" class="bline" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '">'
+      + '<span class="bn"><span class="pdot"></span><span class="nm" dir="auto">' + esc(short(p.name)) + '</span>' + (ph ? '<span class="ph" dir="auto">' + esc(cut(ph, 70)) + '</span>' : '') + '</span>'
+      + trackHtml(p)
+      + '<span class="mv">' + esc(grp(p) === 'active' ? ago(mv.ts) : w.w) + '</span>'
+      + '<span class="wo ' + w.c + '">' + (w.c === 'you' ? 'You (' + w.n + ')' : esc(w.w)) + '</span>' + chev() + '</button>' + det + '</li>';
+  }
+  function vProgress() {
+    fun(); MV = {};
+    var A = projAll(), act = A.filter(function (p) { return !p.hidden && (grp(p) === 'active' || grp(p) === 'waiting'); }).sort(function (a, b) { return (need(b) - need(a)) || byOrder(a, b); });
+    var rest = A.filter(function (p) { return act.indexOf(p) < 0 && !(p.hidden && grp(p) === 'active'); }), hid = A.filter(function (p) { return p.hidden && grp(p) === 'active'; });
+    var P = act.map(function (p) { return pace(p, moved(p)); }), go = P.filter(function (x) { return x === 'go'; }).length, slow = P.filter(function (x) { return x === 'slow'; }).length, stuck = P.filter(function (x) { return x === 'stuck'; }).length;
+    var q = queue(), mine = steps().length, waitN = q.mine + mine + (qAsk() ? 1 : 0);
+    var d = safe(function () { return new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: TZ }); }, '');
+    var hr = Number(safe(function () { return new Date().toLocaleTimeString('en-GB', { hour: '2-digit', hour12: false, timeZone: TZ }); }, '12'));
+    var h = '<div class="hello"><h1>' + (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + ', Dave Markovich</h1><p>' + esc(d) + '</p></div>';
+    /* pulse: three plain facts, each one tap from its detail */
+    var m = safe(function () { return J().money.summary(); }, null), b = m && m.booked_ils != null ? Number(m.booked_ils) : null, f = flow(null);
+    h += '<div class="pulse">'
+      + '<div class="pm"><span class="pl">Money collected</span>' + (b == null ? '<b>Not recorded</b>' : '<b>' + ils(b) + '</b><small>of ' + ils(GOAL) + '</small>'
+        + '<span class="rail" role="img" aria-label="' + ils(b) + ' of ' + ils(GOAL) + '"><i style="width:' + Math.max(0.6, Math.min(100, b / GOAL * 100)).toFixed(2) + '%"></i>' + MILES.map(function (x) { return '<u style="left:' + (x / GOAL * 100) + '%"' + (b >= x ? ' class="hit"' : '') + '><span>' + (x >= 1000 ? (x / 1000) + 'k' : x) + '</span></u>'; }).join('') + '</span>') + '</div>'
+      + '<a class="pw' + (waitN ? ' you' : '') + '" href="../review/?embed=1" data-x="pop" data-t="Your approvals"><span class="pl">Waits for you</span><b>' + waitN + '</b><small>' + (waitN ? [q.mine ? q.mine + (q.mine === 1 ? ' draft' : ' drafts') : '', mine ? mine + (mine === 1 ? ' step' : ' steps') : '', qAsk() ? '1 question' : ''].filter(Boolean).join(', ') : 'Nothing right now') + '</small></a>'
+      + '<div class="pf"><span class="pl">This week, all projects</span>' + (!f ? '<b>…</b>' : '<b>' + f.sent + ' sent</b><small>' + f.replied + (f.replied === 1 ? ' reply' : ' replies') + ', ' + f.calls + (f.calls === 1 ? ' call' : ' calls') + ', ' + f.paid + ' paid</small>') + '</div>'
+      + '</div>';
+    /* the one thing to do now (was Today) */
+    h += vNext(nextUp());
+    /* the board */
+    var ST = STN();
+    h += '<section class="sec board"><h2>Where every project stands <span class="c">' + act.length + '</span></h2>'
+      + '<p class="sum">' + [go ? go + ' moving' : '', slow ? slow + ' slow' : '', stuck ? stuck + ' stuck' : ''].filter(Boolean).join(', ') + '</p>'
+      + '<div class="bhead" aria-hidden="true"><span>Project</span><span class="sh" style="grid-template-columns:repeat(' + ST.length + ',1fr)">' + ST.map(function (s) { return '<i>' + esc(s) + '</i>'; }).join('') + '</span><span>Last move</span><span>Waits on</span><span></span></div>'
+      + (act.length ? '<ul class="blist">' + act.map(boardRow).join('') + '</ul>' : '<p class="calm">No active projects.</p>')
+      + '<p class="key bkey"><span><i class="dot done"></i>Moved in the last 2 days</span><span><i class="dot act"></i>Quiet 3 to 6 days</span><span><i class="dot late"></i>Quiet a week or more</span><span><i class="dot you"></i>Waits on you</span></p>';
+    if (rest.length || hid.length) {
+      var o2 = !!S.more['g:rest'];
+      h += '<button type="button" class="more" data-x="more" data-id="g:rest">' + (o2 ? 'Hide paused and finished' : 'Paused, frozen and finished: ' + rest.length) + '</button>'
+        + (o2 ? '<ul class="list">' + rest.sort(byOrder).map(function (p) { return projRow(p, 'pr'); }).join('') + '</ul>' : '');
+    }
+    h += '</section>';
+    /* helpers, one line (was the Team tab) */
+    var R = safe(function () { return J().routines.list(); }, []) || [], on = R.filter(function (r) { return r.enabled; }).length;
+    h += '<p class="team1"><a href="#team">Helpers: ' + on + ' of ' + R.length + ' on</a><a href="#talk">Write to the team</a></p>';
+    return h;
+  }
+
+  /* ---------- nav ---------- */
+  var TABS = [['home', 'Progress', 'today'], ['approvals', 'Approve', 'ok'], ['talk', 'Talk', 'talk']];
+  var ROUTES = ['home', 'today', 'projects', 'talk', 'team'];   /* 22.0.0: older screens still open by link */
+  function nav() {
+    var q = S.ready ? queue().mine + (qAsk() ? 1 : 0) : 0;
+    var a = function (cls) { return TABS.map(function (x) { var ap = x[0] === 'approvals'; return '<a class="' + cls + '" href="' + (ap ? '../review/?embed=1" data-x="pop" data-t="Your approvals' : '#' + x[0]) + '"' + (S.tab === x[0] ? ' aria-current="page"' : '') + '>' + icon(x[2]) + '<span>' + x[1] + '</span>' + (x[0] === 'approvals' && q ? '<span class="n">' + q + '</span>' : '') + '</a>'; }).join(''); };
+    document.getElementById('tabs').innerHTML = S.ready ? a('tab') : ''; document.getElementById('dock').innerHTML = S.ready ? a('') : ''; document.body.classList.toggle('out', !S.ready);
+    var st = safe(function () { return J().status(); }, {}), lv = document.getElementById('live');
+    lv.textContent = st.connected ? 'Up to date' : S.ready ? 'Offline' : ''; lv.className = 'live' + (st.connected ? '' : ' off');
+  }
+  var last = '';
+  function render(force) {
+    if (!S.ready) return;
+    var a = document.activeElement; if (!force && a && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) return;
+    if (!force && [].some.call(pg.querySelectorAll('textarea'), function (x) { return x.value.trim(); })) return;   /* 21.0.3: never wipe unsent words */
+    var h = S.tab === 'projects' ? vProjects() : S.tab === 'talk' ? vTalk() : S.tab === 'team' ? vTeam() : S.tab === 'today' ? vToday() : vProgress();
+    h = keyFit(h); nav(); if (h !== last || force) { last = h; pg.innerHTML = h; restore(); }
+  }
+  function keyFit(h) {   /* 21.8.0: a colour key shows only the colours used on this screen */
+    var body = h.replace(/<p class="key"[\s\S]*?<\/p>/g, ''), used = {};
+    body.replace(/class="dot ?([a-z]*)"/g, function (m0, c) { used[c || 'none'] = 1; return m0; });
+    return h.replace(/<p class="key"([^>]*)>([\s\S]*?)<\/p>/g, function (m0, at, inner) {
+      var L = inner.match(/<span><i class="dot ?[a-z]*"><\/i>[^<]*<\/span>/g) || [];
+      L = L.filter(function (x) { var c = (/class="dot ?([a-z]*)"/.exec(x) || [])[1] || 'none'; return used[c]; });
+      return L.length > 1 ? '<p class="key"' + at + '>' + L.join('') + '</p>' : '';
+    });
+  }
+  function restore() {   /* 21.2.0: every redraw puts back what you were typing, so no tap ever wipes it */
+    var sp = pg.querySelector('#ask select'); if (sp && S.typed.askP) sp.value = S.typed.askP;
+    [].forEach.call(pg.querySelectorAll('form'), function (f) { var k = f.id === 'ask' ? 'ask' : f.getAttribute('data-k'), v = k && S.typed[k]; if (v && f.elements.t && !f.elements.t.value) f.elements.t.value = v; });
+  }
+  document.addEventListener('input', function (e) {
+    var f = e.target.closest && e.target.closest('form'); if (f && f.id === 'ask' && e.target.name === 'p') { S.typed.askP = e.target.value; return; } if (!f || e.target.name !== 't' || f.closest('.pop')) return;
+    var k = f.id === 'ask' ? 'ask' : f.getAttribute('data-k'); if (!k) return;
+    if (e.target.value.trim()) S.typed[k] = e.target.value; else delete S.typed[k];
+  });
+  function route() { var h = (location.hash || '#home').slice(1), sid = (/^today\/([\w-]{1,80})$/.exec(h) || [])[1]; if (sid) { h = 'today'; S.open['s:' + sid] = true; S.more.steps = true; }
+    S.tab = ROUTES.indexOf(h) >= 0 ? h : 'home'; last = ''; var to = document.getElementById('toast'); if (to) to.className = 'toast'; render(true); var el = sid && document.querySelector('[data-id="s:' + sid + '"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' }); else window.scrollTo(0, 0); }
+
+  /* ---------- actions ---------- */
+  var tt;
+  function toast(msg, undo, err, ms) {
+    var el = document.getElementById('toast'), ub = document.getElementById('undo');
+    el.querySelector('span').textContent = msg; el.className = 'toast show' + (err ? ' err' : ''); ub.hidden = !undo; S.undo = undo || null;
+    clearTimeout(tt); tt = setTimeout(function () { el.className = 'toast'; S.undo = null; }, ms || (undo ? 6000 : 3000));
+  }
+  document.getElementById('undo').addEventListener('click', function () { var u = S.undo; S.undo = null; document.getElementById('toast').className = 'toast'; if (u) u(); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-x]'); if (!b || b.closest('.pop')) return;
+    var x = b.getAttribute('data-x'), id = b.getAttribute('data-id');
+    if (x === 'open') { clearTimeout(tt); document.getElementById('toast').className = 'toast'; S.undo = null; }
+    if (x === 'win') { e.preventDefault(); openWin(b.getAttribute('href')); return; }
+    if (x === 'sheet') { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); openSheet(b.getAttribute('href'), b.getAttribute('data-t') || 'Step', b.getAttribute('data-k')); return; }
+    if (x === 'answer') {
+      var v = b.getAttribute('data-v'), tk = safe(function () { return J().tasks.get(id); }, null), pr = (tk && tk.project_id) || 'p-general';
+      [].forEach.call(b.parentNode.querySelectorAll('button'), function (z) { z.disabled = true; });
+      J().inbox.send(pr, v, id).then(function () { return J().tasks.done(id); }).then(function () {
+        toast('Saved: "' + cut(v, 40) + '". The team takes it from here.', function () { J().tasks.undo(id).then(function () { render(true); }); }, false, 8000); render(true);
+      }, function () { [].forEach.call(b.parentNode.querySelectorAll('button'), function (z) { z.disabled = false; }); toast('Not saved. Try again.', null, true); });
+      return;
+    }
+    if (x === 'pop') { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); openPop(b.getAttribute('href'), b.getAttribute('data-t') || 'J8NIX', b.getAttribute('data-full')); return; }
+    if (x === 'open') { S.open[id] = !S.open[id]; render(true); return; }
+    if (x === 'more') { S.more[id] = !S.more[id]; render(true); return; }
+    if (x === 'fix') { S.typed[id] = 'Please fix ' + (b.getAttribute('data-n') || 'this helper') + '. It reported a problem on its last run.'; S.open['n:' + id] = true; render(true); var ta = pg.querySelector('form[data-k="' + id + '"] textarea'); if (ta) ta.focus(); return; }
+    if (x === 'done') {
+      b.disabled = true;
+      J().tasks.done(id).then(function () { toast('Done. Next step is on top.', function () { J().tasks.undo(id).then(function () { render(true); }); }); render(true); },
+        function () { b.disabled = false; toast('Not saved. Try again.', null, true); });
+    }
+  });
+  pg.addEventListener('submit', function (e) {
+    e.preventDefault(); var f = e.target; if (!f.elements.t) return; var txt = f.elements.t.value.trim(); if (!txt) return;
+    var btn = f.querySelector('button[type=submit]'); btn.disabled = true;
+    var k = f.getAttribute('data-k') || '', proj, task = null;
+    if (f.id === 'ask') proj = f.elements.p.value;
+    else if (k.indexOf('p:') === 0) proj = k.slice(2);
+    else if (k.indexOf('t:') === 0) { task = k.slice(2); var tk = safe(function () { return J().tasks.get(task); }, null); proj = (tk && tk.project_id) || 'p-general'; }
+    else if (k.indexOf('r:') === 0) { proj = 'p-general'; var rr = (safe(function () { return J().routines.list(); }, []) || []).filter(function (x) { return x.id === k.slice(2); })[0]; if (rr) txt = clean(rr.name || rr.arm) + ': ' + txt; }
+    J().inbox.send(proj, txt, task).then(function () { f.elements.t.value = ''; delete S.typed[f.id === 'ask' ? 'ask' : k]; btn.disabled = false; render(true); toast('Saved at ' + hhmm(Date.now()) + '. Sent to the ' + (proj === 'p-general' ? 'whole team' : projName(proj) + ' team') + '. The team usually answers within the hour.', null, false, 9000); },
+      function () { btn.disabled = false; toast('Not sent. Your words are still in the box. Try again.', null, true); });
+  });
+  window.addEventListener('hashchange', route);
+
+  /* ---------- sign in (same email code as the rest of J8NIX) ---------- */
+  function gate(step, msg, typed) {
+    S.ready = false; nav();
+    var saved = typed || ''; if (!saved) try { saved = localStorage.getItem('j8v4:email') || ''; } catch (e) { }
+    pg.innerHTML = '<div class="gate"><h1>Sign in to J8NIX</h1>'
+      + (step === 'code' ? '<p>We sent a code to <b>' + esc(S.mail || 'your email') + '</b>. Type it here. <button type="button" class="lnk" id="chg">Change email</button></p><form id="g"><input name="v" inputmode="numeric" autocomplete="one-time-code" placeholder="Code" aria-label="Code" value="' + esc(step === 'code' ? (typed || '') : '') + '" required>'
+        : '<p>We email you a short code. No password.</p><form id="g"><input name="v" type="email" autocomplete="email" placeholder="Your email" aria-label="Your email" value="' + esc(saved) + '" required>')
+      + '<button class="btn pri" type="submit">' + (step === 'code' ? 'Sign in' : 'Email me a code') + '</button></form><div class="msg" role="alert">' + esc(msg || '') + '</div></div>';
+    var f = document.getElementById('g'), cg = document.getElementById('chg'); f.elements.v.focus(); if (cg) cg.onclick = function () { gate('email', '', S.mail); };
+    f.onsubmit = function (e) {
+      e.preventDefault(); e.stopPropagation(); var v = f.elements.v.value.trim(); f.querySelector('button').disabled = true;
+      if (step === 'code') J().auth.verifyCode(null, v).then(function (ok) { if (ok) start(); else gate('code', 'That code did not work. Check it and try again.', v); }, function () { gate('code', 'That code did not work. Check it and try again.', v); });
+      else J().auth.sendLink(v).then(function () { S.mail = v; gate('code'); }, function () { gate('email', 'Could not send the email. Check the address.', v); });
+    };
+  }
+  /* 21.0.1: a sign-in link from the email lands here (/j8/ forwards its token); finish it, then clean the address */
+  function linkIn() {
+    var s = location.search, h = location.hash;
+    if (!/[?&]token_hash=/.test(s) && h.indexOf('refresh_token=') < 0) return Promise.resolve();
+    var go = safe(function () { return J().auth.signInWithLink(location.href); }, null);
+    return Promise.resolve(go).catch(function () {}).then(function () { history.replaceState(null, '', location.pathname); });
+  }
+  var wired = false;
+  function start() {
+    if (!wired) { wired = true; ['approvals', 'comments', 'projects', 'tasks', 'runs', 'routines', 'money'].forEach(function (c) { J().on(c, function () { render(false); }); }); }
+    nav(); pg.innerHTML = '<p class="calm">Opening J8NIX…</p>';
+    linkIn().then(function () { return J().connect(); }).then(function (ok) {
+      var st = J().status();
+      if (!ok && st.error === 'signed_out') { gate('email'); return; }
+      if (!ok && st.error === 'no_org') { pg.innerHTML = '<div class="gate"><h1>No workspace</h1><p>This account is not in the 3Shamrocks workspace.</p></div>'; return; }
+      S.ready = true; route();
+    }, function () { gate('email', 'Could not connect. Try again.'); });
+  }
+  window.J8V22 = { VER: VER, start: start };
+  if (!window.J8V22_NO_AUTOSTART) start();
+})();
