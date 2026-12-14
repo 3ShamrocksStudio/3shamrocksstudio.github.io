@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#F2F5FC">
 <title>J8NIX preview</title>
@@ -12,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="J8NIX">
 <link rel="icon" type="image/svg+xml" href="../icons/j8-icon-2026-12-01.svg">
 <link rel="apple-touch-icon" href="../icons/j8-touch-180-2026-12-01.png">
-<link rel="stylesheet" href="v22.css?v=22.0.2">
+<link rel="stylesheet" href="v22.css?v=22.0.3">
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -72,6 +73,9 @@ window.J8V22_NO_AUTOSTART = true;
   D.dt.forEach(function (r) { data.tasks[r[0]] = { project_id: r[1], title: r[2], sev: r[3], due: r[4], link: r[5], link_text: r[6], minutes: r[7], created_at: r[8], owner: 'dave', status: 'open', extra: r[9] ? { ask: { options: ['Yes', 'No'] } } : {} }; });
   D.ap.forEach(function (r) { data.approvals[r[0]] = { kind: r[1], product: r[2], created: r[3], rank: r[4], source: r[5], status: 'pending', label: '' }; });
   Object.keys(D.ls).forEach(function (pid) { data.approvals['sent-' + pid] = { kind: 'outreach', product: pid, status: 'sent', sent_at: D.ls[pid] }; });
+  /* last 7 days, as counted from the live drafts when the snapshot was taken: sent at each project's last send time (so "last move" is unchanged), answers an hour before the snapshot */
+  (D.wk || []).forEach(function (r) { var at = new Date(new Date(D.at).getTime() - 36e5).toISOString(), s = D.ls[r[0]] || new Date(new Date(D.at).getTime() - 864e5).toISOString();
+    for (var i = 0; i < r[1]; i++) data.approvals['wk-' + r[0] + '-' + i] = { kind: 'outreach', product: r[0], status: 'sent', sent_at: s, extra: i < r[2] ? { replied_at: at, outcome: i < r[3] ? 'interest' : 'other' } : {} }; });
   D.ms.forEach(function (r) { data.comments['m' + (n++)] = { approval_id: r[0], at: r[1], status: r[2], author: 'dave', text: '' }; });
   Object.keys(D.rn).forEach(function (pid) { data.runs['r-' + pid] = { project: pid, projects: [pid], ended: D.rn[pid], moved: true, arm: 'run-' + pid }; });
   for (var k = 0; k < D.rt[1]; k++) data.routines['h' + k] = { name: 'Helper ' + (k + 1), enabled: k < D.rt[0] };
@@ -95,7 +99,7 @@ window.J8V22_NO_AUTOSTART = true;
     funnel: function () { return Promise.resolve(D.fn.map(function (r) { return { engine: r[0], window: '7d', sent: r[1], replied: r[2], calls: r[3], paid: r[4] }; })); }
   };
   window.J8 = api;
-  var s = document.createElement('script'); s.src = 'v22.js?v=22.0.2'; s.onload = function () { window.J8V22.start(); }; document.body.appendChild(s);
+  var s = document.createElement('script'); s.src = 'v22.js?v=22.0.3'; s.onload = function () { window.J8V22.start(); }; document.body.appendChild(s);
 })();
 </script>
 </body>

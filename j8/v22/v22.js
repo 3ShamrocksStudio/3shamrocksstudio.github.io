@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '22.0.2', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '22.0.3', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };   /* typed: what you wrote and have not sent, per box */
   var pg = document.getElementById('pg');
 
@@ -516,17 +516,27 @@
      who it waits on, and this week's sending. Tap a project for the full story and your step. Nothing typed in by hand is shown
      as progress; an empty value says so. ---------- */
   var DAY = 864e5;
-  function fun() {   /* 7-day sending per project, from J8.funnel() (j8_funnel view); fetched once a minute */
-    if (!S.fun || Date.now() - S.fun.t > 6e4) {
-      if (!S.funBusy) { S.funBusy = true; Promise.resolve(safe(function () { return J().funnel(); }, null)).then(function (v) { S.funBusy = false; S.fun = { t: Date.now(), v: v || [] }; render(false); }, function () { S.funBusy = false; S.fun = { t: Date.now(), v: [] }; }); }
-    }
-    return S.fun ? S.fun.v : null;
+  /* last 7 days, worked out from the drafts themselves: sent = sent_at in the window; answers = a real person wrote back in the window
+     (auto-replies and bounces left out); interested = the answer was a reply or interest. j8_funnel is not used here: its 7-day
+     window counts by the day a draft was written, not the day it was sent. */
+  var WK = { t: 0, v: null };
+  function week() {
+    if (Date.now() - WK.t < 3e4 && WK.v) return WK.v;
+    var L = safe(function () { return J().approvals.list(); }, null); if (!L) return null;
+    var from = Date.now() - 7 * DAY, o = {};
+    L.forEach(function (a) {
+      if (a.status !== 'sent') return; var k = a.product || '', x = o[k] || (o[k] = { sent: 0, ans: 0, warm: 0 }), ex = a.extra || {}, r = t(ex.replied_at);
+      if (t(a.sent_at) >= from) x.sent++;
+      if (r >= from && !/^(auto|bounced)$/.test(String(ex.outcome || ''))) { x.ans++; if (/^(reply|interest)$/.test(String(ex.outcome || ''))) x.warm++; }
+    });
+    WK = { t: Date.now(), v: o }; return o;
   }
-  function flow(id) {   /* id null = whole studio */
-    var F = fun(); if (!F) return null; var o = { sent: 0, replied: 0, calls: 0, paid: 0 };
-    F.forEach(function (r) { if (r.window !== '7d' || (id && r.engine !== id)) return; o.sent += +r.sent || 0; o.replied += +r.replied || 0; o.calls += +r.calls || 0; o.paid += +r.paid || 0; });
+  function flow(id) {   /* id null = whole studio; null when the drafts could not be read */
+    var W = week(); if (!W) return null; var o = { sent: 0, ans: 0, warm: 0 };
+    Object.keys(W).forEach(function (k) { if (id && k !== id) return; o.sent += W[k].sent; o.ans += W[k].ans; o.warm += W[k].warm; });
     return o;
   }
+  function flowTxt(f) { return f.ans + (f.ans === 1 ? ' answer' : ' answers') + ', ' + f.warm + ' interested'; }
   var MV = {};
   function moved(p) { if (!MV[p.id]) MV[p.id] = moved0(p); return MV[p.id]; }
   function moved0(p) {   /* the last real move: newest of a step done, a message sent, a team run that moved it. Lead cards are left out: the daily
@@ -548,8 +558,8 @@
     var d = isNaN(mv.ts) ? 99 : Math.floor((Date.now() - mv.ts) / DAY); return d <= 2 ? 'go' : d < 7 ? 'slow' : 'stuck';   /* same whole days as the words */
   }
   function waits(p) {
-    var a = mineAp(p.id).length, s = steps().filter(function (x) { return x.k.project_id === p.id; }).length, n = a + s + (!a && !s && (you(p) || (grp(p) === 'active' && !stale(p) && asks(p))) ? 1 : 0);
-    if (n) return { c: 'you', w: 'You', n: n, a: a, s: s };
+    var a = mineAp(p.id).length, s = steps().filter(function (x) { return x.k.project_id === p.id; }).length, n = a + s;   /* the same drafts and steps the total counts */
+    if (n || you(p) || (grp(p) === 'active' && !stale(p) && asks(p))) return { c: 'you', w: 'You', n: n, a: a, s: s };
     if (grp(p) === 'waiting') return { c: 'out', w: 'Outside answer' };
     if (grp(p) === 'active') return { c: 'team', w: 'Team' };
     return { c: 'off', w: frozen(p) ? 'Frozen' : grp(p) === 'done' ? 'Done' : 'Paused' };
@@ -576,19 +586,19 @@
         + '<div><span>Stage</span><b>' + (g ? (g.i + 1) + ' of ' + g.N + ', ' + esc(g.ST[g.i]) : 'Not set') + '</b>' + (g && g.i < g.N - 1 ? '<small>Next: ' + esc(g.ST[g.i + 1]) + '</small>' : '') + '</div>'
         + '<div><span>Steps done</span><b>' + (wk.all ? wk.done + ' of ' + wk.all : 'None listed') + '</b>' + (wk.all ? '<em class="mini"><i style="width:' + Math.round(wk.done / wk.all * 100) + '%"></i></em>' : '') + '</div>'
         + '<div><span>Last real move</span><b>' + (isNaN(mv.ts) ? 'None recorded' : esc(dShort(mv.ts))) + '</b>' + (mv.what ? '<small>' + esc(mv.what) + '</small>' : '') + '</div>'
-        + '<div><span>This week</span><b>' + (!f ? '…' : f.sent ? f.sent + ' sent, ' + f.replied + (f.replied === 1 ? ' reply' : ' replies') : 'Nothing sent') + '</b>' + (f && (f.calls || f.paid) ? '<small>' + f.calls + ' calls, ' + f.paid + ' paid</small>' : '') + '</div>'
+        + '<div><span>Last 7 days</span><b>' + (!f ? 'Not available' : f.sent ? f.sent + ' sent' : 'Nothing sent') + '</b>' + (f && (f.sent || f.ans) ? '<small>' + flowTxt(f) + '</small>' : '') + '</div>'
         + '</div>' + inner + '</div>';
     }
     return '<li class="brow ' + pc + (op ? ' open' : '') + '"><button type="button" class="bline" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '">'
       + '<span class="bn"><span class="pdot"></span><span class="nm" dir="auto">' + esc(short(p.name)) + '</span>' + (ph ? '<span class="ph" dir="auto">' + esc(cut(ph, 70)) + '</span>' : '') + '</span>'
       + trackHtml(p)
       + '<span class="mv">' + esc(grp(p) === 'active' ? ago(mv.ts) : 'Last update ' + (upd(p) || 'not recorded')) + '</span>'
-      + '<span class="wo ' + w.c + '">' + (w.c === 'you' ? 'You (' + w.n + ')' : esc(w.w)) + '</span>' + chev() + '</button>' + det + '</li>';
+      + '<span class="wo ' + w.c + '">' + (w.c === 'you' ? (w.n ? 'You (' + w.n + ')' : 'You') : esc(w.w)) + '</span>' + chev() + '</button>' + det + '</li>';
   }
   function vProgress() {
-    fun(); MV = {};
+    MV = {}; WK.t = 0;
     var A = projAll(), act = A.filter(function (p) { return !p.hidden && (grp(p) === 'active' || grp(p) === 'waiting'); }).sort(function (a, b) { return (need(b) - need(a)) || byOrder(a, b); });
-    var rest = A.filter(function (p) { return act.indexOf(p) < 0 && !(p.hidden && grp(p) === 'active'); }), hid = A.filter(function (p) { return p.hidden && grp(p) === 'active'; });
+    var rest = A.filter(function (p) { return !p.hidden && act.indexOf(p) < 0; });   /* hidden projects stay hidden, as on Projects */
     var P = act.map(function (p) { return pace(p, moved(p)); }), go = P.filter(function (x) { return x === 'go'; }).length, slow = P.filter(function (x) { return x === 'slow'; }).length, stuck = P.filter(function (x) { return x === 'stuck'; }).length;
     var q = queue(), mine = steps().length, waitN = q.mine + mine + (qAsk() ? 1 : 0);
     var d = safe(function () { return new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: TZ }); }, '');
@@ -600,7 +610,7 @@
       + '<div class="pm"><span class="pl">Money collected</span>' + (b == null ? '<b>Not recorded</b>' : '<b>' + ils(b) + '</b><small>of ' + ils(GOAL) + '</small>'
         + '<span class="rail" role="img" aria-label="' + ils(b) + ' of ' + ils(GOAL) + '"><i style="width:' + Math.max(0.6, Math.min(100, b / GOAL * 100)).toFixed(2) + '%"></i>' + MILES.map(function (x) { return '<u style="left:' + (x / GOAL * 100) + '%"' + (b >= x ? ' class="hit"' : '') + '><span>' + (x >= 1000 ? (x / 1000) + 'k' : x) + '</span></u>'; }).join('') + '</span>') + '</div>'
       + '<a class="pw' + (waitN ? ' you' : '') + '" href="../review/?embed=1" data-x="pop" data-t="Your approvals"><span class="pl">Waits for you</span><b>' + waitN + '</b><small>' + (waitN ? [q.mine ? q.mine + (q.mine === 1 ? ' draft' : ' drafts') : '', mine ? mine + (mine === 1 ? ' step' : ' steps') : '', qAsk() ? '1 question' : ''].filter(Boolean).join(', ') : 'Nothing right now') + '</small></a>'
-      + '<div class="pf"><span class="pl">This week, all projects</span>' + (!f ? '<b>…</b>' : '<b>' + f.sent + ' sent</b><small>' + f.replied + (f.replied === 1 ? ' reply' : ' replies') + ', ' + f.calls + (f.calls === 1 ? ' call' : ' calls') + ', ' + f.paid + ' paid</small>') + '</div>'
+      + '<div class="pf"><span class="pl">Last 7 days, all projects</span>' + (!f ? '<b>Not available</b>' : '<b>' + f.sent + ' sent</b><small>' + flowTxt(f) + '</small>') + '</div>'
       + '</div>';
     /* the one thing to do now (was Today) */
     h += vNext(nextUp());
@@ -609,8 +619,8 @@
       + '<p class="sum">' + [go ? go + ' moving' : '', slow ? slow + ' slow' : '', stuck ? stuck + ' stuck' : ''].filter(Boolean).join(', ') + '</p>'
       + '<div class="bhead" aria-hidden="true"><span>Project</span><span>Stage</span><span>Last move</span><span>Waits on</span><span></span></div>'
       + (act.length ? '<ul class="blist">' + act.map(boardRow).join('') + '</ul>' : '<p class="calm">No active projects.</p>')
-      + '<p class="key bkey"><span><i class="dot done"></i>Moved in the last 2 days</span><span><i class="dot act"></i>Quiet 3 to 6 days</span><span><i class="dot late"></i>Quiet a week or more</span><span><i class="dot you"></i>Waits on you</span></p>';
-    if (rest.length || hid.length) {
+      + '<p class="bkey">' + [['go', 'Moved in the last 2 days', go], ['slow', 'Quiet 3 to 6 days', slow], ['stuck', 'Quiet a week or more', stuck], ['wait', 'Waiting for an outside answer', P.filter(function (x) { return x === 'wait'; }).length]].filter(function (k) { return k[2]; }).map(function (k) { return '<span class="brow ' + k[0] + '"><i class="pdot"></i>' + k[1] + '</span>'; }).join('') + '</p>';
+    if (rest.length) {
       var o2 = !!S.more['g:rest'];
       h += '<button type="button" class="more" data-x="more" data-id="g:rest">' + (o2 ? 'Hide paused and finished' : 'Paused, frozen and finished: ' + rest.length) + '</button>'
         + (o2 ? '<ul class="list">' + rest.sort(byOrder).map(function (p) { return projRow(p, 'pr'); }).join('') + '</ul>' : '');

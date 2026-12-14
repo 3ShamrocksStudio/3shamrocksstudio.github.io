@@ -378,7 +378,9 @@ a{color:var(--ink)}
 .mini{display:block;height:5px;border-radius:3px;background:var(--sky-2);margin-top:5px;overflow:hidden}
 .mini i{display:block;height:100%;background:var(--sky)}
 .drill .det{padding:8px 0 0;border:0;background:none}
-.bkey{margin-top:10px}
+.bkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 2px 18px;font-size:13px;color:var(--ink-3)}
+.bkey span{display:inline-flex;align-items:center;gap:7px;position:relative}
+.bkey .pdot{position:static;display:inline-block}
 .team1{display:flex;gap:18px;flex-wrap:wrap;margin:4px 2px 28px;font-size:14px}
 .team1 a{color:var(--ink-2);min-height:44px;display:inline-flex;align-items:center}
 @media (min-width:760px){
