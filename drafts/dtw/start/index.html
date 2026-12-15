@@ -211,7 +211,7 @@ var K='sb_publishable_ZSMgkwuVwKwqrMgEIlG4Nw_-CmQ_Yct',U='https://otkvebgrdiayjn
 var $=function(i){return document.getElementById(i)};
 var p=(new URLSearchParams(location.search).get('p')||'monthly').toLowerCase(); if(!Object.prototype.hasOwnProperty.call(O,p))p='monthly';
 var o=O[p];
-if(o.direct&&!PAY[p]){o.go='לשלוח את הפרטים';o.tot='₪342.20';o.totl='לחודש, כולל מע״מ';o.lede='כמה פרטים על העסק והאתר. קישור לתשלום מאובטח ב-<bdi>morning</bdi> יגיע אליכם במייל.';o.steps[0]=['תוך יום עבודה','קישור לתשלום מאובטח ב-morning במייל, והקבלה מגיעה מיד אחרי התשלום.'];}
+if(o.direct&&!PAY[p]){o.go='לשלוח את הפרטים';o.tot='₪342.20';o.totl='לחודש, כולל מע״מ';o.lede='כמה פרטים על העסק והאתר. קישור לתשלום מאובטח ב-<bdi>morning</bdi> יגיע אליכם במייל.';o.steps.splice(0,2,['תוך יום עבודה','מייל ממני עם קישור לתשלום מאובטח ב-morning. אם צריך, אבקש גם גישה לאתר ולפרופיל בגוגל.']);}
 document.title=o.h+' | 3Shamrocks Studio';
 $('h1').textContent=o.h;
 $('price').innerHTML='<span class="num"><bdi dir="ltr"><span class="ils">₪</span>'+o.n+'</bdi></span><small>'+o.per+'</small>';
