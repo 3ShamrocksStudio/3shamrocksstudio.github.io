@@ -182,7 +182,7 @@ h2{font-size:clamp(34px,5vw,64px)}
   .screen{aspect-ratio:9/19;border:9px solid var(--surface-2);border-radius:30px;box-shadow:0 0 0 1px var(--border-strong),0 0 0 3px var(--bg),0 0 0 4px var(--border)}
   .screen::before{content:"";position:absolute;top:6px;left:50%;width:34%;height:14px;transform:translateX(-50%);background:var(--surface-2);border-radius:10px;z-index:7}
   .mm-ok{height:44%;translate:-58% 0}
-  .mk-page{top:24px}
+  .screen .mk-page{top:24px}
 }
 
 /* the 2009 site (its own era brand, scoped as data-brand="moshe-2009") */
@@ -318,8 +318,9 @@ h2{font-size:clamp(34px,5vw,64px)}
   .pair{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:repeat(4,auto);column-gap:var(--space-8);row-gap:0}
   .pair article{display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start}
   .pair .o-rest{align-self:start}
-  .o-revive{padding-top:var(--space-6)}
-  .o-revive .o-title{align-self:end}
+  /* the light fix starts where its own title starts, so no empty band sits inside it */
+  .o-revive{padding-top:0;border-top:0}
+  .o-revive .o-title{align-self:end;padding-top:var(--space-5);border-top:3px solid var(--teal)}
   /* the full-build card paints per row, so its panel ends where its own content ends */
   .o-face{padding:0;background:none;border-top:0;border-radius:0}
   .o-face>*{margin:0;background:var(--surface-2);padding-inline:var(--space-7)}
