@@ -2168,47 +2168,59 @@ function _flRender(id){ var w=document.getElementById('fl-wrap'), o=_liveEvents[
    SH✡MER app (👥 צוות שומרים). The alert rings their phone until they answer, and their answer comes back
    here. Each leader row says what actually happened: not sent, sent and waiting, answered, asked for help,
    or no answer in 2 minutes (then: call them). Nothing on this step pretends to send what it doesn't. */
-var FL_TM_ST={sent:['wait','נשלחה, ממתינים לתשובה'],ok:['ok','ענו: הכול בסדר'],coded:['ok','אישרו שקיבלו'],help:['bad','ביקשו עזרה. התקשרו עכשיו או צרו קשר בקשר'],noans:['bad','אין מענה אחרי 2 דקות. התקשרו או צרו קשר בקשר'],fail:['bad','לא נשלחה. התקשרו או צרו קשר בקשר'],stopped:['','ההתראה נעצרה']};
-var FL_TM_SH={sent:'ממתינים לתשובה',ok:'הכול בסדר',coded:'אישרו',help:'ביקשו עזרה',noans:'אין מענה',fail:'לא נשלחה',stopped:'נעצרה'}, FL_TM_WAIT=120000;
+var FL_TM_ST={sent:['wait','נשלחה, ממתינים לתשובה'],ok:['ok','ענו: הכול בסדר'],coded:['ok','אישרו שקיבלו'],help:['bad','ביקשו עזרה. התקשרו עכשיו או פנו בקשר'],noans:['bad','אין מענה אחרי 2 דקות. התקשרו או פנו בקשר'],fail:['bad','לא נשלחה. התקשרו או פנו בקשר'],unconf:['bad','לא התקבל אישור שההתראה יצאה. התקשרו או פנו בקשר'],over:['wait','הוחלפה בהתראה חדשה יותר מאירוע אחר'],stopped:['','ההתראה נעצרה']};
+var FL_TM_SH={sent:'ממתינים לתשובה',ok:'הכול בסדר',coded:'אישרו',help:'ביקשו עזרה',noans:'אין מענה',fail:'לא נשלחה',unconf:'לא אושרה שליחה',over:'הוחלפה בהתראה חדשה יותר',stopped:'נעצרה'}, FL_TM_WAIT=120000;
 function _flTeamMode(){ try{ if(typeof TEAM==='undefined'||typeof teamSend!=='function'||(typeof CLIENT!=='undefined'&&CLIENT&&CLIENT.demo)) return 'demo'; return TEAM.ready?'live':'wait'; }catch(e){ return 'demo'; } }
 function _flTeamList(){ var m=_flTeamMode();
  if(m==='demo') return [{u:'dm1',n:'ראש צוות צפון (הדגמה)'},{u:'dm2',n:'ראש צוות מרכז (הדגמה)'}];
  if(m!=='live') return []; return Object.keys(TEAM.leaders||{}).map(function(u){ return {u:u,n:_flClean((TEAM.leaders[u]||{}).name||'ראש צוות').slice(0,40)}; }); }
-/* the status lives on the event's own record. A live answer to this alert wins; with no answer in 2 minutes it is
-   "no answer", also after a reload or when the same leader was alerted again from elsewhere */
+/* the status lives on the event's own record. A live answer to this alert wins. A newer alert to the same leader
+   (one alert slot per leader) shows as replaced, with that alert's answer. "No answer" is decided only while the
+   team connection is up, so a reload or an offline console never invents it */
 function _flTeamSt(r){ if(!r) return null;
  if(r.demo){ if(r.st&&r.st!=='sent') return r.st; var t=Date.now()-(r.ts||0); return r.u==='dm1'?(t<3000?'sent':'ok'):(t<6000?'sent':'noans'); }
- try{ var o=(TEAM.out||{})[r.u]; if(o&&o.id===r.id&&o.st&&o.st!=='sent') return o.st; }catch(e){}
- var st=r.st||'sent'; if(st==='sent'&&r.ts&&Date.now()-r.ts>FL_TM_WAIT) return 'noans'; return st; }
+ var st=r.st||'sent'; if(st!=='sent'&&st!=='over') return st==='noans'?_flTeamLive(r,st):st;
+ var ready=false; try{ ready=!!TEAM.ready; }catch(e){} if(!ready) return st;
+ var o=null; try{ o=(TEAM.out||{})[r.u]; }catch(e){}
+ if(o&&o.id===r.id) return (o.st&&o.st!=='sent')?o.st:(Date.now()-r.ts>FL_TM_WAIT?'noans':'sent');
+ if(o&&o.ts>r.ts) return 'over';
+ return Date.now()-r.ts>FL_TM_WAIT?'noans':'sent'; }
+/* a late answer to an alert already marked "no answer" still counts */
+function _flTeamLive(r,st){ try{ var o=(TEAM.out||{})[r.u]; if(TEAM.ready&&o&&o.id===r.id&&o.st&&o.st!=='sent'&&o.st!=='noans') return o.st; }catch(e){} return st; }
+function _flTeamTxt(r,st){ var d=FL_TM_ST[st]; if(!d) return '';
+ if(st==='over'){ var o=null; try{ o=(TEAM.out||{})[r.u]; }catch(e){} return d[1]+(o&&FL_TM_SH[o.st]?'. שם: '+FL_TM_SH[o.st]:''); }
+ if(r&&r.demo&&st==='noans') return 'אין מענה (בהדגמה אחרי 6 שניות, בפועל אחרי 2 דקות). התקשרו או פנו בקשר';
+ return d[1]; }
 function _flTeamLast(v){ var last={}; (v||[]).forEach(function(r){ last[r.u]=r; }); return last; }
 function _flTeamSum(v){ var last=_flTeamLast(v); return Object.keys(last).map(function(u){ var r=last[u]; return r.n+': '+(FL_TM_SH[_flTeamSt(r)]||''); }).join('; '); }
-function _flTeamWarn(v){ var last=_flTeamLast(v); return Object.keys(last).some(function(u){ var st=_flTeamSt(last[u]); return st==='help'||st==='noans'||st==='fail'; }); }
+function _flTeamWarn(v){ var last=_flTeamLast(v); return Object.keys(last).some(function(u){ var st=_flTeamSt(last[u]); return st==='help'||st==='noans'||st==='fail'||st==='unconf'; }); }
 function _flTeamRec(id,rid,patch){ try{ var B=_boardLoad(), x=((B.flow||{})[id]||{v:{}}).v.team; if(!x||!Array.isArray(x.v)) return;
  x.v.forEach(function(r){ if(r.id===rid) for(var k in patch) r[k]=patch[k]; }); _boardSave(B); }catch(e){} }
-/* redraw only the team step, keeping the operator's ticks, so typing elsewhere in the flow is never lost */
+function _flClosed(id){ try{ var o=_liveEvents[id]; if(!o||o.closed) return true; return (((_boardLoad().reviews||{})[id]||{}).status)==='closed'; }catch(e){ return true; } }
+/* redraw only the team step, keeping exactly the operator's ticks and focus, so typing elsewhere is never lost */
 function _flTeamRedraw(){ try{ var id=_respOpenId, o=id&&_liveEvents[id], el=document.getElementById('fl-it-team'); if(!o||!el) return;
  var F=_flGet(id), it=null; for(var s=0;s<4&&!it;s++) it=_flItems(o,F,s).filter(function(z){ return z.k==='team'; })[0]; if(!it) return;
- var keep=[].map.call(el.querySelectorAll('.fl-tlb.on'),function(b){ return b.getAttribute('data-u'); }), foc=el.contains(document.activeElement);
+ var had=el.querySelectorAll('.fl-tlb').length>0, keep=[].map.call(el.querySelectorAll('.fl-tlb.on'),function(b){ return b.getAttribute('data-u'); }), ae=document.activeElement, fu=(ae&&el.contains(ae))?(ae.getAttribute('data-u')||ae.id||''):null;
  var t=document.createElement('div'); t.innerHTML=_flItemHtml(o,id,F,it,2); var n=t.firstChild; el.parentNode.replaceChild(n,el);
- keep.forEach(function(u){ [].forEach.call(n.querySelectorAll('.fl-tlb'),function(b){ if(b.getAttribute('data-u')===u){ b.classList.add('on'); b.setAttribute('aria-pressed','true'); } }); });
- if(foc) try{ (n.querySelector('#fl-tm-go')||n.querySelector('button')).focus(); }catch(e){}
+ if(had) [].forEach.call(n.querySelectorAll('.fl-tlb'),function(b){ var on=keep.indexOf(b.getAttribute('data-u'))>=0; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on)); });
+ if(fu!=null) try{ var fx=fu&&(n.querySelector('[data-u="'+(window.CSS&&CSS.escape?CSS.escape(fu):fu)+'"]')||document.getElementById(fu)); (fx||n.querySelector('button')).focus(); }catch(e){}
  _flTeamPaint(); }catch(e){} }
 function flTeamRetry(){ window._flTmFail=0; window._flTmInit=0; _flTeamRedraw(); }
+function _flTeamConnect(){ if(window._flTmInit||typeof teamInit!=='function') return; window._flTmInit=1;
+ Promise.race([teamInit(),new Promise(function(ok,no){ setTimeout(function(){ no(new Error('timeout')); },8000); })]).then(function(){ try{ teamLS('on',1); }catch(e){} window._flTmWarm=Date.now(); _flTeamRedraw(); setTimeout(_flTeamRedraw,5500); },
+  function(){ if(typeof TEAM!=='undefined'&&TEAM.ready){ window._flTmWarm=Date.now(); _flTeamRedraw(); return; } window._flTmInit=0; window._flTmFail=1; _flTeamRedraw(); }); }
 function _flTeamHtml(id,F){ var q=_jsq(id), L=_flTeamList(), m=_flTeamMode(), x=F.v.team, sent=(x&&!x.na&&Array.isArray(x.v))?x.v:[], h='', busy=!!window._flTmBusy;
  if(m==='wait'){
-  if(window._flTmFail) return '<div class="fl-tl-note" data-tmw="1" role="status">אין חיבור לצוות השומרים כרגע. מעדכנים את ראשי הצוות בקשר או בטלפון, ובוחרים ״לא רלוונטי״ עם הסיבה.</div><div class="fl-row fl-sub"><button type="button" class="fl-b2" onclick="flTeamRetry()">ניסיון חיבור נוסף</button></div>';
-  if(!window._flTmInit&&typeof teamInit==='function'){ window._flTmInit=1;
-   Promise.race([teamInit(),new Promise(function(ok,no){ setTimeout(function(){ no(new Error('timeout')); },8000); })]).then(function(){ try{ teamLS('on',1); }catch(e){} window._flTmWarm=Date.now(); _flTeamRedraw(); setTimeout(_flTeamRedraw,5500); },
-    function(){ if(typeof TEAM!=='undefined'&&TEAM.ready){ window._flTmWarm=Date.now(); _flTeamRedraw(); return; } window._flTmInit=0; window._flTmFail=1; _flTeamRedraw(); }); }
-  return '<div class="fl-tl-note" data-tmw="1" role="status">מתחברים לצוות השומרים…</div>'; }
+  if(window._flTmFail) return '<div class="fl-tl-note" data-tmw="1" role="status">אין חיבור לצוות השומרים כרגע. מעדכנים את ראשי הצוות בקשר או בטלפון, ובוחרים ״לא רלוונטי״ עם הסיבה.</div><div class="fl-row fl-sub"><button type="button" class="fl-b2" id="fl-tm-retry" onclick="flTeamRetry()">ניסיון חיבור נוסף</button></div>';
+  _flTeamConnect(); return '<div class="fl-tl-note" data-tmw="1" role="status">מתחברים לצוות השומרים…</div>'; }
  if(!L.length){ if(m==='live'&&Date.now()-(window._flTmWarm||0)<5000) return '<div class="fl-tl-note" data-tmw="1" role="status">טוענים את רשימת ראשי הצוות…</div>';
   return '<div class="fl-tl-note" data-tmw="1">עדיין אין ראשי צוות מחוברים. כל ראש צוות מתחבר פעם אחת: שולחים הזמנה, והחיבור מאושר באפליקציה של ראש הצוות. מאז אפשר להתריע מכאן.</div>'
   +'<div class="fl-row fl-sub"><button type="button" class="fl-b2" onclick="openTeam()">👥 הזמנת ראש צוות</button></div>'; }
- h+='<div class="fl-tl" role="group" aria-label="ראשי הצוות. סמנו את מי להתריע">'+L.map(function(p){ var r=sent.filter(function(z){ return z.u===p.u; }).pop(), st=_flTeamSt(r), d=st&&FL_TM_ST[st], on=(st==='noans'||st==='help'||st==='fail');
-   return '<div class="fl-tlr" id="fl-tl-'+ESC(p.u)+'"><button type="button" class="fl-tlb'+(on?' on':'')+'" aria-pressed="'+on+'" data-u="'+ESC(p.u)+'" data-n="'+ESC(p.n)+'" onclick="flMultiTog(this)">'+ESC(p.n)+'</button>'
-    +'<span class="fl-tls '+(d?d[0]:'')+'">'+(d?d[1]:'עוד לא התרענו')+'</span></div>'; }).join('')+'</div>';
+ h+='<div class="fl-tl" role="group" aria-label="ראשי הצוות. סמנו את מי להתריע">'+L.map(function(p){ var r=sent.filter(function(z){ return z.u===p.u; }).pop(), st=_flTeamSt(r), d=st&&FL_TM_ST[st], on=(st==='noans'||st==='fail'||st==='unconf'), sid='fl-tls-'+ESC(p.u);
+   return '<div class="fl-tlr" id="fl-tl-'+ESC(p.u)+'"><button type="button" class="fl-tlb'+(on?' on':'')+'" aria-pressed="'+on+'" aria-describedby="'+sid+'" data-u="'+ESC(p.u)+'" data-n="'+ESC(p.n)+'" onclick="flMultiTog(this)">'+ESC(p.n)+'</button>'
+    +'<span class="fl-tls '+(d?d[0]:'')+'" id="'+sid+'">'+(d?ESC(_flTeamTxt(r,st)):'לא נשלחה התראה')+'</span></div>'; }).join('')+'</div>';
  h+='<div class="fl-row"><button type="button" id="fl-tm-go" class="'+(sent.length?'fl-b2':'fl-b')+'"'+(busy?' disabled':'')+' onclick="flTeamSend(\''+q+'\')">'+(busy?'שולחים…':(sent.length?'התראה נוספת למסומנים':'שליחת התראה למסומנים'))+'</button></div>';
- h+='<div class="fl-h">'+(m==='demo'?'בהדגמה לא יוצאת התראה אמיתית. בחשבון רשות היא מגיעה לאפליקציה של ראשי הצוות.':'ההתראה מצלצלת באפליקציה של ראש הצוות עד שעונים. מי שלא עונה תוך 2 דקות מסומן ״אין מענה״.')+'</div>';
+ h+='<div class="fl-h">'+(m==='demo'?'בהדגמה לא יוצאת התראה אמיתית. בחשבון רשות היא מגיעה לאפליקציה של ראשי הצוות.':'ההתראה מצלצלת באפליקציה של ראש הצוות עד שעונים. מי שלא עונה תוך 2 דקות מסומן ״אין מענה״. למי שביקשו עזרה מתקשרים, לא שולחים התראה נוספת.')+'</div>';
  return h; }
 function flTeamSend(id){ if(window._flTmBusy) return;
  var bs=[].filter.call(document.querySelectorAll('#fl-it-team .fl-tlb'),function(b){ return b.classList.contains('on'); });
@@ -2218,33 +2230,42 @@ function flTeamSend(id){ if(window._flTmBusy) return;
  function nm(a){ return a.map(function(r){ return r.n; }).join(', '); }
  var jobs=bs.map(function(b){ var u=b.getAttribute('data-u'), n=_flClean(b.getAttribute('data-n')).slice(0,40);
   if(m==='demo'){ recs.push({u:u,n:n,id:'dm'+now+u,ts:now,demo:1}); setTimeout(_flTeamPaint,u==='dm1'?3100:6100); return Promise.resolve(); }
-  window._flTmQuiet=(window._flTmQuiet||0)+1;
-  return Promise.resolve().then(function(){ return teamSend(u,'alert'); }).then(function(){ var o=(TEAM.out||{})[u]; if(o&&o.ts>=now-1000&&o.level==='alert') recs.push({u:u,n:n,id:o.id,ts:o.ts}); else bad.push({u:u,n:n,id:'nf'+now+u,ts:now,st:'fail',lg:'fail'}); },
-   function(){ bad.push({u:u,n:n,id:'nf'+now+u,ts:now,st:'fail',lg:'fail'}); }).then(function(){ window._flTmQuiet--; }); });
- Promise.all(jobs).then(function(){ window._flTmBusy=0;
-  if(!recs.length){ _flTeamRedraw(); _flErr('team','ההתראה לא נשלחה ל'+nm(bad)+'. התקשרו או צרו קשר בקשר, ואפשר לנסות שוב.'); return; }
-  var lab='נשלחה ל'+nm(recs)+(bad.length?'. לא נשלחה ל'+nm(bad):'')+(m==='demo'?' (הדגמה, לא יצאה התראה אמיתית)':'');
-  _flSet(id,'team',{v:prev.concat(recs,bad).slice(-20)},lab);
-  _flSay((m==='demo'?'הדגמה, לא יצאה התראה אמיתית. ':'')+'נשלחה ל'+nm(recs)+(bad.length?'. לא נשלחה ל'+nm(bad)+', התקשרו':'')+'. התשובות יופיעו כאן.'); }); }
-/* answers for every open event are written to its log once and kept on its record, so a reload neither repeats nor loses them */
-function _flTeamPaint(){ try{ var fl=(_boardLoad().flow)||{};
- Object.keys(fl).forEach(function(id){ var x=((fl[id]||{}).v||{}).team; if(!x||x.na||!Array.isArray(x.v)||!_liveEvents[id]) return; var open=(id===_respOpenId), last=_flTeamLast(x.v);
-  Object.keys(last).forEach(function(u){ var r=last[u], st=_flTeamSt(r), d=st&&FL_TM_ST[st]; if(!d) return;
-   if(st!=='sent'&&r.lg!==st){ _flTeamRec(id,r.id,{st:st,lg:st}); r.st=st; r.lg=st; try{ respLog(id,_flClean('צוות השומרים: '+r.n+', '+d[1])); }catch(e){}
-    if(st==='help'||st==='noans'||st==='fail'){ var ev=(((_liveEvents[id]||{}).m||{}).t)||'אירוע'; if(open) _flSay(r.n+': '+d[1]); else _flToast('<b>'+ESC(ev)+'</b>: '+ESC(r.n)+', '+ESC(d[1]),12000); } }
-   if(open){ var el=document.querySelector('#fl-tl-'+(window.CSS&&CSS.escape?CSS.escape(u):u)+' .fl-tls'); if(el&&el.textContent!==d[1]){ el.textContent=d[1]; el.className='fl-tls '+d[0]; } } });
-  if(open){ var dn=document.querySelector('#fl-it-team .fl-done'); if(dn){ dn.classList.toggle('warn',_flTeamWarn(x.v)); var fv=dn.querySelector('.fl-v'), sm=_flTeamSum(x.v); if(fv&&fv.textContent!==sm) fv.textContent=sm; } } }); }catch(e){} }
+  window._flTmQuiet=(window._flTmQuiet||0)+1; var done=0;
+  function out(st){ if(done) return; done=1; window._flTmQuiet--; if(st) bad.push({u:u,n:n,id:'nf'+now+u,ts:now,st:st,lg:st}); }
+  return Promise.race([Promise.resolve().then(function(){ return teamSend(u,'alert'); }).then(function(){ var o=(TEAM.out||{})[u]; if(o&&o.ts>=now-1000&&o.level==='alert'){ if(!done) recs.push({u:u,n:n,id:o.id,ts:o.ts}); out(null); } else out('fail'); },function(){ out('fail'); }),
+   new Promise(function(ok){ setTimeout(function(){ out('unconf'); ok(); },10000); })]); });
+ Promise.all(jobs).then(function(){ window._flTmBusy=0; var dm=(m==='demo'?' (הדגמה, לא יצאה התראה אמיתית)':''), open=(id===_respOpenId);
+  if(!recs.length){ try{ respLog(id,_flClean('התראה לצוות השומרים: לא נשלחה ל'+nm(bad))); }catch(e){}
+   if(open){ _flTeamRedraw(); _flErr('team','ההתראה לא נשלחה ל'+nm(bad)+'. התקשרו או פנו בקשר, ואפשר לנסות שוב.'); } else _flTeamToast(id,'ההתראה לא נשלחה ל'+nm(bad)); return; }
+  var lab='נשלחה ל'+nm(recs)+(bad.length?'. לא נשלחה ל'+nm(bad):'')+dm, val={v:prev.concat(recs,bad).slice(-20)};
+  if(open){ _flSet(id,'team',val,lab); _flSay((dm?'הדגמה, לא יצאה התראה אמיתית. ':'')+'נשלחה ל'+nm(recs)+(bad.length?'. לא נשלחה ל'+nm(bad)+', התקשרו':'')+'. התשובות יופיעו כאן.'); }
+  else { _flPut(id,'team',val); try{ respLog(id,_flClean('התראה לצוות השומרים: '+lab)); }catch(e){} _flTeamToast(id,lab); } }); }
+function _flTeamToast(id,txt){ var ev=(((_liveEvents[id]||{}).m||{}).t)||'אירוע';
+ _flToast('<b>'+ESC(ev)+'</b>: '+ESC(txt)+' <button type="button" class="fl-b2" onclick="try{openResponse(\''+_jsq(id)+'\')}catch(e){};this.parentNode.remove()">פתיחת האירוע</button>',15000); }
+/* answers for every open event are written to its log once and kept on its record, so a reload neither repeats nor loses them;
+   every change is announced together, and an answer on an event that isn't open comes up with a way to open it */
+function _flTeamPaint(){ try{ var fl=(_boardLoad().flow)||{}, say=[];
+ Object.keys(fl).forEach(function(id){ var x=((fl[id]||{}).v||{}).team; if(!x||x.na||!Array.isArray(x.v)||_flClosed(id)) return; var open=(id===_respOpenId), last=_flTeamLast(x.v);
+  Object.keys(last).forEach(function(u){ var r=last[u], st=_flTeamSt(r), d=st&&FL_TM_ST[st]; if(!d) return; var tx=_flTeamTxt(r,st);
+   if(st!=='sent'&&r.lg!==st){ _flTeamRec(id,r.id,{st:st,lg:st}); r.st=st; r.lg=st; try{ respLog(id,_flClean('צוות השומרים: '+r.n+', '+tx)); }catch(e){}
+    if(open) say.push(r.n+': '+tx); else if(st==='help'||st==='noans') _flTeamToast(id,r.n+', '+tx); }
+   if(open){ var el=document.getElementById('fl-tls-'+u); if(el&&el.textContent!==tx){ el.textContent=tx; el.className='fl-tls '+d[0]; } } });
+  if(open){ var dn=document.querySelector('#fl-it-team .fl-done'); if(dn){ dn.classList.toggle('warn',_flTeamWarn(x.v)); var fv=dn.querySelector('.fl-v'), sm=_flTeamSum(x.v); if(fv&&fv.textContent!==sm) fv.textContent=sm; } } });
+ if(say.length) _flSay(say.join('. ')); }catch(e){} }
 function flCopyLoc(btn,lat,lng,id){ var t=(+lat).toFixed(5)+', '+(+lng).toFixed(5);
  function done(ok){ btn.textContent=ok?'הנ״צ הועתק':'הנ״צ: '+t; _flSay(ok?'הנ״צ הועתק':'הנ״צ: '+t); if(ok) try{ respLog(id,'הנ״צ הועתק: '+t); }catch(e){} }
  try{ navigator.clipboard.writeText(t).then(function(){ done(true); },function(){ done(false); }); }catch(e){ done(false); } }
 /* answers arrive through the team panel's own refresh: paint them into the flow, redraw the step once the team
-   connects or its first leader joins, check every 15 s for alerts that passed 2 minutes with no answer, and keep the
-   team panel's own failure box quiet while the flow reports the failure itself */
+   connects or its first leader joins, check every 15 s for alerts that passed 2 minutes with no answer, reconnect
+   after a reload when an open event still waits on a leader, and keep the team panel's failure box quiet while
+   the flow reports the failure itself */
 (function(){ try{ if(typeof teamRender==='function'&&!teamRender._fl){ var _tr=teamRender; teamRender=function(){ var r=_tr.apply(this,arguments);
  try{ if(_respOpenId&&document.querySelector('#fl-it-team [data-tmw]')&&_flTeamMode()==='live'&&_flTeamList().length) _flTeamRedraw(); }catch(e){}
  _flTeamPaint(); return r; }; teamRender._fl=1; }
  if(typeof shAsk==='function'&&!shAsk._fl){ var _sa=shAsk; shAsk=function(o){ if((window._flTmQuiet||0)>0&&o&&o.title==='השליחה נכשלה') return; return _sa.apply(this,arguments); }; shAsk._fl=1; }
- if(!window._flTmIv) window._flTmIv=setInterval(_flTeamPaint,15000); }catch(e){} })();
+ if(!window._flTmIv) window._flTmIv=setInterval(_flTeamPaint,15000);
+ setTimeout(function(){ try{ if(_flTeamMode()!=='wait') return; var fl=(_boardLoad().flow)||{};
+  if(Object.keys(fl).some(function(id){ var x=((fl[id]||{}).v||{}).team; return x&&Array.isArray(x.v)&&!_flClosed(id)&&x.v.some(function(r){ return !r.demo&&(r.st||'sent')==='sent'; }); })) _flTeamConnect(); }catch(e){} },2500); }catch(e){} })();
 /* no word from the field 10 minutes after dispatch: the update step turns amber and says so */
 function _flStale(id){ var el=document.getElementById('fl-stale'); if(!el||!id) return; var F=_flGet(id), d=F.v.disp, u=((F.v.upd||{}).v)||[];
  if(!d||d.na){ el.textContent=''; return; } var last=u.length?u[u.length-1].ts:d.ts, m=Math.floor((Date.now()-last)/60000);
