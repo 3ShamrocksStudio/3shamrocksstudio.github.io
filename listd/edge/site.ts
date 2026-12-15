@@ -195,10 +195,12 @@ async function psiFetch(url: string, key: string, ms: number) {
 async function runPsi(url: string, deadline: number): Promise<any> {
   let res;
   try {
-    res = await psiFetch(url, "", Math.min(48_000, deadline - Date.now() - 12_000));
+    // A plain Google Cloud API key with the PageSpeed Insights API on (secret PSI_API_KEY) gives this function its own quota.
+    // The Gemini key can't stand in: PSI answers 401 "API keys are not supported" for it (seen 15 Dec 2026).
+    const psiKey = Deno.env.get("PSI_API_KEY") || "";
+    res = await psiFetch(url, psiKey, Math.min(48_000, deadline - Date.now() - 12_000));
     const quota = res.status === 429 || (res.status === 403 && /quota|rate/i.test(JSON.stringify(res.j?.error || "")));
-    const key = geminiKey();
-    if (quota && key) res = await psiFetch(url, key, Math.max(5000, Math.min(48_000, deadline - Date.now() - 12_000)));
+    if (quota && !psiKey) console.error("psi keyless quota", res.status);
   } catch (e) {
     return { status: "failed", reason: (e as Error).name === "TimeoutError" ? "timeout" : "psi_unreachable" };
   }
@@ -359,6 +361,7 @@ async function runDesign(url: string, text: string, psi: any, deadline: number):
     model = r.model;
     j = JSON.parse(r.text);
   } catch (e) {
+    console.error("site ai failed", String((e as Error).message).slice(0, 300));
     return { status: "failed", reason: String((e as Error).message).startsWith("gemini_failed") ? "ai_unavailable" : "ai_bad_answer" };
   }
   const items = DESIGN_KEYS.map((k) => {
@@ -426,6 +429,7 @@ async function runContent(url: string, page: any, psi: any, deadline: number): P
     model = r.model;
     j = JSON.parse(r.text);
   } catch (e) {
+    console.error("site ai failed", String((e as Error).message).slice(0, 300));
     return { status: "failed", reason: String((e as Error).message).startsWith("gemini_failed") ? "ai_unavailable" : "ai_bad_answer" };
   }
   const items = CONTENT_KEYS.map((k) => {
