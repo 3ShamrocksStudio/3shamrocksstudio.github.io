@@ -88,17 +88,19 @@ h1{font-size:var(--text-7xl);letter-spacing:-.01em;margin-bottom:var(--space-5)}
 .mini{justify-self:center;width:min(56vw,230px)}
 .mini img{display:block;width:100%}
 @media(min-width:900px){
-  .hero-grid{grid-template-columns:minmax(0,1fr) 330px;gap:var(--space-8)}
-  .mini{width:330px;margin-bottom:calc(var(--space-5) * -1)}
+  .hero-grid{grid-template-columns:minmax(0,1fr) 300px;gap:var(--space-8)}
+  .mini{width:300px;padding-bottom:var(--space-3)}
 }
 .strip{position:relative;margin-top:var(--space-2);background-color:var(--surface);background-image:linear-gradient(var(--grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),linear-gradient(var(--grid-minor) 1px,transparent 1px),linear-gradient(90deg,var(--grid-minor) 1px,transparent 1px);background-size:40px 40px,40px 40px,8px 8px,8px 8px;border-block:2px solid var(--border-strong)}
 .strip svg{display:block;width:100%;height:clamp(64px,10vw,120px)}
 .trace{fill:none;stroke:var(--accent-line);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1700;stroke-dashoffset:0;animation:draw var(--dur-slow) var(--ease) both}
-.blip{fill:var(--accent-line);animation:blip 1200ms var(--ease) var(--dur-slow) infinite}
+.blip{fill:var(--accent-line);opacity:0;transform-box:fill-box;transform-origin:center;animation:show 1ms linear var(--dur-slow) forwards,blip 1200ms var(--ease) var(--dur-slow) infinite}
 @keyframes draw{from{stroke-dashoffset:1700}to{stroke-dashoffset:0}}
-@keyframes blip{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes show{to{opacity:1}}
+@keyframes blip{0%,100%{transform:scale(1)}50%{transform:scale(.55)}}
 @media(prefers-reduced-motion:reduce){
   .trace,.blip{animation:none}
+  .blip{opacity:1}
   .btn{transition:none}
 }
 
@@ -190,7 +192,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     </div>
     <figure class="mini">
       <picture>
-        <source type="image/webp" srcset="/assets/campaign/dtw/minime-dead-to-the-world-cutout-337.webp 337w, /assets/campaign/dtw/minime-dead-to-the-world-cutout.webp 674w" sizes="(min-width: 900px) 330px, 230px">
+        <source type="image/webp" srcset="/assets/campaign/dtw/minime-dead-to-the-world-cutout-337.webp 337w, /assets/campaign/dtw/minime-dead-to-the-world-cutout.webp 674w" sizes="(min-width: 900px) 300px, 230px">
         <img src="/assets/campaign/dtw/minime-dead-to-the-world-cutout.png" width="674" height="1151" alt="המיני-מי של דייב מרקוביץ׳ עם איקסים בעיניים וכוכבים מעל הראש, מחזיק מחשב נייד ובו אתר ישן משנת 2009 עם שלט Under Construction" fetchpriority="high">
       </picture>
     </figure>
