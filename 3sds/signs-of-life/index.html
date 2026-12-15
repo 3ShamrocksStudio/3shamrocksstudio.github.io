@@ -9,8 +9,8 @@
 <title>Signs of Life brand board | 3Shamrocks Studio</title>
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/clg6guu.css">
-<link rel="preload" as="font" type="font/woff2" href="/3sds/signs-of-life/3S-Meruba-Black.woff2?v=8" crossorigin>
-<link rel="stylesheet" href="/3sds/signs-of-life/sol.css?v=8">
+<link rel="preload" as="font" type="font/woff2" href="/3sds/signs-of-life/3S-Meruba-Black.woff2?v=9" crossorigin>
+<link rel="stylesheet" href="/3sds/signs-of-life/sol.css?v=9">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;overflow-x:hidden;background:var(--sol-paper);color:var(--sol-ink);font:400 17px/1.55 var(--sol-font-b);-webkit-font-smoothing:antialiased}
@@ -148,11 +148,11 @@ footer{background:var(--sol-ink);color:rgba(239,229,200,.78);font-size:14px;padd
  <section>
   <h2>Character</h2>
   <div class="cast">
-   <figure><picture><source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="/assets/studio/pixel/dazed-px@4x.webp?v=8"><source data-ko-loop type="image/webp" srcset="/assets/studio/pixel/ko-start@4x.webp?v=8"><img class="px dz" data-ko src="/assets/studio/pixel/ko-start@4x.png?v=8" width="480" height="944" alt="Pixel Mini-me: a laptop drops on his head and knocks him out cold. A bump grows on his cap, his eyes turn to X, his knees give way and he slumps to the floor with the laptop in his lap, while stars circle his head"></picture><figcaption><b>Knocked out</b>The laptop drops, the bump grows, stars circle. Campaign, free check, empty states.</figcaption></figure>
-   <figure><img class="px ok" src="/assets/studio/pixel/minime-px@4x.png?v=8" width="320" height="704" alt="Pixel Mini-me standing, awake, eyes wide open"><figcaption><b>Back on his feet</b>The site is alive. Results, reports, the store.</figcaption></figure>
+   <figure><picture><source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="/assets/studio/pixel/dazed-px@4x.webp?v=9"><source data-ko-loop type="image/webp" srcset="/assets/studio/pixel/ko-start@4x.webp?v=9"><img class="px dz" data-ko src="/assets/studio/pixel/ko-start@4x.png?v=9" width="480" height="1104" alt="Pixel Mini-me: a laptop drops on his head and knocks him out cold. A bump grows on his cap, his eyes turn to X, his knees give way and he slumps to the floor with the laptop in his lap, while stars circle his head"></picture><figcaption><b>Knocked out</b>The laptop drops, the bump grows, stars circle. Campaign, free check, empty states.</figcaption></figure>
+   <figure><img class="px ok" src="/assets/studio/pixel/minime-px@4x.png?v=9" width="320" height="704" alt="Pixel Mini-me standing, awake, eyes wide open"><figcaption><b>Back on his feet</b>The site is alive. Results, reports, the store.</figcaption></figure>
    <div class="how">
-    <p><b>Always the real Mini-me.</b> Both sprites are built from Dave Markovich's own renders, snapped to one fixed 32-bit palette and cleaned by hand. Standing from his studio render, slumped on the floor from his campaign render, joined by a knee-buckle so he falls rather than jumps. Drawn by hand on top: the cartoon eyes, the X eyes, the shamrock on the tee, the boots, the stacked double bump in his own skin tones, the orbiting stars and the laptop.</p>
-    <p>The figure is 176 pixels tall with a 1 pixel dark outline and 47 flat colours from set ramps (skin, beard, cloth, silver, screen), in the spirit of 32-bit arcade games. The knockout plays once (under 2 seconds to the hit), then the knocked-out sway loops; with reduced motion it shows the still knocked-out frame. Show it only at whole-number zoom (2x, 3x, 4x) with pixelated rendering, on buff or carbon, never blurred or stretched.</p>
+    <p><b>Always the real Mini-me.</b> Both sprites are built from Dave Markovich's own renders, snapped to one fixed 32-bit palette and cleaned by hand. Standing from his studio render, slumped on the floor from his campaign render, joined by three knee-buckle frames while the same laptop tumbles down his front into his lap. Drawn by hand on top: the cartoon eyes, the X eyes, the shamrock on the tee, the boots, the round bump in his own skin tones, the orbiting stars and the laptop.</p>
+    <p>The figure is 176 pixels tall with a 1 pixel dark outline and 44 flat colours from set ramps (skin, beard, cloth, silver, screen), in the spirit of 32-bit arcade games. The knockout plays once (under 2 seconds to the hit), then the knocked-out sway loops; with reduced motion it shows the still knocked-out frame. Show it only at whole-number zoom (2x, 3x, 4x) with pixelated rendering, on buff or carbon, never blurred or stretched.</p>
    </div>
   </div>
  </section>
@@ -205,6 +205,6 @@ footer{background:var(--sol-ink);color:rgba(239,229,200,.78);font-size:14px;padd
 </main>
 <footer><div class="wrap">© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved. Signs of Life, the 3S Meruba typeface, the tag marks, the pixel Mini-me and this guide are 3Shamrocks Studio IP.</div></footer>
 <script>/* start on the awake frame; when it comes into view, load the knockout, play it once, then loop the knocked-out sway */
-(function(){var P='/assets/studio/pixel/',T=4640;document.querySelectorAll('img[data-ko]').forEach(function(i){var s=i.closest('picture').querySelector('source[data-ko-loop]');if(!s)return;var done=false,run=function(){if(done)return;done=true;var l=new Image();l.src=P+'knockout-loop@4x.webp?v=8';var k=new Image();k.onload=function(){s.srcset=k.src;setTimeout(function(){s.srcset=l.src},T)};k.src=P+'knockout@4x.webp?v=8'};if(!('IntersectionObserver' in window)){run();return}var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){io.disconnect();run()}},{threshold:.35});io.observe(i)})})();</script>
+(function(){var P='/assets/studio/pixel/',T=4820;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.querySelectorAll('img[data-ko]').forEach(function(i){var s=i.closest('picture').querySelector('source[data-ko-loop]');if(!s)return;var done=false,run=function(){if(done)return;done=true;var l=new Image();l.src=P+'knockout-loop@4x.webp?v=9';var k=new Image();k.onload=function(){s.srcset=k.src;setTimeout(function(){s.srcset=l.src},T)};k.src=P+'knockout@4x.webp?v=9'};if(!('IntersectionObserver' in window)){run();return}var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){io.disconnect();run()}},{threshold:.35});io.observe(i)})})();</script>
 </body>
 </html>
