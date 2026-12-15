@@ -1,13 +1,13 @@
 /* Signs of Life (סימני חיים): 3Shamrocks hands-free tools for small businesses.
    Brand tokens and shared pieces. © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
    Source object: the triage tag. Type: 3S Meruba Black (custom, Hebrew + Latin) + Forma DJR Hebrew Text. */
-@font-face{font-family:"3S Meruba";src:url("/3sds/signs-of-life/3S-Meruba-Black.woff2?v=3") format("woff2");font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:"3S Meruba";src:url("/3sds/signs-of-life/3S-Meruba-Black.woff2?v=4") format("woff2");font-weight:900;font-style:normal;font-display:swap}
 :root{
   --sol-paper:#EFE5C8;      /* tag buff: the ground */
   --sol-paper-2:#E3D5AC;    /* buff shade: panels, hover */
   --sol-ink:#151413;        /* carbon: type, every action button, dark bands */
   --sol-ink-2:rgba(21,20,19,.74);
-  --sol-ink-3:rgba(21,20,19,.62);
+  --sol-ink-3:rgba(21,20,19,.68);
   --sol-line:rgba(21,20,19,.2);
   --sol-line-strong:rgba(21,20,19,.55);
   --sol-green:#27B062;      /* monthly pulse. carbon text on it 6.55:1 */
@@ -17,7 +17,8 @@
   --sol-font-d:"3S Meruba","omnes-hebrew",system-ui,sans-serif;
   --sol-font-b:"forma-djr-hebrew-text",system-ui,sans-serif;
   --sol-cut:14px;           /* the tag's clipped corner */
-  --sol-strips:linear-gradient(var(--sol-ink) 0 25%,var(--sol-red) 0 50%,var(--sol-yellow) 0 75%,var(--sol-green) 0);
+  --sol-strips:linear-gradient(var(--sol-blue) 0 22%,var(--sol-paper) 0 26%,var(--sol-red) 0 48%,var(--sol-paper) 0 52%,var(--sol-yellow) 0 74%,var(--sol-paper) 0 78%,var(--sol-green) 0);
+  --sol-strips-x:linear-gradient(90deg,var(--sol-blue) 0 24%,transparent 0 25.33%,var(--sol-red) 0 49.33%,transparent 0 50.66%,var(--sol-yellow) 0 74.66%,transparent 0 76%,var(--sol-green) 0);
 }
 /* the tag: clipped top corners and a punched hole */
 .sol-tag{position:relative;clip-path:polygon(var(--sol-cut) 0,calc(100% - var(--sol-cut)) 0,100% var(--sol-cut),100% 100%,0 100%,0 var(--sol-cut))}
