@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-brand="studio" data-mode="light">
+<head>
+<meta charset="utf-8">
+<!-- NEEDS YOUR EYES: staged, not linked from anywhere, Dave approves before public -->
+<meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>האתר שלכם עוד בחיים? | 3Shamrocks Studio</title>
+<meta name="description" content="בדיקה חינם לאתר של העסק, ואחריה רק מה שבאמת צריך: בדיקה ודוח כל חודש, החייאה לאתר קיים, או פנים חדשות. דייב מרקוביץ׳, 3Shamrocks Studio, מודיעין.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="3Shamrocks Studio">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="האתר שלכם עוד בחיים?">
+<meta property="og:description" content="אם אתם חושבים שהאתר שלכם יכול לעשות יותר, אני אעזור לו. בדיקה ראשונה בחינם.">
+<meta property="og:url" content="https://3shamrocks.com/drafts/dtw/">
+<meta property="og:image" content="https://3shamrocks.com/assets/campaign/dtw/minime-dead-to-the-world-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="המיני-מי של דייב מרקוביץ׳ עם איקסים בעיניים, מחזיק מחשב נייד עם אתר ישן">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#F6F0E8">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;700&family=Secular+One&display=swap" rel="stylesheet">
+<!--
+  "Is your website still alive?" offer page. © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
+  Source object: a heart monitor strip on ECG paper. The hero trace starts flat and turns into a heartbeat.
+  Prices, scope and limits come from income/dtw/packages.md (15 Dec 2026). Mini-me art is Dave's own, used as supplied.
+-->
+<style>
+:root{
+  /* Layer 1: brand block (studio, campaign "dtw") */
+  --bg:#F6F0E8; --surface:#FFFDF9; --text:#1F1A26; --text-2:#4E4656; --text-muted:#5E5566;
+  --accent:#B3361F; --accent-line:#E4573D; --accent-2:#5B2BB5; --star:#FFD12E;
+  --border:#DDD2C4; --border-strong:#1F1A26; --grid-minor:rgba(228,87,61,.10); --grid-major:rgba(228,87,61,.22);
+  --on-accent:#FFFFFF; --focus-ring:#5B2BB5;
+  --font-display:"Secular One","IBM Plex Sans Hebrew",Arial,sans-serif;
+  --font-body:"IBM Plex Sans Hebrew",Arial,sans-serif;
+  /* scale */
+  --text-xs:13px; --text-sm:15px; --text-md:17px; --text-lg:19px; --text-xl:22px; --text-2xl:26px; --text-3xl:clamp(26px,5.6vw,36px); --text-7xl:clamp(40px,10.5vw,76px);
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px; --space-6:24px; --space-7:32px; --space-8:40px; --space-9:56px; --space-10:80px;
+  --radius-unit:4px; --radius-sm:calc(var(--radius-unit)*1); --radius-md:calc(var(--radius-unit)*2);
+  --shadow-1:0 1px 0 rgba(31,26,38,.08),0 6px 18px rgba(31,26,38,.06);
+  --dur-slow:2600ms; --dur-1:160ms; --ease:cubic-bezier(.4,0,.2,1);
+  --gl:max(var(--space-4),env(safe-area-inset-left,0px)); --gr:max(var(--space-4),env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:var(--text-md);line-height:1.6;overflow-x:hidden}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.15;text-wrap:balance}
+a{color:var(--accent-2);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:var(--text)}
+:focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
+img{max-width:100%;height:auto}
+bdi{unicode-bidi:isolate}
+.skip{position:absolute;top:-80px;inset-inline-start:var(--space-4);background:var(--text);color:var(--on-accent);padding:var(--space-2) var(--space-4);z-index:10}
+.skip:focus{top:var(--space-3)}
+.wrap{max-width:1120px;margin-inline:auto;padding-left:var(--gl);padding-right:var(--gr)}
+
+/* header */
+.top .wrap{display:flex;align-items:center;min-height:64px}
+.logo{display:inline-flex;align-items:center;min-height:44px;line-height:0}
+.logo img{height:22px;width:auto}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:var(--space-3) var(--space-6);border-radius:var(--radius-sm);font:700 var(--text-md)/1.25 var(--font-body);text-decoration:none;text-align:center;transition:background-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease)}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:var(--text);color:var(--on-accent)}
+.btn-quiet{background:transparent;color:var(--accent-2);box-shadow:inset 0 0 0 2px var(--accent-2)}
+.btn-quiet:hover{background:var(--accent-2);color:var(--on-accent)}
+.btns{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6)}
+@media(max-width:520px){.btns .btn{flex:1 1 100%}}
+
+/* hero: the monitor */
+.hero{padding:var(--space-4) 0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-5);align-items:end}
+h1{font-size:var(--text-7xl);letter-spacing:-.01em;margin-bottom:var(--space-5)}
+.asks{list-style:none;padding:0;display:grid;gap:var(--space-2);margin-bottom:var(--space-5)}
+.asks li{font-size:var(--text-lg);font-weight:500;color:var(--text-2);padding-inline-start:var(--space-6);position:relative}
+.asks li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:14px;height:2px;background:var(--accent-line)}
+.line{font-size:var(--text-xl);font-weight:700;max-width:24em}
+.mini{justify-self:center;width:min(56vw,230px)}
+.mini img{display:block;width:100%}
+@media(min-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) 330px;gap:var(--space-8)}
+  .mini{width:330px;margin-bottom:calc(var(--space-5) * -1)}
+}
+.strip{position:relative;margin-top:var(--space-2);background-color:var(--surface);background-image:linear-gradient(var(--grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),linear-gradient(var(--grid-minor) 1px,transparent 1px),linear-gradient(90deg,var(--grid-minor) 1px,transparent 1px);background-size:40px 40px,40px 40px,8px 8px,8px 8px;border-block:2px solid var(--border-strong)}
+.strip svg{display:block;width:100%;height:clamp(64px,10vw,120px)}
+.trace{fill:none;stroke:var(--accent-line);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1700;stroke-dashoffset:0;animation:draw var(--dur-slow) var(--ease) both}
+.blip{fill:var(--accent-line);animation:blip 1200ms var(--ease) var(--dur-slow) infinite}
+@keyframes draw{from{stroke-dashoffset:1700}to{stroke-dashoffset:0}}
+@keyframes blip{0%,100%{opacity:1}50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){
+  .trace,.blip{animation:none}
+  .btn{transition:none}
+}
+
+/* sections */
+section.band{padding:var(--space-9) 0}
+section.band[data-tight]{padding-top:0}
+h2{font-size:var(--text-3xl);margin-bottom:var(--space-4);max-width:22em}
+.intro{font-size:var(--text-lg);color:var(--text-2);max-width:38em;margin-bottom:var(--space-6)}
+
+/* self-check: questions on the chart paper */
+.qs{list-style:none;padding:0;columns:1;column-gap:var(--space-8);border-top:2px solid var(--border-strong)}
+.qs li{break-inside:avoid;padding:var(--space-3) 0;border-bottom:1px solid var(--border);font-size:var(--text-md)}
+@media(min-width:760px){.qs{columns:2}}
+.after{margin-top:var(--space-5);max-width:40em;color:var(--text-2)}
+
+/* offers */
+.monthly{position:relative;background:var(--surface);box-shadow:var(--shadow-1);border-top:6px solid var(--accent-line);padding:var(--space-6) var(--space-5);margin-bottom:var(--space-8)}
+@media(min-width:760px){.monthly{padding:var(--space-8) var(--space-8) var(--space-7)}}
+.monthly-grid{display:grid;gap:var(--space-6)}
+@media(min-width:900px){.monthly-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--space-8)}}
+.monthly h3{font-size:var(--text-3xl);margin-bottom:var(--space-3);display:flex;align-items:flex-start;gap:var(--space-3)}
+.monthly h3 svg{flex:none;width:26px;height:26px;margin-top:6px}
+.star{fill:var(--star);stroke:var(--text)}
+.who{font-size:var(--text-lg);font-weight:500;margin-bottom:var(--space-4)}
+.rec{color:var(--text-2);margin-bottom:var(--space-4)}
+.gets{list-style:none;padding:0;display:grid;gap:var(--space-3)}
+.gets li{position:relative;padding-inline-start:var(--space-7)}
+.gets li::before{content:"";position:absolute;inset-inline-start:0;top:.3em;width:20px;height:16px;background:var(--accent-line);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cpath d='M20 10H13L11 3L8 14L6 10H0' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cpath d='M20 10H13L11 3L8 14L6 10H0' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.readout{display:grid;gap:0;align-content:start;border-top:2px solid var(--border-strong)}
+.readout>div{padding:var(--space-3) 0;border-bottom:1px solid var(--border)}
+.readout dt{font-size:var(--text-sm);font-weight:700;color:var(--text-muted)}
+.readout dd{font-size:var(--text-md)}
+.readout .price dd{font-family:var(--font-display);font-size:var(--text-2xl);line-height:1.25}
+.readout .price small{display:block;font-family:var(--font-body);font-size:var(--text-sm);color:var(--text-2)}
+.offer .btn{margin-top:var(--space-5)}
+.monthly .btn{width:100%}
+
+.pair{display:grid;gap:var(--space-8)}
+@media(min-width:900px){.pair{grid-template-columns:1fr 1fr;gap:0}.pair>.offer:first-child{padding-inline-end:var(--space-8);border-inline-end:1px solid var(--border)}.pair>.offer:last-child{padding-inline-start:var(--space-8)}}
+.pair h3{font-size:var(--text-2xl);margin-bottom:var(--space-3)}
+.pair .gets{margin-bottom:var(--space-5)}
+.addon{margin-top:var(--space-8);padding:var(--space-4) var(--space-5);border-inline-start:4px solid var(--accent-2);background:var(--surface);max-width:46em}
+.terms{margin-top:var(--space-7);max-width:44em}
+.terms p+p{margin-top:var(--space-2)}
+.terms .honest{font-weight:700}
+
+/* how it works */
+.how p{max-width:40em;font-size:var(--text-lg)}
+.how p+p{margin-top:var(--space-4)}
+
+/* faq */
+.faq{border-top:2px solid var(--border-strong);max-width:52em}
+.faq details{border-bottom:1px solid var(--border)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);min-height:56px;padding:var(--space-3) 0;font-weight:700;font-size:var(--text-lg)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font-family:var(--font-display);font-size:var(--text-2xl);color:var(--accent);line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{padding:0 0 var(--space-4);color:var(--text-2);max-width:44em}
+
+/* footer */
+footer{border-top:2px solid var(--border-strong);padding:var(--space-7) 0 var(--space-9);font-size:var(--text-sm);color:var(--text-2)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6);justify-content:space-between;align-items:center}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דלגו לתוכן</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="3Shamrocks Studio, לדף הבית"><img src="/assets/studio/3shamrocks_black.png" alt="3Shamrocks Studio" width="150" height="22"></a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 id="h1">האתר שלכם עוד בחיים?</h1>
+      <ul class="asks">
+        <li>מתי מישהו השאיר בו פרטים בפעם האחרונה?</li>
+        <li>הוא נראה טוב בטלפון?</li>
+        <li>מישהו בכלל מוצא אותו בגוגל?</li>
+      </ul>
+      <p class="line">אם אתם חושבים שהאתר שלכם יכול לעשות יותר, אני אעזור לו.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="/check/">בדיקה חינם עכשיו</a>
+        <a class="btn btn-quiet" href="mailto:dave@3shamrocks.com?subject=%D7%91%D7%93%D7%99%D7%A7%D7%94%20%D7%90%D7%99%D7%A9%D7%99%D7%AA%20%D7%9C%D7%90%D7%AA%D7%A8">בדיקה אישית ממני, בחינם</a>
+      </div>
+    </div>
+    <figure class="mini">
+      <picture>
+        <source type="image/webp" srcset="/assets/campaign/dtw/minime-dead-to-the-world-cutout-337.webp 337w, /assets/campaign/dtw/minime-dead-to-the-world-cutout.webp 674w" sizes="(min-width: 900px) 330px, 230px">
+        <img src="/assets/campaign/dtw/minime-dead-to-the-world-cutout.png" width="674" height="1151" alt="המיני-מי של דייב מרקוביץ׳ עם איקסים בעיניים וכוכבים מעל הראש, מחזיק מחשב נייד ובו אתר ישן משנת 2009 עם שלט Under Construction" fetchpriority="high">
+      </picture>
+    </figure>
+  </div>
+  <div class="strip" aria-hidden="true">
+    <svg viewBox="0 0 1200 90" preserveAspectRatio="none" focusable="false">
+      <path class="trace" pathLength="1700" d="M1200 60 L760 60 L750 58.2 L740 60 L726 60 L720 63 L708 44.4 L696 66.6 L688 60 L672 60 L658 57 L644 60 L560 60 L550 56.1 L540 60 L526 60 L520 66.5 L508 26.2 L496 74.3 L488 60 L472 60 L458 53.5 L444 60 L360 60 L350 54 L340 60 L326 60 L320 70 L308 8 L296 82 L288 60 L272 60 L258 50 L244 60 L160 60 L150 54 L140 60 L126 60 L120 70 L108 8 L96 82 L88 60 L72 60 L58 50 L44 60 L0 60"/>
+      <circle class="blip" cx="6" cy="60" r="5"/>
+    </svg>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="qs-h">
+  <div class="wrap">
+    <h2 id="qs-h">מה הבדיקה החינמית שואלת על האתר שלכם</h2>
+    <p class="intro">אלה השאלות שאני עובר עליהן. אפשר לענות על חלקן לבד כבר עכשיו.</p>
+    <ul class="qs">
+      <li>איך האתר נראה בטלפון, ואיך במחשב?</li>
+      <li>כמה מהר הוא נטען בטלפון, לפי Google PageSpeed?</li>
+      <li>הכתובת שלו מאובטחת?</li>
+      <li>יש בו קישורים או תמונות שלא עובדים?</li>
+      <li>נשאר בו טקסט מפעם: שנה ישנה, מבצע שנגמר, אייקון של רשת שכבר לא פעילה?</li>
+      <li>קל ליצור איתכם קשר: שיחה, וואטסאפ, טופס?</li>
+      <li>פרופיל העסק שלכם בגוגל מעודכן?</li>
+      <li>יסודות הנגישות במקום?</li>
+      <li>עוזרי AI מזכירים את העסק כששואלים אותם?</li>
+    </ul>
+    <p class="after">בבדיקה האישית תקבלו ממני דף אחד, באותו יום שאמרתם כן: מה לתקן קודם ואיזו אפשרות מתאימה לכם. לפעמים זו רק הבדיקה החודשית, ולפעמים התשובה היא שלא צריך כלום כרגע.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="offers-h" data-tight>
+  <div class="wrap">
+    <h2 id="offers-h">מה אפשר לעשות עם האתר אחרי הבדיקה</h2>
+    <p class="intro">שלוש דרכים, מהקלה לגדולה. כל אחת עם מה שמקבלים, כמה זמן זה לוקח, כמה זה עולה, ומה היא לא עושה.</p>
+
+    <article class="offer monthly" aria-labelledby="o-month">
+      <div class="monthly-grid">
+        <div>
+          <h3 id="o-month"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="star" stroke-width="1.2" stroke-linejoin="round" d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.1l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z"/></svg><span>בדיקה ודוח כל חודש (דופק חודשי)</span></h3>
+          <p class="who">לאתר שעובד ברוב הזמן, אבל דברים קטנים בורחים.</p>
+          <p class="rec">כאן אני ממליץ להתחיל. זה צעד קטן שמבטלים מתי שרוצים, והדוח עצמו מראה מתי שווה לעשות יותר.</p>
+          <ul class="gets">
+            <li>פעם בחודש אני פותח את האתר בטלפון ובמחשב, מודד מהירות ומשווה לחודש הקודם, ובודק כתובת מאובטחת, קישורים ותמונות שבורים וטקסט ישן.</li>
+            <li>בודק שאפשר להשיג אתכם: כפתור שיחה, וואטסאפ, והטופס עם הודעת בדיקה אחת מסומנת, באישור שלכם.</li>
+            <li>בגוגל: בודק את פרטי פרופיל העסק. אם יש לי גישה ל-Search Console, גם מה חיפשו האנשים שהגיעו, כמה לחצו, ומה השתנה מהחודש שעבר.</li>
+            <li>סריקת נגישות (מנוע Curb) ובדיקה אם עוזרי AI מזכירים אתכם (מנוע Listd).</li>
+            <li>דוח של עמוד אחד בעברית פשוטה: מה השתנה, ו-3 הדברים לתקן קודם.</li>
+            <li>עד שעה בחודש של תיקונים קטנים: טקסט, תמונות, קישורים, מבצע שנגמר. כשיש לי גישה לאתר.</li>
+          </ul>
+        </div>
+        <div>
+          <dl class="readout">
+            <div><dt>זמן</dt><dd>פעם בחודש, עם דוח בכל חודש.</dd></div>
+            <div class="price"><dt>מחיר</dt><dd>290 ₪ לחודש <small>+ מע״מ. מבטלים מתי שרוצים.</small></dd></div>
+            <div><dt>מה זה לא</dt><dd>שעה אחת של תיקונים בחודש, לא יותר. עבודה גדולה יותר היא כבר חבילה, ואגיד לכם את זה לפני.</dd></div>
+          </dl>
+          <a class="btn btn-primary" href="mailto:dave@3shamrocks.com?subject=%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%3A%20%D7%93%D7%95%D7%A4%D7%A7%20%D7%97%D7%95%D7%93%D7%A9%D7%99">לבקש הצעת מחיר</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="pair">
+      <article class="offer" aria-labelledby="o-revive">
+        <h3 id="o-revive">החייאה לאתר קיים</h3>
+        <p class="who">לאתר שעובד, אבל שבור בטלפון, איטי או מלא בתוכן ישן.</p>
+        <ul class="gets">
+          <li>תצוגת טלפון מתוקנת בכל עמוד, נבדקת ברוחב 360, 390 ו-430 פיקסלים.</li>
+          <li>מהירות: תמונות מוקטנות ודחוסות, ומדידה ב-Google PageSpeed לפני ואחרי.</li>
+          <li>כל מה שישן יוצא: שנים, מבצעים שנגמרו, אייקונים של רשתות לא פעילות, קישורים ותמונות שבורים, טקסט של תבנית.</li>
+          <li>דרכי קשר שעובדות: שיחה, וואטסאפ וטופס, כל אחת נבדקת עם הודעה אמיתית.</li>
+          <li>יסודות בגוגל: כותרות ותיאורים לעמודים הראשיים, עדכון פרופיל העסק (עם גישה שלכם), ופרטי העסק בנתונים מובנים.</li>
+          <li>ספירת פניות: Google Analytics 4 ו-Search Console, כולל לחיצות על שיחה, וואטסאפ וטופס.</li>
+          <li>דוח לפני ואחרי. החודש הראשון של הבדיקה החודשית כלול.</li>
+        </ul>
+        <dl class="readout">
+          <div><dt>זמן</dt><dd>7 ימי עבודה. אתר קיים, עד 10 עמודים.</dd></div>
+          <div class="price"><dt>מחיר</dt><dd>3,400 ₪ <small>+ מע״מ. מחיר קבוע.</small></dd></div>
+          <div><dt>מה זה לא</dt><dd>אין כאן עיצוב חדש או מיתוג. מגבלות של הפלטפורמה, למשל Wix, אגיד לכם מראש. אין הבטחה למקום בגוגל.</dd></div>
+        </dl>
+        <a class="btn btn-quiet" href="mailto:dave@3shamrocks.com?subject=%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%3A%20%D7%94%D7%97%D7%99%D7%99%D7%90%D7%94">לבקש הצעת מחיר</a>
+      </article>
+
+      <article class="offer" aria-labelledby="o-face">
+        <h3 id="o-face">פנים חדשות: לוגו מרוענן ואתר חדש</h3>
+        <p class="who">למותג ישן ואתר ישן, כשלא נעים לכם לשלוח את הקישור.</p>
+        <ul class="gets">
+          <li>רענון לוגו ששומר על מה שהלקוחות מכירים: 2 כיוונים, 2 סבבי שינויים, צבעים, גופנים, מדריך מותג של עמוד אחד, וקבצים לדפוס, לאתר ולרשתות.</li>
+          <li>אתר חדש עד 6 עמודים, על פלטפורמה שתוכלו לערוך לבד (WordPress או Wix). את הטקסט כותבים יחד, מהמילים שלכם. התמונות שלכם, או סטוק ברישיון.</li>
+          <li>בנוי קודם לטלפון, מהיר, ונגיש לפי ת״י 5568 ברמה AA, עם הצהרת נגישות כנה.</li>
+          <li>יסודות בגוגל וב-AI: כותרות, תיאורים, נתונים מובנים ורענון פרופיל העסק.</li>
+          <li>ספירת פניות: GA4, Search Console, ולחיצות על שיחה, וואטסאפ וטופס.</li>
+          <li>תמונת פרופיל ותמונת כיסוי חדשות לרשתות החברתיות שלכם.</li>
+          <li>בדיקת השקה ודוח לפני ואחרי. 30 יום אחרי ההשקה אני מתקן כל תקלה בלי תשלום. חודשיים של הבדיקה החודשית כלולים.</li>
+        </ul>
+        <dl class="readout">
+          <div><dt>זמן</dt><dd>3 עד 4 שבועות.</dd></div>
+          <div class="price"><dt>מחיר</dt><dd>9,800 ₪ <small>+ מע״מ. מחיר קבוע, חצי בהתחלה וחצי לפני ההשקה.</small></dd></div>
+          <div><dt>מה זה לא</dt><dd>הפלטפורמה, האחסון והדומיין לא כלולים. אתם משלמים עליהם ישירות לספק, ואת העלות המדויקת תקבלו ממני לפני שמתחילים.</dd></div>
+        </dl>
+        <a class="btn btn-quiet" href="mailto:dave@3shamrocks.com?subject=%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%3A%20%D7%A4%D7%A0%D7%99%D7%9D%20%D7%97%D7%93%D7%A9%D7%95%D7%AA">לבקש הצעת מחיר</a>
+      </article>
+    </div>
+
+    <p class="addon">גם נגישות מלאה לפי ת״י 5568 לאתר קיים: 3,900 ₪ + מע״מ. רק לעסק שלא פטור מהחוק, ולכן קודם בודקים מחזור. בפנים חדשות זה כבר כלול. <a href="/a11y/fix/">כל הפרטים על תיקון הנגישות</a></p>
+
+    <div class="terms">
+      <p>ההצעה מגיעה ממערכת morning, עם תשלום מאובטח אונליין.</p>
+      <p class="honest">אחרי הבדיקה אמליץ רק על מה שבאמת צריך, וגם אם זה כלום.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="how-h" data-tight>
+  <div class="wrap">
+    <h2 id="how-h">מה קורה אחרי שאתם כותבים לי</h2>
+    <p>אני דייב מרקוביץ׳, מעצב מותגים ואתרים במודיעין, ואת הבדיקות אני עושה בעצמי. אפשר להריץ לבד את הבדיקה החינמית באתר, או לכתוב לי, ואני עובר על האתר שלכם ושולח דף אחד באותו יום.</p>
+    <p>בדף כתוב מה לתקן קודם ומה מתאים לכם. אם תרצו להמשיך, תקבלו הצעת מחיר מסודרת עם תשלום מאובטח, ונתחיל רק אחרי שהכל ברור לכם.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="faq-h" data-tight>
+  <div class="wrap">
+    <h2 id="faq-h">שאלות שבעלי עסקים שואלים אותי</h2>
+    <div class="faq">
+      <details>
+        <summary>אפשר לבטל את הבדיקה החודשית מתי שרוצים?</summary>
+        <p>כן, מתי שרוצים. מספיקה הודעה אחת אליי.</p>
+      </details>
+      <details>
+        <summary>אתה מבטיח שנופיע ראשונים בגוגל?</summary>
+        <p>לא. אף אחד לא שולט בדירוג של גוגל, ומי שמבטיח לכם את זה לא אומר את האמת. מה שאני כן עושה: מסדר את מה שגוגל קורא באתר (כותרות, תיאורים, פרטי העסק, מהירות, תצוגה בטלפון) ומודד מה קורה בפועל, כדי שתראו את המספרים בעצמכם.</p>
+      </details>
+      <details>
+        <summary>על איזו פלטפורמה זה עובד?</summary>
+        <p>עם האתר הקיים שלכם, ב-Wix, ב-WordPress ובפלטפורמות אחרות. לכל פלטפורמה יש מגבלות, ואני אומר לכם אותן לפני שמתחילים, לא באמצע. אתר חדש בפנים חדשות נבנה על WordPress או Wix, כדי שתוכלו לערוך אותו לבד.</p>
+      </details>
+      <details>
+        <summary>מי משלם על האחסון?</summary>
+        <p>אתם, ישירות לספק: הפלטפורמה, האחסון והדומיין. את העלות המדויקת תקבלו ממני לפני שמתחילים.</p>
+      </details>
+      <details>
+        <summary>חוק הנגישות חל על העסק שלי?</summary>
+        <p>לא על כל עסק. יש עסקים שפטורים, למשל לפי מחזור, ולכן קודם בודקים את זה. אם אתם חייבים ויש פערים, יש את תוספת הנגישות המלאה. <a href="/a11y/website-accessibility-law-israel.html">מי חייב ומי פטור</a>. זה מידע כללי, לא ייעוץ משפטי.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>3Shamrocks Studio, מודיעין. כל הזכויות שמורות.</span>
+    <bdi dir="ltr">© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</bdi>
+    <a href="mailto:dave@3shamrocks.com"><bdi dir="ltr">dave@3shamrocks.com</bdi></a>
+  </div>
+</footer>
+</body>
+</html>
