@@ -99,7 +99,7 @@ a:hover{color:var(--sol-ink)}
 .close{position:relative;background:var(--sol-ink);color:var(--sol-paper);
   --text:var(--sol-paper);--text-2:rgba(239,229,200,.82);--text-muted:rgba(239,229,200,.68);
   --border:rgba(239,229,200,.2);--border-strong:rgba(239,229,200,.45);--focus-ring:var(--sol-paper)}
-.close::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:linear-gradient(90deg,#3a3835 0 25%,var(--sol-red) 0 50%,var(--sol-yellow) 0 75%,var(--sol-green) 0)}
+.close::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:linear-gradient(90deg,var(--sol-blue) 0 25%,var(--sol-red) 0 50%,var(--sol-yellow) 0 75%,var(--sol-green) 0)}
 .close .btn-primary{background:var(--sol-paper);color:var(--sol-ink)}
 .close .btn-primary:hover{background:#fff;color:var(--sol-ink)}
 .close .btn-ghost{border-color:var(--sol-paper);color:var(--sol-paper)}
@@ -146,7 +146,7 @@ html[data-tier=newface]{--k:var(--sol-red)}
 
 
 .mm-ok{height:207px}
-@media(min-width:1024px){.mm-ok{height:414px}}
+@media(min-width:1024px) and (min-height:860px){.mm-ok{height:414px}}
 .close-grid{grid-template-columns:minmax(0,1fr) 95px}
 .close-grid .mm-close{width:95px}
 @media(min-width:760px){.close-grid{grid-template-columns:minmax(0,1fr) 190px}.close-grid .mm-close{width:190px}}
@@ -156,9 +156,11 @@ html[data-tier=newface]{--k:var(--sol-red)}
 .h-mini img{animation:pxbob 1.4s steps(1) infinite;transform:none}
 @keyframes pxbob{50%{transform:translateY(-6px)}}
 .mm-ok{filter:drop-shadow(1px 0 0 #EFE5C8) drop-shadow(-1px 0 0 #EFE5C8) drop-shadow(0 1px 0 #EFE5C8) drop-shadow(0 -1px 0 #EFE5C8)}
-@media(min-width:1024px){.mm-ok{filter:drop-shadow(2px 0 0 #EFE5C8) drop-shadow(-2px 0 0 #EFE5C8) drop-shadow(0 2px 0 #EFE5C8) drop-shadow(0 -2px 0 #EFE5C8)}}
+@media(min-width:1024px) and (min-height:860px){.mm-ok{filter:drop-shadow(2px 0 0 #EFE5C8) drop-shadow(-2px 0 0 #EFE5C8) drop-shadow(0 2px 0 #EFE5C8) drop-shadow(0 -2px 0 #EFE5C8)}}
 @media(prefers-reduced-motion:reduce){.h-mini img{animation:none}}
 /* on carbon the sprite takes a buff outline, one sprite pixel wide */
 .close .mm-close{filter:drop-shadow(1px 0 0 #EFE5C8) drop-shadow(-1px 0 0 #EFE5C8) drop-shadow(0 1px 0 #EFE5C8) drop-shadow(0 -1px 0 #EFE5C8)}
 @media(min-width:760px){.close .mm-close{filter:drop-shadow(2px 0 0 #EFE5C8) drop-shadow(-2px 0 0 #EFE5C8) drop-shadow(0 2px 0 #EFE5C8) drop-shadow(0 -2px 0 #EFE5C8)}}
 @media(min-width:1200px){.close .mm-close{filter:drop-shadow(3px 0 0 #EFE5C8) drop-shadow(-3px 0 0 #EFE5C8) drop-shadow(0 3px 0 #EFE5C8) drop-shadow(0 -3px 0 #EFE5C8)}}
+.mm-ok{translate:-68px 0}
+@media(min-width:1024px) and (min-height:860px){.mm-ok{translate:-136px 0}}
