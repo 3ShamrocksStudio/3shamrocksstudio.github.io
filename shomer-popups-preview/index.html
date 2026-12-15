@@ -2111,13 +2111,14 @@ function _flItemHtml(o,id,F,it,s){ var x=F.v[it.k], ok=_flOk(it,o,F), q=_jsq(id)
   +(ok&&!edit?'<span class="fl-sr">, בוצע</span>':'<span class="fl-req">'+(it.na?'חובה, או לא רלוונטי':'חובה')+'</span>')+'</div>';
  if(ok&&!edit){ h+='<div class="fl-done"><span class="fl-v" dir="auto">'+ESC(_flVal(it,x))+'</span><span class="fl-tm" dir="ltr">'+ilHM(x.ts)+'</span>'
    +('<button type="button" class="fl-ed" onclick="flEdit(\''+q+'\',\''+it.k+'\')" aria-label="שינוי: '+ESC(it.t)+'">שינוי</button>')+'</div>';
+   if(it.ty==='team'&&!(x&&x.na)){ h+='<div class="fl-ctl">'+_flTeamHtml(id,F)+'</div>'; }
    if(it.ty==='upd'){ h+='<div class="fl-ctl fl-row"><input id="fl-in-upd" dir="auto" maxlength="160" placeholder="עדכון נוסף מהשטח" aria-label="עדכון נוסף מהשטח" onkeydown="if(event.key===\'Enter\'){event.preventDefault();flUpd(\''+q+'\');}"><button type="button" class="fl-b" onclick="flUpd(\''+q+'\')">הוספה</button></div>'; }
    return h+'</div>'; }
  if(it.h) h+='<div class="fl-h">'+ESC(it.h)+'</div>';
  h+='<div class="fl-ctl">';
  var cur=x&&x.v;
  if(it.ty==='choice') h+='<div class="fl-chips" role="group" aria-label="'+ESC(it.t)+'">'+it.opts.map(function(op,i){ var on=(cur===op); return '<button type="button" aria-pressed="'+on+'" class="'+(on?'on':'')+'" onclick="flChoose(\''+q+'\',\''+it.k+'\','+i+')">'+ESC(op)+'</button>'; }).join('')+'</div>';
- if(it.loc) h+='<div class="fl-row fl-sub"><button type="button" class="fl-b2" onclick="flyToLive('+(+o.e.lat)+','+(+o.e.lng)+',\''+q+'\')">זום לרחוב</button><button type="button" class="fl-b2" onclick="'+(typeof respWaLoc==='function'?'respWaLoc':'respShareLoc')+'('+(+o.e.lat)+','+(+o.e.lng)+',\''+q+'\')">שליחת המיקום בוואטסאפ</button></div>';
+ if(it.loc) h+='<div class="fl-row fl-sub"><button type="button" class="fl-b2" onclick="flyToLive('+(+o.e.lat)+','+(+o.e.lng)+',\''+q+'\')">זום לרחוב</button><button type="button" class="fl-b2" onclick="flCopyLoc(this,'+(+o.e.lat)+','+(+o.e.lng)+',\''+q+'\')">העתקת הנ״צ</button></div>';
  if(it.ty==='text'){ var tv=(x&&x.v)?String(x.v):''; if(!tv&&it.k==='nat') tv=(o.m&&o.m.t)||'';
   h+='<div class="fl-row"><input id="fl-in-'+it.k+'" '+(it.dir?'dir="'+it.dir+'"':'dir="auto"')+' maxlength="200" value="'+ESC(tv)+'" placeholder="'+ESC(it.ph||'')+'" aria-label="'+ESC(it.t)+'" onkeydown="if(event.key===\'Enter\'){event.preventDefault();flText(\''+q+'\',\''+it.k+'\');}">'
    +'<button type="button" class="fl-b" onclick="flText(\''+q+'\',\''+it.k+'\')">'+(it.b||'שמירה')+'</button></div>';
@@ -2191,9 +2192,13 @@ function flTeamSend(id){ var bs=[].filter.call(document.querySelectorAll('#fl-it
  Promise.all(jobs).then(function(){ if(!recs.length){ _flErr('team','ההתראה לא נשלחה. ייתכן שראש הצוות ניתק את החיבור. פתחו את 👥 צוות שומרים ובדקו.'); return; }
   _flSet(id,'team',{v:prev.concat(recs).slice(-20)},'נשלחה ל'+recs.map(function(r){ return r.n; }).join(', ')); }); }
 function _flTeamPaint(){ try{ var id=_respOpenId; if(!id) return; var x=_flGet(id).v.team; if(!x||x.na||!Array.isArray(x.v)) return;
- var last={}; x.v.forEach(function(r){ last[r.u]=r; });
- Object.keys(last).forEach(function(u){ var el=document.querySelector('#fl-tl-'+(window.CSS&&CSS.escape?CSS.escape(u):u)+' .fl-tls'); if(!el) return; var st=_flTeamSt(last[u]), d=st&&FL_TM_ST[st]; if(!d) return;
-  if(el.textContent!==d[1]){ el.textContent=d[1]; el.className='fl-tls '+d[0]; try{ respLog(id,'צוות השומרים: '+last[u].n+', '+d[1]); }catch(e){} } }); }catch(e){} }
+ var last={}, LG=window._flTmLog=window._flTmLog||{}; x.v.forEach(function(r){ last[r.u]=r; });
+ Object.keys(last).forEach(function(u){ var r=last[u], st=_flTeamSt(r), d=st&&FL_TM_ST[st]; if(!d) return;
+  if(st!=='sent'&&LG[r.id]!==st){ LG[r.id]=st; try{ respLog(id,'צוות השומרים: '+r.n+', '+d[1]); }catch(e){} }
+  var el=document.querySelector('#fl-tl-'+(window.CSS&&CSS.escape?CSS.escape(u):u)+' .fl-tls'); if(el&&el.textContent!==d[1]){ el.textContent=d[1]; el.className='fl-tls '+d[0]; } }); }catch(e){} }
+function flCopyLoc(btn,lat,lng,id){ var t=(+lat).toFixed(5)+', '+(+lng).toFixed(5);
+ function done(ok){ btn.textContent=ok?'הנ״צ הועתק':'הנ״צ: '+t; if(ok) try{ respLog(id,'הנ״צ הועתק: '+t); }catch(e){} }
+ try{ navigator.clipboard.writeText(t).then(function(){ done(true); },function(){ done(false); }); }catch(e){ done(false); } }
 /* answers from the app arrive through the team panel's own refresh: paint them into the open event too */
 (function(){ try{ if(typeof teamRender==='function'&&!teamRender._fl){ var _tr=teamRender; teamRender=function(){ var r=_tr.apply(this,arguments); _flTeamPaint(); return r; }; teamRender._fl=1; } }catch(e){} })();
 /* no word from the field 10 minutes after dispatch: the update step turns amber and says so */
