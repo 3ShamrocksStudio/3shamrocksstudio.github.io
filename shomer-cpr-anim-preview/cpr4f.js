@@ -44,11 +44,11 @@ function scFF4f(L,mv){
   var LX=34, RX=174;  /* same place in every language: the target sits next to his hands */
   /* push down 5-6 cm */
   var px=LX, py=13;
-  o+=ring(px,py,'<path d="M'+(px-6)+' '+(py+5.6)+'H'+(px+6)+'" stroke-width="1.3"/><g>'+beat(DOWN,DKT)+'<path d="M'+px+' '+(py-7.2)+'V'+(py+1.8)+'M'+(px-3.2)+' '+(py-1.4)+'L'+px+' '+(py+2)+'L'+(px+3.2)+' '+(py-1.4)+'"/></g>');
-  o+=lab(px,py+LY,w('push'),w('cm'),FA,FB,'#E6ECF6','#F5C840');
+  /* no arrow icon: the animation itself shows the push (Dave, 15 Dec) */
+  o+=lab(px,py+LY+1.4,w('push'),w('cm'),FA,FB,'#E6ECF6','#F5C840');
   /* let the chest rise fully */
   var rx=LX, ry=57, rs=w('rise');
-  o+=ring(rx,ry,'<path d="M'+(rx-6)+' '+(ry+5.6)+'H'+(rx+6)+'" stroke-width="1.3"/><g>'+(mv?'<animate attributeName="opacity" values=".35;.35;1;.35" keyTimes="0;.45;.72;1" dur="'+DUR+'" repeatCount="indefinite"/>':'')+beat('0 1.6;0 1.6;0 -1.4;0 1.6','0;.45;.75;1')+'<path d="M'+rx+' '+(ry+3.4)+'V'+(ry-6)+'M'+(rx-3.2)+' '+(ry-2.6)+'L'+rx+' '+(ry-6.2)+'L'+(rx+3.2)+' '+(ry-2.6)+'"/></g>');
+  /* no arrow icon: the animation itself shows the chest rising */
   o+=lab(rx,ry+LY,rs[0],rs[1],FA,FA,'#E6ECF6','#E6ECF6');
   /* rate 100-120 a minute: ring beats with the compressions */
   var tx=RX, ty=13;
