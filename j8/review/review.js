@@ -1,5 +1,5 @@
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
-   J8NIX review 1.21.1 (14 Dec 2026, a card can say what happens after OK (extra.after_ok); the queue follows the money order in rank and leaves held drafts out; 1.20.0: the link-fix buttons stay in view on phones and the skipped question keeps its Answer link; 1.19.0: the receipt says where the post goes; 1.18.0: posts you share yourself say so under the question; 1.17.0: receipts say when the link stayed in the text; 1.16.0: one-line receipt, the link reason sits under the question; 1.15.0: drafts that wait on the question go last after Answer later; 1.14.0: the beta question is answered right on the draft that needs it; 1.13.0: link fix is the main button, one heading on the question; 1.12.0: Approve always in reach, why folded, drafts that hang on the open question wait for it; 1.11.0: the team question on its own screen first, one-tap link fix, real hide of Back to Today; 1.10.0: Approve first and the question after it, link-rule warning, notes folded; 1.9.0: receipts name the draft, the team question on top, one Close; 1.8.0: answers in place, plain names; was 1.7.0, Dave Markovich: "J8NIX ... must also upgrade to a >97/100 rate and grade"): nothing opens a new tab
+   J8NIX review 1.22.0 (15 Dec 2026, one model draft approves the rest of its template group; 1.21.1 14 Dec 2026, a card can say what happens after OK (extra.after_ok); the queue follows the money order in rank and leaves held drafts out; 1.20.0: the link-fix buttons stay in view on phones and the skipped question keeps its Answer link; 1.19.0: the receipt says where the post goes; 1.18.0: posts you share yourself say so under the question; 1.17.0: receipts say when the link stayed in the text; 1.16.0: one-line receipt, the link reason sits under the question; 1.15.0: drafts that wait on the question go last after Answer later; 1.14.0: the beta question is answered right on the draft that needs it; 1.13.0: link fix is the main button, one heading on the question; 1.12.0: Approve always in reach, why folded, drafts that hang on the open question wait for it; 1.11.0: the team question on its own screen first, one-tap link fix, real hide of Back to Today; 1.10.0: Approve first and the question after it, link-rule warning, notes folded; 1.9.0: receipts name the draft, the team question on top, one Close; 1.8.0: answers in place, plain names; was 1.7.0, Dave Markovich: "J8NIX ... must also upgrade to a >97/100 rate and grade"): nothing opens a new tab
    (pages and PDFs show inside the card, other sites in a small popup window); a draft waits for Dave as soon as the team marks his note
    done; "with the team" stays folded below the draft and each item there takes a note; the receipt and end screen say what happens
    next with one clear button; the sign-in keeps what you typed.
@@ -262,6 +262,7 @@
       var nb = (c && (c.a || ONE)) || (ONE && last), undoL = !c && last && done[last.a.id] === 'ok' && !last.sent;
       var more = (ONE || PROJ) && J8.approvals.pending().filter(function (a) { return a.kind !== 'template' && !openNote(a); }).length;
       stage.innerHTML = '<div class="end"><h1>' + esc(h) + '</h1>' + (c && c.what ? '<p class="what" dir="auto"><bdi>' + esc(c.what) + '</bdi></p>' : '') + '<p>' + esc(p).replace(/&quot;([^&]{1,200}?)&quot;|"([^"]{1,200}?)"/, function (m0, x, y) { return '"<bdi>' + (x || y) + '</bdi>"'; }) + '</p>'
+        + (!c && last && done[last.a.id] === 'ok' ? bulkBox(last.a) : c && c.a && /^(approved|edited)$/.test(c.a.status || '') ? bulkBox(Object.assign({ id: ONE }, c.a)) : '')
         + (c && c.full ? '<details class="full"><summary>' + esc(c.fullT || 'Read the team\u2019s full answer') + '</summary><p dir="auto">' + esc(c.full) + '</p></details>' : '')
         + (c && c.nv ? '<a class="btn ok" href="./?id=' + encodeURIComponent(c.nv) + (EMBED ? '&embed=1' : '') + '"><svg aria-hidden="true"><use href="#i-send"/></svg>Open the new version</a>' : c && c.gone && !more ? '<a class="btn ok" href="./' + (EMBED ? '?embed=1' : '') + '"><svg aria-hidden="true"><use href="#i-send"/></svg>Open your drafts</a>' : '')
         + (more ? '<a class="btn ok" href="./' + (EMBED ? '?embed=1' : '') + '"><svg aria-hidden="true"><use href="#i-send"/></svg>' + (qTask() && !qSaved ? 'Review 1 question and ' + (more === 1 ? '1 draft' : more + ' drafts') : 'Review the next ' + (more === 1 ? 'draft' : more + ' drafts')) + '</a>' : '')
@@ -278,7 +279,7 @@
     el.className = 'item' + (dir ? (dir > 0 ? ' in-r' : ' in-l') : '');
     el.setAttribute('aria-label', productName(a)); el.dataset.id = a.id;
     var qb = !ONE ? qBox() : '';
-    el.innerHTML = (qSaved && !last ? qb : '') + (last && done[last.a.id] === 'ok' ? '<p class="lastok" role="status"><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Approved at ' + esc(hm(last.at)) + ': <b dir="auto">' + esc(pname(last.a)) + '</b>. ' + esc(last.to + (last.lnk || '')) + '.</span>' + (byHand(last.a) ? '<button type="button" class="undo" data-a="copy">Copy post</button>' + (/linkedin/i.test(where(last.a) || last.a.channel || '') ? '<a class="undo" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">Open LinkedIn</a>' : '') : '') + '<button type="button" class="undo" data-a="undo">Undo</button></p>' : '') + view(a) + why(a)
+    el.innerHTML = (qSaved && !last ? qb : '') + (last && done[last.a.id] === 'ok' ? '<p class="lastok" role="status"><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Approved at ' + esc(hm(last.at)) + ': <b dir="auto">' + esc(pname(last.a)) + '</b>. ' + esc(last.to + (last.lnk || '')) + '.</span>' + (byHand(last.a) ? '<button type="button" class="undo" data-a="copy">Copy post</button>' + (/linkedin/i.test(where(last.a) || last.a.channel || '') ? '<a class="undo" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">Open LinkedIn</a>' : '') : '') + '<button type="button" class="undo" data-a="undo">Undo</button></p>' : '') + view(a) + (a.extra && a.extra.model && grp(a).length ? '<p class="selfp">This is the model for ' + grp(a).length + ' more drafts written the same way. After you approve it, one tap approves them all. Nothing goes out until you say Run it again.</p>' : '') + why(a)
       + (hangs(a) ? '<div class="acts hold"><p>This draft talks about the beta. Answer this first, then Approve shows here:</p>' + qBox() + (items.filter(function (z) { return !done[z.id]; }).length > 1 ? '<button type="button" class="btn ghost" data-a="later">Skip this draft for now</button>' : '') : LNK ? '<div class="acts lnkfix"><button class="btn ok" data-a="mvlink"><svg aria-hidden="true"><use href="#i-chg"/></svg>Send back to move the link</button><button class="btn ghost" data-a="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Approve with the link in the text</button>' : '<div class="acts"><button class="btn ok" data-a="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Approve</button>')
       + '<button class="btn chg" data-a="chg"><svg aria-hidden="true"><use href="#i-chg"/></svg>Comment or change</button></div>'
 
@@ -332,6 +333,31 @@
   var last = null;   /* the newest decision, shown above the next draft until the next one */
   function undoLast() { var a = last && last.a; if (!a) return; last = null; cnSaved = null;
     J8.approvals.undo(a.id).then(function () { delete done[a.id]; var k = items.findIndex(function (x) { return x.id === a.id; }); if (k < 0) { items.push(a); k = items.length - 1; } i = k; render(-1); show('Back in your list'); }, function () { show('Could not undo. It may be sent already', null, true); }); }
+  /* 1.22.0 (15 Dec 2026, Dave Markovich: "show me ONE to approve for all others"): a model draft (extra.model) stands for every
+     pending draft with the same extra.template_group. After he approves the model, one tap approves the rest; one tap undoes them. */
+  var bulk = null, bulkFor = null;
+  function grp(a) { var g = a && a.extra && a.extra.template_group; return g ? J8.approvals.pending().filter(function (x) { return x.id !== a.id && x.extra && x.extra.template_group === g && !done[x.id]; }) : []; }
+  function bulkBox(a) {
+    var g = a && a.extra && a.extra.template_group; if (!g) return ''; bulkFor = a;
+    if (bulk && bulk.g === g) {
+      if (bulk.run) return '<p class="cnok" role="status">Approving ' + bulk.ok + ' of ' + bulk.ids.length + '…</p>';
+      return '<p class="cnok" role="status">' + (bulk.undone ? 'Undone. Those ' + bulk.okIds.length + ' drafts are back in your list.' : bulk.ok + ' more approved, written the same way.' + (bulk.fail ? ' ' + bulk.fail + (bulk.fail === 1 ? ' could not be saved and stays in your list.' : ' could not be saved and stay in your list.') : '') + ' ' + (a.extra.after_bulk || 'Nothing goes out until you say Run it again.')) + '</p>'
+        + (bulk.undone || !bulk.ok ? '' : '<p><button type="button" class="undo" data-a="bulkundo">Undo all ' + bulk.ok + '</button></p>');
+    }
+    var L = grp(a); if (!L.length) return '';
+    return '<button type="button" class="btn ok" data-a="bulk"><svg aria-hidden="true"><use href="#i-ok"/></svg>Approve the other ' + L.length + ', written the same way</button>';
+  }
+  function bulkApprove(a) {
+    var L = grp(a); if (!L.length) return;
+    bulk = { g: a.extra.template_group, ids: L.map(function (x) { return x.id; }), ok: 0, fail: 0, run: true, okIds: [] }; render(0);
+    L.reduce(function (pr, x) { return pr.then(function () { done[x.id] = 'ok'; return J8.approvals.approve(x.id).then(function () { bulk.ok++; bulk.okIds.push(x.id); }, function () { delete done[x.id]; bulk.fail++; }); }); }, Promise.resolve())
+      .then(function () { bulk.run = false; render(0); show(bulk.ok + ' approved'); });
+  }
+  function bulkUndo() {
+    if (!bulk || bulk.run) return; var ids = bulk.okIds.slice(); bulk.run = true; render(0);
+    ids.reduce(function (pr, id) { return pr.then(function () { return J8.approvals.undo(id).then(function () { delete done[id]; }, function () { }); }); }, Promise.resolve())
+      .then(function () { bulk.run = false; bulk.undone = true; render(0); show('Undone'); });
+  }
   function approve() {
     var a = items[i]; busy(true);
     done[a.id] = 'ok';   /* set first: the store updates (and notifies) before the save returns */
@@ -415,6 +441,8 @@
       box.dataset.u = u; box.hidden = false; box.innerHTML = '<iframe src="' + esc(u) + '" title="' + esc(b.textContent) + '"></iframe>'; return; }
     if (b.dataset.a === 'next') { receipt = null; if (left()) i = next(1); render(1); return; }
     if (b.dataset.a === 'ok') approve();
+    if (b.dataset.a === 'bulk' && bulkFor) { bulkApprove(bulkFor); return; }
+    if (b.dataset.a === 'bulkundo') { bulkUndo(); return; }
     if (b.dataset.a === 'chg') { el.classList.add('asking'); el.querySelector('.ask input').focus(); }
     if (b.dataset.a === 'mic') dictate(b, el.querySelector('.ask input'));
     if (b.dataset.a === 'pin') { var on = !el.classList.contains('pinning'); el.classList.toggle('pinning', on); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Done pinning' : 'Pin a comment'; }
