@@ -21669,6 +21669,12 @@ button,[role=button],.sos-btn,.smp-sos{touch-action:manipulation;}
 })();
 </script>
 <script src="cpr4f.js?v=2"></script>
+<script src="fa-cards.js?v=1"></script>
+<script>/* PREVIEW ONLY: every first-aid card picture in the approved CPR step 4 style */
+(function(){ var t=0; (function w(){ t++; if(typeof CPA_CPR==='undefined'||typeof GUIDE_ART==='undefined'||typeof faArt!=='function'){ if(t<80) setTimeout(w,100); return; }
+ for(var i=0;i<FA_SCENES.cpr.length;i++) CPA_CPR[i]=faArt('cpr',i);
+ ['choke','bleed','burn','heart'].forEach(function(c){ var A=GUIDE_ART[c]; if(!A) return; A.length=0; for(var i=0;i<FA_SCENES[c].length;i++) A.push(faArt(c,i)); });
+})(); })();</script>
 <script>/* PREVIEW ONLY: new "Night watch" art style on CPR step 4 */
 (function(){ var st=document.createElement('style'); st.textContent='.gd-sp-art{background:#E6ECF6!important;}'; document.head.appendChild(st);
  var t=0; (function w(){ t++; if(typeof CPA_CPR==='undefined'){ if(t<80) setTimeout(w,100); return; } CPA_CPR[3]=function(){return scFF4f(gdLang(),!window.matchMedia('(prefers-reduced-motion: reduce)').matches);}; })(); })();</script>
