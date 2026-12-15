@@ -117,7 +117,7 @@ function siteText(html: string) {
 async function runGuestList(business: string, city: string, field: string, site: URL) {
   const qs = [q1(field, city), q2(field, city), q3(field, city)];
   const qk = qKnow(business, city);
-  const ask = (q: string) => gemini(q, { maxTokens: 4096 }).then((r) => r, () => null);
+  const ask = (q: string) => gemini(q, { maxTokens: 4096 }).then((r) => r, (e) => { console.error("guestlist ask failed", String((e as Error)?.message || e).slice(0, 200)); return null; });
   const reading = (async () => {
     const robotsUrl = new URL("/robots.txt", site.origin);
     const rb = await safeGet(robotsUrl, { maxBytes: 256 * 1024, timeoutMs: 6000, accept: "text/plain,*/*;q=0.5" });
