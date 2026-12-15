@@ -94,7 +94,8 @@ fieldset{border:0;padding:0;margin:0}
 .plat input:focus-visible+span{outline:2px solid var(--focus-ring);outline-offset:2px}
 .ok{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;font-size:var(--text-sm);color:var(--text-2);cursor:pointer}
 .ok input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--act);flex:none}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+[hidden]{display:none!important}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 28px;border-radius:var(--rad);border:0;cursor:pointer;font:700 var(--text-md)/1.25 var(--font-b);text-decoration:none;text-align:center;transition:transform .25s var(--ease),background-color var(--dur-1)}
 .btn-primary{background:var(--act);color:var(--on-act)}
 .btn-primary:hover{background:var(--act-hover);color:var(--on-act);transform:translateY(-2px)}
@@ -114,6 +115,7 @@ fieldset{border:0;padding:0;margin:0}
 .slip::before{top:-9px;transform:scaleY(-1)}
 .slip::after{bottom:-9px}
 @media(max-width:900px){.slip{transform:none}}
+@media(max-width:420px){.slip li{grid-template-columns:1fr;gap:2px}}
 .slip-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px dashed rgba(0,0,0,.35);padding-bottom:12px;margin-bottom:6px}
 .slip-h strong{font-family:var(--font-d);font-size:var(--text-xl);font-weight:900}
 .slip-h span{font-family:var(--font-n);font-size:13px;letter-spacing:.06em;color:#555}
@@ -147,8 +149,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justif
 
   <div class="wrap grid">
     <div class="card" id="formcard">
-      <form id="f" class="f" novalidate>
-        <div class="fld wide"><h2 id="f-h">הפרטים שלכם</h2><p class="sub" id="f-sub">רק מה שאני צריך כדי להתחיל. הפרטים נשמרים אצלי ולא עוברים לאף אחד.</p></div>
+      <form id="f" class="f" method="post" action="#" novalidate>
+        <div class="fld wide"><h2 id="f-h">הפרטים שלכם</h2><p class="sub" id="f-sub">רק מה שאני צריך כדי להתחיל. הפרטים נשמרים אצלי ומשמשים רק לשירות. לא נמכרים ולא נמסרים לאחרים, חוץ מ-<bdi>morning</bdi> להפקת קבלה.</p></div>
         <div class="fld"><label for="name">שם מלא</label><input id="name" name="name" type="text" autocomplete="name" required maxlength="80"></div>
         <div class="fld"><label for="biz">שם העסק</label><input id="biz" name="biz" type="text" autocomplete="organization" required maxlength="120"></div>
         <div class="fld wide"><label for="site">כתובת האתר</label><input id="site" name="site" type="url" inputmode="url" dir="ltr" placeholder="www.example.co.il" required maxlength="200"></div>
@@ -164,11 +166,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justif
         </fieldset>
         <div class="fld wide"><label for="notes">משהו שחשוב שאדע? <span class="opt">(לא חובה)</span></label><textarea id="notes" name="notes" maxlength="800"></textarea></div>
         <div class="hp" aria-hidden="true"><label for="hp">לא למלא</label><input id="hp" name="hp" type="text" tabindex="-1" autocomplete="off"></div>
-        <label class="ok"><input id="ok" type="checkbox" required><span id="ok-t">אני מאשר/ת שדייב מרקוביץ׳ ישמור את הפרטים האלה וישתמש בהם רק כדי לתת את השירות ולדבר איתי עליו.</span></label>
+        <label class="ok"><input id="ok" type="checkbox" required><span id="ok-t">מאשרים שדייב מרקוביץ׳ ישמור את הפרטים האלה וישתמש בהם רק כדי לתת את השירות ולדבר איתנו עליו.</span></label>
         <div class="go"><button class="btn btn-primary" id="go" type="submit">להמשך לתשלום</button><p class="msg" id="msg" role="status" aria-live="polite"></p></div>
       </form>
       <div class="done" id="done" hidden tabindex="-1">
-        <h2 id="d-h">הפרטים אצלי</h2>
+        <h2 id="d-h" tabindex="-1">הפרטים אצלי</h2>
         <p id="d-p"></p>
         <a class="btn btn-primary" id="pay" href="#" target="_blank" rel="noopener" hidden>לתשלום מאובטח ב-morning</a>
         <p class="fine" id="d-fine"></p>
@@ -180,7 +182,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justif
         <div class="slip-h"><strong id="slip-h">מה קורה מכאן</strong><span>3SHAMROCKS</span></div>
         <ol id="steps"></ol>
         <div class="tot"><span id="tot-l">לתשלום היום</span><b><bdi dir="ltr" id="tot">₪342.20</bdi></b></div>
-        <span class="stamp" aria-hidden="true">כולל מע״מ</span>
+        <span class="stamp" id="stamp" aria-hidden="true">כולל מע״מ</span>
       </div>
       <p class="who"><img src="/assets/studio/dave-portrait-cut.webp" alt="" width="56" height="56" loading="lazy"><span>את כל העבודה אני עושה בעצמי, דייב מרקוביץ׳. שאלה לפני שמתחילים? <a href="mailto:dave@3shamrocks.com"><bdi dir="ltr">dave@3shamrocks.com</bdi></a></span></p>
     </aside>
@@ -197,54 +199,60 @@ var PAY={monthly:'',revive:'',newface:''};
 var O={
  monthly:{h:'מתחילים את הדופק החודשי',n:'290',per:'לחודש + מע״מ (<bdi dir="ltr">₪342.20</bdi> לחודש). מבטלים מתי שרוצים.',
   lede:'כמה פרטים על העסק והאתר, ואז תשלום מאובטח ב-<bdi>morning</bdi>.',direct:true,go:'להמשך לתשלום',tot:'₪342.20',totl:'לתשלום היום',
-  steps:[['היום','קבלה במייל מ-morning, מיד אחרי התשלום.'],['תוך יום עבודה','מייל ממני. אם צריך, אבקש גישה לאתר ולפרופיל בגוגל.'],['תוך 5 ימי עבודה','הדוח הראשון: מה מצאתי, ו-3 הדברים לתקן קודם.'],['כל חודש','בדיקה, דוח, ועד שעה של תיקונים קטנים.'],['מתי שרוצים','מבטלים במייל אחד אליי, והחיוב הבא לא יוצא.']]},
+  steps:[['היום','קבלה במייל מ-morning, מיד אחרי התשלום.'],['תוך יום עבודה','מייל ממני. אם צריך, אבקש גישה לאתר ולפרופיל בגוגל.'],['תוך 5 ימי עבודה','הדוח הראשון: מה מצאתי, ו-3 הדברים לתקן קודם.'],['כל חודש','בדיקה, דוח, ועד שעה של תיקונים קטנים, כשיש לי גישה לאתר.'],['מתי שרוצים','מבטלים במייל אחד אליי, והחיוב הבא לא יוצא.']]},
  revive:{h:'מתחילים את ההחייאה',n:'3,400',per:'+ מע״מ (<bdi dir="ltr">₪4,012</bdi>). מחיר קבוע.',
   lede:'קודם אני מסתכל על האתר, כדי לוודא שההחייאה היא מה שהוא צריך. רק אחר כך משלמים.',direct:false,go:'לשלוח את הפרטים',tot:'₪0',totl:'לתשלום היום',
   steps:[['תוך יום עבודה','דף בדיקה של האתר, וקישור לתשלום מאובטח ב-morning אם ההחייאה מתאימה.'],['אם לא מתאים','אגיד לכם, ולא תשלמו כלום.'],['אחרי התשלום','7 ימי עבודה מהרגע שיש לי גישה לאתר.'],['בסוף','דוח לפני ואחרי, וחודש ראשון של הדופק החודשי בלי תשלום.']]},
  newface:{h:'מתחילים את הפנים החדשות',n:'9,800',per:'+ מע״מ. חצי בהתחלה (<bdi dir="ltr">₪5,782</bdi> כולל מע״מ) וחצי לפני ההשקה.',
   lede:'קודם אני מסתכל על האתר והמותג, כדי לוודא שזה מה שהעסק צריך. רק אחר כך משלמים.',direct:false,go:'לשלוח את הפרטים',tot:'₪0',totl:'לתשלום היום',
-  steps:[['תוך יום עבודה','דף בדיקה, וקישור לתשלום הראשון ב-morning אם זה מתאים.'],['אם לא מתאים','אגיד לכם, ולא תשלמו כלום.'],['3 עד 4 שבועות','לוגו מרוענן ואתר חדש, יחד איתכם.'],['לפני ההשקה','התשלום השני, ואז עולים לאוויר.'],['30 יום אחרי','תיקונים בלי תשלום, וחודשיים של הדופק החודשי.']]}
+  steps:[['תוך יום עבודה','דף בדיקה, וקישור לתשלום הראשון ב-morning אם זה מתאים.'],['אם לא מתאים','אגיד לכם, ולא תשלמו כלום.'],['3 עד 4 שבועות','לוגו מרוענן ואתר חדש, יחד איתכם.'],['לפני ההשקה','התשלום השני, ואז עולים לאוויר.'],['30 יום אחרי','תיקון באגים במה שבניתי בלי תשלום, וחודשיים של הדופק החודשי.']]}
 };
 var K='sb_publishable_ZSMgkwuVwKwqrMgEIlG4Nw_-CmQ_Yct',U='https://otkvebgrdiayjnqrytrn.supabase.co/rest/v1/rpc/pay_intake_submit';
 var $=function(i){return document.getElementById(i)};
-var p=(new URLSearchParams(location.search).get('p')||'monthly').toLowerCase(); if(!O[p])p='monthly';
+var p=(new URLSearchParams(location.search).get('p')||'monthly').toLowerCase(); if(!Object.prototype.hasOwnProperty.call(O,p))p='monthly';
 var o=O[p];
+if(o.direct&&!PAY[p]){o.go='לשלוח את הפרטים';o.tot='₪342.20';o.totl='לחודש, כולל מע״מ';o.lede='כמה פרטים על העסק והאתר. קישור לתשלום מאובטח ב-<bdi>morning</bdi> יגיע אליכם במייל.';o.steps[0]=['תוך יום עבודה','קישור לתשלום מאובטח ב-morning במייל, והקבלה מגיעה מיד אחרי התשלום.'];}
 document.title=o.h+' | 3Shamrocks Studio';
 $('h1').textContent=o.h;
 $('price').innerHTML='<span class="num"><bdi dir="ltr"><span class="ils">₪</span>'+o.n+'</bdi></span><small>'+o.per+'</small>';
 $('lede').innerHTML=o.lede;$('go').textContent=o.go;$('tot').textContent=o.tot;$('tot-l').textContent=o.totl;
+if(o.tot==='₪0')$('stamp').hidden=true;
+['name','biz','site','email','tel','notes'].forEach(function(i){$(i).setAttribute('aria-describedby','msg')});$('ok').setAttribute('aria-describedby','msg');
 var ol=$('steps');o.steps.forEach(function(s){var li=document.createElement('li');li.innerHTML='<span class="when">'+s[0]+'</span><span>'+s[1]+'</span>';ol.appendChild(li)});
-var ERR={bad_email:'האימייל לא נראה תקין. אפשר לבדוק שוב?',no_consent:'כדי להמשיך, צריך לסמן את האישור.',missing:'חסר שם, שם עסק או כתובת אתר.',rate_limited:'יותר מדי ניסיונות היום. אפשר לכתוב לי ישירות ל-dave@3shamrocks.com.',generic:'משהו נתקע אצלי. אפשר לנסות שוב בעוד דקה, או לכתוב לי ל-dave@3shamrocks.com.'};
+var MAIL='<a href="mailto:dave@3shamrocks.com"><bdi dir="ltr">dave@3shamrocks.com</bdi></a>';
+var ERR={bad_email:'האימייל לא נראה תקין. אפשר לבדוק שוב?',no_consent:'כדי להמשיך, צריך לסמן את האישור.',missing:'חסר שם, שם עסק או כתובת אתר.',rate_limited:'יותר מדי ניסיונות היום. אפשר לכתוב לי ישירות ל-'+MAIL+'.',generic:'משהו נתקע אצלי. אפשר לנסות שוב בעוד דקה, או לכתוב לי ל-'+MAIL+'.'};
 $('f').addEventListener('submit',function(e){
   e.preventDefault();
   var msg=$('msg'),btn=$('go');msg.className='msg';msg.textContent='';
   ['name','biz','site','email'].forEach(function(i){$(i).setAttribute('aria-invalid','false')});
-  function bad(t,f){msg.className='msg bad';msg.textContent=t;if(f){$(f).setAttribute('aria-invalid','true');$(f).focus()}}
+  function bad(t,f){msg.className='msg bad';msg.textContent='';setTimeout(function(){msg.innerHTML=t},50);if(f){$(f).setAttribute('aria-invalid','true');$(f).focus()}}
   var name=$('name').value.trim(),biz=$('biz').value.trim(),site=$('site').value.trim(),em=$('email').value.trim();
   if(name.length<2)return bad('מה השם שלכם?','name');
   if(biz.length<2)return bad('מה שם העסק?','biz');
   if(site.length<4||!/\./.test(site))return bad('כתובת האתר לא נראית תקינה.','site');
   if(!/^[^\s@<>"',;]+@[^\s@]+\.[A-Za-z]{2,}$/.test(em))return bad(ERR.bad_email,'email');
-  if(!$('ok').checked){bad(ERR.no_consent);$('ok').focus();return}
+  $('ok').setAttribute('aria-invalid','false');
+  if(!$('ok').checked){bad(ERR.no_consent);$('ok').setAttribute('aria-invalid','true');$('ok').focus();return}
   var pl=(document.querySelector('input[name=plat]:checked')||{}).value||'unknown';
-  btn.disabled=true;var lbl=btn.textContent;btn.textContent='שולח…';
-  fetch(U,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({p_offer:p,p_name:name,p_business:biz,p_site:site,p_email:em,p_phone:$('tel').value.trim()||null,p_platform:pl,p_notes:$('notes').value.trim()||null,p_consent:true,p_consent_text:$('ok-t').textContent,p_hp:$('hp').value})})
+  btn.disabled=true;var lbl=btn.textContent;btn.textContent='שולחים…';
+  var ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(function(){ac.abort()},15000):0;
+  fetch(U,{method:'POST',signal:ac?ac.signal:undefined,headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({p_offer:p,p_name:name,p_business:biz,p_site:site,p_email:em,p_phone:$('tel').value.trim()||null,p_platform:pl,p_notes:$('notes').value.trim()||null,p_consent:true,p_consent_text:$('ok-t').textContent,p_hp:$('hp').value})})
   .then(function(r){return r.json()}).then(function(j){
-    btn.disabled=false;btn.textContent=lbl;
+    clearTimeout(tm);btn.disabled=false;btn.textContent=lbl;
     if(!j||!j.ok)return bad(ERR[(j&&j.error)]||ERR.generic,(j&&j.error)==='bad_email'?'email':null);
     $('f').hidden=true;var d=$('done');d.hidden=false;
     var link=PAY[p],ref=j.ref?' מספר פנייה: <span class="ref"><bdi dir="ltr">'+j.ref+'</bdi></span>.':'';
     if(o.direct&&link){
       $('d-p').innerHTML='עכשיו נשאר רק התשלום. הוא נפתח בחלון חדש, באתר המאובטח של <bdi>morning</bdi>.'+ref;
       var a=$('pay');a.href=link;a.hidden=false;
-      $('d-fine').textContent='הוראת קבע של ₪342.20 בחודש, כולל מע״מ. הקבלה מגיעה במייל מ-morning.';
+      $('d-fine').textContent='חיוב חודשי קבוע של ₪342.20 בכרטיס, כולל מע״מ. הקבלה מגיעה במייל מ-morning.';
     }else if(o.direct){
       $('d-p').innerHTML='קישור לתשלום מאובטח ב-<bdi>morning</bdi> יגיע אליכם במייל תוך יום עבודה.'+ref;
     }else{
       $('d-p').innerHTML='תוך יום עבודה תקבלו ממני דף בדיקה של האתר. אם זה מתאים, יהיה בו גם קישור לתשלום מאובטח ב-<bdi>morning</bdi>.'+ref;
     }
-    d.focus();
-  }).catch(function(){btn.disabled=false;btn.textContent=lbl;bad(ERR.generic)});
+    $('d-h').focus();
+  }).catch(function(){clearTimeout(tm);btn.disabled=false;btn.textContent=lbl;bad(ERR.generic)});
 });
 })();
 </script>
