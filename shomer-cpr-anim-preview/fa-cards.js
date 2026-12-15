@@ -129,8 +129,8 @@ var FA_SCENES={
                {x:28,y:57,ic:'eye',a:{he:'או עד',ar:'أو حتى',en:'or until'},b:{he:'שהוא מתעורר',ar:'يستيقظ',en:'they wake'},bw:1}]}
  ],
  choke:[
-  {img:'k1',t:[-8,.92],c:[{x:168,y:13,ic:'ask',a:{he:'שאלו',ar:'اسأل',en:'Ask'},b:{he:'אתה נחנק?',ar:'هل تختنق؟',en:'Choking?'}},
-                          {x:168,y:57,ic:'breath',a:{he:'משתעל?',ar:'يسعل؟',en:'Coughing?'},b:{he:'עודדו להשתעל',ar:'دعه يسعل',en:'let them cough'},fb:9.4}]},
+  {img:'k1',t:[-8,.92],c:[{x:164,y:13,ic:'ask',a:{he:'שאלו',ar:'اسأل',en:'Ask'},b:{he:'אתה נחנק?',ar:'هل تختنق؟',en:'Choking?'}},
+                          {x:164,y:57,ic:'breath',a:{he:'משתעל?',ar:'يسعل؟',en:'Coughing?'},b:{he:'עודדו להשתעל',ar:'دعه يسعل',en:'let them cough'},fb:9.4}]},
   {img:'k2',t:[-6,.94],c:[{x:34,y:13,ic:'#101',a:{he:'מישהו מחייג',ar:'ليتصل أحدهم',en:'Someone calls'}},
                           {x:172,y:13,ic:'#5',p:1,a:{he:'מכות גב',ar:'ضربات ظهر',en:'Back blows'},b:{he:'עד 5',ar:'حتى 5',en:'up to 5'}}]},
   {img:'k3',t:[24,.9],c:[{x:31,y:13,ic:'#5',p:1,k:.94,a:{he:'לחיצות בטן',ar:'ضغطات البطن',en:'Belly thrusts'},fa:8.4,b:{he:'עד 5',ar:'حتى 5',en:'up to 5'}},
