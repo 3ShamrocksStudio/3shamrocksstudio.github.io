@@ -115,7 +115,7 @@ footer a:hover{color:var(--sol-paper)}
 /* start page */
 .card{border-radius:0;border-color:var(--sol-line-strong)}
 input[type=text],input[type=email],input[type=tel],input[type=url],textarea{background:#FBF6E6;color:var(--sol-ink);border-color:var(--sol-line-strong);border-radius:0}
-input:focus,textarea:focus{border-color:var(--sol-ink);box-shadow:0 0 0 2px rgba(21,20,19,.25)}
+input:focus,textarea:focus{border-color:var(--sol-ink);box-shadow:0 0 0 2px var(--sol-ink)}
 .plat span{border-radius:0}
 .plat input:checked+span{border-color:var(--sol-ink);background:var(--sol-ink);color:var(--sol-paper)}
 .ok input{accent-color:var(--sol-ink)}
@@ -138,24 +138,25 @@ html[data-tier=newface]{--k:var(--sol-red)}
 /* keyboard focus: clip-path cuts outlines, so the ring is drawn inside */
 .btn:focus-visible,.nav-cta:focus-visible,.rv-btn:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--sol-paper),inset 0 0 0 6px var(--sol-ink)}
 .btn-ghost:focus-visible{box-shadow:inset 0 0 0 3px var(--sol-ink),inset 0 0 0 6px var(--sol-paper)}
-/* pixel sprites only at whole-number zoom: dazed sprite is 211 px tall, awake sprite 203 px */
-@media(max-width:959px){.h-mini{height:211px}}
-@media(max-width:959px) and (min-height:820px){.h-mini{height:422px}}
-@media(min-width:960px){.h-mini{height:633px}}
-@media(min-width:960px) and (max-height:800px){.h-mini{height:422px}}
+/* pixel sprites only at whole-number zoom: dazed sprite is 215 px tall, awake sprite 207 px */
+@media(max-width:959px){.h-mini{height:215px}}
+@media(max-width:959px) and (min-height:880px){.h-mini{height:430px}}
+@media(min-width:960px){.h-mini{height:645px}}
+@media(min-width:960px) and (max-height:800px){.h-mini{height:430px}}
 
 
-.mm-ok{height:203px}
-@media(min-width:1024px){.mm-ok{height:406px}}
-.close-grid{grid-template-columns:minmax(0,1fr) 91px}
-.close-grid .mm-close{width:91px}
-@media(min-width:760px){.close-grid{grid-template-columns:minmax(0,1fr) 182px}.close-grid .mm-close{width:182px}}
-@media(min-width:1200px){.close-grid{grid-template-columns:minmax(0,1fr) 273px}.close-grid .mm-close{width:273px}}
+.mm-ok{height:207px}
+@media(min-width:1024px){.mm-ok{height:414px}}
+.close-grid{grid-template-columns:minmax(0,1fr) 95px}
+.close-grid .mm-close{width:95px}
+@media(min-width:760px){.close-grid{grid-template-columns:minmax(0,1fr) 190px}.close-grid .mm-close{width:190px}}
+@media(min-width:1200px){.close-grid{grid-template-columns:minmax(0,1fr) 285px}.close-grid .mm-close{width:285px}}
 
 /* pixel sprites move in whole pixels only: rotation would smear them */
 .h-mini img{animation:pxbob 1.4s steps(1) infinite;transform:none}
 @keyframes pxbob{50%{transform:translateY(-6px)}}
-.mm-ok{filter:none}
+.mm-ok{filter:drop-shadow(1px 0 0 #EFE5C8) drop-shadow(-1px 0 0 #EFE5C8) drop-shadow(0 1px 0 #EFE5C8) drop-shadow(0 -1px 0 #EFE5C8)}
+@media(min-width:1024px){.mm-ok{filter:drop-shadow(2px 0 0 #EFE5C8) drop-shadow(-2px 0 0 #EFE5C8) drop-shadow(0 2px 0 #EFE5C8) drop-shadow(0 -2px 0 #EFE5C8)}}
 @media(prefers-reduced-motion:reduce){.h-mini img{animation:none}}
 /* on carbon the sprite takes a buff outline, one sprite pixel wide */
 .close .mm-close{filter:drop-shadow(1px 0 0 #EFE5C8) drop-shadow(-1px 0 0 #EFE5C8) drop-shadow(0 1px 0 #EFE5C8) drop-shadow(0 -1px 0 #EFE5C8)}
