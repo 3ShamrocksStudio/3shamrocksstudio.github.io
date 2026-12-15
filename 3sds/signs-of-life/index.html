@@ -55,7 +55,7 @@ h2{font:900 46px/1 var(--sol-font-d);margin-bottom:30px}
 .cast .how{align-self:center;padding-bottom:36px;font-size:17px;color:rgba(239,229,200,.86);max-width:34em}
 .cast .how p+p{margin-top:14px}
 .cast .how b{color:var(--sol-yellow)}
-.px.dz{width:242px}.px.ok{width:190px}
+.px.dz{width:240px}.px.ok{width:164px}
 /* colour */
 .rack{display:grid;grid-template-columns:3.4fr 2fr 1fr 1fr 1fr 1fr;gap:18px;align-items:end}
 .sw{min-height:300px;padding:52px 20px 18px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;--sol-hole:var(--sol-paper)}
@@ -148,11 +148,11 @@ footer{background:var(--sol-ink);color:rgba(239,229,200,.78);font-size:14px;padd
  <section>
   <h2>Character</h2>
   <div class="cast">
-   <figure><img class="px dz" src="/assets/studio/pixel/dazed-px@4x.png?v=4" width="484" height="860" alt="Pixel Mini-me knocked out, a big bump on the head, stars circling, holding a laptop with a 2009 website"><figcaption><b>Knocked out</b>The site is down. Campaign, free check, empty states.</figcaption></figure>
-   <figure><img class="px ok" src="/assets/studio/pixel/minime-px@4x.png?v=4" width="380" height="828" alt="Pixel Mini-me standing, awake and smiling"><figcaption><b>Back on his feet</b>The site is alive. Results, reports, the store.</figcaption></figure>
+   <figure><picture><source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="/assets/studio/pixel/dazed-px@4x.webp?v=5"><source type="image/webp" srcset="/assets/studio/pixel/knockout@4x.webp?v=5"><img class="px dz" src="/assets/studio/pixel/dazed-px@4x.png?v=5" width="480" height="944" alt="Pixel Mini-me: a laptop drops on his head and knocks him out cold, the bump grows, X eyes, stars circling"></picture><figcaption><b>Knocked out</b>The laptop drops, the bump grows, stars circle. Campaign, free check, empty states.</figcaption></figure>
+   <figure><img class="px ok" src="/assets/studio/pixel/minime-px@4x.png?v=5" width="328" height="712" alt="Pixel Mini-me standing, awake and smiling"><figcaption><b>Back on his feet</b>The site is alive. Results, reports, the store.</figcaption></figure>
    <div class="how">
-    <p><b>Always the real Mini-me.</b> Both sprites come straight from Dave Markovich's own renders, cut down to pixels. The cartoon bump, a stacked double lump in his own skin tones, is the only drawing; the tee print and laptop screen are simplified to flat colour.</p>
-    <p>Each sprite is a figure about 200 pixels tall with a 1 pixel outline (carbon on buff, buff on carbon) and about 40 flat colours, in the spirit of 32-bit arcade games. Show it only at whole-number zoom (2x, 3x, 4x) with pixelated rendering, on buff or carbon, never blurred or stretched.</p>
+    <p><b>Always the real Mini-me.</b> Both sprites are built from Dave Markovich's own renders, snapped to one fixed 32-bit palette and cleaned by hand. Drawn on top: the big cartoon eyes, the X eyes, the stacked double bump in his own skin tones, the stars and the falling laptop.</p>
+    <p>Each sprite is a figure under 180 pixels tall with a 1 pixel dark outline and fewer than 45 flat colours from set ramps (skin, beard, cloth, silver, screen), in the spirit of 32-bit arcade games. The knockout plays once through in under 6 seconds, then loops; with reduced motion it shows the still knocked-out frame. Show it only at whole-number zoom (2x, 3x, 4x) with pixelated rendering, on buff or carbon, never blurred or stretched.</p>
    </div>
   </div>
  </section>
