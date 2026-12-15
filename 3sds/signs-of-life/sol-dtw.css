@@ -1,0 +1,136 @@
+/* Signs of Life theme for the dtw offers and start pages.
+   Loaded AFTER each page's own <style>. Styles only: no form, payment or script logic lives here.
+   © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved. */
+:root{
+  --bg:var(--sol-paper);--surface:var(--sol-paper-2);--surface-2:#DDCC9C;
+  --text:var(--sol-ink);--text-2:var(--sol-ink-2);--text-muted:var(--sol-ink-3);
+  --act:var(--sol-ink);--act-hover:#000;--teal:var(--sol-ink);--grape:var(--sol-red);--white:var(--sol-ink);
+  --border:var(--sol-line);--border-strong:var(--sol-line-strong);
+  --on-act:var(--sol-paper);--focus-ring:var(--sol-ink);--warn:var(--sol-red);
+  --paper:#FBF6E6;--ink:var(--sol-ink);
+  --font-d:var(--sol-font-d);--font-n:var(--sol-font-d);--font-b:var(--sol-font-b);
+  --rad:0px;color-scheme:light;
+}
+#field{display:none!important}
+h1,h2,h3{letter-spacing:0!important;line-height:.98}
+a:hover{color:var(--sol-ink)}
+
+/* lockup that replaces the heart logo */
+.sol-lock{display:inline-flex;align-items:center;gap:10px;color:var(--sol-ink);text-decoration:none}
+.sol-lock svg{height:38px;width:auto;flex:none}
+.sol-lock b{font:900 22px/1 var(--sol-font-d);white-space:nowrap}
+.sol-lock small{display:block;font:700 11px/1.1 var(--sol-font-b);letter-spacing:.08em;color:var(--sol-ink-2);direction:ltr;text-align:start}
+@media(max-width:420px){.sol-lock b{font-size:18px}.sol-lock small{display:none}}
+.nav.scrolled{background:rgba(239,229,200,.92)}
+
+/* buttons: carbon, two clipped corners, a code block names what it starts */
+.btn{border-radius:0;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);font-family:var(--sol-font-d);font-weight:900;letter-spacing:.01em}
+.btn-primary{background:var(--sol-ink);color:var(--sol-paper)}
+.btn-primary:hover{background:#000;color:var(--sol-paper)}
+.btn-primary::before{content:"";width:10px;height:22px;flex:none;background:var(--k,var(--sol-strips))}
+.btn-ghost{border:2px solid var(--sol-ink);color:var(--sol-ink);clip-path:none}
+.btn-ghost:hover{background:var(--sol-ink);color:var(--sol-paper);border-color:var(--sol-ink)}
+.nav-cta{border-radius:0;font-family:var(--sol-font-d);font-weight:900}
+.nav-cta:hover{background:#000;color:var(--sol-paper)}
+
+/* hero: the triage tag hangs off Mini-me */
+.h-mini::after{content:"";position:absolute;top:18%;inset-inline-end:-6%;width:66px;height:100px;rotate:9deg;transform-origin:50% 0;
+  background:linear-gradient(var(--sol-ink) 0 64%,var(--sol-ink) 64% 73%,var(--sol-red) 73% 82%,var(--sol-yellow) 82% 91%,var(--sol-green) 91%);
+  clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%,0 14px);
+  -webkit-mask:radial-gradient(circle 7px at 50% 16px,transparent 98%,#000) ;mask:radial-gradient(circle 7px at 50% 16px,transparent 98%,#000)}
+.line{border-inline-start-color:var(--sol-ink)}
+
+/* the laptop stays a dark machine on the buff desk */
+.screen{background:var(--sol-ink);border-color:var(--sol-ink);box-shadow:none}
+.base{background:var(--sol-ink);box-shadow:none}
+.base::after{background:var(--sol-paper-2)}
+.seam{background:var(--sol-green)}
+.rv-btn{border-color:var(--sol-ink);border-radius:0;font-family:var(--sol-font-d);font-weight:900}
+.rv-btn:hover{background:var(--sol-ink);color:var(--sol-paper)}
+.snd{border-radius:0}
+.snd[aria-pressed=true]{border-color:var(--sol-ink);background:rgba(21,20,19,.08)}
+.snd[aria-pressed=true] .snd-eq i:nth-child(1){background:var(--sol-green)}
+.snd[aria-pressed=true] .snd-eq i:nth-child(2){background:var(--sol-yellow)}
+.snd[aria-pressed=true] .snd-eq i:nth-child(3){background:var(--sol-red)}
+
+/* free check toggles */
+.q:hover{background:rgba(21,20,19,.05)}
+.q:hover .q-box{border-color:var(--sol-ink)}
+.q-box{border-radius:0;border-color:var(--sol-ink)}
+.q[aria-pressed=true]{background:rgba(21,20,19,.07)}
+.q[aria-pressed=true] .q-box{background:var(--sol-ink);border-color:var(--sol-ink)}
+.deliver{border-radius:0;border-inline-start:0;position:relative;padding-inline-start:calc(var(--space-5) + 14px)}
+.deliver::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:12px;background:var(--sol-strips)}
+@media(min-width:860px){.deliver{padding-inline-start:calc(var(--space-7) + 14px)}}
+
+/* offers: each package is a tag in its triage colour */
+.monthly{--k:var(--sol-green)}
+.o-revive{--k:var(--sol-yellow)}
+.o-face{--k:var(--sol-red)}
+.monthly,.o-face{border-radius:0}
+.monthly{border-top:0;position:relative;padding-bottom:calc(var(--space-7) + 26px)}
+.monthly::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:var(--sol-green)}
+@media(min-width:760px){.monthly{padding-bottom:calc(var(--space-8) + 26px)}}
+.o-title::before{content:"";display:inline-block;width:.5em;height:.76em;margin-inline-end:.28em;vertical-align:-.04em;
+  background:linear-gradient(var(--sol-ink) 0 62%,var(--k,var(--sol-ink)) 62%);clip-path:polygon(28% 0,72% 0,100% 18%,100% 100%,0 100%,0 18%)}
+.o-revive{border-top:10px solid var(--sol-yellow)}
+.o-face{border-top:10px solid var(--sol-red);background:var(--sol-paper-2)}
+.gets li::before{border-color:var(--sol-ink)}
+.full summary{text-decoration-color:var(--k,var(--sol-ink));text-decoration-thickness:4px}
+@media(min-width:960px){
+  .o-revive{border-top:0}
+  .o-revive .o-title{border-top:10px solid var(--sol-yellow)}
+  .o-face{border-top:0;background:none}
+  .o-face>*{background:var(--sol-paper-2)}
+  .o-face>.o-title{border-top:10px solid var(--sol-red);border-radius:0}
+  .o-face>.o-rest{border-radius:0}
+}
+.addon{position:relative;padding-inline-start:28px}
+.addon::before{content:"";position:absolute;inset-inline-start:0;top:var(--space-6);bottom:var(--space-6);width:12px;background:var(--sol-blue)}
+
+/* Dave, proof */
+.dave{border-bottom:0;position:relative;padding-bottom:12px}
+.dave::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,var(--sol-ink) 0 25%,var(--sol-red) 0 50%,var(--sol-yellow) 0 75%,var(--sol-green) 0)}
+.faq dt{font-size:clamp(19px,1.8vw,23px);line-height:1.2}
+.proof a{border-bottom-color:var(--sol-ink)}
+.g-star{color:var(--sol-ink)}
+
+/* closing band: carbon, with the full strip set as its top edge */
+.close{position:relative;background:var(--sol-ink);color:var(--sol-paper);
+  --text:var(--sol-paper);--text-2:rgba(239,229,200,.82);--text-muted:rgba(239,229,200,.68);
+  --border:rgba(239,229,200,.2);--border-strong:rgba(239,229,200,.45);--focus-ring:var(--sol-paper)}
+.close::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:linear-gradient(90deg,#3a3835 0 25%,var(--sol-red) 0 50%,var(--sol-yellow) 0 75%,var(--sol-green) 0)}
+.close .btn-primary{background:var(--sol-paper);color:var(--sol-ink)}
+.close .btn-primary:hover{background:#fff;color:var(--sol-ink)}
+.close .btn-ghost{border-color:var(--sol-paper);color:var(--sol-paper)}
+.close .btn-ghost:hover{background:var(--sol-paper);color:var(--sol-ink)}
+.close .proof a{color:var(--sol-paper);border-bottom-color:var(--sol-yellow)}
+.close .g-star{color:var(--sol-yellow)}
+.close a:hover{color:#fff}
+footer{background:var(--sol-ink);color:rgba(239,229,200,.68);border-top-color:rgba(239,229,200,.2);
+  --text-2:rgba(239,229,200,.82);--text-muted:rgba(239,229,200,.68);--border:rgba(239,229,200,.2)}
+footer .wrap{border-top-color:rgba(239,229,200,.2)}
+footer a:hover{color:var(--sol-paper)}
+
+/* start page */
+.card{border-radius:0;border-color:var(--sol-line-strong)}
+input[type=text],input[type=email],input[type=tel],input[type=url],textarea{background:#FBF6E6;color:var(--sol-ink);border-color:var(--sol-line-strong);border-radius:0}
+input:focus,textarea:focus{border-color:var(--sol-ink);box-shadow:0 0 0 2px rgba(21,20,19,.25)}
+.plat span{border-radius:0}
+.plat input:checked+span{border-color:var(--sol-ink);background:var(--sol-ink);color:var(--sol-paper)}
+.ok input{accent-color:var(--sol-ink)}
+.top .num{color:var(--sol-ink)}
+.top .num .ils,.top .num .ils *{font-family:var(--sol-font-d)}
+.done .ref{color:var(--sol-ink)}
+/* the slip becomes the triage tag: hole on top, strip at the bottom */
+.slip{transform:rotate(-1.2deg);border-radius:0;box-shadow:0 18px 40px rgba(21,20,19,.22);padding:52px 26px 50px;
+  clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%,0 18px)}
+.slip::before{top:16px;left:50%;right:auto;width:18px;height:18px;margin-left:-9px;transform:none;border-radius:50%;background:var(--sol-paper);box-shadow:inset 0 0 0 3px rgba(21,20,19,.25)}
+.slip::after{bottom:0;height:22px;background:var(--k,var(--sol-strips));background-size:auto}
+@media(max-width:900px){.slip{transform:none}}
+.slip-h strong{font-size:var(--text-xl)}
+.slip .stamp{border-color:var(--sol-ink);color:var(--sol-ink);border-radius:0;bottom:32px}
+.who img{background:var(--sol-ink)}
+html[data-tier=monthly]{--k:var(--sol-green)}
+html[data-tier=revive]{--k:var(--sol-yellow)}
+html[data-tier=newface]{--k:var(--sol-red)}
