@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="he" dir="rtl" data-brand="studio" data-mode="light">
+<html lang="he" dir="rtl" data-brand="studio" data-mode="dark">
 <head>
 <meta charset="utf-8">
 <!-- NEEDS YOUR EYES: staged, not linked from anywhere, Dave approves before public -->
@@ -14,230 +14,417 @@
 <meta property="og:title" content="האתר שלכם עוד בחיים?">
 <meta property="og:description" content="אם נראה לכם שהאתר יכול להביא יותר פניות, אשמח לעזור. בדיקה ראשונה בחינם.">
 <meta property="og:url" content="https://3shamrocks.com/drafts/dtw/">
-<meta property="og:image" content="https://3shamrocks.com/assets/campaign/dtw/minime-dead-to-the-world-1200x630.png">
+<meta property="og:image" content="https://3shamrocks.com/assets/campaign/dtw/v2/dtw-v2-1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="המיני-מי של דייב מרקוביץ׳ עם איקסים בעיניים, מחזיק מחשב נייד עם אתר ישן">
+<meta property="og:image:alt" content="המיני-מי של דייב מרקוביץ׳, מעולף עם איקסים בעיניים, מחזיק מחשב נייד ובו אתר ישן משנת 2009">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#F6F0E8">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;700&family=Secular+One&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/clg6guu.css">
+<link rel="preload" as="image" type="image/webp" href="/assets/campaign/dtw/v2/dtw-v2-cutout.webp">
 <!--
   "Is your website still alive?" offer page. © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
-  Source object: a heart monitor strip on ECG paper. The hero trace starts flat and turns into a heartbeat.
+  Brand: 3SDS live studio set (ops/brain/brandos/3SDS-LIVE.md): flat black, ink, one action green, teal and grape as
+  accents, 3px corners, Adobe Fonts kit clg6guu (Omnes Hebrew Black display, Neutronic Rounded Black numerals,
+  Forma DJR Hebrew Text body), the homepage particle field and its sound sprite (assets/audio/studio/v2/sfx).
+  Source object: the laptop in Mini-me's hands. The 2009 site on it is rebuilt in HTML and revived on scroll.
   Prices, scope and limits come from income/dtw/packages.md (15 Dec 2026). Mini-me art is Dave's own, used as supplied.
 -->
 <style>
 :root{
-  /* Layer 1: brand block (studio, campaign "dtw") */
-  --bg:#F6F0E8; --surface:#FFFDF9; --text:#1F1A26; --text-2:#4E4656; --text-muted:#5E5566;
-  --accent:#B3361F; --accent-line:#E4573D; --accent-2:#5B2BB5; --star:#FFD12E;
-  --border:#DDD2C4; --border-strong:#1F1A26; --grid-minor:rgba(228,87,61,.10); --grid-major:rgba(228,87,61,.22);
-  --on-accent:#FFFFFF; --focus-ring:#5B2BB5;
-  --font-display:"Secular One","IBM Plex Sans Hebrew",Arial,sans-serif;
-  --font-body:"IBM Plex Sans Hebrew",Arial,sans-serif;
-  /* scale */
-  --text-xs:13px; --text-sm:15px; --text-md:17px; --text-lg:19px; --text-xl:22px; --text-2xl:26px; --text-3xl:clamp(26px,5.6vw,36px); --text-7xl:clamp(40px,10.5vw,76px);
-  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px; --space-6:24px; --space-7:32px; --space-8:40px; --space-9:56px; --space-10:80px;
-  --radius-unit:4px; --radius-sm:calc(var(--radius-unit)*1); --radius-md:calc(var(--radius-unit)*2);
-  --shadow-1:0 1px 0 rgba(31,26,38,.08),0 6px 18px rgba(31,26,38,.06);
-  --dur-slow:2600ms; --dur-1:160ms; --ease:cubic-bezier(.4,0,.2,1);
-  --gl:max(var(--space-4),env(safe-area-inset-left,0px)); --gr:max(var(--space-4),env(safe-area-inset-right,0px));
-  color-scheme:light;
+  /* Layer 1: studio brand block (3SDS v5-live, copied from index.html :root) */
+  --bg:#000;--surface:#0d0d0d;--surface-2:#161616;
+  --text:#f6f4ff;--text-2:rgba(236,232,255,.76);--text-muted:rgba(236,232,255,.62);
+  --act:#8be36a;--act-hover:#a6ee8a;--teal:#2fb7c9;--grape:#9b59f7;--white:#fff;
+  --border:rgba(255,255,255,.12);--border-strong:rgba(255,255,255,.28);
+  --on-act:#000;--focus-ring:#8be36a;
+  --font-d:"omnes-hebrew","neutronic-rounded-black","neutronic-rounded",system-ui,sans-serif;
+  --font-n:"neutronic-rounded-black","neutronic-rounded","omnes-hebrew",system-ui,sans-serif;
+  --font-b:"forma-djr-hebrew-text",system-ui,sans-serif;
+  --text-sm:15px;--text-md:17px;--text-lg:20px;--text-xl:24px;
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-7:32px;--space-8:48px;--space-9:72px;--space-10:120px;
+  --rad:3px;--ease:cubic-bezier(.2,.8,.2,1);--dur-1:200ms;
+  --gl:max(24px,env(safe-area-inset-left,0px));--gr:max(24px,env(safe-area-inset-right,0px));
+  color-scheme:dark;
 }
+@media(max-width:600px){:root{--gl:max(16px,env(safe-area-inset-left,0px));--gr:max(16px,env(safe-area-inset-right,0px))}}
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:var(--text-md);line-height:1.6;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-b);font-size:var(--text-md);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,dl,dd,figure{margin:0}
-h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.15;text-wrap:balance}
-a{color:var(--accent-2);text-decoration-thickness:1.5px;text-underline-offset:3px}
-a:hover{color:var(--text)}
-:focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
-img{max-width:100%;height:auto}
+ul{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--font-d);font-weight:900;letter-spacing:-.01em;line-height:1.02;text-wrap:balance}
+a{color:var(--act);text-decoration-thickness:1.5px;text-underline-offset:4px}
+a:hover{color:var(--white)}
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
+img{max-width:100%;height:auto;display:block}
 bdi{unicode-bidi:isolate}
 .nw{white-space:nowrap}
-.skip{position:absolute;top:-80px;inset-inline-start:var(--space-4);background:var(--text);color:var(--on-accent);padding:var(--space-2) var(--space-4);z-index:10}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;top:-80px;inset-inline-start:var(--space-4);background:var(--act);color:var(--on-act);padding:var(--space-3) var(--space-4);z-index:300;font-weight:700;text-decoration:none}
 .skip:focus{top:var(--space-3)}
-.wrap{max-width:1120px;margin-inline:auto;padding-left:var(--gl);padding-right:var(--gr)}
+.wrap{position:relative;max-width:1240px;margin-inline:auto;padding-left:var(--gl);padding-right:var(--gr)}
+main,footer{position:relative;z-index:1}
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 
-/* header */
-.top .wrap{display:flex;align-items:center;min-height:64px}
-.logo{display:inline-flex;align-items:center;min-height:44px;line-height:0}
-.logo img{height:22px;width:auto}
+/* nav (homepage pattern) */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background-color .3s,box-shadow .3s}
+.nav.scrolled{background:rgba(0,0,0,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--border)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);height:72px}
+.logo{display:inline-flex;align-items:center;min-height:44px}
+.logo img{height:32px;width:auto}
+.nav-r{display:flex;align-items:center;gap:var(--space-3)}
+.nav-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--space-5);background:var(--white);color:var(--on-act);border-radius:var(--rad);font-weight:700;font-size:var(--text-sm);text-decoration:none;transition:background-color var(--dur-1)}
+.nav-cta:hover{background:var(--act);color:var(--on-act)}
+.snd{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:var(--rad);border:1px solid var(--border);color:var(--text-muted);transition:border-color var(--dur-1),color var(--dur-1),background-color var(--dur-1)}
+.snd:hover{border-color:var(--border-strong);color:var(--white)}
+.snd:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
+.snd-eq{display:flex;align-items:center;gap:3px;height:16px}
+.snd-eq i{width:4px;height:15px;border-radius:2px;background:currentColor;--o:4.5px;clip-path:inset(var(--o) 0 round 2px);transition:clip-path .3s var(--ease)}
+.snd-eq i:nth-child(2){--o:2px}
+.snd[aria-pressed=true]{border-color:rgba(139,227,106,.5);background:rgba(139,227,106,.14)}
+.snd[aria-pressed=true] .snd-eq i{animation:eq 1.1s ease-in-out infinite}
+.snd[aria-pressed=true] .snd-eq i:nth-child(1){background:var(--act);animation-delay:-.2s}
+.snd[aria-pressed=true] .snd-eq i:nth-child(2){background:var(--teal);animation-delay:-.6s}
+.snd[aria-pressed=true] .snd-eq i:nth-child(3){background:var(--grape);animation-delay:-.9s}
+@keyframes eq{0%,100%{clip-path:inset(var(--o) 0 round 2px)}50%{clip-path:inset(0 0 round 2px)}}
+@media(max-width:420px){.nav-cta{padding:0 var(--space-3)}.logo img{height:26px}}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:var(--space-3) var(--space-6);border-radius:var(--radius-sm);font:700 var(--text-md)/1.25 var(--font-body);text-decoration:none;text-align:center;transition:background-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease)}
-.btn-primary{background:var(--accent);color:var(--on-accent)}
-.btn-primary:hover{background:var(--text);color:var(--on-accent)}
-.btn-quiet{background:transparent;color:var(--accent-2);box-shadow:inset 0 0 0 2px var(--accent-2)}
-.btn-quiet:hover{background:var(--accent-2);color:var(--on-accent)}
-.btns{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6)}
+/* buttons (3SDS) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 28px;border-radius:var(--rad);font:700 var(--text-md)/1.25 var(--font-b);text-decoration:none;text-align:center;transition:transform .25s var(--ease),background-color var(--dur-1),color var(--dur-1),border-color var(--dur-1)}
+.btn-primary{background:var(--act);color:var(--on-act)}
+.btn-primary:hover{background:var(--act-hover);color:var(--on-act);transform:translateY(-2px)}
+.btn-ghost{border:2px solid var(--white);color:var(--text)}
+.btn-ghost:hover{color:var(--text);border-color:var(--act);transform:translateY(-2px)}
+.btns{display:flex;flex-wrap:wrap;gap:var(--space-3)}
 @media(max-width:520px){.btns .btn{flex:1 1 100%}}
 
-/* hero: the monitor */
-.hero{padding:var(--space-4) 0 0}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-5);align-items:end}
-h1{font-size:var(--text-7xl);letter-spacing:-.01em;margin-bottom:var(--space-5)}
-.asks{list-style:none;padding:0;display:grid;gap:var(--space-2);margin-bottom:var(--space-5)}
-.asks li{font-size:var(--text-lg);font-weight:500;color:var(--text-2);padding-inline-start:var(--space-6);position:relative}
-.asks li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:14px;height:2px;background:var(--accent-line)}
-.line{font-size:var(--text-xl);font-weight:700;max-width:24em}
-.mini{justify-self:center;width:min(56vw,230px)}
-.mini img{display:block;width:100%}
-@media(min-width:900px){
-  .hero-grid{grid-template-columns:minmax(0,1fr) 300px;gap:var(--space-8)}
-  .mini{width:300px;padding-bottom:var(--space-3)}
+/* HERO: question on the right, the knocked-out Mini-me on the left */
+.hero{min-height:100svh;display:flex;align-items:center;padding:96px 0 var(--space-8);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "mini" "body";gap:var(--space-6);width:100%}
+.h-head{grid-area:head}
+.h-mini{grid-area:mini}
+.h-body{grid-area:body}
+h1{font-size:clamp(56px,8.8vw,128px);line-height:.96;letter-spacing:-.02em}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+h1 .ln>span{display:inline-block;transform:translateY(108%);animation:lineUp .9s var(--ease) forwards;animation-delay:var(--d,0s)}
+@keyframes lineUp{to{transform:none}}
+.asks{font-size:clamp(20px,2.1vw,26px);line-height:1.45;color:var(--text-2);max-width:26em;margin-bottom:var(--space-5)}
+.asks span{display:block}
+.line{font-size:var(--text-lg);font-weight:700;max-width:28em;margin-bottom:var(--space-7);padding-inline-start:var(--space-4);border-inline-start:3px solid var(--teal)}
+.who-line{margin-top:var(--space-6);font-size:var(--text-sm);color:var(--text-muted)}
+.h-mini{position:relative;justify-self:center;width:min(74vw,340px)}
+.h-mini img{width:100%;transform-origin:50% 92%;animation:daze 5.2s ease-in-out infinite}
+@keyframes daze{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.8deg) translateY(-4px)}}
+@media(min-width:960px){
+  .hero .wrap{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-areas:"head mini" "body mini";column-gap:var(--space-8);row-gap:var(--space-7);align-items:end}
+  .h-head{align-self:end}
+  .h-body{align-self:start}
+  .h-mini{width:auto;height:min(80svh,700px);justify-self:center;align-self:center}
+  .h-mini img{height:100%;width:auto}
 }
-.strip{position:relative;margin-top:var(--space-2);background-color:var(--surface);background-image:linear-gradient(var(--grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),linear-gradient(var(--grid-minor) 1px,transparent 1px),linear-gradient(90deg,var(--grid-minor) 1px,transparent 1px);background-size:40px 40px,40px 40px,8px 8px,8px 8px;border-block:2px solid var(--border-strong)}
-.strip svg{display:block;width:100%;height:clamp(64px,10vw,120px)}
-.trace{fill:none;stroke:var(--accent-line);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1700;stroke-dashoffset:0;animation:draw var(--dur-slow) var(--ease) both}
-.blip{fill:var(--accent-line);opacity:0;transform-box:fill-box;transform-origin:center;animation:show 1ms linear var(--dur-slow) forwards,blip 1200ms var(--ease) var(--dur-slow) infinite}
-@keyframes draw{from{stroke-dashoffset:1700}to{stroke-dashoffset:0}}
-@keyframes show{to{opacity:1}}
-@keyframes blip{0%,100%{transform:scale(1)}50%{transform:scale(.55)}}
-@media(prefers-reduced-motion:reduce){
-  .trace,.blip{animation:none}
-  .blip{opacity:1}
-  .btn{transition:none}
+
+/* REVIVE STAGE: the 2009 site from the laptop, rebuilt and revived as you scroll */
+.revive{position:relative;padding:var(--space-9) 0}
+.revive-head{display:grid;gap:var(--space-4);margin-bottom:var(--space-7)}
+h2{font-size:clamp(34px,5vw,64px)}
+.lede{font-size:var(--text-lg);line-height:1.6;color:var(--text-2);max-width:36em}
+.stage{display:grid;justify-items:center;gap:var(--space-5)}
+.laptop{width:min(1040px,100%)}
+.screen{position:relative;overflow:hidden;background:var(--surface-2);border:12px solid var(--surface-2);border-bottom-width:18px;border-radius:12px 12px 4px 4px;box-shadow:0 0 0 1px var(--border-strong);aspect-ratio:16/10}
+.base{height:16px;margin-inline:-5%;background:var(--surface-2);border-radius:2px 2px 14px 14px;box-shadow:0 0 0 1px var(--border-strong);position:relative}
+.base::after{content:"";position:absolute;top:0;left:50%;width:18%;height:6px;transform:translateX(-50%);background:var(--bg);border-radius:0 0 8px 8px}
+.seam{position:absolute;top:0;bottom:0;left:calc((1 - var(--life,0)) * 100%);width:4px;margin-left:-2px;background:var(--act);z-index:5;opacity:0;transition:opacity .2s}
+.screen.moving .seam{opacity:1}
+.stage-ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--space-4) var(--space-6);max-width:52em;text-align:center}
+.cap{font-size:var(--text-md);color:var(--text-2);min-height:3.2em;flex:1 1 22em}
+.cap b{color:var(--text)}
+.rv-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;border-radius:var(--rad);border:2px solid var(--act);color:var(--text);font:700 var(--text-md)/1.2 var(--font-b);transition:background-color var(--dur-1),color var(--dur-1)}
+.rv-btn:hover{background:var(--act);color:var(--on-act)}
+.rv-btn:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+.rv-btn svg{width:20px;height:20px;flex:none}
+@media(min-width:700px){
+  .revive.scrolly{height:240vh;padding:0}
+  .revive.scrolly .pin{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 var(--space-6)}
+  .revive.scrolly .revive-head{margin-bottom:var(--space-5)}
+  .revive.scrolly .laptop{width:min(1040px,100%,calc((100svh - 330px) * 1.6))}
+}
+@media(max-width:699px){.screen{aspect-ratio:10/15;border-width:10px 10px 14px}.laptop{width:min(360px,100%)}}
+
+/* the 2009 site (its own era brand, scoped as data-brand="moshe-2009") */
+.mk-old{position:absolute;inset:0;background:#fffbd0;overflow:hidden}
+.mk-page{width:800px;height:600px;transform-origin:0 0;transform:scale(var(--k,1));font-family:"Times New Roman",Times,serif;color:#000;direction:ltr;text-align:left;background:#ffffcc;background-image:radial-gradient(#f2e9a0 1px,transparent 1px);background-size:8px 8px}
+.mk-tb{display:flex;align-items:center;justify-content:space-between;height:26px;padding:0 4px 0 8px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font:700 13px Tahoma,Verdana,sans-serif}
+.mk-tb i{display:inline-block;width:18px;height:16px;margin-left:2px;background:#c0c0c0;border:2px outset #e8e8e8;color:#000;font:700 10px/12px Tahoma,sans-serif;text-align:center;font-style:normal}
+.mk-ban{margin:14px 16px 6px;padding:8px;background:#0000a8;border:3px ridge #c0c0c0;text-align:center;color:#ffff00;font:italic 700 34px "Times New Roman",serif}
+.mk-name{text-align:center;color:#b00000;font:700 26px "Times New Roman",serif;border-bottom:2px groove #c0c0c0;margin:0 16px 14px;padding-bottom:6px}
+.mk-row{display:flex;gap:26px;padding:0 40px}
+.mk-menu{display:grid;gap:6px;width:170px}
+.mk-menu span{display:block;padding:4px 0;background:#c0c0c0;border:3px outset #eee;text-align:center;font:700 16px Arial,sans-serif;color:#000}
+.mk-links{display:grid;gap:10px;align-content:start;font-size:19px}
+.mk-links span{color:#0000ee;text-decoration:underline}
+.mk-links span:nth-child(2){color:#551a8b}
+.mk-links span::before{content:"\00bb  ";color:#b00000;text-decoration:none;display:inline-block;margin-right:6px}
+.mk-uc{margin-top:6px;padding:4px 14px;background:repeating-linear-gradient(45deg,#ffd200 0 14px,#111 14px 28px);text-align:center}
+.mk-uc b{background:#ffd200;color:#000;padding:0 6px;font:700 15px Arial,sans-serif;border:1px solid #000}
+.mk-cnt{margin:34px 0 10px;text-align:center;font:700 18px "Times New Roman",serif}
+.mk-cnt b{display:inline-block;margin-left:10px;padding:2px 6px;background:#000;color:#3f3;font:700 22px "Courier New",monospace;letter-spacing:5px;border:2px inset #888}
+.mk-ft{text-align:center;font-size:14px;color:#333}
+.mk-ft small{display:block;color:#666;font-size:13px}
+
+/* the revived site (a sample client brand, scoped as data-brand="moshe-2026") */
+.mk-new{position:absolute;inset:0;background:#fbfaf8;color:#1d1b19;font-family:"forma-djr-hebrew-text",system-ui,sans-serif;clip-path:inset(0 0 0 calc((1 - var(--life,0)) * 100%));container-type:inline-size;overflow:hidden;z-index:3}
+.mk-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 4.5cqw;border-bottom:1px solid #e6e1da}
+.mk-logo{font:900 clamp(17px,2.6cqw,26px)/1 "omnes-hebrew",system-ui,sans-serif;color:#1d1b19}
+.mk-logo em{font-style:normal;color:#b5652a}
+.mk-navl{display:flex;gap:2.6cqw;font-size:clamp(12px,1.5cqw,15px);color:#57514b}
+.mk-call{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#1d1b19;color:#fbfaf8;font-weight:700;font-size:clamp(12px,1.5cqw,15px)}
+.mk-call svg{width:14px;height:14px}
+.mk-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:4cqw;align-items:center;padding:5cqw 4.5cqw 3cqw}
+.mk-h{font:900 clamp(24px,5.4cqw,58px)/1.02 "omnes-hebrew",system-ui,sans-serif;letter-spacing:-.01em;margin:0 0 2cqw;color:#1d1b19}
+.mk-sub{font-size:clamp(13px,1.8cqw,18px);line-height:1.55;color:#57514b;margin:0 0 3cqw;max-width:30em}
+.mk-ctas{display:flex;flex-wrap:wrap;gap:10px}
+.mk-ctas span{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;font-weight:700;font-size:clamp(13px,1.6cqw,16px)}
+.mk-wa{background:#9a5221;color:#fff}
+.mk-wa svg{width:16px;height:16px}
+.mk-q{border:2px solid #1d1b19;color:#1d1b19}
+.mk-art{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:repeat(3,1fr);gap:6px;aspect-ratio:1/1;padding:10px;background:#efe9e1;border-radius:14px}
+.mk-art i{position:relative;border-radius:4px;background:#d9a873}
+.mk-art i:nth-child(2),.mk-art i:nth-child(6){background:#2b2724}
+.mk-art i:nth-child(4){background:#f4f1ec;grid-row:span 2}
+.mk-art i:nth-child(7){background:#c4874e;grid-column:span 2}
+.mk-art i::after{content:"";position:absolute;top:16%;inset-inline-start:12%;width:26%;height:3px;border-radius:2px;background:rgba(255,255,255,.75)}
+.mk-strip{display:flex;gap:3cqw;padding:2cqw 4.5cqw;border-top:1px solid #e6e1da;font-size:clamp(12px,1.5cqw,15px);color:#57514b}
+.mk-strip b{color:#1d1b19}
+@container (max-width:520px){
+  .mk-navl{display:none}
+  .mk-nav{padding:14px 18px}
+  .mk-hero{grid-template-columns:1fr;padding:22px 18px 14px;gap:18px}
+  .mk-h{font-size:30px;margin-bottom:10px}
+  .mk-sub{font-size:14px;margin-bottom:16px}
+  .mk-ctas span{flex:1 1 100%;justify-content:center;padding:13px 16px;font-size:15px}
+  .mk-art{max-width:200px;justify-self:center;width:100%}
+  .mk-strip{flex-direction:column;gap:4px;padding:12px 18px;font-size:13px}
 }
 
 /* sections */
-section.band{padding:var(--space-9) 0}
-section.band[data-tight]{padding-top:0}
-h2{font-size:var(--text-3xl);margin-bottom:var(--space-4);max-width:22em}
-.intro{font-size:var(--text-lg);color:var(--text-2);max-width:38em;margin-bottom:var(--space-6)}
+.band{padding:var(--space-10) 0}
+@media(max-width:600px){.band{padding:var(--space-9) 0}}
+.band-head{display:grid;gap:var(--space-4);margin-bottom:var(--space-8);max-width:52em}
 
-/* self-check: questions on the chart paper */
-.qs{list-style:none;padding:0;columns:1;column-gap:var(--space-8);border-top:2px solid var(--border-strong)}
-.qs li{break-inside:avoid;padding:var(--space-3) 0;border-bottom:1px solid var(--border);font-size:var(--text-md)}
-@media(min-width:760px){.qs{columns:2}}
-.after{margin-top:var(--space-5);max-width:40em;color:var(--text-2)}
+/* free check: the questions, set big */
+.qs{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--border-strong)}
+.qs li{position:relative;padding:var(--space-5) 0 var(--space-5);padding-inline-start:40px;border-bottom:1px solid var(--border);font-size:clamp(19px,1.9vw,23px);line-height:1.4;font-weight:500}
+.qs li::before{content:"?";position:absolute;inset-inline-start:0;top:var(--space-5);width:26px;height:26px;display:grid;place-items:center;border:2px solid var(--teal);border-radius:var(--rad);color:var(--teal);font:900 15px/1 var(--font-n)}
+@media(min-width:860px){.qs{grid-template-columns:1fr 1fr;column-gap:var(--space-8)}}
+.deliver{display:grid;gap:var(--space-5);margin-top:var(--space-8);padding:var(--space-7);background:var(--surface);border-radius:var(--rad);border-inline-start:6px solid var(--act)}
+.deliver p{font-size:var(--text-lg);max-width:40em}
+@media(min-width:860px){.deliver{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--space-8)}}
 
 /* offers */
-.monthly{position:relative;background:var(--surface);box-shadow:var(--shadow-1);border-top:6px solid var(--accent-line);padding:var(--space-6) var(--space-5);margin-bottom:var(--space-8)}
-@media(min-width:760px){.monthly{padding:var(--space-8) var(--space-8) var(--space-7)}}
-.monthly-grid{display:grid;gap:var(--space-6)}
-@media(min-width:900px){.monthly-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--space-8)}}
-.monthly h3{font-size:var(--text-3xl);margin-bottom:var(--space-3);display:flex;align-items:flex-start;gap:var(--space-3)}
-.monthly h3 svg{flex:none;width:26px;height:26px;margin-top:6px}
-.star{fill:var(--star);stroke:var(--text)}
-.who{font-size:var(--text-lg);font-weight:500;margin-bottom:var(--space-4)}
-.rec{color:var(--text-2);margin-bottom:var(--space-4)}
-.gets{list-style:none;padding:0;display:grid;gap:var(--space-3)}
-.gets li{position:relative;padding-inline-start:var(--space-7)}
-.gets li::before{content:"";position:absolute;inset-inline-start:0;top:.3em;width:20px;height:16px;background:var(--accent-line);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cpath d='M20 10H13L11 3L8 14L6 10H0' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cpath d='M20 10H13L11 3L8 14L6 10H0' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
-.readout{display:grid;gap:0;align-content:start;border-top:2px solid var(--border-strong)}
-.readout>div{padding:var(--space-3) 0;border-bottom:1px solid var(--border)}
-.readout dt{font-size:var(--text-sm);font-weight:700;color:var(--text-muted)}
-.readout dd{font-size:var(--text-md)}
-.readout .price dd{font-family:var(--font-display);font-size:var(--text-2xl);line-height:1.25}
-.readout .price small{display:block;font-family:var(--font-body);font-size:var(--text-sm);color:var(--text-2)}
-.offer .btn{margin-top:var(--space-5)}
-.monthly .btn{width:100%}
+.monthly{background:var(--surface);border-radius:var(--rad);border-top:6px solid var(--act);padding:var(--space-7) var(--space-5)}
+@media(min-width:760px){.monthly{padding:var(--space-8)}}
+.m-grid{display:grid;gap:var(--space-7)}
+@media(min-width:1000px){.m-grid{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:var(--space-8)}}
+.o-title{font-size:clamp(28px,3.4vw,44px);margin-bottom:var(--space-2)}
+.o-alias{display:block;font:500 var(--text-md)/1.4 var(--font-b);color:var(--text-muted);margin-bottom:var(--space-4)}
+.o-who{font-size:var(--text-lg);font-weight:700;margin-bottom:var(--space-3)}
+.o-rec{color:var(--text-2);margin-bottom:var(--space-6);max-width:40em}
+.gets{display:grid;gap:var(--space-4)}
+.gets li{position:relative;padding-inline-start:30px}
+.gets li::before{content:"";position:absolute;inset-inline-start:0;top:.42em;width:16px;height:10px;border-inline-start:3px solid var(--k,var(--act));border-bottom:3px solid var(--k,var(--act));transform:rotate(-45deg)}
+@media(min-width:760px){.monthly .gets{grid-template-columns:1fr 1fr;column-gap:var(--space-7)}}
+.readout{border-top:1px solid var(--border-strong)}
+.readout>div{padding:var(--space-4) 0;border-bottom:1px solid var(--border)}
+.readout dt{font-size:var(--text-sm);font-weight:700;color:var(--text-muted);margin-bottom:2px}
+.readout .price dd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.readout .num{font:900 clamp(36px,4vw,52px)/1 var(--font-n);letter-spacing:-.02em;color:var(--text)}
+.readout .num bdi{font-family:var(--font-n)}
+.readout .per{font-weight:700}
+.readout small{flex-basis:100%;font-size:var(--text-sm);color:var(--text-2)}
+.o-cta{margin-top:var(--space-6)}
+.o-cta .btn{width:100%}
+.pair{display:grid;gap:var(--space-9);margin-top:var(--space-9)}
+@media(min-width:960px){.pair{grid-template-columns:1fr 1fr;gap:0}.pair>article:first-child{padding-inline-end:var(--space-8);border-inline-end:1px solid var(--border)}.pair>article:last-child{padding-inline-start:var(--space-8)}}
+.pair article{display:flex;flex-direction:column;padding-top:var(--space-6);border-top:6px solid var(--k)}
+.pair .gets{margin-bottom:var(--space-6)}
+.pair .readout{margin-top:auto}
+.o-revive{--k:var(--teal)}
+.o-face{--k:var(--grape)}
+.addon{margin-top:var(--space-9);padding:var(--space-6) 0;border-block:1px solid var(--border);font-size:var(--text-lg);max-width:52em}
+.addon strong{font-family:var(--font-n);font-weight:900}
+.terms{margin-top:var(--space-5);color:var(--text-2)}
 
-.pair{display:grid;gap:var(--space-8)}
-@media(min-width:900px){.pair{grid-template-columns:1fr 1fr;gap:0}.pair>.offer:first-child{padding-inline-end:var(--space-8);border-inline-end:1px solid var(--border)}.pair>.offer:last-child{padding-inline-start:var(--space-8)}}
-.pair h3{font-size:var(--text-2xl);margin-bottom:var(--space-3)}
-.pair .gets{margin-bottom:var(--space-5)}
-.addon{margin-top:var(--space-8);padding:var(--space-4) var(--space-5);border-inline-start:4px solid var(--accent-2);background:var(--surface);max-width:46em}
-.terms{margin-top:var(--space-7);max-width:44em}
-.terms p+p{margin-top:var(--space-2)}
-.terms .honest{font-weight:700}
+/* how */
+.how-grid{display:grid;gap:var(--space-6)}
+.how-grid p{font-size:clamp(19px,1.8vw,22px);line-height:1.6;color:var(--text-2)}
+.how-grid p:first-child{color:var(--text)}
+@media(min-width:900px){.how-grid{grid-template-columns:1fr 1fr;gap:var(--space-8)}}
 
-/* how it works */
-.how p{max-width:40em;font-size:var(--text-lg)}
-.how p+p{margin-top:var(--space-4)}
+/* questions owners ask: open answers, no accordion */
+.faq{border-top:1px solid var(--border-strong)}
+.faq>div{display:grid;gap:var(--space-2) var(--space-8);padding:var(--space-6) 0;border-bottom:1px solid var(--border)}
+.faq dt{font:900 clamp(20px,2vw,26px)/1.25 var(--font-d)}
+.faq dd{color:var(--text-2);max-width:40em}
+@media(min-width:900px){.faq>div{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}
 
-/* faq */
-.faq{border-top:2px solid var(--border-strong);max-width:52em}
-.faq details{border-bottom:1px solid var(--border)}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);min-height:56px;padding:var(--space-3) 0;font-weight:700;font-size:var(--text-lg)}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";flex:none;font-family:var(--font-display);font-size:var(--text-2xl);color:var(--accent);line-height:1}
-.faq details[open] summary::after{content:"\2212"}
-.faq details p{padding:0 0 var(--space-4);color:var(--text-2);max-width:44em}
+/* closing */
+.close{padding:var(--space-10) 0;text-align:start}
+.close h2{font-size:clamp(36px,6vw,84px);line-height:1.02;max-width:14em;margin-bottom:var(--space-7)}
+.close .terms-2{margin-top:var(--space-6);color:var(--text-muted);font-size:var(--text-sm)}
 
-/* footer */
-footer{border-top:2px solid var(--border-strong);padding:var(--space-7) 0 var(--space-9);font-size:var(--text-sm);color:var(--text-2)}
+/* footer (quiet studio credit) */
+footer{border-top:1px solid var(--border);padding:var(--space-7) 0 var(--space-9);font-size:var(--text-sm);color:var(--text-muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6);justify-content:space-between;align-items:center}
-footer a{display:inline-flex;align-items:center;min-height:44px}
+footer img{height:15px;width:auto;opacity:.7}
+footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--text-2)}
+
+@media(prefers-reduced-motion:reduce){
+  h1 .ln>span{animation:none;transform:none}
+  .h-mini img,.snd[aria-pressed=true] .snd-eq i{animation:none}
+  .btn,.rv-btn,.nav,.snd{transition:none}
+  .btn:hover{transform:none}
+  .seam{display:none}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">דלגו לתוכן</a>
-<header class="top">
+<canvas id="field" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="3Shamrocks Studio, לדף הבית"><img src="/assets/studio/3shamrocks_black.png" alt="3Shamrocks Studio" width="150" height="22"></a>
+    <a class="logo" href="/" aria-label="3Shamrocks Studio, לדף הבית"><img src="/assets/studio/3shamrocks.png" alt="3Shamrocks Studio" width="218" height="32"></a>
+    <div class="nav-r">
+      <button type="button" class="snd" id="snd" aria-pressed="false" aria-label="צלילים כבויים. להפעלה"><span class="snd-eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      <a class="nav-cta" href="mailto:dave@3shamrocks.com?subject=%D7%91%D7%93%D7%99%D7%A7%D7%94%20%D7%90%D7%99%D7%A9%D7%99%D7%AA%20%D7%9C%D7%90%D7%AA%D7%A8&amp;body=%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%99%3A%20">בדיקה חינם</a>
+    </div>
   </div>
 </header>
 
 <main id="main">
 <section class="hero" aria-labelledby="h1">
-  <div class="wrap hero-grid">
-    <div>
-      <h1 id="h1">האתר שלכם עוד בחיים?</h1>
-      <ul class="asks">
-        <li>מתי מישהו השאיר בו פרטים בפעם האחרונה?</li>
-        <li>הוא נראה טוב בטלפון?</li>
-      </ul>
+  <div class="wrap">
+    <div class="h-head">
+      <h1 id="h1"><span class="ln"><span style="--d:.08s">האתר שלכם</span></span><span class="ln"><span style="--d:.2s">עוד בחיים?</span></span></h1>
+    </div>
+    <figure class="h-mini">
+      <picture>
+        <source type="image/webp" srcset="/assets/campaign/dtw/v2/dtw-v2-cutout-395.webp 395w, /assets/campaign/dtw/v2/dtw-v2-cutout.webp 790w" sizes="(min-width: 960px) 490px, 340px">
+        <img src="/assets/campaign/dtw/v2/dtw-v2-cutout.png" width="790" height="1131" alt="המיני-מי של דייב מרקוביץ׳ מעולף, עם איקסים בעיניים וכוכבים מעל הראש, מחזיק מחשב נייד ובו אתר ישן משנת 2009 עם מונה מבקרים ושלט Under Construction" fetchpriority="high">
+      </picture>
+    </figure>
+    <div class="h-body">
+      <p class="asks"><span>מתי מישהו השאיר בו פרטים בפעם האחרונה?</span><span>והוא נראה טוב בטלפון?</span></p>
       <p class="line">אם נראה לכם שהאתר יכול להביא יותר פניות, אשמח לעזור.</p>
       <div class="btns">
         <a class="btn btn-primary" href="mailto:dave@3shamrocks.com?subject=%D7%91%D7%93%D7%99%D7%A7%D7%94%20%D7%90%D7%99%D7%A9%D7%99%D7%AA%20%D7%9C%D7%90%D7%AA%D7%A8&amp;body=%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%99%3A%20">בדיקה אישית ממני, בחינם</a>
-        <a class="btn btn-quiet" href="/check/">בדיקה מהירה לבד</a>
+        <a class="btn btn-ghost" href="/check/">בדיקה מהירה לבד</a>
+      </div>
+      <p class="who-line">דייב מרקוביץ׳, מעצב מותגים ואתרים, 3Shamrocks Studio, מודיעין.</p>
+    </div>
+  </div>
+</section>
+
+<section class="revive" id="revive" aria-labelledby="rv-h">
+  <div class="pin">
+    <div class="wrap">
+      <div class="revive-head">
+        <h2 id="rv-h">ככה נראית החייאה לאתר מ-2009</h2>
+        <p class="lede">אתר לדוגמה, כמו זה שעל הלפטופ. גללו או לחצו, ותראו אותו חוזר לחיים.</p>
+      </div>
+      <div class="stage">
+        <figure class="laptop" aria-describedby="rv-cap">
+          <div class="screen" id="screen" style="--life:0">
+            <div class="mk-old" data-brand="moshe-2009" aria-hidden="true">
+              <div class="mk-page" id="mkpage">
+                <div class="mk-tb"><span>Moshe's Kitchens Ltd. - Home Page</span><span><i>_</i><i>&#9633;</i><i>x</i></span></div>
+                <div class="mk-ban">Welcome to the Website!!</div>
+                <div class="mk-name">Moshe's Kitchens Ltd</div>
+                <div class="mk-row">
+                  <div class="mk-menu"><span>Home</span><span>About</span><span>Products</span><span>Contact</span></div>
+                  <div class="mk-links"><span>Click here for the catalog</span><span>Sign the Guestbook!</span><span>E-mail for a quote</span><div class="mk-uc"><b>UNDER CONSTRUCTION</b></div></div>
+                </div>
+                <div class="mk-cnt">You are visitor number: <b>000127</b></div>
+                <div class="mk-ft">Best viewed in Internet Explorer 6 at 800x600<small>&copy; 2009 Moshe's Kitchens Ltd. All rights reserved.</small></div>
+              </div>
+            </div>
+            <div class="mk-new" data-brand="moshe-2026" aria-hidden="true">
+              <div class="mk-nav">
+                <span class="mk-logo">המטבחים <em>של משה</em></span>
+                <span class="mk-navl"><span>מטבחים</span><span>עבודות</span><span>צרו קשר</span></span>
+                <span class="mk-call"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>התקשרו</span>
+              </div>
+              <div class="mk-hero">
+                <div>
+                  <p class="mk-h">מטבח אחד, בנוי כמו שצריך</p>
+                  <p class="mk-sub">תכנון, ייצור והתקנה, מהמדידה הראשונה ועד הידית האחרונה.</p>
+                  <div class="mk-ctas"><span class="mk-wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.3c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>שלחו וואטסאפ</span><span class="mk-q">הצעת מחיר</span></div>
+                </div>
+                <div class="mk-art"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+              <div class="mk-strip"><span><b>מודיעין והסביבה</b></span><span>א׳ עד ה׳, 8:00 עד 18:00</span><span>מדידה בבית הלקוח</span></div>
+            </div>
+            <span class="seam" aria-hidden="true"></span>
+          </div>
+          <div class="base" aria-hidden="true"></div>
+          <figcaption class="sr">אתר לדוגמה של עסק מטבחים: בגרסה של 2009 הוא באנגלית, ברוחב קבוע, עם מונה מבקרים ושלט Under Construction. אחרי החייאה הוא בעברית, נפתח טוב בטלפון, ויש בו כפתורי שיחה, וואטסאפ והצעת מחיר.</figcaption>
+        </figure>
+        <div class="stage-ctl">
+          <p class="cap" id="rv-cap" aria-live="polite"><b>2009:</b> בטלפון הכל נפתח קטן ולא קריא, יש מונה מבקרים, ספר אורחים ו-Under Construction.</p>
+          <button type="button" class="rv-btn" id="rv-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>להחיות את האתר</span></button>
+        </div>
       </div>
     </div>
-    <figure class="mini">
-      <picture>
-        <source type="image/webp" srcset="/assets/campaign/dtw/minime-dead-to-the-world-cutout-337.webp 337w, /assets/campaign/dtw/minime-dead-to-the-world-cutout.webp 674w" sizes="(min-width: 900px) 300px, 230px">
-        <img src="/assets/campaign/dtw/minime-dead-to-the-world-cutout.png" width="674" height="1151" alt="המיני-מי של דייב מרקוביץ׳ עם איקסים בעיניים וכוכבים מעל הראש, מחזיק מחשב נייד ובו אתר ישן משנת 2009 עם שלט Under Construction" fetchpriority="high">
-      </picture>
-    </figure>
-  </div>
-  <div class="strip" aria-hidden="true">
-    <svg viewBox="0 0 1200 90" preserveAspectRatio="none" focusable="false">
-      <path class="trace" pathLength="1700" d="M1200 60 L760 60 L750 58.2 L740 60 L726 60 L720 63 L708 44.4 L696 66.6 L688 60 L672 60 L658 57 L644 60 L560 60 L550 56.1 L540 60 L526 60 L520 66.5 L508 26.2 L496 74.3 L488 60 L472 60 L458 53.5 L444 60 L360 60 L350 54 L340 60 L326 60 L320 70 L308 8 L296 82 L288 60 L272 60 L258 50 L244 60 L160 60 L150 54 L140 60 L126 60 L120 70 L108 8 L96 82 L88 60 L72 60 L58 50 L44 60 L0 60"/>
-      <circle class="blip" cx="6" cy="60" r="5"/>
-    </svg>
   </div>
 </section>
 
 <section class="band" aria-labelledby="qs-h">
   <div class="wrap">
-    <h2 id="qs-h">מה הבדיקה החינמית שואלת על האתר שלכם</h2>
-    <p class="intro">אלה השאלות שאני עובר עליהן. אפשר לענות על חלקן לבד כבר עכשיו.</p>
+    <div class="band-head">
+      <h2 id="qs-h">מה הבדיקה החינמית שואלת על האתר שלכם</h2>
+      <p class="lede">אלה השאלות שאני עובר עליהן. על חלקן אפשר לענות לבד כבר עכשיו.</p>
+    </div>
     <ul class="qs">
       <li>איך האתר נראה בטלפון, ואיך במחשב?</li>
       <li>כמה מהר הוא נטען בטלפון, לפי <bdi>Google PageSpeed</bdi>?</li>
       <li>הכתובת שלו מאובטחת?</li>
       <li>יש בו קישורים או תמונות שלא עובדים?</li>
       <li>נשאר בו טקסט מפעם: שנה ישנה, מבצע שנגמר, אייקון של רשת שכבר לא פעילה?</li>
-      <li>קל ליצור איתכם קשר: שיחה, וואטסאפ, טופס?</li>
+      <li>קל ליצור איתכם קשר בשיחה, בוואטסאפ ובטופס?</li>
       <li>פרופיל העסק שלכם בגוגל מעודכן?</li>
       <li>יש באתר את יסודות הנגישות?</li>
       <li><bdi>ChatGPT</bdi> ודומיו מזכירים את העסק כששואלים אותם?</li>
     </ul>
-    <p class="after">בבדיקה האישית תקבלו ממני דף אחד, תוך יום עבודה מהרגע שאמרתם כן: מה לתקן קודם ואיזו אפשרות מתאימה לכם. לפעמים זו רק הבדיקה החודשית, ולפעמים התשובה היא שלא צריך כלום כרגע.</p>
+    <div class="deliver">
+      <p>בבדיקה האישית תקבלו ממני דף אחד, תוך יום עבודה מהרגע שאמרתם כן: מה לתקן קודם ואיזו אפשרות מתאימה לכם. לפעמים זו רק הבדיקה החודשית, ולפעמים התשובה היא שלא צריך כלום כרגע.</p>
+      <a class="btn btn-ghost" href="mailto:dave@3shamrocks.com?subject=%D7%91%D7%93%D7%99%D7%A7%D7%94%20%D7%90%D7%99%D7%A9%D7%99%D7%AA%20%D7%9C%D7%90%D7%AA%D7%A8&amp;body=%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%99%3A%20">לבקש את הבדיקה האישית</a>
+    </div>
   </div>
 </section>
 
-<section class="band" aria-labelledby="offers-h" data-tight>
+<section class="band" aria-labelledby="offers-h">
   <div class="wrap">
-    <h2 id="offers-h">מה אפשר לעשות עם האתר אחרי הבדיקה</h2>
-    <p class="intro">שלוש דרכים, מהקלה לגדולה. כל אחת עם מה שמקבלים, כמה זמן זה לוקח, כמה זה עולה, ומה היא לא עושה.</p>
+    <div class="band-head">
+      <h2 id="offers-h">מה אפשר לעשות עם האתר אחרי הבדיקה</h2>
+      <p class="lede">שלוש דרכים, מהקלה לגדולה. בכל אחת כתוב מה מקבלים, כמה זמן זה לוקח, כמה זה עולה ומה היא לא עושה.</p>
+    </div>
 
-    <article class="offer monthly" aria-labelledby="o-month">
-      <div class="monthly-grid">
+    <article class="monthly" aria-labelledby="o-month">
+      <div class="m-grid">
         <div>
-          <h3 id="o-month"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="star" stroke-width="1.2" stroke-linejoin="round" d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.1l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z"/></svg><span>בדיקה ודוח כל חודש (דופק חודשי)</span></h3>
-          <p class="who">לאתר שעובד ברוב הזמן, אבל דברים קטנים בורחים.</p>
-          <p class="rec">אחרי הבדיקה אגיד לכם אם זה מתאים. זה צעד קטן שמבטלים מתי שרוצים, והדוח עצמו מראה מתי שווה לעשות יותר.</p>
+          <h3 class="o-title" id="o-month">בדיקה ודוח כל חודש</h3>
+          <span class="o-alias">הדופק החודשי</span>
+          <p class="o-who">לאתר שעובד ברוב הזמן, אבל דברים קטנים בורחים.</p>
+          <p class="o-rec">אחרי הבדיקה אגיד לכם אם זה מתאים. זה צעד קטן שמבטלים מתי שרוצים, והדוח עצמו מראה מתי שווה לעשות יותר.</p>
           <ul class="gets">
             <li>פעם בחודש אני פותח את האתר בטלפון ובמחשב, מודד מהירות ומשווה לחודש הקודם, ובודק כתובת מאובטחת, קישורים ותמונות שבורים וטקסט ישן.</li>
             <li>בודק שאפשר להשיג אתכם: כפתור שיחה, וואטסאפ, והטופס עם הודעת בדיקה אחת מסומנת, באישור שלכם.</li>
-            <li>בגוגל: בודק את פרטי פרופיל העסק. אם תתנו לי גישה לנתוני החיפוש, גם מה אנשים חיפשו בגוגל לפני שהגיעו, כמה לחצו, ומה השתנה מהחודש שעבר.</li>
+            <li>בגוגל אני בודק את פרטי פרופיל העסק. אם תתנו לי גישה לנתוני החיפוש, גם מה אנשים חיפשו לפני שהגיעו, כמה לחצו, ומה השתנה מהחודש שעבר.</li>
             <li>סריקת נגישות אוטומטית, ובדיקה אם <bdi>ChatGPT</bdi> ודומיו מזכירים אתכם.</li>
             <li>באתרי <bdi>WordPress</bdi>: בודק שהתוספים והמערכת מעודכנים, ושיש גיבוי עדכני.</li>
             <li>מבט אבטחה: קישורי ספאם או עמודים זרים שהושתלו באתר, למשל בחיפוש בגוגל אחרי עמודים מוזרים של האתר.</li>
@@ -247,19 +434,19 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
         </div>
         <div>
           <dl class="readout">
+            <div class="price"><dt>מחיר</dt><dd><span class="num"><bdi dir="ltr">₪290</bdi></span><span class="per">לחודש</span><small>+ מע״מ. מבטלים מתי שרוצים.</small></dd></div>
             <div><dt>זמן</dt><dd>פעם בחודש, עם דוח בכל חודש.</dd></div>
-            <div class="price"><dt>מחיר</dt><dd>290 ₪ לחודש <small>+ מע״מ. מבטלים מתי שרוצים.</small></dd></div>
             <div><dt>מה לא כלול</dt><dd>שעה אחת של תיקונים בחודש, לא יותר. עבודה גדולה יותר היא כבר חבילה, ואגיד לכם את זה לפני.</dd></div>
           </dl>
-          <a class="btn btn-primary" href="mailto:dave@3shamrocks.com?subject=%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%3A%20%D7%93%D7%95%D7%A4%D7%A7%20%D7%97%D7%95%D7%93%D7%A9%D7%99">לבקש הצעת מחיר</a>
+          <div class="o-cta"><a class="btn btn-primary" href="mailto:dave@3shamrocks.com?subject=%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%3A%20%D7%93%D7%95%D7%A4%D7%A7%20%D7%97%D7%95%D7%93%D7%A9%D7%99">לבקש הצעת מחיר לדופק החודשי</a></div>
         </div>
       </div>
     </article>
 
     <div class="pair">
-      <article class="offer" aria-labelledby="o-revive">
-        <h3 id="o-revive">החייאה לאתר קיים</h3>
-        <p class="who">לאתר שעובד, אבל שבור בטלפון, איטי או מלא בתוכן ישן.</p>
+      <article class="o-revive" aria-labelledby="o-revive">
+        <h3 class="o-title" id="o-revive">החייאה לאתר קיים</h3>
+        <p class="o-who">לאתר שעובד, אבל שבור בטלפון, איטי או מלא בתוכן ישן.</p>
         <ul class="gets">
           <li>תצוגת טלפון מתוקנת בכל עמוד, נבדקת ברוחב 360, 390 <span class="nw">ו-430</span> פיקסלים.</li>
           <li>מהירות: תמונות מוקטנות ודחוסות, ומדידה <span class="nw">ב-<bdi>Google PageSpeed</bdi></span> לפני ואחרי.</li>
@@ -270,19 +457,19 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
           <li>דוח לפני ואחרי. החודש הראשון של הבדיקה החודשית כלול.</li>
         </ul>
         <dl class="readout">
+          <div class="price"><dt>מחיר</dt><dd><span class="num"><bdi dir="ltr">₪3,400</bdi></span><small>+ מע״מ. מחיר קבוע.</small></dd></div>
           <div><dt>זמן</dt><dd>7 ימי עבודה. אתר קיים, עד 10 עמודים.</dd></div>
-          <div class="price"><dt>מחיר</dt><dd>3,400 ₪ <small>+ מע״מ. מחיר קבוע.</small></dd></div>
-          <div><dt>מה לא כלול</dt><dd>רק לאתר על פלטפורמה שיודעת להציג תצוגת טלפון. אתר ישן ברוחב קבוע מתאים לפנים חדשות. אין כאן עיצוב חדש או מיתוג. מגבלות של הפלטפורמה, למשל Wix, אגיד לכם מראש. אין הבטחה למקום בגוגל.</dd></div>
+          <div><dt>מה לא כלול</dt><dd>רק לאתר על פלטפורמה שיודעת להציג תצוגת טלפון. אתר ישן ברוחב קבוע מתאים לפנים חדשות. אין כאן עיצוב חדש או מיתוג. מגבלות של הפלטפורמה, למשל <bdi>Wix</bdi>, אגיד לכם מראש. אין הבטחה למקום בגוגל.</dd></div>
         </dl>
-        <a class="btn btn-quiet" href="mailto:dave@3shamrocks.com?subject=%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%3A%20%D7%94%D7%97%D7%99%D7%99%D7%90%D7%94">לבקש הצעת מחיר</a>
+        <div class="o-cta"><a class="btn btn-ghost" href="mailto:dave@3shamrocks.com?subject=%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%3A%20%D7%94%D7%97%D7%99%D7%99%D7%90%D7%94">לבקש הצעת מחיר להחייאה</a></div>
       </article>
 
-      <article class="offer" aria-labelledby="o-face">
-        <h3 id="o-face">פנים חדשות: לוגו מרוענן ואתר חדש</h3>
-        <p class="who">למותג ישן ואתר ישן, כשלא נעים לכם לשלוח את הקישור.</p>
+      <article class="o-face" aria-labelledby="o-face">
+        <h3 class="o-title" id="o-face">פנים חדשות: לוגו מרוענן ואתר חדש</h3>
+        <p class="o-who">למותג ישן ואתר ישן, כשלא נעים לכם לשלוח את הקישור.</p>
         <ul class="gets">
           <li>רענון לוגו ששומר על מה שהלקוחות מכירים: 2 כיוונים, 2 סבבי שינויים, צבעים, גופנים, מדריך מותג של עמוד אחד, וקבצים לדפוס, לאתר ולרשתות.</li>
-          <li>אתר חדש עד 6 עמודים, על פלטפורמה שתוכלו לערוך לבד (WordPress או Wix). את הטקסט כותבים יחד, מהמילים שלכם. התמונות שלכם, או סטוק ברישיון.</li>
+          <li>אתר חדש עד 6 עמודים, על פלטפורמה שתוכלו לערוך לבד (<bdi>WordPress</bdi> או <bdi>Wix</bdi>). את הטקסט כותבים יחד, מהמילים שלכם. התמונות שלכם, או סטוק ברישיון.</li>
           <li>בנוי קודם לטלפון, מהיר, ונגיש לפי ת״י 5568 ברמה AA, עם הצהרת נגישות כנה.</li>
           <li>יסודות בגוגל ובצ׳אטים כמו <bdi>ChatGPT</bdi>: כותרות, תיאורים, פרטי העסק בצורה שגוגל מבין, ורענון פרופיל העסק.</li>
           <li>ספירה של כל שיחה, וואטסאפ וטופס שהאתר מביא, ומה אנשים חיפשו בגוגל לפני שהגיעו. כולל מדיניות פרטיות שמזכירה את הספירה (תיקון 13 לחוק הגנת הפרטיות).</li>
@@ -290,66 +477,171 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
           <li>בדיקת השקה ודוח לפני ואחרי. 30 יום אחרי ההשקה אני מתקן בלי תשלום כל תקלה במה שבניתי. חודשיים של הבדיקה החודשית כלולים.</li>
         </ul>
         <dl class="readout">
+          <div class="price"><dt>מחיר</dt><dd><span class="num"><bdi dir="ltr">₪9,800</bdi></span><small>+ מע״מ. מחיר קבוע, חצי בהתחלה וחצי לפני ההשקה.</small></dd></div>
           <div><dt>זמן</dt><dd>3 עד 4 שבועות.</dd></div>
-          <div class="price"><dt>מחיר</dt><dd>9,800 ₪ <small>+ מע״מ. מחיר קבוע, חצי בהתחלה וחצי לפני ההשקה.</small></dd></div>
-          <div><dt>מה לא כלול</dt><dd>הפלטפורמה, האחסון והדומיין לא כלולים. אתם משלמים עליהם ישירות לספק, ואת העלות המדויקת תקבלו ממני לפני שמתחילים.</dd></div>
+          <div><dt>מה לא כלול</dt><dd>הפלטפורמה, האחסון והדומיין. אתם משלמים עליהם ישירות לספק, ואת העלות המדויקת תקבלו ממני לפני שמתחילים.</dd></div>
         </dl>
-        <a class="btn btn-quiet" href="mailto:dave@3shamrocks.com?subject=%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%3A%20%D7%A4%D7%A0%D7%99%D7%9D%20%D7%97%D7%93%D7%A9%D7%95%D7%AA">לבקש הצעת מחיר</a>
+        <div class="o-cta"><a class="btn btn-ghost" href="mailto:dave@3shamrocks.com?subject=%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%3A%20%D7%A4%D7%A0%D7%99%D7%9D%20%D7%97%D7%93%D7%A9%D7%95%D7%AA">לבקש הצעת מחיר לפנים חדשות</a></div>
       </article>
     </div>
 
-    <p class="addon">גם נגישות מלאה לפי ת״י 5568 לאתר קיים: 3,900 ₪ + מע״מ, עד 10 עמודים. אתר גדול יותר מקבל הצעת מחיר אחרי הבדיקה. רק לעסק שלא פטור מהחוק, ולכן קודם בודקים מחזור. בפנים חדשות זה כבר כלול. <a href="/a11y/fix/">כל הפרטים על תיקון הנגישות</a></p>
+    <p class="addon">צריכים נגישות מלאה לפי ת״י 5568 לאתר קיים? <strong><bdi dir="ltr">₪3,900</bdi></strong> + מע״מ, עד 10 עמודים. אתר גדול יותר מקבל הצעת מחיר אחרי הבדיקה. רק לעסק שלא פטור מהחוק, ולכן קודם בודקים מחזור. בפנים חדשות זה כבר כלול. <a href="/a11y/fix/">כל הפרטים על תיקון הנגישות</a></p>
+    <p class="terms">ההצעה מגיעה ממערכת morning, עם תשלום מאובטח אונליין.</p>
+  </div>
+</section>
 
-    <div class="terms">
-      <p>ההצעה מגיעה ממערכת morning, עם תשלום מאובטח אונליין.</p>
-      <p class="honest">אחרי הבדיקה אמליץ רק על מה שבאמת צריך, וגם אם זה כלום.</p>
+<section class="band" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="band-head"><h2 id="how-h">מה קורה אחרי שאתם כותבים לי</h2></div>
+    <div class="how-grid">
+      <p>אני דייב מרקוביץ׳, מעצב מותגים ואתרים במודיעין, ואת הבדיקות אני עושה בעצמי. אפשר להריץ לבד את הבדיקה החינמית באתר, או לכתוב לי, ואני עובר על האתר שלכם ושולח דף אחד תוך יום עבודה.</p>
+      <p>בדף כתוב מה לתקן קודם ומה מתאים לכם. אם תרצו להמשיך, תקבלו הצעת מחיר מסודרת עם תשלום מאובטח, ואני מתחיל רק אחרי שהכל ברור לכם.</p>
     </div>
   </div>
 </section>
 
-<section class="band how" aria-labelledby="how-h" data-tight>
+<section class="band" aria-labelledby="faq-h">
   <div class="wrap">
-    <h2 id="how-h">מה קורה אחרי שאתם כותבים לי</h2>
-    <p>אני דייב מרקוביץ׳, מעצב מותגים ואתרים במודיעין, ואת הבדיקות אני עושה בעצמי. אפשר להריץ לבד את הבדיקה החינמית באתר, או לכתוב לי, ואני עובר על האתר שלכם ושולח דף אחד תוך יום עבודה.</p>
-    <p>בדף כתוב מה לתקן קודם ומה מתאים לכם. אם תרצו להמשיך, תקבלו הצעת מחיר מסודרת עם תשלום מאובטח, ונתחיל רק אחרי שהכל ברור לכם.</p>
+    <div class="band-head"><h2 id="faq-h">שאלות שבעלי עסקים שואלים אותי</h2></div>
+    <dl class="faq">
+      <div><dt>אפשר לבטל את הבדיקה החודשית מתי שרוצים?</dt><dd>כן, מתי שרוצים. מספיקה הודעה אחת אליי.</dd></div>
+      <div><dt>אתה מבטיח שנופיע ראשונים בגוגל?</dt><dd>לא. אף אחד לא שולט בדירוג של גוגל, ומי שמבטיח לכם את זה מבטיח משהו שאי אפשר להבטיח. מה שאני כן עושה: מסדר את מה שגוגל קורא באתר (כותרות, תיאורים, פרטי העסק, מהירות, תצוגה בטלפון) ומודד מה קורה בפועל, כדי שתראו את המספרים בעצמכם.</dd></div>
+      <div><dt>על איזו פלטפורמה זה עובד?</dt><dd>עם האתר הקיים שלכם, ב-<bdi>Wix</bdi>, ב-<bdi>WordPress</bdi> ובפלטפורמות אחרות. לכל פלטפורמה יש מגבלות, ואני אומר לכם אותן לפני שמתחילים, לא באמצע. אתר חדש בפנים חדשות נבנה על <bdi>WordPress</bdi> או <bdi>Wix</bdi>, כדי שתוכלו לערוך אותו לבד.</dd></div>
+      <div><dt>מי משלם על האחסון?</dt><dd>אתם, ישירות לספק: הפלטפורמה, האחסון והדומיין. את העלות המדויקת תקבלו ממני לפני שמתחילים.</dd></div>
+      <div><dt>חוק הנגישות חל על העסק שלי?</dt><dd>לא על כל עסק. יש עסקים שפטורים, למשל לפי מחזור, ולכן קודם בודקים את זה. אם אתם חייבים ויש פערים, יש את תוספת הנגישות המלאה. <a href="/a11y/website-accessibility-law-israel.html">מי חייב ומי פטור</a>. זה מידע כללי, לא ייעוץ משפטי.</dd></div>
+    </dl>
   </div>
 </section>
 
-<section class="band" aria-labelledby="faq-h" data-tight>
+<section class="close" aria-labelledby="close-h">
   <div class="wrap">
-    <h2 id="faq-h">שאלות שבעלי עסקים שואלים אותי</h2>
-    <div class="faq">
-      <details>
-        <summary>אפשר לבטל את הבדיקה החודשית מתי שרוצים?</summary>
-        <p>כן, מתי שרוצים. מספיקה הודעה אחת אליי.</p>
-      </details>
-      <details>
-        <summary>אתה מבטיח שנופיע ראשונים בגוגל?</summary>
-        <p>לא. אף אחד לא שולט בדירוג של גוגל, ומי שמבטיח לכם את זה מבטיח משהו שאי אפשר להבטיח. מה שאני כן עושה: מסדר את מה שגוגל קורא באתר (כותרות, תיאורים, פרטי העסק, מהירות, תצוגה בטלפון) ומודד מה קורה בפועל, כדי שתראו את המספרים בעצמכם.</p>
-      </details>
-      <details>
-        <summary>על איזו פלטפורמה זה עובד?</summary>
-        <p>עם האתר הקיים שלכם, ב-Wix, ב-WordPress ובפלטפורמות אחרות. לכל פלטפורמה יש מגבלות, ואני אומר לכם אותן לפני שמתחילים, לא באמצע. אתר חדש בפנים חדשות נבנה על WordPress או Wix, כדי שתוכלו לערוך אותו לבד.</p>
-      </details>
-      <details>
-        <summary>מי משלם על האחסון?</summary>
-        <p>אתם, ישירות לספק: הפלטפורמה, האחסון והדומיין. את העלות המדויקת תקבלו ממני לפני שמתחילים.</p>
-      </details>
-      <details>
-        <summary>חוק הנגישות חל על העסק שלי?</summary>
-        <p>לא על כל עסק. יש עסקים שפטורים, למשל לפי מחזור, ולכן קודם בודקים את זה. אם אתם חייבים ויש פערים, יש את תוספת הנגישות המלאה. <a href="/a11y/website-accessibility-law-israel.html">מי חייב ומי פטור</a>. זה מידע כללי, לא ייעוץ משפטי.</p>
-      </details>
+    <h2 id="close-h">אחרי הבדיקה אמליץ רק על מה שבאמת צריך, וגם אם זה כלום</h2>
+    <div class="btns">
+      <a class="btn btn-primary" href="mailto:dave@3shamrocks.com?subject=%D7%91%D7%93%D7%99%D7%A7%D7%94%20%D7%90%D7%99%D7%A9%D7%99%D7%AA%20%D7%9C%D7%90%D7%AA%D7%A8&amp;body=%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%99%3A%20">בדיקה אישית ממני, בחינם</a>
+      <a class="btn btn-ghost" href="/check/">בדיקה מהירה לבד</a>
     </div>
+    <p class="terms-2">דף אחד, תוך יום עבודה מהרגע שאמרתם כן.</p>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
+    <img src="/assets/studio/3shamrocks.png" alt="3Shamrocks Studio" width="102" height="15">
     <span>3Shamrocks Studio, מודיעין. כל הזכויות שמורות.</span>
     <bdi dir="ltr">© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</bdi>
     <a href="mailto:dave@3shamrocks.com"><bdi dir="ltr">dave@3shamrocks.com</bdi></a>
   </div>
 </footer>
+
+<script>
+(function(){
+  'use strict';
+  var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(s){return document.querySelector(s)};
+
+  /* nav background after the first scroll (homepage pattern) */
+  var nav=$('#nav');
+  function navState(){nav.classList.toggle('scrolled',scrollY>24)}
+  addEventListener('scroll',navState,{passive:true});navState();
+
+  /* sound: the homepage sprite (assets/audio/studio/v2/sfx), off until the visitor turns it on */
+  var snd=$('#snd'),ac=null,buf=null,on=false;
+  var CUES={assemble:[8.5713,.7977],explode:[7.6238,.6975],click:[9.6189,.297],levelup:[5.1292,1.3963]};
+  function load(){
+    try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+    var a=document.createElement('audio'),ext=a.canPlayType('audio/ogg; codecs="vorbis"')?'ogg':'m4a';
+    fetch('/assets/audio/studio/v2/sfx.'+ext).then(function(r){return r.arrayBuffer()}).then(function(b){return new Promise(function(ok,no){ac.decodeAudioData(b,ok,no)})}).then(function(d){buf=d;play('click')}).catch(function(){});
+  }
+  function play(n){
+    if(!on||!ac||!buf||!CUES[n])return;
+    if(ac.state==='suspended')ac.resume();
+    var s=ac.createBufferSource(),g=ac.createGain();g.gain.value=.6;s.buffer=buf;s.connect(g);g.connect(ac.destination);s.start(0,CUES[n][0],CUES[n][1]);
+  }
+  snd.addEventListener('click',function(){
+    on=!on;snd.setAttribute('aria-pressed',on);snd.setAttribute('aria-label',on?'צלילים פועלים. לכיבוי':'צלילים כבויים. להפעלה');
+    if(on&&!ac)load();else play('click');
+  });
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.btn,.nav-cta'))play('click')},true);
+
+  /* the revive stage: scroll (or the button) wipes the 2009 site into the revived one */
+  var sec=$('#revive'),screen=$('#screen'),page=$('#mkpage'),btn=$('#rv-btn'),cap=$('#rv-cap');
+  var CAP0='<b>2009:</b> בטלפון הכל נפתח קטן ולא קריא, יש מונה מבקרים, ספר אורחים ו-Under Construction.';
+  var CAP1='<b>אחרי החייאה:</b> נפתח טוב בטלפון, שיחה, וואטסאפ והצעת מחיר במרחק לחיצה, ושום דבר ישן.';
+  var life=0,target=null,alive=false,raf=0;
+  function fit(){page.style.setProperty('--k',(screen.clientWidth/800).toFixed(4))}
+  if('ResizeObserver' in window)new ResizeObserver(fit).observe(screen);else addEventListener('resize',fit);fit();
+  function setLife(v){
+    life=Math.max(0,Math.min(1,v));
+    screen.style.setProperty('--life',life.toFixed(4));
+    screen.classList.toggle('moving',life>.003&&life<.997);
+    var now=life>.5;
+    if(now!==alive){
+      alive=now;cap.innerHTML=alive?CAP1:CAP0;
+      btn.setAttribute('aria-pressed',alive);btn.lastElementChild.textContent=alive?'להחזיר אותו ל-2009':'להחיות את האתר';
+      play(alive?'assemble':'explode');
+    }
+  }
+  var scrolly=!RM&&matchMedia('(min-width: 700px)').matches;
+  if(scrolly)sec.classList.add('scrolly');
+  function fromScroll(){
+    var r=sec.getBoundingClientRect(),span=sec.offsetHeight-innerHeight;
+    if(span<=0)return null;
+    var p=-r.top/span; /* 0 when pinned, 1 when released */
+    return Math.max(0,Math.min(1,(p-.12)/.66));
+  }
+  function tick(){
+    raf=0;
+    if(target!==null){
+      var d=target-life;
+      if(Math.abs(d)<.004){setLife(target);return}
+      setLife(life+d*.09);raf=requestAnimationFrame(tick);return;
+    }
+    if(scrolly){var v=fromScroll();if(v!==null)setLife(v)}
+  }
+  addEventListener('scroll',function(){
+    if(target!==null){var r=sec.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)target=null}
+    if(target===null&&!raf)raf=requestAnimationFrame(tick);
+  },{passive:true});
+  btn.addEventListener('click',function(){
+    target=alive?0:1;
+    if(RM){setLife(target);return}
+    if(!raf)raf=requestAnimationFrame(tick);
+  });
+  if(scrolly)tick();
+  else if(!RM&&'IntersectionObserver' in window){
+    /* phones: the stage revives once by itself when it is in view */
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();setTimeout(function(){if(target===null&&!alive){target=1;if(!raf)raf=requestAnimationFrame(tick)}},700)}})},{threshold:.6});
+    io.observe(screen);
+  }
+
+  /* page field: the homepage's black field with leaf-coloured particles (green, teal, grape) */
+  var cv=$('#field'),ctx=cv.getContext&&cv.getContext('2d');
+  if(!ctx)return;
+  var COL=['139,227,106','47,183,201','155,89,247','139,227,106','246,244,255'],dots=[],w=0,h=0,dpr=1,last=0,sy=0;
+  function size(){
+    dpr=Math.min(2,devicePixelRatio||1);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.round(Math.min(90,w*h/16000));dots=[];
+    for(var i=0;i<n;i++)dots.push({x:Math.random()*w,y:Math.random()*h,r:.8+Math.random()*2.2,c:COL[i%COL.length],a:.25+Math.random()*.55,z:.2+Math.random()*.8,vx:(Math.random()-.5)*.12,vy:-.04-Math.random()*.12,t:Math.random()*6.28});
+  }
+  function draw(ts){
+    var dt=Math.min(50,ts-last||16);last=ts;
+    var ds=(scrollY-sy);sy=scrollY;
+    ctx.clearRect(0,0,w,h);
+    for(var i=0;i<dots.length;i++){
+      var d=dots[i];
+      if(!RM){d.x+=d.vx*dt*.06;d.y+=d.vy*dt*.06-ds*d.z*.25;d.t+=dt*.0012}
+      if(d.y<-10)d.y=h+10;if(d.y>h+10)d.y=-10;if(d.x<-10)d.x=w+10;if(d.x>w+10)d.x=-10;
+      ctx.globalAlpha=d.a*(.65+.35*Math.sin(d.t));ctx.fillStyle='rgb('+d.c+')';
+      ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,6.2832);ctx.fill();
+    }
+    if(!RM&&!document.hidden)requestAnimationFrame(draw);else running=false;
+  }
+  var running=true;
+  size();addEventListener('resize',function(){size();if(RM)requestAnimationFrame(draw)});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&!RM&&!running){running=true;requestAnimationFrame(draw)}});
+  requestAnimationFrame(draw);
+})();
+</script>
 </body>
 </html>
