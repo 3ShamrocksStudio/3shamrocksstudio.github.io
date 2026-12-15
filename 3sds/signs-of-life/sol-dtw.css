@@ -139,8 +139,8 @@ html[data-tier=newface]{--k:var(--sol-red)}
 .btn:focus-visible,.nav-cta:focus-visible,.rv-btn:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--sol-paper),inset 0 0 0 6px var(--sol-ink)}
 .btn-ghost:focus-visible{box-shadow:inset 0 0 0 3px var(--sol-ink),inset 0 0 0 6px var(--sol-paper)}
 /* pixel sprites only at whole-number zoom: knockout canvas is 276 px tall, awake sprite 176 px */
-@media(max-width:959px){.h-mini{height:276px}}
-@media(max-width:959px) and (min-height:640px){.h-mini{height:552px}}
+@media(max-width:959px){.h-mini{height:552px}}
+@media(max-width:959px) and (max-height:600px){.h-mini{height:276px}}
 @media(min-width:960px){.h-mini{height:552px}}
 @media(min-width:960px) and (min-height:1000px){.h-mini{height:828px}}
 
@@ -148,7 +148,7 @@ html[data-tier=newface]{--k:var(--sol-red)}
 .mm-ok{height:176px}
 @media(min-width:1024px) and (min-height:860px){.mm-ok{height:352px}}
 .close-grid{grid-template-columns:minmax(0,1fr) 80px}
-.close-grid .mm-close{width:80px}
+.close-grid{grid-template-columns:minmax(0,1fr) 160px}.close-grid .mm-close{width:160px}
 @media(min-width:760px){.close-grid{grid-template-columns:minmax(0,1fr) 160px}.close-grid .mm-close{width:160px}}
 @media(min-width:1200px){.close-grid{grid-template-columns:minmax(0,1fr) 240px}.close-grid .mm-close{width:240px}}
 
@@ -159,7 +159,7 @@ html[data-tier=newface]{--k:var(--sol-red)}
 @media(min-width:1024px) and (min-height:860px){.mm-ok{filter:drop-shadow(2px 0 0 #EFE5C8) drop-shadow(-2px 0 0 #EFE5C8) drop-shadow(0 2px 0 #EFE5C8) drop-shadow(0 -2px 0 #EFE5C8)}}
 @media(prefers-reduced-motion:reduce){.h-mini img{animation:none}}
 /* on carbon the sprite takes a buff outline, one sprite pixel wide */
-.close .mm-close{filter:drop-shadow(1px 0 0 #EFE5C8) drop-shadow(-1px 0 0 #EFE5C8) drop-shadow(0 1px 0 #EFE5C8) drop-shadow(0 -1px 0 #EFE5C8)}
+.close .mm-close{filter:drop-shadow(2px 0 0 #EFE5C8) drop-shadow(-2px 0 0 #EFE5C8) drop-shadow(0 2px 0 #EFE5C8) drop-shadow(0 -2px 0 #EFE5C8)}
 @media(min-width:760px){.close .mm-close{filter:drop-shadow(2px 0 0 #EFE5C8) drop-shadow(-2px 0 0 #EFE5C8) drop-shadow(0 2px 0 #EFE5C8) drop-shadow(0 -2px 0 #EFE5C8)}}
 @media(min-width:1200px){.close .mm-close{filter:drop-shadow(3px 0 0 #EFE5C8) drop-shadow(-3px 0 0 #EFE5C8) drop-shadow(0 3px 0 #EFE5C8) drop-shadow(0 -3px 0 #EFE5C8)}}
 .mm-ok{translate:-68px 0}
