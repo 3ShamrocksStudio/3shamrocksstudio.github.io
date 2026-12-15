@@ -23,7 +23,7 @@ h1,h2,h3,p{margin:0}
 .top{background:var(--sol-ink);color:var(--sol-paper);padding:52px 0 0}
 .top .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:end;padding-bottom:40px}
 .mark{width:132px;height:auto;display:block}
-.name{font-size:150px;color:var(--sol-paper)}
+.name{font-size:clamp(72px,8vw,124px);white-space:nowrap;color:var(--sol-paper)}
 .name-en{font-size:44px;margin-top:16px;color:var(--sol-yellow);letter-spacing:.03em}
 .by{font-size:18px;text-align:right;color:rgba(239,229,200,.78);line-height:1.5}
 .by b{display:block;font:900 26px/1.1 var(--sol-font-d);color:var(--sol-paper);letter-spacing:.02em;margin-bottom:6px}
@@ -96,7 +96,7 @@ footer{background:var(--sol-ink);color:rgba(239,229,200,.78);font-size:14px;padd
 @media(max-width:900px){
  .wrap{padding:0 20px}
  .top .wrap,.type,.cast{grid-template-columns:1fr}
- .name{font-size:84px}.name-en{font-size:30px}.by{text-align:left}
+ .name{font-size:15vw}.name-en{font-size:30px}.by{text-align:left}
  .alpha{font-size:48px}.alpha.en,.alpha.num{font-size:34px}
  .cast{padding:32px 20px 0}.cast figure{padding-bottom:8px}
  .rack{grid-template-columns:1fr 1fr}
