@@ -276,8 +276,7 @@ h2{font-size:clamp(34px,5vw,64px)}
 .monthly{background:var(--surface);border-radius:var(--rad);border-top:6px solid var(--act);padding:var(--space-7) var(--space-5)}
 @media(min-width:760px){.monthly{padding:var(--space-8)}}
 .m-grid{display:grid;gap:var(--space-6)}
-.m-side{order:-1}
-@media(min-width:1000px){.m-grid{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:var(--space-8)}.m-side{order:0}}
+@media(min-width:1000px){.m-grid{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:var(--space-8);align-items:start}}
 .o-title{font-size:clamp(28px,3.4vw,44px);margin-bottom:var(--space-3)}
 .o-who{font-size:var(--text-lg);font-weight:700;margin-bottom:var(--space-3)}
 .o-rec{color:var(--text-2);margin-bottom:var(--space-5);max-width:40em}
@@ -360,7 +359,7 @@ h2{font-size:clamp(34px,5vw,64px)}
 @keyframes hop{0%{transform:translateY(30px) scale(.9);opacity:0}60%{transform:translateY(-10px);opacity:1}100%{transform:none;opacity:1}}
 .close .terms-2{margin-top:var(--space-5);color:var(--text-muted);font-size:var(--text-sm)}
 .proof{margin-top:var(--space-7);padding-top:var(--space-5);border-top:1px solid var(--border);max-width:40em;font-size:var(--text-md)}
-.proof a{display:inline-block;padding-block:10px;line-height:24px;color:var(--text-2)}
+.proof a{display:inline-block;padding-block:10px 4px;line-height:24px;color:var(--text-2);text-decoration:none;border-bottom:2px solid var(--act)}
 .proof a:hover{color:var(--white)}
 .g-star{color:var(--act)}
 @media(min-width:760px){.close-grid{grid-template-columns:minmax(0,1fr) 200px;gap:var(--space-8)}}
@@ -619,7 +618,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--text
           <div><dt>זמן</dt><dd>7 ימי עבודה. אתר קיים, עד 10 עמודים.</dd></div>
           <div><dt>מה לא כלול</dt><dd>רק לאתר על פלטפורמה שיודעת להציג תצוגת טלפון. אתר ישן ברוחב קבוע מתאים לפנים חדשות. אין כאן עיצוב חדש או מיתוג. מגבלות של הפלטפורמה, למשל <bdi>Wix</bdi>, אגיד לכם מראש. אין הבטחה למקום בגוגל.</dd></div>
         </dl>
-        <div class="o-cta"><a class="btn btn-ghost" href="mailto:dave@3shamrocks.com?subject=%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%3A%20%D7%94%D7%97%D7%99%D7%99%D7%90%D7%94">לבקש הצעת מחיר להחייאה</a></div>
+        <div class="o-cta"><a class="btn btn-ghost" href="mailto:dave@3shamrocks.com?subject=%D7%9C%D7%94%D7%AA%D7%97%D7%99%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%97%D7%99%D7%99%D7%90%D7%94">להתחיל את ההחייאה</a></div>
         </div>
       </article>
 
@@ -651,7 +650,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--text
           <div><dt>זמן</dt><dd>3 עד 4 שבועות.</dd></div>
           <div><dt>מה לא כלול</dt><dd>הפלטפורמה, האחסון והדומיין. אתם משלמים עליהם ישירות לספק, ואת העלות המדויקת תקבלו ממני לפני שמתחילים.</dd></div>
         </dl>
-        <div class="o-cta"><a class="btn btn-ghost" href="mailto:dave@3shamrocks.com?subject=%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%3A%20%D7%A4%D7%A0%D7%99%D7%9D%20%D7%97%D7%93%D7%A9%D7%95%D7%AA">לבקש הצעת מחיר לפנים חדשות</a></div>
+        <div class="o-cta"><a class="btn btn-ghost" href="mailto:dave@3shamrocks.com?subject=%D7%9C%D7%94%D7%AA%D7%97%D7%99%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%A4%D7%A0%D7%99%D7%9D%20%D7%94%D7%97%D7%93%D7%A9%D7%95%D7%AA">להתחיל את הפנים החדשות</a></div>
         </div>
       </article>
     </div>
@@ -749,7 +748,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--text
   var burst=function(){};
   var CAP0='<b>2009:</b> בטלפון הכל נפתח קטן ולא קריא, יש מונה מבקרים, ספר אורחים ו-Under Construction.';
   var CAP1='<b>אחרי החייאה:</b> נפתח טוב בטלפון, שיחה, וואטסאפ והצעת מחיר במרחק לחיצה, ושום דבר ישן. והמיני-מי שלי חזר לעצמו.';
-  var life=0,target=null,alive=false,raf=0,peaked=false,healed=false;
+  var life=0,target=null,alive=false,raf=0,peaked=false,healed=false,auto=false;
   /* the 2009 page fills the laptop screen; on a phone it shrinks to the phone's width, tiny, like a fixed-width site does */
   function fit(){var w=screen.clientWidth,h=screen.clientHeight;page.style.setProperty('--k',(h>w?w/800:Math.max(w/800,h/600)).toFixed(4))}
   if('ResizeObserver' in window)new ResizeObserver(fit).observe(screen);else addEventListener('resize',fit);fit();
@@ -781,7 +780,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--text
     raf=0;
     if(target!==null){
       var d=target-life;
-      if(Math.abs(d)<.004){setLife(target);return}
+      if(Math.abs(d)<.004){setLife(target);auto=false;return}
       setLife(life+d*.09);raf=requestAnimationFrame(tick);return;
     }
     if(scrolly){var v=fromScroll();if(v!==null)setLife(v)}
@@ -791,6 +790,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--text
     if(target===null&&!raf)raf=requestAnimationFrame(tick);
   },{passive:true});
   btn.addEventListener('click',function(){
+    /* a tap while the stage revives by itself finishes the revive, it never sends it back */
+    if(auto){auto=false;target=1;setLife(1);return}
     target=alive?0:1;
     if(RM){setLife(target);return}
     if(!raf)raf=requestAnimationFrame(tick);
@@ -798,7 +799,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--text
   if(scrolly)tick();
   else if(!RM&&'IntersectionObserver' in window){
     /* phones: the stage revives once by itself when it is in view */
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();setTimeout(function(){if(target===null&&!alive){target=1;if(!raf)raf=requestAnimationFrame(tick)}},700)}})},{threshold:.35});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();setTimeout(function(){if(target===null&&!alive){target=1;auto=true;if(!raf)raf=requestAnimationFrame(tick)}},700)}})},{threshold:.35});
     io.observe(screen);
   }
 
@@ -807,7 +808,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--text
   function qUpd(){
     var n=0,picked=[];
     Array.prototype.forEach.call(qs,function(b){if(b.getAttribute('aria-pressed')==='true'){n++;picked.push('- '+b.querySelector('.q-t').textContent.replace(/\s+/g,' ').trim())}});
-    tally.textContent=n?n+' מתוך '+qs.length+' '+(n===1?'שווה':'שווים')+' בדיקה':'סמנו מה מטריד אתכם';
+    tally.textContent=n?'סימנתם '+n+' מתוך '+qs.length+'. שווה לבדוק.':'סמנו מה מטריד אתכם';
     tally.classList.toggle('is-idle',!n);
     qcta.setAttribute('href',n?qbase+encodeURIComponent('\n\nסימנתי בבדיקה:\n'+picked.join('\n')):qbase);
   }
