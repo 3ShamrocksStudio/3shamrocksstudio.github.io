@@ -202,6 +202,7 @@ async function runPsi(url: string, deadline: number): Promise<any> {
   } catch (e) {
     return { status: "failed", reason: (e as Error).name === "TimeoutError" ? "timeout" : "psi_unreachable" };
   }
+  if (res.status !== 200 || !res.j?.lighthouseResult) console.error("psi failed", res.status, String(res.j?.error?.message || "").slice(0, 300));
   if (res.status === 429) return { status: "failed", reason: "psi_quota" };
   if (res.status !== 200 || !res.j?.lighthouseResult) {
     const m = String(res.j?.error?.message || "");
