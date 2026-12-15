@@ -152,6 +152,7 @@ h2{font-size:clamp(34px,5vw,64px)}
 .base::after{content:"";position:absolute;top:0;left:50%;width:18%;height:6px;transform:translateX(-50%);background:var(--bg);border-radius:0 0 8px 8px}
 .seam{position:absolute;top:0;bottom:0;left:calc((1 - var(--life,0)) * 100%);width:4px;margin-left:-2px;background:var(--act);z-index:5;opacity:0;transition:opacity .2s}
 .screen.moving .seam{opacity:1}
+.screen.full .mk-old{visibility:hidden}
 /* the real Mini-me, back on his feet once the site is alive */
 .mm-ok{position:absolute;bottom:0;inset-inline-end:0;height:min(74%,400px);width:auto;max-width:none;translate:-72% 0;z-index:6;pointer-events:none;opacity:0;transform:translateY(28px) scale(.86);transform-origin:50% 100%;transition:opacity .35s var(--ease),transform .7s cubic-bezier(.3,1.5,.5,1);filter:drop-shadow(0 18px 24px rgba(0,0,0,.55))}
 .laptop.done .mm-ok{opacity:1;transform:none}
@@ -258,8 +259,7 @@ h2{font-size:clamp(34px,5vw,64px)}
 .q-box::after{content:"";position:absolute;top:5px;left:9px;width:6px;height:10px;border-right:3px solid var(--on-act);border-bottom:3px solid var(--on-act);transform:rotate(45deg);opacity:0}
 .q[aria-pressed=true] .q-box{background:var(--teal);border-color:var(--teal)}
 .q[aria-pressed=true] .q-box::after{opacity:1}
-.q-flag{display:none;margin-top:4px;font:700 var(--text-sm)/1.3 var(--font-b);color:var(--teal)}
-.q[aria-pressed=true] .q-flag{display:block}
+.q[aria-pressed=true]{background:rgba(47,183,201,.1)}
 @media(min-width:860px){.qs{grid-template-columns:1fr 1fr;column-gap:var(--space-8)}}
 .deliver{display:grid;gap:var(--space-5);margin-top:var(--space-7);padding:var(--space-7) var(--space-5);background:var(--surface);border-radius:var(--rad);border-inline-start:6px solid var(--act)}
 .tally{font:900 var(--text-xl)/1.25 var(--font-d);margin-bottom:var(--space-4)}
@@ -311,7 +311,7 @@ h2{font-size:clamp(34px,5vw,64px)}
 @media(min-width:960px){
   .pair{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:repeat(6,auto);column-gap:var(--space-8);row-gap:0}
   .pair article{display:grid;grid-row:span 6;grid-template-rows:subgrid;align-content:start}
-  .pair .o-cta{align-self:end}
+  .pair .o-cta{align-self:start}
   .o-revive{padding-top:var(--space-6)}
   .o-face{padding:var(--space-6) var(--space-7) var(--space-7)}
 }
@@ -337,21 +337,20 @@ h2{font-size:clamp(34px,5vw,64px)}
 
 /* closing: the healthy Mini-me next to the last line */
 .close{padding:var(--space-9) 0 var(--space-9);text-align:start}
-.close-grid{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:var(--space-5);align-items:start}
+.close-grid{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:var(--space-4);align-items:start}
 .close h2{font-size:clamp(34px,6vw,84px);line-height:1.02;max-width:14em;margin-bottom:var(--space-7)}
-.close-grid>*{grid-column:1}
-.close-grid>.mm-close{grid-column:2}
-.mm-close{grid-row:1;width:100%;transform-origin:50% 100%}
+.mm-close{width:100%;transform-origin:50% 100%}
+.close-grid.pre .mm-close{opacity:0}
 .close-grid.in .mm-close{animation:hop .9s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes hop{0%{transform:translateY(30px) scale(.9);opacity:0}60%{transform:translateY(-10px);opacity:1}100%{transform:none;opacity:1}}
 .close .terms-2{margin-top:var(--space-5);color:var(--text-muted);font-size:var(--text-sm)}
 .proof{display:grid;gap:var(--space-3);margin-top:var(--space-7);padding-top:var(--space-6);border-top:1px solid var(--border);max-width:40em}
-.proof blockquote{font:500 var(--text-lg)/1.5 var(--font-b);color:var(--text-2);font-style:italic;text-align:left}
+.proof blockquote{margin:0;font:500 var(--text-lg)/1.5 var(--font-b);color:var(--text-2);font-style:italic;text-align:right}
 .proof figcaption{font-size:var(--text-sm);color:var(--text-muted)}
 .proof figcaption a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--text-2)}
 .proof figcaption a:hover{color:var(--white)}
 .g-star{color:var(--act)}
-@media(min-width:760px){.close-grid{grid-template-columns:minmax(0,1fr) 220px;gap:var(--space-8)}.mm-close{grid-row:1 / span 2;align-self:end}}
+@media(min-width:760px){.close-grid{grid-template-columns:minmax(0,1fr) 200px;gap:var(--space-8)}}
 
 /* footer (quiet studio credit) */
 footer{border-top:1px solid var(--border);padding:var(--space-7) 0 var(--space-9);font-size:var(--text-sm);color:var(--text-muted)}
@@ -399,7 +398,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--text
     </figure>
     <div class="h-body">
       <p class="asks"><span>מתי מישהו השאיר בו פרטים בפעם האחרונה?</span><span>והוא נראה טוב בטלפון?</span></p>
-      <p class="line">בדיקה ראשונה ממני, בחינם. תוך יום עבודה תקבלו דף אחד: מה לתקן קודם.</p>
+      <p class="line">בדיקה ראשונה ממני, בחינם. תוך יום עבודה תקבלו דף אחד: <span class="nw">מה לתקן קודם.</span></p>
       <div class="btns">
         <a class="btn btn-primary" href="mailto:dave@3shamrocks.com?subject=%D7%91%D7%93%D7%99%D7%A7%D7%94%20%D7%90%D7%99%D7%A9%D7%99%D7%AA%20%D7%9C%D7%90%D7%AA%D7%A8&amp;body=%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%99%3A%20">בדיקה אישית ממני, בחינם</a>
         <a class="btn btn-ghost" href="/check/">בדיקה מהירה לבד</a>
@@ -515,15 +514,15 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--text
       <p class="lede" id="qs-lede">אלה השאלות שאני עובר עליהן. סמנו כל שאלה שהתשובה עליה מדאיגה אתכם, או שאתם לא בטוחים בה.</p>
     </div>
     <ul class="qs" aria-describedby="qs-lede">
-      <li><button type="button" class="q" aria-pressed="false"><span class="q-box" aria-hidden="true"></span><span><span class="q-t">איך האתר נראה בטלפון, ואיך במחשב?</span><span class="q-flag" aria-hidden="true">דורש טיפול</span></span></button></li>
-      <li><button type="button" class="q" aria-pressed="false"><span class="q-box" aria-hidden="true"></span><span><span class="q-t">כמה מהר הוא נטען בטלפון, לפי <bdi>Google PageSpeed</bdi>?</span><span class="q-flag" aria-hidden="true">דורש טיפול</span></span></button></li>
-      <li><button type="button" class="q" aria-pressed="false"><span class="q-box" aria-hidden="true"></span><span><span class="q-t">הכתובת שלו מאובטחת?</span><span class="q-flag" aria-hidden="true">דורש טיפול</span></span></button></li>
-      <li><button type="button" class="q" aria-pressed="false"><span class="q-box" aria-hidden="true"></span><span><span class="q-t">יש בו קישורים או תמונות שלא עובדים?</span><span class="q-flag" aria-hidden="true">דורש טיפול</span></span></button></li>
-      <li><button type="button" class="q" aria-pressed="false"><span class="q-box" aria-hidden="true"></span><span><span class="q-t">נשאר בו טקסט מפעם: שנה ישנה, מבצע שנגמר, אייקון של רשת שכבר לא פעילה?</span><span class="q-flag" aria-hidden="true">דורש טיפול</span></span></button></li>
-      <li><button type="button" class="q" aria-pressed="false"><span class="q-box" aria-hidden="true"></span><span><span class="q-t">קל ליצור איתכם קשר בשיחה, בוואטסאפ ובטופס?</span><span class="q-flag" aria-hidden="true">דורש טיפול</span></span></button></li>
-      <li><button type="button" class="q" aria-pressed="false"><span class="q-box" aria-hidden="true"></span><span><span class="q-t">פרופיל העסק שלכם בגוגל מעודכן?</span><span class="q-flag" aria-hidden="true">דורש טיפול</span></span></button></li>
-      <li><button type="button" class="q" aria-pressed="false"><span class="q-box" aria-hidden="true"></span><span><span class="q-t">יש באתר את יסודות הנגישות?</span><span class="q-flag" aria-hidden="true">דורש טיפול</span></span></button></li>
-      <li><button type="button" class="q" aria-pressed="false"><span class="q-box" aria-hidden="true"></span><span><span class="q-t"><bdi>ChatGPT</bdi> ודומיו מזכירים את העסק כששואלים אותם?</span><span class="q-flag" aria-hidden="true">דורש טיפול</span></span></button></li>
+      <li><button type="button" class="q" aria-pressed="false"><span class="q-box" aria-hidden="true"></span><span class="q-t">איך האתר נראה בטלפון, ואיך במחשב?</span></button></li>
+      <li><button type="button" class="q" aria-pressed="false"><span class="q-box" aria-hidden="true"></span><span class="q-t">כמה מהר הוא נטען בטלפון, לפי <bdi>Google PageSpeed</bdi>?</span></button></li>
+      <li><button type="button" class="q" aria-pressed="false"><span class="q-box" aria-hidden="true"></span><span class="q-t">הכתובת שלו מאובטחת?</span></button></li>
+      <li><button type="button" class="q" aria-pressed="false"><span class="q-box" aria-hidden="true"></span><span class="q-t">יש בו קישורים או תמונות שלא עובדים?</span></button></li>
+      <li><button type="button" class="q" aria-pressed="false"><span class="q-box" aria-hidden="true"></span><span class="q-t">נשאר בו טקסט מפעם: שנה ישנה, מבצע שנגמר, אייקון של רשת שכבר לא פעילה?</span></button></li>
+      <li><button type="button" class="q" aria-pressed="false"><span class="q-box" aria-hidden="true"></span><span class="q-t">קל ליצור איתכם קשר בשיחה, בוואטסאפ ובטופס?</span></button></li>
+      <li><button type="button" class="q" aria-pressed="false"><span class="q-box" aria-hidden="true"></span><span class="q-t">פרופיל העסק שלכם בגוגל מעודכן?</span></button></li>
+      <li><button type="button" class="q" aria-pressed="false"><span class="q-box" aria-hidden="true"></span><span class="q-t">יש באתר את יסודות הנגישות?</span></button></li>
+      <li><button type="button" class="q" aria-pressed="false"><span class="q-box" aria-hidden="true"></span><span class="q-t"><bdi>ChatGPT</bdi> ודומיו מזכירים את העסק כששואלים אותם?</span></button></li>
     </ul>
     <div class="deliver">
       <div>
@@ -673,18 +672,20 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--text
 
 <section class="close" aria-labelledby="close-h">
   <div class="wrap close-grid" id="close-grid">
-    <h2 id="close-h">אחרי הבדיקה אמליץ רק על מה שבאמת צריך, וגם אם זה כלום</h2>
-    <img class="mm-close" src="/assets/studio/minime_nobg.webp" width="445" height="1009" alt="המיני-מי של דייב מרקוביץ׳, ער ומחייך" loading="lazy" decoding="async">
-    <div class="btns">
-      <a class="btn btn-primary" href="mailto:dave@3shamrocks.com?subject=%D7%91%D7%93%D7%99%D7%A7%D7%94%20%D7%90%D7%99%D7%A9%D7%99%D7%AA%20%D7%9C%D7%90%D7%AA%D7%A8&amp;body=%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%99%3A%20">בדיקה אישית ממני, בחינם</a>
-      <a class="btn btn-ghost" href="/check/">בדיקה מהירה לבד</a>
+    <div class="close-txt">
+      <h2 id="close-h">אחרי הבדיקה אמליץ רק על מה <span class="nw">שבאמת צריך,</span> וגם אם זה כלום</h2>
+      <div class="btns">
+        <a class="btn btn-primary" href="mailto:dave@3shamrocks.com?subject=%D7%91%D7%93%D7%99%D7%A7%D7%94%20%D7%90%D7%99%D7%A9%D7%99%D7%AA%20%D7%9C%D7%90%D7%AA%D7%A8&amp;body=%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%99%3A%20">בדיקה אישית ממני, בחינם</a>
+        <a class="btn btn-ghost" href="/check/">בדיקה מהירה לבד</a>
+      </div>
+      <p class="terms-2">דף אחד, תוך יום עבודה מהרגע שאמרתם כן.</p>
+      <figure class="proof" data-source="https://maps.google.com/?cid=18334575276684160102">
+        <blockquote lang="en" dir="ltr">&ldquo;Professional, creative and charming.&rdquo;</blockquote>
+        <blockquote lang="en" dir="ltr">&ldquo;Thank you for your professional, courteous and patient service.&rdquo;</blockquote>
+        <figcaption><a href="https://maps.google.com/?cid=18334575276684160102" target="_blank" rel="noopener" lang="en" dir="ltr"><span class="g-star" aria-hidden="true">★</span> 5.0 on Google from 4 reviews</a> <span>ביקורות מגוגל, בתרגום לאנגלית.</span></figcaption>
+      </figure>
     </div>
-    <p class="terms-2">דף אחד, תוך יום עבודה מהרגע שאמרתם כן.</p>
-    <figure class="proof" data-source="https://maps.google.com/?cid=18334575276684160102">
-      <blockquote lang="en" dir="ltr">&ldquo;Professional, creative and charming.&rdquo;</blockquote>
-      <blockquote lang="en" dir="ltr">&ldquo;Thank you for your professional, courteous and patient service.&rdquo;</blockquote>
-      <figcaption><a href="https://maps.google.com/?cid=18334575276684160102" target="_blank" rel="noopener" lang="en" dir="ltr"><span class="g-star" aria-hidden="true">★</span> 5.0 on Google from 4 reviews</a> <span>ביקורות מגוגל, בתרגום לאנגלית.</span></figcaption>
-    </figure>
+    <img class="mm-close" src="/assets/studio/minime_nobg.webp" width="445" height="1009" alt="המיני-מי של דייב מרקוביץ׳, ער ומחייך" loading="lazy" decoding="async">
   </div>
 </section>
 </main>
@@ -740,6 +741,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--text
     life=Math.max(0,Math.min(1,v));
     screen.style.setProperty('--life',life.toFixed(4));
     screen.classList.toggle('moving',life>.003&&life<.997);
+    screen.classList.toggle('full',life>=.999);
     var now=life>.5;
     if(now!==alive){
       alive=now;cap.innerHTML=alive?CAP1:CAP0;
@@ -799,6 +801,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--text
   /* closing: the healthy Mini-me hops in once when the last line comes into view */
   var cg=$('#close-grid');
   if(!RM&&'IntersectionObserver' in window){
+    cg.classList.add('pre');
     var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){cg.classList.add('in');io2.disconnect()}})},{threshold:.35});
     io2.observe(cg);
   }
