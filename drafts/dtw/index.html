@@ -58,6 +58,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-b);f
 h1,h2,h3,p,ul,dl,dd,figure{margin:0}
 ul{padding:0;list-style:none}
 h1,h2,h3{font-family:var(--font-d);font-weight:900;letter-spacing:-.01em;line-height:1.02;text-wrap:balance}
+p,li,dd,dt,summary,.cap{text-wrap:pretty}
 a{color:var(--act);text-decoration-thickness:1.5px;text-underline-offset:4px}
 a:hover{color:var(--white)}
 :focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
@@ -167,6 +168,7 @@ h2{font-size:clamp(34px,5vw,64px)}
 @media(min-width:700px){
   .revive.scrolly{height:240vh;padding:0}
   .revive.scrolly .pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:84px 0 var(--space-4)}
+  .revive.scrolly .pin .wrap{width:100%}
   .revive.scrolly .revive-head{margin-bottom:var(--space-5);gap:var(--space-2)}
   .revive.scrolly h2{font-size:clamp(30px,3.6vw,48px)}
   .revive.scrolly .stage{gap:var(--space-3)}
@@ -180,6 +182,7 @@ h2{font-size:clamp(34px,5vw,64px)}
   .screen{aspect-ratio:9/19;border:9px solid var(--surface-2);border-radius:30px;box-shadow:0 0 0 1px var(--border-strong),0 0 0 3px var(--bg),0 0 0 4px var(--border)}
   .screen::before{content:"";position:absolute;top:6px;left:50%;width:34%;height:14px;transform:translateX(-50%);background:var(--surface-2);border-radius:10px;z-index:7}
   .mm-ok{height:44%;translate:-58% 0}
+  .mk-page{top:24px}
 }
 
 /* the 2009 site (its own era brand, scoped as data-brand="moshe-2009") */
@@ -218,7 +221,7 @@ h2{font-size:clamp(34px,5vw,64px)}
 .mo-h{font:900 clamp(26px,6.4cqw,70px)/.92 "omnes-hebrew",system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 2cqw;color:#f2ece2}
 .mo-sub{font-size:clamp(13px,1.75cqw,18px);line-height:1.5;color:#b9ad9c;margin:0 0 2.8cqw;max-width:26em}
 .mo-ctas{display:flex;flex-wrap:wrap;gap:1.2cqw}
-.mo-ctas span{display:inline-flex;align-items:center;gap:8px;padding:1.4cqw 2.2cqw;font-weight:700;font-size:clamp(13px,1.6cqw,16px)}
+.mo-ctas>span{display:inline-flex;align-items:center;gap:8px;padding:1.4cqw 2.2cqw;font-weight:700;font-size:clamp(13px,1.6cqw,16px)}
 .mo-wa{background:#ff5a1f;color:#16120e}
 .mo-wa svg{width:16px;height:16px}
 .mo-q{border:2px solid #f2ece2;color:#f2ece2}
@@ -237,7 +240,7 @@ h2{font-size:clamp(34px,5vw,64px)}
   .mo-h{font-size:31px;margin-bottom:8px}
   .mo-sub{font-size:13px;margin-bottom:12px}
   .mo-ctas{gap:8px}
-  .mo-ctas span{flex:1 1 0;justify-content:center;padding:10px 6px;font-size:13px;white-space:nowrap}
+  .mo-ctas>span{flex:1 1 0;justify-content:center;padding:10px 6px;font-size:13px;white-space:nowrap}
   .mo-x{display:none}
   .mo-art{flex:1 1 0}
   .mo-strip{flex-wrap:wrap;gap:2px 8px;padding:9px 14px 14px;font-size:12px}
@@ -264,6 +267,7 @@ h2{font-size:clamp(34px,5vw,64px)}
 @media(min-width:860px){.qs{grid-template-columns:1fr 1fr;column-gap:var(--space-8)}}
 .deliver{display:grid;gap:var(--space-5);margin-top:var(--space-7);padding:var(--space-7) var(--space-5);background:var(--surface);border-radius:var(--rad);border-inline-start:6px solid var(--act)}
 .tally{font:900 var(--text-xl)/1.25 var(--font-d);margin-bottom:var(--space-4)}
+.tally.is-idle{color:var(--text-muted)}
 .deliver p.d-txt{font-size:var(--text-lg);color:var(--text-2);max-width:40em}
 @media(min-width:860px){.deliver{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--space-8);padding:var(--space-7)}}
 
@@ -310,14 +314,23 @@ h2{font-size:clamp(34px,5vw,64px)}
 .o-face .o-title{font-size:clamp(30px,3.8vw,50px)}
 .o-face .num{font-size:clamp(42px,4.8vw,64px)}
 @media(min-width:960px){
-  .pair{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:repeat(6,auto);column-gap:var(--space-8);row-gap:0}
-  .pair article{display:grid;grid-row:span 6;grid-template-rows:subgrid;align-content:start}
-  .pair .o-cta{align-self:start}
+  /* only title, price and who-line share rows; the rest of each package flows on its own */
+  .pair{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:repeat(4,auto);column-gap:var(--space-8);row-gap:0}
+  .pair article{display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start}
+  .pair .o-rest{align-self:start}
   .o-revive{padding-top:var(--space-6)}
-  .o-face{padding:var(--space-6) var(--space-7) var(--space-7)}
+  .o-revive .o-title{align-self:end}
+  /* the full-build card paints per row, so its panel ends where its own content ends */
+  .o-face{padding:0;background:none;border-top:0;border-radius:0}
+  .o-face>*{margin:0;background:var(--surface-2);padding-inline:var(--space-7)}
+  .o-face>.o-title{padding-top:var(--space-6);padding-bottom:var(--space-3);border-top:8px solid var(--grape);border-radius:var(--rad) var(--rad) 0 0}
+  .o-face>.r-price{padding-bottom:var(--space-4)}
+  .o-face>.o-who{padding-bottom:var(--space-3)}
+  .o-face>.o-rest{padding-bottom:var(--space-7);border-radius:0 0 var(--rad) var(--rad)}
 }
-.addon{margin-top:var(--space-8);padding:var(--space-6) 0;border-block:1px solid var(--border);font-size:var(--text-lg);max-width:52em}
+.addon{display:grid;justify-items:start;gap:var(--space-5);margin-top:var(--space-8);padding:var(--space-6) 0;border-block:1px solid var(--border);font-size:var(--text-lg);max-width:52em}
 .addon strong{font-family:var(--font-n);font-weight:900}
+.addon .ils{font-size:.86em;vertical-align:0;margin-inline-end:.08em}
 .terms{margin-top:var(--space-5);color:var(--text-2)}
 
 /* how: Dave, then what happens */
@@ -345,11 +358,9 @@ h2{font-size:clamp(34px,5vw,64px)}
 .close-grid.in .mm-close{animation:hop .9s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes hop{0%{transform:translateY(30px) scale(.9);opacity:0}60%{transform:translateY(-10px);opacity:1}100%{transform:none;opacity:1}}
 .close .terms-2{margin-top:var(--space-5);color:var(--text-muted);font-size:var(--text-sm)}
-.proof{display:grid;gap:var(--space-3);margin-top:var(--space-7);padding-top:var(--space-6);border-top:1px solid var(--border);max-width:40em}
-.proof blockquote{margin:0;font:500 var(--text-lg)/1.5 var(--font-b);color:var(--text-2);font-style:italic;text-align:right}
-.proof figcaption{font-size:var(--text-sm);color:var(--text-muted)}
-.proof figcaption a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--text-2)}
-.proof figcaption a:hover{color:var(--white)}
+.proof{margin-top:var(--space-7);padding-top:var(--space-5);border-top:1px solid var(--border);max-width:40em;font-size:var(--text-md)}
+.proof a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--text-2)}
+.proof a:hover{color:var(--white)}
 .g-star{color:var(--act)}
 @media(min-width:760px){.close-grid{grid-template-columns:minmax(0,1fr) 200px;gap:var(--space-8)}}
 
@@ -527,7 +538,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--text
     </ul>
     <div class="deliver">
       <div>
-        <p class="tally" id="tally" aria-live="polite">0 מתוך 9 דורשים טיפול</p>
+        <p class="tally is-idle" id="tally" aria-live="polite">סמנו מה מטריד אתכם</p>
         <a class="btn btn-primary" id="q-cta" href="mailto:dave@3shamrocks.com?subject=%D7%91%D7%93%D7%99%D7%A7%D7%94%20%D7%90%D7%99%D7%A9%D7%99%D7%AA%20%D7%9C%D7%90%D7%AA%D7%A8&amp;body=%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%99%3A%20">בדיקה אישית ממני, בחינם</a>
       </div>
       <p class="d-txt">בבדיקה האישית תקבלו ממני דף אחד, תוך יום עבודה מהרגע שאמרתם כן: מה לתקן קודם ואיזו אפשרות מתאימה לכם. לפעמים זה רק הדופק החודשי, ולפעמים התשובה היא שלא צריך כלום כרגע.</p>
@@ -573,7 +584,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--text
             <div><dt>זמן</dt><dd>פעם בחודש, עם דוח בכל חודש.</dd></div>
             <div><dt>מה לא כלול</dt><dd>שעה אחת של תיקונים בחודש, לא יותר. עבודה גדולה יותר היא כבר חבילה, ואגיד לכם את זה לפני.</dd></div>
           </dl>
-          <div class="o-cta"><a class="btn btn-primary" href="mailto:dave@3shamrocks.com?subject=%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%3A%20%D7%93%D7%95%D7%A4%D7%A7%20%D7%97%D7%95%D7%93%D7%A9%D7%99">לבקש הצעת מחיר לדופק החודשי</a></div>
+          <div class="o-cta"><a class="btn btn-primary" href="mailto:dave@3shamrocks.com?subject=%D7%9C%D7%94%D7%AA%D7%97%D7%99%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%93%D7%95%D7%A4%D7%A7%20%D7%94%D7%97%D7%95%D7%93%D7%A9%D7%99">להתחיל את הדופק החודשי</a></div>
         </div>
       </div>
     </article>
@@ -583,6 +594,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--text
         <h3 class="o-title" id="o-revive">החייאה לאתר קיים</h3>
         <dl class="readout r-price"><div class="price"><dt>מחיר</dt><dd><span class="num"><bdi dir="ltr"><span class="ils">₪</span>3,400</bdi></span><small>+ מע״מ. מחיר קבוע.</small></dd></div></dl>
         <p class="o-who">לאתר שעובד, אבל שבור בטלפון, איטי או מלא בתוכן ישן.</p>
+        <div class="o-rest">
         <div class="o-body">
           <ul class="gets wins">
             <li>האתר נפתח טוב בטלפון ונטען מהר יותר, עם מדידה לפני ואחרי.</li>
@@ -607,12 +619,14 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--text
           <div><dt>מה לא כלול</dt><dd>רק לאתר על פלטפורמה שיודעת להציג תצוגת טלפון. אתר ישן ברוחב קבוע מתאים לפנים חדשות. אין כאן עיצוב חדש או מיתוג. מגבלות של הפלטפורמה, למשל <bdi>Wix</bdi>, אגיד לכם מראש. אין הבטחה למקום בגוגל.</dd></div>
         </dl>
         <div class="o-cta"><a class="btn btn-ghost" href="mailto:dave@3shamrocks.com?subject=%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%3A%20%D7%94%D7%97%D7%99%D7%99%D7%90%D7%94">לבקש הצעת מחיר להחייאה</a></div>
+        </div>
       </article>
 
       <article class="o-face" aria-labelledby="o-face">
         <h3 class="o-title" id="o-face">פנים חדשות: לוגו מרוענן ואתר חדש</h3>
         <dl class="readout r-price"><div class="price"><dt>מחיר</dt><dd><span class="num"><bdi dir="ltr"><span class="ils">₪</span>9,800</bdi></span><small>+ מע״מ. מחיר קבוע, חצי בהתחלה וחצי לפני ההשקה.</small></dd></div></dl>
         <p class="o-who">למותג ישן ואתר ישן, כשלא נעים לכם לשלוח את הקישור.</p>
+        <div class="o-rest">
         <div class="o-body">
           <ul class="gets wins">
             <li>לוגו מרוענן ששומר על מה שהלקוחות מכירים, עם מדריך מותג וקבצים מוכנים.</li>
@@ -637,10 +651,14 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--text
           <div><dt>מה לא כלול</dt><dd>הפלטפורמה, האחסון והדומיין. אתם משלמים עליהם ישירות לספק, ואת העלות המדויקת תקבלו ממני לפני שמתחילים.</dd></div>
         </dl>
         <div class="o-cta"><a class="btn btn-ghost" href="mailto:dave@3shamrocks.com?subject=%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%3A%20%D7%A4%D7%A0%D7%99%D7%9D%20%D7%97%D7%93%D7%A9%D7%95%D7%AA">לבקש הצעת מחיר לפנים חדשות</a></div>
+        </div>
       </article>
     </div>
 
-    <p class="addon">צריכים נגישות מלאה לפי ת״י 5568 לאתר קיים? <strong><bdi dir="ltr"><span class="ils">₪</span>3,900</bdi></strong> + מע״מ, עד 10 עמודים. אתר גדול יותר מקבל הצעת מחיר אחרי הבדיקה. רק לעסק שלא פטור מהחוק, ולכן קודם בודקים מחזור. בפנים חדשות זה כבר כלול. <a href="/a11y/fix/">כל הפרטים על תיקון הנגישות</a></p>
+    <div class="addon">
+    <p>צריכים נגישות מלאה לפי ת״י 5568 לאתר קיים? <strong><bdi dir="ltr"><span class="ils">₪</span>3,900</bdi></strong> + מע״מ, עד 10 עמודים. אתר גדול יותר מקבל הצעת מחיר אחרי הבדיקה. רק לעסק שלא פטור מהחוק, ולכן קודם בודקים מחזור. בפנים חדשות זה כבר כלול. <a href="/a11y/fix/">כל הפרטים על תיקון הנגישות</a></p>
+    <a class="btn btn-ghost" href="mailto:dave@3shamrocks.com?subject=%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%3A%20%D7%A0%D7%92%D7%99%D7%A9%D7%95%D7%AA%20%D7%9E%D7%9C%D7%90%D7%94">לבקש הצעה לנגישות מלאה</a>
+    </div>
     <p class="terms">ההצעה מגיעה ממערכת morning, עם תשלום מאובטח אונליין.</p>
   </div>
 </section>
@@ -674,17 +692,13 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--text
 <section class="close" aria-labelledby="close-h">
   <div class="wrap close-grid" id="close-grid">
     <div class="close-txt">
-      <h2 id="close-h">אחרי הבדיקה אמליץ רק על מה <span class="nw">שבאמת צריך,</span> וגם אם זה כלום</h2>
+      <h2 id="close-h">אחרי הבדיקה אמליץ רק על מה <span class="nw">שבאמת צריך,</span> גם אם התשובה היא שלא <span class="nw">צריך כלום</span></h2>
       <div class="btns">
         <a class="btn btn-primary" href="mailto:dave@3shamrocks.com?subject=%D7%91%D7%93%D7%99%D7%A7%D7%94%20%D7%90%D7%99%D7%A9%D7%99%D7%AA%20%D7%9C%D7%90%D7%AA%D7%A8&amp;body=%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%99%3A%20">בדיקה אישית ממני, בחינם</a>
         <a class="btn btn-ghost" href="/check/">בדיקה מהירה לבד</a>
       </div>
       <p class="terms-2">דף אחד, תוך יום עבודה מהרגע שאמרתם כן.</p>
-      <figure class="proof" data-source="https://maps.google.com/?cid=18334575276684160102">
-        <blockquote lang="en" dir="ltr">&ldquo;Professional, creative and charming.&rdquo;</blockquote>
-        <blockquote lang="en" dir="ltr">&ldquo;Thank you for your professional, courteous and patient service.&rdquo;</blockquote>
-        <figcaption><a href="https://maps.google.com/?cid=18334575276684160102" target="_blank" rel="noopener" lang="en" dir="ltr"><span class="g-star" aria-hidden="true">★</span> 5.0 on Google from 4 reviews</a> <span>ביקורות מגוגל, בתרגום לאנגלית.</span></figcaption>
-      </figure>
+      <p class="proof"><a href="https://maps.google.com/?cid=18334575276684160102" target="_blank" rel="noopener" aria-label="5.0 בגוגל מ-4 ביקורות, נפתח בגוגל מפות"><span class="g-star" aria-hidden="true">★</span> <bdi dir="ltr">5.0</bdi> בגוגל מ-4 ביקורות</a></p>
     </div>
     <img class="mm-close" src="/assets/studio/minime_nobg.webp" width="445" height="1009" alt="המיני-מי של דייב מרקוביץ׳, ער ומחייך" loading="lazy" decoding="async">
   </div>
@@ -735,8 +749,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--text
   var CAP0='<b>2009:</b> בטלפון הכל נפתח קטן ולא קריא, יש מונה מבקרים, ספר אורחים ו-Under Construction.';
   var CAP1='<b>אחרי החייאה:</b> נפתח טוב בטלפון, שיחה, וואטסאפ והצעת מחיר במרחק לחיצה, ושום דבר ישן. והמיני-מי שלי חזר לעצמו.';
   var life=0,target=null,alive=false,raf=0,peaked=false,healed=false;
-  /* the 2009 page covers the screen: on a phone it fills the height and runs off the side, like a fixed-width site does */
-  function fit(){page.style.setProperty('--k',Math.max(screen.clientWidth/800,screen.clientHeight/600).toFixed(4))}
+  /* the 2009 page fills the laptop screen; on a phone it shrinks to the phone's width, tiny, like a fixed-width site does */
+  function fit(){var w=screen.clientWidth,h=screen.clientHeight;page.style.setProperty('--k',(h>w?w/800:Math.max(w/800,h/600)).toFixed(4))}
   if('ResizeObserver' in window)new ResizeObserver(fit).observe(screen);else addEventListener('resize',fit);fit();
   function setLife(v){
     life=Math.max(0,Math.min(1,v));
@@ -792,7 +806,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--text
   function qUpd(){
     var n=0,picked=[];
     Array.prototype.forEach.call(qs,function(b){if(b.getAttribute('aria-pressed')==='true'){n++;picked.push('- '+b.querySelector('.q-t').textContent.replace(/\s+/g,' ').trim())}});
-    tally.textContent=n+' מתוך '+qs.length+' '+(n===1?'דורש':'דורשים')+' טיפול';
+    tally.textContent=n?n+' מתוך '+qs.length+' '+(n===1?'שווה':'שווים')+' בדיקה':'סמנו מה מטריד אתכם';
+    tally.classList.toggle('is-idle',!n);
     qcta.setAttribute('href',n?qbase+encodeURIComponent('\n\nסימנתי בבדיקה:\n'+picked.join('\n')):qbase);
   }
   Array.prototype.forEach.call(qs,function(b){b.addEventListener('click',function(){
