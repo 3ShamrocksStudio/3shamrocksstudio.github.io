@@ -2009,7 +2009,8 @@ function _flItems(o,F,s){ var k=_flKind(o), I=[];
   if(k==='sos') I.push({k:'q_ans',t:'המדווח עונה?',ty:'choice',opts:['ענה ודיבר איתנו','אין מענה']});
  }
  if(s===2){
-  I.push({k:'disp',t:'מי יוצא לשטח',ty:'disp',h:'השיגור עצמו נעשה בקשר או בטלפון. כאן רושמים מי יצא.',na:['לא נדרש כוח בשטח','הטיפול הועבר לגורם חיצוני']});
+  I.push({k:'disp',t:'מי יוצא לשטח',ty:'disp',h:'הלוח לא שולח לכוחות האלה. מזניקים אותם בקשר או בטלפון, וכאן רושמים מי יצא.',na:['לא נדרש כוח בשטח','הטיפול הועבר לגורם חיצוני']});
+  I.push({k:'team',t:'התראה לצוות השומרים',ty:'team',h:'נשלחת מכאן לאפליקציית SH✡MER של ראשי הצוות ומצלצלת עד שהם עונים. כאן רואים מי קיבל ומי ענה.',na:['לא נדרשת התראה לצוות','הצוות עודכן בקשר או בטלפון']});
   _flNotified(F).forEach(function(b){ I.push({k:'n_'+b,t:'עודכן: '+FL_BODY[b],ty:'text',ph:'מספר פנייה, או שם מי שקיבל את הדיווח',body:b,min:2,b:'נרשם'}); });
   I.push({k:'upd',t:'עדכון מהשטח',ty:'upd',ph:'למשל: הסיור הגיע, המצב רגוע',h:'רושמים מה קורה במקום. אם אין עדכון 10 דקות אחרי השיגור, זה מסומן.',na:['לא נשלח כוח לשטח']});
   I.push({k:'evid',t:'ראיות ותיעוד',ty:'choice',opts:['צולמו תמונות או וידאו','התבקשו צילומי מצלמות'],na:['אין מה לתעד']});
@@ -2029,7 +2030,7 @@ function _flOk(it,o,F){ var x=F.v[it.k]; if(!x) return false; if(x.na) return !!
  if(it.ty==='text') return String(v||'').trim().length>=(it.min||2);
  if(it.ty==='multi') return Array.isArray(v)&&v.length>0;
  if(it.ty==='bodies'){ var L=_flLocks(o,F), n=Array.isArray(v)?v:[]; return Object.keys(L).every(function(b){ return n.indexOf(b)>=0; }); }
- if(it.ty==='upd'||it.ty==='disp') return Array.isArray(v)&&v.length>0;
+ if(it.ty==='upd'||it.ty==='disp'||it.ty==='team') return Array.isArray(v)&&v.length>0;
  return v!=null&&v!==''; }
 function _flStageOk(o,F,s){ return _flItems(o,F,s).every(function(it){ return _flOk(it,o,F); }); }
 function _flCur(o,F){ for(var s=0;s<4;s++){ if(!_flStageOk(o,F,s)) return s; } return 4; }
@@ -2039,6 +2040,7 @@ function _flVal(it,x){ if(!x) return ''; if(x.na) return 'לא רלוונטי: '
  if(it.ty==='multi') return v.map(function(k){ var d=FL_DANGER.filter(function(z){ return z[0]===k; })[0]; return d?d[1]:k; }).join(', ');
  if(it.ty==='bodies') return v.length?v.map(function(b){ return FL_BODY[b]||b; }).join(', '):'אין גורם חיצוני';
  if(it.ty==='disp') return v.join(', ');
+ if(it.ty==='team') return 'נשלחה ל'+v.map(function(r){ return r.n; }).join(', ');
  if(it.ty==='upd') return v.length+(v.length===1?' עדכון':' עדכונים')+', אחרון: '+v[v.length-1].t;
  if(it.ty==='ack') return it.b||'בוצע';
  return String(v); }
@@ -2130,6 +2132,7 @@ function _flItemHtml(o,id,F,it,s){ var x=F.v[it.k], ok=_flOk(it,o,F), q=_jsq(id)
  if(it.ty==='disp'){ var g=_respGroups(o.e||{});
   h+='<div class="fl-chips" role="group" aria-label="'+ESC(it.t)+'">'+g.map(function(z){ return '<button type="button" data-v="'+z.k+'" aria-pressed="false" onclick="flMultiTog(this)">'+z.i+' '+ESC(z.t)+'</button>'; }).join('')+'</div>'
    +'<div class="fl-row"><input id="fl-in-disp" dir="auto" maxlength="60" placeholder="שם הסייר או הצוות (לא חובה)" aria-label="שם הסייר או הצוות"><button type="button" class="fl-b" onclick="flDispSave(\''+q+'\')">רישום מי יצא</button></div>'; }
+ if(it.ty==='team') h+=_flTeamHtml(id,F);
  if(it.ty==='upd') h+='<div class="fl-row"><input id="fl-in-upd" dir="auto" maxlength="160" placeholder="'+ESC(it.ph)+'" aria-label="'+ESC(it.t)+'" onkeydown="if(event.key===\'Enter\'){event.preventDefault();flUpd(\''+q+'\');}"><button type="button" class="fl-b" onclick="flUpd(\''+q+'\')">הוספה</button></div><div class="fl-stale" id="fl-stale" role="status"></div>';
  h+='</div>';
  if(it.na){ h+='<button type="button" class="fl-nab" onclick="flNaOpen(\''+it.k+'\')" aria-expanded="false">לא רלוונטי כאן?</button><div class="fl-na" id="fl-na-'+it.k+'" hidden><div class="fl-h" style="margin:0 0 6px">בחרו סיבה. היא נרשמת ביומן.</div><div class="fl-chips">'
@@ -2156,6 +2159,43 @@ function _flRender(id){ var w=document.getElementById('fl-wrap'), o=_liveEvents[
  h+='<details class="rfold"><summary>יומן האירוע, כל צעד עם השעה</summary><div class="resp-log" id="resp-log">'+_respLogHtml(o._log||[])+'</div></details><div class="fl-sr" id="fl-live" aria-live="polite"></div>';
  _flTmp={}; w.innerHTML=h; _flStale(id);
  if(!_flTick) _flTick=setInterval(function(){ try{ if(!document.getElementById('fl-wrap')){ clearInterval(_flTick); _flTick=null; return; } _flStale(_respOpenId); }catch(e){} },30000); }
+/* v462, TEAM ALERT INSIDE THE FLOW (Dave, 15 Dec 2026: "what happens when users connect other things?").
+   The one channel Command really sends on today: team leaders linked to this Command through their own
+   SH✡MER app (👥 צוות שומרים). The alert rings their phone until they answer, and their answer comes back
+   here. Each leader row says what actually happened: not sent, sent and waiting, answered, asked for help,
+   or no answer in 2 minutes (then: call them). Nothing on this step pretends to send what it doesn't. */
+var FL_TM_ST={sent:['wait','נשלחה, ממתין לתשובה'],ok:['ok','ענה: הכל בסדר'],coded:['ok','אישר שקיבל'],help:['bad','ביקש עזרה'],noans:['bad','אין מענה תוך 2 דקות. כדאי להתקשר ישירות'],stopped:['','ההתראה נעצרה']};
+function _flTeamMode(){ try{ if(typeof TEAM==='undefined'||typeof teamSend!=='function'||(typeof CLIENT!=='undefined'&&CLIENT&&CLIENT.demo)) return 'demo'; return TEAM.ready?'live':'wait'; }catch(e){ return 'demo'; } }
+function _flTeamList(){ var m=_flTeamMode();
+ if(m==='demo') return [{u:'dm1',n:'ראש צוות צפון (הדגמה)'},{u:'dm2',n:'ראש צוות מרכז (הדגמה)'}];
+ if(m!=='live') return []; return Object.keys(TEAM.leaders||{}).map(function(u){ return {u:u,n:(TEAM.leaders[u]||{}).name||'ראש צוות'}; }); }
+function _flTeamSt(r){ if(!r) return null; if(String(r.u).indexOf('dm')===0) return ((window._flTmDemo||{})[r.id])||'sent';
+ try{ var o=TEAM.out[r.u]; return (o&&o.id===r.id)?o.st:null; }catch(e){ return null; } }
+function _flTeamHtml(id,F){ var q=_jsq(id), L=_flTeamList(), m=_flTeamMode(), x=F.v.team, sent=(x&&!x.na&&Array.isArray(x.v))?x.v:[], h='';
+ if(m==='wait') return '<div class="fl-tl-note">מתחבר לצוות השומרים…</div>';
+ if(!L.length) return '<div class="fl-tl-note">עדיין אין ראשי צוות מחוברים. ראש צוות מתחבר פעם אחת: אתם שולחים לו הזמנה, הוא מאשר באפליקציה שלו, ומאז הוא מקבל התראות מכאן.</div>'
+  +'<div class="fl-row fl-sub"><button type="button" class="fl-b2" onclick="openTeam()">👥 הזמנת ראש צוות</button></div>';
+ h+='<div class="fl-tl" role="group" aria-label="ראשי הצוות">'+L.map(function(p){ var r=sent.filter(function(z){ return z.u===p.u; }).pop(), st=_flTeamSt(r), d=st&&FL_TM_ST[st];
+   return '<div class="fl-tlr" id="fl-tl-'+ESC(p.u)+'"><button type="button" class="fl-tlb on" aria-pressed="true" data-u="'+ESC(p.u)+'" data-n="'+ESC(p.n)+'" onclick="flMultiTog(this)">'+ESC(p.n)+'</button>'
+    +'<span class="fl-tls '+(d?d[0]:'')+'" role="status">'+(d?d[1]:'לא נשלחה')+'</span></div>'; }).join('')+'</div>';
+ h+='<div class="fl-row"><button type="button" class="'+(sent.length?'fl-b2':'fl-b')+'" onclick="flTeamSend(\''+q+'\')">'+(sent.length?'שליחה נוספת למסומנים':'שליחת התראה למסומנים')+'</button></div>';
+ if(m==='demo') h+='<div class="fl-h">בהדגמה ההתראה לא יוצאת. בחשבון רשות היא מגיעה לאפליקציה של ראשי הצוות.</div>';
+ return h; }
+function flTeamSend(id){ var bs=[].filter.call(document.querySelectorAll('#fl-it-team .fl-tlb'),function(b){ return b.classList.contains('on'); });
+ if(!bs.length){ _flErr('team','סמנו לפחות ראש צוות אחד, או בחרו ״לא רלוונטי״ עם הסיבה.'); return; }
+ var F=_flGet(id), prev=(F.v.team&&!F.v.team.na&&F.v.team.v)||[], now=Date.now(), recs=[], m=_flTeamMode();
+ var jobs=bs.map(function(b){ var u=b.getAttribute('data-u'), n=b.getAttribute('data-n');
+  if(m==='demo'){ var did='dm'+now+u; recs.push({u:u,n:n,id:did,ts:now}); window._flTmDemo=window._flTmDemo||{}; window._flTmDemo[did]='sent';
+   setTimeout(function(){ window._flTmDemo[did]=(u==='dm1'?'ok':'noans'); _flTeamPaint(); },u==='dm1'?3000:6000); return Promise.resolve(); }
+  return Promise.resolve(teamSend(u,'alert')).then(function(){ var o=(TEAM.out||{})[u]; if(o&&o.ts>=now-1000) recs.push({u:u,n:n,id:o.id,ts:o.ts}); }); });
+ Promise.all(jobs).then(function(){ if(!recs.length){ _flErr('team','ההתראה לא נשלחה. ייתכן שראש הצוות ניתק את החיבור. פתחו את 👥 צוות שומרים ובדקו.'); return; }
+  _flSet(id,'team',{v:prev.concat(recs).slice(-20)},'נשלחה ל'+recs.map(function(r){ return r.n; }).join(', ')); }); }
+function _flTeamPaint(){ try{ var id=_respOpenId; if(!id) return; var x=_flGet(id).v.team; if(!x||x.na||!Array.isArray(x.v)) return;
+ var last={}; x.v.forEach(function(r){ last[r.u]=r; });
+ Object.keys(last).forEach(function(u){ var el=document.querySelector('#fl-tl-'+(window.CSS&&CSS.escape?CSS.escape(u):u)+' .fl-tls'); if(!el) return; var st=_flTeamSt(last[u]), d=st&&FL_TM_ST[st]; if(!d) return;
+  if(el.textContent!==d[1]){ el.textContent=d[1]; el.className='fl-tls '+d[0]; try{ respLog(id,'צוות השומרים: '+last[u].n+', '+d[1]); }catch(e){} } }); }catch(e){} }
+/* answers from the app arrive through the team panel's own refresh: paint them into the open event too */
+(function(){ try{ if(typeof teamRender==='function'&&!teamRender._fl){ var _tr=teamRender; teamRender=function(){ var r=_tr.apply(this,arguments); _flTeamPaint(); return r; }; teamRender._fl=1; } }catch(e){} })();
 /* no word from the field 10 minutes after dispatch: the update step turns amber and says so */
 function _flStale(id){ var el=document.getElementById('fl-stale'); if(!el||!id) return; var F=_flGet(id), d=F.v.disp, u=((F.v.upd||{}).v)||[];
  if(!d||d.na){ el.textContent=''; return; } var last=u.length?u[u.length-1].ts:d.ts, m=Math.floor((Date.now()-last)/60000);
@@ -2214,6 +2254,8 @@ function _flScRender(box,card){ var cur=_scG&&_scStore[_scG], o=_scG&&_liveEvent
  +'.fl-er{font-size:12px;color:#ff8a9c;font-weight:700;min-height:0}.fl-er:empty{display:none}.fl-stale{font-size:12px;color:#f0c75a;font-weight:700;margin-top:6px}.fl-stale:empty{display:none}'
  +'.fl-next{width:100%;margin-top:10px;padding:12px;border-radius:11px;border:1px dashed #3a4562;background:#121a2a;color:#9aa6ba;font:700 14px Heebo,sans-serif;cursor:pointer;min-height:46px}.fl-next.go{border:0;background:linear-gradient(135deg,#C09020,#E0A828 60%,#F5C840);color:#23170a;font-weight:800}'
  +'.fl-off{opacity:.55;filter:grayscale(.4)}.fl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.fl-toast .fl-b2{margin-inline-start:8px;min-height:30px;padding:4px 10px}'
+ +'.fl-tl{display:flex;flex-direction:column;gap:6px}.fl-tlr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fl-tlb{background:#121a2a;border:1px solid #2a3450;color:#cdd6e8;border-radius:9px;padding:8px 11px;font:600 13px Heebo,sans-serif;cursor:pointer;min-height:40px}.fl-tlb.on{background:#1a3350;border-color:#4fc3e8;color:#fff}.fl-tlb.on::before{content:"✓ "}.fl-tlb:focus-visible{outline:3px solid #4fc3e8;outline-offset:2px}'
+ +'.fl-tls{font-size:12.5px;font-weight:700;color:#9aa6ba}.fl-tls::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#4a5672;margin-inline-end:6px;vertical-align:middle}.fl-tls.wait{color:#f0c75a}.fl-tls.wait::before{background:#E0A828}.fl-tls.ok{color:#8fe0b0}.fl-tls.ok::before{background:#2BC47E}.fl-tls.bad{color:#ff8a9c}.fl-tls.bad::before{background:#FF4D6A}.fl-tl-note{font-size:12.5px;color:#cdd6e8;line-height:1.55}'
  +'@media (prefers-reduced-motion:reduce){.fl *{transition:none!important}}@media (max-width:520px){.fl-top{grid-template-columns:repeat(2,1fr)}}';
  var s=document.createElement('style'); s.id='fl-css'; s.textContent=css; document.head.appendChild(s); }catch(e){} })();
 
