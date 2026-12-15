@@ -157,3 +157,7 @@ html[data-tier=newface]{--k:var(--sol-red)}
 @keyframes pxbob{50%{transform:translateY(-6px)}}
 .mm-ok{filter:none}
 @media(prefers-reduced-motion:reduce){.h-mini img{animation:none}}
+/* on carbon the sprite takes a buff outline, one sprite pixel wide */
+.close .mm-close{filter:drop-shadow(1px 0 0 #EFE5C8) drop-shadow(-1px 0 0 #EFE5C8) drop-shadow(0 1px 0 #EFE5C8) drop-shadow(0 -1px 0 #EFE5C8)}
+@media(min-width:760px){.close .mm-close{filter:drop-shadow(2px 0 0 #EFE5C8) drop-shadow(-2px 0 0 #EFE5C8) drop-shadow(0 2px 0 #EFE5C8) drop-shadow(0 -2px 0 #EFE5C8)}}
+@media(min-width:1200px){.close .mm-close{filter:drop-shadow(3px 0 0 #EFE5C8) drop-shadow(-3px 0 0 #EFE5C8) drop-shadow(0 3px 0 #EFE5C8) drop-shadow(0 -3px 0 #EFE5C8)}}
