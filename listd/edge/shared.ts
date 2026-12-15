@@ -100,8 +100,13 @@ export async function gemini(prompt: string, o: GemOpts = {}): Promise<{ text: s
   input.push({ text: prompt });
   const body: any = { contents: [{ role: "user", parts: input }], generationConfig };
   if (o.system) body.systemInstruction = { parts: [{ text: o.system }] };
-  let last = "";
-  for (const [i, model] of [PRIMARY_MODEL, FALLBACK_MODEL].entries()) {
+  const errs: string[] = [];
+  // Each model gets one quick retry on 429/503/500 (busy), so a short spike doesn't fail the check.
+  const plan: [number, string][] = [[0, PRIMARY_MODEL], [0, PRIMARY_MODEL], [1, FALLBACK_MODEL], [1, FALLBACK_MODEL]];
+  for (const [n, [i, model]] of plan.entries()) {
+    if (n % 2 === 1 && !/:(429|500|503)$/.test(errs[errs.length - 1] || "")) continue;
+    if (n % 2 === 1) await new Promise((res) => setTimeout(res, 1200));
+    let last = "";
     try {
       const r = await fetch(`${GEMINI_BASE}/${model}:generateContent`, {
         method: "POST",
@@ -112,6 +117,7 @@ export async function gemini(prompt: string, o: GemOpts = {}): Promise<{ text: s
       if (!r.ok) {
         last = `${model}:${r.status}`;
         await r.body?.cancel();
+        errs.push(last);
         continue;
       }
       const j = await r.json();
@@ -119,14 +125,16 @@ export async function gemini(prompt: string, o: GemOpts = {}): Promise<{ text: s
       const text = parts.filter((p: any) => !p.thought).map((p: any) => p.text || "").join("").trim();
       if (!text) {
         last = `${model}:empty:${j?.candidates?.[0]?.finishReason || j?.promptFeedback?.blockReason || "?"}`;
+        errs.push(last);
         continue;
       }
       return { text, model };
     } catch (e) {
       last = `${model}:${(e as Error).name}`;
+      errs.push(last);
     }
   }
-  throw new Error(`gemini_failed ${last}`);
+  throw new Error(`gemini_failed ${errs.join(" ")}`);
 }
 
 // ---------- Gumroad license check (public endpoint, no secret) ----------
