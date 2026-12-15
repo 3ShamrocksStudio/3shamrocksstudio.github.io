@@ -1381,7 +1381,7 @@ function toggleSpread(c){
  spreadLayer=L.layerGroup().addTo(MAP); if(btn)btn.classList.add('on');
  var n=180;
  for(var i=0;i<n;i++){ var a=Math.random()*Math.PI*2, d=Math.random()*0.045; var la=c.lat+Math.cos(a)*d, ln=c.lng+Math.sin(a)*d/Math.cos(c.lat*Math.PI/180);
-   L.circleMarker([la,ln],{radius:2.6,color:'#18c29c',weight:0,fillColor:'#18c29c',fillOpacity:.65}).addTo(spreadLayer); }
+   L.circleMarker([la,ln],{radius:3.2,color:'#E0A828',weight:1.6,opacity:.85,fill:false}   /* app ring for other SH✡MER devices (Dave 15 Dec 2026) */).addTo(spreadLayer); }
  _lgClear('spread'); _lgAdd('spread','#18c29c','פיזור הדגמה — לא אמיתי'); try{renderLegend();}catch(_l){}
 }
 
