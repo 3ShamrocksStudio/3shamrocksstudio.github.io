@@ -2252,7 +2252,7 @@ function _flBgStage(id,s0){ try{ var o=_liveEvents[id]; if(!o) return; var c=_fl
  if(c>=1) _flStatus(id,'inprog','שלב הקליטה הושלם'); if(c>=3){ _flStatus(id,'handled','שלב הטיפול הושלם, נשאר לתעד ולסגור'); try{ _scMark(id,'resolve'); }catch(e){} } }catch(e){} }
 function _flBgSet(id,val){ var o=_liveEvents[id]; if(!o) return; var s0=_flCur(o,_flGet(id)), F=_flGet(id), cur=F.v.team;
  if(cur&&cur.na&&Array.isArray(cur.v)) val.na=cur.na; _flPut(id,'team',val); _flBgStage(id,s0); }
-function _flTeamLate(id,rid,n,o){ var ev=_liveEvents[id], s0=ev?_flCur(ev,_flGet(id)):0; _flTeamRec(id,rid,{id:o.id,ts:o.ts,st:'sent',lg:''}); try{ respLog(id,_flClean('התראה לצוות השומרים: נשלחה באיחור ל'+n)); }catch(e){}
+function _flTeamLate(id,rid,n,o){ var ev=_liveEvents[id], s0=ev?_flCur(ev,_flGet(id)):0; _flTeamRec(id,rid,{id:o.id,ts:Date.now(),st:'sent',lg:''}); try{ respLog(id,_flClean('התראה לצוות השומרים: נשלחה באיחור ל'+n)); }catch(e){}
  if(_flClosed(id)){ _flTeamStopOne(id,{u:o&&o.u||null,id:o.id,n:n,ts:o.ts},true); return; }
  _flBgStage(id,null); if(id===_respOpenId){ if(ev&&_flCur(ev,_flGet(id))>s0) _flRender(id); else _flTeamRedraw(); _flSay('ההתראה ל'+n+' נשלחה באיחור. התשובה תופיע כאן.'); } else _flTeamToast(id,'ההתראה ל'+n+' נשלחה באיחור'); }
 /* before closing: alerts still ringing are stopped, and a close while a leader asked for help or never answered is confirmed and logged */
@@ -2266,6 +2266,7 @@ function _flTeamStopOne(id,r,late){ var u=r.u, o=null; try{ o=(TEAM.out||{})[u];
  function bad(){ _flTeamRec(id,r.id,{st:'nostop',lg:'nostop'}); try{ respLog(id,_flClean('צוות השומרים: '+r.n+', '+FL_TM_ST.nostop[1])); }catch(e){} _flTeamToast(id,r.n+', '+FL_TM_ST.nostop[1],1); }
  if(!_flTmLive()||typeof teamStop!=='function'){ bad(); return; }
  if(!(o&&o.id===r.id)) return;
+ _flTeamRec(id,r.id,{st:'stopped',lg:'stopped'});
  Promise.resolve().then(function(){ return teamStop(u); }).then(function(){ var z=(TEAM.out||{})[u]; if(z&&z.id===r.id&&z.st==='stopped'){ _flTeamRec(id,r.id,{st:'stopped',lg:'stopped'}); try{ respLog(id,_flClean('צוות השומרים: '+r.n+', ההתראה נעצרה'+(late?', כי האירוע כבר נסגר':' עם סגירת האירוע'))); }catch(e){} } else bad(); },bad); }
 function _flTeamStopAll(id,F){ try{ var x=F.v.team; if(!x||!Array.isArray(x.v)) return; var last=_flTeamLast(x.v);
  Object.keys(last).forEach(function(u){ var r=last[u], st=_flTeamSt(r); if(r.demo||(st!=='sent'&&st!=='noans'&&st!=='unk')) return; _flTeamStopOne(id,r,false); }); }catch(e){} }
@@ -2309,8 +2310,11 @@ function flClose(id){ var o=_liveEvents[id]; if(!o) return; var F=_flGet(id), c=
  if(c<4){ var miss=[]; for(var s=0;s<4;s++) _flItems(o,F,s).forEach(function(it){ if(!_flOk(it,o,F)) miss.push(FL_ST[s].t+': '+it.t); });
   _flView=c; _flMiss=_flItems(o,F,c).filter(function(it){ return !_flOk(it,o,F); }).map(function(it){ return it.k; }); _flRender(id);
   _flSay('אי אפשר לסגור עדיין. חסר: '+miss.slice(0,4).join('; ')+(miss.length>4?' ועוד '+(miss.length-4):'')); _flFocusNext(); return; }
- if(!window._flClWait&&_flTeamNeedsLink(F)){ window._flClWait=1; _flSay('בודקים את החיבור לצוות השומרים לפני הסגירה…'); var t0=Date.now(); _flTeamConnect();
-  (function w(){ if(_flTmLive()||window._flTmFail||Date.now()-t0>8500){ try{ flClose(id); }catch(e){} window._flClWait=0; return; } setTimeout(w,300); })(); return; }
+ if(window._flTmBusy===id){ _flToast('ההתראה לצוות השומרים עוד נשלחת. אפשר לסגור בעוד כמה שניות.',6000); _flSay('ההתראה לצוות השומרים עוד נשלחת. אפשר לסגור בעוד כמה שניות.'); return; }
+ if(window._flClWait===id){ _flSay('עוד בודקים את החיבור לצוות השומרים.'); return; }
+ if(window._flClDone!==id&&_flTeamNeedsLink(F)){ window._flClWait=id; var cb=document.getElementById('fl-next'); if(cb){ cb.disabled=true; cb.textContent='בודקים חיבור לצוות השומרים…'; }
+  _flSay('בודקים את החיבור לצוות השומרים לפני הסגירה…'); var t0=Date.now(); _flTeamConnect();
+  (function w(){ if(_flTmLive()||window._flTmFail||Date.now()-t0>8500){ window._flClWait=0; if(_flClosed(id)||_respOpenId!==id) return; window._flClDone=id; try{ _flRender(id); flClose(id); }catch(e){} return; } setTimeout(w,300); })(); return; }
  var tw=_flTeamOpenTxt(F); if(tw&&!window._flClOk&&typeof shAsk==='function'){ shAsk({title:'לסגור את האירוע עכשיו?',text:tw,ok:'סגירת האירוע',cancel:'חזרה לאירוע',onOk:function(){ window._flClOk=1; try{ respLog(id,_flClean('נסגר לפני שהתבררו כל התשובות מצוות השומרים. '+tw)); }catch(e){} try{ flClose(id); }catch(e){} window._flClOk=0; }}); return; }
  _flTeamStopAll(id,F);
  var out=(F.v.out||{}).v||'אחר', sum=String((F.v.sum||{}).v||''), note=(out+(sum?', '+sum:'')).slice(0,300);
