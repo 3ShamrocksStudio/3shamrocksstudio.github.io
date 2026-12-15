@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/3sds/signs-of-life/sol.css">
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--sol-paper);color:var(--sol-ink);font:400 17px/1.55 var(--sol-font-b);-webkit-font-smoothing:antialiased}
+html,body{margin:0;overflow-x:hidden;background:var(--sol-paper);color:var(--sol-ink);font:400 17px/1.55 var(--sol-font-b);-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
 .d{font-family:var(--sol-font-d);font-weight:900;line-height:.92;letter-spacing:.005em}
 .wrap{max-width:1560px;margin:0 auto;padding:0 48px}
@@ -33,13 +33,13 @@ section{padding:64px 0 8px}
 h2{font:900 40px/1 var(--sol-font-d);letter-spacing:.04em;margin-bottom:28px;display:flex;align-items:center;gap:16px}
 h2 svg{width:26px;height:auto;flex:none}
 /* type */
-.type{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:start}
+.type{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px;align-items:start}
 .alpha{font:900 86px/1.12 var(--sol-font-d)}
-.alpha.he{font-size:96px;word-spacing:.08em}
-.alpha.en{font-size:70px;margin-top:10px}
-.alpha.num{font-size:70px;margin-top:6px}
+.alpha.he{font-size:82px;word-spacing:.18em;text-align:right}
+.alpha.en{font-size:58px;margin-top:14px;overflow-wrap:anywhere}
+.alpha.num{font-size:58px;margin-top:6px}
 .hero-s{background:var(--sol-paper-2);padding:34px 34px 26px;--sol-hole:var(--sol-paper)}
-.hero-s .d{font-size:104px;padding-top:28px}
+.hero-s .d{font-size:88px;padding-top:28px}
 .hero-s p{margin-top:18px;font-size:20px;color:var(--sol-ink-2)}
 .notes{margin-top:22px;font-size:17px;color:var(--sol-ink-2);max-width:40em}
 .notes b{color:var(--sol-ink)}
@@ -63,7 +63,7 @@ h2 svg{width:26px;height:auto;flex:none}
 .tool{display:flex;gap:22px;align-items:center;padding:26px 8px;border-bottom:1px solid var(--sol-line)}
 .tool:nth-child(3n+2),.tool:nth-child(3n+3){padding-left:32px;border-left:1px solid var(--sol-line)}
 .tool svg{width:58px;height:auto;flex:none}
-.tool .t{font:900 46px/1 var(--sol-font-d)}
+.tool .t{font:900 40px/1 var(--sol-font-d)}
 .tool .p{font-size:16px;color:var(--sol-ink-2);margin-top:8px}
 .tool .p b{font:900 20px/1 var(--sol-font-d);color:var(--sol-ink);letter-spacing:.02em}
 /* rules */
@@ -73,6 +73,7 @@ h2 svg{width:26px;height:auto;flex:none}
 .rules p b{font-weight:700}
 .btn-s{display:inline-flex;align-items:center;gap:12px;margin-top:6px;padding:16px 26px;background:var(--sol-ink);color:var(--sol-paper);font:900 22px/1 var(--sol-font-d);letter-spacing:.02em;text-decoration:none;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
 .btn-s i{width:12px;height:22px;background:var(--sol-yellow);display:block}
+@media(max-width:900px){.wrap{padding:0 20px}.top .wrap,.type,.rules{grid-template-columns:1fr}.name{font-size:96px}.by{text-align:left}.rack{grid-template-columns:1fr 1fr}.tools{grid-template-columns:1fr}.tool:nth-child(n){padding-left:8px;border-left:0}}
 footer{background:var(--sol-ink);color:rgba(239,229,200,.75);font-size:14px;padding:22px 0;margin-top:40px}
 </style>
 </head>
@@ -100,14 +101,14 @@ footer{background:var(--sol-ink);color:rgba(239,229,200,.75);font-size:14px;padd
   <h2><svg viewBox="0 0 60 90"><use href="#tag" color="#151413"/></svg>TYPE: 3S MERUBA BLACK</h2>
   <div class="type">
    <div>
-    <div class="alpha he" lang="he">אבגדהוזחטיכלמנסעפצקרשת ךםןףץ</div>
+    <div class="alpha he" lang="he">אבגדהוזח טיכלמנסע פצקרשת ךםןףץ</div>
     <div class="alpha en">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
     <div class="alpha num">0123456789 ₪290 ₪3,400 ₪9,800 ?!%</div>
-    <p class="notes"><b>Built from zero for 3Shamrocks, Hebrew first.</b> Hebrew's own name for its letters is <span lang="he">כתב מרובע</span>, square script. Meruba takes that literally: heavy square strokes, one soft bend where the pen would turn, every other corner sharp. Latin capitals and the shekel sign follow the same rules, so prices and names look like one family. Text stays in Forma DJR Hebrew Text (our Adobe kit). Never a third font.</p>
+    <p class="notes"><b>Built from zero for 3Shamrocks, Hebrew first.</b> Hebrew's own name for its letters is ktav meruba, square script. Meruba takes that literally: heavy square strokes, one soft bend where the pen would turn, every other corner sharp. Latin capitals and the shekel sign follow the same rules, so prices and names look like one family. Text stays in Forma DJR Hebrew Text (our Adobe kit). Never a third font.</p>
    </div>
    <div class="hero-s sol-tag">
     <div class="d" lang="he">האתר שלכם עוד בחיים?</div>
-    <p>Headline sample, 104 px. Headlines in Meruba, body in Forma, nothing else.</p>
+    <p>Headline sample, 88 px. Headlines in Meruba, body in Forma, nothing else.</p>
    </div>
   </div>
  </section>
