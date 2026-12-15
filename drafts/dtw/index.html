@@ -58,6 +58,7 @@ a:hover{color:var(--text)}
 :focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
 img{max-width:100%;height:auto}
 bdi{unicode-bidi:isolate}
+.nw{white-space:nowrap}
 .skip{position:absolute;top:-80px;inset-inline-start:var(--space-4);background:var(--text);color:var(--on-accent);padding:var(--space-2) var(--space-4);z-index:10}
 .skip:focus{top:var(--space-3)}
 .wrap{max-width:1120px;margin-inline:auto;padding-left:var(--gl);padding-right:var(--gr)}
@@ -208,7 +209,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     <p class="intro">אלה השאלות שאני עובר עליהן. אפשר לענות על חלקן לבד כבר עכשיו.</p>
     <ul class="qs">
       <li>איך האתר נראה בטלפון, ואיך במחשב?</li>
-      <li>כמה מהר הוא נטען בטלפון, לפי Google PageSpeed?</li>
+      <li>כמה מהר הוא נטען בטלפון, לפי <bdi>Google PageSpeed</bdi>?</li>
       <li>הכתובת שלו מאובטחת?</li>
       <li>יש בו קישורים או תמונות שלא עובדים?</li>
       <li>נשאר בו טקסט מפעם: שנה ישנה, מבצע שנגמר, אייקון של רשת שכבר לא פעילה?</li>
@@ -235,9 +236,9 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
           <ul class="gets">
             <li>פעם בחודש אני פותח את האתר בטלפון ובמחשב, מודד מהירות ומשווה לחודש הקודם, ובודק כתובת מאובטחת, קישורים ותמונות שבורים וטקסט ישן.</li>
             <li>בודק שאפשר להשיג אתכם: כפתור שיחה, וואטסאפ, והטופס עם הודעת בדיקה אחת מסומנת, באישור שלכם.</li>
-            <li>בגוגל: בודק את פרטי פרופיל העסק. אם יש לי גישה ל-Search Console, גם מה חיפשו האנשים שהגיעו, כמה לחצו, ומה השתנה מהחודש שעבר.</li>
+            <li>בגוגל: בודק את פרטי פרופיל העסק. אם יש לי גישה <span class="nw">ל-<bdi>Search Console</bdi></span>, גם מה חיפשו האנשים שהגיעו, כמה לחצו, ומה השתנה מהחודש שעבר.</li>
             <li>סריקת נגישות (מנוע Curb) ובדיקה אם עוזרי AI מזכירים אתכם (מנוע Listd).</li>
-            <li>דוח של עמוד אחד בעברית פשוטה: מה השתנה, ו-3 הדברים לתקן קודם.</li>
+            <li>דוח של עמוד אחד בעברית פשוטה: מה השתנה, <span class="nw">ו-3 הדברים</span> לתקן קודם.</li>
             <li>עד שעה בחודש של תיקונים קטנים: טקסט, תמונות, קישורים, מבצע שנגמר. כשיש לי גישה לאתר.</li>
           </ul>
         </div>
@@ -257,12 +258,12 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
         <h3 id="o-revive">החייאה לאתר קיים</h3>
         <p class="who">לאתר שעובד, אבל שבור בטלפון, איטי או מלא בתוכן ישן.</p>
         <ul class="gets">
-          <li>תצוגת טלפון מתוקנת בכל עמוד, נבדקת ברוחב 360, 390 ו-430 פיקסלים.</li>
-          <li>מהירות: תמונות מוקטנות ודחוסות, ומדידה ב-Google PageSpeed לפני ואחרי.</li>
+          <li>תצוגת טלפון מתוקנת בכל עמוד, נבדקת ברוחב 360, 390 <span class="nw">ו-430</span> פיקסלים.</li>
+          <li>מהירות: תמונות מוקטנות ודחוסות, ומדידה <span class="nw">ב-<bdi>Google PageSpeed</bdi></span> לפני ואחרי.</li>
           <li>כל מה שישן יוצא: שנים, מבצעים שנגמרו, אייקונים של רשתות לא פעילות, קישורים ותמונות שבורים, טקסט של תבנית.</li>
           <li>דרכי קשר שעובדות: שיחה, וואטסאפ וטופס, כל אחת נבדקת עם הודעה אמיתית.</li>
           <li>יסודות בגוגל: כותרות ותיאורים לעמודים הראשיים, עדכון פרופיל העסק (עם גישה שלכם), ופרטי העסק בנתונים מובנים.</li>
-          <li>ספירת פניות: Google Analytics 4 ו-Search Console, כולל לחיצות על שיחה, וואטסאפ וטופס.</li>
+          <li>ספירת פניות: <bdi>Google Analytics 4</bdi> <span class="nw">ו-<bdi>Search Console</bdi></span>, כולל לחיצות על שיחה, וואטסאפ וטופס.</li>
           <li>דוח לפני ואחרי. החודש הראשון של הבדיקה החודשית כלול.</li>
         </ul>
         <dl class="readout">
@@ -281,7 +282,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
           <li>אתר חדש עד 6 עמודים, על פלטפורמה שתוכלו לערוך לבד (WordPress או Wix). את הטקסט כותבים יחד, מהמילים שלכם. התמונות שלכם, או סטוק ברישיון.</li>
           <li>בנוי קודם לטלפון, מהיר, ונגיש לפי ת״י 5568 ברמה AA, עם הצהרת נגישות כנה.</li>
           <li>יסודות בגוגל וב-AI: כותרות, תיאורים, נתונים מובנים ורענון פרופיל העסק.</li>
-          <li>ספירת פניות: GA4, Search Console, ולחיצות על שיחה, וואטסאפ וטופס.</li>
+          <li>ספירת פניות: <bdi>GA4</bdi>, <bdi>Search Console</bdi>, ולחיצות על שיחה, וואטסאפ וטופס.</li>
           <li>תמונת פרופיל ותמונת כיסוי חדשות לרשתות החברתיות שלכם.</li>
           <li>בדיקת השקה ודוח לפני ואחרי. 30 יום אחרי ההשקה אני מתקן כל תקלה בלי תשלום. חודשיים של הבדיקה החודשית כלולים.</li>
         </ul>
