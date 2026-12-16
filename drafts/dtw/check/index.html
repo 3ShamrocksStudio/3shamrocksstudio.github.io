@@ -276,6 +276,7 @@ footer a:hover{color:var(--yellow)}
 .dtw-strip[data-band="none"]{background:var(--buff-2);color:var(--carbon)}
 .dtw-strip b{font:900 18px/1 var(--mer)}
 #legal-duty{margin:14px 0 0;padding:12px 0 0;border-top:1.5px dashed var(--line);font-size:15px}
+#legal-duty p{margin:0 0 6px}#legal-duty .legal-n{font-size:13.5px;opacity:.85}
 /* the capture: carbon card hung under the tag */
 .dtw-cap{background:var(--carbon);color:var(--buff);padding:20px 18px 18px;margin-top:0}
 @media(min-width:640px){.dtw-cap{padding:24px 30px 22px}}
@@ -480,6 +481,7 @@ var S={he:{
   capConsent:'אני מסכים/ה לקבל מדייב מרקוביץ׳ (3Shamrocks Studio, <bdi dir="ltr">dave@3shamrocks.com</bdi>) מיילים עם הרשימה המלאה, המדריך, עדכונים והצעות על נגישות האתר. אפשר להסיר בכל רגע: בקישור ההסרה שבכל מייל, או בתשובה "הסר".',
   capBadEmail:"המייל לא נראה תקין. בדקו ונסו שוב.",capNoConsent:"כדי שאוכל לשלוח, סמנו את ההסכמה.",capRate:"יותר מדי ניסיונות היום. נסו שוב מחר.",capStale:"עבר יותר מדי זמן מהבדיקה. הריצו אותה שוב, ואז השאירו מייל.",capErr:"משהו נשבר אצלי. נסו שוב בעוד דקה.",capNet:"אין חיבור לשרת. נסו שוב.",
   capDoneH:"קיבלתי, תודה!",capDoneP:function(e){return 'הרשימה המלאה והמדריך יגיעו אל <bdi dir="ltr">'+e+'</bdi>.';},
+  legalH:"האם החוק חל גם עליכם?",legalP:"לפי תקנות הנגישות לשירות (2013), אתר שנותן שירות לציבור צריך להיות נגיש לפי תקן 5568 ולהציג הצהרת נגישות. יש פטורים, למשל לעוסק פטור ולחלק מהעסקים הקטנים (תלוי במחזור ובמועד שבו האתר עלה), אבל מי שחייב ולא עומד בזה עלול לשלם פיצוי של עד 50,000 ₪, גם בלי הוכחת נזק.",legalN:"מידע כללי, לא ייעוץ משפטי. לא בטוחים לגבי פטור? כדאי לבדוק עם רואה החשבון.",legalS:"המקור: כל זכות",
   fixA:"רוצים שאתקן בשבילכם?",fixS:"אני מתקן את זה בקוד של האתר, ואתם ממשיכים לעבוד.",
   G:{must:"לתקן קודם",should:"כדאי לתקן",pass:"מה שעבר",na:"מה שלא הצלחתי לבדוק"},
   M:{must:"לתקן",should:"כדאי",pass:"עבר",na:"לא נבדק"},
@@ -594,6 +596,7 @@ var S={he:{
   capConsent:'I agree to receive emails from Dave Markovich (3Shamrocks Studio, <bdi dir="ltr">dave@3shamrocks.com</bdi>) with the full list, the guide, updates and offers about my site\'s accessibility. I can unsubscribe at any time with the link in every email, or by replying "remove".',
   capBadEmail:"That email doesn't look right. Check it and try again.",capNoConsent:"So I can send it, tick the consent box.",capRate:"Too many tries today. Try again tomorrow.",capStale:"Too much time has passed since the check. Run it again, then leave your email.",capErr:"Something broke on my side. Try again in a minute.",capNet:"No connection to the server. Try again.",
   capDoneH:"Got it, thank you!",capDoneP:function(e){return 'The full list and the guide will go to <bdi dir="ltr">'+e+'</bdi>.';},
+  legalH:"Does the law apply to you too?",legalP:"Under Israel's 2013 service-accessibility regulations, a site that serves the public must be accessible to Israeli Standard 5568 and show an accessibility statement. There are exemptions, for example for exempt dealers and some small businesses (it depends on turnover and when the site went live), but a business that is required to comply and doesn't may have to pay up to ₪50,000 in compensation, even without proof of damage.",legalN:"General information, not legal advice. Not sure about an exemption? Check with your accountant.",legalS:"Source: Kol Zchut",
   fixA:"Want me to fix it for you?",fixS:"I fix it in the site's code, and you carry on working.",
   G:{must:"Fix first",should:"Worth fixing",pass:"What passed",na:"What I couldn't check"},
   M:{must:"FIX",should:"SHOULD",pass:"PASS",na:"N/A"},
@@ -851,7 +854,7 @@ function dtwHtml(C){
   var h='<section class="dtw" id="dtw" aria-labelledby="dtw-h"><div class="dtw-tag">';
   if(!C.ok){
     h+='<h2 class="dtw-h" id="dtw-h">'+esc(T("runC"))+'</h2><p class="notice">'+esc(T("failC")+cErr(C))+"</p>";
-    h+='<div id="legal-duty" hidden><!-- LEGAL-DUTY PLACEHOLDER: another team writes this short note. Leave hidden until it is written and approved. --></div>';
+    h+='<div id="legal-duty"><p><b>'+esc(T("legalH"))+"</b> "+esc(T("legalP"))+'</p><p class="legal-n">'+esc(T("legalN"))+' <a href="https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%92%D7%A9%D7%AA_%D7%90%D7%AA%D7%A8%D7%99_%D7%90%D7%99%D7%A0%D7%98%D7%A8%D7%A0%D7%98_%D7%95%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%95%D7%AA_%D7%9C%D7%90%D7%A0%D7%A9%D7%99%D7%9D_%D7%A2%D7%9D_%D7%9E%D7%95%D7%92%D7%91%D7%9C%D7%95%D7%AA" target="_blank" rel="noopener">'+esc(T("legalS"))+"</a></p></div>";
     h+='<div class="dtw-strip" data-band="none"><b>'+esc(T("dtwBand").none)+"</b></div></div>";
     return h+'<p class="dtw-fix"><a href="'+esc(dtwFixUrl())+'">'+esc(T("fixA"))+"</a><span>"+esc(T("fixS"))+"</span></p></section>";
   }
@@ -866,7 +869,7 @@ function dtwHtml(C){
     });
     h+="</ul>";
   }
-  h+='<div id="legal-duty" hidden><!-- LEGAL-DUTY PLACEHOLDER: another team writes this short note. Leave hidden until it is written and approved. --></div>';
+  h+='<div id="legal-duty"><p><b>'+esc(T("legalH"))+"</b> "+esc(T("legalP"))+'</p><p class="legal-n">'+esc(T("legalN"))+' <a href="https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%92%D7%A9%D7%AA_%D7%90%D7%AA%D7%A8%D7%99_%D7%90%D7%99%D7%A0%D7%98%D7%A8%D7%A0%D7%98_%D7%95%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%95%D7%AA_%D7%9C%D7%90%D7%A0%D7%A9%D7%99%D7%9D_%D7%A2%D7%9D_%D7%9E%D7%95%D7%92%D7%91%D7%9C%D7%95%D7%AA" target="_blank" rel="noopener">'+esc(T("legalS"))+"</a></p></div>";
   h+='<div class="dtw-strip" data-band="'+band+'"><b>'+esc(T("dtwBand")[band])+"</b><span>"+esc(T("dtwCount")(n))+"</span></div></div>";
   if(STATE.dtw&&STATE.dtw.done){
     h+='<div class="dtw-cap" id="dtw-cap"><p class="dtw-done" id="dtw-done" tabindex="-1">'+esc(T("capDoneH"))+"</p><p>"+T("capDoneP")(esc(STATE.dtw.email))+"</p></div>";

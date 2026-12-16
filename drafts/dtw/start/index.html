@@ -202,9 +202,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justif
 <script>
 (function(){
 'use strict';
-/* Price of the accessibility fix (?p=a11y), before VAT, in shekels, e.g. 3900.
-   It comes from the offer thread. null = no price on the page; the price goes out by email with the offer. */
-var PRICE_A11Y=null;
+/* Price of "הנגשת אתר לפי ת״י 5568, עד 10 עמודים" (?p=a11y), before VAT, in shekels.
+   From the offer ladder, income/accessible-site-offer/offer.md (16 Dec). Bigger sites get two options by email. */
+var PRICE_A11Y=1490;
 /* Bank transfer details, the fallback when a morning link is missing. Dave fills these in.
    Shape: {name:'שם המוטב',bank:'שם הבנק ומספרו',branch:'מספר סניף',account:'מספר חשבון'}. Never guess these. */
 var BANK=null;
@@ -220,13 +220,13 @@ var O={
  newface:{h:'מתחילים את הפנים החדשות',n:'9,800',per:'+ מע״מ. חצי בהתחלה (<bdi dir="ltr">₪5,782</bdi> כולל מע״מ) וחצי לפני ההשקה.',
   lede:'קודם אני מסתכל על האתר והמותג, כדי לוודא שזה מה שהעסק צריך. רק אחר כך משלמים.',direct:false,go:'לשלוח את הפרטים',tot:'₪0',totl:'לתשלום היום',
   steps:[['תוך יום עבודה','דף בדיקה, וקישור לתשלום הראשון ב-morning אם זה מתאים.'],['אם לא מתאים','אגיד לכם, ולא תשלמו כלום.'],['3 עד 4 שבועות','לוגו מרוענן ואתר חדש, יחד איתכם.'],['לפני ההשקה','התשלום השני, ואז עולים לאוויר.'],['30 יום אחרי','תיקון באגים במה שבניתי בלי תשלום, וחודשיים של הדופק החודשי.']]},
- a11y:{h:'מתחילים את תיקון הנגישות',n:null,per:'',
+ a11y:{h:'מתחילים את הנגשת האתר',n:null,per:'',
   lede:'קודם אני עובר על האתר ועל הבדיקה, ושולח לכם הצעה מסודרת: מה אתקן, תוך כמה זמן וכמה זה עולה. רק אחר כך משלמים.',direct:false,go:'לשלוח את הפרטים',tot:'₪0',totl:'לתשלום היום',
   done:'תוך יום עבודה תקבלו ממני הצעה מסודרת במייל: מה אתקן באתר, לוח זמנים ומחיר. אם זה מתאים, יהיה בה גם קישור לתשלום מאובטח ב-<bdi>morning</bdi>.',
-  steps:[['תוך יום עבודה','הצעה מסודרת במייל: מה אתקן, לוח זמנים ומחיר.'],['אם לא מתאים','אגיד לכם, ולא תשלמו כלום.'],['אחרי התשלום','מתחיל לתקן מהרגע שיש לי גישה לאתר.'],['בסוף','בדיקה חוזרת של האתר, כדי לראות יחד מה השתנה.']]}
+  steps:[['תוך יום עבודה','הצעה מסודרת במייל: מה אתקן, לוח זמנים ומחיר. לאתר של יותר מ-10 עמודים, שתי אפשרויות מחיר.'],['אם לא מתאים','אגיד לכם, ולא תשלמו כלום.'],['אחרי התשלום','קובעים יחד יום התחלה. עד 7 ימי עבודה ממנו, מהרגע שיש לי גישת עורך לאתר.'],['בסוף','הצהרת נגישות, רשימת לפני ואחרי עם צילומי מסך, ו-14 יום שבהם כל מה שברשימה ונשבר שוב מתוקן בלי תשלום.']]}
 };
 function ils(x){return '₪'+x.toLocaleString('en-US',{maximumFractionDigits:2})}
-if(typeof PRICE_A11Y==='number'&&PRICE_A11Y>0){O.a11y.n=PRICE_A11Y.toLocaleString('en-US');O.a11y.per='+ מע״מ (<bdi dir="ltr">'+ils(Math.round(PRICE_A11Y*118)/100)+'</bdi> כולל מע״מ). מחיר קבוע, אחרי שנאשר שזה מתאים.'}
+if(typeof PRICE_A11Y==='number'&&PRICE_A11Y>0){O.a11y.n=PRICE_A11Y.toLocaleString('en-US');O.a11y.per='+ מע״מ (<bdi dir="ltr">'+ils(Math.round(PRICE_A11Y*118)/100)+'</bdi> כולל מע״מ), עד 10 עמודים או תבניות. משלמים רק אחרי שנאשר שזה מתאים.'}
 var K='sb_publishable_ZSMgkwuVwKwqrMgEIlG4Nw_-CmQ_Yct',U='https://otkvebgrdiayjnqrytrn.supabase.co/rest/v1/rpc/pay_intake_submit';
 var $=function(i){return document.getElementById(i)};
 var p=(new URLSearchParams(location.search).get('p')||'monthly').toLowerCase(); if(!Object.prototype.hasOwnProperty.call(O,p))p='monthly';
