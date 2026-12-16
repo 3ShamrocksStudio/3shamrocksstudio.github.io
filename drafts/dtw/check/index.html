@@ -6,17 +6,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- NEEDS YOUR EYES: DRAFT of /check/ with the dtw email capture on the accessibility result. Not linked anywhere. The live page is /check/. -->
 <meta name="robots" content="noindex,nofollow">
-<title>בדיקת עסק | 3Shamrocks Studio</title>
-<meta name="description" content="בדיקה אחת בחינם, בערך דקה: האם ה-AI ממליץ על העסק שלכם, והאם האתר נגיש לפי התקן הישראלי. ומה לתקן קודם.">
+<title>בדיקה חינמית לאתר | 3Shamrocks Studio</title>
+<meta name="description" content="בדיקה חינמית לאתר שלכם, בערך דקה: נגישות לפי התקן הישראלי, ומה לתקן קודם.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="3Shamrocks Studio">
 <meta property="og:locale" content="he_IL">
-<meta property="og:title" content="בדיקת עסק | 3Shamrocks Studio">
-<meta property="og:description" content="בדיקה אחת בחינם, בערך דקה: האם ה-AI ממליץ על העסק שלכם, והאם האתר נגיש לפי התקן הישראלי. ומה לתקן קודם.">
+<meta property="og:title" content="בדיקה חינמית לאתר | 3Shamrocks Studio">
+<meta property="og:description" content="בדיקה חינמית לאתר שלכם, בערך דקה: נגישות לפי התקן הישראלי, ומה לתקן קודם.">
 <meta property="og:image" content="https://3shamrocks.com/assets/og/og-home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="בדיקה חינמית לאתר | 3Shamrocks Studio">
+<meta name="twitter:description" content="בדיקה חינמית לאתר שלכם, בערך דקה: נגישות לפי התקן הישראלי, ומה לתקן קודם.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src https://otkvebgrdiayjnqrytrn.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#ECEDE9">
@@ -306,6 +308,7 @@ footer a:hover{color:var(--yellow)}
 html.dtw-mode h1{font:900 clamp(34px,8.6vw,58px)/1.04 "3S Meruba","IBM Plex Sans Hebrew",Arial,sans-serif;letter-spacing:0}
 .dtw-cap a{color:var(--buff);font-weight:700;text-decoration-thickness:2px}
 .dtw-cap a:hover{color:var(--yellow)}
+.dtw-cap a.dtw-go,.dtw-cap a.dtw-go:hover{color:var(--carbon);text-decoration:none}
 @media print{.dtw-cap,.dtw-fix{display:none!important}}
 @media print{.top,.hero-grid>.what,.req,.run,.lead,#offer,.notes,footer{display:none!important}.fold-body{display:block!important}}
 </style>
@@ -412,7 +415,7 @@ html.dtw-mode h1{font:900 clamp(34px,8.6vw,58px)/1.04 "3S Meruba","IBM Plex Sans
 "use strict";
 var GL="https://otkvebgrdiayjnqrytrn.supabase.co/functions/v1/listd-guestlist";
 var A11Y="https://otkvebgrdiayjnqrytrn.supabase.co/functions/v1/a11y-scan";
-var LAW="/a11y/website-accessibility-law-israel.html";
+var LAW="https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%92%D7%A9%D7%AA_%D7%90%D7%AA%D7%A8%D7%99_%D7%90%D7%99%D7%A0%D7%98%D7%A8%D7%A0%D7%98_%D7%95%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%95%D7%AA_%D7%9C%D7%90%D7%A0%D7%A9%D7%99%D7%9D_%D7%A2%D7%9D_%D7%9E%D7%95%D7%92%D7%91%D7%9C%D7%95%D7%AA";
 // DRAFT dtw: consented lead goes to public.dtw_lead_submit (insert-only RPC into curb_leads, source 'dtw'). Nothing is sent from here.
 var LEAD_RPC="https://otkvebgrdiayjnqrytrn.supabase.co/rest/v1/rpc/dtw_lead_submit",SB_PUB="sb_publishable_ZSMgkwuVwKwqrMgEIlG4Nw_-CmQ_Yct";
 var FIX_URL="/drafts/dtw/start/?p=a11y";
@@ -481,11 +484,15 @@ var S={he:{
   dtwTimes:function(n){return n===1?"מופיע פעם אחת בדף.":"מופיע "+n+" פעמים בדף.";},
   dtwP:{"html-lang": ["לא כתוב באתר באיזו שפה הוא", "תוכנה שמקריאה את האתר לעיוורים עלולה להקריא את העברית במבטא זר, ואז לא מבינים כלום."], "html-lang-mismatch": ["האתר בעברית, אבל מוגדר כאילו הוא בשפה אחרת", "תוכנה שמקריאה את האתר לעיוורים תקריא את העברית לא נכון."], "html-dir": ["כיוון הכתיבה מימין לשמאל לא מוגדר", "מספרים, סימני פיסוק ומילים באנגלית עלולים לקפוץ למקום הלא נכון."], "page-title": ["לדף אין כותרת", "זה הדבר הראשון שתוכנת הקראה אומרת, וגם מה שרואים בלשונית של הדפדפן."], "meta-viewport": ["אי אפשר להגדיל את הדף בטלפון", "מי שרואה פחות טוב מגדיל עם שתי אצבעות כדי לקרוא. כאן זה חסום."], "meta-refresh": ["הדף מתרענן או עובר דף לבד", "זה קוטע את מי שקורא לאט, ומחזיר תוכנות הקראה להתחלה."], "img-alt": ["תמונות בלי תיאור", "מי שלא רואה את התמונה לא יודע מה יש בה, וגם לא לאן מוביל קישור שהוא תמונה."], "img-alt-suspicious": ["תמונות עם תיאור שלא אומר כלום", "תיאור כמו שם של קובץ לא עוזר למי שלא רואה את התמונה."], "input-image-alt": ["כפתור שהוא תמונה, בלי שם", "מי שלא רואה אותו לא יודע מה הוא עושה."], "svg-img-name": ["אייקון או גרפיקה בלי שם", "תוכנת הקראה מדלגת עליהם, או אומרת משהו לא ברור."], "form-label": ["שדות בטופס בלי שם", "מי שמשתמש בתוכנת הקראה שומע רק \"שדה עריכה\" ולא יודע מה לכתוב. ככה הוא לא משאיר פרטים ולא מזמין."], "label-placeholder-only": ["השם של השדה נעלם כשמתחילים להקליד", "קשה לזכור מה ביקשו, והטקסט האפור הזה גם קשה לקריאה."], "select-name": ["רשימות בחירה בלי שם", "לא ברור מה בוחרים: מידה, צבע או עיר."], "button-name": ["כפתורים בלי שם", "מי שמשתמש בתוכנת הקראה שומע רק \"כפתור\" ולא יודע מה יקרה כשילחץ."], "link-name": ["קישורים בלי שם", "אי אפשר לדעת לאן הם מובילים בלי לראות אותם."], "link-vague": ["קישורים כמו \"לחצו כאן\"", "מי שעובר על רשימת הקישורים שומע \"לחצו כאן\" שוב ושוב, ולא יודע לאן כל אחד מוביל."], "nested-interactive": ["כפתור בתוך כפתור", "המקלדת ותוכנת ההקראה מתבלבלות, ואחד מהם לא עובד."], "empty-heading": ["כותרות ריקות", "מי שמדלג בין כותרות נוחת על כותרת בלי כלום ומתבלבל."], "heading-order": ["הכותרות בדף לא בסדר", "מי שמנווט לפי כותרות חושב שחסר חלק בדף."], "missing-h1": ["אין לדף כותרת ראשית", "קשה להבין על מה הדף ולקפוץ ישר לתוכן."], "landmark-main": ["לא מסומן איפה מתחיל התוכן", "מי שמשתמש בתוכנת הקראה עובר על כל התפריט בכל דף מחדש."], "landmark-nav": ["התפריט לא מסומן כתפריט", "אי אפשר לזהות אותו ולדלג עליו."], "skip-link": ["אין קישור \"דלגו לתוכן\"", "מי שגולש עם מקלדת עובר על כל התפריט בכל דף לפני שהוא מגיע לתוכן."], "duplicate-id-ref": ["שדות שמחוברים לשם הלא נכון", "חלק מהשדות נשארים בלי שם בתוכנת הקראה."], "aria-ref-missing": ["הפניות לתיאורים שלא קיימים", "מה שאמור להיות מוקרא פשוט לא שם."], "tabindex-positive": ["סדר המעבר במקלדת קופץ", "מי שעובר עם Tab קופץ ממקום למקום, בלי קשר למה שהוא רואה."], "frame-title": ["מפה, סרטון או צ'אט בלי שם", "תוכנת הקראה לא אומרת מה יש שם."], "autoplay-audio": ["סרטון שמתחיל לנגן עם קול", "הקול מתנגש בתוכנת ההקראה, ואי אפשר לשמוע את האתר."], "autoplay-no-pause": ["סרטון שרץ בלי הפסקה ובלי כפתור עצירה", "תנועה בלי סוף מסיחה את הדעת, ויכולה להזיק למי שרגיש לתנועה."], "video-captions": ["סרטון בלי כתוביות", "מי שלא שומע מפספס את כל מה שנאמר."], "blink-marquee": ["טקסט שזז או מהבהב", "קשה לקרוא אותו, ואי אפשר לעצור אותו."], "table-headers": ["טבלה בלי כותרות", "מספרים מוקראים בלי לדעת לאיזו עמודה הם שייכים."], "list-structure": ["רשימות שבנויות לא נכון", "לא שומעים כמה פריטים יש ואיפה הרשימה נגמרת."], "aria-hidden-focus": ["כפתורים שמוסתרים מתוכנת ההקראה", "אפשר להגיע אליהם במקלדת, אבל לא שומעים מה הם."], "aria-role-invalid": ["רכיבים שמסומנים בקוד לא נכון", "הם לא מתנהגים כמו שצריך בתוכנת הקראה."], "aria-attr-invalid": ["שגיאות כתיב בקוד הנגישות", "המידע שהיה אמור לעבור הולך לאיבוד."], "new-window": ["קישורים שפותחים חלון חדש בלי להגיד", "מי שלא רואה את המסך לא מבין למה כפתור \"חזרה\" הפסיק לעבוד."], "small-text": ["טקסט קטן מדי", "הרבה אנשים לא מצליחים לקרוא אותו, בעיקר בטלפון."], "color-contrast": ["טקסט בהיר על רקע בהיר", "מי שרואה פחות טוב, או קורא בשמש, לא מצליח לקרוא."], "focus-outline": ["לא רואים איפה נמצאים כשגולשים עם מקלדת", "מי שלא משתמש בעכבר לא יודע על מה הוא עומד."], "required-indicator": ["שדות חובה מסומנים רק בכוכבית", "לא תמיד שומעים את הכוכבית, אז מגלים שחסר משהו רק בשליחה."], "form-errors": ["הודעות שגיאה בטופס לא מוקראות", "מי שלא רואה את המסך לא יודע מה השתבש."], "autocomplete-valid": ["הטופס לא ממלא פרטים לבד", "מילוי אוטומטי חוסך הקלדה, בעיקר למי שקשה לו להקליד."], "a11y-statement": ["אין באתר קישור להצהרת נגישות", "זה הדף שאומר לגולשים מה נגיש באתר, ולמי לפנות כשמשהו לא עובד."], "a11y-statement-unverified": ["לא מצאתי בקוד קישור להצהרת נגישות", "ייתכן שהוא נטען מאוחר יותר. כדאי לבדוק שהוא באמת שם, בדרך כלל בתחתית הדף."]},
   capH:"קבלו את הרשימה המלאה ואת המדריך החינמי",
-  capP:function(n){return n?"מצאתי באתר "+(n===1?"בעיה אחת":n+" בעיות")+". השאירו מייל, והמדריך שלי לתיקון בעצמכם ייפתח כאן מיד. את הרשימה המלאה, כל בעיה עם הסבר פשוט איך מתקנים, אשלח במייל בימים הקרובים.":"השאירו מייל, והמדריך שלי ייפתח כאן מיד, כדי שהאתר יישאר נגיש גם בהמשך. את הדוח המלא אשלח במייל בימים הקרובים.";},
+  capH0:"קבלו את המדריך החינמי",
+  capP:function(n){return n?"מצאתי באתר "+(n===1?"בעיה אחת":n+" בעיות")+". השאירו מייל, והמדריך שלי לתיקון בעצמכם ייפתח כאן מיד. הרשימה המלאה, כל בעיה עם הסבר פשוט איך מתקנים, תגיע במייל.":"השאירו מייל, והמדריך שלי ייפתח כאן מיד, כדי שהאתר יישאר נגיש גם בהמשך.";},
+  capFailP:"הבדיקה האוטומטית לא הצליחה לקרוא את האתר הפעם, אז אעבור עליו בעצמי. כתבו לי את כתובת האתר במייל, ואחזור אליכם עם מה שמצאתי.",
+  capFailBtn:"כתבו לי לבדיקה ידנית",capFailSubj:"בדיקה ידנית לאתר",capFailBody:function(h){return "היי דייב, אשמח לבדיקה ידנית לאתר"+(h?": "+h:".")+"\n";},
+  capGuide:'בינתיים, המדריך החינמי כבר כאן: <a href="/drafts/dtw/guide/">לקריאה באתר</a>, או <a href="/drafts/dtw/guide/3shamrocks-signs-of-life-guide.pdf" download>כקובץ PDF</a>.',
   capLbl:"המייל שלכם",capBtn:"שלחו לי",capBusy:"שולח…",
   capConsent:'מאשרים לקבל מדייב מרקוביץ׳ (3Shamrocks Studio, <bdi dir="ltr">dave@3shamrocks.com</bdi>) את הרשימה המלאה, המדריך ועוד 3 מיילים קצרים: תיקון שאפשר לעשות לבד, מה החוק מבקש לגבי נגישות עם הצעה שלי לטפל בזה, ומילה אחרונה. אפשר להסיר בכל רגע: עונים "הסר" לכל מייל.',
   capBadEmail:"המייל לא נראה תקין. בדקו ונסו שוב.",capNoConsent:"כדי שאוכל לשלוח, סמנו את ההסכמה.",capRate:"יותר מדי ניסיונות היום. נסו שוב מחר.",capStale:"עבר יותר מדי זמן מהבדיקה. הריצו אותה שוב, ואז השאירו מייל.",capErr:"משהו נשבר אצלי. נסו שוב בעוד דקה.",capNet:"אין חיבור לשרת. נסו שוב.",
-  capDoneH:"קיבלתי, תודה!",capDoneP:function(e){return 'המדריך כבר כאן בשבילכם: <a href="/drafts/dtw/guide/">לקריאה באתר</a>, או <a href="/drafts/dtw/guide/3shamrocks-signs-of-life-guide.pdf" download>כקובץ PDF</a>. הדברים שהכי מפריעים לגולשים מופיעים למעלה, ואת הרשימה המלאה אשלח גם אל <bdi dir="ltr">'+e+'</bdi> בימים הקרובים.';},
+  capDoneH:"קיבלתי, תודה!",capDoneP:function(e,n){return 'המדריך כבר כאן בשבילכם: <a href="/drafts/dtw/guide/">לקריאה באתר</a>, או <a href="/drafts/dtw/guide/3shamrocks-signs-of-life-guide.pdf" download>כקובץ PDF</a>. '+(n?'הדברים שהכי מפריעים לגולשים מופיעים למעלה, והרשימה המלאה תגיע במייל אל <bdi dir="ltr">'+e+'</bdi>.':'המיילים הקצרים יגיעו אל <bdi dir="ltr">'+e+'</bdi>.');},
   legalH:"האם החוק חל גם עליכם?",legalP:"לפי תקנות הנגישות לשירות (2013), אתר שנותן שירות לציבור צריך להיות נגיש לפי תקן 5568 ולהציג הצהרת נגישות. יש פטורים, למשל לעוסק פטור ולחלק מהעסקים הקטנים (תלוי במחזור ובמועד שבו האתר עלה), אבל מי שחייב ולא עומד בזה עלול לשלם פיצוי של עד 50,000 ₪, גם בלי הוכחת נזק.",legalN:"מידע כללי, לא ייעוץ משפטי. לא בטוחים לגבי פטור? כדאי לבדוק עם רואה החשבון.",legalS:"המקור: כל זכות",
   fixA:"רוצים שאתקן בשבילכם?",fixS:"אני מתקן את זה בקוד של האתר, ואתם ממשיכים לעבוד.",
   G:{must:"לתקן קודם",should:"כדאי לתקן",pass:"מה שעבר",na:"מה שלא הצלחתי לבדוק"},
@@ -538,8 +545,8 @@ var S={he:{
     proof:"אין בדף ביקורות או קישורים לפרופילים. ביקורות הן אחד המקורות שמהם ה-AI בונה המלצות.",
     share:"כשמישהו שולח את האתר בוואטסאפ, הוא נראה ריק. זה מוריד את מספר הלקוחות שלוחצים.",
     _:"זה מוריד את הסיכוי שה-AI ימליץ עליכם ללקוח הבא."},
-  whyHard:'אנשים עם מוגבלות נתקעים כאן ולא מזמינים מכם. ובישראל, על אתר לא נגיש אפשר לתבוע פיצוי של עד 50,000 ₪ (צמוד למדד) בלי הוכחת נזק, אם העסק לא פטור. <a href="'+LAW+'">מי חייב ומי פטור</a>.',
-  whySoft:'זה מקשה על אנשים עם מוגבלות להשתמש באתר, ונספר בבדיקת התקן הישראלי 5568. <a href="'+LAW+'">מי חייב ומי פטור</a>.'
+  whyHard:'אנשים עם מוגבלות נתקעים כאן ולא מזמינים מכם. ובישראל, על אתר לא נגיש אפשר לתבוע פיצוי של עד 50,000 ₪ (צמוד למדד) בלי הוכחת נזק, אם העסק לא פטור. <a href="'+LAW+'" target="_blank" rel="noopener">מי חייב ומי פטור</a>.',
+  whySoft:'זה מקשה על אנשים עם מוגבלות להשתמש באתר, ונספר בבדיקת התקן הישראלי 5568. <a href="'+LAW+'" target="_blank" rel="noopener">מי חייב ומי פטור</a>.'
 },en:{
   skip:"Skip to the check",logoAria:"3Shamrocks Studio, home",formAria:"Business details for the check",langBtn:"עברית",langAria:"מעבר לעברית",
   h1:"How your business looks online, and what to fix first",
@@ -594,11 +601,15 @@ var S={he:{
   dtwTimes:function(n){return n===1?"Appears once on the page.":"Appears "+n+" times on the page.";},
   dtwP:{},
   capH:"Get the full list and the free guide",
-  capP:function(n){return n?"I found "+(n===1?"1 problem":n+" problems")+" on the site. Leave your email, and my guide to fixing it yourselves opens right here. I'll email the full list, each problem with a plain explanation of how to fix it, in the coming days.":"Leave your email, and my guide opens right here, so the site stays accessible. I'll email the full report in the coming days.";},
+  capH0:"Get the free guide",
+  capP:function(n){return n?"I found "+(n===1?"1 problem":n+" problems")+" on the site. Leave your email, and my guide to fixing it yourselves opens right here. The full list, each problem with a plain explanation of how to fix it, will come by email.":"Leave your email, and my guide opens right here, so the site stays accessible.";},
+  capFailP:"The automatic check couldn't read the site this time, so I'll go through it myself. Email me your site's address, and I'll get back to you with what I find.",
+  capFailBtn:"Email me for a manual check",capFailSubj:"Manual check for my site",capFailBody:function(h){return "Hi Dave, I'd like a manual check for my site"+(h?": "+h:".")+"\n";},
+  capGuide:'Meanwhile, the free guide is ready right here: <a href="/drafts/dtw/guide/">read it online</a>, or <a href="/drafts/dtw/guide/3shamrocks-signs-of-life-guide.pdf" download>get the PDF</a>.',
   capLbl:"Your email",capBtn:"Send it to me",capBusy:"Sending…",
   capConsent:'I agree to get the full list, the guide and 3 more short emails (a fix I can do myself, what the law asks about accessibility with an offer to handle it, and a last word) from Dave Markovich (3Shamrocks Studio, <bdi dir="ltr">dave@3shamrocks.com</bdi>). I can unsubscribe at any moment by replying "remove" to any email.',
   capBadEmail:"That email doesn't look right. Check it and try again.",capNoConsent:"So I can send it, tick the consent box.",capRate:"Too many tries today. Try again tomorrow.",capStale:"Too much time has passed since the check. Run it again, then leave your email.",capErr:"Something broke on my side. Try again in a minute.",capNet:"No connection to the server. Try again.",
-  capDoneH:"Got it, thank you!",capDoneP:function(e){return 'Your guide is ready right here: <a href="/drafts/dtw/guide/">read it online</a>, or <a href="/drafts/dtw/guide/3shamrocks-signs-of-life-guide.pdf" download>get the PDF</a>. The things that get in visitors\' way most are listed above, and I\'ll also send the full list to <bdi dir="ltr">'+e+'</bdi> in the coming days.';},
+  capDoneH:"Got it, thank you!",capDoneP:function(e,n){return 'Your guide is ready right here: <a href="/drafts/dtw/guide/">read it online</a>, or <a href="/drafts/dtw/guide/3shamrocks-signs-of-life-guide.pdf" download>get the PDF</a>. '+(n?'The things that get in visitors\' way most are listed above, and the full list will come by email to <bdi dir="ltr">'+e+'</bdi>.':'The short emails will come to <bdi dir="ltr">'+e+'</bdi>.');},
   legalH:"Does the law apply to you too?",legalP:"Under Israel's 2013 service-accessibility regulations, a site that serves the public must be accessible to Israeli Standard 5568 and show an accessibility statement. There are exemptions, for example for exempt dealers and some small businesses (it depends on turnover and when the site went live), but a business that is required to comply and doesn't may have to pay up to ₪50,000 in compensation, even without proof of damage.",legalN:"General information, not legal advice. Not sure about an exemption? Check with your accountant.",legalS:"Source: Kol Zchut",
   fixA:"Want me to fix it for you?",fixS:"I fix it in the site's code, and you carry on working.",
   G:{must:"Fix first",should:"Worth fixing",pass:"What passed",na:"What I couldn't check"},
@@ -651,8 +662,8 @@ var S={he:{
     proof:"No reviews or profile links on the page. Reviews are one of the sources AI builds recommendations from.",
     share:"When someone shares your site on WhatsApp, it looks empty. Fewer people tap it.",
     _:"It lowers the chance that AI recommends you to the next customer."},
-  whyHard:'People with disabilities get stuck here and don\'t buy from you. And in Israel, an inaccessible site can be sued for up to ₪50,000 (index-linked) without proof of damage, unless the business is exempt. <a href="/a11y/website-accessibility-law-israel-en.html">Who must comply and who is exempt</a>.',
-  whySoft:'It makes the site harder to use for people with disabilities, and counts against the Israeli standard IS 5568. <a href="/a11y/website-accessibility-law-israel-en.html">Who must comply and who is exempt</a>.'
+  whyHard:'People with disabilities get stuck here and don\'t buy from you. And in Israel, an inaccessible site can be sued for up to ₪50,000 (index-linked) without proof of damage, unless the business is exempt. <a href="https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%92%D7%A9%D7%AA_%D7%90%D7%AA%D7%A8%D7%99_%D7%90%D7%99%D7%A0%D7%98%D7%A8%D7%A0%D7%98_%D7%95%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%95%D7%AA_%D7%9C%D7%90%D7%A0%D7%A9%D7%99%D7%9D_%D7%A2%D7%9D_%D7%9E%D7%95%D7%92%D7%91%D7%9C%D7%95%D7%AA" target="_blank" rel="noopener">Who must comply and who is exempt (Kol Zchut, Hebrew)</a>.',
+  whySoft:'It makes the site harder to use for people with disabilities, and counts against the Israeli standard IS 5568. <a href="https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%92%D7%A9%D7%AA_%D7%90%D7%AA%D7%A8%D7%99_%D7%90%D7%99%D7%A0%D7%98%D7%A8%D7%A0%D7%98_%D7%95%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%95%D7%AA_%D7%9C%D7%90%D7%A0%D7%A9%D7%99%D7%9D_%D7%A2%D7%9D_%D7%9E%D7%95%D7%92%D7%91%D7%9C%D7%95%D7%AA" target="_blank" rel="noopener">Who must comply and who is exempt (Kol Zchut, Hebrew)</a>.'
 }};
 var LANG=(Q.get("lang")==="en"||Q.get("lang")==="he")?Q.get("lang"):(store.get("s3check_lang")==="en"?"en":"he");
 /* DRAFT dtw: words that replace the defaults when DTW is on (accessibility only, URL only) */
@@ -665,7 +676,8 @@ var D={he:{
   whatCp:"אני עובר על הקוד של דף הבית לפי WCAG, שעליו בנוי התקן הישראלי 5568, ומחפש הצהרת נגישות.",
   n2:"את דף הבית אני קורא בלי להריץ JavaScript. אתר שנבנה כולו ב-JavaScript יקבל תוצאה חלקית.",
   privP1:"לבדיקת הנגישות אני שומר רק את שם האתר והציון, וגיבוב (hash) של כתובת ה-IP לכמה ימים, כדי להגביל שימוש לרעה.",
-  privP2:'מייל נשמר רק אם השארתם אותו וסימנתם הסכמה, כדי לשלוח לכם את הרשימה המלאה, המדריך ו-3 מיילים קצרים עם טיפים. אפשר לבקש הסרה בכל רגע ב-<a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a> או בתשובה "הסר" לכל מייל.',
+  privP2:'מייל נשמר רק אם השארתם אותו וסימנתם הסכמה, כדי לשלוח לכם את הרשימה המלאה, המדריך ו-3 מיילים קצרים: תיקון שאפשר לעשות לבד, מה החוק מבקש לגבי נגישות עם הצעה שלי לטפל בזה, ומילה אחרונה. את המייל אני שומר עד שנה, אלא אם תבקשו להסיר אותו קודם: ב-<a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a> או בתשובה "הסר" לכל מייל.',
+  metaD:"בדיקת נגישות חינמית לאתר שלכם, בערך דקה: מה הכי מפריע לגולשים עם מוגבלות, והאם יש הצהרת נגישות.",
   docTitle:"בדיקת נגישות | 3Shamrocks Studio"
 },en:{
   formAria:"Site address to check",
@@ -676,7 +688,8 @@ var D={he:{
   whatCp:"I go through your homepage code against WCAG, which the Israeli standard IS 5568 is built on, and look for an accessibility statement.",
   n2:"I read your homepage without running JavaScript. A site built entirely with JavaScript gets a partial result.",
   privP1:"For the accessibility check I keep only the site name and score, and a hash of your IP address for a few days, to limit abuse.",
-  privP2:'An email is kept only if you leave it and tick consent, to send you the full list, the guide and 3 short emails with tips. You can ask for removal any time at <a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a> or by replying "remove" to any email.',
+  privP2:'An email is kept only if you leave it and tick consent, to send you the full list, the guide and 3 short emails: a fix you can make yourselves, what the law asks about accessibility with my offer to take care of it, and a last word. I keep the email for up to a year, unless you ask me to remove it sooner: at <a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a> or by replying "remove" to any email.',
+  metaD:"A free accessibility check for your site, about a minute: what gets in the way of visitors with disabilities most, and whether there's an accessibility statement.",
   docTitle:"Accessibility check | 3Shamrocks Studio"
 }};
 function T(k){if(DTW){var d=D[LANG][k];if(d!==undefined)return d;}var v=S[LANG][k];return v===undefined?S.he[k]:v;}
@@ -688,6 +701,7 @@ function applyLang(){
   var he=LANG==="he",html=document.documentElement;
   html.lang=LANG;html.dir=he?"rtl":"ltr";
   document.title=DTW?T("docTitle"):(he?"בדיקת עסק | 3Shamrocks Studio":"Business check | 3Shamrocks Studio");
+  if(DTW){[["meta[name=description]",T("metaD")],["meta[property='og:description']",T("metaD")],["meta[name='twitter:description']",T("metaD")],["meta[property='og:title']",T("docTitle")],["meta[name='twitter:title']",T("docTitle")]].forEach(function(m){var x=document.querySelector(m[0]);if(x)x.setAttribute("content",m[1]);});}
   if(DTW)$("foot-links").innerHTML='<a href="#privacy">'+esc(T("privLink"))+"</a>";
   [].forEach.call(document.querySelectorAll("[data-t]"),function(el){var v=T(el.getAttribute("data-t"));if(typeof v==="string")el.textContent=v;});
   [].forEach.call(document.querySelectorAll("[data-th]"),function(el){el.innerHTML=T(el.getAttribute("data-th"));});
@@ -865,6 +879,12 @@ function dtwHtml(C){
     h+='<h2 class="dtw-h" id="dtw-h" tabindex="-1">'+esc(T("runC"))+'</h2><p class="notice">'+esc(T("failC")+cErr(C))+"</p>";
     h+='<div id="legal-duty"><p><b>'+esc(T("legalH"))+"</b> "+esc(T("legalP"))+'</p><p class="legal-n">'+esc(T("legalN"))+' <a href="https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%92%D7%A9%D7%AA_%D7%90%D7%AA%D7%A8%D7%99_%D7%90%D7%99%D7%A0%D7%98%D7%A8%D7%A0%D7%98_%D7%95%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%95%D7%AA_%D7%9C%D7%90%D7%A0%D7%A9%D7%99%D7%9D_%D7%A2%D7%9D_%D7%9E%D7%95%D7%92%D7%91%D7%9C%D7%95%D7%AA" target="_blank" rel="noopener">'+esc(T("legalS"))+"</a></p></div>";
     h+='<div class="dtw-strip" data-band="none"><b>'+esc(T("dtwBand").none)+"</b></div></div>";
+    if(DTW){
+      // a failed scan is not logged, so dtw_lead_submit would answer no_scan: the card asks for an email to Dave instead
+      var fh=dtwHost(C)||hostOf((STATE.input&&STATE.input.website)||"");
+      var mt="mailto:dave@3shamrocks.com?subject="+encodeURIComponent(T("capFailSubj"))+"&body="+encodeURIComponent(T("capFailBody")(fh));
+      h+='<div class="dtw-cap" id="dtw-cap"><h3 id="dtw-cap-h">'+esc(T("capH0"))+"</h3><p>"+esc(T("capFailP"))+'</p><p><a class="dtw-go" href="'+esc(mt)+'">'+esc(T("capFailBtn"))+"</a></p><p>"+T("capGuide")+"</p></div>";
+    }
     return h+'<p class="dtw-fix"><a href="'+esc(dtwFixUrl())+'">'+esc(T("fixA"))+"</a><span>"+esc(T("fixS"))+"</span></p></section>";
   }
   var band=dtwBand(C),top=dtwTop(C),n=dtwIssues(C),P=T("dtwP")||{};
@@ -881,9 +901,9 @@ function dtwHtml(C){
   h+='<div id="legal-duty"><p><b>'+esc(T("legalH"))+"</b> "+esc(T("legalP"))+'</p><p class="legal-n">'+esc(T("legalN"))+' <a href="https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%92%D7%A9%D7%AA_%D7%90%D7%AA%D7%A8%D7%99_%D7%90%D7%99%D7%A0%D7%98%D7%A8%D7%A0%D7%98_%D7%95%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%95%D7%AA_%D7%9C%D7%90%D7%A0%D7%A9%D7%99%D7%9D_%D7%A2%D7%9D_%D7%9E%D7%95%D7%92%D7%91%D7%9C%D7%95%D7%AA" target="_blank" rel="noopener">'+esc(T("legalS"))+"</a></p></div>";
   h+='<div class="dtw-strip" data-band="'+band+'"><b>'+esc(T("dtwBand")[band])+"</b><span>"+esc(T("dtwCount")(n))+"</span></div></div>";
   if(STATE.dtw&&STATE.dtw.done){
-    h+='<div class="dtw-cap" id="dtw-cap"><p class="dtw-done" id="dtw-done" tabindex="-1">'+esc(T("capDoneH"))+"</p><p>"+T("capDoneP")(esc(STATE.dtw.email))+"</p></div>";
+    h+='<div class="dtw-cap" id="dtw-cap"><p class="dtw-done" id="dtw-done" tabindex="-1">'+esc(T("capDoneH"))+"</p><p>"+T("capDoneP")(esc(STATE.dtw.email),n)+"</p></div>";
   }else{
-    h+='<form class="dtw-cap" id="dtw-cap" novalidate aria-labelledby="dtw-cap-h"><h3 id="dtw-cap-h">'+esc(T("capH"))+"</h3><p>"+esc(T("capP")(n))+"</p>"+
+    h+='<form class="dtw-cap" id="dtw-cap" novalidate aria-labelledby="dtw-cap-h"><h3 id="dtw-cap-h">'+esc(n?T("capH"):T("capH0"))+"</h3><p>"+esc(T("capP")(n))+"</p>"+
       '<label class="lbl" for="dtw-email">'+esc(T("capLbl"))+'</label><div class="in"><input id="dtw-email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="dtw-err" placeholder="name@business.co.il"><button class="dtw-go" type="submit" id="dtw-go">'+esc(T("capBtn"))+"</button></div>"+
       '<label class="consent"><input type="checkbox" id="dtw-ok" required aria-describedby="dtw-err"> <span id="dtw-consent">'+T("capConsent")+"</span></label>"+
       '<div class="dtw-hp" aria-hidden="true"><label for="dtw-hp">Leave this empty</label><input id="dtw-hp" type="text" tabindex="-1" autocomplete="off"></div>'+

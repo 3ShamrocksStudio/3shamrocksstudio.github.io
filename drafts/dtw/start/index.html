@@ -168,6 +168,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justif
           <div class="plat">
             <label><input type="radio" name="plat" value="wordpress"><span><bdi>WordPress</bdi></span></label>
             <label><input type="radio" name="plat" value="wix"><span><bdi>Wix</bdi></span></label>
+            <label><input type="radio" name="plat" value="shopify"><span><bdi>Shopify</bdi></span></label>
             <label><input type="radio" name="plat" value="other"><span>משהו אחר</span></label>
             <label><input type="radio" name="plat" value="unknown" checked><span>לא יודעים, וזה בסדר</span></label>
           </div>
@@ -224,7 +225,7 @@ var O={
   lede:'ליווי פעיל מתאים לאתר שמשתנה כל שבוע. קודם אני מסתכל על האתר, ואז שולח הצעת מחיר מסודרת, עם תשלום מאובטח.',direct:false,go:'לשלוח את הפרטים',tot:'₪0',totl:'לתשלום היום',
   done:'בדרך כלל תוך 2 ימי עבודה תקבלו ממני מייל: מבט על האתר, והצעת מחיר מסודרת, עם תשלום מאובטח. לאתר שמשתנה פחות, אציע את התחזוקה השנתית.',
   steps:[['בדרך כלל תוך 2 ימי עבודה','מבט על האתר, והצעת מחיר מסודרת, עם תשלום מאובטח.'],['אם לא מתאים','אגיד לכם, ולא תשלמו כלום.'],['כל חודש','עד 2.5 שעות של עריכות שתבקשו (שעות שלא נוצלו לא עוברות הלאה). כל עריכה נבדקת לנגישות לפני שהיא עולה.'],['עבודה גדולה','עבודה של יותר מ-2.5 שעות, כמו דף חדש, מקבלת קודם הצעת מחיר.'],['מתי שרוצים','אפשר לעצור בכל חודש, במייל אחד אליי.']]},
- revive:{h:'מתחילים את ההחייאה',n:'3,400',per:'+ מע״מ (<bdi dir="ltr">₪4,012</bdi>). מחיר קבוע.',
+ revive:{h:'מתחילים את ההחייאה',n:'3,400',per:'+ מע״מ (<bdi dir="ltr">₪4,012</bdi>), לאתר קיים עד 10 עמודים.',
   lede:'קודם אני מסתכל על האתר, כדי לוודא שההחייאה היא מה שהוא צריך. רק אחר כך משלמים.',direct:false,go:'לשלוח את הפרטים',tot:'₪0',totl:'לתשלום היום',
   done:'בדרך כלל תוך 2 ימי עבודה תקבלו ממני דף בדיקה של האתר. אם ההחייאה מתאימה, תגיע איתו גם הצעת מחיר מסודרת, עם תשלום מאובטח.',
   steps:[['בדרך כלל תוך 2 ימי עבודה','דף בדיקה של האתר, ואם ההחייאה מתאימה, הצעת מחיר מסודרת, עם תשלום מאובטח.'],['אם לא מתאים','אגיד לכם, ולא תשלמו כלום.'],['אחרי התשלום','7 ימי עבודה מהרגע שיש לי גישה לאתר.'],['בסוף','דוח לפני ואחרי.']]},
@@ -237,7 +238,9 @@ function ils(x){return '₪'+x.toLocaleString('en-US',{minimumFractionDigits:x%1
 if(typeof PRICE_A11Y==='number'&&PRICE_A11Y>0){O.a11y.n=PRICE_A11Y.toLocaleString('en-US');O.a11y.per='+ מע״מ (<bdi dir="ltr">'+ils(Math.round(PRICE_A11Y*118)/100)+'</bdi> כולל מע״מ), עד 10 עמודים או תבניות. משלמים רק אחרי שנאשר שזה מתאים.';O.a11y.lede='המחיר למעלה הוא לאתר של עד 10 עמודים או תבניות. לאתר גדול יותר אשלח שתי אפשרויות מחיר.'}
 var K='sb_publishable_ZSMgkwuVwKwqrMgEIlG4Nw_-CmQ_Yct',U='https://otkvebgrdiayjnqrytrn.supabase.co/rest/v1/rpc/pay_intake_submit';
 var $=function(i){return document.getElementById(i)};
-var p=(new URLSearchParams(location.search).get('p')||'a11y').toLowerCase(); if(!Object.prototype.hasOwnProperty.call(O,p))p='a11y';
+var p=(new URLSearchParams(location.search).get('p')||'a11y').toLowerCase();
+// where the visitor came from (?src=). pay_intake_submit has no p_src argument, so it rides in the notes prefix
+var SRC=(function(){var x=new URLSearchParams(location.search).get('src');return x&&/^[A-Za-z0-9._-]{1,64}$/.test(x)?x:null})(); if(!Object.prototype.hasOwnProperty.call(O,p))p='a11y';
 var o=O[p];
 if(o.direct&&!PAY[p]){o.go='לשלוח את הפרטים';o.lede='כמה פרטים על העסק והאתר, ו'+'הצעת מחיר מסודרת, עם תשלום מאובטח'+' תגיע אליכם במייל.';}
 document.title=o.h+' | 3Shamrocks Studio';
@@ -274,9 +277,12 @@ $('f').addEventListener('submit',function(e){
   $('ok').setAttribute('aria-invalid','false');
   if(!$('ok').checked){bad(ERR.no_consent);$('ok').setAttribute('aria-invalid','true');$('ok').focus();return}
   var pl=(document.querySelector('input[name=plat]:checked')||{}).value||'unknown';
+  // the database allows wordpress, wix, other, unknown: Shopify is saved as other, and named in the notes
+  var pre=(SRC?'[src:'+SRC+'] ':'')+(pl==='shopify'?'[Shopify] ':'');if(pl==='shopify')pl='other';
+  var nt=$('notes').value.trim();nt=(pre+nt.slice(0,800-pre.length)).trim();
   btn.disabled=true;var lbl=btn.textContent;btn.textContent='שולחים…';
   var ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(function(){ac.abort()},15000):0;
-  fetch(U,{method:'POST',signal:ac?ac.signal:undefined,headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({p_offer:p,p_name:name,p_business:biz,p_site:site,p_email:em,p_phone:$('tel').value.trim()||null,p_platform:pl,p_notes:$('notes').value.trim()||null,p_consent:true,p_consent_text:$('ok-t').textContent,p_hp:$('hp').value})})
+  fetch(U,{method:'POST',signal:ac?ac.signal:undefined,headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({p_offer:p,p_name:name,p_business:biz,p_site:site,p_email:em,p_phone:$('tel').value.trim()||null,p_platform:pl,p_notes:nt||null,p_consent:true,p_consent_text:$('ok-t').textContent,p_hp:$('hp').value})})
   .then(function(r){return r.json()}).then(function(j){
     clearTimeout(tm);btn.disabled=false;btn.textContent=lbl;
     if(!j||!j.ok)return bad(ERR[(j&&j.error)]||ERR.generic,(j&&j.error)==='bad_email'?'email':null);
