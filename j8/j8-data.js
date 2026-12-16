@@ -19,6 +19,7 @@
    16.5 adds:      lanePauses() (j8_lane_pauses, read-only: lanes the server paused) + laneDecide(lane, 'keep'|'resume'|'pause') (rpc j8_lane_decide)
    16.12 adds:     autopilotReady() (rpc j8_autopilot_ready, read-only: per template sends, complaints, % sent as written, ready)
    16.11 adds:     receipts(days) (j8_receipts, read-only, immutable: one receipt per send, application, post, change and run)
+   17.8.0 adds:    approvals.revert(id, text) (back to pending with the draft text it had before a batch edit; null = the original text)
    17.7.0 adds:    approvals.held() (pending drafts with a future hold_until); approvals.pending() leaves them out
    17.6.1 adds:    files.sign('j8-review', path) (read-only: a short-lived signed URL for a private review asset; storage RLS checks membership)
    14.1 adds:      approvals.setAutopilot(id, 'ask'|'hold'|'off') (j8_template_autopilot: templates only, extra.autopilot only)
@@ -420,6 +421,8 @@ var J8 = (function () {
       edit: function (id, text) { var t = String(text || '').trim(); if (!t) return rej('empty'); return update('approvals', id, decide({ edited_body: t, status: 'edited' })); },
       kill: function (id) { return update('approvals', id, decide({ status: 'killed' })); },
       undo: function (id) { if ((data.approvals[id] || {}).status === 'sent') return rej('already_sent'); return update('approvals', id, { status: 'pending', decided_at: null, decided_by: null }); },
+      /* 17.8: undo of a batch edit: back to pending and to the text the draft had before (null or '' = its original body) */
+      revert: function (id, text) { if ((data.approvals[id] || {}).status === 'sent') return rej('already_sent'); return update('approvals', id, { status: 'pending', decided_at: null, decided_by: null, edited_body: text == null || text === '' ? null : String(text) }); },
       /* 15.3: design choice (kind 'design', extra.options [{key,name,image,link}]): Dave picks one option, stored in extra.chosen, and approves.
          extra is not kept on the client, so the row is read fresh and written back with the version check (no lost update); key null = undo. */
       choose: async function (id, key) {
