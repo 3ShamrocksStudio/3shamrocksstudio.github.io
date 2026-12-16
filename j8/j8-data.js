@@ -210,6 +210,54 @@ var J8 = (function () {
   }
   function uuid() { try { if (crypto.randomUUID) return crypto.randomUUID(); } catch (e) {} return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (ch) { var r = Math.random() * 16 | 0; return (ch === 'x' ? r : (r & 3 | 8)).toString(16); }); }
   function decide(patch) { return Object.assign({ decided_at: now(), decided_by: state.user && state.user.id }, patch); }
+  /* 17.7 (Dave, 16 Dec 2026): approve or edit ONE draft and the same goes for every waiting draft of the same structure
+     (extra.template_group). Shared lines change everywhere; each draft keeps its own personal lines (name, finding). */
+  async function groupSiblings(id) {
+    if (!state.org) return [];
+    var r = await sb.from('j8_approvals').select('extra').eq('org_id', state.org).eq('id', String(id)).maybeSingle();
+    var g = r && r.data && r.data.extra && r.data.extra.template_group;
+    if (!g) return [];
+    var q = await sb.from('j8_approvals').select('id,body,edited_body,status').eq('org_id', state.org).eq('status', 'pending').neq('id', String(id)).filter('extra->>template_group', 'eq', String(g));
+    return (q && q.data || []).filter(function (x) { return data.approvals[x.id]; });
+  }
+  function lineHunks(a, b) {
+    var A = a.split('\n'), B = b.split('\n'), n = A.length, m = B.length, L = [], i, j;
+    for (i = 0; i <= n; i++) { L.push(new Array(m + 1).fill(0)); }
+    for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    var hunks = [], cur = null; i = 0; j = 0;
+    while (i < n || j < m) {
+      if (i < n && j < m && A[i] === B[j]) { if (cur) { hunks.push(cur); cur = null; } i++; j++; continue; }
+      if (!cur) cur = { s: i, e: i, add: [] };
+      if (j < m && (i >= n || L[i][j + 1] >= L[i + 1][j])) { cur.add.push(B[j]); j++; } else { i++; cur.e = i; }
+    }
+    if (cur) hunks.push(cur);
+    return { A: A, hunks: hunks };
+  }
+  function carry(oldT, newT, other) {
+    var d = lineHunks(oldT, newT), O = other.split('\n'), out = O.slice(), shift = 0, touched = 0;
+    d.hunks.forEach(function (h) {
+      var gone = d.A.slice(h.s, h.e), at = -1, k;
+      if (gone.length) {
+        if (!gone.join('').trim()) { // only blank lines removed: anchor on the line before
+          var prevB = h.s > 0 ? d.A[h.s - 1] : null; k = prevB == null ? -1 : out.indexOf(prevB);
+          if (k >= 0 && out.slice(k + 1, k + 1 + gone.length).join('\n') === gone.join('\n')) at = k + 1;
+        } else {
+          for (k = 0; k + gone.length <= out.length; k++) if (out.slice(k, k + gone.length).join('\n') === gone.join('\n')) { at = k; break; }
+        }
+        if (at < 0) return; // a personal line: leave this draft's own text
+        out.splice.apply(out, [at, gone.length].concat(h.add)); touched++;
+      } else {
+        var next = h.s < d.A.length ? d.A[h.s] : null;
+        if (next != null && next.trim() && (k = out.indexOf(next)) >= 0) { out.splice.apply(out, [k, 0].concat(h.add)); touched++; return; }
+        var pi = h.s - 1; while (pi >= 0 && !d.A[pi].trim()) pi--;
+        if (pi < 0) { if (h.s === 0) { out = h.add.concat(out); touched++; } return; }
+        k = out.indexOf(d.A[pi]); if (k < 0) return;
+        out.splice.apply(out, [k + 1 + (h.s - 1 - pi), 0].concat(h.add)); touched++;
+      }
+    });
+    return touched ? out.join('\n') : other;
+  }
+  function askGroup(msg) { try { return window.confirm(msg); } catch (e) { return false; } }
   function byRank(a, b) { return (typeof a.rank === 'number' ? a.rank : 999) - (typeof b.rank === 'number' ? b.rank : 999) || String(a.created || '').localeCompare(String(b.created || '')); }
   function heldNow(a) { var h = Date.parse((a && a.hold_until) || ''); return !isNaN(h) && h > Date.now(); }
   function num(x) { return x == null || x === '' ? null : Number(x); }
@@ -417,8 +465,34 @@ var J8 = (function () {
       templates: function () { return api.approvals.list().filter(function (a) { return a.kind === 'template'; }); },
       queued: function () { return api.approvals.list().filter(function (a) { return a.status === 'queued'; }); },
       textOf: function (a) { return a && a.edited_body != null && a.edited_body !== '' ? a.edited_body : (a && a.body) || ''; },
-      approve: function (id) { if ((data.approvals[id] || {}).source === 'j8nix-app') return rej('idea'); var a = data.approvals[id] || {}, ed = a.edited_body != null && a.edited_body !== ''; return update('approvals', id, decide({ status: ed ? 'edited' : 'approved' })); },
-      edit: function (id, text) { var t = String(text || '').trim(); if (!t) return rej('empty'); return update('approvals', id, decide({ edited_body: t, status: 'edited' })); },
+      approve: function (id) {
+        if ((data.approvals[id] || {}).source === 'j8nix-app') return rej('idea');
+        var a = data.approvals[id] || {}, ed = a.edited_body != null && a.edited_body !== '';
+        return update('approvals', id, decide({ status: ed ? 'edited' : 'approved' })).then(async function (ok) {
+          try {
+            var sib = await groupSiblings(id);
+            if (sib.length && askGroup(sib.length + (sib.length === 1 ? ' other draft has' : ' other drafts have') + ' the same structure. Approve ' + (sib.length === 1 ? 'it' : 'them all') + ' too?')) {
+              for (var x of sib) { var e2 = x.edited_body != null && x.edited_body !== ''; await update('approvals', x.id, decide({ status: e2 ? 'edited' : 'approved' })).catch(function () {}); }
+            }
+          } catch (e) { /* the one you approved stays approved */ }
+          return ok;
+        });
+      },
+      edit: function (id, text) {
+        var t = String(text || '').trim(); if (!t) return rej('empty');
+        var before = api.approvals.textOf(data.approvals[id] || {});
+        return update('approvals', id, decide({ edited_body: t, status: 'edited' })).then(async function (ok) {
+          try {
+            var sib = await groupSiblings(id), plan = [];
+            sib.forEach(function (x) { var cur = x.edited_body != null && x.edited_body !== '' ? x.edited_body : (x.body || ''), nx = carry(before, t, cur); plan.push({ id: x.id, text: nx, changed: nx !== cur }); });
+            var n = plan.filter(function (p) { return p.changed; }).length;
+            if (plan.length && askGroup(plan.length + (plan.length === 1 ? ' other draft has' : ' other drafts have') + ' the same structure.' + (n ? ' Apply your change to ' + (n === plan.length ? 'all of them' : n + ' of them') + ' (each keeps its own name and personal lines) and approve them?' : ' Approve them as they are?'))) {
+              for (var p of plan) await update('approvals', p.id, decide(p.changed ? { edited_body: p.text, status: 'edited' } : { status: 'approved' })).catch(function () {});
+            }
+          } catch (e) { /* the one you edited stays saved */ }
+          return ok;
+        });
+      },
       kill: function (id) { return update('approvals', id, decide({ status: 'killed' })); },
       undo: function (id) { if ((data.approvals[id] || {}).status === 'sent') return rej('already_sent'); return update('approvals', id, { status: 'pending', decided_at: null, decided_by: null }); },
       /* 17.8: undo of a batch edit: back to pending and to the text the draft had before (null or '' = its original body) */
