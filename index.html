@@ -1546,7 +1546,7 @@ addEventListener('load',()=>{const lv=$('#lvl'),fill=$('#lvl-fill');if(!lv)retur
     const close=[];
     for(const p of ps){
       const dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy;
-      let mag=1;if(near&&d2<RR){const d=Math.sqrt(d2)||1,f=(1-d/R),f0=Math.max(0,1-d/(200*dpr)),pull=d<34*dpr?-.25:.32;p.vx+=(-dx/d*pull-dy/d*.12)*f0*dpr*ko;p.vy+=(-dy/d*pull+dx/d*.12)*f0*dpr*ko;if(wh>0){const q=f*f,inw=wh*(.035+.55*q*q)*dpr,tan=wh*(.02+.9*q*q*f)*dpr;p.vx+=-dx/d*inw-dy/d*tan;p.vy+=-dy/d*inw+dx/d*tan;if(wh>.5&&d<R0){const a=Math.random()*6.2832,rr=R*(.75+Math.random()*.25);p.x=mx+Math.cos(a)*rr;p.y=my+Math.sin(a)*rr;p.vx=p.vy=0}}mag=1+1.5*f0*f0*ko+wh*(d/R-.45)*.9;if(d<260*dpr&&wh<.5)close.push(p)}
+      let mag=1;if(near&&d2<RR){const d=Math.sqrt(d2)||1,f=(1-d/R),f0=Math.max(0,1-d/(200*dpr)),pull=d<34*dpr?-.25:.32;p.vx+=(-dx/d*pull-dy/d*.12)*f0*dpr*ko;p.vy+=(-dy/d*pull+dx/d*.12)*f0*dpr*ko;if(wh>0){const c3=f*f*f,vin=(.5+9*c3*f)*dpr,vt=(.35+7*c3)*dpr,tx=-dx/d*vin-dy/d*vt,ty=-dy/d*vin+dx/d*vt,k=.1*wh;p.vx+=(tx-p.vx)*k;p.vy+=(ty-p.vy)*k;if(wh>.4&&d<Math.max(5*dpr,Math.hypot(p.vx,p.vy)*1.5)){const a=Math.random()*6.2832,rr=R*(.7+Math.random()*.3);p.x=mx+Math.cos(a)*rr;p.y=my+Math.sin(a)*rr;p.vx=p.vy=0}}mag=(1+1.5*f0*f0*ko)*(1-wh)+wh*Math.min(1.5,.15+1.6*d/R);if(d<260*dpr&&wh<.5)close.push(p)}
       for(const v of waves){const rr=(t-v.t)*.9*dpr,ddx=p.x-v.x,ddy=p.y-v.y,dd=Math.hypot(ddx,ddy)||1,band=Math.abs(dd-rr);if(band<40*dpr){const f=(1-band/(40*dpr))*(1-(t-v.t)/1500)*1.4*dpr;p.vx+=ddx/dd*f;p.vy+=ddy/dd*f}}
       p.vx*=.93;p.vy*=.93;
       p.x+=p.vx+p.bx*dpr+Math.sin(t*.00028+p.ph)*.1*dpr;p.y+=p.vy+p.by*dpr-sv*(.15+p.z*.5)*dpr*.35;
