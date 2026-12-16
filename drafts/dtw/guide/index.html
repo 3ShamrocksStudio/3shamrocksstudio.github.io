@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- DRAFT: free guide for the "dead to the world" funnel. Not linked from anywhere public. Dave approves before use. -->
+<meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>12 סימני חיים לאתר שלכם | מדריך חינם | 3Shamrocks Studio</title>
+<meta name="description" content="12 בדיקות שבעלי עסקים יכולים לעשות לבד לאתר שלהם, בערך ב־15 דקות, מהטלפון או מהמחשב. מדריך חינם מאת דייב מרקוביץ׳, 3Shamrocks Studio.">
+<meta name="theme-color" content="#EFE5C8">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="preload" as="font" type="font/woff2" href="../../../3sds/signs-of-life/3S-Meruba-Black.woff2?v=10" crossorigin>
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/clg6guu.css">
+<link rel="stylesheet" href="../../../3sds/signs-of-life/sol.css?v=10">
+<!--
+  "12 סימני חיים לאתר שלכם". © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
+  Brand: Signs of Life (3sds/signs-of-life). The page is a triage tag sheet: every check is a tag with a clipped top,
+  a punched hole and a tear-off stub where the owner marks "pass". Blue stubs mark the accessibility checks (blue = accessibility).
+  Type: 3S Meruba Black for headlines and numbers; Forma DJR Hebrew Text for reading (IBM Plex Sans Hebrew stands in where
+  the Adobe Fonts kit can't load, such as the PDF). Pixel Mini-me from assets/studio/pixel at whole-number zoom only.
+  The PDF next to this page is printed from this same file.
+-->
+<style>
+@font-face{font-family:"3S Meruba";src:url("../../../3sds/signs-of-life/3S-Meruba-Black.woff2?v=10") format("woff2");font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:"3S Text He";src:url("fonts/plex-he-400.woff2") format("woff2");font-weight:400;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;font-display:swap}
+@font-face{font-family:"3S Text Lat";src:url("fonts/plex-lat-400.woff2") format("woff2");font-weight:400;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212;font-display:swap}
+@font-face{font-family:"3S Text He";src:url("fonts/plex-he-700.woff2") format("woff2");font-weight:700;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;font-display:swap}
+@font-face{font-family:"3S Text Lat";src:url("fonts/plex-lat-700.woff2") format("woff2");font-weight:700;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212;font-display:swap}
+:root{
+  --paper:#EFE5C8;--paper-2:#E3D5AC;--ink:#151413;--ink-2:rgba(21,20,19,.78);
+  --green:#27B062;--yellow:#FFC72C;--red:#B8231A;--blue:#1F4FC8;
+  --fd:"3S Meruba","3S Text He","3S Text Lat",system-ui,sans-serif;
+  --fb:"forma-djr-hebrew-text","3S Text He","3S Text Lat",system-ui,sans-serif;
+  --cut:16px;--gut:24px;
+}
+@media(max-width:600px){:root{--gut:16px;--cut:12px}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4,p,ol,ul,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--fd);font-weight:900;line-height:1;letter-spacing:0}
+img{display:block;max-width:100%}
+a{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+a:hover{text-decoration-color:var(--red)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.nw{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;top:-80px;inset-inline-start:16px;background:var(--ink);color:var(--paper);padding:12px 16px;z-index:10;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--gut)}
+.px{image-rendering:pixelated;image-rendering:crisp-edges;height:auto}
+.d{font-family:var(--fd);font-weight:900}
+
+/* the tag: clipped top corners (drawn with gradients so the PDF keeps them) and a punched hole */
+.tag{position:relative;background-color:var(--paper-2)}
+.tag::after,.bt::after{content:"";position:absolute;z-index:2;top:0;left:0;right:0;height:var(--cut);pointer-events:none;
+  background-image:linear-gradient(135deg,var(--paper) 50%,transparent 50%),linear-gradient(225deg,var(--paper) 50%,transparent 50%);
+  background-size:var(--cut) var(--cut);background-position:left top,right top;background-repeat:no-repeat}
+.bt{position:relative;--cut:12px}
+.tag::before{content:"";position:absolute;top:13px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--paper);border:3px solid rgba(21,20,19,.2)}
+
+/* top bar */
+.top{padding:22px 0 0}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.lock{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.lock svg{height:40px;width:auto;flex:none}
+.lock b{display:block;font:900 22px/1 var(--fd)}
+.lock small{display:block;white-space:nowrap;font:700 11px/1.2 var(--fb);letter-spacing:.08em;color:var(--ink-2);direction:ltr;text-align:right}
+.dl{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:10px 18px;border:3px solid var(--ink);color:var(--ink);text-decoration:none;font:900 17px/1 var(--fd);white-space:nowrap}
+.dl::before{content:"";width:10px;height:20px;background:linear-gradient(var(--ink) 25%,var(--red) 25%,var(--red) 50%,var(--yellow) 50%,var(--yellow) 75%,var(--green) 75%)}
+.dl:hover{background:var(--ink);color:var(--paper)}
+@media(max-width:480px){.lock small{display:none}.lock b{font-size:18px}.dl{font-size:15px;padding:8px 12px}}
+
+/* hero */
+.hero{padding:34px 0 0}
+.hero-g{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"kick fig" "title fig" "lead fig" "meta fig";column-gap:40px;align-items:end}
+.kick{grid-area:kick;margin-bottom:22px}
+.kick span{display:inline-block;background:var(--ink);color:var(--paper);font:700 14px/1 var(--fb);letter-spacing:.02em;padding:9px 14px 8px}
+h1{grid-area:title;margin-bottom:26px}
+.h1-n{display:block;font-size:clamp(150px,21vw,280px);line-height:.78;margin-bottom:.06em}
+.h1-t{display:block;font-size:clamp(44px,6.6vw,92px);line-height:.98}
+.lead{grid-area:lead;font-size:clamp(19px,1.7vw,22px);line-height:1.5;max-width:30em;margin-bottom:28px}
+.meta{grid-area:meta;display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.meta li{background:var(--paper-2);padding:12px 18px 11px;display:flex;align-items:baseline;gap:10px;font:700 16px/1.2 var(--fb)}
+.meta b{font:900 34px/1 var(--fd)}
+.fig{grid-area:fig;align-self:end;margin-bottom:34px}
+.fig img{width:240px}
+@media(max-width:899px){
+  .hero{padding-top:24px}
+  .hero-g{grid-template-areas:"kick kick" "title fig" "lead lead" "meta meta";column-gap:12px}
+  .fig{margin-bottom:22px}
+  .fig img{width:120px}
+  h1{margin-bottom:22px}
+}
+/* tear-off strip: carbon, red, yellow, green, right to left */
+.tear{display:flex;gap:6px;height:24px;position:relative;margin-top:6px}
+.tear::before{content:"";position:absolute;left:0;right:0;top:-9px;height:3px;background:repeating-linear-gradient(90deg,var(--ink) 0,var(--ink) 8px,transparent 8px,transparent 14px);opacity:.5}
+.tear i{flex:1}
+.tear i:nth-child(1){background:var(--ink)}.tear i:nth-child(2){background:var(--red)}.tear i:nth-child(3){background:var(--yellow)}.tear i:nth-child(4){background:var(--green)}
+
+/* sections */
+.sec{padding:64px 0 0}
+.sec-h{font-size:clamp(34px,4.6vw,58px);margin-bottom:24px}
+.sec-sub{font-size:18px;color:var(--ink-2);max-width:40em;margin:-8px 0 28px}
+
+/* note from Dave + how to use */
+.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:start}
+.note p{font-size:19px;line-height:1.65;max-width:34em}
+.note p+p{margin-top:14px}
+.note .sig{font:900 22px/1.2 var(--fd);margin-top:20px}
+.use{padding:46px 28px 28px}
+.use h3{font-size:28px;margin-bottom:16px}
+.use ol{counter-reset:u}
+.use li{counter-increment:u;position:relative;padding-inline-start:46px;font-size:17px;line-height:1.5;min-height:34px}
+.use li+li{margin-top:14px}
+.use li::before{content:counter(u);position:absolute;inset-inline-start:0;top:-2px;width:34px;height:34px;background:var(--ink);color:var(--paper);font:900 20px/34px var(--fd);text-align:center}
+@media(max-width:859px){.intro{grid-template-columns:1fr;gap:28px}}
+
+/* the board: all 12 at a glance */
+.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.bt a{position:relative;display:flex;flex-direction:column;justify-content:flex-start;min-height:168px;padding:38px 14px 52px;color:var(--ink);text-decoration:none;background-color:var(--paper-2)}
+.bt a::before{content:"";position:absolute;top:11px;left:50%;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:var(--paper);border:3px solid rgba(21,20,19,.2)}
+.bt a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background-color:var(--ink);background-image:repeating-linear-gradient(90deg,var(--paper) 0,var(--paper) 6px,transparent 6px,transparent 11px);background-size:100% 3px;background-repeat:no-repeat;background-position:center top}
+.bt.is-a11y a::after{background-color:var(--blue)}
+.bt-n{font:900 46px/1 var(--fd);margin-bottom:8px}
+.bt-t{font:700 16px/1.25 var(--fb)}
+.bt-box{position:absolute;bottom:9px;inset-inline-start:12px;width:22px;height:22px;border:3px solid var(--paper);z-index:1}
+.bt-a{position:absolute;bottom:11px;inset-inline-end:12px;z-index:1;color:var(--paper);font:700 13px/18px var(--fb)}
+.bt[data-pass] .bt-box{background:var(--green);border-color:var(--green)}
+.bt[data-pass] .bt-box::after{content:"";position:absolute;left:4px;top:0;width:7px;height:12px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.bt a:hover{background-color:#DDCC9C}
+.bt a:hover .bt-t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.bt a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(max-width:1023px){.board{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:699px){.board{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.bt a{min-height:150px;padding:34px 10px 50px}.bt-n{font-size:38px}.bt-t{font-size:14px}}
+@media(max-width:439px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* the checks */
+.checks{display:grid;gap:28px;counter-reset:none}
+.ck{padding:46px 0 0}
+.ck article{display:block}
+.ck-h{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start;padding:0 32px 22px}
+.ck-n{font:900 104px/.8 var(--fd);margin-top:4px;min-width:1.15em}
+.ck-k{font:700 14px/1.3 var(--fb);color:var(--ink-2);margin-bottom:8px}
+.chip-a11y{display:inline-block;background:var(--blue);color:var(--paper);padding:2px 8px 1px;font-weight:700}
+.ck h3{font-size:clamp(28px,3.2vw,42px);line-height:1.04;margin-bottom:12px}
+.ck-what{font-size:18px;line-height:1.5}
+.ck-b{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding:0 32px 28px}
+.ck h4{font:900 19px/1.15 var(--fd);margin-bottom:10px}
+.ck-how ol{counter-reset:s}
+.ck-how li{counter-increment:s;position:relative;padding-inline-start:36px;line-height:1.5}
+.ck-how li+li{margin-top:9px}
+.ck-how li::before{content:counter(s);position:absolute;inset-inline-start:0;top:1px;width:25px;height:25px;border:2.5px solid var(--ink);font:900 15px/20px var(--fd);text-align:center}
+.ck-why p{line-height:1.55}
+.ck-fix{margin-top:18px;background:var(--paper);padding:16px 18px 16px;border-inline-start:7px solid var(--ink)}
+.ck-fix p{line-height:1.5}
+.ck-stub{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:15px 32px 14px;color:var(--paper);
+  background-color:var(--ink);background-image:repeating-linear-gradient(90deg,var(--paper) 0,var(--paper) 8px,transparent 8px,transparent 14px);background-size:100% 3px;background-repeat:no-repeat;background-position:center top}
+.is-a11y .ck-stub{background-color:var(--blue)}
+.pass{display:inline-flex;align-items:center;gap:12px;cursor:pointer;font:900 22px/1 var(--fd);min-height:44px}
+.pass input{position:absolute;opacity:0;width:30px;height:30px;margin:0}
+.pass .box{position:relative;width:30px;height:30px;border:3px solid var(--paper);flex:none}
+.pass input:checked+.box{background:var(--green);border-color:var(--green)}
+.pass input:checked+.box::after{content:"";position:absolute;left:7px;top:1px;width:9px;height:17px;border:solid var(--ink);border-width:0 4px 4px 0;transform:rotate(45deg)}
+.pass input:focus-visible+.box{outline:3px solid var(--paper);outline-offset:3px}
+.stub-note{font-size:15px;opacity:.9}
+@media(max-width:759px){
+  .ck{padding-top:40px}
+  .ck-h{grid-template-columns:auto minmax(0,1fr);gap:14px;padding:0 18px 18px}
+  .ck-n{font-size:64px}
+  .ck-b{grid-template-columns:1fr;gap:22px;padding:0 18px 22px}
+  .ck-stub{padding:14px 18px 13px}
+  .ck-what{font-size:17px}
+}
+
+/* result */
+.score-live{font:900 26px/1.2 var(--fd);margin-bottom:22px}
+.score-live b{font-size:40px}
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.zn{padding:46px 24px 0;display:flex;flex-direction:column}
+.zn .r{font:900 40px/1 var(--fd);margin-bottom:6px}
+.zn h3{font-size:28px;margin-bottom:10px}
+.zn p{font-size:17px;line-height:1.5;margin-bottom:22px;flex:1}
+.zn .lab{margin:0 -24px;padding:12px 24px 11px;font:900 18px/1 var(--fd);background-color:var(--k);background-image:repeating-linear-gradient(90deg,var(--paper) 0,var(--paper) 8px,transparent 8px,transparent 14px);background-size:100% 3px;background-repeat:no-repeat;background-position:center top}
+.z-g{--k:var(--green)}.z-y{--k:var(--yellow)}.z-r{--k:var(--red)}
+.z-r .lab{color:var(--paper)}
+.zones[data-zone] .zn{opacity:.55}
+.zones[data-zone=g] .z-g,.zones[data-zone=y] .z-y,.zones[data-zone=r] .z-r{opacity:1;outline:4px solid var(--ink);outline-offset:4px}
+@media(max-width:759px){.zones{grid-template-columns:1fr}}
+
+/* closing band */
+.close{margin-top:80px;background:var(--ink);color:var(--paper);position:relative;padding:72px 0 0}
+.close::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:linear-gradient(270deg,var(--ink) 25%,var(--red) 25%,var(--red) 50%,var(--yellow) 50%,var(--yellow) 75%,var(--green) 75%)}
+.close::after{content:"";position:absolute;left:0;right:0;top:16px;height:3px;background:repeating-linear-gradient(90deg,var(--paper) 0,var(--paper) 8px,transparent 8px,transparent 14px);opacity:.6}
+.close-g{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:end}
+.close h2{font-size:clamp(38px,5vw,66px);margin-bottom:22px;color:var(--paper)}
+.close p{font-size:19px;line-height:1.65;max-width:34em;color:rgba(239,229,200,.9)}
+.close p+p{margin-top:14px}
+.close a{color:var(--paper)}
+.cta{display:inline-flex;align-items:center;gap:12px;margin-top:28px;min-height:56px;padding:14px 24px;background:var(--paper);color:var(--ink)!important;text-decoration:none;font:900 21px/1 var(--fd);
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.cta::before{content:"";width:10px;height:24px;background:linear-gradient(var(--ink) 25%,var(--red) 25%,var(--red) 50%,var(--yellow) 50%,var(--yellow) 75%,var(--green) 75%)}
+.cta:hover{background:#fff}
+.cta:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 6px var(--paper)}
+.sign{margin-top:30px;font:900 22px/1.3 var(--fd);color:var(--paper)}
+.sign small{display:block;font:400 16px/1.5 var(--fb);color:rgba(239,229,200,.82);margin-top:4px}
+.close .fig2 img{width:160px;filter:drop-shadow(2px 0 0 #EFE5C8) drop-shadow(-2px 0 0 #EFE5C8) drop-shadow(0 2px 0 #EFE5C8) drop-shadow(0 -2px 0 #EFE5C8)}
+@media(max-width:759px){.close-g{grid-template-columns:minmax(0,1fr) auto;gap:16px}.close .fig2 img{width:80px;filter:drop-shadow(1px 0 0 #EFE5C8) drop-shadow(-1px 0 0 #EFE5C8) drop-shadow(0 1px 0 #EFE5C8) drop-shadow(0 -1px 0 #EFE5C8)}.close{padding-top:56px}}
+footer{background:var(--ink);color:rgba(239,229,200,.82);font-size:15px;padding:44px 0 36px}
+footer .wrap{border-top:1px solid rgba(239,229,200,.25);padding-top:20px}
+footer a{color:var(--paper)}
+footer a:focus-visible,.close a:focus-visible{outline-color:var(--paper)}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+/* ---------- print / PDF (A4) ---------- */
+@page{size:A4;margin:13mm 12mm 15mm;background:#EFE5C8;
+  @bottom-right{content:"12 סימני חיים לאתר שלכם · 3Shamrocks Studio";font:400 8pt "3S Text He","3S Text Lat",sans-serif;color:rgba(21,20,19,.75);direction:rtl}
+  @bottom-left{content:counter(page) " / " counter(pages);direction:ltr;font:900 10pt "3S Meruba","3S Text He","3S Text Lat",sans-serif;color:#151413}}
+@media print{
+  html,body{background:none}
+  body{font-size:10.4pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:none;padding:0}
+  .skip,.dl,.score-live,.bt-a{display:none}
+  .top{padding:0}
+  .hero{padding-top:14px}
+  .hero-g{grid-template-columns:1fr 120px;grid-template-areas:"kick fig" "title fig" "lead fig" "meta fig";column-gap:20px}
+  .h1-n{font-size:150px}
+  .h1-t{font-size:56px}
+  .lead{font-size:13pt;margin-bottom:16px}
+  .meta{margin-bottom:18px}.meta li{white-space:nowrap}
+  .meta b{font-size:24px}
+  .fig{margin-bottom:18px}
+  .fig img{width:120px}
+  .sec{padding-top:30px}
+  .sec-h{font-size:30px;margin-bottom:14px}
+  .sec-sub{font-size:11pt;margin:-4px 0 14px}
+  .intro,.ck-h,.ck-b,.zones,.close-g{display:flex;align-items:flex-start}
+  .intro{gap:22px}.intro>.note{flex:1.2 1 0}.intro>.use{flex:1 1 0}
+  .note p{font-size:11pt}
+  .note .sig{font-size:16px;margin-top:12px}
+  .use{padding:34px 18px 18px}
+  .use h3{font-size:20px;margin-bottom:10px}
+  .use li{font-size:10.4pt;padding-inline-start:34px;min-height:26px}
+  .use li+li{margin-top:8px}
+  .use li::before{width:24px;height:24px;font-size:15px;line-height:24px}
+  .board-sec{break-before:page;padding-top:0}
+  .board{display:block}
+  .board::after{content:"";display:block;clear:both}
+  .bt{float:right;width:23.2%;margin:0 0 12px 2%}
+  .bt a{height:118px}
+  .bt:nth-child(4n){margin-left:0}
+  .bt a{min-height:118px;padding:30px 10px 42px}
+  .bt a::after{height:32px}
+  .bt-n{font-size:34px;margin-bottom:4px}
+  .bt-t{font-size:10pt}
+  .bt-box{width:18px;height:18px;bottom:7px}
+  .bt a::before{top:9px}
+  .checks{display:block}
+  .ck{break-inside:avoid;padding-top:34px;margin-top:14px}
+  .ck-h{padding:0 18px 12px;gap:14px}.ck-ht{flex:1 1 0}
+  .ck-n{font-size:64px}
+  .ck-k{font-size:8.5pt;margin-bottom:4px}
+  .ck h3{font-size:23px;margin-bottom:6px}
+  .ck-what{font-size:10.6pt}
+  .ck-b{gap:18px;padding:0 18px 14px}.ck-how{flex:1.1 1 0}.ck-side{flex:1 1 0}
+  .ck h4{font-size:13px;margin-bottom:6px}
+  .ck-how li{padding-inline-start:26px}
+  .ck-how li+li{margin-top:5px}
+  .ck-how li::before{width:18px;height:18px;border-width:2px;font-size:11px;line-height:15px}
+  .ck-fix{margin-top:10px;padding:10px 12px;border-inline-start-width:5px}
+  .ck-stub{padding:9px 18px 8px}
+  .pass{font-size:16px;min-height:0;gap:10px}
+  .pass .box{width:20px;height:20px;border-width:2.5px}
+  .stub-note{font-size:9.5pt}
+  .score-sec{break-inside:avoid}
+  .zones{gap:10px;align-items:stretch}.zn{flex:1 1 0;display:block;position:relative;padding-bottom:40px!important}.zn .lab{position:absolute;left:0;right:0;bottom:0;margin:0!important}
+  .zn{padding:32px 14px 0}
+  .zn .r{font-size:28px}
+  .zn h3{font-size:19px;margin-bottom:6px}
+  .zn p{font-size:10pt;margin-bottom:12px}
+  .zn .lab{margin:0 -14px;padding:8px 14px 7px;font-size:13px}
+  .close{break-inside:avoid;margin-top:20px;background:var(--paper-2);color:var(--ink);padding:34px 20px 18px}
+  .close::after{display:none}
+  .close h2{color:var(--ink);font-size:30px;margin-bottom:12px}
+  .close p{color:var(--ink);font-size:11pt}
+  .close a{color:var(--ink)}
+  .close-g{gap:18px;align-items:flex-end}.close-g>div{flex:1 1 0}
+  .close .fig2 img{width:80px;filter:none}
+  .cta{background:var(--ink);color:var(--paper)!important;font-size:15px;min-height:0;padding:10px 16px;margin-top:16px}
+  .cta::after{content:"  3shamrocks.com/check";font:700 9pt "3S Text He","3S Text Lat",sans-serif;direction:ltr;margin-inline-start:6px;opacity:.9}
+  .sign{color:var(--ink);font-size:16px;margin-top:16px}
+  .sign small{color:var(--ink-2);font-size:10pt}
+  footer{background:none;color:var(--ink-2);font-size:9pt;padding:14px 0 0}
+  footer .wrap{border-top:1.5px solid var(--ink);padding-top:8px}
+  footer a{color:var(--ink)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דלגו לתוכן</a>
+
+<div class="top"><div class="wrap">
+  <a class="lock" href="https://3shamrocks.com/" aria-label="סימני חיים, 3Shamrocks Studio, לדף הבית"><svg viewBox="0 0 60 90" aria-hidden="true"><path d="M13 0H47L60 13V90H0V13Z" fill="#151413"/><circle cx="30" cy="14" r="6" fill="#EFE5C8"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="25" fill="#EFE5C8">3S</text><rect y="67" width="60" height="23" fill="#EFE5C8"/><rect y="67" width="60" height="5" fill="#1F4FC8"/><rect y="73" width="60" height="5" fill="#B8231A"/><rect y="79" width="60" height="5" fill="#FFC72C"/><rect y="85" width="60" height="5" fill="#27B062"/><path d="M0 67H60" stroke="#EFE5C8" stroke-width="1.5" stroke-dasharray="4 3"/></svg><span><b>סימני חיים</b><small>BY 3SHAMROCKS STUDIO</small></span></a>
+  <a class="dl" href="3shamrocks-signs-of-life-guide.pdf" download>להורדה כ־PDF</a>
+</div></div>
+
+<main id="main">
+<header class="hero"><div class="wrap">
+  <div class="hero-g">
+    <p class="kick"><span>מדריך חינם · בדיקה עצמית לאתר</span></p>
+    <h1><span class="h1-n">12</span><span class="h1-t">סימני חיים<br>לאתר שלכם</span></h1>
+    <p class="lead">בדיקות קטנות שכל בעל עסק יכול לעשות לבד, מהטלפון או מהמחשב. בלי ידע טכני ובלי להתקשר לאף אחד. בסוף תדעו בדיוק איפה האתר שלכם מאבד פניות.</p>
+    <ul class="meta">
+      <li><b>15</b> דקות בערך</li>
+      <li><b>12</b> בדיקות</li>
+      <li><b>0</b> ידע טכני</li>
+    </ul>
+    <figure class="fig"><img class="px" src="../../../assets/studio/pixel/dazed-px@4x.png?v=18" width="240" height="552" alt="המיני־מי הפיקסלי של דייב מרקוביץ׳, מעולף עם איקסים בעיניים, מחזיק מחשב נייד עם אתר ישן"></figure>
+  </div>
+  <div class="tear" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</div></header>
+
+<section class="sec" aria-labelledby="h-note"><div class="wrap">
+  <h2 class="sec-h" id="h-note">קודם, מילה ממני</h2>
+  <div class="intro">
+    <div class="note">
+      <p>שלום, אני דייב מרקוביץ׳, מעצב ובעלים של <bdi class="nw">3Shamrocks Studio</bdi> במודיעין.</p>
+      <p>רוב האתרים של עסקים קטנים לא מתים בבת אחת. הם פשוט מפסיקים לענות: טופס שלא מגיע, טלפון שלא נלחץ, שעות פתיחה של לפני שלוש שנים. מבחוץ הכול נראה בסדר, ובינתיים לקוחות הולכים למתחרה.</p>
+      <p>ריכזתי כאן את 12 הבדיקות שאני עושה ראשונות בכל אתר שאני פוגש. כל אחת לוקחת דקה או שתיים, ואת רובן אפשר לתקן לבד או עם הודעה אחת למי שבנה לכם את האתר.</p>
+      <p class="sig">בהצלחה, דייב מרקוביץ׳</p>
+    </div>
+    <div class="use tag">
+      <h3>איך משתמשים</h3>
+      <ol>
+        <li>מדפיסים, או פותחים בטלפון ליד המחשב.</li>
+        <li>עוברים על הבדיקות לפי הסדר. כל בדיקה מסבירה מה לבדוק ואיך.</li>
+        <li>מסמנים <b>עובר</b> בתחתית כל בדיקה שעברה.</li>
+        <li>סופרים את הסימנים, ובסוף המדריך רואים מה המצב ומה לתקן קודם.</li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec board-sec" aria-labelledby="h-board"><div class="wrap">
+  <h2 class="sec-h" id="h-board">12 הבדיקות במבט אחד</h2>
+  <p class="sec-sub">לחצו על בדיקה כדי לקפוץ אליה. הבדיקות עם הפס הכחול הן בדיקות נגישות.</p>
+  <ol class="board">
+<li class="bt" data-n="1"><a href="#c1"><span class="bt-n" aria-hidden="true">01</span><span class="bt-t"><span class="sr">בדיקה 1: </span>טלפון ומייל בנגיעה</span><span class="bt-box" aria-hidden="true"></span></a></li>
+<li class="bt" data-n="2"><a href="#c2"><span class="bt-n" aria-hidden="true">02</span><span class="bt-t"><span class="sr">בדיקה 2: </span>הטופס מגיע</span><span class="bt-box" aria-hidden="true"></span></a></li>
+<li class="bt" data-n="3"><a href="#c3"><span class="bt-n" aria-hidden="true">03</span><span class="bt-t"><span class="sr">בדיקה 3: </span>אין עמודים שבורים</span><span class="bt-box" aria-hidden="true"></span></a></li>
+<li class="bt" data-n="4"><a href="#c4"><span class="bt-n" aria-hidden="true">04</span><span class="bt-t"><span class="sr">בדיקה 4: </span>מנעול בלי אזהרה</span><span class="bt-box" aria-hidden="true"></span></a></li>
+<li class="bt" data-n="5"><a href="#c5"><span class="bt-n" aria-hidden="true">05</span><span class="bt-t"><span class="sr">בדיקה 5: </span>מהיר בטלפון</span><span class="bt-box" aria-hidden="true"></span></a></li>
+<li class="bt" data-n="6"><a href="#c6"><span class="bt-n" aria-hidden="true">06</span><span class="bt-t"><span class="sr">בדיקה 6: </span>גוגל מסכים עם האתר</span><span class="bt-box" aria-hidden="true"></span></a></li>
+<li class="bt" data-n="7"><a href="#c7"><span class="bt-n" aria-hidden="true">07</span><span class="bt-t"><span class="sr">בדיקה 7: </span>המלצות אמיתיות</span><span class="bt-box" aria-hidden="true"></span></a></li>
+<li class="bt" data-n="8"><a href="#c8"><span class="bt-n" aria-hidden="true">08</span><span class="bt-t"><span class="sr">בדיקה 8: </span>אותם פרטים בכל עמוד</span><span class="bt-box" aria-hidden="true"></span></a></li>
+<li class="bt is-a11y" data-n="9"><a href="#c9"><span class="bt-n" aria-hidden="true">09</span><span class="bt-t"><span class="sr">בדיקה 9: </span>הצהרת נגישות</span><span class="bt-box" aria-hidden="true"></span><span class="bt-a">נגישות</span></a></li>
+<li class="bt is-a11y" data-n="10"><a href="#c10"><span class="bt-n" aria-hidden="true">10</span><span class="bt-t"><span class="sr">בדיקה 10: </span>תמונות ומקלדת</span><span class="bt-box" aria-hidden="true"></span><span class="bt-a">נגישות</span></a></li>
+<li class="bt is-a11y" data-n="11"><a href="#c11"><span class="bt-n" aria-hidden="true">11</span><span class="bt-t"><span class="sr">בדיקה 11: </span>קריא בטלפון</span><span class="bt-box" aria-hidden="true"></span><span class="bt-a">נגישות</span></a></li>
+<li class="bt" data-n="12"><a href="#c12"><span class="bt-n" aria-hidden="true">12</span><span class="bt-t"><span class="sr">בדיקה 12: </span>האתר בהווה</span><span class="bt-box" aria-hidden="true"></span></a></li>
+  </ol>
+</div></section>
+
+<section class="sec" aria-labelledby="h-checks"><div class="wrap">
+  <h2 class="sec-h sr" id="h-checks">הבדיקות</h2>
+  <ol class="checks">
+
+<li class="ck tag" id="c1">
+ <article aria-labelledby="c1-t">
+  <header class="ck-h">
+   <span class="ck-n" aria-hidden="true">01</span>
+   <div class="ck-ht">
+    <p class="ck-k">בדיקה 1 מתוך 12 · דקה</p>
+    <h3 id="c1-t">הטלפון והמייל נלחצים בנגיעה</h3>
+    <p class="ck-what"><b>מה בודקים:</b> שאפשר להתקשר אליכם או לכתוב לכם בנגיעה אחת מהטלפון.</p>
+   </div>
+  </header>
+  <div class="ck-b">
+   <div class="ck-how"><h4>איך בודקים</h4><ol><li>פתחו את האתר בטלפון.</li><li>גללו לפרטי הקשר, בדרך כלל בתחתית העמוד או בעמוד צור קשר.</li><li>געו במספר הטלפון. נפתח החייגן עם המספר מוכן?</li><li>געו בכתובת המייל. נפתחת אפליקציית המייל?</li><li>אם יש כפתור וואטסאפ, נסו גם אותו.</li></ol></div>
+   <div class="ck-side">
+    <div class="ck-why"><h4>למה זה עולה לכם בפניות</h4><p>מי שמחפש מהטלפון לא יעתיק מספר ביד. אם הנגיעה לא עושה כלום, הוא חוזר לגוגל ולוחץ על העסק הבא ברשימה.</p></div>
+    <div class="ck-fix"><h4>התיקון</h4><p>לבקש ממי שבנה את האתר להפוך את המספר לקישור חיוג ואת המייל לקישור מייל. עבודה של דקות.</p></div>
+   </div>
+  </div>
+  <div class="ck-stub">
+   <label class="pass"><input type="checkbox" data-ck="1"><span class="box" aria-hidden="true"></span><span><span class="sr">בדיקה 1: </span>עובר</span></label>
+   <span class="stub-note">לא עובר? זה הדבר הבא ברשימה שלכם.</span>
+  </div>
+ </article>
+</li>
+
+<li class="ck tag" id="c2">
+ <article aria-labelledby="c2-t">
+  <header class="ck-h">
+   <span class="ck-n" aria-hidden="true">02</span>
+   <div class="ck-ht">
+    <p class="ck-k">בדיקה 2 מתוך 12 · 2 דקות</p>
+    <h3 id="c2-t">הטופס באמת מגיע</h3>
+    <p class="ck-what"><b>מה בודקים:</b> שפנייה מטופס האתר מגיעה למייל שאתם באמת קוראים.</p>
+   </div>
+  </header>
+  <div class="ck-b">
+   <div class="ck-how"><h4>איך בודקים</h4><ol><li>מלאו את טופס יצירת הקשר בשם שלכם, וכתבו בהודעה &quot;בדיקה&quot;.</li><li>שלחו, ובדקו שמופיעה הודעת תודה.</li><li>חכו כמה דקות ובדקו את המייל, כולל תיקיית הספאם.</li><li>לא הגיע תוך שעה? יש בעיה.</li></ol></div>
+   <div class="ck-side">
+    <div class="ck-why"><h4>למה זה עולה לכם בפניות</h4><p>טופס שבור נראה מבחוץ בדיוק כמו טופס תקין. הלקוח בטוח ששלח, ואתם לא יודעים שהוא קיים. ואלה הפניות הכי חמות, כי מי ששלח כבר החליט לפנות.</p></div>
+    <div class="ck-fix"><h4>התיקון</h4><p>לבדוק לאיזו כתובת הטופס שולח, ולבקש מהמפתח או מחברת האחסון שיחברו אותו כמו שצריך. אחרי כל שינוי באתר, שולחים בדיקה שוב.</p></div>
+   </div>
+  </div>
+  <div class="ck-stub">
+   <label class="pass"><input type="checkbox" data-ck="2"><span class="box" aria-hidden="true"></span><span><span class="sr">בדיקה 2: </span>עובר</span></label>
+   <span class="stub-note">לא עובר? זה הדבר הבא ברשימה שלכם.</span>
+  </div>
+ </article>
+</li>
+
+<li class="ck tag" id="c3">
+ <article aria-labelledby="c3-t">
+  <header class="ck-h">
+   <span class="ck-n" aria-hidden="true">03</span>
+   <div class="ck-ht">
+    <p class="ck-k">בדיקה 3 מתוך 12 · דקה</p>
+    <h3 id="c3-t">כל קישור בתפריט נפתח</h3>
+    <p class="ck-what"><b>מה בודקים:</b> שאין קישורים שבורים ואין עמודי &quot;הדף לא נמצא&quot;.</p>
+   </div>
+  </header>
+  <div class="ck-b">
+   <div class="ck-how"><h4>איך בודקים</h4><ol><li>במחשב, לחצו על כל פריט בתפריט העליון, אחד אחרי השני.</li><li>עשו אותו דבר בתפריט של הטלפון (שלושת הקווים).</li><li>לחצו גם על הקישורים בתחתית העמוד.</li><li>רשמו כל עמוד שנפתח ריק, עם הודעת שגיאה, או שלא נפתח בכלל.</li></ol></div>
+   <div class="ck-side">
+    <div class="ck-why"><h4>למה זה עולה לכם בפניות</h4><p>עמוד שבור מרגיש כמו חנות עם דלת נעולה. אנשים מסיקים שהעסק לא פעיל, גם כשאתם עובדים מבוקר עד לילה.</p></div>
+    <div class="ck-fix"><h4>התיקון</h4><p>לשלוח למי שמתחזק את האתר את רשימת הקישורים השבורים. עמוד שנמחק אפשר להפנות לעמוד קרוב.</p></div>
+   </div>
+  </div>
+  <div class="ck-stub">
+   <label class="pass"><input type="checkbox" data-ck="3"><span class="box" aria-hidden="true"></span><span><span class="sr">בדיקה 3: </span>עובר</span></label>
+   <span class="stub-note">לא עובר? זה הדבר הבא ברשימה שלכם.</span>
+  </div>
+ </article>
+</li>
+
+<li class="ck tag" id="c4">
+ <article aria-labelledby="c4-t">
+  <header class="ck-h">
+   <span class="ck-n" aria-hidden="true">04</span>
+   <div class="ck-ht">
+    <p class="ck-k">בדיקה 4 מתוך 12 · דקה</p>
+    <h3 id="c4-t">מנעול, ובלי אזהרה</h3>
+    <p class="ck-what"><b>מה בודקים:</b> שהאתר נפתח בכתובת מאובטחת (https) ובלי הודעת &quot;לא מאובטח&quot;.</p>
+   </div>
+  </header>
+  <div class="ck-b">
+   <div class="ck-how"><h4>איך בודקים</h4><ol><li>הקלידו בדפדפן את כתובת האתר בלי https, למשל example.co.il.</li><li>בדקו שהכתובת עוברת לבד ל־https.</li><li>ליד הכתובת צריך להופיע מנעול או סמל הגדרות, ולא &quot;לא מאובטח&quot;.</li><li>נסו פעם עם www ופעם בלי.</li></ol></div>
+   <div class="ck-side">
+    <div class="ck-why"><h4>למה זה עולה לכם בפניות</h4><p>דפדפנים מזהירים מפני אתרים לא מאובטחים, וחלק מהגולשים פשוט סוגרים את הלשונית. אף אחד לא ישאיר פרטים בטופס שהדפדפן אומר שהוא לא בטוח.</p></div>
+    <div class="ck-fix"><h4>התיקון</h4><p>חברת האחסון יכולה להפעיל תעודת אבטחה (SSL), ולרוב בלי עלות נוספת. בקשו גם הפניה אוטומטית ל־https.</p></div>
+   </div>
+  </div>
+  <div class="ck-stub">
+   <label class="pass"><input type="checkbox" data-ck="4"><span class="box" aria-hidden="true"></span><span><span class="sr">בדיקה 4: </span>עובר</span></label>
+   <span class="stub-note">לא עובר? זה הדבר הבא ברשימה שלכם.</span>
+  </div>
+ </article>
+</li>
+
+<li class="ck tag" id="c5">
+ <article aria-labelledby="c5-t">
+  <header class="ck-h">
+   <span class="ck-n" aria-hidden="true">05</span>
+   <div class="ck-ht">
+    <p class="ck-k">בדיקה 5 מתוך 12 · 2 דקות</p>
+    <h3 id="c5-t">נטען מהר בטלפון</h3>
+    <p class="ck-what"><b>מה בודקים:</b> שהאתר נפתח מהר גם ברשת סלולרית.</p>
+   </div>
+  </header>
+  <div class="ck-b">
+   <div class="ck-how"><h4>איך בודקים</h4><ol><li>היכנסו ל־pagespeed.web.dev, הכלי החינמי של גוגל.</li><li>הדביקו את כתובת האתר ולחצו על הכפתור לניתוח.</li><li>בחרו בתוצאות של הנייד.</li><li>ירוק זה טוב, כתום כדאי לשפר, אדום דחוף.</li><li>בונוס: כבו Wi-Fi בטלפון, פתחו את האתר וספרו שניות עד שרואים משהו שימושי.</li></ol></div>
+   <div class="ck-side">
+    <div class="ck-why"><h4>למה זה עולה לכם בפניות</h4><p>מי שמחפש מהטלפון לא מחכה. כל שנייה של מסך לבן היא עוד אדם שחוזר לתוצאות החיפוש.</p></div>
+    <div class="ck-fix"><h4>התיקון</h4><p>הסיבה הנפוצה היא תמונות כבדות. לבקש מהמפתח לכווץ תמונות ולהסיר תוספים שלא בשימוש.</p></div>
+   </div>
+  </div>
+  <div class="ck-stub">
+   <label class="pass"><input type="checkbox" data-ck="5"><span class="box" aria-hidden="true"></span><span><span class="sr">בדיקה 5: </span>עובר</span></label>
+   <span class="stub-note">לא עובר? זה הדבר הבא ברשימה שלכם.</span>
+  </div>
+ </article>
+</li>
+
+<li class="ck tag" id="c6">
+ <article aria-labelledby="c6-t">
+  <header class="ck-h">
+   <span class="ck-n" aria-hidden="true">06</span>
+   <div class="ck-ht">
+    <p class="ck-k">בדיקה 6 מתוך 12 · דקה</p>
+    <h3 id="c6-t">גוגל והאתר אומרים אותו דבר</h3>
+    <p class="ck-what"><b>מה בודקים:</b> שפרופיל העסק בגוגל מקשר לאתר, ושהשם, הטלפון ושעות הפתיחה זהים בשניהם.</p>
+   </div>
+  </header>
+  <div class="ck-b">
+   <div class="ck-how"><h4>איך בודקים</h4><ol><li>חפשו בגוגל את שם העסק שלכם.</li><li>בכרטיס העסק לחצו על הכפתור של האתר. הגעתם לאתר הנכון?</li><li>השוו שם, טלפון, כתובת ושעות פתיחה מול מה שכתוב באתר.</li><li>בדקו את אותו הדבר גם בגוגל מפות.</li></ol></div>
+   <div class="ck-side">
+    <div class="ck-why"><h4>למה זה עולה לכם בפניות</h4><p>כשהפרטים לא מתאימים, הלקוח לא יודע למי להאמין. ומי שהגיע בשעה שגוגל אמר שפתוח ומצא דלת סגורה, לא חוזר.</p></div>
+    <div class="ck-fix"><h4>התיקון</h4><p>לעדכן את הפרופיל ב־business.google.com עם חשבון הגוגל של העסק, ולוודא שבאתר מופיעים בדיוק אותם פרטים.</p></div>
+   </div>
+  </div>
+  <div class="ck-stub">
+   <label class="pass"><input type="checkbox" data-ck="6"><span class="box" aria-hidden="true"></span><span><span class="sr">בדיקה 6: </span>עובר</span></label>
+   <span class="stub-note">לא עובר? זה הדבר הבא ברשימה שלכם.</span>
+  </div>
+ </article>
+</li>
+
+<li class="ck tag" id="c7">
+ <article aria-labelledby="c7-t">
+  <header class="ck-h">
+   <span class="ck-n" aria-hidden="true">07</span>
+   <div class="ck-ht">
+    <p class="ck-k">בדיקה 7 מתוך 12 · דקה</p>
+    <h3 id="c7-t">המלצות אמיתיות, ולא מקום ריק</h3>
+    <p class="ck-what"><b>מה בודקים:</b> שיש באתר המלצות או ביקורות אמיתיות, ואין אזור &quot;מה אומרים עלינו&quot; ריק.</p>
+   </div>
+  </header>
+  <div class="ck-b">
+   <div class="ck-how"><h4>איך בודקים</h4><ol><li>עברו על דף הבית ועל עמוד אודות.</li><li>חפשו המלצות עם שם אמיתי, ואם אפשר גם תמונה או שם עסק.</li><li>בדקו שלא נשאר מקום להמלצות שעומד ריק, או &quot;לקוח מרוצה&quot; בלי שם.</li><li>בדקו שההמלצות לא ישנות מאוד.</li></ol></div>
+   <div class="ck-side">
+    <div class="ck-why"><h4>למה זה עולה לכם בפניות</h4><p>אנשים קונים מאנשים. המלצה אמיתית מורידה חשש, ומקום ריק משדר את ההפך: כאילו אין מי שימליץ.</p></div>
+    <div class="ck-fix"><h4>התיקון</h4><p>לבקש משלושה לקוחות מרוצים משפט או שניים ואישור לפרסם את השם. אם עוד אין, עדיף להסתיר את האזור עד שיהיו.</p></div>
+   </div>
+  </div>
+  <div class="ck-stub">
+   <label class="pass"><input type="checkbox" data-ck="7"><span class="box" aria-hidden="true"></span><span><span class="sr">בדיקה 7: </span>עובר</span></label>
+   <span class="stub-note">לא עובר? זה הדבר הבא ברשימה שלכם.</span>
+  </div>
+ </article>
+</li>
+
+<li class="ck tag" id="c8">
+ <article aria-labelledby="c8-t">
+  <header class="ck-h">
+   <span class="ck-n" aria-hidden="true">08</span>
+   <div class="ck-ht">
+    <p class="ck-k">בדיקה 8 מתוך 12 · דקה</p>
+    <h3 id="c8-t">אותם פרטים בכל עמוד</h3>
+    <p class="ck-what"><b>מה בודקים:</b> ששנות הניסיון, המחירים (אם יש), שעות הפתיחה והטלפון זהים בכל האתר.</p>
+   </div>
+  </header>
+  <div class="ck-b">
+   <div class="ck-how"><h4>איך בודקים</h4><ol><li>פתחו את דף הבית, אודות, שירותים וצור קשר.</li><li>רשמו מכל עמוד: שנות ניסיון, שעות, טלפון, כתובת ומחירים.</li><li>חפשו סתירות, למשל &quot;15 שנות ניסיון&quot; בעמוד אחד ו־&quot;12&quot; בעמוד אחר.</li><li>בדקו גם את תחתית העמוד.</li></ol></div>
+   <div class="ck-side">
+    <div class="ck-why"><h4>למה זה עולה לכם בפניות</h4><p>סתירה קטנה גורמת ללקוח לתהות מה עוד לא מעודכן. אמון נבנה מפרטים קטנים שמסתדרים.</p></div>
+    <div class="ck-fix"><h4>התיקון</h4><p>להחליט מה נכון, לעדכן בכל העמודים, ולשמור רשימה קצרה של הפרטים הרשמיים לעדכון הבא.</p></div>
+   </div>
+  </div>
+  <div class="ck-stub">
+   <label class="pass"><input type="checkbox" data-ck="8"><span class="box" aria-hidden="true"></span><span><span class="sr">בדיקה 8: </span>עובר</span></label>
+   <span class="stub-note">לא עובר? זה הדבר הבא ברשימה שלכם.</span>
+  </div>
+ </article>
+</li>
+
+<li class="ck tag is-a11y" id="c9">
+ <article aria-labelledby="c9-t">
+  <header class="ck-h">
+   <span class="ck-n" aria-hidden="true">09</span>
+   <div class="ck-ht">
+    <p class="ck-k">בדיקה 9 מתוך 12 · דקה · <span class="chip-a11y">נגישות</span></p>
+    <h3 id="c9-t">הצהרת נגישות עם איש קשר</h3>
+    <p class="ck-what"><b>מה בודקים:</b> שיש באתר עמוד הצהרת נגישות, ושכתוב בו למי פונים ואיך.</p>
+   </div>
+  </header>
+  <div class="ck-b">
+   <div class="ck-how"><h4>איך בודקים</h4><ol><li>חפשו בתחתית האתר קישור להצהרת נגישות.</li><li>פתחו אותו.</li><li>בדקו שיש שם איש קשר עם טלפון או מייל, ותאריך עדכון.</li><li>בדקו שהטקסט מתאר את האתר שלכם, ולא תבנית כללית.</li></ol></div>
+   <div class="ck-side">
+    <div class="ck-why"><h4>למה זה עולה לכם בפניות</h4><p>הצהרה עם איש קשר אמיתי נותנת לאנשים עם מוגבלות דרך לפנות אליכם במקום לוותר. <a href="https://3shamrocks.com/a11y/website-accessibility-law-israel.html">החוק בישראל קובע חובות נגישות לאתרים של עסקים רבים</a>.</p></div>
+    <div class="ck-fix"><h4>התיקון</h4><p>איך כותבים הצהרה כזו, צעד אחרי צעד: <a href="https://3shamrocks.com/a11y/accessibility-statement-guide.html">המדריך להצהרת נגישות</a>.</p></div>
+   </div>
+  </div>
+  <div class="ck-stub">
+   <label class="pass"><input type="checkbox" data-ck="9"><span class="box" aria-hidden="true"></span><span><span class="sr">בדיקה 9: </span>עובר</span></label>
+   <span class="stub-note">לא עובר? זה הדבר הבא ברשימה שלכם.</span>
+  </div>
+ </article>
+</li>
+
+<li class="ck tag is-a11y" id="c10">
+ <article aria-labelledby="c10-t">
+  <header class="ck-h">
+   <span class="ck-n" aria-hidden="true">10</span>
+   <div class="ck-ht">
+    <p class="ck-k">בדיקה 10 מתוך 12 · 2 דקות · <span class="chip-a11y">נגישות</span></p>
+    <h3 id="c10-t">תיאור לתמונות, ואתר שעובד עם המקלדת</h3>
+    <p class="ck-what"><b>מה בודקים:</b> שלתמונות החשובות יש תיאור טקסט, ושאפשר לעבור באתר עם מקש Tab בלבד.</p>
+   </div>
+  </header>
+  <div class="ck-b">
+   <div class="ck-how"><h4>איך בודקים</h4><ol><li>במחשב, פתחו את האתר ולחצו על אזור ריק בעמוד.</li><li>לחצו Tab שוב ושוב. צריך לראות מסגרת שזזה מקישור לקישור.</li><li>נסו להגיע לטופס ולשלוח אותו בלי עכבר (Enter במקום לחיצה).</li><li>לתמונות: הדביקו את כתובת האתר ב־wave.webaim.org, כלי חינמי שמסמן תמונות בלי תיאור.</li></ol></div>
+   <div class="ck-side">
+    <div class="ck-why"><h4>למה זה עולה לכם בפניות</h4><p>יש אנשים שגולשים עם קורא מסך או בלי עכבר. אם הם לא מגיעים לטופס, הפנייה שלהם הולכת למתחרה.</p></div>
+    <div class="ck-fix"><h4>התיקון</h4><p>לבקש מהמפתח להוסיף תיאור (alt) לתמונות ולהחזיר את מסגרת המיקוד של המקלדת. זה הבסיס של נגישות.</p></div>
+   </div>
+  </div>
+  <div class="ck-stub">
+   <label class="pass"><input type="checkbox" data-ck="10"><span class="box" aria-hidden="true"></span><span><span class="sr">בדיקה 10: </span>עובר</span></label>
+   <span class="stub-note">לא עובר? זה הדבר הבא ברשימה שלכם.</span>
+  </div>
+ </article>
+</li>
+
+<li class="ck tag is-a11y" id="c11">
+ <article aria-labelledby="c11-t">
+  <header class="ck-h">
+   <span class="ck-n" aria-hidden="true">11</span>
+   <div class="ck-ht">
+    <p class="ck-k">בדיקה 11 מתוך 12 · דקה · <span class="chip-a11y">נגישות</span></p>
+    <h3 id="c11-t">קריא בטלפון, גם באור יום</h3>
+    <p class="ck-what"><b>מה בודקים:</b> שהטקסט גדול מספיק ובולט מספיק מהרקע.</p>
+   </div>
+  </header>
+  <div class="ck-b">
+   <div class="ck-how"><h4>איך בודקים</h4><ol><li>פתחו את האתר בטלפון באור יום, אפילו ליד חלון.</li><li>קראו פסקה שלמה בלי להגדיל עם האצבעות.</li><li>חפשו אפור בהיר על לבן, טקסט על תמונה, או אותיות קטנטנות.</li><li>תנו למישהו מעל גיל 50 לקרוא. מקרב את הטלפון לפנים? יש בעיה.</li></ol></div>
+   <div class="ck-side">
+    <div class="ck-why"><h4>למה זה עולה לכם בפניות</h4><p>אם צריך להתאמץ כדי לקרוא, לא קוראים. וזה פוגע בדיוק באנשים שאולי הכי צריכים אתכם.</p></div>
+    <div class="ck-fix"><h4>התיקון</h4><p>טקסט כהה, גודל בסיס של 16 פיקסלים לפחות בטלפון, ובדיקת ניגודיות לפי WCAG AA. את זה המפתח יודע לבדוק.</p></div>
+   </div>
+  </div>
+  <div class="ck-stub">
+   <label class="pass"><input type="checkbox" data-ck="11"><span class="box" aria-hidden="true"></span><span><span class="sr">בדיקה 11: </span>עובר</span></label>
+   <span class="stub-note">לא עובר? זה הדבר הבא ברשימה שלכם.</span>
+  </div>
+ </article>
+</li>
+
+<li class="ck tag" id="c12">
+ <article aria-labelledby="c12-t">
+  <header class="ck-h">
+   <span class="ck-n" aria-hidden="true">12</span>
+   <div class="ck-ht">
+    <p class="ck-k">בדיקה 12 מתוך 12 · דקה</p>
+    <h3 id="c12-t">האתר חי בהווה</h3>
+    <p class="ck-what"><b>מה בודקים:</b> ששנת זכויות היוצרים בתחתית עדכנית, ושלא נשאר טקסט לדוגמה מהתבנית.</p>
+   </div>
+  </header>
+  <div class="ck-b">
+   <div class="ck-how"><h4>איך בודקים</h4><ol><li>גללו לתחתית. כתוב שם © עם שנה ישנה?</li><li>חפשו בעמוד (Ctrl+F במחשב) &quot;Lorem ipsum&quot;, &quot;כותרת לדוגמה&quot; או &quot;Your text here&quot;.</li><li>בדקו את הבלוג או החדשות. מתי עלה הפוסט האחרון?</li><li>חפשו מבצעים, אירועים ותאריכים שכבר עברו.</li></ol></div>
+   <div class="ck-side">
+    <div class="ck-why"><h4>למה זה עולה לכם בפניות</h4><p>שנה ישנה בתחתית ומבצע שפג מזמן אומרים ללקוח "אין פה אף אחד". זה בדיוק הרושם שגורם לסגור את הלשונית.</p></div>
+    <div class="ck-fix"><h4>התיקון</h4><p>לעדכן את השנה (או לבקש שתתעדכן לבד), למחוק טקסט לדוגמה ולהוריד מבצעים שפגו.</p></div>
+   </div>
+  </div>
+  <div class="ck-stub">
+   <label class="pass"><input type="checkbox" data-ck="12"><span class="box" aria-hidden="true"></span><span><span class="sr">בדיקה 12: </span>עובר</span></label>
+   <span class="stub-note">לא עובר? זה הדבר הבא ברשימה שלכם.</span>
+  </div>
+ </article>
+</li>
+  </ol>
+</div></section>
+
+<section class="sec score-sec" aria-labelledby="h-score"><div class="wrap">
+  <h2 class="sec-h" id="h-score">התוצאה שלכם</h2>
+  <p class="score-live" aria-live="polite">סימנתם <b id="cnt">0</b> מתוך 12</p>
+  <p class="sec-sub">ספרו כמה בדיקות סימנתם <b>עובר</b>, ומצאו את התגית שלכם.</p>
+  <div class="zones" id="zones">
+    <div class="zn tag z-g"><p class="r">11 עד 12</p><h3>יש דופק חזק</h3><p>האתר עובד בשבילכם. שווה לחזור על הבדיקה כל כמה חודשים, ובכל פעם שמשהו באתר משתנה.</p><p class="lab">ירוק: לשמור על הקצב</p></div>
+    <div class="zn tag z-y"><p class="r">7 עד 10</p><h3>יש דופק, אבל חלש</h3><p>רוב התיקונים קטנים. התחילו מבדיקות 1, 2 ו־4: הן הכי קרובות לפניות ולכסף.</p><p class="lab">צהוב: החייאה קלה</p></div>
+    <div class="zn tag z-r"><p class="r">0 עד 6</p><h3>האתר צריך טיפול</h3><p>כנראה שהאתר מפספס פניות כל שבוע. כדאי לטפל בזה לפני שמשקיעים עוד שקל בפרסום.</p><p class="lab">אדום: לטפל עכשיו</p></div>
+  </div>
+</div></section>
+
+<section class="close" aria-labelledby="h-close"><div class="wrap">
+  <div class="close-g">
+    <div>
+      <h2 id="h-close">רוצים שאעבור על זה איתכם?</h2>
+      <p>אם חלק מהבדיקות לא עברו, זה ממש בסדר. כך זה נראה כמעט בכל אתר שאני פוגש, ורוב התיקונים קטנים מכפי שזה נראה.</p>
+      <p>אם תרצו, אעבור על האתר שלכם בעצמי: את כל 12 הבדיקות ועוד כמה דברים שקשה לבדוק לבד. תקבלו ממני תמונה ברורה של מה עובד, מה לא, ומה הכי שווה לתקן קודם. ואם תרצו שגם אתקן, נדבר על זה. ואם תעדיפו לתקן לבד, הרשימה הזו שלכם.</p>
+      <a class="cta" href="https://3shamrocks.com/check/">לבדיקה של האתר שלכם</a>
+      <p class="sign">דייב מרקוביץ׳<small>3Shamrocks Studio · מודיעין · <a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a></small></p>
+    </div>
+    <figure class="fig2"><img class="px" src="../../../assets/studio/pixel/minime-px@4x.png?v=18" width="160" height="352" alt="המיני־מי הפיקסלי של דייב מרקוביץ׳, ער ומחייך"></figure>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 3Shamrocks Studio · דייב מרקוביץ׳ · <a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a></div></footer>
+
+<script>
+(function(){
+  var K='sol-guide-12-v1',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+  var boxes=document.querySelectorAll('input[data-ck]'),cnt=document.getElementById('cnt'),zones=document.getElementById('zones');
+  function sync(){
+    var n=0;
+    boxes.forEach(function(b){var i=b.getAttribute('data-ck'),t=document.querySelector('.bt[data-n="'+i+'"]');
+      if(b.checked){n++;t&&t.setAttribute('data-pass','')}else{t&&t.removeAttribute('data-pass')}});
+    cnt.textContent=n;
+    var any=Object.keys(st).length>0;
+    if(any){zones.setAttribute('data-zone',n>=11?'g':n>=7?'y':'r')}else{zones.removeAttribute('data-zone')}
+  }
+  boxes.forEach(function(b){var i=b.getAttribute('data-ck');b.checked=!!st[i];
+    b.addEventListener('change',function(){if(b.checked){st[i]=1}else{delete st[i]}
+      st._t=1;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}sync()})});
+  sync();
+})();
+</script>
+</body>
+</html>
