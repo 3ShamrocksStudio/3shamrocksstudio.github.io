@@ -238,7 +238,7 @@ var O={
   done:'בדרך כלל תוך 2 ימי עבודה תקבלו ממני דף בדיקה. אם זה מתאים, תגיע איתו גם הצעת מחיר מסודרת, עם תשלום מאובטח של החצי הראשון.',
   steps:[['בדרך כלל תוך 2 ימי עבודה','דף בדיקה, ואם זה מתאים, הצעת מחיר מסודרת, עם תשלום מאובטח של החצי הראשון.'],['אם לא מתאים','אגיד לכם, ולא תשלמו כלום.'],['3 עד 4 שבועות','לוגו מרוענן ואתר חדש, יחד איתכם.'],['לפני ההשקה','התשלום השני, ואז עולים לאוויר.'],['30 יום אחרי','תיקון באגים במה שבניתי, בלי תשלום.']]}
 };
-function ils(x){return '₪'+x.toLocaleString('en-US',{maximumFractionDigits:2})}
+function ils(x){return '₪'+x.toLocaleString('en-US',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})}
 if(typeof PRICE_A11Y==='number'&&PRICE_A11Y>0){O.a11y.n=PRICE_A11Y.toLocaleString('en-US');O.a11y.per='+ מע״מ (<bdi dir="ltr">'+ils(Math.round(PRICE_A11Y*118)/100)+'</bdi> כולל מע״מ), עד 10 עמודים או תבניות. משלמים רק אחרי שנאשר שזה מתאים.';O.a11y.lede='המחיר למעלה הוא לאתר של עד 10 עמודים או תבניות. לאתר גדול יותר אשלח שתי אפשרויות מחיר.'}
 var K='sb_publishable_ZSMgkwuVwKwqrMgEIlG4Nw_-CmQ_Yct',U='https://otkvebgrdiayjnqrytrn.supabase.co/rest/v1/rpc/pay_intake_submit';
 var $=function(i){return document.getElementById(i)};

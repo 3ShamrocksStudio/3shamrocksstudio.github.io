@@ -211,6 +211,8 @@ h1{grid-area:title;margin-bottom:26px}
   clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
 .cta::before{content:"";width:10px;height:24px;background:linear-gradient(var(--ink) 25%,var(--red) 25%,var(--red) 50%,var(--yellow) 50%,var(--yellow) 75%,var(--green) 75%)}
 .cta:hover{background:#fff}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.ctas .cta{margin-top:0}
+.cta-2{background:transparent;color:var(--paper)!important;box-shadow:inset 0 0 0 3px var(--paper)}.cta-2::before{display:none}.cta-2:hover{background:rgba(239,229,200,.12)}
 .cta:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 6px var(--paper)}
 .sign{margin-top:30px;font:900 22px/1.3 var(--fd);color:var(--paper)}
 .sign small{display:block;font:400 16px/1.5 var(--fb);color:rgba(239,229,200,.82);margin-top:4px}
@@ -300,7 +302,11 @@ html{scroll-behavior:smooth}
   .close-g{gap:18px;align-items:flex-end}.close-g>div{flex:1 1 0}
   .close .fig2 img{width:80px;filter:none}
   .cta{background:var(--ink);color:var(--paper)!important;font-size:15px;min-height:0;padding:10px 16px;margin-top:16px}
-  .cta::after{content:"  3shamrocks.com/check";font:700 9pt "3S Text He","3S Text Lat",sans-serif;direction:ltr;margin-inline-start:6px;opacity:.9}
+  .cta::after{content:"  3shamrocks.com/drafts/dtw/check";font:700 9pt "3S Text He","3S Text Lat",sans-serif;direction:ltr;margin-inline-start:6px;opacity:.9}
+  .ctas{display:block;margin-top:16px}
+  .ctas .cta{display:flex;width:max-content;white-space:nowrap;font-size:14px;margin-top:8px}
+  .cta-2{background:transparent;color:var(--ink)!important;box-shadow:inset 0 0 0 2px var(--ink)}
+  .cta-2::after{content:"  3shamrocks.com/drafts/dtw/start"}
   .sign{color:var(--ink);font-size:16px;margin-top:16px}
   .sign small{color:var(--ink-2);font-size:10pt}
   footer{background:none;color:var(--ink-2);font-size:9pt;padding:14px 0 0}
@@ -628,10 +634,10 @@ html{scroll-behavior:smooth}
    </div>
   </header>
   <div class="ck-b">
-   <div class="ck-how"><h4>איך בודקים</h4><ol><li>פתחו את האתר בטלפון באור יום, אפילו ליד חלון.</li><li>קראו פסקה שלמה בלי להגדיל עם האצבעות.</li><li>חפשו אפור בהיר על לבן, טקסט על תמונה, או אותיות קטנטנות.</li><li>תנו למישהו מעל גיל 50 לקרוא. מקרב את הטלפון לפנים? יש בעיה.</li></ol></div>
+   <div class="ck-how"><h4>איך בודקים</h4><ol><li>פתחו את האתר בטלפון באור יום, אפילו ליד חלון.</li><li>קראו פסקה שלמה בלי להגדיל עם האצבעות.</li><li>חפשו אפור בהיר על לבן, טקסט על תמונה, או אותיות קטנטנות.</li><li>תנו למישהו שמרכיב משקפי קריאה לקרוא. מקרב את הטלפון לפנים? יש בעיה.</li></ol></div>
    <div class="ck-side">
     <div class="ck-why"><h4>למה זה עולה לכם בפניות</h4><p>אם צריך להתאמץ כדי לקרוא, לא קוראים. וזה פוגע בדיוק באנשים שאולי הכי צריכים אתכם.</p></div>
-    <div class="ck-fix"><h4>התיקון</h4><p>טקסט כהה, גודל בסיס של 16 פיקסלים לפחות בטלפון, ובדיקת ניגודיות לפי WCAG AA. את זה המפתח יודע לבדוק.</p></div>
+    <div class="ck-fix"><h4>התיקון</h4><p>טקסט כהה, גודל בסיס של 16 פיקסלים לפחות בטלפון, ובדיקת ניגודיות לפי ת״י 5568. את זה המפתח יודע לבדוק.</p></div>
    </div>
   </div>
   <div class="ck-stub">
@@ -684,7 +690,7 @@ html{scroll-behavior:smooth}
       <h2 id="h-close">רוצים שאעבור על זה איתכם?</h2>
       <p>אם חלק מהבדיקות לא עברו, זה ממש בסדר. כך זה נראה כמעט בכל אתר שאני פוגש, ורוב התיקונים קטנים מכפי שזה נראה.</p>
       <p>אם תרצו, אעבור על האתר שלכם בעצמי: את כל 12 הבדיקות ועוד כמה דברים שקשה לבדוק לבד. תקבלו ממני תמונה ברורה של מה עובד, מה לא, ומה הכי שווה לתקן קודם. ואם תרצו שגם אתקן, נדבר על זה. ואם תעדיפו לתקן לבד, הרשימה הזו שלכם.</p>
-      <a class="cta" href="https://3shamrocks.com/check/">לבדיקה של האתר שלכם</a>
+      <div class="ctas"><a class="cta" href="https://3shamrocks.com/drafts/dtw/check/?src=guide">לבדיקה של האתר שלכם</a><a class="cta cta-2" href="https://3shamrocks.com/drafts/dtw/start/?p=a11y">להנגשת האתר לפי ת״י 5568</a></div>
       <p class="sign">דייב מרקוביץ׳<small>3Shamrocks Studio · מודיעין · <a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a></small></p>
     </div>
     <figure class="fig2"><img class="px" src="../../../assets/studio/pixel/minime-px@4x.png?v=18" width="160" height="352" alt="המיני־מי הפיקסלי של דייב מרקוביץ׳, ער ומחייך"></figure>
