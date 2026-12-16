@@ -96,6 +96,12 @@ h1{grid-area:title;margin-bottom:26px}
   .fig img{width:120px}
   h1{margin-bottom:22px}
 }
+@media(max-width:520px){
+  .h1-t{font-size:min(10vw,44px)}
+  .meta{gap:8px}
+  .meta li{padding:10px 12px 9px;font-size:14px;gap:7px}
+  .meta b{font-size:26px}
+}
 /* tear-off strip: carbon, red, yellow, green, right to left */
 .tear{display:flex;gap:6px;height:24px;position:relative;margin-top:6px}
 .tear::before{content:"";position:absolute;left:0;right:0;top:-9px;height:3px;background:repeating-linear-gradient(90deg,var(--ink) 0,var(--ink) 8px,transparent 8px,transparent 14px);opacity:.5}
