@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>מתחילים | 3Shamrocks Studio</title>
-<meta name="description" content="כמה פרטים על העסק והאתר, ואז תשלום מאובטח ב-morning. דייב מרקוביץ׳, 3Shamrocks Studio.">
+<meta name="description" content="כמה פרטים על העסק והאתר, ואז הצעת מחיר מסודרת, עם תשלום מאובטח. דייב מרקוביץ׳, 3Shamrocks Studio.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -17,8 +17,9 @@
 <!--
   Start page for the "Is your website still alive?" offers. © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
   Brand: 3SDS live studio set, same tokens as /drafts/dtw/. Source object: the morning receipt slip the buyer gets.
-  Flow: details first (saved by pay_intake_submit), then the morning pay link. Monthly pays here; Revive and New face
-  get a one-page check first and the pay link by email (packages.md fit rules). Pay links live in PAY below.
+  Flow: details first (saved by pay_intake_submit), then a quote with secure payment by email. Every offer here is
+  quote-first (ladder-redteam.md, 16 Dec): a11y (default), care (yearly), active (monthly, weekly-changing sites only),
+  revive, newface. The old monthly check is dropped. Pay links live in PAY below; empty = by email.
 -->
 <style>
 :root{
@@ -149,9 +150,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justif
 
 <main id="main">
   <section class="top wrap" aria-labelledby="h1">
-    <h1 id="h1">מתחילים את הדופק החודשי</h1>
-    <p class="price" id="price"><span class="num"><bdi dir="ltr"><span class="ils">₪</span>290</bdi></span><small>לחודש + מע״מ (<bdi dir="ltr">₪342.20</bdi> לחודש). מבטלים מתי שרוצים.</small></p>
-    <p class="lede" id="lede">כמה פרטים על העסק והאתר, ואז תשלום מאובטח ב-<bdi>morning</bdi>.</p>
+    <h1 id="h1">מתחילים את הנגשת האתר</h1>
+    <p class="price" id="price"><span class="num"><bdi dir="ltr"><span class="ils">₪</span>1,490</bdi></span><small>+ מע״מ (<bdi dir="ltr">₪1,758.20</bdi> כולל מע״מ), עד 10 עמודים או תבניות. משלמים רק אחרי שנאשר שזה מתאים.</small></p>
+    <p class="lede" id="lede">המחיר למעלה הוא לאתר של עד 10 עמודים או תבניות. לאתר גדול יותר אשלח שתי אפשרויות מחיר.</p>
   </section>
 
   <div class="wrap grid">
@@ -174,7 +175,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justif
         <div class="fld wide"><label for="notes">משהו שחשוב שאדע? <span class="opt">(לא חובה)</span></label><textarea id="notes" name="notes" maxlength="800"></textarea></div>
         <div class="hp" aria-hidden="true"><label for="hp">לא למלא</label><input id="hp" name="hp" type="text" tabindex="-1" autocomplete="off"></div>
         <label class="ok"><input id="ok" type="checkbox" required><span id="ok-t">מאשרים שדייב מרקוביץ׳ ישמור את הפרטים האלה וישתמש בהם רק כדי לתת את השירות ולדבר איתנו עליו.</span></label>
-        <div class="go"><button class="btn btn-primary" id="go" type="submit">להמשך לתשלום</button><p class="msg" id="msg" role="status" aria-live="polite"></p></div>
+        <div class="go"><button class="btn btn-primary" id="go" type="submit">לשלוח את הפרטים</button><p class="msg" id="msg" role="status" aria-live="polite"></p></div>
       </form>
       <div class="done" id="done" hidden tabindex="-1">
         <h2 id="d-h" tabindex="-1">הפרטים אצלי</h2>
@@ -189,7 +190,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justif
       <div class="slip">
         <div class="slip-h"><strong id="slip-h">מה קורה מכאן</strong><span>3SHAMROCKS</span></div>
         <ol id="steps"></ol>
-        <div class="tot"><span id="tot-l">לתשלום היום</span><b><bdi dir="ltr" id="tot">₪342.20</bdi></b></div>
+        <div class="tot"><span id="tot-l">לתשלום היום</span><b><bdi dir="ltr" id="tot">₪0</bdi></b></div>
         <span class="stamp" id="stamp" aria-hidden="true">כולל מע״מ</span>
       </div>
       <p class="who"><img src="/assets/studio/dave-portrait-cut.webp" alt="" width="56" height="56" loading="lazy"><span>את כל העבודה אני עושה בעצמי, דייב מרקוביץ׳. שאלה לפני שמתחילים? <a href="mailto:dave@3shamrocks.com"><bdi dir="ltr">dave@3shamrocks.com</bdi></a></span></p>
@@ -209,29 +210,36 @@ var PRICE_A11Y=1490;
    Shape: {name:'שם המוטב',bank:'שם הבנק ומספרו',branch:'מספר סניף',account:'מספר חשבון'}. Never guess these. */
 var BANK=null;
 /* morning pay links (תשלומים > לינקים לתשלום). Empty = the pay link goes out by email instead. */
-var PAY={monthly:'',revive:'',newface:'',a11y:''};
+var PAY={a11y:'',care:'',active:'',revive:'',newface:''};
 var O={
- monthly:{h:'מתחילים את הדופק החודשי',n:'290',per:'לחודש + מע״מ (<bdi dir="ltr">₪342.20</bdi> לחודש). מבטלים מתי שרוצים.',
-  lede:'כמה פרטים על העסק והאתר, ואז תשלום מאובטח ב-<bdi>morning</bdi>.',direct:true,go:'להמשך לתשלום',tot:'₪342.20',totl:'לתשלום היום',
-  steps:[['היום','קבלה במייל מ-morning, מיד אחרי התשלום.'],['תוך יום עבודה','מייל ממני. אם צריך, אבקש גישה לאתר ולפרופיל בגוגל.'],['תוך 5 ימי עבודה','הדוח הראשון: מה מצאתי, ו-3 הדברים לתקן קודם.'],['כל חודש','בדיקה, דוח, ועד שעה של תיקונים קטנים, כשיש לי גישה לאתר.'],['מתי שרוצים','מבטלים במייל אחד אליי, והחיוב הבא לא יוצא.']]},
+ a11y:{h:'מתחילים את הנגשת האתר',n:null,per:'',
+  lede:'קודם אני עובר על האתר ועל הבדיקה, ושולח לכם הצעת מחיר מסודרת, עם תשלום מאובטח. רק אחר כך משלמים.',direct:false,go:'לשלוח את הפרטים',tot:'₪0',totl:'לתשלום היום',
+  done:'בדרך כלל תוך 2 ימי עבודה תקבלו ממני מייל: מה אתקן באתר, לוח זמנים, והצעת מחיר מסודרת, עם תשלום מאובטח. לאתר של יותר מ-10 עמודים, שתי אפשרויות מחיר.',
+  steps:[['בדרך כלל תוך 2 ימי עבודה','מה אתקן ולוח זמנים, והצעת מחיר מסודרת, עם תשלום מאובטח. לאתר של יותר מ-10 עמודים, שתי אפשרויות מחיר.'],['אם לא מתאים','אגיד לכם, ולא תשלמו כלום.'],['אחרי התשלום','קובעים יחד יום התחלה. עד 7 ימי עבודה ממנו, מהרגע שיש לי גישת עורך לאתר.'],['בסוף','הצהרת נגישות, רשימת לפני ואחרי עם צילומי מסך, ו-14 יום שבהם כל מה שברשימה ונשבר שוב מתוקן בלי תשלום.']]},
+ care:{h:'מתחילים תחזוקת נגישות שנתית',n:'990',per:'לשנה + מע״מ (<bdi dir="ltr">₪1,168.20</bdi> לשנה). חודש לפני סוף השנה אשלח תזכורת, ותחליטו אם להמשיך.',
+  lede:'התחזוקה השנתית שומרת על אתר שכבר הונגש. קודם אני מסתכל על האתר, ואז שולח הצעת מחיר מסודרת, עם תשלום מאובטח.',direct:false,go:'לשלוח את הפרטים',tot:'₪0',totl:'לתשלום היום',
+  done:'בדרך כלל תוך 2 ימי עבודה תקבלו ממני מייל: מבט על האתר, והצעת מחיר מסודרת, עם תשלום מאובטח. אם האתר עוד לא הונגש, אציע להתחיל מההנגשה.',
+  steps:[['בדרך כלל תוך 2 ימי עבודה','מבט על האתר, והצעת מחיר מסודרת, עם תשלום מאובטח.'],['אם לא מתאים','אגיד לכם, ולא תשלמו כלום.'],['כל 3 חודשים','בדיקת נגישות, ועוד עד 2 בדיקות בשנה אחרי עדכון גדול של הפלטפורמה או התבנית.'],['כל השנה','הצהרת הנגישות נשארת נכונה, יומן עם תאריכים, ועד 4 שעות של תיקונים או עריכות קטנות.']]},
+ active:{h:'מתחילים ליווי פעיל',n:'390',per:'לחודש + מע״מ (<bdi dir="ltr">₪460.20</bdi> לחודש). ממשיכים חודש בחודש.',
+  lede:'ליווי פעיל מתאים לאתר שמשתנה כל שבוע. קודם אני מסתכל על האתר, ואז שולח הצעת מחיר מסודרת, עם תשלום מאובטח.',direct:false,go:'לשלוח את הפרטים',tot:'₪0',totl:'לתשלום היום',
+  done:'בדרך כלל תוך 2 ימי עבודה תקבלו ממני מייל: מבט על האתר, והצעת מחיר מסודרת, עם תשלום מאובטח. לאתר שמשתנה פחות, אציע את התחזוקה השנתית.',
+  steps:[['בדרך כלל תוך 2 ימי עבודה','מבט על האתר, והצעת מחיר מסודרת, עם תשלום מאובטח.'],['אם לא מתאים','אגיד לכם, ולא תשלמו כלום.'],['כל חודש','עד 2.5 שעות של עריכות שתבקשו (שעות שלא נוצלו לא עוברות הלאה). כל עריכה נבדקת לנגישות לפני שהיא עולה.'],['עבודה גדולה','עבודה של יותר מ-2.5 שעות, כמו דף חדש, מקבלת קודם הצעת מחיר.'],['מתי שרוצים','אפשר לעצור בכל חודש, במייל אחד אליי.']]},
  revive:{h:'מתחילים את ההחייאה',n:'3,400',per:'+ מע״מ (<bdi dir="ltr">₪4,012</bdi>). מחיר קבוע.',
   lede:'קודם אני מסתכל על האתר, כדי לוודא שההחייאה היא מה שהוא צריך. רק אחר כך משלמים.',direct:false,go:'לשלוח את הפרטים',tot:'₪0',totl:'לתשלום היום',
-  steps:[['תוך יום עבודה','דף בדיקה של האתר, וקישור לתשלום מאובטח ב-morning אם ההחייאה מתאימה.'],['אם לא מתאים','אגיד לכם, ולא תשלמו כלום.'],['אחרי התשלום','7 ימי עבודה מהרגע שיש לי גישה לאתר.'],['בסוף','דוח לפני ואחרי, וחודש ראשון של הדופק החודשי בלי תשלום.']]},
+  done:'בדרך כלל תוך 2 ימי עבודה תקבלו ממני דף בדיקה של האתר. אם ההחייאה מתאימה, תגיע איתו גם הצעת מחיר מסודרת, עם תשלום מאובטח.',
+  steps:[['בדרך כלל תוך 2 ימי עבודה','דף בדיקה של האתר, ואם ההחייאה מתאימה, הצעת מחיר מסודרת, עם תשלום מאובטח.'],['אם לא מתאים','אגיד לכם, ולא תשלמו כלום.'],['אחרי התשלום','7 ימי עבודה מהרגע שיש לי גישה לאתר.'],['בסוף','דוח לפני ואחרי.']]},
  newface:{h:'מתחילים את הפנים החדשות',n:'9,800',per:'+ מע״מ. חצי בהתחלה (<bdi dir="ltr">₪5,782</bdi> כולל מע״מ) וחצי לפני ההשקה.',
   lede:'קודם אני מסתכל על האתר והמותג, כדי לוודא שזה מה שהעסק צריך. רק אחר כך משלמים.',direct:false,go:'לשלוח את הפרטים',tot:'₪0',totl:'לתשלום היום',
-  steps:[['תוך יום עבודה','דף בדיקה, וקישור לתשלום הראשון ב-morning אם זה מתאים.'],['אם לא מתאים','אגיד לכם, ולא תשלמו כלום.'],['3 עד 4 שבועות','לוגו מרוענן ואתר חדש, יחד איתכם.'],['לפני ההשקה','התשלום השני, ואז עולים לאוויר.'],['30 יום אחרי','תיקון באגים במה שבניתי בלי תשלום, וחודשיים של הדופק החודשי.']]},
- a11y:{h:'מתחילים את הנגשת האתר',n:null,per:'',
-  lede:'קודם אני עובר על האתר ועל הבדיקה, ושולח לכם הצעה מסודרת: מה אתקן, תוך כמה זמן וכמה זה עולה. רק אחר כך משלמים.',direct:false,go:'לשלוח את הפרטים',tot:'₪0',totl:'לתשלום היום',
-  done:'תוך יום עבודה תקבלו ממני הצעה מסודרת במייל: מה אתקן באתר, לוח זמנים ומחיר. אם זה מתאים, יהיה בה גם קישור לתשלום מאובטח ב-<bdi>morning</bdi>.',
-  steps:[['תוך יום עבודה','הצעה מסודרת במייל: מה אתקן, לוח זמנים ומחיר. לאתר של יותר מ-10 עמודים, שתי אפשרויות מחיר.'],['אם לא מתאים','אגיד לכם, ולא תשלמו כלום.'],['אחרי התשלום','קובעים יחד יום התחלה. עד 7 ימי עבודה ממנו, מהרגע שיש לי גישת עורך לאתר.'],['בסוף','הצהרת נגישות, רשימת לפני ואחרי עם צילומי מסך, ו-14 יום שבהם כל מה שברשימה ונשבר שוב מתוקן בלי תשלום.']]}
+  done:'בדרך כלל תוך 2 ימי עבודה תקבלו ממני דף בדיקה. אם זה מתאים, תגיע איתו גם הצעת מחיר מסודרת, עם תשלום מאובטח של החצי הראשון.',
+  steps:[['בדרך כלל תוך 2 ימי עבודה','דף בדיקה, ואם זה מתאים, הצעת מחיר מסודרת, עם תשלום מאובטח של החצי הראשון.'],['אם לא מתאים','אגיד לכם, ולא תשלמו כלום.'],['3 עד 4 שבועות','לוגו מרוענן ואתר חדש, יחד איתכם.'],['לפני ההשקה','התשלום השני, ואז עולים לאוויר.'],['30 יום אחרי','תיקון באגים במה שבניתי, בלי תשלום.']]}
 };
 function ils(x){return '₪'+x.toLocaleString('en-US',{maximumFractionDigits:2})}
-if(typeof PRICE_A11Y==='number'&&PRICE_A11Y>0){O.a11y.n=PRICE_A11Y.toLocaleString('en-US');O.a11y.per='+ מע״מ (<bdi dir="ltr">'+ils(Math.round(PRICE_A11Y*118)/100)+'</bdi> כולל מע״מ), עד 10 עמודים או תבניות. משלמים רק אחרי שנאשר שזה מתאים.'}
+if(typeof PRICE_A11Y==='number'&&PRICE_A11Y>0){O.a11y.n=PRICE_A11Y.toLocaleString('en-US');O.a11y.per='+ מע״מ (<bdi dir="ltr">'+ils(Math.round(PRICE_A11Y*118)/100)+'</bdi> כולל מע״מ), עד 10 עמודים או תבניות. משלמים רק אחרי שנאשר שזה מתאים.';O.a11y.lede='המחיר למעלה הוא לאתר של עד 10 עמודים או תבניות. לאתר גדול יותר אשלח שתי אפשרויות מחיר.'}
 var K='sb_publishable_ZSMgkwuVwKwqrMgEIlG4Nw_-CmQ_Yct',U='https://otkvebgrdiayjnqrytrn.supabase.co/rest/v1/rpc/pay_intake_submit';
 var $=function(i){return document.getElementById(i)};
-var p=(new URLSearchParams(location.search).get('p')||'monthly').toLowerCase(); if(!Object.prototype.hasOwnProperty.call(O,p))p='monthly';
+var p=(new URLSearchParams(location.search).get('p')||'a11y').toLowerCase(); if(!Object.prototype.hasOwnProperty.call(O,p))p='a11y';
 var o=O[p];
-if(o.direct&&!PAY[p]){o.go='לשלוח את הפרטים';o.tot='₪342.20';o.totl='לחודש, כולל מע״מ';o.lede='כמה פרטים על העסק והאתר. קישור לתשלום מאובטח ב-<bdi>morning</bdi> יגיע אליכם במייל.';o.steps.splice(0,2,['תוך יום עבודה','מייל ממני עם קישור לתשלום מאובטח ב-morning. אם צריך, אבקש גם גישה לאתר ולפרופיל בגוגל.']);}
+if(o.direct&&!PAY[p]){o.go='לשלוח את הפרטים';o.lede='כמה פרטים על העסק והאתר, ו'+'הצעת מחיר מסודרת, עם תשלום מאובטח'+' תגיע אליכם במייל.';}
 document.title=o.h+' | 3Shamrocks Studio';
 $('h1').textContent=o.h;
 $('price').innerHTML=o.n?'<span class="num"><bdi dir="ltr"><span class="ils">₪</span>'+o.n+'</bdi></span><small>'+o.per+'</small>':'<span class="say">המחיר נשלח אליכם במייל עם הצעה מסודרת</span>';
@@ -252,7 +260,7 @@ function showBank(ref){
   box.hidden=false;
 }
 var MAIL='<a href="mailto:dave@3shamrocks.com"><bdi dir="ltr">dave@3shamrocks.com</bdi></a>';
-var ERR={bad_email:'האימייל לא נראה תקין. אפשר לבדוק שוב?',no_consent:'כדי להמשיך, צריך לסמן את האישור.',missing:'חסר שם, שם עסק או כתובת אתר.',rate_limited:'יותר מדי ניסיונות היום. אפשר לכתוב לי ישירות ל-'+MAIL+'.',generic:'משהו נתקע אצלי. אפשר לנסות שוב בעוד דקה, או לכתוב לי ל-'+MAIL+'.'};
+var ERR={bad_offer:'את הבקשה הזו עוד לא הצלחתי לשמור כאן. כתבו לי ל-'+MAIL+', ואחזור אליכם עם הצעת מחיר מסודרת, עם תשלום מאובטח.',bad_email:'האימייל לא נראה תקין. אפשר לבדוק שוב?',no_consent:'כדי להמשיך, צריך לסמן את האישור.',missing:'חסר שם, שם עסק או כתובת אתר.',rate_limited:'יותר מדי ניסיונות היום. אפשר לכתוב לי ישירות ל-'+MAIL+'.',generic:'משהו נתקע אצלי. אפשר לנסות שוב בעוד דקה, או לכתוב לי ל-'+MAIL+'.'};
 $('f').addEventListener('submit',function(e){
   e.preventDefault();
   var msg=$('msg'),btn=$('go');msg.className='msg';msg.textContent='';
@@ -277,11 +285,11 @@ $('f').addEventListener('submit',function(e){
     if(o.direct&&link){
       $('d-p').innerHTML='עכשיו נשאר רק התשלום. הוא נפתח בחלון חדש, באתר המאובטח של <bdi>morning</bdi>.'+ref;
       var a=$('pay');a.href=link;a.hidden=false;
-      $('d-fine').textContent='חיוב חודשי קבוע של ₪342.20 בכרטיס, כולל מע״מ. הקבלה מגיעה במייל מ-morning.';
+      $('d-fine').textContent='הקבלה מגיעה במייל מ-morning.';
     }else if(o.direct){
-      $('d-p').innerHTML='קישור לתשלום מאובטח ב-<bdi>morning</bdi> יגיע אליכם במייל תוך יום עבודה.'+ref;
+      $('d-p').innerHTML='הצעת מחיר מסודרת, עם תשלום מאובטח תגיע אליכם במייל, בדרך כלל תוך 2 ימי עבודה.'+ref;
     }else{
-      $('d-p').innerHTML=(o.done||'תוך יום עבודה תקבלו ממני דף בדיקה של האתר. אם זה מתאים, יהיה בו גם קישור לתשלום מאובטח ב-<bdi>morning</bdi>.')+ref;
+      $('d-p').innerHTML=(o.done||'בדרך כלל תוך 2 ימי עבודה תקבלו ממני דף בדיקה של האתר. אם זה מתאים, תגיע איתו גם הצעת מחיר מסודרת, עם תשלום מאובטח.')+ref;
     }
     if(!link)showBank(j.ref);
     $('d-h').focus();
