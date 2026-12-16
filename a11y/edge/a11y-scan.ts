@@ -13,6 +13,7 @@ const SB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
 const FREE_PER_HOUR = 10;
 const PAID_PER_HOUR_IP = 40;
 const PAID_PER_KEY_DAY = 10;
+const CREDIT_PER_KEY_DAY = 60; // studio credit packs: many client sites a day
 const FREE_TOP = 5;
 const MON_HISTORY = 30; // rows returned to the buyer
 const MON_BATCH = 5; // monitor sites re-checked per hourly cron run
@@ -224,15 +225,53 @@ async function verifyLicense(key: string, productId: string): Promise<{ ok: bool
   }
 }
 // One key field for both products: the one-time report, then (if configured) the monitor membership.
-async function verifyAny(key: string, cfg: Record<string, string>): Promise<{ ok: boolean; reason?: string; tier?: "report" | "monitor" }> {
+// Studio credit packs (config 'gumroad_credit_products' = JSON {"<product id>": <credits>}): one credit = one client site.
+function creditProducts(cfg: Record<string, string>): [string, number][] {
+  try {
+    const m = JSON.parse(cfg.gumroad_credit_products || "{}");
+    return Object.entries(m).filter(([id, n]) => /^[A-Za-z0-9_=-]{1,64}$/.test(id) && Number.isInteger(n) && (n as number) > 0 && (n as number) <= 1000) as [string, number][];
+  } catch {
+    return [];
+  }
+}
+async function verifyAny(key: string, cfg: Record<string, string>): Promise<{ ok: boolean; reason?: string; tier?: "report" | "monitor" | "credits"; credits?: number }> {
   const a = await verifyLicense(key, cfg.gumroad_product_id);
   if (a.ok) return { ...a, tier: "report" };
+  if (a.reason === "license_revoked") return a;
+  let failed = a.reason === "license_check_failed";
   const mon = cfg.gumroad_monitor_product_id;
-  if (a.reason === "license_revoked" || !mon) return a;
-  const b = await verifyLicense(key, mon);
-  if (b.ok) return { ...b, tier: "monitor" };
-  if (b.reason === "license_revoked") return b;
-  return a.reason === "license_check_failed" || b.reason === "license_check_failed" ? { ok: false, reason: "license_check_failed" } : { ok: false, reason: "license_invalid" };
+  if (mon) {
+    const b = await verifyLicense(key, mon);
+    if (b.ok) return { ...b, tier: "monitor" };
+    if (b.reason === "license_revoked") return b;
+    failed = failed || b.reason === "license_check_failed";
+  }
+  for (const [pid, n] of creditProducts(cfg)) {
+    const c = await verifyLicense(key, pid);
+    if (c.ok) return { ok: true, tier: "credits", credits: n };
+    if (c.reason === "license_revoked") return c;
+    failed = failed || c.reason === "license_check_failed";
+  }
+  return failed ? { ok: false, reason: "license_check_failed" } : { ok: false, reason: "license_invalid" };
+}
+// Sites a credit key has paid for. A site already paid for can be checked again at no cost.
+async function creditSites(keyHash: string): Promise<string[]> {
+  const rows = await rest(`a11y_credit_domains?key_hash=eq.${keyHash}&select=domain`);
+  return (rows || []).map((r: any) => r.domain);
+}
+async function useCredit(keyHash: string, host: string, total: number): Promise<{ ok: boolean; used: number }> {
+  const have = await creditSites(keyHash);
+  if (have.includes(host)) return { ok: true, used: have.length };
+  if (have.length >= total) return { ok: false, used: have.length };
+  try {
+    await rest("a11y_credit_domains", { method: "POST", headers: { Prefer: "return=minimal,resolution=ignore-duplicates" }, body: JSON.stringify({ key_hash: keyHash, domain: host }) });
+  } catch { /* re-read below */ }
+  const after = await creditSites(keyHash);
+  if (after.length > total && !have.includes(host)) { // a parallel request took the last credit
+    await rest(`a11y_credit_domains?key_hash=eq.${keyHash}&domain=eq.${encodeURIComponent(host)}`, { method: "DELETE", headers: { Prefer: "return=minimal" } }).catch(() => {});
+    return { ok: false, used: total };
+  }
+  return { ok: after.includes(host), used: after.length };
 }
 async function boundDomain(keyHash: string): Promise<string | null> {
   const rows = await rest(`a11y_licenses?key_hash=eq.${keyHash}&select=domain`);
@@ -476,7 +515,8 @@ Deno.serve(async (req) => {
       const c = await config();
       const on = c.paid_enabled === "true" && !!c.gumroad_product_id;
       const mon = on && !!c.gumroad_monitor_product_id && !!c.monitor_buy_url;
-      return json({ ok: true, engine: ENGINE_VERSION, paid_enabled: on, buy_url: on ? c.buy_url || null : null, monitor_enabled: mon, monitor_buy_url: mon ? c.monitor_buy_url : null, weights: WEIGHTS, free_per_hour: FREE_PER_HOUR });
+      const cr = on && creditProducts(c).length > 0;
+      return json({ ok: true, engine: ENGINE_VERSION, paid_enabled: on, buy_url: on ? c.buy_url || null : null, monitor_enabled: mon, monitor_buy_url: mon ? c.monitor_buy_url : null, credits_enabled: cr, weights: WEIGHTS, free_per_hour: FREE_PER_HOUR });
     } catch {
       return err("unavailable", 503);
     }
@@ -525,7 +565,9 @@ Deno.serve(async (req) => {
   const monOn = paidOn && !!cfg.gumroad_monitor_product_id && !!cfg.monitor_buy_url;
   let paid = false;
   let keyHash = "";
-  let tier: "report" | "monitor" | "" = "";
+  let tier: "report" | "monitor" | "credits" | "" = "";
+  let creditTotal = 0;
+  let creditUsed = 0;
   if (license) {
     if (!paidOn) return err("paid_not_available", 400);
     const n = await hitCounter("ipl:" + ipHash, hour.toISOString());
@@ -534,11 +576,19 @@ Deno.serve(async (req) => {
     if (!v.ok) return err(v.reason!, 402);
     tier = v.tier!;
     keyHash = await sha256("lic|" + license);
-    // refuse early if bound elsewhere; bind only after the page was fetched and parsed
-    const cur = await boundDomain(keyHash);
-    if (cur && cur !== baseHost(target.hostname)) return err("license_other_domain", 403, { bound_domain: cur });
+    if (tier === "credits") {
+      creditTotal = v.credits || 0;
+      const sites = await creditSites(keyHash);
+      creditUsed = sites.length;
+      if (!sites.includes(baseHost(target.hostname)) && creditUsed >= creditTotal) return err("credits_used_up", 402, { credits: creditTotal, used: creditUsed });
+    } else {
+      // refuse early if bound elsewhere; bind only after the page was fetched and parsed
+      const cur = await boundDomain(keyHash);
+      if (cur && cur !== baseHost(target.hostname)) return err("license_other_domain", 403, { bound_domain: cur });
+    }
+    const cap = tier === "credits" ? CREDIT_PER_KEY_DAY : PAID_PER_KEY_DAY;
     const used = await hitCounter("lic:" + keyHash, day.toISOString());
-    if (used > PAID_PER_KEY_DAY) return err("license_daily_cap", 429, { cap: PAID_PER_KEY_DAY });
+    if (used > cap) return err("license_daily_cap", 429, { cap });
     paid = true;
   } else {
     const n = await hitCounter("ip:" + ipHash, hour.toISOString());
@@ -553,7 +603,11 @@ Deno.serve(async (req) => {
   const gate = gatePage(page.html);
   if ("error" in gate) return err(gate.error, 422);
   const doc = gate.doc;
-  if (paid) {
+  if (paid && tier === "credits") {
+    const c = await useCredit(keyHash, baseHost(finalUrl.hostname), creditTotal);
+    if (!c.ok) return err("credits_used_up", 402, { credits: creditTotal, used: c.used });
+    creditUsed = c.used;
+  } else if (paid) {
     const b = await bindDomain(keyHash, baseHost(finalUrl.hostname));
     if (!b.ok) return err("license_other_domain", 403, { bound_domain: b.bound });
   }
@@ -593,6 +647,7 @@ Deno.serve(async (req) => {
     paid,
     tier: paid ? tier : null,
     ...(monitor ? { monitor } : {}),
+    ...(paid && tier === "credits" ? { credits: { total: creditTotal, used: creditUsed, left: Math.max(0, creditTotal - creditUsed) } } : {}),
     lang,
     url: page.finalUrl,
     host: finalUrl.hostname,
