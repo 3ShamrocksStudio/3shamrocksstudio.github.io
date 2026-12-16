@@ -161,8 +161,8 @@ h1{grid-area:title;margin-bottom:26px}
 .ck-stub{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:15px 32px 14px;color:var(--paper);
   background-color:var(--ink);background-image:repeating-linear-gradient(90deg,var(--paper) 0,var(--paper) 8px,transparent 8px,transparent 14px);background-size:100% 3px;background-repeat:no-repeat;background-position:center top}
 .is-a11y .ck-stub{background-color:var(--blue)}
-.pass{display:inline-flex;align-items:center;gap:12px;cursor:pointer;font:900 22px/1 var(--fd);min-height:44px}
-.pass input{position:absolute;opacity:0;width:30px;height:30px;margin:0}
+.pass{position:relative;display:inline-flex;align-items:center;gap:12px;cursor:pointer;font:900 22px/1 var(--fd);min-height:44px}
+.pass input{position:absolute;z-index:1;opacity:0;inset-inline-start:0;top:50%;width:30px;height:30px;margin:-15px 0 0;cursor:pointer}
 .pass .box{position:relative;width:30px;height:30px;border:3px solid var(--paper);flex:none}
 .pass input:checked+.box{background:var(--green);border-color:var(--green)}
 .pass input:checked+.box::after{content:"";position:absolute;left:7px;top:1px;width:9px;height:17px;border:solid var(--ink);border-width:0 4px 4px 0;transform:rotate(45deg)}
@@ -359,9 +359,9 @@ html{scroll-behavior:smooth}
 <li class="bt" data-n="6"><a href="#c6"><span class="bt-n" aria-hidden="true">06</span><span class="bt-t"><span class="sr">בדיקה 6: </span>גוגל מסכים עם האתר</span><span class="bt-box" aria-hidden="true"></span></a></li>
 <li class="bt" data-n="7"><a href="#c7"><span class="bt-n" aria-hidden="true">07</span><span class="bt-t"><span class="sr">בדיקה 7: </span>המלצות אמיתיות</span><span class="bt-box" aria-hidden="true"></span></a></li>
 <li class="bt" data-n="8"><a href="#c8"><span class="bt-n" aria-hidden="true">08</span><span class="bt-t"><span class="sr">בדיקה 8: </span>אותם פרטים בכל עמוד</span><span class="bt-box" aria-hidden="true"></span></a></li>
-<li class="bt is-a11y" data-n="9"><a href="#c9"><span class="bt-n" aria-hidden="true">09</span><span class="bt-t"><span class="sr">בדיקה 9: </span>הצהרת נגישות</span><span class="bt-box" aria-hidden="true"></span><span class="bt-a">נגישות</span></a></li>
-<li class="bt is-a11y" data-n="10"><a href="#c10"><span class="bt-n" aria-hidden="true">10</span><span class="bt-t"><span class="sr">בדיקה 10: </span>תמונות ומקלדת</span><span class="bt-box" aria-hidden="true"></span><span class="bt-a">נגישות</span></a></li>
-<li class="bt is-a11y" data-n="11"><a href="#c11"><span class="bt-n" aria-hidden="true">11</span><span class="bt-t"><span class="sr">בדיקה 11: </span>קריא בטלפון</span><span class="bt-box" aria-hidden="true"></span><span class="bt-a">נגישות</span></a></li>
+<li class="bt is-a11y" data-n="9"><a href="#c9"><span class="bt-n" aria-hidden="true">09</span><span class="bt-t"><span class="sr">בדיקה 9: </span>הצהרת נגישות</span><span class="bt-box" aria-hidden="true"></span><span class="bt-a" aria-hidden="true">נגישות</span></a></li>
+<li class="bt is-a11y" data-n="10"><a href="#c10"><span class="bt-n" aria-hidden="true">10</span><span class="bt-t"><span class="sr">בדיקה 10: </span>תמונות ומקלדת</span><span class="bt-box" aria-hidden="true"></span><span class="bt-a" aria-hidden="true">נגישות</span></a></li>
+<li class="bt is-a11y" data-n="11"><a href="#c11"><span class="bt-n" aria-hidden="true">11</span><span class="bt-t"><span class="sr">בדיקה 11: </span>קריא בטלפון</span><span class="bt-box" aria-hidden="true"></span><span class="bt-a" aria-hidden="true">נגישות</span></a></li>
 <li class="bt" data-n="12"><a href="#c12"><span class="bt-n" aria-hidden="true">12</span><span class="bt-t"><span class="sr">בדיקה 12: </span>האתר בהווה</span><span class="bt-box" aria-hidden="true"></span></a></li>
   </ol>
 </div></section>
