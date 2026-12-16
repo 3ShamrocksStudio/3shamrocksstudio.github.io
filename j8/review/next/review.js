@@ -158,7 +158,7 @@
   }
   function all() {   /* 1.3.0: ?id = that one draft; ?p = that project's drafts */
     var L0 = J8.approvals.pending(), seen0 = {}; L0.forEach(function (a) { seen0[a.id] = 1; });
-    var H0 = (J8.approvals.held ? J8.approvals.held() : []).filter(function (a) { return !seen0[a.id] && tg(a) && ((typeof bout === 'object' && bout && bout[a.id]) || (typeof b1keep !== 'undefined' && a.id === b1keep) || (typeof brc === 'object' && brc && brc.failed.some(function (x) { return x.id === a.id; })) || openNote(a)); });   /* a held email you took out of a batch still waits in your list */
+    var H0 = (J8.approvals.held ? J8.approvals.held() : []).filter(function (a) { return !seen0[a.id] && tg(a) && ((typeof bout === 'object' && bout && bout[a.id]) || (typeof b1keep !== 'undefined' && (a.id === b1keep || (bkeep && bkeep[a.id]))) || (typeof brc === 'object' && brc && brc.failed.some(function (x) { return x.id === a.id; })) || openNote(a)); });   /* a held email you took out of a batch still waits in your list */
     return L0.concat(H0).filter(function (a) { return a.kind !== 'template' && (!ONE || a.id === ONE) && (!PROJ || a.product === PROJ); });
   }
   function closed() {   /* the draft a link points at is no longer waiting for you: say what happened to it */
@@ -381,7 +381,7 @@
      every letter email and that is tiring"): drafts that share extra.template_group are one item. You see the shared text once,
      three real notes, and the full list; one change to the shared text goes into every note that has it; one tap approves them
      all (held ones keep their own send day); skip any single note; one note goes to the team for all of them; Undo all. */
-  var b1keep = null;   /* the one email whose save failed: it stays a batch of 1 until you act on it */
+  var b1keep = null, bkeep = {};   /* failed saves you moved on from: they stay in your list */   /* the one email whose save failed: it stays a batch of 1 until you act on it */
   var bap = {}, bskip = {}, bout = {}, BE = {}, bopen = false, bnote = false, brc = null, bread = {}, bfor = null;
   var NOTE_ALL = /^Note on all \d+ /;
   function tg(a) { return a && a.extra && a.extra.template_group; }
@@ -700,7 +700,7 @@
   function change(t) {
     var a = items[i]; busy(true); done[a.id] = 'chg';
     J8.inbox.send(a.product || 'p-general', 'Change request on "' + (a.label || a.id) + '": ' + t, null, a.id).then(function () {
-      done[a.id] = 'chg'; delete drafts[a.id]; last = null; receipt = { a: a, text: t, at: Date.now() }; show('Saved'); showReceipt();
+      done[a.id] = 'chg'; delete drafts[a.id]; last = null; receipt = { a: a, text: t, at: Date.now(), one: !!tg(a) }; show('Saved'); showReceipt();
       try { window.parent.postMessage({ j8: 'decided', id: a.id }, location.origin); } catch (e2) { }
     }, function () { delete done[a.id]; busy(false); show('Not sent. Your words are still in the box. Try again', null, true); });
   }
@@ -745,7 +745,7 @@
     var lu = liveUrl(a), lines = list.map(function (p, k) { return (k + 1) + ') ' + p.t + '  [spot: ' + p.x + '% across, ' + p.y + 'px down the page]'; });
     busy(true); done[a.id] = 'chg';
     J8.inbox.send(a.product || 'p-general', 'Pinned comments on "' + (a.label || a.id) + '" (' + lu + '):\n' + lines.join('\n'), null, a.id).then(function () {
-      delete pins[a.id]; receipt = { a: a, text: list.map(function (p, k) { return (k + 1) + ') ' + p.t; }).join('\n'), at: Date.now() }; show('Saved'); showReceipt();
+      delete pins[a.id]; receipt = { a: a, text: list.map(function (p, k) { return (k + 1) + ') ' + p.t; }).join('\n'), at: Date.now(), one: !!tg(a) }; show('Saved'); showReceipt();
     }, function () { delete done[a.id]; busy(false); show('Not sent. Try again', null, true); });
   }
 
@@ -778,7 +778,7 @@
       batchApprove(fb); return; }
     if (b.dataset.a === 'bnote' && items[i] && items[i].batch) { bnote = true; renderBatch(items[i], 0); var bt = document.getElementById('bnt'); if (bt) bt.focus(); return; }
     if (b.dataset.a === 'bnoteno' && items[i] && items[i].batch) { bnote = false; renderBatch(items[i], 0); var nb2 = stage.querySelector('[data-a=bnote]'); if (nb2) nb2.focus(); return; }
-    if (b.dataset.a === 'bnext') { b1keep = brc && !brc.run && brc.failed.length === 1 ? brc.failed[0].id : null; brc = null; if (EMBED && !left()) { closeMe(); return; } if (left()) i = next(1); render(1); return; }
+    if (b.dataset.a === 'bnext') { b1keep = brc && !brc.run && brc.failed.length === 1 ? brc.failed[0].id : null; if (brc && !brc.run) brc.failed.forEach(function (x) { bkeep[x.id] = 1; }); brc = null; if (EMBED && !left()) { closeMe(); return; } if (left()) i = next(1); render(1); return; }
     if (b.dataset.a === 'bundo') { batchUndo(); return; }
     if (b.dataset.a === 'bulk' && bulkFor) { bulkApprove(bulkFor); return; }
     if (b.dataset.a === 'bulkundo') { bulkUndo(); return; }
