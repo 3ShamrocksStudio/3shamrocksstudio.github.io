@@ -407,7 +407,21 @@
     });
     return h;
   }
+  /* 21.22.0 (17 Dec 2026, Dave: "no request, edit, reject or comment ever slips"): what Dave asks in any chat is logged by the
+     team as a j8_tasks row (source 'dave-chat', extra.state doing / you / done, extra.note) and shows here beside his messages. */
+  function chatReqs() {
+    return (safe(function () { return J().tasks.list(); }, []) || []).filter(function (k) { return k && k.source === 'dave-chat'; }).map(function (k) {
+      var x = k.extra || {};
+      return { id: 'rq-' + k.id, p: k.project_id, text: '(chat) ' + k.title, at: x.asked_at || k.created_at, reply: x.note || k.action || '', approval_id: x.approval || null, task_id: null, _rq: x.state || 'doing' };
+    });
+  }
   function msgState(m) {
+    if (m._rq) {
+      var nn = clean(m.reply || '');
+      if (m._rq === 'done') return { c: 'done', w: 'Done', last: nn };
+      if (m._rq === 'you') return { c: 'you', w: 'Your step', last: nn };
+      return { c: 'act', w: 'Received', last: nn };
+    }
     var real = String(m.reply || '').split('\n').map(function (l) { return l.replace(/^\d{1,2}:\d{2}\s*[—-]\s*/, '').trim(); }).filter(function (l) { return l && !/picks this up within the hour/i.test(l); });
     var lw = real[real.length - 1] || '';
     if (lw && /\b(waits? for your (ok|answer|pick)|(back )?in your approvals|your approvals)\b/i.test(lw) && queue().mine) return { c: 'you', w: 'Waits for your OK', last: lw, at: t(m.extra && m.extra.answered_at), ok: 1 };
@@ -423,7 +437,8 @@
   }
   function wcut(x, n) { x = clean(x).replace(/\s+/g, ' '); return x.length > n ? x.slice(0, n).replace(/[\s,.;:!?]+\S*$/, '') + '\u2026' : x; }
   function vTalk() {
-    var u = safe(function () { return J().user(); }, null), L = (safe(function () { return J().inbox.list(); }, []) || []).filter(function (m) { return m.author && (!u || !u.id || m.author === u.id); }).slice(0, S.more.msgs ? 60 : 12);
+    var u = safe(function () { return J().user(); }, null), L = (safe(function () { return J().inbox.list(); }, []) || []).filter(function (m) { return m.author && (!u || !u.id || m.author === u.id); });
+    L = L.concat(chatReqs()).sort(function (a, b) { return (t(b.at) || 0) - (t(a.at) || 0); }).slice(0, S.more.msgs ? 80 : 20);
     L = L.filter(function (m) { return msgState(m).c === 'you'; }).concat(L.filter(function (m) { return msgState(m).c !== 'you'; }));   /* 21.19.0: what waits for you comes first */
     var wy = L.filter(function (m) { return msgState(m).ok; }).length;
     var P = projAll().filter(function (p) { return grp(p) === 'active' && !p.hidden; }).sort(byOrder);
@@ -432,7 +447,7 @@
       + '<section class="sec"><form class="ask" id="ask"><textarea name="t" placeholder="What do you need?" aria-label="Your message" dir="auto"></textarea><div class="ft"><select name="p" aria-label="About">'
       + '<option value="p-general">General</option>' + P.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(short(p.name)) + '</option>'; }).join('')
       + '</select><button class="btn pri" type="submit">' + icon('send') + 'Send</button></div></form></section>'
-      + '<section class="sec"><h2>Your messages</h2><p class="key" aria-label="Colour key"><span><i class="dot you"></i>Waits for you</span><span><i class="dot act"></i>Received, the team has it</span><span><i class="dot ans"></i>Team answered</span><span><i class="dot done"></i>Done</span></p>' + (L.length ? '<ul class="list">' + L.map(function (m) {
+      + '<section class="sec"><h2>Your messages and requests</h2><p class="key" aria-label="Colour key"><span><i class="dot you"></i>Waits for you</span><span><i class="dot act"></i>Received, the team has it</span><span><i class="dot ans"></i>Team answered</span><span><i class="dot done"></i>Done</span></p>' + (L.length ? '<ul class="list">' + L.map(function (m) {
         var st = msgState(m), key = 'm:' + m.id, op = !!S.open[key];
         return '<li><button type="button" class="row" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + st.c + '"></span><span class="ttl" dir="auto">' + (st.last ? '' : 'You: ') + esc((st.last ? clean(st.last) : clean(m.text)).replace(/\s+/g, ' '))
           + '</span>' + (st.last ? '<span class="yw" dir="auto">You, ' + esc(hhmm(t(m.at))) + ': ' + esc(clean(m.text).replace(/\s+/g, ' ')) + '</span>' : '') + '<span class="dt">' + esc(hhmm(t(m.at))) + '</span><span class="chip ' + st.c + '">' + st.w + '</span>' + chev() + '</button>'

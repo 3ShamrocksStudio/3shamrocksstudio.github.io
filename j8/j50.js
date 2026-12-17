@@ -186,7 +186,21 @@
     if (u && u.id && L.some(function (m) { return m.author === u.id; })) L = L.filter(function (m) { return m.author === u.id; });
     return L;
   }
+  /* 21.1.0: Dave's chat requests (j8_tasks source 'dave-chat', written by the team) sit in the same list, newest first,
+     so nothing he asks in any chat slips: Received (team on it), Your step (waiting on him), Done. */
+  function chatReqs() {
+    return tasksAll().filter(function (t) { return t && t.source === 'dave-chat'; }).map(function (t) {
+      var x = t.extra || {}, st = x.state || 'doing';
+      return { id: 'rq-' + t.id, p: t.project_id, text: t.title, at: x.asked_at || t.created_at, reply: x.note || t.action || '', _rq: st, task_id: null };
+    });
+  }
   function msgState(m) {
+    if (m._rq) {
+      var n = clean(m.reply || '');
+      if (m._rq === 'done') return { w: 'Done', c: 'done', line: n || 'Done.', lines: [] };
+      if (m._rq === 'you') return { w: 'Your step', c: 'ans', line: n || 'Waiting on you.', lines: [] };
+      return { w: 'Received', c: 'got', line: n || 'The team is working on it.', lines: [] };
+    }
     var lines = String(m.reply || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) {
       var t = /^(\d{1,2}:\d\d)\s*[—–-]\s*/.exec(l); return { t: t ? t[1] : '', x: t ? l.slice(t[0].length) : l };
     });
@@ -329,8 +343,8 @@
       }).join('') + '</div></section>';
   }
   function vMsgs() {
-    var L = myMsgs();
-    return '<section class="blk msgs" aria-labelledby="h-msgs"><h2 id="h-msgs">Your messages</h2>'
+    var L = myMsgs().concat(chatReqs()).sort(function (a, b) { return (pd(b.at) || 0) - (pd(a.at) || 0); });
+    return '<section class="blk msgs" aria-labelledby="h-msgs"><h2 id="h-msgs">Your messages and requests</h2>'
       + (L.length ? '<ul class="list slips">' + cap('msgs', L).map(function (m) {
         var id = 'ms:' + m.id, op = !!S.open[id], s = msgState(m), where = projName(m.p) || (m.task_id ? 'A step' : '');
         return '<li class="tk it msg ' + s.c + '"><button type="button" class="row" data-x="exp" data-id="' + esc(id) + '" aria-expanded="' + op + '">'
