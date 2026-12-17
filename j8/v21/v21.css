@@ -323,3 +323,37 @@ a{color:var(--ink)}
 
 /* 21.20.0: Send stays quiet until something is typed, so one main button shows at a time */
 .ask:has(textarea:placeholder-shown) .btn.pri[type=submit]{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+/* 21.23.0 (17 Dec 2026): Where we are, Next most urgent, Done today, project timelines. Same colours, one meaning each. */
+.wline{margin:0 0 10px;color:var(--ink-2);font-size:15px}
+.wline b{color:var(--ink);font-weight:700}
+.row .ttl small,.ev .ttl small{display:block;font-size:13px;color:var(--ink-3);font-weight:400}
+.board{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.board li+li{border-top:1px solid var(--line)}
+.brow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;grid-template-areas:"n w l" "s t t";gap:4px 12px;align-items:center;padding:10px 14px;min-height:56px;text-decoration:none;color:var(--ink)}
+.brow:hover{background:#F7F9FE}
+.brow .bn{grid-area:n;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brow .bs{grid-area:s;font-size:13px;color:var(--ink-3)}
+.brow .btrack{grid-area:t;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}
+.brow .btrack i{height:6px;border-radius:3px;background:var(--line)}
+.brow .btrack i.on{background:var(--sky)}
+.brow .btrack i.now{background:var(--indigo)}
+.brow .btrack.you i.now{background:var(--royal)}
+.brow .btrack.wait i.now{background:#fff;border:2px solid var(--line-2)}
+.brow .bw{grid-area:w;font-size:13px;font-weight:600;justify-self:start}
+.brow .bw.you{color:var(--royal)}.brow .bw.act{color:var(--indigo)}.brow .bw.wait{color:var(--ink-3)}
+.brow .bl{grid-area:l;font-size:13px;color:var(--ink-3);white-space:nowrap}
+.list.evs .ev{display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:48px}
+.list.evs .ev .ttl{flex:1;min-width:0}
+.list.evs .ev .dt{font-size:13px;color:var(--ink-3);white-space:nowrap}
+.tl{margin:10px 0 14px}
+.tlh{margin:0 0 6px;font-weight:700;font-size:15px}
+.tl ol{list-style:none;margin:0;padding:0;position:relative}
+.tl ol::before{content:"";position:absolute;top:10px;bottom:10px;inset-inline-start:79px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:68px 12px minmax(0,1fr);gap:0 10px;align-items:start;padding:5px 0;position:relative;font-size:15px}
+.tl .tt{font-size:13px;color:var(--ink-3);text-align:end;padding-top:1px}
+.tl .dot{margin-top:6px;position:relative;z-index:1;box-shadow:0 0 0 3px var(--card)}
+.tl li.tln{font-weight:700}
+.tl li.tln .tt{color:var(--royal);font-weight:700}
+.tl li.tlx span:last-child{color:var(--ink-2)}
+@media (max-width:600px){.brow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n w" "s l" "t t"}}
