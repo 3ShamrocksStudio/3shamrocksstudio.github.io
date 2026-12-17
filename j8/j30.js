@@ -141,7 +141,7 @@
   Object.assign(T.he, { stuckW: 'תקוע', stuckN: 'תקועים', stall1: '1 אושר ולא נשלח', stallN: '{n} אושרו ולא נשלחו', goingN: 'בדרך: {n}', oldestW: 'הישן ביותר: {n}', stallSee: 'פתיחת התור כדי לראות אותם' });
   /* 15.10 follow-up timer (backlog b-1125-24) */
   Object.assign(T.en, { fuW: 'Follow up', fuLate: 'Late {n}', fuToday: 'Due today', fuDid: 'Followed up', fuHold: 'In 2 days', fuRep: 'They replied', fuNone: 'No follow-up', fuMore: '{n} more in Outbox',
-    fuDidT: 'Next check in a week.', fuHoldT: 'Back in 2 days.', fuNoneT: 'No follow-up for this one.', fuRepT: 'Marked replied.', fuBack: 'Back on the follow-up list.', fuSent: 'Sent {n} ago', fuHow: 'Sent items come back here when it is time to follow up: council 5 days, application 7, referral 5, other outreach 5. Friday and Saturday move to Sunday.',
+    fuDidT: 'Next check in a week.', fuHoldT: 'Back in 2 days.', fuNoneT: 'No follow-up for this one.', fuRepT: 'Marked replied.', fuBack: 'Back on the follow-up list.', fuSent: 'Sent {n} ago', fuHow: 'Sent items come back here when it is time to follow up: council 5 days, application 7, referral 5, other outreach 5. Saturday moves to Sunday.',
     fr_council: 'Council', fr_application: 'Application', fr_referral: 'Referral', fr_outreach: 'Outreach' });
   Object.assign(T.he, { fuW: 'מעקב', fuLate: 'באיחור של {n}', fuToday: 'היום', fuDid: 'עשיתי מעקב', fuHold: 'בעוד יומיים', fuRep: 'הם ענו', fuNone: 'בלי מעקב', fuMore: 'עוד {n} לשליחה',
     fuDidT: 'בדיקה הבאה בעוד שבוע.', fuHoldT: 'יחזור בעוד יומיים.', fuNoneT: 'בלי מעקב לזה.', fuRepT: 'סומן שענו.', fuBack: 'חזר לרשימת המעקב.', fuSent: 'נשלח לפני {n}', fuHow: 'פריטים שנשלחו חוזרים לכאן כשהגיע זמן מעקב: מועצה 5 ימים, מועמדות 7, הפניה 5, פנייה אחרת 5. שישי ושבת עוברים לראשון.',
@@ -1743,7 +1743,7 @@
   /* ---------- 16.8 Rest day (Dave, 28 Nov 2026, rq-1128-restday): J8NIX knows the user's rest day and shows only the work that fits it.
      On a rest day nothing that contacts a person directly is shown (drafts to send, replies, follow-ups, warm leads, "message X" steps);
      reading updates, approving posts / templates / automations, planning next week and hands-free income steps stay.
-     Modes (Settings): shabbat = auto, Friday 13:00 Israel time (Dave's contact cut-off, 27 Nov) until Saturday nightfall, computed from the
+     Modes (Settings): shabbat = auto, Friday 14:00 Israel time (Dave's contact cut-off, 17 Dec; was 13:00 from 27 Nov) until Saturday nightfall, computed from the
      sun at Modi'in (sun 8.5° below the horizon); frisat = all of Friday and Saturday; sun = Sunday; off. Saved on this device and in
      j8_members.prefs.rest so the workers can read it. "Show everything" lifts the filter for this visit only. ---------- */
   var REST_M = ['shabbat', 'frisat', 'sun', 'off'];
@@ -1776,7 +1776,7 @@
   function restNow() { /* {on, until(ms), m} */
     var m = restMode(), now = Date.now(), p = restIl(now); if (m === 'off' || !p) return { on: false, m: m };
     if (m === 'shabbat') {
-      if (p.wd === 5 && p.h >= 13) return { on: true, until: sunDown(restAdd(p.ymd, 1), 8.5), m: m };
+      if (p.wd === 5 && p.h >= 14) return /* Dave 17 Dec 2026: Friday works 06:00 to 14:00 */ { on: true, until: sunDown(restAdd(p.ymd, 1), 8.5), m: m };
       if (p.wd === 6) { var e = sunDown(p.ymd, 8.5); return now < e ? { on: true, until: e, m: m } : { on: false, m: m }; }
       return { on: false, m: m };
     }

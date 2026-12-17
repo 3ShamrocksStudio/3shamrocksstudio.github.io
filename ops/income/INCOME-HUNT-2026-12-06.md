@@ -152,7 +152,7 @@ None of them got a phone call. All three have been silent since.
 - **B.** Accessibility fix for Israeli small businesses, by phone.
 - **C.** Senior design capacity for agencies and funded startups (white-label + fractional).
 
-**Daily rhythm (Sun–Thu, plus Friday until 13:00):**
+**Daily rhythm (Sun–Thu, plus Friday 06:00 to 14:00, Dave 17 Dec):**
 
 | Time | Who | What |
 |---|---|---|

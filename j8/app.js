@@ -1412,7 +1412,7 @@ Object.assign(TX.en,{
  xSet:'Approve set',xSampleH:'Check 3 of {n}',xSampleP:'J8 picked 3 drafts from this set: the first, one from the middle and the last. If they read right, approve all {n}.',
  xApproveAll:'Approve all {n}',xOneByOne:'Review one by one',xApprovedAll:'Approved {n}. They go out on the team’s next run.',xSkip:'Skip',xSkipped:'Skipped. It waits at the end of this set.',
  xTeamAsks:'{t} asks',xReplied:'{t} replied',xOpenThread:'Open the thread',xNDrafts:'{n} drafts',xNDraft1:'1 draft',
- xCheck:'J8 check',xChkTo:'Goes to: {x}',xChkNoTo:'No recipient yet. Edit before you send.',xChkWin:'Goes out: {x}',xWinNext:'on the team’s next run',xWinSun:'Sunday (nothing is sent on Friday or Saturday)',xChkLen:'{n} words',
+ xCheck:'J8 check',xChkTo:'Goes to: {x}',xChkNoTo:'No recipient yet. Edit before you send.',xChkWin:'Goes out: {x}',xWinNext:'on the team’s next run',xWinSun:'Sunday (nothing is sent on Friday after 14:00 or Saturday)',xChkLen:'{n} words',
  xDept:'Department',xOwner:'Who moves it',xAnyone:'Anyone',xYou:'You',xTeam:'Team',xOutside:'Outside',xNeedsMe:'Needs me',xBoard:'Board',xList:'List',
  xNoStage:'No stage',xParked:'Parked',xDone:'Done',xNext:'Next: {x}',xOverdue:'Overdue',xStalled:'Stalled {n} d',xShowMore:'Show {n} more',xName:'Name',xStage:'Stage',xHealth:'Health',
  xStageOf:'Stage {a} of 6 · {s}',xOk:'On track',xYourStep:'Your next step',xNoStep:'Nothing waits on you here.',xNowH:'Where it stands',xStepsH:'Steps',xMsH:'Milestone',xMsNone:'No milestone yet',xEta:'Date unknown',
