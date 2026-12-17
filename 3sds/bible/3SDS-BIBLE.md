@@ -411,6 +411,8 @@ A deliberate exception is allowed only with a reason the reviewer can read:
 | 1 Dec 2026 | studio fonts from Adobe, no trendy defaults | section 4, `type/banned-*` |
 | 8 Dec 2026 | no print press bar | section 5 (retired) |
 | 9 Dec 2026 | 3S is more than green on flat black | section 3.2, `color/green-black-white` |
+| 17 Dec 2026 | no solid black ground anywhere; night navy and the full logo palette, enhanced | section 3.1-3.2, `color/flat-black` check |
+| 17 Dec 2026 | Dave decides from pictures, never from words: every design question comes as side-by-side images | section 12 |
 | 15 Dec 2026 | headlines never thin: one heavy face, matching glyph weight | section 4, `type/thin-headline` |
 | 17 Dec 2026 | rules alone failed: make right the default, wrong detectable | this v2 |
 

@@ -672,6 +672,7 @@ function checkCSS(sheet, doc, ctx) {
         const blur = Math.max(...(v.match(/(\d+)px/g) || ['0']).map(x => parseInt(x)));
         if (cs.length && blur >= 20) add('P3', 'color/glow', F, L(r.off), 'Coloured glow (' + blur + 'px). No glows in 3SDS.', r.selector);
       }
+      if ((/^background(-color)?$/.test(p) || /^--(bg|ground|page|canvas)$/.test(p)) && /^(#000(000)?|black|rgb\(\s*0\s*,\s*0\s*,\s*0\s*\))(\s*!important)?$/i.test(v.trim()) && /(^|[\s,])(html|body|:root|main)\b|^\.(page|site|wrap)/.test(r.selector)) add('P1', 'color/flat-black', F, L(r.off), 'Solid black page ground. 3SDS ground is night navy #0E1328 (Dave, 17 Dec 2026).', r.selector + ' ' + v);
       if (p === 'content' && /[\u2014\u2013]/.test(v)) add('P1', 'copy/long-dash', F, L(r.off), 'Long dash in CSS content.', r.selector + ' ' + v);
       if (p === 'counter-increment' || (p === 'content' && /counter\([^)]*decimal-leading-zero/.test(v))) ctx.counters.push({ r, F, line: L(r.off) });
       /* palette collection */
