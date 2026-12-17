@@ -55,7 +55,7 @@
 .panel[dir="rtl"]{text-align:right}
 .p-tag{display:flex;flex-direction:column;gap:2px;border-bottom:3px solid var(--c);padding-bottom:8px}
 .p-tag b{font:400 19px/1 var(--sds-font-hud);letter-spacing:.04em;color:var(--sds-night)}
-.p-tag span{font:400 13px/1 var(--sds-font-hud);letter-spacing:.04em;color:rgba(14,19,40,.72)}
+.p-tag span{font:400 16px/1 var(--sds-font-hud);letter-spacing:.04em;color:rgba(14,19,40,.72)}
 .bars{display:flex;flex-direction:column;gap:7px}
 .bars i{display:block;height:9px;background:rgba(14,19,40,.78);width:var(--w)}
 .bars.big i{height:13px;background:var(--sds-night)}
@@ -92,7 +92,7 @@
 .track .row em{font:400 20px/1 var(--sds-font-hud);font-style:normal;color:var(--sds-ink);text-align:end}
 .track .bar{height:14px;background:rgba(255,255,255,.14);position:relative}
 .track .bar i{position:absolute;inset-block:0;inset-inline-start:0;width:var(--fill);background:var(--c)}
-.track .scale{display:grid;grid-template-columns:150px 1fr 54px;gap:var(--sds-space-4);margin-top:8px;font:400 14px/1 var(--sds-font-hud);color:rgba(236,232,255,.7)}
+.track .scale{display:grid;grid-template-columns:150px 1fr 54px;gap:var(--sds-space-4);margin-top:8px;font:400 16px/1 var(--sds-font-hud);color:rgba(236,232,255,.7)}
 .track .scale span:nth-child(2){display:flex;justify-content:space-between}
 .track p{font-size:var(--sds-size-small);color:var(--sds-text-2);margin-top:var(--sds-space-4)}
 .track .t-head{font:400 19px/1.2 var(--sds-font-hud);letter-spacing:.03em;color:var(--sds-gold)}
@@ -107,7 +107,7 @@
 .c-head span{font:400 15px/1 var(--sds-font-hud);color:rgba(14,19,40,.72)}
 .c-langs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
 .c-langs div{border-top:4px solid var(--c);padding-top:8px}
-.c-langs small{display:block;font:400 14px/1 var(--sds-font-hud);letter-spacing:.04em;margin-bottom:8px}
+.c-langs small{display:block;font:400 16px/1 var(--sds-font-hud);letter-spacing:.04em;margin-bottom:8px}
 .c-langs div[dir="rtl"] small{text-align:right}
 .c-syms{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;padding-top:12px;border-top:2px solid rgba(14,19,40,.2)}
 .c-syms span{display:flex;align-items:center;gap:6px;font:400 15px/1 var(--sds-font-hud);border:2px solid var(--sds-night);padding:6px 8px}
@@ -129,7 +129,7 @@
 .total{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sds-space-5);padding:var(--sds-space-5) var(--sds-space-6);background:var(--sds-white);border-top:3px solid var(--sds-night)}
 .total h3{font:400 20px/1 var(--sds-font-hud);letter-spacing:.03em;color:var(--sds-violet-ink);text-transform:uppercase;margin-bottom:8px}
 .total p{font-size:var(--sds-size-small);color:rgba(14,19,40,.82)}
-.stub{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:var(--sds-space-5);padding:var(--sds-space-6);padding-inline-end:150px;background:var(--sds-violet-deep);color:var(--sds-ink);border-top:3px dashed var(--sds-mist)}
+.stub{position:relative;min-height:270px;display:flex;flex-wrap:wrap;align-items:center;gap:var(--sds-space-5);padding:var(--sds-space-6);padding-inline-end:150px;background:var(--sds-violet-deep);color:var(--sds-ink);border-top:3px dashed var(--sds-mist)}
 .stub p{font-size:var(--sds-size-body);color:var(--sds-text-2);max-width:26em}
 .stub .mm{position:absolute;inset-inline-end:18px;bottom:0;width:110px;height:auto}
 .stub .sds-btn svg{width:20px;height:20px}
@@ -145,7 +145,7 @@ footer.f{padding-top:var(--sds-space-6)}
   .hero{padding-block:var(--sds-space-4) var(--sds-space-8)}
   .leaflet{padding:var(--sds-space-4) var(--sds-space-3)}
   .panel{padding:12px 8px 14px;min-height:280px;gap:9px}
-  .p-tag b{font-size:15px}.p-tag span{font-size:11px}
+  .p-tag b{font-size:15px}.p-tag span{font-size:13px}
   .bars i{height:7px}.bars.big i{height:10px}
   .picto{grid-template-columns:repeat(2,1fr)}
   .picto span:nth-child(3){display:none}
@@ -156,7 +156,7 @@ footer.f{padding-top:var(--sds-space-6)}
   .c-langs{gap:8px}
   .t-top,.lines,.total{padding-inline:var(--sds-space-4)}
   .total{grid-template-columns:1fr}
-  .stub{padding:var(--sds-space-5) var(--sds-space-4);padding-inline-end:96px}
+  .stub{min-height:200px;padding:var(--sds-space-5) var(--sds-space-4);padding-inline-end:96px}
   .stub .mm{width:78px;inset-inline-end:8px}
 }
 </style>
@@ -180,8 +180,8 @@ footer.f{padding-top:var(--sds-space-6)}
         <a class="alt" href="#proof">See the medical work I led</a>
       </div>
       <p class="proof">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#F5C84B"/></svg>
-        <span>In Israel, the label, instructions and patient documents of a home-use device are needed in Hebrew, Arabic and English. <cite>(meddeviceguide.com, AMAR registration guide, April 2026)</cite></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="var(--sds-gold)"/></svg>
+        <span>Home-use devices sold in Israel generally need their label, instructions and patient documents in Hebrew, Arabic and English. <cite>(meddeviceguide.com, AMAR registration guide, April 2026)</cite></span>
       </p>
     </div>
 
@@ -189,33 +189,33 @@ footer.f{padding-top:var(--sds-space-6)}
       <span class="lp" aria-hidden="true">LARGE PRINT</span>
       <div class="leaflet-hud sds-hud" aria-hidden="true"><span>INSTRUCTIONS FOR USE</span><span>FOLD OUT</span></div>
       <div class="panels" aria-hidden="true">
-        <div class="panel" dir="ltr" style="--c:#1C7FA6">
+        <div class="panel" dir="ltr" style="--c:var(--sds-ocean)">
           <div class="p-tag"><b>ENGLISH</b><span>LEFT TO RIGHT</span></div>
           <div class="bars big"><i style="--w:88%"></i><i style="--w:62%"></i></div>
           <div class="bars"><i style="--w:96%"></i><i style="--w:84%"></i><i style="--w:91%"></i><i style="--w:58%"></i></div>
-          <div class="dose">2 x 5 mL</div>
+          <div class="dose">MODEL A-21</div>
           <div class="picto">
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><rect x="4" y="9" width="16" height="11"/><path d="M4 9l3-5h10l3 5"/><rect x="10" y="12" width="4" height="4" fill="currentColor" stroke="none"/></svg></span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 21V10l3-6v6h7l-1 11z"/><rect x="11" y="13" width="3" height="3" fill="currentColor" stroke="none"/></svg></span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><circle cx="12" cy="12" r="8"/><path d="M8 12l3 3 5-6"/><rect x="11" y="2" width="2" height="2" fill="currentColor" stroke="none"/></svg></span>
           </div>
         </div>
-        <div class="panel" dir="rtl" style="--c:#9B59F7">
+        <div class="panel" dir="rtl" style="--c:var(--sds-violet)">
           <div class="p-tag"><b>ARABIC</b><span>RIGHT TO LEFT</span></div>
           <div class="bars big"><i style="--w:80%"></i><i style="--w:66%"></i></div>
           <div class="bars"><i style="--w:94%"></i><i style="--w:88%"></i><i style="--w:97%"></i><i style="--w:52%"></i></div>
-          <div class="dose">2 x 5 mL</div>
+          <div class="dose">MODEL A-21</div>
           <div class="picto">
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><rect x="4" y="9" width="16" height="11"/><path d="M4 9l3-5h10l3 5"/><rect x="10" y="12" width="4" height="4" fill="currentColor" stroke="none"/></svg></span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M17 21V10l-3-6v6H7l1 11z"/><rect x="10" y="13" width="3" height="3" fill="currentColor" stroke="none"/></svg></span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><circle cx="12" cy="12" r="8"/><path d="M8 12l3 3 5-6"/><rect x="11" y="2" width="2" height="2" fill="currentColor" stroke="none"/></svg></span>
           </div>
         </div>
-        <div class="panel" dir="rtl" style="--c:#2FB7C9">
+        <div class="panel" dir="rtl" style="--c:var(--sds-cyan)">
           <div class="p-tag"><b>HEBREW</b><span>RIGHT TO LEFT</span></div>
           <div class="bars big"><i style="--w:76%"></i><i style="--w:58%"></i></div>
           <div class="bars"><i style="--w:90%"></i><i style="--w:96%"></i><i style="--w:82%"></i><i style="--w:44%"></i></div>
-          <div class="dose">2 x 5 mL</div>
+          <div class="dose">MODEL A-21</div>
           <div class="picto">
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><rect x="4" y="9" width="16" height="11"/><path d="M4 9l3-5h10l3 5"/><rect x="10" y="12" width="4" height="4" fill="currentColor" stroke="none"/></svg></span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M17 21V10l-3-6v6H7l1 11z"/><rect x="10" y="13" width="3" height="3" fill="currentColor" stroke="none"/></svg></span>
@@ -223,7 +223,7 @@ footer.f{padding-top:var(--sds-space-6)}
           </div>
         </div>
       </div>
-      <figcaption id="lf-cap">Illustration of a fold-out leaflet: one panel per language, Arabic and Hebrew mirrored right to left, doses kept left to right, a drawing for every step.</figcaption>
+      <figcaption id="lf-cap">Illustration of a fold-out leaflet: one panel per language, Arabic and Hebrew mirrored right to left, model numbers kept left to right, a drawing for every step.</figcaption>
     </figure>
   </div>
 </section>
@@ -235,17 +235,17 @@ footer.f{padding-top:var(--sds-space-6)}
     <div class="guide">
       <div>
         <figure class="plate">
-          <img src="/assets/work/healthtech/vb-6.webp" alt="Vibrant patient app tour screens and home screen, designed by Dave Markovich" width="1920" height="1080" loading="lazy">
+          <img src="/assets/work/healthtech/vb-6.webp" alt="Vibrant patient app tour screens and home screen, designed by Dave Markovich" width="1920" height="1080">
           <figcaption>Vibrant patient app, tour and home screens. Work I led at Vibrant Gastro.</figcaption>
         </figure>
         <figure class="plate">
-          <img src="/assets/work/healthtech/vb-5.webp" alt="Vibrant icon set, badges and step drawings from the brand book, designed by Dave Markovich" width="1920" height="1080" loading="lazy">
+          <img src="/assets/work/healthtech/vb-5.webp" alt="Vibrant icon set, badges and step drawings from the brand book, designed by Dave Markovich" width="1920" height="1080">
           <figcaption>Vibrant icons, badges and step drawings from the brand book.</figcaption>
         </figure>
       </div>
       <div>
         <ul class="notes">
-          <li class="note" style="--c:#5A2FC2">
+          <li class="note" style="--c:var(--sds-violet-ink)">
             <span class="ic sds-leaf sds-leaf--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19"/><rect x="9" y="6" width="6" height="6" fill="currentColor" stroke="none"/><path d="M9 16h6"/></svg></span>
             <div><h3>The patient app</h3><p>From wireframes to the shipped screens: schedule, daily report, progress against baseline and reminders.</p></div>
           </li>
@@ -253,17 +253,17 @@ footer.f{padding-top:var(--sds-space-6)}
             <span class="ic sds-leaf sds-leaf--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/><rect x="5" y="11" width="4" height="4" fill="currentColor" stroke="none"/></svg></span>
             <div><h3>Brand and packaging</h3><p>Brand books, packaging, print and digital marketing, exhibition booths, presentations and videos, for Vibrant and AposHealth.</p></div>
           </li>
-          <li class="note" style="--c:#8A6200">
+          <li class="note" style="--c:var(--sds-gold-ink)">
             <span class="ic sds-leaf sds-leaf--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8 14l-2 8 6-3 6 3-2-8"/><rect x="10" y="7" width="4" height="4" fill="currentColor" stroke="none"/></svg></span>
             <div><h3>TIME Best Inventions 2023</h3><p>The Vibrant capsule was named one of TIME's Best Inventions of 2023. The honour went to the capsule; my part was its app and brand.</p></div>
           </li>
         </ul>
         <div class="track sds-night" data-surface="night" role="group" aria-labelledby="tr-h">
           <p id="tr-h" class="t-head">REFILL REORDERS, VIBRANT PATIENTS</p>
-          <div class="row"><b>WITH THE APP</b><div class="bar" style="--fill:68%;--c:#8BE36A"><i></i></div><em>68%</em></div>
-          <div class="row"><b>WITHOUT</b><div class="bar" style="--fill:34%;--c:#B58CFF"><i></i></div><em>34%</em></div>
+          <div class="row"><b>WITH THE APP</b><div class="bar" style="--fill:68%;--c:var(--sds-cyan)"><i></i></div><em>68%</em></div>
+          <div class="row"><b>WITHOUT</b><div class="bar" style="--fill:34%;--c:var(--sds-violet-light)"><i></i></div><em>34%</em></div>
           <div class="scale" aria-hidden="true"><span></span><span><span>0</span><span>50</span><span>100%</span></span><span></span></div>
-          <p>Research presented at ACG 2024. An association, not proof that the app caused it.</p>
+          <p>Refill reorders, the measure behind the 68%. Research presented at ACG 2024: an association, not proof that the app caused it.</p>
         </div>
       </div>
     </div>
@@ -278,15 +278,15 @@ footer.f{padding-top:var(--sds-space-6)}
   <div class="sds-wrap l-grid">
     <div class="l-copy">
       <h2 id="lb-h">Three languages on one carton, two of them right to left</h2>
-      <p>Arabic and Hebrew read right to left, while doses, units and model numbers stay left to right inside the same line. The layout has to hold all of it, at a size an older patient can read without a magnifier.</p>
-      <p>I set every language as carefully as the first one, so the Arabic panel gets the same hierarchy, spacing and drawings as the English.</p>
+      <p>Arabic and Hebrew read right to left, while units and model numbers stay left to right inside the same line. The layout has to hold all of it, at a size an older patient can read without a magnifier.</p>
+      <p>I set the Arabic and the Hebrew with the same hierarchy, spacing and drawings as the English, working from your translator's text.</p>
     </div>
     <figure class="carton" aria-labelledby="ct-cap">
       <div class="c-head"><b>Device name</b><span>SIDE PANEL</span></div>
       <div class="c-langs" aria-hidden="true">
-        <div dir="ltr" style="--c:#1C7FA6"><small>ENGLISH</small><div class="bars"><i style="--w:92%"></i><i style="--w:78%"></i><i style="--w:60%"></i></div></div>
-        <div dir="rtl" style="--c:#9B59F7"><small>ARABIC</small><div class="bars"><i style="--w:88%"></i><i style="--w:94%"></i><i style="--w:54%"></i></div></div>
-        <div dir="rtl" style="--c:#2FB7C9"><small>HEBREW</small><div class="bars"><i style="--w:84%"></i><i style="--w:90%"></i><i style="--w:48%"></i></div></div>
+        <div dir="ltr" style="--c:var(--sds-ocean)"><small>ENGLISH</small><div class="bars"><i style="--w:92%"></i><i style="--w:78%"></i><i style="--w:60%"></i></div></div>
+        <div dir="rtl" style="--c:var(--sds-violet)"><small>ARABIC</small><div class="bars"><i style="--w:88%"></i><i style="--w:94%"></i><i style="--w:54%"></i></div></div>
+        <div dir="rtl" style="--c:var(--sds-cyan)"><small>HEBREW</small><div class="bars"><i style="--w:84%"></i><i style="--w:90%"></i><i style="--w:48%"></i></div></div>
       </div>
       <div class="c-syms" aria-hidden="true">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M3 21V11l5 3v-3l5 3V5h5v16z" fill="currentColor"/></svg>MFR</span>
@@ -306,15 +306,15 @@ footer.f{padding-top:var(--sds-space-6)}
     <article class="ticket sds-leaf" aria-labelledby="tk-h">
       <div class="t-top"><span class="t-hole" aria-hidden="true"></span><span class="sds-stamp" id="tk-h">JOB TICKET</span><span>PATIENT MATERIALS</span></div>
       <ul class="lines">
-        <li style="--c:#8A6200"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/><rect x="7.5" y="7.5" width="5" height="5" fill="currentColor" stroke="none"/></svg>
+        <li style="--c:var(--sds-gold-ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/><rect x="7.5" y="7.5" width="5" height="5" fill="currentColor" stroke="none"/></svg>
           <div><b>A free first review</b><span>I mark up one label or leaflet you send me and tell you what I would fix first.</span></div></li>
-        <li style="--c:#5A2FC2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/><rect x="15" y="8" width="3" height="3" fill="currentColor" stroke="none"/></svg>
+        <li style="--c:var(--sds-violet-ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/><rect x="15" y="8" width="3" height="3" fill="currentColor" stroke="none"/></svg>
           <div><b>Label and instructions for use in three languages</b><span>Hebrew, Arabic and English laid out with the same care, right to left done properly.</span></div></li>
         <li style="--c:#0F6487"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg>
           <div><b>Large print and low-vision versions</b><span>Contrast checked, type sized for older eyes, a drawing for every step.</span></div></li>
-        <li style="--c:#2C7A1E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19"/><rect x="9" y="6" width="6" height="6" fill="currentColor" stroke="none"/><path d="M9 16h6"/></svg>
+        <li style="--c:var(--sds-leaf-ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19"/><rect x="9" y="6" width="6" height="6" fill="currentColor" stroke="none"/><path d="M9 16h6"/></svg>
           <div><b>Patient app and website screens</b><span>Designed to the Israeli accessibility standard IS 5568 (WCAG AA).</span></div></li>
-        <li style="--c:#5A2FC2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5"/><rect x="8" y="12" width="8" height="5" fill="currentColor" stroke="none"/></svg>
+        <li style="--c:var(--sds-violet-ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5"/><rect x="8" y="12" width="8" height="5" fill="currentColor" stroke="none"/></svg>
           <div><b>Print files and an accessible PDF</b><span>Print-ready files, plus a tagged PDF for electronic instructions.</span></div></li>
         <li style="--c:#0F6487"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/><rect x="5" y="11" width="4" height="4" fill="currentColor" stroke="none"/></svg>
           <div><b>One look from carton to app</b><span>The carton, the leaflet, the app and the website read as one brand.</span></div></li>
@@ -324,10 +324,10 @@ footer.f{padding-top:var(--sds-space-6)}
         <div><h3>What stays with you</h3><p>Translation and regulatory sign-off stay with your translator and your QA/RA team. I set their text and flag any line that breaks in layout.</p></div>
       </div>
       <div class="stub">
-        <p>Send me one label or leaflet. I'll reply with a short written review, at no cost.</p>
+        <p>Send me one label or leaflet. I'll reply with a short written review, at no cost. A leaflet already on the market works fine, and I'm happy to sign your NDA first.</p>
         <a class="sds-btn" href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet">Send me one leaflet
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-        <img class="mm" src="/assets/studio/minime_nobg.webp" alt="Mini-me, Dave Markovich's avatar, standing by the ticket stub" width="445" height="1009" loading="lazy">
+        <img class="mm" src="/assets/studio/minime_nobg.webp" alt="Mini-me, Dave Markovich's avatar, standing by the ticket stub" width="445" height="1009">
       </div>
     </article>
   </div>
