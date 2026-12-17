@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Fixture: every "AI default" pattern the linter must catch. Not a real page. -->
+<title>Acme · Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Fraunces:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5EFE3;--ink:#1d1b18;--accent:#C2643A;--sage:#8A9A7B;--font-display:"Fraunces",serif;--font-body:"Inter",system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body)}
+h1,h2{font-family:var(--font-display);font-weight:400}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a8478}
+.accent{color:var(--accent);font-style:italic}
+.card{border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.08);background:#fff;padding:24px}
+.chip{border-radius:999px;padding:4px 10px;background:#eee}
+.reveal{opacity:0;transform:translateY(24px);transition:all .6s}
+.reveal.in{opacity:1;transform:none}
+.hero{text-align:center;background:linear-gradient(135deg,#6366f1,#8b5cf6)}
+.hero h1{color:#fff}
+.glass{backdrop-filter:blur(12px)}
+.num{font-size:56px;font-weight:800}
+.muted{color:#b9b4aa}
+.grad{background:linear-gradient(90deg,#6366f1,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+</head>
+<body>
+<section class="hero reveal">
+  <p class="eyebrow">Introducing Acme</p>
+  <h1>Build <span class="accent">faster</span> with the all-in-one platform</h1>
+  <p>Unlock seamless workflows. It's not just a tool, it's a movement ✨</p>
+  <a class="btn" href="#">Get started</a> <a class="btn" href="#">Learn more</a>
+</section>
+<section class="reveal">
+  <p class="eyebrow">HOW IT WORKS</p>
+  <h2>Three steps. No account.</h2>
+  <div class="steps"><div><span>01</span><p>Paste</p></div><div><span>02</span><p>Scan</p></div><div><span>03</span><p>Fix</p></div></div>
+  <p>No guessing. No upselling. No surprises.</p>
+</section>
+<section class="reveal">
+  <h2>Why teams love us.</h2>
+  <div class="grid"><div class="card">Fast</div><div class="card">Simple</div><div class="card">Secure</div></div>
+  <div class="stats"><div><div class="num">45</div><p>checks</p></div><div><div class="num">0 NIS</div><p>to start</p></div></div>
+  <p><span class="chip">New</span> <span class="chip">Free</span> <span class="chip">Fast</span></p>
+  <p class="muted">Free · 20 seconds · No signup</p>
+  <p>Built in 2024 &mdash; shipped in 2025.</p>
+  <img src="hero.png">
+  <h2 class="grad">Glow up</h2>
+</section>
+<div class="glass">menu</div>
+</body>
+</html>

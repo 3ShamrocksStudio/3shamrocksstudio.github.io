@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
+<meta name="robots" content="noindex,nofollow">
+<title>Brand Sprint river map, 3SDS golden example</title>
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/clg6guu.css">
+<link rel="stylesheet" href="../3sds.css">
+<!--
+  3SDS GOLDEN EXAMPLE 1 (studio, English, night surface)
+  Goal line: 3Shamrocks Studio / funded founders after a round / book a January Sprint slot / 50% deposit through Morning.
+  Source object: a river trail map. The sprint is a walk down the River of Three, five stops, Mini-me waiting at the end.
+  Archetype: Trail Map (bible 6.1) inside a Leaf Panel. Hues on screen: night, navy, violet-deep, violet, cyan, leaf, mint, gold (8 of 8).
+  Words: Dave's own, from the live site (index.html year-end banner, sprint/index.html deliverables). The Cervest line carries its source.
+-->
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;padding-block:var(--sds-space-5)}
+.top img{height:30px;width:auto}
+.top a{font:var(--sds-weight-strong) var(--sds-size-small)/1 var(--sds-font-text);color:var(--sds-text);text-decoration:none;padding:12px 0}
+.top a:hover{color:var(--sds-leaf)}
+
+.sprint{position:relative;isolation:isolate;padding-block:var(--sds-space-7) var(--sds-space-9);overflow:hidden}
+.ff{position:absolute;inset:0;z-index:-1;opacity:.55}
+.sp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:var(--sds-space-8);align-items:center}
+.sp-copy h1{font-size:clamp(44px,5.3vw,80px);line-height:.92;max-width:9.5em}
+.sp-copy .sds-lede{margin-top:var(--sds-space-5)}
+.sp-act{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sds-space-5);margin-top:var(--sds-space-6)}
+.sp-act svg{width:20px;height:20px}
+.sp-alt{font-weight:var(--sds-weight-strong);color:var(--sds-text)!important;text-decoration:underline;text-decoration-color:var(--sds-cyan)}
+.sp-proof{display:flex;gap:var(--sds-space-3);align-items:flex-start;margin-top:var(--sds-space-7);max-width:34em;font-size:var(--sds-size-small);color:var(--sds-text-2)}
+.sp-proof svg{flex:none;width:22px;height:22px;margin-top:1px}
+.sp-proof cite{font-style:normal;color:var(--sds-text-3)}
+
+/* the map: pins sit on the river, signs stand to its right, text never crosses water */
+.map{position:relative;margin:0;padding:var(--sds-space-6) var(--sds-space-6) var(--sds-space-7)}
+.map-hud{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--sds-space-3);font-size:20px;color:var(--sds-mint);margin-bottom:var(--sds-space-6)}
+.map-hud .sds-level{height:10px}
+.trail{--s:104;--k:1;--sign:178px;position:relative;height:calc(var(--s) * 5px)}
+.river{position:absolute;left:0;top:0;width:calc(160px * var(--k));height:100%;overflow:hidden}
+.stops{list-style:none;margin:0;padding:0}
+.stop{position:absolute;left:0;right:0;top:calc(var(--i) * var(--s) * 1px)}
+.pin{position:absolute;left:calc(var(--x) * var(--k) * 1px - 22px);top:calc((22 * var(--s) / 100 - 22) * 1px);width:44px;height:44px;display:grid;place-items:center;background:var(--sds-night);box-shadow:0 0 0 3px var(--c);color:var(--c)}
+.pin svg{width:24px;height:24px}
+.pin::after{content:"";position:absolute;left:100%;top:50%;width:calc(var(--sign) - var(--x) * var(--k) * 1px - 32px);border-top:2px dotted var(--c);opacity:.7}
+.sign{margin-left:var(--sign);padding-top:calc((22 * var(--s) / 100 - 22) * 1px)}
+.stop h3{font-size:22px;line-height:1.05;text-transform:uppercase;color:var(--sds-text)}
+.stop p{font-size:var(--sds-size-small);line-height:1.45;color:var(--sds-text-2);margin-top:6px;max-width:17em}
+.stop:last-child p{max-width:11em}
+.mm{position:absolute;right:-22px;bottom:-14px;width:116px;height:auto}
+
+footer{padding-top:var(--sds-space-6)}
+
+@media (max-width:980px){.sp-grid{grid-template-columns:1fr;gap:var(--sds-space-7)}}
+@media (max-width:520px){
+  .map{padding:var(--sds-space-5) var(--sds-space-4) var(--sds-space-7)}
+  .trail{--s:128;--k:.62;--sign:118px}
+  .stop h3{font-size:19px}
+  .stop:last-child p{max-width:9em}
+  .mm{width:84px;right:-8px;bottom:-10px}
+}
+</style>
+</head>
+<body class="sds">
+<header class="top sds-wrap">
+  <img src="../../../assets/studio/3shamrocks.png" alt="3Shamrocks Studio" width="905" height="133">
+  <a href="https://3shamrocks.com/work-with-me.html">Let's talk</a>
+</header>
+
+<main>
+<section class="sprint" aria-labelledby="sp-h">
+  <div class="ff sds-fireflies" aria-hidden="true"></div>
+  <div class="sds-wrap sp-grid">
+    <div class="sp-copy">
+      <h1 id="sp-h" class="sds-sprout">Start 2027 with one brand rulebook</h1>
+      <p class="sds-lede">I'm booking January Brand Sprints now. Seven working days: audit, refined identity, tokens, an AI rulebook and 20 launch assets, so every screen, deck and AI-made asset stays on brand.</p>
+      <div class="sp-act">
+        <a class="sds-btn" href="https://3shamrocks.com/sprint/">Book a January Sprint slot
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="sp-alt" href="https://3shamrocks.com/sprint/">Pick a time to talk</a>
+      </div>
+      <p class="sp-proof">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#F5C84B"/></svg>
+        <span>Rebrand projects typically take 12 to 18 months or more, says Cervest's CMO. This sprint takes 7 working days. <cite>(tech.eu, 2021)</cite></span>
+      </p>
+    </div>
+
+    <figure class="map sds-band sds-leaf" aria-labelledby="map-cap">
+      <figcaption id="map-cap" class="sds-sr">The sprint as a river trail: five stops from day 1 to day 7.</figcaption>
+      <div class="map-hud sds-hud" aria-hidden="true"><span>DAY 1</span><div class="sds-level" style="--fill:100%"><i></i></div><span>DAY 7</span></div>
+      <div class="trail">
+        <svg class="river" viewBox="0 0 160 520" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="none" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke">
+            <path vector-effect="non-scaling-stroke" stroke="#9B59F7" d="M-11 -60 C-5 -46,4 -8,23 22 C42 52,98 89,101 122 C104 155,55 189,41 222 C27 255,9 289,19 322 C29 355,81 386,101 422 C121 458,133 520,139 540"/>
+            <path vector-effect="non-scaling-stroke" stroke="#2FB7C9" d="M0 -60 C6 -46,15 -8,34 22 C53 52,109 89,112 122 C115 155,66 189,52 222 C38 255,20 289,30 322 C40 355,92 386,112 422 C132 458,144 520,150 540"/>
+            <path vector-effect="non-scaling-stroke" stroke="#8BE36A" d="M11 -60 C17 -46,26 -8,45 22 C64 52,120 89,123 122 C126 155,77 189,63 222 C49 255,31 289,41 322 C51 355,103 386,123 422 C143 458,155 520,161 540"/>
+          </g>
+        </svg>
+        <ol class="stops">
+          <li class="stop" style="--i:0;--x:34;--c:#B58CFF">
+            <span class="pin sds-leaf sds-leaf--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/><rect x="7.5" y="7.5" width="5" height="5" fill="currentColor" stroke="none"/></svg></span>
+            <div class="sign"><h3>Brand audit</h3><p>Where the brand holds and where it breaks, with priorities.</p></div>
+          </li>
+          <li class="stop" style="--i:1;--x:112;--c:#2FB7C9">
+            <span class="pin sds-leaf sds-leaf--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><rect x="3" y="6" width="8" height="12" fill="currentColor" stroke="none"/><path d="M14 9h7M14 15h5"/></svg></span>
+            <div class="sign"><h3>Refined identity</h3><p>Logo proportions, lockups and small sizes, as final files.</p></div>
+          </li>
+          <li class="stop" style="--i:2;--x:52;--c:#8BE36A">
+            <span class="pin sds-leaf sds-leaf--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" fill="currentColor" stroke="none"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/></svg></span>
+            <div class="sign"><h3>Token system</h3><p>Colour and type tokens for Figma variables and code.</p></div>
+          </li>
+          <li class="stop" style="--i:3;--x:30;--c:#F5C84B">
+            <span class="pin sds-leaf sds-leaf--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M12 4v8l2.5-2 2.5 2V4" fill="currentColor"/></svg></span>
+            <div class="sign"><h3>AI rulebook</h3><p>Claude and Figma skills plus a prompt kit, so AI-made content stays on brand.</p></div>
+          </li>
+          <li class="stop" style="--i:4;--x:112;--c:#BDF5CF">
+            <span class="pin sds-leaf sds-leaf--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><rect x="7" y="3" width="14" height="14" fill="currentColor" stroke="none"/><path d="M4 7v14h14"/></svg></span>
+            <div class="sign"><h3>20 launch assets</h3><p>Social, a deck and ad sets, built on the new system.</p></div>
+          </li>
+        </ol>
+      </div>
+      <img class="mm" src="../../../assets/studio/minime_nobg.webp" alt="Mini-me, Dave Markovich's avatar, waiting at the end of the trail" width="445" height="1009">
+    </figure>
+  </div>
+</section>
+</main>
+
+<footer class="sds-wrap">
+  <hr class="sds-river" aria-hidden="true">
+  <p class="sds-foot">© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</p>
+</footer>
+</body>
+</html>

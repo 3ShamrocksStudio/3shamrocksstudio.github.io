@@ -45,3 +45,8 @@ exclude:
   - assets/studio/mosaic/library.py
   - assets/studio/mosaic/icons.js
   - assets/studio/mosaic/audit-report.json
+  # 3SDS v2 bible, golden pages and linter: internal, never published (only 3sds/bible/3sds.css and tokens.json are served)
+  - 3sds/bible/3SDS-BIBLE.md
+  - 3sds/bible/SKILL-PATCH.md
+  - 3sds/bible/golden
+  - tools
