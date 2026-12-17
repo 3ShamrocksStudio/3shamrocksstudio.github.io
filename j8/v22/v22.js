@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '22.2.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '22.2.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };   /* typed: what you wrote and have not sent, per box */
   var pg = document.getElementById('pg');
 
@@ -601,8 +601,10 @@
      Your decisions: every step that waits on you, most money first (task extra.money_rank, then due date), each with its link and minutes.
      Leads: every open deal (j8_deals, lost and paid left out): who, where it stands, the next step, who it waits on and when. Read live. ---------- */
   var DST = { reply: 'Answered', demo_booked: 'Meeting set', demo_done: 'Met', proposal: 'Offer sent', procurement: 'Deciding', paid: 'Paid' };
-  function decisions() {
-    return steps().slice().sort(function (a, b) {
+  function decisions() {   /* 22.2.1: the open question (qAsk) is kept out of steps(); put it back here so every decision shows */
+    var L = steps().slice(), qa = qAsk();
+    if (qa) { var dq = t(qa.due); L.push({ k: qa, d: dq, late: false, old: false, today: !isNaN(dq) && day(dq) === day(Date.now()), w: 0 }); }
+    return L.sort(function (a, b) {
       var ra = Number((a.k.extra || {}).money_rank), rb = Number((b.k.extra || {}).money_rank);
       ra = isNaN(ra) ? 999 : ra; rb = isNaN(rb) ? 999 : rb; return ra - rb || (isNaN(a.d) ? 1 : isNaN(b.d) ? -1 : a.d - b.d);
     });
