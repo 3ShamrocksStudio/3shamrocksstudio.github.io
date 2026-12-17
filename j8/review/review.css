@@ -78,7 +78,7 @@ button,input{font:inherit;color:inherit}
   transition:transform .25s var(--std),opacity .25s var(--std);--j8-accent:var(--sky);z-index:9}
 .toast svg{width:24px;height:24px}
 .toast.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
-.toast.err{background:var(--red);--j8-accent:#fff}
+.toast.err{background:var(--ink,#060833);border-left:4px solid var(--sky);--j8-accent:#fff}
 .toast button{background:none;border:1px solid #6A70A8;border-radius:var(--r);color:var(--sky);font-weight:700;padding:4px 10px;cursor:pointer}
 
 .end,.gate{margin:auto;text-align:center;max-width:360px;width:100%}
@@ -267,3 +267,59 @@ details.full summary{cursor:pointer;min-height:44px;display:flex;align-items:cen
 /* 1.20.0: the link-fix buttons stay in view on phones and in the popup, like every other action bar */
 @media (max-width:959px){.item .acts.lnkfix{position:sticky;bottom:0}}
 .embedded .item .acts.lnkfix{position:sticky;bottom:0}
+
+/* 1.23.0 (16 Dec 2026): one batch for drafts written from one template. One column, the shared text once, three real notes,
+   the full list with skip, the two buttons stay in reach at the bottom. Royal = action, Sky = your change, no green. */
+.item.batch{display:flex;flex-direction:column;gap:16px;max-width:760px;margin:0 auto;padding-bottom:8px}
+.batch .why .bsub{margin:6px 0 0;font:400 16px/1.45 "Heebo",sans-serif;color:var(--ink-2)}
+.batch h2{margin:0;font:700 17px/1.3 "Heebo",sans-serif;color:var(--ink)}
+.batch .bt,.batch .bx{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.batch .bh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.batch .btn.bsm{min-height:48px;font-size:16px;padding:0 16px;border-width:2px;border-color:var(--royal);color:var(--royal)}
+.batch .tpl p{margin:0 0 12px;font-size:16px;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+.batch .tpl p:last-child{margin-bottom:0}
+.batch .tpl .bvar{display:inline-block;margin:0 0 12px;padding:4px 10px;border-radius:var(--r);background:#E3F5FF;color:var(--indigo);font-size:14px;font-weight:600;line-height:1.4}
+.batch .bhint{margin:0 0 12px;font-size:15px;color:var(--ink-2)}
+.batch .bed{margin:0 0 14px}
+.batch .bed label{display:block;font-size:13px;font-weight:600;color:var(--ink-3);margin-bottom:4px}
+.batch .bed textarea,.batch .bnf textarea{width:100%;border:2px solid var(--line-2);border-radius:var(--r);padding:10px 12px;background:#fff;font:400 16px/1.55 "Heebo",sans-serif;color:var(--ink);resize:vertical}
+.batch .bed textarea:focus,.batch .bnf textarea:focus{border-color:var(--royal);outline:none}
+.batch .bxl{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.batch .bnote1{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:#fff}
+.batch .bnote1 .who{padding-bottom:8px;margin-bottom:8px}
+.batch .bnote1 .subj{font-size:16px;margin-bottom:6px}
+.batch .bnote1 .body{font-size:15px;line-height:1.55}
+.batch .bch{display:inline-block;margin:8px 0 0;padding:2px 8px;border-radius:var(--r);background:#E3F5FF;color:var(--indigo);font-size:13px;font-weight:700}
+.batch details.bl{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.batch details.bl summary{cursor:pointer;min-height:52px;display:flex;align-items:center;padding:0 16px;font-weight:700;color:var(--royal)}
+.batch .bl ul{list-style:none;margin:0;padding:0 16px 8px;}
+.batch .bl li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-top:1px solid var(--line);padding:6px 0}
+.batch .bl li label{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+.batch .bl li input{width:22px;height:22px;flex:none;accent-color:var(--royal)}
+.batch .bl li span{min-width:0;display:flex;flex-direction:column}
+.batch .bl li b{font-weight:600;overflow-wrap:anywhere}
+.batch .bl li i{font-style:normal;font-size:14px;color:var(--ink-3);overflow-wrap:anywhere}
+.batch .bl li.off b,.batch .bl li.off i{text-decoration:line-through;color:var(--ink-3)}
+.batch .bl li .lnk{min-height:44px;padding:0 6px}
+.batch .bl li .bnote1{flex-basis:100%}
+.batch .bacts{position:sticky;bottom:0;z-index:2;background:var(--page);padding:10px 0 6px;margin:0}
+.batch .bfoot{margin:0;font-size:14px;color:var(--ink-2)}
+.batch .bnf{display:flex;flex-direction:column;gap:8px;position:sticky;bottom:0;background:var(--page);padding:10px 0 6px}
+.batch .bnf label{font-weight:600}
+.batch .bnr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:420px){.batch .bacts .btn,.batch .bnr .btn{font-size:16px}}
+.batch .tpl .bmore{background:#F2F5FC;color:var(--ink-3);font-weight:500}
+.batch .bslot{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0 0}
+.batch .bslot legend{font-weight:700;font-size:14px;color:var(--indigo);padding:0}
+
+/* 1.23.0 review fixes */
+.batch .bhint{margin:.25rem 0 .75rem;color:#202663;font-size:.95rem;line-height:1.5}
+.batch .bput{display:inline-block;margin-top:.35rem;min-height:44px}
+.batch .bwarn{margin:.5rem 0 0;padding:.6rem .8rem;border-radius:10px;background:#E3F5FF;color:#060833;font-size:.95rem}
+.batch .bodd{margin:.5rem 0;padding:.6rem .8rem;border-radius:10px;background:#E3F5FF;color:#060833}
+.batch .bodd1{font-style:normal;font-weight:600;color:#2A44C6;font-size:.85rem;margin-inline-start:.4rem}
+.batch .bch.bno{color:#202663;opacity:.8}
+
+.batch .bback{margin:0 0 .6rem;padding:.6rem .8rem;border-radius:10px;background:#E3F5FF;color:#060833;font-size:.95rem}
+.batch .bacts{flex-wrap:wrap}
+.batch .bacts .bfoot{grid-column:1/-1;flex-basis:100%;width:100%;margin:2px 0 0}

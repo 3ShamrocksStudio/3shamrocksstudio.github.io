@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '22.0.3', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '22.2.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };   /* typed: what you wrote and have not sent, per box */
   var pg = document.getElementById('pg');
 
@@ -595,6 +595,46 @@
       + '<span class="mv">' + esc(grp(p) === 'active' ? ago(mv.ts) : 'Last update ' + (upd(p) || 'not recorded')) + '</span>'
       + '<span class="wo ' + w.c + '">' + (w.c === 'you' ? (w.n ? 'You (' + w.n + ')' : 'You') : esc(w.w)) + '</span>' + chev() + '</button>' + det + '</li>';
   }
+
+  /* ---------- 22.2.0 (17 Dec 2026, Dave Markovich: "I have no "lead" follow up, I'm blind to all processes and need to know what's happening,
+     for what project where what why how when"): two lists on Progress, above the board.
+     Your decisions: every step that waits on you, most money first (task extra.money_rank, then due date), each with its link and minutes.
+     Leads: every open deal (j8_deals, lost and paid left out): who, where it stands, the next step, who it waits on and when. Read live. ---------- */
+  var DST = { reply: 'Answered', demo_booked: 'Meeting set', demo_done: 'Met', proposal: 'Offer sent', procurement: 'Deciding', paid: 'Paid' };
+  function decisions() {
+    return steps().slice().sort(function (a, b) {
+      var ra = Number((a.k.extra || {}).money_rank), rb = Number((b.k.extra || {}).money_rank);
+      ra = isNaN(ra) ? 999 : ra; rb = isNaN(rb) ? 999 : rb; return ra - rb || (isNaN(a.d) ? 1 : isNaN(b.d) ? -1 : a.d - b.d);
+    });
+  }
+  function vDecisions() {
+    var L = decisions(); if (!L.length) return '';
+    var mins = L.reduce(function (n, x) { return n + (Number(x.k.minutes) || 0); }, 0);
+    return '<section class="sec"><h2>Your decisions, most money first <span class="c">' + L.length + '</span></h2>'
+      + '<p class="sum">' + (mins ? 'About ' + mins + ' minutes in all. ' : '') + 'Tap one to see it and act.</p>'
+      + '<ul class="list">' + L.map(function (x) { return stepRow(x, 'dc'); }).join('') + '</ul></section>';
+  }
+  function leadWho(d) { var b = d.brief || {}, x = d.extra || {}; return clean(x.name || [b.who, b.org].filter(Boolean).join(', ') || 'Lead'); }
+  function vLeads() {
+    var D = (safe(function () { return J().deals.list(); }, []) || []).filter(function (d) { return d.stage !== 'lost' && d.stage !== 'paid' && !(d.extra || {}).hide; });
+    if (!D.length) return '';
+    D.sort(function (a, b) { var x = t(a.next_due_at), y = t(b.next_due_at); return (isNaN(x) ? 1 : isNaN(y) ? -1 : x - y); });
+    var you = D.filter(function (d) { return (d.extra || {}).waits === 'you'; }).length;
+    function row(d) {
+      var key = 'ld:' + d.id, op = !!S.open[key], x = d.extra || {}, due = t(d.next_due_at), late = !isNaN(due) && due < Date.now() - 36e5;
+      var w = x.waits === 'you' ? ['you', 'You'] : x.waits === 'team' ? ['team', 'Team'] : ['out', 'Their answer'];
+      var lk = x.link ? target(x.link, d.product, '') : null;
+      return '<li><button type="button" class="row" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (late ? 'late' : w[0] === 'you' ? 'you' : '') + '"></span><span class="ttl" dir="auto">' + esc(leadWho(d)) + '</span>'
+        + '<span class="chip ' + (w[0] === 'you' ? 'you' : 'off') + '">' + esc(w[1]) + (isNaN(due) ? '' : ', ' + esc(dShort(due))) + '</span>' + chev() + '</button>'
+        + (op ? '<div class="det" dir="auto"><p><b>Where it stands:</b> ' + esc(DST[d.stage] || d.stage) + (x.value ? '. Worth ' + esc(x.value) : '') + '.</p>'
+          + (d.next_step ? '<p><b>Next:</b> ' + esc(clean(d.next_step)) + '</p>' : '')
+          + (x.why ? '<p><b>Why it matters:</b> ' + esc(clean(x.why)) + '</p>' : '')
+          + (lk ? '<div class="acts">' + openBtn(lk, leadWho(d), w[0] === 'you' ? 'pri' : '') + '</div>' : '') + '</div>' : '') + '</li>';
+    }
+    return '<section class="sec"><h2>Leads <span class="c">' + D.length + '</span></h2>'
+      + '<p class="sum">' + (you ? you + ' wait on you. ' : 'None waits on you. ') + 'Soonest step first.</p>'
+      + '<ul class="list">' + D.map(row).join('') + '</ul></section>';
+  }
   function vProgress() {
     MV = {}; WK.t = 0;
     var A = projAll(), act = A.filter(function (p) { return !p.hidden && (grp(p) === 'active' || grp(p) === 'waiting'); }).sort(function (a, b) { return (need(b) - need(a)) || byOrder(a, b); });
@@ -614,6 +654,7 @@
       + '</div>';
     /* the one thing to do now (was Today) */
     h += vNext(nextUp());
+    h += vDecisions() + vLeads();
     /* the board */
     h += '<section class="sec board"><h2>Where every project stands <span class="c">' + act.length + '</span></h2>'
       + '<p class="sum">' + [go ? go + ' moving' : '', slow ? slow + ' slow' : '', stuck ? stuck + ' stuck' : ''].filter(Boolean).join(', ') + '</p>'
@@ -740,7 +781,7 @@
   }
   var wired = false;
   function start() {
-    if (!wired) { wired = true; ['approvals', 'comments', 'projects', 'tasks', 'runs', 'routines', 'money'].forEach(function (c) { J().on(c, function () { render(false); }); }); }
+    if (!wired) { wired = true; ['approvals', 'comments', 'projects', 'tasks', 'runs', 'routines', 'money', 'deals'].forEach(function (c) { J().on(c, function () { render(false); }); }); }
     nav(); pg.innerHTML = '<p class="calm">Opening J8NIX…</p>';
     linkIn().then(function () { return J().connect(); }).then(function (ok) {
       var st = J().status();

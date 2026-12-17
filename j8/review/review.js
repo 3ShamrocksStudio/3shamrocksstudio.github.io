@@ -1,5 +1,5 @@
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
-   J8NIX review 1.22.0 (15 Dec 2026, one model draft approves the rest of its template group; 1.21.1 14 Dec 2026, a card can say what happens after OK (extra.after_ok); the queue follows the money order in rank and leaves held drafts out; 1.20.0: the link-fix buttons stay in view on phones and the skipped question keeps its Answer link; 1.19.0: the receipt says where the post goes; 1.18.0: posts you share yourself say so under the question; 1.17.0: receipts say when the link stayed in the text; 1.16.0: one-line receipt, the link reason sits under the question; 1.15.0: drafts that wait on the question go last after Answer later; 1.14.0: the beta question is answered right on the draft that needs it; 1.13.0: link fix is the main button, one heading on the question; 1.12.0: Approve always in reach, why folded, drafts that hang on the open question wait for it; 1.11.0: the team question on its own screen first, one-tap link fix, real hide of Back to Today; 1.10.0: Approve first and the question after it, link-rule warning, notes folded; 1.9.0: receipts name the draft, the team question on top, one Close; 1.8.0: answers in place, plain names; was 1.7.0, Dave Markovich: "J8NIX ... must also upgrade to a >97/100 rate and grade"): nothing opens a new tab
+   J8NIX review 1.24.0 (17 Dec 2026, Dave Markovich: "I have no lead follow up": follow-ups that go out within a day, and any draft linked by ?id, show now with their send time; 1.23.0 16 Dec 2026, drafts written from one template are one item: the shared text once, three real notes, one change for all, one tap for all, skip any, Undo all; 1.22.0 15 Dec 2026, one model draft approves the rest of its template group; 1.21.1 14 Dec 2026, a card can say what happens after OK (extra.after_ok); the queue follows the money order in rank and leaves held drafts out; 1.20.0: the link-fix buttons stay in view on phones and the skipped question keeps its Answer link; 1.19.0: the receipt says where the post goes; 1.18.0: posts you share yourself say so under the question; 1.17.0: receipts say when the link stayed in the text; 1.16.0: one-line receipt, the link reason sits under the question; 1.15.0: drafts that wait on the question go last after Answer later; 1.14.0: the beta question is answered right on the draft that needs it; 1.13.0: link fix is the main button, one heading on the question; 1.12.0: Approve always in reach, why folded, drafts that hang on the open question wait for it; 1.11.0: the team question on its own screen first, one-tap link fix, real hide of Back to Today; 1.10.0: Approve first and the question after it, link-rule warning, notes folded; 1.9.0: receipts name the draft, the team question on top, one Close; 1.8.0: answers in place, plain names; was 1.7.0, Dave Markovich: "J8NIX ... must also upgrade to a >97/100 rate and grade"): nothing opens a new tab
    (pages and PDFs show inside the card, other sites in a small popup window); a draft waits for Dave as soon as the team marks his note
    done; "with the team" stays folded below the draft and each item there takes a note; the receipt and end screen say what happens
    next with one clear button; the sign-in keeps what you typed.
@@ -38,7 +38,7 @@
   }
   /* 1.4.0: same plain-words rule as J8NIX Today: no system prefixes, no role codes, no long dashes */
   function plain(x) {
-    return String(x || '').replace(/^(Change request|Pinned comments|About post [\w-]+) on "[^"]*"[^:]*:\s*/i, '').replace(/^About post [\w-]+ \([^)]*\):\s*/i, '')
+    return String(x || '').replace(/^Note on all \d+ [^:]*:\s*/, '').replace(/^(Change request|Pinned comments|About post [\w-]+) on "[^"]*"[^:]*:\s*/i, '').replace(/^About post [\w-]+ \([^)]*\):\s*/i, '')
       .replace(/(\d)\s*[\u2013\u2014]\s*(?=\d)/g, '$1-').replace(/\s*[\u2013\u2014]\s*/g, ', ')
       .replace(/\bCRO\b/g, 'sales lead').replace(/\bCMO\b/g, 'marketing lead').replace(/\bCTO\b/g, 'tech lead').replace(/\bCOO\b/g, 'operations lead')
       .replace(/\b(?:is |was )?a file in (?:the repo|our files)\b/gi, 'is not on a link yet').replace(/\bThe 404\b/g, 'The broken link').replace(/\b404\b/g, 'broken link').replace(/\bYour Home\b/g, 'Today').replace(/\byour home screen\b/gi, 'Today').replace(/\b(?:on|to) staging\b/gi, 'on a private test page').replace(/\bstaging\b/gi, 'private test page').replace(/\b(?:in )?the repo\b/gi, 'in our files').replace(/,?\s*\bbuild \d+\b/gi, '')
@@ -95,7 +95,7 @@
     var pg = /\bas\s+([^@(]+?)\s+(?:\(([^)]*)\)\s*)?page\b/i.exec(a.channel || ''), ig = /as\s+(@[\w.]+)/i.exec(a.channel || '');
     var author = pg ? (pg[2] || pg[1]) : ig ? ig[1] : 'Dave Markovich', ini = pg || ig ? author.replace(/^@/, '').slice(0, 2).toUpperCase() : 'DM';
     if (kind === 'post') head = '<div class="who"><span class="av">' + esc(ini) + '</span><div><b>' + esc(author) + '</b><span>' + esc(where(a) || 'Post') + '</span></div></div>';
-    else if (a.to) head = '<div class="who"><span class="av">' + esc(String(a.to).trim().charAt(0).toUpperCase() || '@') + '</span><div><b>To ' + esc(a.to) + '</b><span>' + esc(where(a) || a.channel || '') + '</span></div></div>';
+    else if (a.to) head = '<div class="who"><span class="av">' + esc(String(a.to).trim().charAt(0).toUpperCase() || '@') + '</span><div><b>To ' + esc(a.to) + '</b><span>' + esc(where(a) || a.channel || '') + (heldOf(a) ? '. Goes out ' + esc(heldOf(a).replace(/^send day /, '')) + ' at ' + esc(new Date(Date.parse(a.hold_until)).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Jerusalem' })) + ', after you approve' : '') + '</span></div></div>';
     else head = '<div class="who"><span class="av">J8</span><div><b>' + esc(productName(a)) + '</b><span>' + esc(where(a) || a.link || '') + '</span></div></div>';
     var subj = a.subject ? '<h3 class="subj" dir="' + dirOf(a.subject) + '">' + esc(a.subject) + '</h3>' : '';
     return '<div class="view text">' + head + subj + '<div class="body" dir="' + dirOf(body) + '">' + esc(body || 'No text. See the images and links.') + '</div>' + shots + (links ? '<div>' + links + '</div>' : '') + '</div>';
@@ -157,7 +157,9 @@
     return out;
   }
   function all() {   /* 1.3.0: ?id = that one draft; ?p = that project's drafts */
-    return J8.approvals.pending().filter(function (a) { return a.kind !== 'template' && (!ONE || a.id === ONE) && (!PROJ || a.product === PROJ); });
+    var L0 = J8.approvals.pending(), seen0 = {}; L0.forEach(function (a) { seen0[a.id] = 1; });
+    var H0 = (J8.approvals.held ? J8.approvals.held() : []).filter(function (a) { return !seen0[a.id] && (a.id === ONE || soon(a) || (tg(a) && ((typeof bout === 'object' && bout && bout[a.id]) || (typeof b1keep !== 'undefined' && (a.id === b1keep || (bkeep && bkeep[a.id]))) || (typeof brc === 'object' && brc && brc.failed.some(function (x) { return x.id === a.id; })) || openNote(a)))); });   /* a held email you took out of a batch still waits in your list; 1.24.0: a draft linked by ?id, or one that goes out within a day, shows now with its send time */
+    return L0.concat(H0).filter(function (a) { return a.kind !== 'template' && (!ONE || a.id === ONE) && (!PROJ || a.product === PROJ); });
   }
   function closed() {   /* the draft a link points at is no longer waiting for you: say what happened to it */
     var AP = J8.raw('approvals') || {}, a = AP[ONE];
@@ -180,14 +182,16 @@
     var x = first(title(a)).replace(/\?$/, ''), m = /^(?:is|are) (?:this|the) (.+?) (?:ready|ok|good|right|done)\b/i.exec(x) || /^Post (?:this|the) (.+?)(?: on | in | right after|$)/i.exec(x);
     return m ? 'The ' + m[1] : short(x, 90);
   }
-  function pending() { return order(all().filter(function (a) { return !openNote(a) || done[a.id] === 'ok'; })); }
-  function withTeam() { return all().filter(function (a) { return openNote(a) && done[a.id] !== 'ok'; }); }
+  function pending() { var L = all().filter(function (a) { return !openNote(a) || done[a.id] === 'ok'; }); return order(ONE ? L : batchUp(L)); }
+  function withTeam() { return all().filter(function (a) { var g = a.extra && a.extra.template_group, n = g && noteAll(g); return (n ? n.a.id === a.id : openNote(a)) && done[a.id] !== 'ok'; }); }
+  function noteOf(a) { var g = a.extra && a.extra.template_group, n = g && noteAll(g); return n && n.a.id === a.id ? n.m : openNote(a); }
   function short(s, n) { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '\u2026' : s; }
   function first(x) { x = String(x || ''); var m = /^(.{12,}?[.?!])\s/.exec(x); return m ? m[1] : x; }
   function recName(a) { var w = where(a) || a.channel || '', pl = (/linkedin|instagram|facebook/i.exec(w) || [])[0], k = a.kind === 'post' ? (pl ? { linkedin: 'LinkedIn', instagram: 'Instagram', facebook: 'Facebook' }[pl.toLowerCase()] + ' post' : 'Post') : a.kind === 'email' ? 'Email' + (a.to ? ' to ' + plain(String(a.to).split(/\s*[\u00b7,(]/)[0]) : '') : a.kind === 'application' ? 'Job application' : 'Draft'; return k; }
   function pname(a) {   /* 1.9.0: "the 2027 council budget post", "your job application to MIND" */
     var ask = plain(String(a.ask || (a.extra || {}).ask || a.label || '')), m = /^Post (?:this|the) (.+?)(?: on | in | right after|\?|$)/i.exec(ask);
     if (m) return 'The ' + m[1].replace(/\s*\([^)]*\)/g, '') + (/\bpost$/i.test(m[1]) ? '' : ' post');
+    if (tg(a) && (a.to || a.extra.to_text)) return 'Your email to ' + plain(String(a.to || a.extra.to_text).split(/\s*\u00b7\s*/)[0]);
     if (a.kind === 'application' && a.to) return 'Your job application to ' + plain(a.to).replace(/,\s*/, ' (').replace(/^([^(]+\(.*)$/, '$1)');
     if (a.kind === 'email' && a.to) return 'Your email to ' + plain(String(a.to).split(/\s*[\u00b7,(]/)[0]);
     return recName(a);
@@ -198,11 +202,14 @@
     var box = document.getElementById('team'), L = withTeam(), open = box.classList.contains('open');
     if (box.querySelector('textarea') && [].some.call(box.querySelectorAll('textarea'), function (x) { return x.value.trim() || document.activeElement === x; })) return;
     box.hidden = !ready || !L.length || !!stage.querySelector('.qfirst') || !!(ONE && !items.length && L.some(function (a) { return a.id === ONE; })); if (box.hidden) { box.innerHTML = ''; return; }
-    box.innerHTML = '<button type="button" aria-expanded="' + open + '">' + L.length + (L.length === 1 ? ' draft is' : ' drafts are') + ' being redone after your notes. They come back here.</button><ul>'
-      + L.map(function (a) { var m = openNote(a), r = lastLine(m.reply);
+    var TW = L.every(function (a) { var m0 = noteOf(a); return mailOf(a) || (m0 && / emails /.test(m0.text.slice(0, 40))); }) ? 'emails' : 'drafts';
+    var TN = L.reduce(function (t, a) { var m0 = noteOf(a), x0 = m0 && NOTE_ALL.test(m0.text) && /^Note on all (\d+)/.exec(m0.text); return t + (x0 ? +x0[1] : 1); }, 0);
+    box.innerHTML = '<button type="button" aria-expanded="' + open + '">' + TN + ' ' + (TN === 1 ? TW.slice(0, -1) + ' is' : TW + ' are') + ' being redone after your note' + (L.length === 1 ? '' : 's') + '. ' + (TN === 1 ? 'It comes' : 'They come') + ' back here.</button><ul>'
+      + L.map(function (a) { var m = noteOf(a), r = lastLine(m.reply), bg = NOTE_ALL.test(m.text) && a.extra && a.extra.template_group, rd = bg ? redoneN(bg, m) : 0;
         var x = openT[a.id] ? ' class="x"' : '';
-        return '<li' + x + ' data-id="' + esc(a.id) + '"><button type="button" aria-expanded="' + !!openT[a.id] + '"><b dir="auto">' + esc(title(a)) + '</b><span dir="auto">You wrote at ' + esc(hm(m.at)) + ': ' + esc(plain(m.text)) + '</span></button>'
-          + '<div class="tx"><p dir="auto">' + esc(r ? 'Team: ' + plain(r) : 'The team has not answered yet.') + '</p>' + '' + '<form class="tn"><textarea name="t" rows="1" placeholder="Add to your note" aria-label="Add to your note on ' + esc(title(a)) + '"></textarea><button type="submit" class="ico send" aria-label="Send"><svg aria-hidden="true"><use href="#i-send"/></svg></button></form></div></li>'; }).join('') + '</ul>';
+        var tt0 = NOTE_ALL.test(m.text) ? 'All ' + (+(/^Note on all (\d+)/.exec(m.text) || [])[1] || '') + ' ' + ((/^Note on all \d+ (\w+)/.exec(m.text) || [])[1] || 'drafts') + ' written the same way' : tg(a) ? pname(a) : title(a);
+        return '<li' + x + ' data-id="' + esc(a.id) + '"><button type="button" aria-expanded="' + !!openT[a.id] + '"><b dir="auto">' + esc(tt0) + '</b><span dir="auto">You wrote at ' + esc(hm(m.at)) + ': ' + esc(plain(m.text).split('\n')[0]) + (/\n\nMy change to the shared text/.test(m.text) ? ' (with your change to the shared text)' : '') + '</span></button>'
+          + '<div class="tx"><p dir="auto">' + esc(r ? 'Team: ' + plain(r) : 'The team has not answered yet.') + '</p>' + (rd ? '<p dir="auto">' + rd + ' of ' + noteN(bg, m) + ' redone so far.</p>' : '') + '' + '<form class="tn"><textarea name="t" rows="1" placeholder="Add to your note" aria-label="Add to your note on ' + esc(tt0) + '"></textarea><button type="submit" class="ico send" aria-label="Send"><svg aria-hidden="true"><use href="#i-send"/></svg></button></form></div></li>'; }).join('') + '</ul>';
   }
   var openT = {}, qSaved = '';
   function qTask() { var T = J8.raw('tasks') || {}; return Object.keys(T).map(function (k) { return Object.assign({ id: k }, T[k]); }).filter(function (k) { return String(k.owner || '').toLowerCase() === 'dave' && (k.status || 'open') === 'open' && k.extra && k.extra.ask && k.extra.ask.options && !k.extra.routine; }).sort(function (a, b) { return String(b.created || b.updated_at || '').localeCompare(String(a.created || a.updated_at || '')); })[0]; }
@@ -226,11 +233,14 @@
   document.getElementById('team').addEventListener('submit', function (e) {
     e.preventDefault(); var f = e.target, li = f.closest('li'), v = f.elements.t.value.trim(); if (!v) return;
     var a = all().filter(function (x) { return x.id === li.dataset.id; })[0]; if (!a) return; f.querySelector('button').disabled = true;
+    var bn0 = batchNoteOf(a); if (bn0) v = bn0.text.slice(0, bn0.text.indexOf('): ') + 3) + 'More: ' + v;   /* 1.23.0: a follow-up on a batch note is for all of them too */
     J8.inbox.send(a.product || 'p-general', v, null, a.id).then(function () { f.elements.t.value = ''; show('Saved at ' + hm(Date.now()) + '. The team has it'); team(); },
       function () { f.querySelector('button').disabled = false; show('Not sent. Your words are still in the box. Try again', null, true); });
   });
+  function reList() { gm = null; var fresh = pending(), keep = {}; fresh.forEach(function (a) { keep[a.id] = 1; }); items = items.filter(function (a) { return done[a.id] && !keep[a.id]; }).concat(fresh); }
   function refresh() {
-    var cur = items[i] && items[i].id;
+    gm = null;
+    var cur = items[i] && items[i].id, cur1 = items[i] && items[i].batch && items[i].members.length === 1 ? items[i].members[0].id : null;
     var fresh = pending(), keep = {};
     if (qSkip && !qSaved) fresh = fresh.filter(function (a) { return !hangs(a); }).concat(fresh.filter(hangs));   /* 1.15.0 */
     fresh.forEach(function (a) { keep[a.id] = 1; });
@@ -238,16 +248,22 @@
     var decided = items.filter(function (a) { return done[a.id] && !keep[a.id]; });
     items = decided.concat(fresh);
     var ni = items.findIndex(function (a) { return a.id === cur; });
+    if (ni < 0 && cur1) ni = items.findIndex(function (a) { return a.id === cur1; });   /* the last email of a batch became its own draft: stay on it */
     i = ni >= 0 ? ni : Math.max(0, items.findIndex(function (a) { return !done[a.id]; }));
     var el = stage.querySelector('.item');
-    if (receipt || typing()) { progress(); return; }   /* 1.2.0: never wipe a receipt or words you are typing */
-    if (!el || (!el.classList.contains('asking') && el.dataset.id !== (items[i] && items[i].id))) render(0); else progress();
+    if (receipt || brc || typing()) { progress(); return; }   /* 1.2.0: never wipe a receipt or words you are typing */
+    var bn = el && el.classList.contains('batch') && items[i] && items[i].batch && stale(items[i]), oldN = bshown && Object.keys(bshown.txt).length;   /* 1.23.0: an email in the batch changed, came or went */
+    if (!el || bn || (!el.classList.contains('asking') && el.dataset.id !== (items[i] && items[i].id))) render(0); else progress();
+    if (bn && items[i] && items[i].batch) show(chgMsg(items[i], oldN));
   }
   function left() { return items.filter(function (a) { return !done[a.id]; }).length; }
   function progress() {
     team();
     var n = items.length, l = left();
     document.getElementById('count').textContent = !ready ? (signedOut ? '' : 'Opening') : !n ? (ONE ? 'This draft' : 'Nothing to review') : ONE ? (l ? 'One draft for your OK' : 'Done') : l ? (items.indexOf(items[i]) + 1) + ' of ' + n + (n - l ? ', ' + (n - l) + ' done' : ' to review') : 'All ' + n + ' reviewed';
+    var cb0 = ready && items[i] && items[i].batch && !done[items[i].id] && document.getElementById('count');
+    if (cb0) cb0.textContent = (n === 1 ? '1 to review' : cb0.textContent) + ': ' + items[i].members.length + ' ' + (items[i].members.length === 1 ? items[i].noun.slice(0, -1) : items[i].noun);
+    if (ready && brc) document.getElementById('count').textContent = brc.run ? (brc.undoing ? 'Undoing' : 'Approving') : 'Approved ' + brc.ok + (brc.fail ? ', ' + brc.fail + ' not saved' : '');
     var fl = document.querySelector('.all'); if (fl) fl.hidden = EMBED || signedOut;
     document.getElementById('bar').innerHTML = items.map(function (a, k) { return '<i class="' + (done[a.id] ? 'done' : k === i && l ? 'now' : '') + '"></i>'; }).join('');
   }
@@ -255,10 +271,11 @@
     progress();
     if (!ready) return;
     if (receipt) { showReceipt(); return; }
+    if (brc) { renderBrc(); return; }
     if (!left()) {
       var c = ONE && !items.length ? closed() : null, wt = !c && ONE && !last && withTeam().filter(function (a) { return a.id === ONE; })[0];
       if (wt) { var wn0 = openNote(wt), wr = lastLine(wn0.reply); var by = /\bby (\d{1,2} [A-Z][a-z]{2})\b/.exec(wr || ''); c = { h: 'With the team', p: subj(wt) + ' is with the team after your note. ' + (by ? 'It comes back to you by ' + by[1] + '.' : 'It comes back here for your OK.'), a: wt, full: wn0.text ? 'You wrote at ' + hm(wn0.at) + ': ' + plain(wn0.text) + (wr ? '\nTeam: ' + plain(wr) : '') : '', fullT: wr ? 'Read your note and the team\u2019s answer' : 'Read your note' }; }
-      var h = c ? c.h : last && done[last.a.id] === 'ok' ? 'Approved' : ONE || PROJ ? 'Done here' : 'All clear', p = c ? c.p : last && done[last.a.id] === 'ok' ? pname(last.a) + ' was approved at ' + hm(last.at) + (last.lnk || '') + '. ' + last.to + '.' : ONE ? 'Your answer is saved. J8 takes it from here.' : 'Nothing waits for you. J8 takes it from here.';
+      var h = c ? c.h : last && done[last.a.id] === 'ok' ? 'Approved' : ONE || PROJ ? 'Done here' : 'All clear', p = c ? c.p : last && done[last.a.id] === 'ok' ? pname(last.a) + ' was approved at ' + hm(last.at) + (last.lnk || '') + '. ' + last.to + '.' : ONE ? 'Your answer is saved. J8 takes it from here.' : 'Nothing waits for you. The team takes it from here.';
       var nb = (c && (c.a || ONE)) || (ONE && last), undoL = !c && last && done[last.a.id] === 'ok' && !last.sent;
       var more = (ONE || PROJ) && J8.approvals.pending().filter(function (a) { return a.kind !== 'template' && !openNote(a); }).length;
       stage.innerHTML = '<div class="end"><h1>' + esc(h) + '</h1>' + (c && c.what ? '<p class="what" dir="auto"><bdi>' + esc(c.what) + '</bdi></p>' : '') + '<p>' + esc(p).replace(/&quot;([^&]{1,200}?)&quot;|"([^"]{1,200}?)"/, function (m0, x, y) { return '"<bdi>' + (x || y) + '</bdi>"'; }) + '</p>'
@@ -268,13 +285,14 @@
         + (more ? '<a class="btn ok" href="./' + (EMBED ? '?embed=1' : '') + '"><svg aria-hidden="true"><use href="#i-send"/></svg>' + (qTask() && !qSaved ? 'Review 1 question and ' + (more === 1 ? '1 draft' : more + ' drafts') : 'Review the next ' + (more === 1 ? 'draft' : more + ' drafts')) + '</a>' : '')
         + (undoL ? '<p><button type="button" class="undo" data-a="undo">Undo the approval</button></p>' : '')
         + (cnSaved ? '<p class="cnok" role="status">' + esc(cnSaved) + '</p>' : nb ? '<form class="cn" autocomplete="off"><label for="cnt">Something to add or fix? Tell the team.</label><div class="cnr"><textarea id="cnt" name="t" rows="2" maxlength="400" placeholder="' + esc((c && c.hint) || hint((c && c.a) || (last && last.a))) + '">' + esc(drafts.cn || '') + '</textarea><button type="submit" class="btn chg"><svg aria-hidden="true"><use href="#i-send"/></svg>Send</button></div></form>' : '')
-        + (EMBED ? '' : more ? '' : '<p><a href="../v21/#today">Back to Today</a></p>') + '</div>';
+        + (EMBED ? '' : more ? '' : '<p><a href="../v22/#home">Back to Progress</a></p>') + '</div>';
       var cb = stage.querySelector('.end .btn'); if (cb && !nb) cb.focus();
       return;
     }
     if (!ONE && !qSkip && !qSaved && qTask()) { renderQ(); return; }
     if (done[items[i].id]) i = next(1);
     var a = items[i];
+    if (a.batch) { renderBatch(a, dir); return; }
     var el = document.createElement('article');
     el.className = 'item' + (dir ? (dir > 0 ? ' in-r' : ' in-l') : '');
     el.setAttribute('aria-label', productName(a)); el.dataset.id = a.id;
@@ -311,9 +329,9 @@
     var r = receipt; progress();
     stage.innerHTML = '<article class="item rcpt" role="status"><span class="rk"><svg aria-hidden="true"><use href="#i-ok"/></svg></span>'
       + '<h1>Saved at ' + esc(hm(r.at)) + '. The team has your note.</h1>'
-      + '<p class="rw">On: <b dir="auto">' + esc(short(title(r.a), 90)) + '</b></p>'
+      + '<p class="rw">On: <b dir="auto">' + esc(short(r.one ? pname(r.a) : title(r.a), 90)) + '</b></p>'
       + '<blockquote dir="auto">' + esc(r.text) + '</blockquote>'
-      + '<p class="rw">The team usually answers within the hour. This draft comes back here with the change. Until then it is listed under "with the team".</p>'
+      + '<p class="rw">' + (r.a.batch ? (r.withEdit ? 'Your change to the shared text went with it. ' : '') + 'All ' + r.a.members.length + ' come back here as one batch, with the change.' : (r.one ? 'This email' : 'This draft') + ' comes back here with the change. Until then it is listed under "with the team".') + '</p>'
       + '<div class="acts"><button class="btn ok" data-a="' + (EMBED && !left() ? 'close' : 'next') + '"><svg aria-hidden="true"><use href="#i-send"/></svg>' + (left() ? 'Next draft' : EMBED ? 'Close' : 'Done') + '</button></div></article>';
     var b = stage.querySelector('[data-a=next]'); if (b) b.focus();
   }
@@ -336,7 +354,7 @@
   /* 1.22.0 (15 Dec 2026, Dave Markovich: "show me ONE to approve for all others"): a model draft (extra.model) stands for every
      pending draft with the same extra.template_group. After he approves the model, one tap approves the rest; one tap undoes them. */
   var bulk = null, bulkFor = null;
-  function grp(a) { var g = a && a.extra && a.extra.template_group; return g ? J8.approvals.pending().filter(function (x) { return x.id !== a.id && x.extra && x.extra.template_group === g && !done[x.id]; }) : []; }
+  function grp(a) { if (a) return [];   /* 1.23.0: the batch item replaces Approve the other N */ var g = a && a.extra && a.extra.template_group; return g ? J8.approvals.pending().filter(function (x) { return x.id !== a.id && x.extra && x.extra.template_group === g && !done[x.id]; }) : []; }
   function bulkBox(a) {
     var g = a && a.extra && a.extra.template_group; if (!g) return ''; bulkFor = a;
     if (bulk && bulk.g === g) {
@@ -358,13 +376,323 @@
     ids.reduce(function (pr, id) { return pr.then(function () { return J8.approvals.undo(id).then(function () { delete done[id]; }, function () { }); }); }, Promise.resolve())
       .then(function () { bulk.run = false; bulk.undone = true; render(0); show('Undone'); });
   }
+  /* 1.23.0 (16 Dec 2026, Dave Markovich: "j8nix does not allow enough freedom of use ... to handle 'bulk emails' that carry the
+     same structured wording and require same exact edits and changes. This forces me as a user to leave a comment for each and
+     every letter email and that is tiring"): drafts that share extra.template_group are one item. You see the shared text once,
+     three real notes, and the full list; one change to the shared text goes into every note that has it; one tap approves them
+     all (held ones keep their own send day); skip any single note; one note goes to the team for all of them; Undo all. */
+  var b1keep = null, bkeep = {};   /* failed saves you moved on from: they stay in your list */   /* the one email whose save failed: it stays a batch of 1 until you act on it */
+  var bap = {}, bskip = {}, bout = {}, BE = {}, bopen = false, bnote = false, brc = null, bread = {}, bfor = null;
+  var NOTE_ALL = /^Note on all \d+ /;
+  function tg(a) { return a && a.extra && a.extra.template_group; }
+  function be(g) { return BE[g] = BE[g] || {}; }   /* your changes to the shared text, per batch: { old paragraph: new text } */
+  var gm = null;   /* per-moment cache: the same answer is asked for hundreds of times in one pass */
+  function memo(k, f) { if (!gm) { gm = {}; Promise.resolve().then(function () { gm = null; }); } return Object.prototype.hasOwnProperty.call(gm, k) ? gm[k] : (gm[k] = f()); }
+  function grpAll(g) { return memo('g:' + g, function () { return grpAll0(g); }); }
+  function grpAll0(g) {   /* every draft of this template that waits for you, held ones included */
+    return J8.approvals.list().filter(function (x) { return (!x.status || x.status === 'pending') && x.source !== 'j8nix-app' && x.kind !== 'template' && tg(x) === g && (!PROJ || x.product === PROJ); });
+  }
+  function batchNoteOf(a) { return notes(a).filter(function (m) { return m.status !== 'done' && NOTE_ALL.test(m.text); }).pop() || null; }
+  function redoneN(g, m) { return grpAll(g).filter(function (x) { var rv = t(x.revised_at); return rv && rv > m.at; }).length; }
+  function noteN(g, m) { var x = /^Note on all (\d+)/.exec(m.text); return Math.min(x ? +x[1] : 1e9, grpAll(g).length); }   /* how many emails the note was for */
+  function batchDone(g, m) { return m.status === 'done' || redoneN(g, m) >= noteN(g, m); }   /* done when the team marks it done or every email is redone after it, not when only the first one is */
+  function noteAll(g) { return memo('n:' + g, function () { return noteAll0(g); }); }
+  function noteAll0(g) {   /* an open note you wrote for the whole batch: the batch is with the team until it is done */
+    var n = null; grpAll(g).forEach(function (a) { var m = batchNoteOf(a); if (m && !batchDone(g, m) && (!n || m.at > n.m.at)) n = { a: a, m: m }; }); return n;
+  }
+  function backNote(g) {   /* the last note for the whole batch that the team finished */
+    var n = null; grpAll(g).forEach(function (a) { notes(a).forEach(function (m) { if (NOTE_ALL.test(m.text) && !/\): More: /.test(m.text) && batchDone(g, m) && (!n || m.at > n.at)) n = m; }); }); return n;
+  }
+  function batchUp(L) {
+    var seen = {}, out = [];
+    L.forEach(function (a) {
+      var g = tg(a);
+      if (g && done[a.id] && done['batch:' + g]) return;   /* approved with its batch: the batch item stands for it */
+      if (!g || bout[a.id] || done[a.id]) { out.push(a); return; }
+      if (seen[g] === undefined) {
+        if (noteAll(g)) { seen[g] = { ap: (bap[g] || {}).ap || {} }; if (seen[g].ap[a.id]) out.push(a); return; }   /* the batch is with the team; the ones written differently still wait here */
+        var M = grpAll(g).filter(function (x) { return !bout[x.id] && !openNote(x) && !(done[x.id] && done[x.id] !== 'ok'); }), ap = apart(M);
+        if (!bap[g] || M.length >= bap[g].n) bap[g] = { n: M.length, ap: ap }; else ap = bap[g].ap;   /* judged on the fullest list seen, so a few left after approving are not misjudged */
+        M = M.filter(function (x) { return !ap[x.id]; });
+        var retry1 = M.length === 1 && (M[0].id === b1keep || brc && brc.b.g === g && brc.failed.some(function (x) { return x.id === M[0].id; }));
+        var keep1 = M.length === 1 && edited(g).some(function (p) { return paras(text(M[0])).indexOf(p) >= 0; });   /* one left with your change: it stays the batch, so the change goes with it */
+        if (M.length < 2 && !retry1 && !keep1) { seen[g] = false; out.push(a); return; }
+        if (done['batch:' + g] === 'chg') delete done['batch:' + g];   /* your note for all of them is done: the batch is yours again */
+        seen[g] = mkBatch(g, M); seen[g].ap = ap; seen[g].apN = Object.keys(ap).length; out.push(seen[g]); if (ap[a.id]) out.push(a); return;
+      }
+      if (seen[g] === false || (seen[g] && seen[g].ap[a.id])) out.push(a);
+    });
+    return out;
+  }
+  function apart(M) {   /* emails that share less than half of the common lines are not written the same way: they come on their own */
+    var ap = {}; if (M.length < 3) return ap;
+    var S = shape({ members: M, anchor: M[0] }).slots; if (!S.length) return ap;
+    M.forEach(function (a) { var P = paras(text(a)), k = S.filter(function (L) { return L.some(function (v) { return P.indexOf(v.p) >= 0; }); }).length; if (k * 2 < S.length) ap[a.id] = 1; });
+    return ap;
+  }
+  function mkBatch(g, M) {
+    var mdl = M.filter(function (x) { return x.extra && x.extra.model; })[0];
+    var rk = M.map(function (x) { return Number(x.rank); }).filter(function (r) { return !isNaN(r) && isFinite(r); }), due = M.map(dueOf).filter(function (d) { return d != null; });
+    var em = M.every(function (x) { return !!mailOf(x); });
+    return { id: 'batch:' + g, batch: true, g: g, members: M, anchor: mdl || M[0], rank: rk.length ? Math.min.apply(null, rk) : null,
+      due_at: due.length ? new Date(Math.min.apply(null, due)).toISOString() : null, product: (mdl || M[0]).product, kind: 'batch',
+      noun: em ? 'emails' : 'drafts', label: 'All ' + M.length + (em ? ' emails' : ' drafts') + ' written the same way', extra: { template_group: g, after_bulk: (mdl || M[0]).extra.after_bulk } };
+  }
+  function paras(s) { return String(s || '').split(/\n{2,}/).map(function (p) { return p.trim(); }).filter(Boolean); }
+  function gWho(a) { var g = String((a.extra || {}).gender || '').toLowerCase(); return /plural|unknown|two people/.test(g) ? 'team' : /^m\b|^male/.test(g) ? 'man' : /^f\b|^female/.test(g) ? 'woman' : '?'; }
+  function whoLabel(o) { var k = Object.keys(o || {}).filter(function (x) { return x !== '?'; }); if (k.length === 2 && k.indexOf('team') < 0) return 'to one person, man or woman'; if (k.length !== 1) return ''; return { team: 'to a team (plural)', man: 'to a man only', woman: 'to a woman only' }[k[0]]; }
+  var shapeMemo = { k: null, v: null };
+  function shape(b) {   /* memo: the same emails give the same shape (it is read many times while approving) */
+    var k = b.members.map(function (a) { return a.id + ':' + text(a).length + ':' + gWho(a); }).join('|') + '#' + (b.anchor && b.anchor.id);
+    if (shapeMemo.k !== k) { shapeMemo.k = k; shapeMemo.v = shape0(b); }
+    return shapeMemo.v;
+  }
+  function shape0(b) {   /* the parts most emails share, grouped by place; a part can have versions (to a team, a man, a woman) */
+    var cnt = {}, pos = {}, who = {}, M = b.members, n = M.length;
+    M.forEach(function (a) { var P = paras(text(a)), u = {}, gw = gWho(a); P.forEach(function (p, k) { if (u[p]) return; u[p] = 1; cnt[p] = (cnt[p] || 0) + 1; (pos[p] = pos[p] || []).push(k); (who[p] = who[p] || {})[gw] = 1; }); });
+    var min = Math.max(2, Math.ceil(n * 0.2));
+    function mode(L) { var c = {}, b0 = L[0]; L.forEach(function (x) { c[x] = (c[x] || 0) + 1; if (c[x] > c[b0]) b0 = x; }); return b0; }
+    var slots = {}; Object.keys(cnt).filter(function (p) { return cnt[p] >= 2; }).forEach(function (p) { var k = mode(pos[p]); (slots[k] = slots[k] || []).push({ p: p, n: cnt[p], to: whoLabel(who[p]) }); });
+    var S = Object.keys(slots).map(Number).sort(function (x, y) { return x - y; }).map(function (k) { return slots[k].sort(function (x, y) { return y.n - x.n; }); })
+      .filter(function (L) { return L.reduce(function (t, v) { return t + v.n; }, 0) >= min; });   /* a part only a few emails share is written for each one */
+    S.forEach(function (L, si) { L.name = partName(L, si, S); });
+    function sc(a) { return paras(text(a)).filter(function (p) { return cnt[p] >= min; }).length; }
+    var best = [b.anchor].concat(M).sort(function (x, y) { return sc(y) - sc(x); })[0];
+    var skel = paras(text(best)).map(function (p, k) { if (cnt[p] < min) return { v: varName(best, p, k) };
+      var sl = S.filter(function (L) { return L.some(function (v) { return v.p === p; }); })[0] || [], others = sl.filter(function (v) { return v.p !== p; });
+      return { p: p, n: cnt[p], more: others.reduce(function (t, v) { return t + v.n; }, 0), mv: others.length }; });
+    var inSlot = {}; S.forEach(function (L) { L.forEach(function (v) { inSlot[v.p] = 1; }); });
+    var slotOf = {}; S.forEach(function (L, si) { L.forEach(function (v) { slotOf[v.p] = si; }); });
+    var own = {}; M.forEach(function (a) {   /* lines this email has beyond the shared text, the hello line and what I noticed */
+      var P = paras(text(a)), fd = findingOf(a), by = {}, x = [];
+      P.forEach(function (p, k) { if (k === 0 || p === fd) return; var si = slotOf[p]; if (si === undefined || !inSlot[p]) x.push(p); else (by[si] = by[si] || []).push(p); });
+      Object.keys(by).forEach(function (si) { x = x.concat(by[si].sort(function (p, q) { return cnt[q] - cnt[p]; }).slice(1)); });   /* two lines in one place: the rarer one is its own */
+      S.forEach(function (L) { var sn = {}; L.forEach(function (v) { var w = v.to || ''; if ((sn[w] || (!w && L.length > 1 && v !== L[0])) && P.indexOf(v.p) >= 0 && x.indexOf(v.p) < 0) x.push(v.p); sn[w] = 1; }); });   /* a second wording for the same reader is not a team, man or woman form */
+      if (x.length) own[a.id] = x; });
+    var risky = function (x) { return (String(x).match(/\d|\u20aa|\$|\u20ac|@|\u05e9"\u05d7|https?:|www\./g) || []).join(''); };   /* a version with a number, price or link the main one lacks is its own line */
+    S.forEach(function (L) { var r0 = risky(L[0].p); L.forEach(function (v) { if (v === L[0] || risky(v.p) === r0) return;
+      M.forEach(function (a) { if (paras(text(a)).indexOf(v.p) < 0) return; var x = own[a.id] = own[a.id] || []; if (x.indexOf(v.p) < 0) x.push(v.p); }); }); });
+    var odd = M.filter(function (a) { var P = paras(text(a)); return own[a.id] || S.some(function (L) { return !L.some(function (v) { return P.indexOf(v.p) >= 0; }); }); });
+    return { skel: skel, slots: S, n: n, odd: odd, own: own, who: gWho(best) };
+  }
+  function partName(L, si, S) {
+    var p = L[0].p, offer = S.findIndex(function (X) { return X[0].p.length > 120; });
+    if (si === S.length - 1 && /@|תודה|thanks|regards/i.test(p)) return 'Sign-off';
+    if (p.length > 120) return 'The offer';
+    if (/\?/.test(p)) return offer >= 0 && si > offer ? 'The closing question' : 'The opening question';
+    return 'Part ' + (si + 1);
+  }
+  function varName(a, p, k) {
+    var ex = a.extra || {};
+    if (k === 0) return 'Hello line with their name';
+    if ((ex.finding_he && p.indexOf(String(ex.finding_he).slice(0, 12)) >= 0) || /^אני שואל כי|^I(?:'m| am) asking because/.test(p)) return 'What I noticed on their site (written for each one)';
+    return 'Written for each one';
+  }
+  function findingOf(a) { var P = paras(text(a)); return P.filter(function (p, k) { return k > 0 && /^אני שואל כי|^I(?:'m| am) asking because/.test(p); })[0] || (a.extra || {}).finding_he || ''; }
+  function applied(a, E) {   /* the email with your changes to the shared text */
+    E = E || be(tg(a)); var s = text(a), any = false, parts = String(s).split(/(\n{2,})/), out = [];
+    for (var k = 0; k < parts.length; k += 2) {
+      var p = parts[k], key = p.trim(), sep = parts[k + 1] || '';
+      if (key && Object.prototype.hasOwnProperty.call(E, key) && E[key] !== key) { any = true; var nv = E[key].trim(); if (!nv) continue; p = nv; }
+      out.push(p + sep);
+    }
+    return any ? out.join('').replace(/\n{3,}/g, '\n\n').trim() : s;
+  }
+  function edited(g) { var E = be(g), K = Object.keys(E).filter(function (p) { return E[p] !== p; }); if (!K.length) return K; var M = grpAll(g); return K.filter(function (p) { return M.some(function (a) { return paras(text(a)).indexOf(p) >= 0; }); }); }
+  function changedN(b) { return b.members.filter(function (a) { return !bskip[a.id] && applied(a) !== text(a); }).length; }
+  function toOf(a) { var ex = a.extra || {}; return plain(String(a.to || ex.to_text || ex.send_to || ex.company || ex.email || '').split(/\s*·\s*/).join(', ')); }
+  function mailOf(a) { var ex = a.extra || {}, m = /[\w.+-]+@[\w-]+\.[\w.-]+/.exec(String(ex.email || a.channel || '')); return m ? m[0] : ''; }
+  function examples(b) {   /* real emails that together show every version of every shared line */
+    var M = b.members.filter(function (a) { return !bskip[a.id]; }), V = [], pick = [];
+    shape(b).slots.forEach(function (L) { if (L.length > 1) L.forEach(function (v) { V.push(v.p); }); });
+    var has = function (a) { var P = paras(text(a)); return V.filter(function (p) { return P.indexOf(p) >= 0; }); };
+    var left = V.slice(), add = function (a) { if (!a || M.indexOf(a) < 0 || pick.indexOf(a) >= 0) return; pick.push(a); var h = has(a); left = left.filter(function (p) { return h.indexOf(p) < 0; }); };
+    add(b.anchor);
+    while (left.length && pick.length < 6) { var best = null, bn = 0;
+      M.forEach(function (a) { if (pick.indexOf(a) >= 0) return; var k = has(a).filter(function (p) { return left.indexOf(p) >= 0; }).length; if (k > bn) { bn = k; best = a; } });
+      if (!best) break; add(best); }
+    M.forEach(function (a) { if (pick.length < 3) add(a); });
+    pick.left = left.length;
+    return pick;
+  }
+
+  function exL(b) { return examples(b).length; }
+  function exN(b) { var k = exL(b); return ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][k] || String(k); }
+  function soon(a) { var h = Date.parse(a.hold_until || ''); return !isNaN(h) && h > Date.now() && h - Date.now() < 36e5 * 40 && (a.kind === 'email' || a.kind === 'application'); }
+  function heldOf(a) { var h = Date.parse(a.hold_until || ''); return !isNaN(h) && h > Date.now() ? 'send day ' + new Date(h).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Asia/Jerusalem' }) : ''; }
+  function note1(a) {
+    var one = items[i] && items[i].batch && items[i].members.length === 1;
+    var t1 = applied(a), ch = t1 !== text(a), any = !one && edited(tg(a)).length;
+    return '<div class="bnote1"><div class="who"><span class="av">' + esc((toOf(a) || '@').charAt(0)) + '</span><div><b dir="auto">To ' + esc(toOf(a)) + '</b><span>' + esc(mailOf(a)) + (heldOf(a) ? ', ' + esc(heldOf(a)) : '') + '</span></div></div>'
+      + (a.subject ? '<h3 class="subj" dir="' + dirOf(a.subject) + '">' + esc(a.subject) + '</h3>' : '')
+      + '<div class="body" dir="' + dirOf(t1) + '">' + esc(t1) + '</div>' + (ch ? '<p class="bch">With your change</p>' : any ? '<p class="bch bno">No change here. This one uses another version of that line.</p>' : '') + '</div>';
+  }
+  function nIn(b) { return b.members.filter(function (a) { return !bskip[a.id]; }).length; }
+  function skipLine(sk) { return sk ? sk + ' skipped. ' + (sk === 1 ? 'It waits in your list on its own. ' : 'They wait in your list one by one. ') : ''; }
+  function footText(b) {
+    var inN = nIn(b), cn = changedN(b), sk = b.members.length - inN, ed = edited(b.g).length;
+    var oN = b.members.length > 1 ? Object.keys(shape(b).own).filter(function (id) { return !bskip[id]; }).length : 0;
+    if (b.members.length === 1) return (mine1(b).length ? 'With your change. ' : '') + (b.extra.after_bulk || 'Nothing goes out until you say Run it again.');
+    return (oN ? oN + ' with a line of ' + (oN === 1 ? 'its' : 'their') + ' own, open in the list. ' : '') + (ed ? cn + ' with your change, ' + (inN - cn) + ' without. ' : '') + (sk ? sk + ' skipped. ' : '') + (b.extra.after_bulk || 'Nothing goes out until you say Run it again.');
+  }
+  function okLabel(b) { var inN = nIn(b), sk = b.members.length - inN; return b.members.length === 1 ? 'Approve' : inN ? 'Approve ' + (sk ? inN : 'all ' + inN) : 'All skipped'; }
+  function slotWarn(L, b) {   /* you changed one version of a line, but not the others */
+    var E = be(b.g), ch = L.filter(function (v) { return Object.prototype.hasOwnProperty.call(E, v.p) && E[v.p] !== v.p; }), left = L.filter(function (v) { return ch.indexOf(v) < 0; });
+    if (!ch.length || !left.length) return '';
+    var inB = function (V) { return b.members.filter(function (a) { if (bskip[a.id]) return false; var P = paras(text(a)); return V.some(function (v) { return P.indexOf(v.p) >= 0; }); }).length; };
+    var nc = inB(ch), nl = inB(left); if (!nc || !nl) return '';
+    return (nc === 1 ? 'Only the 1 email ' : 'Only the ' + nc + ' emails ') + (ch.length === 1 && ch[0].to ? ch[0].to.replace(/ \(plural\)| only/, '') + ' ' : 'with this version ') + (nc === 1 ? 'gets' : 'get') + ' this. ' + (nl === 1 ? 'The other 1 still says its own version' : 'The other ' + nl + ' still say their own version') + ' until you change it too.';
+  }
+  var bshown = null, bchg = {};   /* emails that changed while the batch was on screen */
+  function chgMsg(b, oldN) { if (b.members.length === 1) return bchg[b.members[0].id] ? 'This email changed while you looked. Read it again, then approve.' : 'The list changed. Check it, then approve.';
+    var c = b.members.filter(function (a) { return bchg[a.id] && !bskip[a.id]; }).length, mv = oldN && oldN !== b.members.length ? 'Now ' + b.members.length + ' ' + b.noun + '. ' : '';
+    return c ? mv + (c === 1 ? '1 email changed. It is open in the list.' : c + ' emails changed. They are open in the list.') : oldN !== b.members.length ? 'The list changed: now ' + b.members.length + ' ' + b.noun + '.' : 'The list changed. Check it, then approve.'; }
+  function fp(a) { return [text(a), a.subject || '', mailOf(a), toOf(a)].join('\u0001'); }   /* what he sees of one email */
+  function stale(b) { return !bshown || bshown.g !== b.g || b.members.length !== Object.keys(bshown.txt).length || b.members.some(function (a) { return bshown.txt[a.id] !== fp(a); }); }
+  function mine1(b) { var P = paras(text(b.members[0])); return edited(b.g).filter(function (p) { return P.indexOf(p) >= 0; }); }
+  function bt1(b) {   /* one email left with your change: show the change itself, ready to edit or put back */
+    var E = be(b.g), P = paras(text(b.members[0])), mine = edited(b.g).filter(function (p) { return P.indexOf(p) >= 0; });
+    return '<section class="bt"><h2>Your change</h2>' + mine.map(function (p, k) { return '<div class="bed"><label for="bed' + k + '">Was: ' + esc(short(p, 80)) + '</label><textarea id="bed' + k + '" data-p="' + esc(p) + '" dir="' + dirOf(p) + '" rows="2">' + esc(E[p]) + '</textarea><button type="button" class="lnk bput" data-a="bput" data-k="' + k + '">Put back the old line</button></div>'; }).join('') + '</section>';
+  }
+  function renderBatch(b, dir) {
+    if (bfor !== b.g) { bfor = b.g; bopen = false; bnote = false; bchg = {}; }
+    var on0 = stage.querySelector('.item.batch');
+    if (on0 && bshown && bshown.g === b.g) b.members.forEach(function (a) { if (bshown.txt[a.id] !== fp(a)) { bchg[a.id] = 1; bread[a.id] = true; bread._open = true; } }); ;
+    var chN = b.members.length > 1 ? b.members.filter(function (a) { return bchg[a.id] && !bskip[a.id]; }).length : 0;
+    bshown = { g: b.g, txt: {} }; b.members.forEach(function (a) { bshown.txt[a.id] = fp(a); });
+    var bk = backNote(b.g), inNew = false;
+    if (bk) { var E0 = be(b.g), K0 = Object.keys(E0).filter(function (k) { return E0[k] !== k; });
+      inNew = K0.length > 0 && !edited(b.g).length && K0.every(function (k) { var nv = E0[k].trim(); return !nv || b.members.some(function (a) { return paras(text(a)).indexOf(nv) >= 0; }); });
+      if (inNew) BE[b.g] = {}; }   /* done by the team: never applied again */
+    var S = shape(b), n = b.members.length, inN = nIn(b), held = b.members.filter(heldOf).length, E = be(b.g), ed = n === 1 ? mine1(b).length : edited(b.g).length;
+    var pn = []; b.members.forEach(function (a) { var p = String(productName(a)).replace(/\s*\([^)]*\)\s*/g, ' ').trim(); if (pn.indexOf(p) < 0) pn.push(p); });
+    var cur = function (p) { return Object.prototype.hasOwnProperty.call(E, p) ? E[p] : p; };
+    var tpl = S.skel.map(function (s) { return s.v ? '<p class="bvar" dir="ltr">' + esc(s.v) + '</p>' : '<p dir="' + dirOf(s.p) + '">' + esc(cur(s.p)) + '</p>'; }).join('');
+    var mvN = Math.max.apply(null, [0].concat(S.skel.map(function (s) { return s.mv ? s.more : 0; })));
+    if (mvN) tpl += '<p class="bvar bmore" dir="ltr">Shown as written ' + ({ team: 'to a team', man: 'to a man', woman: 'to a woman' }[S.who] || 'in one version') + '. The real emails below show every other version.</p>';
+    var kk = 0, edh = S.slots.map(function (L) { var w0 = slotWarn(L, b); return '<fieldset class="bslot"><legend>' + esc(L.name) + (L.length > 1 ? ', ' + L.length + ' versions' : '') + '</legend>' + L.map(function (s) { var v = cur(s.p), k = kk++, chg = v !== s.p;
+      return '<div class="bed"><label for="bed' + k + '">' + esc(s.to ? s.to.charAt(0).toUpperCase() + s.to.slice(1) + ', ' : '') + 'in ' + s.n + ' of ' + n + ' emails</label><textarea id="bed' + k + '" data-p="' + esc(s.p) + '" dir="' + dirOf(s.p) + '" rows="' + Math.min(6, Math.max(2, Math.ceil(v.length / 60))) + '">' + esc(v) + '</textarea>'
+        + '<button type="button" class="lnk bput" data-a="bput" data-k="' + k + '"' + (chg ? '' : ' hidden') + '>Put back the old line</button></div>'; }).join('') + '<p class="bwarn" role="status"' + (w0 ? '' : ' hidden') + '>' + esc(w0) + '</p></fieldset>'; }).join('');
+    var ownN = Object.keys(S.own).length; Object.keys(S.own).forEach(function (id) { if (bread[id] === undefined) bread[id] = true; }); if (ownN && bread._open === undefined) bread._open = true;
+    var oddT = ownN ? '<p class="bodd">' + (ownN === 1 ? '1 email has a line of its own. It is open below. Read it before you approve.' : ownN + ' emails have a line of their own. They are open below. Read them before you approve.') + '</p>' : S.odd.length ? '<p class="bodd">' + (S.odd.length === 1 ? '1 email is written differently in places, so a change may not reach it. It is marked below.' : S.odd.length + ' emails are written differently in places, so a change may not reach them. They are marked below.') + '</p>' : '';
+    var el = document.createElement('article');
+    el.className = 'item batch' + (dir ? (dir > 0 ? ' in-r' : ' in-l') : ''); el.dataset.id = b.id; el.dataset.n = n;
+    el.setAttribute('aria-label', n === 1 ? '1 ' + b.noun.slice(0, -1) : n + ' ' + b.noun + ' written the same way');
+    var L0 = b.members.slice().sort(function (x, y) { return (!!bchg[y.id] - !!bchg[x.id]) || (!!S.own[y.id] - !!S.own[x.id]) || (S.odd.indexOf(y) >= 0) - (S.odd.indexOf(x) >= 0); });
+    el.innerHTML = '<div class="why">' + (bk ? '<p class="bback" role="status">Back from the team after your note at ' + esc(hm(bk.at)) + ': ' + esc(short(plain(bk.text).split('\n')[0], 120)) + (ed ? ' Your change to the shared text is still set.' : inNew ? ' Your change is in the new text.' : Object.keys(be(b.g)).some(function (k) { return be(b.g)[k] !== k; }) ? ' The team rewrote the line you changed, so check the new text.' : '') + '</p>' : '') + '<p tabindex="-1">' + (n === 1 ? '1 ' + esc(b.noun.slice(0, -1)) + ' still needs your OK.' + (ed ? ' It has your change.' : '') + (bchg[b.members[0].id] ? ' It changed while you looked. Read it again.' : '') : n + ' ' + esc(b.noun) + ', written the same way. ' + (chN ? (chN === 1 ? '1 email changed while you looked. Read it in the list below, then approve.' : chN + ' emails changed while you looked. Read them in the list below, then approve.') : ownN ? (ownN === 1 ? '1 has a line of its own. Read it in the list below, then approve.' : ownN + ' have a line of their own. Read them in the list below, then approve.') : 'Approve them all?')) + '</p>'
+      + (n === 1 ? '' : '<p class="bsub">Each one goes to a different business. The hello line and what I noticed on their site are written for each one. Change the shared text once and it changes everywhere it appears.</p>')
+      + '<details class="whyd"><summary>' + (n === 1 ? 'Why this ' + esc(b.noun.slice(0, -1)) : 'Why these ' + esc(b.noun)) + '</summary><p>For ' + esc(pn.join(' and ')) + '. ' + (held ? (n === 1 ? 'It has a send day set. It waits until you say Run it again.' : held === 1 ? '1 has a send day set. Like the rest, it waits until you say Run it again.' : held + ' have a send day set. Like the rest, they wait until you say Run it again.') : esc(b.extra.after_bulk || 'Nothing goes out until you say Run it again.')) + '</p></details></div>'
+      + (n === 1 ? (ed ? bt1(b) : '') : '<section class="bt"><div class="bh"><h2>The shared text</h2><button type="button" class="btn chg bsm" data-a="bedit" aria-expanded="' + bopen + '">' + (bopen ? 'Done changing' : 'Change the shared text') + '</button></div>'
+      + (bopen ? '<p class="bhint">Edit any shared line. Your change goes into every email that has that line. Clear a box to take that line out.</p><p class="bhint">Hebrew changes with who reads it, so some lines have a version for a team, for a man and for a woman. Change each one you want changed.</p><div class="beds">' + edh + '</div><p><button type="button" class="btn chg bsm" data-a="bedit">Done changing</button></p>' : '<div class="tpl">' + tpl + '</div>')
+      + '</section>')
+      + '<section class="bx"><h2>' + (n === 1 ? 'The ' + esc(b.noun.slice(0, -1)) : n === 2 ? 'Both ' + esc(b.noun) : exN(b) + ' real ' + esc(b.noun) + (exL(b) > 3 && !examples(b).left ? ' that show every version' : '')) + '</h2><div class="bxl">' + examples(b).map(note1).join('') + '</div>' + (examples(b).left ? '<p class="bvar bmore" dir="ltr">' + (examples(b).left === 1 ? '1 more version is' : examples(b).left + ' more versions are') + ' only in Change the shared text.</p>' : '') + '</section>'
+      + (n === 1 ? '<!--' : '') + '<details class="bl"' + (bread._open ? ' open' : '') + '><summary>All ' + n + ' ' + esc(b.noun) + '. Untick any to skip.</summary>' + (b.apN ? '<p class="bodd">' + (b.apN === 1 ? '1 email is written differently, so it comes after this batch on its own.' : b.apN + ' emails are written differently, so they come after this batch on their own.') + '</p>' : '') + oddT + '<ul>'
+      + L0.map(function (a) { var on = !bskip[a.id], op = bread[a.id], ow = S.own[a.id], fd = ow ? 'Own line: ' + ow[0] : findingOf(a), od = S.odd.indexOf(a) >= 0;
+        return '<li' + (on ? '' : ' class="off"') + '><label><input type="checkbox" data-b="skip" data-id="' + esc(a.id) + '"' + (on ? ' checked' : '') + '><span><b dir="auto">' + esc(toOf(a)) + (bchg[a.id] ? ' <em class="bodd1">Changed while you looked</em>' : ow ? ' <em class="bodd1">Has a line of its own</em>' : od ? ' <em class="bodd1">Written differently</em>' : '') + '</b><i dir="auto">' + esc(fd ? short(fd.replace(/^אני שואל כי /, ''), 110) : a.subject || '') + '</i>' + (heldOf(a) ? ' <bdi dir="ltr" class="bday">(' + esc(heldOf(a)) + ')</bdi>' : '') + '</span></label>'
+          + '<button type="button" class="lnk" data-a="bread" data-id="' + esc(a.id) + '" aria-expanded="' + !!op + '">' + (op ? 'Hide' : 'Read') + '</button>' + (op ? note1(a) : '') + '</li>'; }).join('') + '</ul></details>' + (n === 1 ? '-->' : '')
+      + (bnote ? '<form class="bnf" autocomplete="off"><label for="bnt">' + (n === 1 ? 'What should change in this email? The team redoes it and it comes back here.' : 'What should change in all ' + n + '?' + (n - inN ? ' This includes the ' + (n - inN) + ' you skipped.' : '') + ' The team redoes them and they come back here as one batch.') + '</label><textarea id="bnt" rows="3" placeholder="For example: make the offer line shorter">' + esc(drafts['b:' + b.g] || '') + '</textarea>' + (ed ? '<p class="bfoot">' + (n === 1 ? 'Your change goes with this note.' : 'Your change to the shared text goes with this note.') + '</p>' : '') + '<div class="bnr"><button type="submit" class="btn ok"><svg aria-hidden="true"><use href="#i-send"/></svg>Send to the team</button><button type="button" class="btn chg" data-a="bnoteno">Cancel</button></div></form>'
+        : '<div class="acts bacts"><button class="btn ok" data-a="ball"' + (inN ? '' : ' disabled') + '><svg aria-hidden="true"><use href="#i-ok"/></svg><span>' + okLabel(b) + '</span></button>'
+          + '<button class="btn chg" data-a="bnote"><svg aria-hidden="true"><use href="#i-chg"/></svg>' + (n === 1 ? 'Comment' : 'Comment on all') + '</button>'
+          + '<p class="bfoot">' + esc(footText(b)) + '</p></div>');
+    stage.replaceChildren(el);
+    if (dir) requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.remove('in-r', 'in-l'); }); });
+  }
+  function batchFoot(el, b) {   /* live counts while you edit or skip, without wiping what you type */
+    var ok = el.querySelector('[data-a=ball]'), f = el.querySelector('.bfoot');
+    if (ok) { ok.disabled = !nIn(b); ok.querySelector('span').textContent = okLabel(b); }
+    if (f && ok) f.textContent = footText(b);
+    var x = el.querySelector('.bxl'); if (x) x.innerHTML = examples(b).map(note1).join('');
+    [].forEach.call(el.querySelectorAll('.bl li .bnote1'), function (nd) { var cb = nd.closest('li').querySelector('[data-b=skip]'), a = cb && b.members.filter(function (z) { return z.id === cb.dataset.id; })[0]; if (a) nd.outerHTML = note1(a); });
+    var S = shape(b), E = be(b.g); [].forEach.call(el.querySelectorAll('.bslot'), function (fs, si) { var L = S.slots[si]; if (!L) return; var w0 = slotWarn(L, b), wp = fs.querySelector('.bwarn'); if (wp.textContent !== w0) wp.textContent = w0; wp.hidden = !w0;
+      [].forEach.call(fs.querySelectorAll('.bed'), function (d) { var t0 = d.querySelector('textarea'); d.querySelector('.bput').hidden = !(Object.prototype.hasOwnProperty.call(E, t0.dataset.p) && E[t0.dataset.p] !== t0.dataset.p); }); });
+  }
+  function batchApprove(b) {
+    var L = b.members.filter(function (a) { return !bskip[a.id]; }); if (!L.length) return; bchg = {}; b1keep = null;
+    var prev = {}, chg = {}, E = be(b.g);
+    L.forEach(function (a) { prev[a.id] = a.edited_body == null ? null : a.edited_body; var t1 = applied(a); if (t1 !== text(a)) chg[a.id] = t1; });
+    b.members.forEach(function (a) { if (bskip[a.id]) bout[a.id] = 1; });
+    var seenT = {}; L.forEach(function (a) { seenT[a.id] = fp(a); });
+    brc = { b: b, n: L.length, ok: 0, fail: 0, okIds: [], failed: [], txt: seenT, moved: 0, editedOk: 0, chg: chg, prev: prev, edited: Object.keys(chg).length, kept: edited(b.g).length ? L.length - Object.keys(chg).length : 0, skipped: b.members.length - L.length, run: true, at: Date.now(), E: Object.assign({}, E), skip: Object.assign({}, bskip) };
+    done[b.id] = 'ok'; L.forEach(function (a) { done[a.id] = 'ok'; }); renderBrc();
+    var k0 = 0;
+    function one(a) { return saveOne(brc, a); }
+    function step() { var part = L.slice(k0, k0 + 8); k0 += 8; if (!part.length) return Promise.resolve();
+      return Promise.all(part.map(one)).then(function () { var p = stage.querySelector('.brc .bprog'); if (p) p.textContent = 'Approving ' + brc.ok + ' of ' + brc.n + '…'; return step(); }); }
+    step().then(function () { brc.run = false; brc.at = Date.now(); if (!brc.fail) BE[b.g] = {}; else delete done[b.id]; bopen = false; bskip = {}; reList(); renderBrc(); try { window.parent.postMessage({ j8: 'decided', id: b.id }, location.origin); } catch (e2) { } });
+  }
+  function saveOne(r, a) {
+    var c = r.chg[a.id];
+    return (c ? J8.approvals.edit(a.id, c) : J8.approvals.approve(a.id)).then(function () { r.ok++; r.okIds.push(a.id); if (c) r.editedOk++; }, function () { delete done[a.id]; r.fail++; r.failed.push(a); });
+  }
+  function batchRetry() {
+    var r = brc; if (!r || r.run || !r.failed.length) return;
+    var now = function (a) { return J8.approvals.list().filter(function (x) { return x.id === a.id; })[0]; };   /* only what he saw: one the team changed since waits for a fresh look */
+    var L = r.failed.map(now).filter(function (x) { return x && (!x.status || x.status === 'pending') && fp(x) === r.txt[x.id]; });
+    r.moved += r.failed.length - L.length; r.failed = []; r.fail = 0; r.run = true; r.n = L.length; r.ok0 = r.ok;
+    L.forEach(function (a) { done[a.id] = 'ok'; }); done[r.b.id] = 'ok'; renderBrc();
+    Promise.all(L.map(function (a) { return saveOne(r, a); })).then(function () { r.run = false; r.at = Date.now(); r.n = r.okIds.length + r.fail; if (!r.fail) BE[r.b.g] = {}; else delete done[r.b.id]; reList(); renderBrc(); });
+  }
+  function batchUndo() {
+    if (!brc || brc.run) return; var r = brc, ids = r.okIds.slice(), bad = 0; r.run = true; r.undoing = true; renderBrc();
+    Promise.all(ids.map(function (id) { return J8.approvals.revert(id, r.prev[id]).then(function () { delete done[id]; }, function () { bad++; }); }))
+      .then(function () { var b = r.b; delete done[b.id]; b.members.forEach(function (a) { delete bout[a.id]; }); BE[b.g] = r.E; bskip = r.skip; brc = null;
+        var hadE = Object.keys(r.E || {}).some(function (k) { return r.E[k] !== k; }), hadS = Object.keys(r.skip || {}).length;
+        show(bad ? bad + ' could not be undone and stay approved' : (b.members.length === 1 ? 'Undone. It is back' + (hadE ? ', with your change' : '') : 'Undone. All ' + b.members.length + ' are back' + (hadE ? ', your change still set' : '') + (hadS ? (hadE ? ' and' : ',') + ' your skips too' : '')), null, !!bad); refresh(); render(0); var h = stage.querySelector('.batch .why p'); if (h) h.focus(); });
+  }
+  function partsOf(b, E) {
+    var nm = shape(b).slots.filter(function (L) { return L.some(function (v) { return E[v.p] !== undefined && E[v.p] !== v.p; }); }).map(function (L) { return L.name.replace(/^The /, '').toLowerCase(); });
+    return nm.length === 1 ? 'the ' + nm[0] : 'the lines you changed';
+  }
+  function renderBrc() {
+    var r = brc, b = r.b; progress();
+    var c = document.getElementById('count'); if (c && r.run) c.textContent = r.undoing ? 'Undoing' : 'Approving';
+    if (c && !r.run) c.textContent = 'Approved ' + r.ok + (r.fail ? ', ' + r.fail + ' not saved' : '');
+    if (r.run) { stage.innerHTML = '<article class="item rcpt brc" role="status"><h1 class="bprog">' + (r.undoing ? 'Undoing…' : 'Approving ' + r.ok + ' of ' + r.n + '…') + '</h1><p class="rw">Keep this page open for a few seconds.</p></article>'; return; }
+    var lines = [];
+    var kept = r.kept ? r.ok - r.editedOk : 0;
+    if (r.editedOk) lines.push(r.n === 1 ? 'It has your change.' : r.editedOk + (r.editedOk === 1 ? ' has' : ' have') + ' your change to the shared text.' + (kept > 0 ? ' The other ' + kept + ' kept their own version of ' + partsOf(b, r.E) + '.' : ''));
+    if (r.skipped) lines.push(r.skipped + ' you skipped ' + (r.skipped === 1 ? 'waits in your list on its own.' : 'wait in your list one by one.'));
+    if (r.moved) lines.push(r.moved + (r.moved === 1 ? ' was' : ' were') + ' changed by the team after you looked, so ' + (r.moved === 1 ? 'it waits' : 'they wait') + ' in your list for a fresh look.');
+    if (r.fail) lines.push(r.fail + ' could not be saved. Tap Try again, or find ' + (r.fail === 1 ? 'it' : 'them') + ' in your list' + (r.failed.some(function (a) { return applied(a, r.E) !== text(a); }) ? ' with your change.' : '.'));
+    lines.push(b.extra.after_bulk || 'Nothing goes out until you say Run it again.');
+    stage.innerHTML = '<article class="item rcpt brc" role="status"><span class="rk"><svg aria-hidden="true"><use href="#i-ok"/></svg></span>'
+      + '<h1>Approved ' + r.ok + ' ' + esc(r.ok === 1 ? b.noun.slice(0, -1) : b.noun) + ' at ' + esc(hm(r.at)) + '.</h1>' + lines.map(function (l) { return '<p class="rw">' + esc(l) + '</p>'; }).join('')
+      + '<div class="acts"><button class="btn ok" data-a="bnext"><svg aria-hidden="true"><use href="#i-send"/></svg>' + (left() ? 'Next draft' : EMBED ? 'Close' : 'Done') + '</button>'
+      + (r.fail ? '<button class="btn chg" data-a="bretry">Try the ' + r.fail + ' again</button>' : '') + (r.ok ? '<button class="btn chg" data-a="bundo">' + (r.ok === 1 ? 'Undo' : 'Undo all ' + r.ok) + '</button>' : '') + '</div></article>';
+    var nb = stage.querySelector('[data-a=bnext]'); if (nb) nb.focus();
+  }
+  function batchNote(b, v) {
+    var a = b.anchor, f = stage.querySelector('.bnf'), E = be(b.g), ch = edited(b.g);
+    if (f) [].forEach.call(f.querySelectorAll('button,textarea'), function (z) { z.disabled = true; });
+    var add = ch.length ? '\n\nMy change to the shared text, for every email that has it:\n' + ch.map(function (p) { return E[p].trim() ? 'Change "' + p + '" to "' + E[p].trim() + '".' : 'Take out "' + p + '".'; }).join('\n') : '';
+    done[b.id] = 'chg';
+    if (b.members.length === 1) { var a1 = b.members[0]; done[b.id] = 'chg'; done[a1.id] = 'chg';
+      J8.inbox.send(a1.product || 'p-general', v + add.replace('for every email that has it', 'in this email'), null, a1.id).then(function () { b1keep = null; delete drafts['b:' + b.g]; bnote = false; last = null; receipt = { a: a1, text: v, at: Date.now(), one: true }; show('Saved'); showReceipt(); },
+        function () { delete done[b.id]; delete done[a1.id]; if (f) [].forEach.call(f.querySelectorAll('button,textarea'), function (z) { z.disabled = false; }); show('Not sent. Your words are still in the box. Try again', null, true); });
+      return; }
+    J8.inbox.send(a.product || 'p-general', 'Note on all ' + b.members.length + ' ' + b.noun + ' written the same way (template ' + b.g + '; redo every one of them, not only this draft' + (b.apN ? '; not the ' + b.apN + ' written differently' : '') + '): ' + v + add, null, a.id).then(function () {
+      b1keep = null; delete drafts['b:' + b.g]; bnote = false; bopen = false; last = null; receipt = { a: b, text: v, withEdit: ch.length > 0, at: Date.now() }; show('Saved'); showReceipt();
+    }, function () { delete done[b.id]; if (f) [].forEach.call(f.querySelectorAll('button,textarea'), function (z) { z.disabled = false; }); show('Not sent. Your words are still in the box. Try again', null, true); });
+  }
+  stage.addEventListener('input', function (e) {
+    var el = e.target.closest('.item.batch'); if (!el) return; var b = items[i]; if (!b || !b.batch) return;
+    if (e.target.matches('.bed textarea')) { be(b.g)[e.target.dataset.p] = e.target.value; batchFoot(el, b); }
+    if (e.target.id === 'bnt') drafts['b:' + b.g] = e.target.value;
+  });
+  stage.addEventListener('change', function (e) {
+    var cb = e.target.closest('[data-b=skip]'); if (!cb) return; var b = items[i]; if (!b || !b.batch) return;
+    if (cb.checked) delete bskip[cb.dataset.id]; else bskip[cb.dataset.id] = true;
+    cb.closest('li').classList.toggle('off', !cb.checked); batchFoot(cb.closest('.item'), b);
+  });
+  stage.addEventListener('toggle', function (e) { if (e.target.matches && e.target.matches('details.bl')) bread._open = e.target.open; }, true);
+
   function approve() {
     var a = items[i]; busy(true);
     done[a.id] = 'ok';   /* set first: the store updates (and notifies) before the save returns */
     J8.approvals.approve(a.id).then(function () {
       var wn = when(a.scheduled_for || (a.extra || {}).scheduled_for), plat = (/linkedin|instagram|facebook/i.exec(where(a)) || [])[0];
       var P0 = plat ? ({ linkedin: 'LinkedIn', instagram: 'Instagram', facebook: 'Facebook' })[plat.toLowerCase()] : '', pgm = /\bas\s+[^@(]+?\s+(?:\(([^)]*)\)\s*)?page\b/i.exec(a.channel || '') || /,\s*([^,]+?) page\b/i.exec(where(a));
-      var ok0 = (a.extra || {}).after_ok, to = ok0 ? plain(String(ok0)) : a.to ? 'It goes to ' + a.to : plat ? 'It goes up on ' + (pgm && pgm[1] ? 'the ' + pgm[1] + ' ' + P0 + ' page' : P0) : 'It goes out';
+      var ok0 = tg(a) ? (a.extra.after_bulk || 'Nothing goes out until you say Run it again') : (a.extra || {}).after_ok, to = ok0 ? plain(String(ok0)).replace(/\.\s*$/, '') : a.to ? 'It goes to ' + a.to : plat ? 'It goes up on ' + (pgm && pgm[1] ? 'the ' + pgm[1] + ' ' + P0 + ' page' : P0) : 'It goes out';
       try { window.parent.postMessage({ j8: 'decided', id: a.id }, location.origin); } catch (e2) { }
       last = { lnk: LNK && stage.querySelector('.acts.lnkfix') ? ' with the link in the post text' : '', a: a, at: Date.now(), to: byHand(a) ? 'Now copy it and post it on your ' + (P0 || 'page') : to + (wn && wn.indexOf('Goes out ') === 0 ? ', ' + wn.slice(9) : '') };
       go(1);   /* 1.5.0: the line above the next draft (or the end screen) says what happened, with Undo; no toast on top of it */
@@ -373,7 +701,7 @@
   function change(t) {
     var a = items[i]; busy(true); done[a.id] = 'chg';
     J8.inbox.send(a.product || 'p-general', 'Change request on "' + (a.label || a.id) + '": ' + t, null, a.id).then(function () {
-      done[a.id] = 'chg'; delete drafts[a.id]; last = null; receipt = { a: a, text: t, at: Date.now() }; show('Saved'); showReceipt();
+      done[a.id] = 'chg'; delete drafts[a.id]; last = null; receipt = { a: a, text: t, at: Date.now(), one: !!tg(a) }; show('Saved'); showReceipt();
       try { window.parent.postMessage({ j8: 'decided', id: a.id }, location.origin); } catch (e2) { }
     }, function () { delete done[a.id]; busy(false); show('Not sent. Your words are still in the box. Try again', null, true); });
   }
@@ -418,7 +746,7 @@
     var lu = liveUrl(a), lines = list.map(function (p, k) { return (k + 1) + ') ' + p.t + '  [spot: ' + p.x + '% across, ' + p.y + 'px down the page]'; });
     busy(true); done[a.id] = 'chg';
     J8.inbox.send(a.product || 'p-general', 'Pinned comments on "' + (a.label || a.id) + '" (' + lu + '):\n' + lines.join('\n'), null, a.id).then(function () {
-      delete pins[a.id]; receipt = { a: a, text: list.map(function (p, k) { return (k + 1) + ') ' + p.t; }).join('\n'), at: Date.now() }; show('Saved'); showReceipt();
+      delete pins[a.id]; receipt = { a: a, text: list.map(function (p, k) { return (k + 1) + ') ' + p.t; }).join('\n'), at: Date.now(), one: !!tg(a) }; show('Saved'); showReceipt();
     }, function () { delete done[a.id]; busy(false); show('Not sent. Try again', null, true); });
   }
 
@@ -441,6 +769,18 @@
       box.dataset.u = u; box.hidden = false; box.innerHTML = '<iframe src="' + esc(u) + '" title="' + esc(b.textContent) + '"></iframe>'; return; }
     if (b.dataset.a === 'next') { receipt = null; if (left()) i = next(1); render(1); return; }
     if (b.dataset.a === 'ok') approve();
+    if (b.dataset.a === 'bedit' && items[i] && items[i].batch) { var chg0 = stale(items[i]), oN1 = bshown && Object.keys(bshown.txt).length; bopen = !bopen; renderBatch(items[i], 0); if (chg0) show(chgMsg(items[i], oN1)); var t0 = stage.querySelector(bopen ? '.beds textarea' : '[data-a=bedit]'); if (t0) t0.focus(); return; }
+    if (b.dataset.a === 'bretry') { batchRetry(); return; }
+    if (b.dataset.a === 'bput' && items[i] && items[i].batch) { var tb = document.getElementById('bed' + b.dataset.k); if (tb) { tb.value = tb.dataset.p; delete be(items[i].g)[tb.dataset.p]; if (items[i].members.length === 1) { b.blur(); refresh(); render(0); show('Old line put back'); return; } batchFoot(b.closest('.item'), items[i]); tb.focus(); } return; }
+    if (b.dataset.a === 'bread') { var li = b.closest('li'), rid = b.dataset.id, ra = items[i] && items[i].batch && items[i].members.filter(function (x) { return x.id === rid; })[0]; if (!ra) return;
+      bread[rid] = !bread[rid]; b.setAttribute('aria-expanded', bread[rid]); b.textContent = bread[rid] ? 'Hide' : 'Read'; var old = li.querySelector('.bnote1'); if (old) old.remove(); if (bread[rid]) li.insertAdjacentHTML('beforeend', note1(ra)); return; }
+    if (b.dataset.a === 'ball' && items[i] && items[i].batch) { gm = null; var fb = pending().filter(function (x) { return x.id === items[i].id; })[0];
+      if (!fb || stale(fb)) { var oN0 = bshown && Object.keys(bshown.txt).length; refresh(); if (items[i] && items[i].batch) { renderBatch(items[i], 0); show(chgMsg(items[i], oN0)); } else { render(0); show('The list changed while you looked. Check it, then approve.'); } return; }
+      batchApprove(fb); return; }
+    if (b.dataset.a === 'bnote' && items[i] && items[i].batch) { bnote = true; renderBatch(items[i], 0); var bt = document.getElementById('bnt'); if (bt) bt.focus(); return; }
+    if (b.dataset.a === 'bnoteno' && items[i] && items[i].batch) { bnote = false; renderBatch(items[i], 0); var nb2 = stage.querySelector('[data-a=bnote]'); if (nb2) nb2.focus(); return; }
+    if (b.dataset.a === 'bnext') { b1keep = brc && !brc.run && brc.failed.length === 1 ? brc.failed[0].id : null; if (brc && !brc.run) brc.failed.forEach(function (x) { bkeep[x.id] = 1; }); brc = null; if (EMBED && !left()) { closeMe(); return; } if (left()) i = next(1); render(1); return; }
+    if (b.dataset.a === 'bundo') { batchUndo(); return; }
     if (b.dataset.a === 'bulk' && bulkFor) { bulkApprove(bulkFor); return; }
     if (b.dataset.a === 'bulkundo') { bulkUndo(); return; }
     if (b.dataset.a === 'chg') { el.classList.add('asking'); el.querySelector('.ask input').focus(); }
@@ -449,7 +789,7 @@
     if (b.dataset.a === 'pins-send') sendPins();
   });
   stage.addEventListener('input', function (e) { var it = e.target.closest('.item'); if (it && e.target.name === 't') drafts[it.dataset.id] = e.target.value; });
-  function typing() { var f = stage.querySelector('.ask input, .end textarea'); return !!(f && (f.value.trim() || document.activeElement === f)) || !!stage.querySelector('.pin-ed'); }
+  function typing() { var f = stage.querySelector('.ask input, .end textarea, .bnf textarea'); return bopen && !!stage.querySelector('.beds') || !!(f && (f.value.trim() || document.activeElement === f)) || !!stage.querySelector('.pin-ed') || !!(document.activeElement && document.activeElement.matches && document.activeElement.matches('.batch .bed textarea')); }
   var cnSaved = null;   /* the receipt for a note on a closed draft: kept across refreshes */
   stage.addEventListener('input', function (e) { if (e.target.closest('.cn')) drafts.cn = e.target.value; });
   stage.addEventListener('submit', function (e) {
@@ -458,11 +798,12 @@
       qf.querySelector('button').disabled = true;
       J8.inbox.send(qk.project_id || 'p-general', qv, qk.id).then(function () { qSaved = 'Saved at ' + hm(Date.now()) + ': "' + qv + '". The team takes it from here.'; render(0); }, function () { qf.querySelector('button').disabled = false; show('Not sent. Your words are still in the box. Try again', null, true); });
       return; }
+    if (e.target.classList.contains('bnf') && items[i] && items[i].batch) { var bv = document.getElementById('bnt').value.trim(); if (!bv) { document.getElementById('bnt').focus(); return; } batchNote(items[i], bv); return; }
     if (e.target.classList.contains('ask')) { var f = e.target.elements.t, v = f.value.trim(); if (!v) { f.focus(); return; } change(v); }
     if (e.target.classList.contains('cn')) { var cf = e.target, ct = cf.elements.t, cv = ct.value.trim(), ca = (J8.raw('approvals') || {})[ONE]; if (!cv) { ct.focus(); return; }
       cf.querySelector('button').disabled = true;
       J8.inbox.send((ca && ca.product) || (last && last.a.product) || 'p-general', cv, null, ONE).then(function () {
-        delete drafts.cn; cnSaved = 'Saved at ' + hm(Date.now()) + '. The team has your note and usually answers within the hour.'; cf.outerHTML = '<p class="cnok" role="status">' + esc(cnSaved) + '</p>';
+        delete drafts.cn; cnSaved = 'Saved at ' + hm(Date.now()) + '. The team has your note.'; cf.outerHTML = '<p class="cnok" role="status">' + esc(cnSaved) + '</p>';
       }, function () { cf.querySelector('button').disabled = false; show('Not sent. Your words are still in the box. Try again', null, true); }); }
   });
   function dictate(btn, input) {
@@ -476,12 +817,12 @@
     r.start();
   }
   addEventListener('keydown', function (e) {
-    if (e.target.matches('input')) { if (e.key === 'Escape') { var it = e.target.closest('.item'); if (it) it.classList.remove('asking'); } return; }
+    if (e.target.matches('input, textarea, select, [contenteditable], [contenteditable] *')) { if (e.key === 'Escape' && e.target.matches('input')) { var it = e.target.closest('.item'); if (it) it.classList.remove('asking'); } return; }
     if (e.key === 'Escape' && EMBED) { closeMe(); return; }
     if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1);
   });
   var sx = null, sy = 0;
-  stage.addEventListener('touchstart', function (e) { if (e.target.closest('input,button,a')) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener('touchstart', function (e) { if (e.target.closest('input,button,a,textarea,label,summary,.batch')) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
   stage.addEventListener('touchend', function (e) {
     if (sx === null) return; var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
