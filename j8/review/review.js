@@ -1,5 +1,5 @@
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
-   J8NIX review 1.25.6 (18 Dec 2026: drafts the gate held, failed or killed stay out of every batch, so the only bulk Approve covers gate-passed drafts). 1.25.5 (18 Dec 2026: Approve all ready holds only drafts the independent gate passed, never the ones it held for Dave; the team's questions show again). 1.25.4 (18 Dec 2026: the live page now reads each draft's extra fields, which the data layer lays flat, so the Approve all ready box and the batches show for real). 1.25.3 (18 Dec 2026: a draft row's own batch column no longer passes for a batch item (items use isB), which
+   J8NIX review 1.25.7 (18 Dec 2026: after Approve all ready, held cards say their send day). 1.25.6 (18 Dec 2026: drafts the gate held, failed or killed stay out of every batch, so the only bulk Approve covers gate-passed drafts). 1.25.5 (18 Dec 2026: Approve all ready holds only drafts the independent gate passed, never the ones it held for Dave; the team's questions show again). 1.25.4 (18 Dec 2026: the live page now reads each draft's extra fields, which the data layer lays flat, so the Approve all ready box and the batches show for real). 1.25.3 (18 Dec 2026: a draft row's own batch column no longer passes for a batch item (items use isB), which
    stopped the page on rows like push-1218; the ready box links to its shared wording when it also waits below as one batch).
    1.25.1 (18 Dec 2026, Dave Markovich: "Approve it yourself... Lead real results and progression today": one
    "Approve all ready" box on top lists every first email that passed the wording check, the last-sent check and an independent
@@ -398,6 +398,12 @@
         && !done[x.id] && !openNote(x) && !PRICE.test(text(x)) && !!mailOf(x) && (!PROJ || x.product === PROJ);
     }).sort(function (a, b) { return (Number(a.rank) || 9) - (Number(b.rank) || 9); });
   }
+  function rWhen(ids) {   /* 1.25.7: held cards say their send day (18 Dec: Friday's batch moved past Shabbat to Sunday 06:00) */
+    var t = ids.map(function (id) { var a = J8.approvals.list().find(function (x) { return x.id === id; }); return Date.parse((a && a.hold_until) || ''); }).filter(function (h) { return !isNaN(h) && h > Date.now(); });
+    if (!t.length) return ' while it is on';
+    var d = new Date(Math.min.apply(null, t));
+    return ' from ' + d.toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'Asia/Jerusalem' }) + ' ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Jerusalem' }) + ' while it is on';
+  }
   function rName(x) { return String(x.to || (x.extra && x.extra.company) || x.label || x.id); }
   function paintReady(force) {
     if (!rdy) return;
@@ -407,7 +413,7 @@
     if (rAll) {
       rdy.hidden = false;
       rdy.innerHTML = rAll.run ? '<p class="rst" role="status">' + (rAll.undoing ? 'Undoing ' : 'Approving ') + (rAll.ok + rAll.fail) + ' of ' + rAll.ids.length + '…</p>'
-        : '<h2><svg aria-hidden="true"><use href="#i-ok"/></svg>' + rAll.ok + ' approved</h2><p class="rst" role="status">They go out from dave@3shamrocks.com through your Mac while it is on, up to your 30 a day.' + (rAll.fail ? ' ' + rAll.fail + ' could not be saved and ' + (rAll.fail === 1 ? 'stays' : 'stay') + ' in your list.' : '') + '</p>'
+        : '<h2><svg aria-hidden="true"><use href="#i-ok"/></svg>' + rAll.ok + ' approved</h2><p class="rst" role="status">They go out from dave@3shamrocks.com through your Mac' + rWhen(rAll.ids) + ', up to your 30 a day.' + (rAll.fail ? ' ' + rAll.fail + ' could not be saved and ' + (rAll.fail === 1 ? 'stays' : 'stay') + ' in your list.' : '') + '</p>'
           + (rAll.ok ? '<button type="button" class="undo" data-r="undo">Undo all ' + rAll.ok + '</button>' : '');
       return;
     }
