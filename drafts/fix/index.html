@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
-<title>שיפוץ לאתר בשבוע | 3Shamrocks Studio</title>
+<title>שיפוץ לאתר ב-5 ימי עבודה | 3Shamrocks Studio</title>
+<meta property="og:title" content="שיפוץ לאתר שלכם, כך שיזמין לקוחות לפנות">
+<meta property="og:description" content="בדיקה חינם לאתר של העסק, ואחריה שיפוץ במחיר קבוע תוך 5 ימי עבודה. דייב מרקוביץ׳, 3Shamrocks Studio.">
+<meta property="og:image" content="https://3shamrocks.com/assets/og/og-fix.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="he_IL">
 <meta name="description" content="בדיקה חינם לאתר של העסק, ואחריה שיפוץ במחיר קבוע של 890 ₪ + מע״מ: מסך ראשון חדש, תיקונים באתר עצמו, הצהרת נגישות וספירת לחיצות לפנייה. דייב מרקוביץ׳, 3Shamrocks Studio.">
 <link rel="icon" href="/assets/studio/3S_logo.png">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
@@ -57,8 +63,8 @@ bdi{unicode-bidi:isolate}
 .wrap{position:relative;max-width:1240px;margin-inline:auto;padding-left:var(--gl);padding-right:var(--gr)}
 
 /* the hero ground: the logo tile's violet into night, with the live home's particle field */
-.top{position:relative;overflow:hidden;background:linear-gradient(165deg,var(--band) 0%,#231c5c 38%,var(--night) 100%)}
-.top::after{content:"";position:absolute;inset-inline:0;bottom:0;height:10px;background:linear-gradient(270deg,var(--grape),var(--teal) 50%,var(--leaf))}
+.top{position:relative;overflow:hidden;background:var(--band)}
+.top::after{content:"";position:absolute;inset-inline:0;bottom:0;height:20px;background:linear-gradient(to bottom,var(--grape) 0 4px,transparent 4px 8px,var(--teal) 8px 12px,transparent 12px 16px,var(--leaf) 16px 20px)}
 #field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .nav,.hero{position:relative;z-index:1}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:80px}
@@ -89,9 +95,9 @@ bdi{unicode-bidi:isolate}
 .frame{position:relative;background:var(--navy);padding:14px 14px 0;box-shadow:0 0 0 1px var(--line),0 50px 70px -40px rgba(0,0,0,.8)}
 .frame .chrome{display:flex;gap:7px;padding-bottom:12px}
 .frame .chrome i{width:11px;height:11px;border-radius:50%;background:var(--grape)}
-.frame .chrome i:nth-child(2){background:var(--teal)}.frame .chrome i:nth-child(3){background:var(--leaf)}
+.frame .chrome i:nth-child(2){background:var(--teal)}.frame .chrome i:nth-child(3){background:var(--gold)}
 .frame .chrome span{margin-inline-start:12px;flex:1;height:11px;border-radius:2px;background:rgba(255,255,255,.12)}
-.view{position:relative;aspect-ratio:4/3.3;overflow:hidden;background:#fff}
+.view{position:relative;aspect-ratio:4/3.3;overflow:hidden;background:#fff;touch-action:pan-y;cursor:ew-resize}
 .site{position:absolute;inset:0;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
 .site.old{background:#ECECEC;color:#6b6b6b;font-family:"Times New Roman",serif}
 .old .o-nav{display:flex;gap:10px;font-size:12px;color:#3355aa;text-decoration:underline}
@@ -109,16 +115,18 @@ bdi{unicode-bidi:isolate}
 .new .n-row span:first-child{background:var(--ocean);color:#fff}
 .new .n-row span:last-child{box-shadow:inset 0 0 0 2px var(--ocean);color:var(--ocean-ink)}
 .new .n-ph{margin-top:auto;height:68px;background:linear-gradient(120deg,var(--mint),#d9f3f7);display:grid;place-items:center;font-size:12px;color:var(--leaf-ink)}
-.seam{position:absolute;top:0;bottom:0;left:calc(100% - var(--p,38%));width:4px;margin-left:-2px;background:var(--leaf);pointer-events:none;box-shadow:0 0 18px rgba(139,227,106,.7)}
+.seam{position:absolute;top:0;bottom:0;left:calc(100% - var(--p,38%));width:4px;margin-left:-2px;background:var(--leaf);pointer-events:none;box-shadow:none}
 .knob{position:absolute;top:50%;left:calc(100% - var(--p,38%));transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:var(--leaf);color:var(--night);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.4);pointer-events:none}
 .knob svg{width:28px;height:28px}
 .reno input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;direction:rtl}
 .reno input[type=range]:focus-visible~.knob{outline:3px solid var(--gold);outline-offset:4px}
 .tags{display:flex;justify-content:space-between;padding:12px 2px 14px;font:900 18px/1 var(--font-d)}
-.tags .t-old{color:var(--grape-lt)}.tags .t-new{color:var(--leaf)}
+.tags .t-old{color:var(--grape-lt)}.tags .t-new{color:var(--mint)}
 .count{position:absolute;z-index:3;inset-block-start:-26px;inset-inline-start:-22px;background:var(--gold);color:var(--night);padding:12px 16px 10px;transform:rotate(-4deg);box-shadow:0 14px 24px -10px rgba(0,0,0,.5);font-weight:700;font-size:14px;line-height:1.2}
 .count b{display:block;font:900 30px/1 var(--font-n)}
 .hint{margin-top:10px;font-size:14px;color:var(--text-3)}
+.check small a{color:#fff;text-decoration:underline}
+.offer-price{margin-top:14px;font-weight:700;color:var(--mint)}
 .mm{position:absolute;inset-block-end:-40px;inset-inline-end:-18px;width:190px;filter:drop-shadow(0 26px 24px rgba(0,0,0,.55));z-index:2}
 
 /* hero B: the work order ticket */
@@ -138,7 +146,7 @@ body.hero-b .stage{position:relative;padding-inline-end:150px}
 .c1{color:var(--ocean-ink)}.c2{color:var(--grape-ink)}.c3{color:var(--gold-ink)}.c4{color:var(--leaf-ink)}
 
 /* the free check: an ocean block */
-.check{background:linear-gradient(160deg,var(--ocean-ink) 0%,var(--ocean) 55%,var(--teal) 120%);padding-block:96px;position:relative}
+.check{background:var(--ocean-ink);padding-block:96px;position:relative}
 .check h2,.price h2,.faq-s h2,.close h2{font-size:clamp(34px,4.4vw,60px);line-height:1}
 .check .sub{margin-top:18px;font-size:19px;color:#EAF7FB;max-width:44ch}
 .check-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:start}
@@ -174,7 +182,7 @@ body.hero-b .stage{position:relative;padding-inline-end:150px}
 .wo-pay .vat{font-size:15px;color:var(--text-3)}
 .wo-pay .roi{padding:12px 14px;background:rgba(245,200,75,.14);box-shadow:inset 3px 0 0 var(--gold);font-size:15px;color:#FFF3CF}
 .wo-pay .facts li{display:flex;gap:10px;align-items:center;padding:5px 0;font-size:15.5px}
-.wo-pay .facts svg{width:20px;height:20px;color:var(--leaf);flex:none}
+.wo-pay .facts svg{width:20px;height:20px;color:var(--mint);flex:none}
 .wo-pay .btn-go{margin-top:auto;width:100%}
 .wo-pay .note{font-size:13px;color:var(--text-3)}
 .limits{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
@@ -191,12 +199,12 @@ body.hero-b .stage{position:relative;padding-inline-end:150px}
 .faq summary{cursor:pointer;list-style:none;padding:22px 0;font:900 clamp(20px,1.9vw,26px)/1.2 var(--font-d);display:flex;justify-content:space-between;align-items:center;gap:16px}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary svg{width:28px;height:28px;color:var(--gold);flex:none;transition:transform .35s var(--sprout)}
-.faq details[open] summary svg{transform:rotate(135deg);color:var(--leaf)}
+.faq details[open] summary svg{transform:rotate(135deg)}
 .faq p{padding:0 0 22px;color:var(--text-2);max-width:62ch}
 
 /* close: the violet band */
-.close{background:linear-gradient(200deg,var(--grape) 0%,var(--band) 55%,var(--night) 120%);padding-block:96px;position:relative;overflow:hidden}
-.close::before{content:"";position:absolute;inset-inline:0;top:0;height:10px;background:linear-gradient(270deg,var(--grape),var(--teal) 50%,var(--leaf))}
+.close{background:var(--grape-ink);padding-block:96px;position:relative;overflow:hidden}
+.close::before{content:"";position:absolute;inset-inline:0;top:0;height:20px;background:linear-gradient(to bottom,var(--leaf) 0 4px,transparent 4px 8px,var(--teal) 8px 12px,transparent 12px 16px,var(--grape) 16px 20px)}
 .close p{margin-top:16px;color:var(--text-2);font-size:19px;max-width:44ch}
 .close .acts{margin-top:32px}
 .close .mark{position:absolute;inset-inline-start:6%;top:50%;width:min(28vw,300px);transform:translateY(-50%) rotate(-8deg);opacity:.9}
@@ -221,8 +229,8 @@ footer a{color:var(--text-2)}
 @media(max-width:600px){
   .nav .wrap{height:64px}.nav .logo img{height:26px}.nav-cta{padding:8px 14px;font-size:15px}
   .hero{padding-block:12px 96px}
-  .reno,body.hero-b .stage{padding-inline-end:0;padding-bottom:250px}
-  .mm{width:120px;inset-block-end:-30px}
+  .reno,body.hero-b .stage{padding-inline-end:0;padding-bottom:280px}
+  .mm{width:120px;inset-block-end:-30px;inset-inline-end:0}
   .count{inset-inline-start:-6px}
   .check,.price,.faq-s,.close{padding-block:64px}
   .wo-lines,.wo-pay{padding:26px 20px}
@@ -248,16 +256,17 @@ footer a{color:var(--text-2)}
       <h1 id="h1" class="rise">שיפוץ לאתר שלכם, כך שיזמין לקוחות לפנות</h1>
       <p class="lede rise d2">שמי דייב מרקוביץ׳, ואני מעצב מותגים ומוצרים דיגיטליים יותר מ-20 שנה. קודם אני בודק את האתר שלכם בחינם, ואם תרצו, אני משפץ אותו תוך 5 ימי עבודה, בתוך המערכת שכבר יש לכם.</p>
       <div class="acts rise d3">
-        <a class="btn btn-go" href="#check">לבדיקה חינם
+        <a class="btn btn-go" id="hero-go" href="#check">לבדיקה חינם
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-ghost" href="#price">מה כלול בשיפוץ</a>
+        <a class="btn btn-ghost" id="hero-alt" href="#price">מה כלול בשיפוץ</a>
       </div>
+      <p class="offer-price" hidden>השיפוץ: 890 ₪ + מע״מ, מחיר קבוע.</p>
       <p class="proof"><a href="https://maps.google.com/?cid=18334575276684160102" rel="noopener" target="_blank"><span class="star" aria-hidden="true">★</span> 5.0 בגוגל, מ-4 ביקורות<span class="sr"> (נפתח בחלון חדש)</span></a></p>
     </div>
 
     <div class="stage">
       <div class="reno rise d2">
-        <div class="count" aria-live="polite"><b id="clk">0</b>לחיצות לפנייה</div>
+        <div class="count"><b id="clk">0</b>לחיצות לפנייה (דוגמה)</div>
         <div class="frame">
           <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
           <div class="view" id="view">
@@ -306,14 +315,14 @@ footer a{color:var(--text-2)}
       <p class="sub">שולחים לי את כתובת האתר, ותוך יום עבודה מקבלים דף בדיקה קצר: מה עובד, מה מפריע ללקוחות לפנות, ומה הייתי מתקן קודם.</p>
       <div class="acts" style="margin-top:30px">
         <a class="btn btn-go" href="mailto:dave@3shamrocks.com?subject=%D7%91%D7%93%D7%99%D7%A7%D7%94%20%D7%97%D7%99%D7%A0%D7%9D%20%D7%9C%D7%90%D7%AA%D7%A8&amp;body=%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%99%3A%20">לשלוח לי את האתר</a>
-        <small>בלי התחייבות, ובלי שיחת מכירה.</small>
+        <small>בלי התחייבות, ובלי שיחת מכירה. אפשר גם לכתוב ישירות ל-<a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a></small>
       </div>
     </div>
     <div class="sheet" id="sheet" role="group" aria-labelledby="sheet-t">
       <div class="s-top"><b id="sheet-t">דף בדיקה</b><span>6 דברים שאני בודק</span></div>
       <ul>
         <li><svg class="ic c1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><path d="M3 9h18M7 13h7M7 16h4"/></svg><div><b>המסך הראשון</b><span>האם תוך 3 שניות ברור מה אתם עושים ומה לעשות עכשיו.</span></div></li>
-        <li><svg class="ic c2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M3 5h18v11H9l-5 4v-4H3z"/><path d="M8 9h8M8 12h5"/></svg><div><b>הדרך לפנות</b><span>חיוג, וואטסאפ וטופס: כמה לחיצות עד שלקוח מגיע אליכם.</span></div></li>
+        <li><svg class="ic c2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M3 5h18v11H9l-5 4v-4H3z"/><path d="M8 9h8M8 12h5"/></svg><div><b>הדרך לפנות</b><span>כמה צעדים עד שלקוח מגיע אליכם: חיוג, וואטסאפ וטופס.</span></div></li>
         <li><svg class="ic c3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="1"/><path d="M11 18h2"/></svg><div><b>בטלפון הנייד</b><span>איך האתר נראה ועובד במסך שרוב הלקוחות מחזיקים ביד.</span></div></li>
         <li><svg class="ic c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-3M9 2h6"/></svg><div><b>מהירות</b><span>כמה זמן לוקח לעמוד הבית להיטען, לפי הכלי של גוגל.</span></div></li>
         <li><svg class="ic c1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="4.5" r="2" fill="currentColor"/><path d="M4 8.5h16M12 8.5v5.5M12 14l-4 7M12 14l4 7"/></svg><div><b>נגישות</b><span>ניגודיות, מקלדת, טקסט חלופי, והאם יש הצהרת נגישות.</span></div></li>
@@ -336,7 +345,7 @@ footer a{color:var(--text-2)}
           <li><svg class="ic c2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/></svg><div><b>תיקון מה שהבדיקה מצאה</b><span>עד 3 עמודים מרכזיים, באתר עצמו: טקסטים, כפתורים, תמונות, סדר וגודל.</span></div></li>
           <li><svg class="ic c3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M5 3h5l1.5 5-2.5 1.5a11 11 0 0 0 5.5 5.5l1.5-2.5 5 1.5v5a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><div><b>פנייה בלחיצה אחת</b><span>חיוג ווואטסאפ בראש כל עמוד בנייד, ובדיקה שהטופס באמת מגיע אליכם.</span></div></li>
           <li><svg class="ic c4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><div><b>ספירת לחיצות לפנייה</b><span>כל לחיצה על חיוג, וואטסאפ וטופס נספרת בחשבון Google Analytics שלכם, ואחרי 14 יום אני שולח לכם כמה נספרו.</span></div></li>
-          <li><svg class="ic c1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="4.5" r="2" fill="currentColor"/><path d="M4 8.5h16M12 8.5v5.5M12 14l-4 7M12 14l4 7"/></svg><div><b>נגישות בעמודים ששיפצתי</b><span>ניגודיות, טקסט חלופי ומקלדת, והצהרת נגישות מדויקת: מה תוקן, מה עוד לא, ופרטי קשר לפניות.</span></div></li>
+          <li><svg class="ic c1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="4.5" r="2" fill="currentColor"/><path d="M4 8.5h16M12 8.5v5.5M12 14l-4 7M12 14l4 7"/></svg><div><b>נגישות בעמודים שאשפץ</b><span>ניגודיות, טקסט חלופי ומקלדת, והצהרת נגישות מדויקת: מה תוקן, מה עוד לא, ופרטי קשר לפניות.</span></div></li>
         </ul>
       </div>
       <div class="wo-pay">
@@ -346,7 +355,7 @@ footer a{color:var(--text-2)}
         <p class="roi">אם השיפוץ מביא לכם אפילו לקוח אחד נוסף, הוא כבר החזיר את עצמו.</p>
         <ul class="facts">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>5 ימי עבודה מהיום שאקבל גישה לאתר</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>14 יום אחריות: משהו נשבר? מתקן בלי תוספת</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>14 יום אחריות: אם משהו שתיקנתי נשבר, אני מתקן בלי תוספת</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>תשלום מאובטח ב-Morning, עם חשבונית</li>
         </ul>
         <a class="btn btn-go" data-pay href="mailto:dave@3shamrocks.com?subject=%D7%A9%D7%99%D7%A4%D7%95%D7%A5%20%D7%9C%D7%90%D7%AA%D7%A8">להתחיל בשיפוץ</a>
@@ -363,6 +372,7 @@ footer a{color:var(--text-2)}
         <li>אתר חדש, חנות, או הנגשה מלאה של כל האתר. על אלה מדברים בנפרד.</li>
         <li>קוד שנעול אצל מפתח חיצוני: מקבלים עיצוב מוכן והוראות מדויקות בשבילו, ואני בודק אחריו.</li>
         <li>ייעוץ משפטי על חוק הנגישות.</li>
+        <li>ספירת לחיצות אפשרית רק באתר שמאפשר חיבור Google Analytics. אם שלכם לא מאפשר, אגיד את זה כבר בבדיקה, לפני תשלום.</li>
       </ul></div>
     </div>
   </div>
@@ -373,7 +383,7 @@ footer a{color:var(--text-2)}
     <h2 id="h-faq">שאלות שעולות</h2>
     <div class="faq">
       <details><summary>מה אתה צריך ממני?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><p>גישת עריכה לאתר, או פרטים של מי שמנהל אותו, ואת הלוגו שלכם. אם יש לכם Google Analytics, גם גישה אליו. אם אין, אעזור לכם לפתוח חשבון בגוגל שלכם, כך שהנתונים תמיד שלכם.</p></details>
-      <details><summary>הלקוחות שלי מגיעים מהמלצות. למה לי אתר טוב יותר?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><p>כי גם מי שקיבל המלצה נכנס לאתר לפני שהוא מתקשר. אם הוא לא מוצא מהר את הטלפון או לא מבין מה אתם עושים, הוא עובר לשם הבא ברשימה.</p></details>
+      <details><summary>הלקוחות שלי מגיעים מהמלצות. למה לי אתר טוב יותר?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><p>הרבה פעמים גם מי שקיבל המלצה נכנס קודם לאתר. אם הוא לא מוצא מהר את הטלפון או לא מבין מה אתם עושים, הוא עובר לשם הבא ברשימה.</p></details>
       <details><summary>מה קורה אחרי 5 הימים?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><p>אתם מקבלים צילומי מסך של לפני ואחרי. אחרי 14 יום אני שולח לכם כמה לחיצות לפנייה נספרו. אם תרצו להמשיך לשפר, נדבר על זה אז.</p></details>
     </div>
   </div>
@@ -382,7 +392,7 @@ footer a{color:var(--text-2)}
 <section class="close" aria-labelledby="h-close">
   <img class="mark" src="/assets/studio/heart-on-dark.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   <div class="wrap">
-    <h2 id="h-close">בעוד שבוע יש לכם אתר שמזמין לפנות</h2>
+    <h2 id="h-close">תוך 5 ימי עבודה יש לכם אתר שמזמין לפנות אליכם</h2>
     <p>ואחרי שבועיים תראו כמה אנשים לחצו כדי לפנות אליכם.</p>
     <div class="acts">
       <a class="btn btn-go" href="#check">לבדיקה חינם</a>
@@ -394,7 +404,7 @@ footer a{color:var(--text-2)}
 
 <footer>
   <div class="wrap">
-    <p>דייב מרקוביץ׳, 3Shamrocks Studio, <a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a></p>
+    <p>דייב מרקוביץ׳, 3Shamrocks Studio, <a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a>, <a href="/a11y/accessibility-statement.html">הצהרת נגישות</a></p>
     <p lang="en" dir="ltr">© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</p>
   </div>
 </footer>
@@ -409,8 +419,13 @@ footer a{color:var(--text-2)}
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* the renovate slider: the share of "after" drives the illustrative click counter */
   var view=$('#view'),sl=$('#slide'),clk=$('#clk');
-  function set(v){view.style.setProperty('--p',v+'%');clk.textContent=Math.round(v/100*12)}
+  function set(v){view.style.setProperty('--p',v+'%');clk.textContent=Math.round(v/100*12);sl.setAttribute('aria-valuetext',Math.round(v)+'% אחרי השיפוץ')}
   sl.addEventListener('input',function(){set(sl.value)});
+  /* drag anywhere on the picture, so a phone thumb never has to hit the knob */
+  var drag=false;function at(e){var r=view.getBoundingClientRect(),v=Math.max(0,Math.min(100,(r.right-e.clientX)/r.width*100));sl.value=v;set(v)}
+  view.addEventListener('pointerdown',function(e){drag=true;view.setPointerCapture&&view.setPointerCapture(e.pointerId);at(e)});view.addEventListener('pointermove',function(e){if(drag)at(e)});['pointerup','pointercancel'].forEach(function(n){view.addEventListener(n,function(){drag=false})});
+  /* from the offer email: they had the check, so the first button pays */
+  if(q.get('from')==='offer'){var g=$('#hero-go'),a=$('#hero-alt');g.firstChild.nodeValue='להתחיל בשיפוץ ';g.setAttribute('data-pay','');g.href=PAY||'#price';if(PAY){g.target='_blank';g.rel='noopener'}a.textContent='מה כלול בשיפוץ';$('.offer-price').hidden=false}
   if(q.get('p'))sl.value=q.get('p');
   set(sl.value);
   if(!RM&&!q.get('p')){var t0=null;function demo(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1800),v=38+(72-38)*(1-Math.pow(1-k,3));sl.value=v;set(v);if(k<1)requestAnimationFrame(demo)}setTimeout(function(){requestAnimationFrame(demo)},900)}
