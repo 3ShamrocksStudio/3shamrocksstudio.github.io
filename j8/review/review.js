@@ -398,8 +398,12 @@
         && !done[x.id] && !openNote(x) && !PRICE.test(text(x)) && !!mailOf(x) && (!PROJ || x.product === PROJ);
     }).sort(function (a, b) { return (Number(a.rank) || 9) - (Number(b.rank) || 9); });
   }
+  function isoMs(v) {   /* "2026-12-20 04:00:00+00" in Safari too: T for the space, +00 to +00:00 */
+    var x = String(v || '').trim().replace(/^(\d{4}-\d\d-\d\d) /, '$1T').replace(/([+-]\d\d)$/, '$1:00');
+    return Date.parse(x);
+  }
   function rWhen(ids) {   /* 1.25.7: held cards say their send day (18 Dec: Friday's batch moved past Shabbat to Sunday 06:00) */
-    var t = ids.map(function (id) { var a = J8.approvals.list().find(function (x) { return x.id === id; }); return Date.parse((a && a.hold_until) || ''); }).filter(function (h) { return !isNaN(h) && h > Date.now(); });
+    var t = ids.map(function (id) { var a = J8.approvals.list().find(function (x) { return x.id === id; }); return isoMs(a && a.hold_until); }).filter(function (h) { return !isNaN(h) && h > Date.now(); });
     if (!t.length) return ' while it is on';
     var d = new Date(Math.min.apply(null, t));
     return ' from ' + d.toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'Asia/Jerusalem' }) + ' ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Jerusalem' }) + ' while it is on';
@@ -413,7 +417,7 @@
     if (rAll) {
       rdy.hidden = false;
       rdy.innerHTML = rAll.run ? '<p class="rst" role="status">' + (rAll.undoing ? 'Undoing ' : 'Approving ') + (rAll.ok + rAll.fail) + ' of ' + rAll.ids.length + '…</p>'
-        : '<h2><svg aria-hidden="true"><use href="#i-ok"/></svg>' + rAll.ok + ' approved</h2><p class="rst" role="status">They go out from dave@3shamrocks.com through your Mac' + rWhen(rAll.ids) + ', up to your 30 a day.' + (rAll.fail ? ' ' + rAll.fail + ' could not be saved and ' + (rAll.fail === 1 ? 'stays' : 'stay') + ' in your list.' : '') + '</p>'
+        : '<h2><svg aria-hidden="true"><use href="#i-ok"/></svg>' + rAll.ok + ' approved</h2><p class="rst" role="status">They go out from dave@3shamrocks.com through your Mac' + rWhen(rAll.okIds || rAll.ids) + ', up to your 30 a day.' + (rAll.fail ? ' ' + rAll.fail + ' could not be saved and ' + (rAll.fail === 1 ? 'stays' : 'stay') + ' in your list.' : '') + '</p>'
           + (rAll.ok ? '<button type="button" class="undo" data-r="undo">Undo all ' + rAll.ok + '</button>' : '');
       return;
     }
