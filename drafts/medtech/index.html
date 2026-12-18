@@ -24,7 +24,7 @@
   Words: Dave Markovich's own lines (15 Dec 2026): "I led the UX/UI design of the Vibrant app, and the brand, packaging and marketing for
          Vibrant and AposHealth"; "There I learned the difference between a product that looks good and a product that works well.
          My design helped bring 68%+ retention."
-  Sources: three-language labelling for home-use devices in Israel: meddeviceguide.com AMAR registration guide, reviewed 4 Apr 2026.
+  Sources: Arab population 2.157 million, 21.1%: Israel Central Bureau of Statistics, media release 117/2026, 19 Apr 2026 (linked on the page).
            68% vs 34% refill reorders with and without the VIBRANT app: research presented at ACG 2024 (as on the home page).
            TIME Best Inventions 2023: the VIBRANT capsule. "More than 20 years, 10 of them in HealthTech": home page.
   Images: Dave Markovich's in-house brand and app work for Vibrant Gastro (assets/work/healthtech). VIBRANT is its owner's trademark.
@@ -45,7 +45,7 @@
 }
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 html,body{overflow-x:hidden;color:var(--ink);-webkit-font-smoothing:antialiased}
-body{background:radial-gradient(60% 50% at 85% 8%,rgba(47,183,201,.09),transparent 70%),radial-gradient(50% 45% at 5% 60%,rgba(139,227,106,.06),transparent 70%),var(--bg);background-attachment:fixed;font-family:var(--font-b);font-size:16px;line-height:1.6}
+body{background:radial-gradient(60% 50% at 85% 6%,rgba(47,183,201,.18),transparent 70%),radial-gradient(55% 50% at 0% 55%,rgba(139,227,106,.12),transparent 70%),radial-gradient(60% 55% at 100% 100%,rgba(155,89,247,.16),transparent 72%),linear-gradient(180deg,#0a0d1c,var(--bg) 60%);background-attachment:fixed;font-family:var(--font-b);font-size:16px;line-height:1.6}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
@@ -53,7 +53,7 @@ img{max-width:100%;display:block}
 section{position:relative;z-index:1;padding:112px 0}
 h1,h2,h3{font-family:var(--font-d);font-weight:800;letter-spacing:-.01em;line-height:1.04;text-wrap:balance}
 h1,h2{text-transform:uppercase}
-h2{font-size:clamp(34px,4.6vw,60px)}
+h2{font-size:clamp(34px,5vw,64px)}
 .lede{font-size:18px;line-height:1.65;color:var(--ink-2);max-width:600px;margin-top:18px;text-wrap:pretty}
 #bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 #scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:200;background:var(--green);transform-origin:left;transform:scaleX(0)}
@@ -81,7 +81,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .hero{min-height:100svh;display:flex;align-items:center;padding:112px 0 40px;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;width:100%}
 .hero .wrap>*{min-width:0}
-.hero h1{font-size:clamp(34px,3.6vw,52px);line-height:1}
+.hero h1{font-size:clamp(36px,4vw,56px);line-height:1}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .hero h1 .ln>span{display:inline-block;white-space:nowrap;transform:translateY(105%);animation:lineUp .9s var(--ease) forwards;animation-delay:var(--d,0s)}
 @keyframes lineUp{to{transform:none}}
@@ -91,6 +91,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
 .stats{font:500 15px/1.6 var(--font-b);color:var(--ink-2);max-width:560px;text-wrap:pretty}
 .stats cite{font-style:normal;color:var(--ink-3)}
+.stats cite a{text-decoration:underline;text-underline-offset:3px}
 .fade-in{opacity:0;animation:fadeIn .9s var(--ease) forwards;animation-delay:var(--d,0s)}
 @keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
@@ -139,14 +140,28 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .app-art svg{width:68%;height:auto}
 .app-say{font:800 calc(var(--pw)*.08)/1.12 var(--font-d);color:var(--paper-ink);margin-bottom:calc(var(--pw)*.05)}
 .app-next{display:flex;align-items:center;justify-content:center;padding:calc(var(--pw)*.045) 0;border-radius:calc(var(--pw)*.04);background:#17708f;color:#fff;font:700 calc(var(--pw)*.058)/1 var(--font-b)}
-.snap{position:absolute;z-index:5;left:50%;transform:translateX(-50%);bottom:1.4%;padding:.35em .8em;border-radius:99px;background:rgba(35,42,54,.86);color:#fff;font:600 calc(var(--pw)*.034)/1 var(--font-b);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.snap{position:absolute;z-index:5;left:50%;transform:translateX(-50%);bottom:1.4%;padding:.35em .8em;border-radius:99px;background:rgba(35,42,54,.86);color:#fff;font:600 max(10px,calc(var(--pw)*.046))/1 var(--font-b);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
 .shade{display:block;width:74%;height:18px;margin:26px auto 0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.16),transparent);opacity:.55}
 
 /* Mini-me, as on the home page */
 .minime-stand{position:relative;z-index:4;margin-left:210px}
 .minime{position:relative;z-index:2;width:clamp(168px,13.4vw,204px);aspect-ratio:445/1009}
-.minime img{width:100%;height:100%;filter:drop-shadow(0 0 1px rgba(255,255,255,.35))}
+.minime-vid{position:absolute;left:50%;bottom:-.7%;height:101.2%;width:auto;max-width:none;transform:translateX(-50%);opacity:0;transition:opacity .5s ease;pointer-events:none;filter:drop-shadow(0 0 1px rgba(255,255,255,.3))}
+.minime.vid .minime-vid{opacity:1}
+.minime.vid .minime-img,.minime.vid .minime-eyes{opacity:0;transition:opacity .5s ease}
+.minime-img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 1px rgba(255,255,255,.35))}
+.minime-eyes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.minime-eyes .eyelid{transform:translateY(-100%);transform-box:fill-box}
+.minime-eyes.blink .eyelid{animation:blink .24s ease-in-out}
+@keyframes blink{0%,100%{transform:translateY(-100%)}42%,58%{transform:translateY(0)}}
 .minime-floor{position:absolute;left:10%;right:10%;bottom:-14px;height:24px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.12),transparent);z-index:1}
+
+/* motion pause (WCAG 2.2.2) */
+.still-btn{position:fixed;left:16px;bottom:16px;z-index:150;display:flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:var(--rad);background:rgba(5,6,12,.9);color:var(--ink-2);font:600 13px/1 var(--font-b);cursor:pointer;transition:color .2s,border-color .2s}
+.still-btn:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+.still-btn svg{width:14px;height:14px}
+html.still *,html.still *::before,html.still *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.still-btn{display:none}}
 
 /* proof */
 .stage-head{max-width:820px;margin-bottom:56px}
@@ -217,17 +232,26 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .cta-mm img{width:100%;height:100%}
 
 /* footer, as on the home page */
-.site-foot{position:relative;z-index:1;border-top:1px solid var(--line);padding:40px 0 36px;background:rgba(5,6,12,.6)}
-.f-top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:22px}
-.f-logo{height:32px;width:auto}
-.f-tag{font-size:15px;color:var(--ink-2)}
-.f-bottom{padding-top:20px;border-top:1px solid var(--line);font-size:13px;line-height:1.6;color:var(--ink-3)}
-.f-bottom a,.f-tag a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.site-foot{position:relative;z-index:1;border-top:1px solid var(--line);padding:56px 0 36px;background:rgba(5,6,12,.6)}
+.f-top{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.f-logo{height:36px;width:auto;margin-bottom:12px}
+.f-tag{font-size:15px;color:var(--ink-2);max-width:300px}
+.f-col h4{font:700 15px var(--font-d);margin-bottom:12px}
+.f-col a{display:block;font-size:15px;color:var(--ink-2);padding:3px 0;transition:color .2s}
+.f-col a:hover{color:var(--green)}
+.f-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-3)}
+.f-credit{margin-top:14px;max-width:880px;font-size:12px;line-height:1.55;color:var(--ink-3)}.f-credit a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}.f-credit a:hover{color:#fff}
+.social{display:flex;gap:10px}
+.social a{width:38px;height:38px;display:grid;place-items:center;color:var(--ink-2);transition:color .2s}
+.social a:hover{color:var(--green)}
+.social svg{width:30px;height:30px}
+@media(max-width:760px){.f-top{grid-template-columns:1fr 1fr}.f-top>div:first-child{grid-column:1/-1}}
 
 /* reveal */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .reveal.visible{opacity:1;transform:none}
 
+@media(max-width:760px){.nav-links .hm{display:none}}
 @media(max-width:980px){
   .hero{min-height:auto;padding-top:104px}
   .hero .wrap{grid-template-columns:1fr;gap:8px}
@@ -244,9 +268,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
   .wrap{padding:0 16px}
   nav .wrap{height:64px}
   .nav-logo img{height:26px}
-  .nav-links .hm{display:none}
   .hero{padding-top:88px}
-  .hero h1{font-size:clamp(26px,7.6vw,44px)}
+  .hero h1{font-size:clamp(34px,10vw,52px)}
   .hero h1 .ln>span{white-space:normal}
   .hero-sub{font-size:17px}
   .lvl-ms li{font-size:10.5px}.lvl-ms li b{font-size:11.5px}
@@ -260,8 +283,22 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
   .cta-copy{padding-bottom:8px}
   .cta-mm{width:120px;justify-self:end}
   .quote p{font-size:21px}
+  /* as on the home page: Mini-me and his phone land right under the headline, the copy follows */
+  .hero .wrap{grid-template-columns:1fr 1fr;gap:0}
+  .hero-content,.hero-character{display:contents}
+  .hero .wrap>*,.hero-content>*,.hero-character>*{grid-column:1/-1}
+  .hero h1{order:1}
+  .lvl{order:2;position:relative;top:auto;margin:26px auto 0;width:100%}
+  .hero-dev{order:3;grid-column:1;justify-self:end;align-self:end;margin:22px -6px 18px 0;--pw:min(146px,36vw)}
+  .minime-stand{order:3;grid-column:2;justify-self:start;align-self:end;margin:22px 0 18px}
+  .minime{width:min(132px,34vw)}
+  .hero-sub{order:4}
+  .hero-offer{order:5}
+  .hero-actions{order:6}
+  .stats{order:7}
 }
 @media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
   .hero h1 .ln>span{transform:none;animation:none}
   .fade-in{opacity:1;animation:none}
   .rig{animation:none}
@@ -287,23 +324,24 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
   </div>
 </nav>
 
+<button class="still-btn" id="still-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Pause motion</span></button>
 <main>
 <section class="hero" aria-labelledby="h">
   <div class="wrap">
     <div class="hero-content">
-      <h1 id="h"><span class="ln"><span style="--d:.1s">Patient instructions</span></span><span class="ln"><span style="--d:.22s">that work as well</span></span><span class="ln"><span style="--d:.34s">as your device</span></span></h1>
+      <h1 id="h"><span class="ln"><span style="--d:.1s">Patient</span></span><span class="ln"><span style="--d:.2s">instructions that</span></span><span class="ln"><span style="--d:.3s">work as well as</span></span><span class="ln"><span style="--d:.4s">your device</span></span></h1>
       <p class="hero-sub fade-in" style="--d:.5s">I'm Dave Markovich. I design labels, instructions for use and patient app screens for medical devices, in Hebrew, Arabic and English, laid out so people with low vision and no medical background can follow them.</p>
       <p class="hero-offer fade-in" style="--d:.6s"><b>For medical device companies:</b> send me one label or leaflet and I'll review it for free. A leaflet already on the market works fine, and I'm happy to sign your NDA first.</p>
       <div class="hero-actions fade-in" style="--d:.7s">
-        <a class="btn btn-primary" href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet">Send me one leaflet
+        <a class="btn btn-primary" href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet">Send me a label or leaflet
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-ghost" href="#proof">See the medical work I led</a>
       </div>
-      <p class="stats fade-in" style="--d:.8s">Home-use devices sold in Israel generally need their label, instructions and patient documents in Hebrew, Arabic and English. <cite>(meddeviceguide.com, AMAR registration guide, April 2026)</cite></p>
+      <p class="stats fade-in" style="--d:.8s">About one in five people in Israel is Arab: 2.157 million, 21.1% of the population. <cite>(<a href="https://www.cbs.gov.il/he/mediarelease/DocLib/2026/117/11_26_117e.pdf" target="_blank" rel="noopener">Israel Central Bureau of Statistics, April 2026</a>)</cite></p>
     </div>
 
     <div class="hero-character">
-      <div class="lvl fade-in" style="--d:.4s" role="img" aria-label="Career level 20 plus: studio founded 2007, in-house HealthTech at VIBRANT and AposHealth, TIME Best Inventions 2023, now patient materials for medical devices">
+      <div class="lvl fade-in" style="--d:.4s" role="img" aria-label="Career level 20 plus: studio founded 2007, in-house HealthTech at VIBRANT and AposHealth, brand, packaging and print, now medical device materials">
         <div class="lvl-head"><b>Level 20+</b><span>10 of them in HealthTech</span></div>
         <div class="lvl-track" aria-hidden="true"><i class="lvl-fill" id="lvl-fill"></i>
           <span class="lvl-node" style="--x:4%;--c:#9b59f7"></span><span class="lvl-node" style="--x:36%;--c:#fff"></span><span class="lvl-node" style="--x:68%;--c:#2fb7c9"></span><span class="lvl-node end" style="--x:calc(100% - 9px);--c:#8be36a"></span>
@@ -311,8 +349,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
         <ol class="lvl-ms" aria-hidden="true">
           <li style="--x:4%"><b>2007</b>Studio</li>
           <li style="--x:36%"><b>HealthTech</b>VIBRANT and AposHealth</li>
-          <li style="--x:68%"><b>TIME 2023</b>Best Inventions</li>
-          <li style="--x:100%"><b>Now</b>Patient materials</li>
+          <li style="--x:68%"><b>Brand</b>Packaging and print</li>
+          <li style="--x:100%"><b>Now</b>Medtech</li>
         </ol>
       </div>
 
@@ -334,7 +372,29 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
       </div>
 
       <div class="minime-stand fade-in" style="--d:.6s">
-        <div class="minime"><img src="/assets/studio/minime_nobg.webp" alt="Mini Dave, the 3Shamrocks Studio avatar" width="445" height="1009"></div>
+        <div class="minime" id="minime">
+          <img src="/assets/studio/minime_nobg.webp" alt="Mini Dave, the 3Shamrocks Studio avatar" class="minime-img" width="445" height="1009">
+          <video class="minime-vid" id="minime-vid" muted playsinline loop preload="none" aria-hidden="true" data-src="/assets/studio/s9/minime-loop-15s.webm?v=1" data-m="/assets/studio/s9/minime-loop-15s-m.webm?v=1" data-ios="/assets/studio/s9/minime-loop-15s-ios.mp4?v=1" data-anim="/assets/studio/s9/minime-loop-15s.webp?v=1" poster="/assets/studio/s9/minime-loop-15s-poster.webp?v=1"></video>
+          <svg class="minime-eyes" id="minime-eyes" viewBox="0 0 445 1009" aria-hidden="true">
+            <defs>
+              <mask id="eyeMask" maskUnits="userSpaceOnUse" x="0" y="0" width="445" height="1009"><image href="/assets/studio/home/minime-eyes-mask.png" x="101" y="152" width="182" height="63"/></mask>
+              <radialGradient id="sclL" cx="131" cy="190" r="32" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#eeebe7"/><stop offset=".62" stop-color="#dcd6d1"/><stop offset="1" stop-color="#a99e97"/></radialGradient>
+              <radialGradient id="sclR" cx="248" cy="185" r="38" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#eeebe7"/><stop offset=".62" stop-color="#dcd6d1"/><stop offset="1" stop-color="#a99e97"/></radialGradient>
+              <radialGradient id="iris"><stop offset="0" stop-color="#010101"/><stop offset=".58" stop-color="#030403"/><stop offset=".64" stop-color="#1c2812"/><stop offset=".72" stop-color="#6f8550"/><stop offset=".84" stop-color="#a3b27f"/><stop offset=".94" stop-color="#6c6a40"/><stop offset="1" stop-color="#3a3822"/></radialGradient>
+              <linearGradient id="lidShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c2219" stop-opacity=".62"/><stop offset=".32" stop-color="#3c2219" stop-opacity="0"/><stop offset=".85" stop-color="#3c2219" stop-opacity="0"/><stop offset="1" stop-color="#3c2219" stop-opacity=".25"/></linearGradient>
+              <linearGradient id="lidSkin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b48474"/><stop offset=".5" stop-color="#c99a89"/><stop offset=".78" stop-color="#d4a796"/><stop offset=".92" stop-color="#b07e6d"/><stop offset="1" stop-color="#6e4537"/></linearGradient><radialGradient id="lidDome" cx=".5" cy=".72" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            </defs>
+            <g mask="url(#eyeMask)">
+              <rect x="98" y="150" width="66" height="68" fill="url(#sclL)"/>
+              <rect x="206" y="148" width="80" height="66" fill="url(#sclR)"/>
+              <g id="irisL"><circle cx="137" cy="186" r="21.5" fill="url(#iris)"/><circle cx="128.5" cy="176.5" r="4.6" fill="#f3f5f1"/><circle cx="146" cy="196" r="1.7" fill="#fff" opacity=".7"/></g>
+              <g id="irisR"><circle cx="244" cy="181.5" r="22" fill="url(#iris)"/><circle cx="235" cy="171.5" r="4.8" fill="#f3f5f1"/><circle cx="253" cy="191.5" r="1.7" fill="#fff" opacity=".7"/></g>
+              <rect x="98" y="150" width="190" height="68" fill="url(#lidShade)"/>
+              <g class="eyelid"><path d="M96 100H166V188Q131 238 96 188Z" fill="url(#lidSkin)"/><path d="M96 100H166V188Q131 238 96 188Z" fill="url(#lidDome)"/><path d="M96 188Q131 238 166 188" fill="none" stroke="#3a231b" stroke-width="2.6" stroke-linecap="round"/></g>
+              <g class="eyelid"><path d="M204 94H288V184Q246 236 204 184Z" fill="url(#lidSkin)"/><path d="M204 94H288V184Q246 236 204 184Z" fill="url(#lidDome)"/><path d="M204 184Q246 236 288 184" fill="none" stroke="#3a231b" stroke-width="2.6" stroke-linecap="round"/></g>
+            </g>
+          </svg>
+        </div>
         <span class="minime-floor" aria-hidden="true"></span>
       </div>
     </div>
@@ -354,11 +414,11 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
     <div class="proof-grid">
       <div>
         <figure class="plate reveal">
-          <img src="/assets/work/healthtech/vb-6.webp" alt="VIBRANT patient app tour screens and home screen, designed by Dave Markovich" loading="lazy">
+          <img src="/assets/work/healthtech/vb-6.webp" width="1920" height="1080" alt="VIBRANT patient app tour screens and home screen, designed by Dave Markovich" loading="lazy">
           <figcaption>VIBRANT patient app, tour and home screens. Work I led at Vibrant Gastro.</figcaption>
         </figure>
         <figure class="plate reveal">
-          <img src="/assets/work/healthtech/vb-5.webp" alt="VIBRANT icon set, badges and step drawings from the brand book, designed by Dave Markovich" loading="lazy">
+          <img src="/assets/work/healthtech/vb-5.webp" width="1920" height="1080" alt="VIBRANT icon set, badges and step drawings from the brand book, designed by Dave Markovich" loading="lazy">
           <figcaption>VIBRANT icons, badges and step drawings from the brand book.</figcaption>
         </figure>
       </div>
@@ -375,7 +435,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
           <h3 id="br-h">Refill reorders, VIBRANT patients</h3>
           <div class="bar-row"><b>With the app</b><div class="bar-t" aria-hidden="true"><i style="--w:68%;--c:var(--green)"></i></div><em>68%</em></div>
           <div class="bar-row"><b>Without</b><div class="bar-t" aria-hidden="true"><i style="--w:34%;--c:var(--grape)"></i></div><em>34%</em></div>
-          <p>Refill reorders, the measure behind the 68%. Research presented at ACG 2024: an association, not proof that the app caused it.</p>
+          <p>The 68% is the refill reorder rate among VIBRANT patients using the app, against 34% without it, from data presented at ACG 2024.</p>
         </div>
       </div>
     </div>
@@ -442,22 +502,55 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
       <div class="cta-copy">
         <h2 id="ct-h">Send me one label or leaflet</h2>
         <p>I'll reply with a short written review, at no cost. A leaflet already on the market works fine, and I'm happy to sign your NDA first.</p>
-        <a class="btn btn-primary" href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet">Send me one leaflet
+        <a class="btn btn-primary" href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet">Send me a label or leaflet
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
       </div>
-      <div class="cta-mm"><img src="/assets/studio/minime_nobg.webp" alt="Mini Dave, the 3Shamrocks Studio avatar" width="445" height="1009" loading="lazy"></div>
+      <div class="cta-mm"><img src="/assets/studio/minime_nobg.webp" alt="" width="445" height="1009" loading="lazy"></div>
     </div>
   </div>
 </section>
 </main>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="s-in" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21"/><path d="M16 21v11M16 16.5v.01M22 32V21M22 26c0-3 2-5 4.5-5S31 23 31 26v6"/></symbol>
+<symbol id="s-ig" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21"/><rect x="14" y="14" width="20" height="20" rx="6"/><circle cx="24" cy="24" r="4.6"/><path d="M29.5 18.5v.01"/></symbol>
+<symbol id="s-mail" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21"/><rect x="13" y="16" width="22" height="16" rx="3"/><path d="M14 18l10 7 10-7"/></symbol>
+</defs></svg>
 <footer class="site-foot">
   <div class="wrap">
     <div class="f-top">
-      <img class="f-logo" src="/assets/studio/3shamrocks.png" alt="3Shamrocks Studio" height="32" loading="lazy">
-      <span class="f-tag">Dave Markovich, 3Shamrocks Studio, Modi'in, Israel. <a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a></span>
+      <div>
+        <img class="f-logo" src="/assets/studio/3shamrocks.png" alt="3Shamrocks Studio" width="905" height="133" loading="lazy">
+        <p class="f-tag">Boutique product and design studio, since 2007. Senior design at startup speed.</p>
+      </div>
+      <div class="f-col">
+        <h4>Products</h4>
+        <a href="/work/shomer.html">SH&#10017;MER</a>
+        <a href="/work/lickpick.html">LickPick</a>
+        <a href="/work/trashure-hunters.html">Trashure-Hunters</a>
+        <a href="/work/chore-royale.html">Chore Royale</a>
+        <a href="/work/fairent.html">FaiRent</a>
+      </div>
+      <div class="f-col">
+        <h4>Studio</h4>
+        <a href="/#work">Work</a>
+        <a href="/#identity">Brands</a>
+        <a href="/about/">About</a>
+        <a href="/shop/">Shop for self-serve kits</a>
+        <a href="mailto:dave@3shamrocks.com">Get in touch</a>
+        <a href="/a11y/">Free accessibility check</a>
+        <a href="/curb/">Curb, accessibility check for founders</a>
+        <a href="/check/" lang="he">בדיקת עסק</a>
+        <a href="/a11y/accessibility-statement.html">Accessibility statement / <span lang="he" dir="rtl" style="white-space:nowrap">הצהרת נגישות</span></a>
+      </div>
     </div>
-    <p class="f-bottom">VIBRANT images show my in-house work; VIBRANT and AposHealth belong to their owners.<br>© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</p>
+    <div class="f-bottom">
+      <p>&copy; 2026 3Shamrocks Studio (Dave Markovich). All rights reserved. VIBRANT images show my in-house work; VIBRANT and AposHealth belong to their owners.</p>
+      <div class="social">
+        <a href="https://www.linkedin.com/in/davemarkovich/" target="_blank" rel="noopener" aria-label="Dave Markovich on LinkedIn"><svg><use href="#s-in"/></svg></a>
+        <a href="https://www.instagram.com/3shamrocks.studio/" target="_blank" rel="noopener" aria-label="3Shamrocks Studio on Instagram"><svg><use href="#s-ig"/></svg></a>
+        <a href="mailto:dave@3shamrocks.com" aria-label="Email dave@3shamrocks.com"><svg><use href="#s-mail"/></svg></a>
+      </div>
+    </div>
   </div>
 </footer>
 
@@ -483,11 +576,63 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
   function size(){dpr=Math.min(devicePixelRatio||1,1.5);w=cv.width=Math.round(innerWidth*dpr);h=cv.height=Math.round(innerHeight*dpr);var N=innerWidth<700?54:110;ps=[];for(var k=0;k<N;k++)ps.push(mk(true))}
   size();addEventListener('resize',size);
   var lastY=scrollY,sv=0;addEventListener('scroll',function(){sv+=(scrollY-lastY);lastY=scrollY},{passive:true});
-  (function frame(t){ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='lighter';sv*=.9;
+  (function frame(t){if(document.documentElement.classList.contains('still')){requestAnimationFrame(frame);return}ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='lighter';sv*=.9;
     for(var k=0;k<ps.length;k++){var p=ps[k];p.x+=p.vx;p.y+=p.vy-sv*.02*dpr;if(p.y<-20||p.y>h+40){ps[k]=mk(false);continue}
       ctx.globalAlpha=p.a*(.75+.25*Math.sin(t*.0012+p.ph));ctx.drawImage(spr[p.c],p.x-p.s,p.y-p.s,p.s*2,p.s*2)}
     ctx.globalAlpha=1;requestAnimationFrame(frame)})(0);
 })();
+</script>
+<script>
+/* Mini-me, the same live eyes and idle loop as the home page */
+const $=(q,r=document)=>r.querySelector(q),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(pointer:fine)').matches,ptr={x:0,y:0,active:false};
+addEventListener('pointermove',e=>{ptr.x=e.clientX;ptr.y=e.clientY;ptr.active=true},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>{ptr.active=false});
+/* minime: only the eyes move. Irises follow the cursor; on touch screens they drift gently. Lids blink. */
+(function(){
+  const box=$('#minime'),svg=$('#minime-eyes'),iL=$('#irisL'),iR=$('#irisR');if(!box||!svg)return;
+  const EY=[[137,186],[244,181.5]],MX=7,MY=4.6,W=445,H=1009;let cur=[0,0],tgt=[0,0],raf=null;
+  function aim(){const r=box.getBoundingClientRect(),s=r.width/W;
+    const ex=r.left+(EY[0][0]+EY[1][0])/2*s,ey=r.top+(EY[0][1]+EY[1][1])/2*s;
+    const dx=ptr.x-ex,dy=ptr.y-ey,dist=Math.hypot(dx,dy)||1,f=Math.min(1,dist/260);
+    tgt=[dx/dist*MX*f,dy/dist*MY*f]}
+  function step(t){
+    if(!FINE||!ptr.active){const k=t/1000;tgt=[Math.sin(k*.55)*MX*.6+Math.sin(k*1.3)*1.1,Math.sin(k*.4+1)*MY*.5]}else aim();
+    cur[0]+=(tgt[0]-cur[0])*.14;cur[1]+=(tgt[1]-cur[1])*.14;
+    const tr='translate('+cur[0].toFixed(2)+' '+cur[1].toFixed(2)+')';iL.setAttribute('transform',tr);iR.setAttribute('transform',tr);
+    raf=requestAnimationFrame(step)}
+  /* premium idle loop (alpha webm, a lighter one on phones). Desktop Safari cannot show webm alpha, so it gets the same loop as an animated webp; iPhone/iPad gets it as a stacked-alpha mp4 drawn into a canvas. Any failure or reduced motion keeps the still with live eyes. */
+  /* holiday clips are dated: data-hol-from / data-hol-until (Israel calendar days, inclusive). Outside those days the normal loop plays, so a holiday look switches off by itself the day after. The daily check (ops/tools/holiday-check.mjs) flags any that are past their end date. */
+  (()=>{const v=$('#minime-vid');if(!v||!v.dataset.holUntil)return;const d=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'}).format(new Date());
+    if(d>v.dataset.holUntil||(v.dataset.holFrom&&d<v.dataset.holFrom))return;
+    ['src','m','ios','anim'].forEach(k=>{const h=v.dataset['hol'+k[0].toUpperCase()+k.slice(1)];if(h)v.dataset[k]=h});
+    if(v.dataset.holPoster)v.poster=v.dataset.holPoster;if(v.dataset.holWh)v.dataset.wh=v.dataset.holWh;
+    const st=box.closest('.minime-stand');st.classList.add('hol');if(v.dataset.holH)st.style.setProperty('--hol-h',v.dataset.holH)})();
+  const vid=$('#minime-vid'),ua=navigator.userAgent,IOS=/iP(hone|ad|od)/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),SAF=IOS||/Safari/.test(ua)&&!/Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS/.test(ua);
+  const PH=matchMedia('(max-width:760px)').matches,on=()=>{box.classList.add('vid');cancelAnimationFrame(raf);raf=null};
+  if(vid&&!RM&&SAF&&!PH&&vid.dataset.anim){
+    addEventListener('load',()=>{const im=new Image();im.className='minime-vid';im.alt='';im.setAttribute('aria-hidden','true');
+      im.onload=()=>{vid.replaceWith(im);requestAnimationFrame(()=>requestAnimationFrame(on))};im.src=vid.dataset.anim})}
+  else if(vid&&!RM&&SAF&&PH&&vid.dataset.ios&&vid.canPlayType('video/mp4; codecs="avc1.4D401F"')){ /* iPhone: a light H.264 clip, colour on top and its alpha matte below, composited into a canvas */
+    addEventListener('load',()=>{const [W,H]=(vid.dataset.wh||'276x582').split('x').map(Number),cv=document.createElement('canvas'),off=document.createElement('canvas'),cx=cv.getContext('2d'),ox=off.getContext('2d',{willReadFrequently:true});
+      cv.width=W;cv.height=H;off.width=W;off.height=H*2;cv.className='minime-vid';cv.setAttribute('aria-hidden','true');
+      vid.className='';vid.style.cssText='position:absolute;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none';vid.after(cv);
+      const fr=()=>{ox.drawImage(vid,0,0,W,H*2);const c=ox.getImageData(0,0,W,H),m=ox.getImageData(0,H,W,H).data,d=c.data;
+        for(let i=3;i<d.length;i+=4){const a=(m[i-3]-10)*1.06;d[i]=a<0?0:a>255?255:a}cx.putImageData(c,0,0)};
+      const tick=()=>{if(!vid.paused)fr();vid.requestVideoFrameCallback?vid.requestVideoFrameCallback(tick):requestAnimationFrame(tick)};
+      vid.addEventListener('playing',()=>{try{fr()}catch(e){cv.remove();return}on();tick()},{once:true});
+      vid.src=vid.dataset.ios;const pl=vid.play();if(pl&&pl.catch)pl.catch(()=>{box.classList.remove('vid')})});
+    new IntersectionObserver(es=>{if(!box.classList.contains('vid'))return;es[0].isIntersecting?vid.play().catch(()=>{}):vid.pause()}).observe(box)}
+  else if(vid&&!RM&&!SAF&&vid.canPlayType('video/webm; codecs="vp09.00.10.08"')){
+    addEventListener('load',()=>{vid.src=PH&&vid.dataset.m||vid.dataset.src;vid.addEventListener('playing',on,{once:true});const pl=vid.play();if(pl&&pl.catch)pl.catch(()=>{box.classList.remove('vid')})});
+    new IntersectionObserver(es=>{if(!box.classList.contains('vid'))return;es[0].isIntersecting?vid.play().catch(()=>{}):vid.pause()}).observe(box)}
+  if(RM){addEventListener('pointermove',()=>{aim();const tr='translate('+tgt[0].toFixed(2)+' '+tgt[1].toFixed(2)+')';iL.setAttribute('transform',tr);iR.setAttribute('transform',tr)},{passive:true});return}
+  new IntersectionObserver(es=>{if(box.classList.contains('vid'))return;if(es[0].isIntersecting){if(!raf)raf=requestAnimationFrame(step)}else{cancelAnimationFrame(raf);raf=null}}).observe(box);
+  function shut(){svg.classList.remove('blink');void svg.getBoundingClientRect();svg.classList.add('blink')}
+  function blink(){if(box.classList.contains('vid'))return;shut();if(Math.random()<.2)setTimeout(shut,320);setTimeout(blink,3000+Math.random()*3000)}
+  setTimeout(blink,1600);
+})();
+(function(){const b=$('#still-btn');if(!b)return;b.addEventListener('click',()=>{const on=document.documentElement.classList.toggle('still');b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Play motion':'Pause motion';
+  document.querySelectorAll('video').forEach(v=>{on?v.pause():v.play().catch(()=>{})})})})();
 </script>
 </body>
 </html>
