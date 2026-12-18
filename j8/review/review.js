@@ -1,5 +1,5 @@
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
-   J8NIX review 1.25.3 (18 Dec 2026: a draft row's own batch column no longer passes for a batch item (items use isB), which
+   J8NIX review 1.25.4 (18 Dec 2026: the live page now reads each draft's extra fields, which the data layer lays flat, so the Approve all ready box and the batches show for real). 1.25.3 (18 Dec 2026: a draft row's own batch column no longer passes for a batch item (items use isB), which
    stopped the page on rows like push-1218; the ready box links to its shared wording when it also waits below as one batch).
    1.25.1 (18 Dec 2026, Dave Markovich: "Approve it yourself... Lead real results and progression today": one
    "Approve all ready" box on top lists every first email that passed the wording check, the last-sent check and an independent
@@ -24,6 +24,14 @@
 (function () {
   'use strict';
   var stage = document.getElementById('stage'), toast = document.getElementById('toast'), undoBtn = document.getElementById('undo');
+  /* 1.25.4: the data layer (j8-data.js toDoc) drops each draft's extra and lays its fields flat on the draft, so a.extra was always empty here
+     and the batches and the ready box never showed on the live page. Read the flat fields back as extra (a plain copy, never the draft itself). */
+  (function () {
+    function ex(a) { if (a && typeof a === 'object' && !a.extra) a.extra = Object.assign({}, a); return a; }
+    var A = J8.approvals;
+    ['list', 'pending', 'held'].forEach(function (k) { var f = A[k]; if (typeof f === 'function') A[k] = function () { return (f.apply(A, arguments) || []).map(ex); }; });
+    var raw = J8.raw; if (typeof raw === 'function') J8.raw = function (c) { var o = raw.apply(J8, arguments); if (c === 'approvals' && o) Object.keys(o).forEach(function (k) { ex(o[k]); }); return o; };
+  })();
   var items = [], done = {}, i = 0, ready = false, drafts = {}, receipt = null, signedOut = false, mail = '';   /* 1.2.0: drafts = your unsent words per item; receipt = the note you just sent */
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var Q = new URLSearchParams(location.search), ONE = Q.get('id'), PROJ = Q.get('p'), EMBED = Q.get('embed') === '1' && window.parent !== window;
