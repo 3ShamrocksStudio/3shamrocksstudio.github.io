@@ -20,12 +20,12 @@ h1,h2,h3,p{margin:0}
 [lang=he]{direction:rtl}
 .px{image-rendering:pixelated;image-rendering:crisp-edges;display:block;height:auto}
 /* top band */
-.top{background:var(--sol-ink);color:var(--sol-paper);padding:52px 0 0}
+.top{background:var(--sol-blue);color:var(--sol-paper);padding:52px 0 0}
 .top .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:end;padding-bottom:40px}
 .mark{width:132px;height:auto;display:block}
 .name{font-size:clamp(72px,8vw,124px);white-space:nowrap;color:var(--sol-paper);text-align:left}
 .name-en{font-size:44px;margin-top:16px;color:var(--sol-yellow);letter-spacing:.03em}
-.by{font-size:18px;text-align:right;color:rgba(239,229,200,.78);line-height:1.5}
+.by{font-size:18px;text-align:right;color:var(--sol-paper);line-height:1.5}
 .by b{display:block;font:900 26px/1.1 var(--sol-font-d);color:var(--sol-paper);letter-spacing:.02em;margin-bottom:6px}
 .band{height:30px;background:var(--sol-paper);display:flex;gap:6px;padding:0}
 .band i{flex:1;display:block}
@@ -46,15 +46,15 @@ h2{font:900 46px/1 var(--sol-font-d);margin-bottom:30px}
 .weights span{font:900 120px/1 var(--sol-font-d)}
 .weights small{font:700 14px/1.3 var(--sol-font-b);color:var(--sol-ink-2);max-width:12em}
 /* character */
-.cast{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:48px;align-items:end;background:var(--sol-ink);color:var(--sol-paper);padding:44px 48px 0;position:relative}
+.cast{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:48px;align-items:end;background:var(--sol-yellow);color:var(--sol-ink);padding:44px 48px 0;position:relative}
 .cast::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:var(--sol-strips-x)}
 .cast figure{margin:0;padding-bottom:36px}
 .cast .px{filter:drop-shadow(2px 0 0 #EFE5C8) drop-shadow(-2px 0 0 #EFE5C8) drop-shadow(0 2px 0 #EFE5C8) drop-shadow(0 -2px 0 #EFE5C8)}
-.cast figcaption{font:700 15px/1.4 var(--sol-font-b);color:rgba(239,229,200,.8);margin-top:14px;max-width:17em}
-.cast figcaption b{display:block;font:900 26px/1 var(--sol-font-d);color:var(--sol-paper);margin-bottom:6px}
-.cast .how{align-self:center;padding-bottom:36px;font-size:17px;color:rgba(239,229,200,.86);max-width:34em}
+.cast figcaption{font:700 15px/1.4 var(--sol-font-b);color:var(--sol-ink);margin-top:14px;max-width:17em}
+.cast figcaption b{display:block;font:900 26px/1 var(--sol-font-d);color:var(--sol-ink);margin-bottom:6px}
+.cast .how{align-self:center;padding-bottom:36px;font-size:17px;color:var(--sol-ink);max-width:34em}
 .cast .how p+p{margin-top:14px}
-.cast .how b{color:var(--sol-yellow)}
+.cast .how b{color:var(--sol-ink);font-weight:800;box-shadow:inset 0 -6px 0 rgba(184,35,26,.35)}
 .px.dz{width:240px}.px.ok{width:160px}
 /* colour */
 .rack{display:grid;grid-template-columns:3.4fr 2fr 1fr 1fr 1fr 1fr;gap:18px;align-items:end}
@@ -93,7 +93,7 @@ h2{font:900 46px/1 var(--sol-font-d);margin-bottom:30px}
 .btn-s i{width:12px;height:24px;background:var(--sol-strips);display:block}
 .btn-s:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--sol-paper),inset 0 0 0 6px var(--sol-ink)}
 .btn-note{font-size:15px;color:var(--sol-ink-2)}
-footer{background:var(--sol-ink);color:rgba(239,229,200,.78);font-size:14px;padding:22px 0;margin-top:48px}
+footer{background:var(--sol-green);color:var(--sol-ink);font-size:14px;padding:22px 0;margin-top:48px}
 @media(max-width:900px){
  .wrap{padding:0 20px}
  .top .wrap,.type,.cast{grid-template-columns:1fr}
@@ -148,11 +148,11 @@ footer{background:var(--sol-ink);color:rgba(239,229,200,.78);font-size:14px;padd
  <section>
   <h2>Character</h2>
   <div class="cast">
-   <figure><picture><source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="/assets/studio/pixel/dazed-px@4x.webp?v=18"><source data-ko-loop type="image/webp" srcset="/assets/studio/pixel/ko-start@4x.webp?v=18"><img class="px dz" data-ko src="/assets/studio/pixel/ko-start@4x.png?v=18" width="480" height="1104" alt="Pixel Mini-me: a laptop drops on his head and knocks him out cold. A bump grows on his head, his eyes turn to X, his knees give way and he slumps to the floor with the laptop in his lap, while stars twinkle around his head"></picture><figcaption><b>Knocked out</b>The laptop drops, the bump grows, stars circle. Campaign, free check, empty states.</figcaption></figure>
-   <figure><img class="px ok" src="/assets/studio/pixel/minime-px@4x.png?v=18" width="320" height="704" alt="Pixel Mini-me standing, awake, eyes wide open"><figcaption><b>Back on his feet</b>The site is alive. Results, reports, the store.</figcaption></figure>
+   <figure><picture><source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="/assets/studio/pixel/dazed-px@4x.webp?v=19"><source data-ko-loop type="image/webp" srcset="/assets/studio/pixel/ko-start@4x.webp?v=19"><img class="px dz" data-ko src="/assets/studio/pixel/ko-start@4x.png?v=19" width="480" height="1104" alt="Pixel Mini-me: a laptop drops on his head and knocks him out cold. A bump grows on his head, his eyes turn to X, his knees give way and he slumps to the floor with the laptop in his lap, while stars twinkle around his head"></picture><figcaption><b>Knocked out</b>The laptop drops, the bump grows, stars circle. Campaign, free check, empty states.</figcaption></figure>
+   <figure><img class="px ok" src="/assets/studio/pixel/minime-px@4x.png?v=19" width="320" height="704" alt="Pixel Mini-me standing, awake, eyes wide open"><figcaption><b>Back on his feet</b>The site is alive. Results, reports, the store.</figcaption></figure>
    <div class="how">
     <p><b>Always the real Mini-me.</b> Both sprites are built from Dave Markovich's own renders, snapped to one fixed 32-bit palette and cleaned by hand. Standing from his studio render, slumped on the floor from his campaign render, joined by a knees-out squat as the same laptop drops into his lap. Seated, his fingers wrap over the screen. Drawn by hand for the floor pose: splayed legs and boot soles turned to us. Drawn by hand on top: the cartoon eyes, the X eyes, the shamrock on the tee, the boots and soles, the keyboard deck, the red cartoon bump, the twinkling stars and the laptop. Kept from the real look: the green eyes, the ear stud, the belt, the wallet chain with a skull key, and his sleeve tattoos as small ink marks.</p>
-    <p>The standing figure is 174 pixels tall with a 1 pixel dark outline and 61 flat colours across the set (37 in the standing figure) from set ramps (skin, beard, cloth, silver, screen), in the spirit of 32-bit arcade games. The knockout plays once (under 2 seconds to the hit, with a jaw-drop take, eyes popped wide, as the laptop drops in from above), then the knocked-out sway loops; with reduced motion it shows the still knocked-out frame. Show it only at whole-number zoom (1x to 4x) with pixelated rendering, on buff or carbon, never blurred or stretched.</p>
+    <p>The standing figure is 174 pixels tall with a 1 pixel dark outline and 61 flat colours across the set (37 in the standing figure) from set ramps (skin, beard, cloth, silver, screen), in the spirit of 32-bit arcade games. The knockout plays once (under 2 seconds to the hit, with a jaw-drop take, eyes popped wide, as the laptop drops in from above), then the knocked-out sway loops; with reduced motion it shows the still knocked-out frame. Show it only at whole-number zoom (1x to 4x) with pixelated rendering, on buff or a strip colour, never blurred or stretched.</p>
    </div>
   </div>
  </section>
@@ -161,14 +161,14 @@ footer{background:var(--sol-ink);color:rgba(239,229,200,.78);font-size:14px;padd
   <h2>Colour</h2>
   <div class="rack">
    <div class="sw sol-tag paper"><b>TAG BUFF</b><code>#EFE5C8</code><span>The ground of every page, report and post. Panels in buff shade #E3D5AC.</span></div>
-   <div class="sw sol-tag ink"><b>CARBON</b><code>#151413</code><span>All type and every action button. Dark bands. Carbon on buff 14.6:1.</span></div>
+   <div class="sw sol-tag ink"><b>CARBON</b><code>#151413</code><span>All type and every action button. Never a background field. Carbon on buff 14.6:1.</span></div>
    <div class="sw sol-tag g"><b>GREEN</b><code>#27B062</code><span>Monthly care. Carbon text 6.6:1.</span></div>
    <div class="sw sol-tag y"><b>YELLOW</b><code>#FFC72C</code><span>Revive. Carbon text 11.8:1.</span></div>
    <div class="sw sol-tag r"><b>RED</b><code>#B8231A</code><span>New face. Buff text 5.1:1.</span></div>
    <div class="sw sol-tag bl"><b>BLUE</b><code>#1F4FC8</code><span>Accessibility. Buff text 5.6:1.</span></div>
   </div>
-  <div class="ratio" aria-hidden="true"><i style="flex:60;background:var(--sol-paper-2)"></i><i style="flex:28;background:var(--sol-ink)"></i><i style="flex:3;background:var(--sol-green)"></i><i style="flex:3;background:var(--sol-yellow)"></i><i style="flex:3;background:var(--sol-red)"></i><i style="flex:3;background:var(--sol-blue)"></i></div>
-  <p class="ratio-l">Mix on any screen: about 60 buff, 28 carbon, 12 tool colour. A tool colour always means its tool, so it is never decoration.</p>
+  <div class="ratio" aria-hidden="true"><i style="flex:60;background:var(--sol-paper-2)"></i><i style="flex:9;background:var(--sol-blue)"></i><i style="flex:9;background:var(--sol-red)"></i><i style="flex:9;background:var(--sol-yellow)"></i><i style="flex:9;background:var(--sol-green)"></i><i style="flex:4;background:var(--sol-ink)"></i></div>
+  <p class="ratio-l">Mix on any screen: about 60 buff and 36 strip colour, with carbon only for type and the action button, never as a background. Suite pieces (this board, the suite home, the campaign) run the four colours as fields in strip order. On a tool's own screens its colour leads.</p>
  </section>
 
  <section>
