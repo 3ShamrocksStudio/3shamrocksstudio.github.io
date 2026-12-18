@@ -111,7 +111,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .hero-dev.fade-in{animation-name:fadeOnly} /* keeps the phone's tilt, as on the home */
 @keyframes fadeOnly{from{opacity:0}to{opacity:1}}
 
-.hero-character{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:680px;padding-top:120px}
+.hero-character{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:680px;padding-top:150px}
 
 /* level bar, the home page's signature device */
 .lvl{position:absolute;left:0;right:0;top:4px;z-index:4;max-width:500px;margin:0 auto}
@@ -234,23 +234,20 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
 .c-syms{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px;border-top:2px dashed rgba(16,20,42,.25)}
 .c-syms span{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--paper-ink);border-radius:3px;padding:6px 9px;font:700 13px/1 var(--font-b)}
 .c-syms svg{width:16px;height:16px}
+.pin{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--green);color:#0b1a07;font:800 12px/22px var(--font-b);text-align:center;font-style:normal;vertical-align:middle;box-shadow:0 0 0 3px rgba(139,227,106,.35)}
+.c-syms .pin{align-self:center}
+.c-notes{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;font-size:15px;line-height:1.45;color:var(--ink-2)}
+.c-notes li{display:flex;gap:10px;align-items:flex-start}
+.c-notes b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--green);color:#0b1a07;font:800 12px/22px var(--font-b);text-align:center}
 .carton figcaption{margin-top:20px;font-size:14px;color:var(--ink-3)}
 
 /* offer */
 .offer-grid{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .offer-grid .svc{padding:24px;border:1px solid var(--line);border-radius:var(--rad);background:var(--panel);transition:border-color .25s}
-.offer-grid .svc:hover{border-color:rgba(139,227,106,.45)}
 .terms{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
 .terms h3{font-size:20px;text-transform:uppercase;margin-bottom:8px}
 .terms p{color:var(--ink-2);font-size:16px;line-height:1.6;max-width:480px}
 
-/* call to action, with Mini-me */
-.cta{padding-bottom:96px}
-.cta-box{display:grid;grid-template-columns:1fr;gap:48px;align-items:end;padding:56px 56px 0;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(139,227,106,.08),rgba(47,183,201,.06) 45%,rgba(155,89,247,.07));overflow:hidden}
-.cta-box h2{font-size:clamp(32px,4vw,54px)}
-.cta-box p{font-size:18px;line-height:1.6;color:var(--ink-2);max-width:560px;margin:18px 0 28px}
-.cta-copy{padding-bottom:56px}
-.cta-box p.cta-mail{margin:18px 0 0;font-size:16px;color:var(--ink-3)}.cta-mail a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 
 /* footer, as on the home page */
 .site-foot{position:relative;z-index:1;border-top:1px solid var(--line);padding:56px 0 36px;background:rgba(5,6,12,.6)}
@@ -294,16 +291,14 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
   .hero h1{font-size:clamp(34px,11.4vw,58px)}
   .hero h1 .ln>span{white-space:normal}
   .hero-sub{font-size:17px}
-  .lvl-ms li{font-size:10.5px}.lvl-ms li b{font-size:11.5px}
+  .lvl-ms li{font-size:11.5px}.lvl-ms li b{font-size:12px}
   .offer-grid,.terms{grid-template-columns:1fr}
   .terms{gap:24px}
   .bar-row{grid-template-columns:92px 1fr 52px;gap:10px}
   .c-box{padding:18px 16px 16px;transform:rotate(-1deg)}
   .c-langs{gap:10px}
   .c-langs small{font-size:12px}
-  .cta-box{grid-template-columns:1fr;padding:32px 22px 0;gap:0}
-  .cta-copy{padding-bottom:8px}
-  .quote p{font-size:21px}
+      .quote p{font-size:21px}
   /* as on the home page: Mini-me and his phone land right under the headline, the copy follows */
   .hero .wrap{grid-template-columns:1fr 1fr;gap:0}
   .hero-content,.hero-character{display:contents}
@@ -328,6 +323,65 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
   .bar-t i{transform:none;transition:none}
   .lvl-fill{transition:none}
 }
+/* CONTACT: the River of Three, and the 3S logo growing out of it */
+.contact{position:relative;padding:150px 0;overflow:hidden;isolation:isolate}
+.ct-fx{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.ct-main{grid-column:2;display:flex;flex-direction:column;align-items:center;text-align:center}
+.ct-logo{width:150px;margin-bottom:26px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ct-logo svg{display:block;width:100%;height:auto;overflow:visible}
+.ct-letters{fill:#ecebf3}
+.ct-heart{transform-box:fill-box;transform-origin:50% 60%;animation:ctBeat 1.6s ease-in-out infinite}
+@keyframes ctBeat{0%,42%,100%{transform:scale(1)}12%{transform:scale(1.06)}22%{transform:scale(1.01)}31%{transform:scale(1.045)}}
+.ct-aura circle{fill:none;stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center;animation:ctAura 3.2s cubic-bezier(.2,.6,.35,1) infinite}
+.ct-aura circle:nth-child(2){animation-delay:1.07s}.ct-aura circle:nth-child(3){animation-delay:2.13s}
+@keyframes ctAura{0%{transform:scale(.55);opacity:0}12%{opacity:.5}100%{transform:scale(2.3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ct-heart{animation:none}.ct-aura{display:none}}
+.ct-gl{opacity:0}
+.ct-logo.glitch .ct-gl{animation:ctGlitch .42s steps(1) 1}
+.ct-logo.glitch .ct-letters{animation:ctJit .42s steps(1) 1}
+@keyframes ctGlitch{0%{opacity:.9;transform:translate(-7px,0)}25%{opacity:.8;transform:translate(6px,3px)}50%{opacity:.9;transform:translate(-3px,-2px)}75%{opacity:.6;transform:translate(4px,0)}100%{opacity:0;transform:none}}
+@keyframes ctJit{0%{transform:translate(2px,0)}50%{transform:translate(-2px,1px)}100%{transform:none}}
+.contact-inner{max-width:560px;position:relative;z-index:2}
+.contact h2{text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.contact-sub{font-size:19px;line-height:1.6;color:var(--ink-2);margin:20px auto 34px;max-width:480px;text-wrap:balance}
+.g-proof{display:inline-flex;align-items:center;gap:6px;margin-top:22px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;font:500 14px var(--font-b);color:var(--ink-2);transition:border-color .2s,color .2s}
+.g-proof:hover{color:#fff;border-color:rgba(255,255,255,.34)}
+.g-star{color:#fbbc04}
+.g-quotes{max-width:520px;margin:34px auto 0;display:grid;gap:10px;text-align:center}
+.g-quotes blockquote{font:500 17px/1.5 var(--font-b);color:var(--ink-2);font-style:italic}
+.g-quotes figcaption{font:500 13px var(--font-b);color:var(--ink-3)}
+.g-quotes figcaption a:hover{color:#fff}
+@media(max-width:700px){.g-proof{order:4;justify-self:start;margin:14px 0 6px}}
+.contact-links{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:26px;font:500 15px var(--font-b)}
+.contact-links a{color:var(--ink-2);display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+.contact-links a:hover{color:#fff}
+.contact-links svg{width:26px;height:26px}
+.ct-cap{position:absolute;left:max(24px,calc(50% - 596px));bottom:22px;font:500 12.5px var(--font-b);color:rgba(236,232,255,.5)}
+@media(max-width:900px){
+  .contact{padding:0 0 96px}
+  .ct-grid{grid-template-columns:1fr}
+  .ct-main{grid-column:1}
+  .ct-cap{top:calc(min(100vw - 32px,720px)*7/16 + 42px);bottom:auto;left:0;right:0;text-align:center}
+}
+@media(max-width:600px){.ct-logo{width:118px}}
+/* FOREST: the River of Three as a full-bleed living scene behind the contact section (js/forest.js) */
+.ct-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;--fx:40%;--fy:46%;--fk:1.04;-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.55) 10%,#000 24%,#000 70%,rgba(0,0,0,.5) 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.55) 10%,#000 24%,#000 70%,rgba(0,0,0,.5) 86%,transparent 100%)}
+.ct-bg img,.fr-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ct-bg img{object-fit:cover;object-position:var(--fx) var(--fy);transform:scale(var(--fk))}
+.fr-gl{opacity:0;transition:opacity .9s ease}
+.ct-bg.fr-on .fr-gl{opacity:1}
+.ct-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(40% 58% at 71% 52%,rgba(4,2,14,.74),rgba(4,2,14,.42) 55%,rgba(4,2,14,0) 100%)}
+.fr-water{position:absolute;inset:0;opacity:0;mix-blend-mode:screen;background:repeating-linear-gradient(112deg,rgba(150,200,255,0) 0 18px,rgba(150,200,255,.2) 26px,rgba(150,200,255,0) 34px) 0 0/240px 240px;-webkit-mask:url(/assets/studio/forest/forest-water.png) var(--fx) var(--fy)/cover no-repeat;mask:url(/assets/studio/forest/forest-water.png) var(--fx) var(--fy)/cover no-repeat;transform:scale(var(--fk));animation:frFlow 4s linear infinite}
+.fr-2d.fr-on .fr-water{opacity:1}
+@keyframes frFlow{to{background-position:-240px 240px}}
+.ct-bg.fr-still::before{content:"";position:absolute;z-index:1;left:12%;top:20%;width:34%;height:46%;pointer-events:none;background:radial-gradient(closest-side,rgba(139,227,106,.2),rgba(47,183,201,.08) 60%,transparent);mix-blend-mode:screen}
+@media(max-width:900px){
+  .ct-bg{bottom:auto;height:min(150vw,760px);--fx:23%;--fy:50%;--fk:1.03;-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.6) 8%,#000 18%,#000 56%,rgba(0,0,0,.45) 78%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.6) 8%,#000 18%,#000 56%,rgba(0,0,0,.45) 78%,transparent 100%)}
+  .ct-bg::after{background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.35))}
+  .ct-main{padding-top:calc(min(150vw,760px)*.72)}
+  .ct-bg.fr-still::before{left:4%;width:66%;top:18%;height:42%}
+}
 </style>
 </head>
 <body>
@@ -342,7 +396,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
     <div class="nav-links">
       <a class="hm" href="https://3shamrocks.com/#work">Work</a>
       <a class="hm" href="#proof">Medical work</a>
-      <a class="hm" href="#offer">What you get</a>
+      <a class="hm" href="#offer">What I deliver</a>
       <button class="still-btn" id="still-btn" type="button" aria-label="Pause motion" title="Pause motion"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button>
       <a class="nav-cta" href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet">Let's talk</a>
     </div>
@@ -439,7 +493,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
         </figure>
         <figure class="plate reveal">
           <img src="/assets/work/healthtech/vb-5-steps.webp" width="1440" height="1080" alt="VIBRANT patient icons and step drawings: how to take the capsule and what to report, designed by Dave Markovich" loading="lazy">
-          <figcaption>VIBRANT patient icons and step drawings from the brand book I designed: how to take it and what to report. The VIBRANT capsule was named one of TIME's Best Inventions of 2023; my part was its app and brand.</figcaption>
+          <figcaption>VIBRANT patient icons and step drawings from the brand book I designed: how to take it and what to report. The capsule is Vibrant's own invention (TIME Best Inventions 2023). I designed the app and the brand around it.</figcaption>
         </figure>
       </div>
       <div>
@@ -473,17 +527,22 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
       <div class="c-box" aria-hidden="true">
         <div class="c-head"><b>Device name</b><span>Side panel</span></div>
         <div class="c-langs">
-          <div style="--c:var(--green)"><small>English</small><b class="c-t" lang="en">Instructions for use</b><div class="c-lines"><i style="--w:92%"></i><i style="--w:78%"></i><i style="--w:86%"></i><i style="--w:56%"></i></div><div class="c-model">MODEL A-21</div></div>
-          <div class="rtl" style="--c:var(--teal)"><small>Arabic</small><b class="c-t" lang="ar" dir="rtl">تعليمات الاستخدام</b><div class="c-lines"><i style="--w:88%"></i><i style="--w:94%"></i><i style="--w:80%"></i><i style="--w:50%"></i></div><div class="c-model" lang="ar" dir="rtl">طراز <bdi dir="ltr">A-21</bdi></div></div>
+          <div style="--c:var(--green)"><small>English</small><b class="c-t" lang="en">Instructions for use <i class="pin">B</i></b><div class="c-lines"><i style="--w:92%"></i><i style="--w:78%"></i><i style="--w:86%"></i><i style="--w:56%"></i></div><div class="c-model">MODEL A-21</div></div>
+          <div class="rtl" style="--c:var(--teal)"><small>Arabic</small><b class="c-t" lang="ar" dir="rtl">تعليمات الاستخدام</b><div class="c-lines"><i style="--w:88%"></i><i style="--w:94%"></i><i style="--w:80%"></i><i style="--w:50%"></i></div><div class="c-model" lang="ar" dir="rtl">طراز <bdi dir="ltr">A-21</bdi> <i class="pin">A</i></div></div>
           <div class="rtl" style="--c:var(--grape)"><small>Hebrew</small><b class="c-t" lang="he" dir="rtl">הוראות שימוש</b><div class="c-lines"><i style="--w:84%"></i><i style="--w:90%"></i><i style="--w:74%"></i><i style="--w:46%"></i></div><div class="c-model" lang="he" dir="rtl">דגם <bdi dir="ltr">A-21</bdi></div></div>
         </div>
         <div class="c-syms">
           <span title="Manufacturer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21V10l6 4v-4l6 4V3h3v4h2V3h3v18z"/></svg></span>
           <span title="Consult instructions for use"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 5h7a3 3 0 013 3v12a2 2 0 00-2-2H2zM22 5h-7a3 3 0 00-3 3v12a2 2 0 012-2h8z"/><path d="M17 9v.01M17 11.5V15" stroke-linecap="round" stroke-width="2.2"/></svg></span>
-          <span>LOT</span><span>REF</span>
+          <span>LOT</span><span>REF</span><i class="pin">C</i>
         </div>
       </div>
-      <figcaption>Illustration of a carton side panel: the title and model line in three languages, the body text shown as bars, and a symbol row. Not a real product.</figcaption>
+      <ol class="c-notes">
+        <li><b>A</b>The model number stays left to right inside the Arabic and Hebrew lines.</li>
+        <li><b>B</b>Titles and body text sized for older eyes, in all three languages.</li>
+        <li><b>C</b>Symbols from ISO 15223-1, each explained in the instructions for use.</li>
+      </ol>
+      <figcaption>What a review marks, on an illustration of a carton side panel: the title and model line in three languages, the body text shown as bars, and a symbol row. Not a real product.</figcaption>
     </figure>
   </div>
 </section>
@@ -515,15 +574,38 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
   </div>
 </section>
 
-<section class="cta" aria-labelledby="ct-h">
-  <div class="wrap">
-    <div class="cta-box reveal">
-      <div class="cta-copy">
-        <h2 id="ct-h">Send me one label or leaflet</h2>
-        <p>I'll reply with a short written review, at no cost. A leaflet already on the market works fine, and I'm happy to sign your NDA first.</p>
-        <a class="btn btn-primary" href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet">Send me a label or leaflet
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-        <p class="cta-mail">Or write to me at <a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a></p>
+<section class="contact" id="contact" aria-labelledby="ct-h" data-noburst>
+  <div class="ct-bg" aria-hidden="true"><img src="/assets/studio/forest/forest-2400.webp" srcset="/assets/studio/forest/forest-1600.webp 1600w, /assets/studio/forest/forest-2400.webp 2400w" sizes="(max-width:900px) 230vw, 130vw" alt="" width="2400" height="1600" loading="lazy" decoding="async"></div>
+  <canvas class="ct-fx" id="ct-fx" aria-hidden="true"></canvas>
+  <div class="wrap ct-grid">
+    <div class="ct-main">
+      <div class="ct-logo" id="ct-logo" role="img" aria-label="The 3Shamrocks logo">
+        <svg viewBox="190 40 470 740" aria-hidden="true">
+          <defs>
+            <path id="ctL" d="M215,191 215,233 310,233 311,234 316,234 325,237 331,242 335,249 336,256 337,257 337,264 338,265 338,449 337,450 239,450 239,491 337,491 338,492 338,677 337,678 336,689 332,698 328,702 320,706 312,707 311,708 215,708 215,750 304,750 305,749 321,748 338,743 346,739 356,732 361,727 367,719 373,707 377,694 378,682 379,681 379,259 378,258 378,252 372,231 365,219 356,209 346,202 338,198 321,193 306,192 305,191ZM525,188 524,189 516,189 515,190 510,190 509,191 505,191 501,193 498,193 483,200 477,204 465,217 461,224 457,235 457,238 455,243 455,250 454,251 454,441 455,442 456,449 459,455 463,460 470,465 478,469 480,469 493,476 495,476 508,483 510,483 523,490 525,490 538,497 540,497 553,504 555,504 568,511 570,511 583,518 585,518 593,523 594,687 591,697 582,707 577,710 567,713 562,713 561,714 529,714 528,713 523,713 517,711 507,705 501,698 498,692 496,685 496,679 495,678 495,591 454,591 454,685 455,686 455,693 456,694 457,703 464,721 470,730 479,739 488,745 502,751 505,751 514,754 520,754 521,755 568,755 569,754 576,754 577,753 589,751 595,748 597,748 610,741 615,737 623,728 630,715 632,709 632,706 634,701 634,695 635,694 635,514 630,501 626,496 619,491 613,489 596,480 594,480 577,471 575,471 558,462 556,462 539,453 537,453 496,433 496,300 495,299 495,263 496,262 495,261 495,258 496,257 497,249 501,242 511,234 519,231 533,230 534,229 555,229 556,230 568,231 579,236 589,247 592,254 593,263 594,264 594,377 602,377 603,378 611,378 612,379 635,381 635,257 634,256 634,249 633,248 632,240 626,224 618,212 604,200 592,194 578,190 574,190 573,189 566,189 565,188Z"/>
+          </defs>
+          <g class="ct-aura"><circle cx="433.5" cy="113" r="70" stroke="#8be36a"/><circle cx="433.5" cy="113" r="70" stroke="#2fb7c9"/><circle cx="433.5" cy="113" r="70" stroke="#9b59f7"/></g>
+          <g>
+            <use class="ct-gl" href="#ctL" fill="#ff2bd6" fill-rule="evenodd"/>
+            <use class="ct-gl" href="#ctL" fill="#39ff8a" fill-rule="evenodd" style="animation-direction:reverse"/>
+            <use class="ct-letters" href="#ctL" fill-rule="evenodd"/>
+          </g>
+          <image class="ct-heart" href="/assets/studio/heart-on-dark.png" x="355.5" y="60" width="156" height="113.4"/>
+        </svg>
+      </div>
+      <div class="contact-inner">
+        <h2 id="ct-h" class="reveal">Send me one label or leaflet</h2>
+        <p class="contact-sub reveal">I'll reply with a short written review, at no cost: reading order, type size, contrast, symbols and right-to-left line breaks, and what I would fix first. A leaflet already on the market works fine, and I'm happy to sign your NDA first.</p>
+        <a href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet" class="btn btn-primary reveal">Send me a label or leaflet</a>
+        <div class="contact-links reveal">
+          <a href="mailto:dave@3shamrocks.com"><svg aria-hidden="true"><use href="#s-mail"/></svg>dave@3shamrocks.com</a>
+          <a href="https://www.linkedin.com/in/davemarkovich/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#s-in"/></svg>LinkedIn</a>
+        </div>
+        <figure class="g-quotes reveal">
+          <blockquote>&ldquo;Professional, creative and charming.&rdquo;</blockquote>
+          <blockquote>&ldquo;Thank you for your professional, courteous and patient service.&rdquo;</blockquote>
+          <figcaption><a href="https://maps.google.com/?cid=18334575276684160102" target="_blank" rel="noopener"><span class="g-star" aria-hidden="true">★</span> Google reviews, translated from Hebrew</a></figcaption>
+        </figure>
       </div>
     </div>
   </div>
@@ -717,6 +799,13 @@ if(FINE&&!RM){const c=$('#cursor');let cx=ptr.x,cy=ptr.y;
 })();
 
 /* motion pause (WCAG 2.2.2): stops the field, cursor, phone screens, Mini-me and every CSS loop */
+
+/* contact: the brand heart beats on a CSS loop; a click bursts circles from it (as on the home page) */
+(function(){
+  const box=$('#ct-logo'),sec=$('#contact');if(!box)return;
+  sec.addEventListener('click',e=>{if(e.target.closest('a,button')||RM)return;box.classList.remove('glitch');void box.offsetWidth;box.classList.add('glitch');
+    const r=box.getBoundingClientRect();window.__dotBurst&&window.__dotBurst(r.left+r.width*.49,r.top+r.height*.1,34)});
+})();
 (function(){const b=$('#still-btn');if(!b)return;b.addEventListener('click',()=>{const on=document.documentElement.classList.toggle('still');const l=on?'Play motion':'Pause motion';b.setAttribute('aria-label',l);b.title=l;
   document.querySelectorAll('video').forEach(v=>{if(on)v.pause();else{const r=v.getBoundingClientRect(),m=v.closest('.minime');if(r.bottom>0&&r.top<innerHeight&&(!m||m.classList.contains('vid')))v.play().catch(()=>{})}});
   const im=$('#minime-anim');if(im&&im.dataset.poster)im.src=on?im.dataset.poster:im.dataset.anim;
