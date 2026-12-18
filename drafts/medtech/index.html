@@ -29,6 +29,7 @@
            TIME Best Inventions 2023: the VIBRANT capsule. "More than 20 years, 10 of them in HealthTech": home page.
   No music: the home's sound toggle is left out on purpose (QA/RA readers at work); the motion pause control sits in its place in the nav.
   Phone order: on phones the CBS line comes last, not under the level bar as the home stats do, because it is a sentence that needs the offer first.
+  Carton: the three title words ("Instructions for use") and the model word are standard terms, shown to make the right-to-left point; no other Hebrew or Arabic on the page.
   Phone: real VIBRANT app screens (assets/work/vibrant/play), Dave Markovich's design, as the home shows real product screens.
   Images: Dave Markovich's in-house brand and app work for Vibrant Gastro (assets/work/healthtech). VIBRANT is its owner's trademark.
 -->
@@ -63,7 +64,7 @@ h2{font-size:clamp(34px,5vw,64px)}
 #cursor{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--green);pointer-events:none;z-index:9999;opacity:0;transition:width .2s,height .2s,margin .2s,background .2s,opacity .2s;will-change:transform}
 html.has-cursor #cursor{opacity:1}
 #cursor.hot{width:34px;height:34px;margin:-17px 0 0 -17px;background:rgba(139,227,106,.14);box-shadow:0 0 0 1.5px var(--green)}
-@media (hover:hover) and (pointer:fine){html.has-cursor body,html.has-cursor a,html.has-cursor button{cursor:none}}
+/* the system pointer stays visible next to the green dot: a page about low vision should not hide it */
 .skip{position:absolute;left:12px;top:-60px;z-index:300;padding:10px 16px;border-radius:var(--rad);background:var(--green);color:#05060c;font:700 15px var(--font-b)}
 .skip:focus{top:12px}
 #scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:200;background:var(--green);transform-origin:left;transform:scaleX(0)}
@@ -98,7 +99,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .hero-sub{font-size:19px;line-height:1.6;color:var(--ink-2);max-width:560px;margin:24px 0 16px;text-wrap:pretty}
 .hero-offer{font-size:16px;line-height:1.6;color:var(--ink);max-width:560px;padding:2px 0 2px 16px;border-left:3px solid var(--teal);margin-bottom:28px;text-wrap:pretty}
 .hero-offer b{font-weight:700}
-.hero-offer a.u{color:var(--act-2);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.hero-offer a.u{color:var(--green);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
 .stats{font:500 15px/1.6 var(--font-b);color:var(--ink-2);max-width:560px;text-wrap:pretty}
@@ -220,6 +221,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
 .c-langs>div{border-top:5px solid var(--c);padding-top:10px}
 .c-langs small{display:block;font:800 14px/1 var(--font-d);letter-spacing:.03em;margin-bottom:10px;text-transform:uppercase}
 .c-langs .rtl{text-align:right}
+.c-t{display:block;font:700 15px/1.3 var(--font-b);margin-bottom:8px}
 .c-lines{display:flex;flex-direction:column;gap:7px}
 .c-langs .rtl .c-lines{align-items:flex-end}
 .c-lines i{display:block;height:8px;border-radius:2px;background:rgba(16,20,42,.78);width:var(--w)}
@@ -257,7 +259,6 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
 .f-col a{display:block;font-size:15px;color:var(--ink-2);padding:3px 0;transition:color .2s}
 .f-col a:hover{color:var(--green)}
 .f-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-3)}
-.f-credit{margin-top:14px;max-width:880px;font-size:12px;line-height:1.55;color:var(--ink-3)}.f-credit a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}.f-credit a:hover{color:#fff}
 .social{display:flex;gap:10px}
 .social a{width:38px;height:38px;display:grid;place-items:center;color:var(--ink-2);transition:color .2s}
 .social a:hover{color:var(--green)}
@@ -362,15 +363,15 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
     </div>
 
     <div class="hero-character">
-      <div class="lvl fade-in" id="lvl" style="--d:.4s" role="img" aria-label="Career level 20 plus: studio founded 2007, in-house HealthTech at VIBRANT and AposHealth, brand, packaging and print, now medical device materials">
-        <div class="lvl-head"><b>20+ years</b><span>10 in HealthTech</span></div>
+      <div class="lvl fade-in" id="lvl" style="--d:.4s" role="img" aria-label="Career level 20 plus: studio founded 2007, in-house HealthTech at VIBRANT and AposHealth, TIME Best Inventions 2023, now medical device materials">
+        <div class="lvl-head"><b>Level 20+</b><span>20+ years, 10 in HealthTech</span></div>
         <div class="lvl-track" aria-hidden="true"><i class="lvl-fill" id="lvl-fill"></i>
           <span class="lvl-node" style="--x:4%;--c:#9b59f7"></span><span class="lvl-node" style="--x:36%;--c:#fff"></span><span class="lvl-node" style="--x:68%;--c:#2fb7c9"></span><span class="lvl-node end" style="--x:calc(100% - 9px);--c:#8be36a"></span>
         </div>
         <ol class="lvl-ms" aria-hidden="true">
           <li style="--x:4%"><b>2007</b>Studio</li>
           <li style="--x:36%"><b>HealthTech</b>VIBRANT and AposHealth</li>
-          <li style="--x:68%"><b>Brand</b>Packaging</li>
+          <li style="--x:68%"><b>TIME 2023</b>Best Inventions</li>
           <li style="--x:100%"><b>Now</b>Medtech</li>
         </ol>
       </div>
@@ -435,8 +436,8 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
           <figcaption>VIBRANT patient app, tour and home screens. Work I led at Vibrant Gastro.</figcaption>
         </figure>
         <figure class="plate reveal">
-          <img src="/assets/work/healthtech/vb-5.webp" width="1920" height="1080" alt="VIBRANT icon set, badges and step drawings from the brand book, designed by Dave Markovich" loading="lazy">
-          <figcaption>VIBRANT icons, badges and step drawings from the brand book. The VIBRANT capsule was named one of TIME's Best Inventions of 2023; my part was its app and brand.</figcaption>
+          <img src="/assets/work/healthtech/vb-5-steps.webp" width="1440" height="1080" alt="VIBRANT patient icons and step drawings: how to take the capsule and what to report, designed by Dave Markovich" loading="lazy">
+          <figcaption>VIBRANT patient icons and step drawings from the brand book I designed: how to take it and what to report. The VIBRANT capsule was named one of TIME's Best Inventions of 2023; my part was its app and brand.</figcaption>
         </figure>
       </div>
       <div>
@@ -452,7 +453,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
           <h3 id="br-h">Refill reorders, VIBRANT patients</h3>
           <div class="bar-row"><b>With the app</b><div class="bar-t" aria-hidden="true"><i style="--w:68%;--c:var(--green)"></i></div><em>68%</em></div>
           <div class="bar-row"><b>Without</b><div class="bar-t" aria-hidden="true"><i style="--w:34%;--c:var(--grape)"></i></div><em>34%</em></div>
-          <p>The 68% in my quote is this number: refill reorders among VIBRANT patients using the app, against 34% without it. Research presented at ACG 2024, reported as an association. <a href="/work/healthtech.html">Full HealthTech case study</a></p>
+          <p>68% of VIBRANT patients using the app reordered refills, against 34% without it (research presented at ACG 2024). An association, not a trial. <a href="/work/healthtech.html">Full HealthTech case study</a></p>
         </div>
       </div>
     </div>
@@ -470,9 +471,9 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
       <div class="c-box" aria-hidden="true">
         <div class="c-head"><b>Device name</b><span>Side panel</span></div>
         <div class="c-langs">
-          <div style="--c:var(--green)"><small>English</small><div class="c-lines"><i style="--w:92%"></i><i style="--w:78%"></i><i style="--w:86%"></i><i style="--w:56%"></i></div><div class="c-model">MODEL A-21</div></div>
-          <div class="rtl" style="--c:var(--teal)"><small>Arabic</small><div class="c-lines"><i style="--w:88%"></i><i style="--w:94%"></i><i style="--w:80%"></i><i style="--w:50%"></i></div><div class="c-model">MODEL A-21</div></div>
-          <div class="rtl" style="--c:var(--grape)"><small>Hebrew</small><div class="c-lines"><i style="--w:84%"></i><i style="--w:90%"></i><i style="--w:74%"></i><i style="--w:46%"></i></div><div class="c-model">MODEL A-21</div></div>
+          <div style="--c:var(--green)"><small>English</small><b class="c-t" lang="en">Instructions for use</b><div class="c-lines"><i style="--w:92%"></i><i style="--w:78%"></i><i style="--w:86%"></i><i style="--w:56%"></i></div><div class="c-model">MODEL A-21</div></div>
+          <div class="rtl" style="--c:var(--teal)"><small>Arabic</small><b class="c-t" lang="ar" dir="rtl">تعليمات الاستخدام</b><div class="c-lines"><i style="--w:88%"></i><i style="--w:94%"></i><i style="--w:80%"></i><i style="--w:50%"></i></div><div class="c-model" lang="ar" dir="rtl">طراز <bdi dir="ltr">A-21</bdi></div></div>
+          <div class="rtl" style="--c:var(--grape)"><small>Hebrew</small><b class="c-t" lang="he" dir="rtl">הוראות שימוש</b><div class="c-lines"><i style="--w:84%"></i><i style="--w:90%"></i><i style="--w:74%"></i><i style="--w:46%"></i></div><div class="c-model" lang="he" dir="rtl">דגם <bdi dir="ltr">A-21</bdi></div></div>
         </div>
         <div class="c-syms">
           <span title="Manufacturer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21V10l6 4v-4l6 4V3h3v4h2V3h3v18z"/></svg></span>
@@ -480,7 +481,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
           <span>LOT</span><span>REF</span>
         </div>
       </div>
-      <figcaption>Illustration of a carton side panel with three language blocks and a symbol row. Not a real product.</figcaption>
+      <figcaption>Illustration of a carton side panel: the title and model line in three languages, the body text shown as bars, and a symbol row. Not a real product.</figcaption>
     </figure>
   </div>
 </section>
@@ -499,7 +500,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
       <li class="svc reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 24s8-13 20-13 20 13 20 13-8 13-20 13S4 24 4 24z"/><circle class="ao" cx="24" cy="24" r="6"/></svg>
         <div><b>Large print and low-vision versions</b><span>Contrast checked, type sized for older eyes, a drawing for every step.</span></div></li>
       <li class="svc reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="5"/><path d="M21 38h6"/><circle class="ao" cx="24" cy="21" r="5"/></svg>
-        <div><b>Patient app and website screens</b><span>Designed to the Israeli accessibility standard IS 5568 (WCAG AA).</span></div></li>
+        <div><b>Patient app and website screens</b><span>Designed to the Israeli accessibility standard IS 5568 (WCAG 2.0 AA).</span></div></li>
       <li class="svc reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4h20l8 8v32H10z"/><path d="M29 4v9h9"/><path class="ao" d="M17 26h14M17 33h10"/></svg>
         <div><b>Print files and an accessible PDF</b><span>Print-ready files, plus a tagged PDF for electronic instructions.</span></div></li>
       <li class="svc reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l18-8 18 8v20l-18 8-18-8z"/><path d="M6 14l18 8 18-8M24 22v20"/><circle class="ao" cx="15" cy="26" r="3.5"/></svg>
@@ -633,7 +634,7 @@ document.addEventListener('pointerleave',()=>{ptr.active=false});
     new IntersectionObserver(es=>{if(!box.classList.contains('vid'))return;es[0].isIntersecting&&!STILL()?vid.play().catch(()=>{}):vid.pause()}).observe(box)}
   if(RM){addEventListener('pointermove',()=>{aim();const tr='translate('+tgt[0].toFixed(2)+' '+tgt[1].toFixed(2)+')';iL.setAttribute('transform',tr);iR.setAttribute('transform',tr)},{passive:true});return}
   new IntersectionObserver(es=>{if(box.classList.contains('vid'))return;if(es[0].isIntersecting){if(!raf)raf=requestAnimationFrame(step)}else{cancelAnimationFrame(raf);raf=null}}).observe(box);
-  function shut(){svg.classList.remove('blink');void svg.getBoundingClientRect();svg.classList.add('blink')}
+  function shut(){if(STILL())return;svg.classList.remove('blink');void svg.getBoundingClientRect();svg.classList.add('blink')}
   function blink(){if(box.classList.contains('vid'))return;shut();if(Math.random()<.2)setTimeout(shut,320);setTimeout(blink,3000+Math.random()*3000)}
   setTimeout(blink,1600);
 })();
