@@ -1,5 +1,5 @@
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
-   J8NIX review 1.25.4 (18 Dec 2026: the live page now reads each draft's extra fields, which the data layer lays flat, so the Approve all ready box and the batches show for real). 1.25.3 (18 Dec 2026: a draft row's own batch column no longer passes for a batch item (items use isB), which
+   J8NIX review 1.25.5 (18 Dec 2026: Approve all ready holds only drafts the independent gate passed, never the ones it held for Dave; the team's questions show again). 1.25.4 (18 Dec 2026: the live page now reads each draft's extra fields, which the data layer lays flat, so the Approve all ready box and the batches show for real). 1.25.3 (18 Dec 2026: a draft row's own batch column no longer passes for a batch item (items use isB), which
    stopped the page on rows like push-1218; the ready box links to its shared wording when it also waits below as one batch).
    1.25.1 (18 Dec 2026, Dave Markovich: "Approve it yourself... Lead real results and progression today": one
    "Approve all ready" box on top lists every first email that passed the wording check, the last-sent check and an independent
@@ -27,10 +27,11 @@
   /* 1.25.4: the data layer (j8-data.js toDoc) drops each draft's extra and lays its fields flat on the draft, so a.extra was always empty here
      and the batches and the ready box never showed on the live page. Read the flat fields back as extra (a plain copy, never the draft itself). */
   (function () {
-    function ex(a) { if (a && typeof a === 'object' && !a.extra) a.extra = Object.assign({}, a); return a; }
+    /* 1.25.5: copies only, never the stored draft, so the phone's saved copy stays its normal size; the team's questions (tasks) get the same read */
+    function ex(a) { if (!a || typeof a !== 'object') return a; var e = Object.assign({}, a); delete e.extra; var o = Object.assign({}, a); o.extra = e; return o; }
     var A = J8.approvals;
     ['list', 'pending', 'held'].forEach(function (k) { var f = A[k]; if (typeof f === 'function') A[k] = function () { return (f.apply(A, arguments) || []).map(ex); }; });
-    var raw = J8.raw; if (typeof raw === 'function') J8.raw = function (c) { var o = raw.apply(J8, arguments); if (c === 'approvals' && o) Object.keys(o).forEach(function (k) { ex(o[k]); }); return o; };
+    var raw = J8.raw; if (typeof raw === 'function') J8.raw = function (c) { var o = raw.apply(J8, arguments); if ((c === 'approvals' || c === 'tasks') && o) { var m = {}; Object.keys(o).forEach(function (k) { m[k] = ex(o[k]); }); return m; } return o; };
   })();
   var items = [], done = {}, i = 0, ready = false, drafts = {}, receipt = null, signedOut = false, mail = '';   /* 1.2.0: drafts = your unsent words per item; receipt = the note you just sent */
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -390,8 +391,10 @@
   var PRICE = /₪|ש["״]ח|\bNIS\b|\bILS\b|מחיר של \d|\d[\d,.]*\s*\+\s*מע/;
   function readyList() {
     return J8.approvals.list().filter(function (x) {
-      var g = x.extra && x.extra.ready_gate;
-      return (!x.status || x.status === 'pending') && x.kind !== 'template' && x.source !== 'j8nix-app' && g && g.pass === true && g.price !== true
+      var g = x.extra && x.extra.ready_gate, r = x.extra && x.extra.gate_review;
+      /* 1.25.5: only drafts the independent gate passed (gate_review PASS); a draft it held for Dave, killed or never checked stays out of the box */
+      return (!x.status || x.status === 'pending') && x.kind !== 'template' && x.source !== 'j8nix-app' && g && g.pass === true && g.price !== true && g.held !== true
+        && r && String(r.verdict).toUpperCase() === 'PASS' && r.held !== true
         && !done[x.id] && !openNote(x) && !PRICE.test(text(x)) && !!mailOf(x) && (!PROJ || x.product === PROJ);
     }).sort(function (a, b) { return (Number(a.rank) || 9) - (Number(b.rank) || 9); });
   }
