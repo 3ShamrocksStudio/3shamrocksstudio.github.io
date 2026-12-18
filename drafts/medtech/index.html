@@ -555,6 +555,30 @@ html[data-look=b] .c-box{box-shadow:14px 14px 0 var(--violet)}
 .st-c b{font:900 22px/1.05 var(--font-d)}.st-c span{font:700 15px var(--font-b);color:#0E1328}
 @media(max-width:900px){.pr-top,.of-top{grid-template-columns:1fr;gap:28px}.of-stamp{justify-self:start;width:190px}}
 @media (prefers-reduced-motion:reduce){.ifu-sheet,.ifu-hold,.ifu-ripple{animation:none}.ifu-hold{stroke-dashoffset:.25}}
+
+/* v7: pass 4 review fixes */
+@media(min-width:981px){.hero .wrap{grid-template-columns:1.2fr .8fr;gap:32px}.hero h1{font-size:clamp(40px,4.1vw,58px)}}
+h2{font-size:clamp(30px,4vw,52px)}
+.hero-character .ifu{width:min(320px,70%)}
+.ifu.fade-in{animation-name:fadeOnly}
+@keyframes fadeOnly{from{opacity:0}to{opacity:1}}
+.ifu-cols{grid-template-columns:1.5fr 1fr 1fr}
+.ic-t{font-size:13px;white-space:normal}
+.plate img,.bars,.c-box,.offer-grid .svc,.ifu-warn,.rv-paper{border-radius:3px}
+.contact-inner{background:rgba(24,32,74,.86)}
+.ct-main{align-items:flex-start;text-align:left}
+.contact h2{text-shadow:none;font-size:clamp(30px,3.4vw,44px)}
+.contact-sub{margin-left:0}
+.contact-links{justify-content:flex-start}
+:root{--tile:var(--vdeep)}
+html[data-look=b]{--tile:var(--vdeep)}
+html[data-look=c]{--tile:var(--ocean)}
+@media(max-width:980px){.hero h1 .ln>span{white-space:normal}}
+@media(max-width:700px){
+  .hero h1{font-size:clamp(32px,9.4vw,42px)}
+  .hero-sub{order:3}.hero-actions{order:4}
+  .ifu,.hero-character .minime-stand{grid-row:5}
+}
 </style>
 </head>
 <body>
@@ -589,7 +613,7 @@ html[data-look=b] .c-box{box-shadow:14px 14px 0 var(--violet)}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-ghost" href="#proof">See the medical work I led</a>
       </div>
-      <p class="stats fade-in" style="--d:.8s">About one in five people in Israel is Arab: 2.157 million, 21.1% of the population, so one carton often needs Arabic beside the Hebrew. <cite>(<a href="https://www.cbs.gov.il/he/mediarelease/DocLib/2026/117/11_26_117e.pdf" target="_blank" rel="noopener">Israel Central Bureau of Statistics, April 2026<span class="sr"> (opens in a new tab)</span></a>)</cite></p>
+      <p class="stats fade-in" style="--d:.8s">About one in five people in Israel is Arab: 2.157 million, 21.1% of the population. <cite>(<a href="https://www.cbs.gov.il/he/mediarelease/DocLib/2026/117/11_26_117e.pdf" target="_blank" rel="noopener">Israel Central Bureau of Statistics, April 2026<span class="sr"> (opens in a new tab)</span></a>)</cite></p>
     </div>
 
     <div class="hero-character">
@@ -597,11 +621,12 @@ html[data-look=b] .c-box{box-shadow:14px 14px 0 var(--violet)}
         <div class="ifu-sheet" aria-hidden="true">
           <div class="ifu-top"><b>Instructions for use</b><span lang="ar" dir="rtl">تعليمات الاستخدام</span><span lang="he" dir="rtl">הוראות שימוש</span></div>
           <svg class="ifu-art" viewBox="0 0 320 140" focusable="false">
-            <path d="M34 34h118a24 24 0 0 1 24 24v58H58a24 24 0 0 1-24-24z" fill="#0E1328"/>
-            <path d="M50 48h62v36H50z" fill="#2FB7C9"/><path d="M58 58h30M58 66h44M58 74h22" stroke="#0E1328" stroke-width="4"/>
+            <rect x="26" y="64" width="112" height="40" rx="20" fill="#0E1328"/>
+            <rect x="4" y="68" width="36" height="32" rx="10" fill="#2FB7C9"/><path d="M40 70v28" stroke="#0E1328" stroke-width="3"/>
+            <rect x="62" y="76" width="50" height="16" rx="4" fill="#2FB7C9"/><path d="M72 79v10M82 79v6M92 79v10M102 79v6" stroke="#0E1328" stroke-width="2.5"/>
             <circle cx="146" cy="84" r="15" fill="#F5C84B"/>
             <circle class="ifu-hold" cx="146" cy="84" r="23" pathLength="1" fill="none" stroke="#9B59F7" stroke-width="5" transform="rotate(-90 146 84)"/>
-            <path class="ifu-ripple" d="M118 60a36 36 0 0 0 0 48M174 60a36 36 0 0 1 0 48" fill="none" stroke="#2FB7C9" stroke-width="3"/>
+            <path class="ifu-ripple" d="M174 60a36 36 0 0 1 0 48" fill="none" stroke="#2FB7C9" stroke-width="3"/>
             <path d="M262 26C238 30 214 44 192 66" fill="none" stroke="#5A2FC2" stroke-width="7"/>
             <path d="M178 80l6-24 17 17z" fill="#5A2FC2"/>
             <text x="250" y="80" fill="#5A2FC2" font-size="17" font-family="neutronic-rounded-black,system-ui" font-weight="900">HOLD</text><text x="246" y="118" fill="#0E1328" font-size="40" font-family="neutronic-rounded-black,system-ui" font-weight="900">3 s</text>
@@ -611,7 +636,7 @@ html[data-look=b] .c-box{box-shadow:14px 14px 0 var(--violet)}
             <div class="rtl" style="--c:var(--cyan)"><i class="ic-tag">AR</i><i class="ic-b" style="--w:90%"></i><i class="ic-b" style="--w:84%"></i><i class="ic-b" style="--w:56%"></i></div>
             <div class="rtl" style="--c:var(--ocean)"><i class="ic-tag">HE</i><i class="ic-b" style="--w:88%"></i><i class="ic-b" style="--w:76%"></i><i class="ic-b" style="--w:60%"></i></div>
           </div>
-          <div class="ifu-warn"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3l10 18H2z" fill="none" stroke="#0E1328" stroke-width="2.6" stroke-linejoin="miter"/><path d="M12 10v5M12 17.5v.5" stroke="#0E1328" stroke-width="2.6"/></svg><span class="iw-t"><b>Do not reuse.</b> One device, one patient.</span></div>
+          <div class="ifu-warn"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="#0E1328" stroke-width="2.2"/><text x="12" y="16.6" text-anchor="middle" font-size="13.5" font-weight="900" font-family="Arial,sans-serif" fill="#0E1328">2</text><path d="M4.9 19.1L19.1 4.9" stroke="#0E1328" stroke-width="2.2"/></svg><span class="iw-t"><b>Do not reuse.</b> One device, one patient.</span></div>
           <div class="ifu-syms"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21V10l6 4v-4l6 4V3h3v4h2V3h3v18z"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 5h7a3 3 0 013 3v12a2 2 0 00-2-2H2zM22 5h-7a3 3 0 00-3 3v12a2 2 0 012-2h8z"/><path d="M17 10.2v5" stroke-width="2.4"/><circle cx="17" cy="7.6" r="1.2" fill="currentColor" stroke="none"/></svg></span><span>LOT</span><span>REF</span></div>
         </div>
       </div>
@@ -651,7 +676,7 @@ html[data-look=b] .c-box{box-shadow:14px 14px 0 var(--violet)}
   <div class="wrap">
     <div class="pr-top">
     <div class="stage-head">
-      <h2 id="pr-h" class="reveal">I have done this for a medical device before</h2>
+      <h2 id="pr-h" class="reveal">I've designed for medical devices before</h2>
       <p class="lede reveal">More than 20 years in product design, 10 of them in HealthTech. I led the UX/UI design of the VIBRANT app, and the brand, packaging and marketing for VIBRANT and AposHealth. These were in-house roles.</p>
     </div>
     <blockquote class="quote reveal">
