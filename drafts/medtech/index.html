@@ -28,6 +28,7 @@
            68% vs 34% refill reorders with and without the VIBRANT app: research presented at ACG 2024 (as on the home page).
            TIME Best Inventions 2023: the VIBRANT capsule. "More than 20 years, 10 of them in HealthTech": home page.
   No music: the home's sound toggle is left out on purpose (QA/RA readers at work); the motion pause control sits in its place in the nav.
+  Phone order: on phones the CBS line comes last, not under the level bar as the home stats do, because it is a sentence that needs the offer first.
   Phone: real VIBRANT app screens (assets/work/vibrant/play), Dave Markovich's design, as the home shows real product screens.
   Images: Dave Markovich's in-house brand and app work for Vibrant Gastro (assets/work/healthtech). VIBRANT is its owner's trademark.
 -->
@@ -90,14 +91,15 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .hero{min-height:100svh;display:flex;align-items:center;padding:112px 0 40px;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;width:100%}
 .hero .wrap>*{min-width:0}
-.hero h1{font-size:clamp(38px,4.4vw,66px);line-height:1}
+.hero h1{font-size:clamp(38px,4.2vw,62px);line-height:1}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .hero h1 .ln>span{display:inline-block;white-space:nowrap;transform:translateY(105%);animation:lineUp .9s var(--ease) forwards;animation-delay:var(--d,0s)}
 @keyframes lineUp{to{transform:none}}
 .hero-sub{font-size:19px;line-height:1.6;color:var(--ink-2);max-width:560px;margin:24px 0 16px;text-wrap:pretty}
 .hero-offer{font-size:16px;line-height:1.6;color:var(--ink);max-width:560px;padding:2px 0 2px 16px;border-left:3px solid var(--teal);margin-bottom:28px;text-wrap:pretty}
 .hero-offer b{font-weight:700}
-.hero-offer a.u{text-decoration:underline;text-underline-offset:3px}
+.hero-offer a.u{color:var(--act-2);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
 .stats{font:500 15px/1.6 var(--font-b);color:var(--ink-2);max-width:560px;text-wrap:pretty}
 .stats cite{font-style:normal;color:var(--ink-3)}
@@ -174,7 +176,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 @media(max-width:760px){.nav-links{gap:10px}.still-btn{width:36px;height:36px}}
 html.still *,html.still *::before,html.still *::after{animation-play-state:paused!important}
 html.still .ln>span,html.still .fade-in{animation-play-state:running!important} /* the opening reveal always finishes */
-@media (prefers-reduced-motion:reduce){.still-btn{display:none}}
+
 
 /* proof */
 .stage-head{max-width:820px;margin-bottom:56px}
@@ -313,6 +315,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
   .stats{order:7}
 }
 @media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
   .hero h1 .ln>span{transform:none;animation:none}
   .fade-in{opacity:1;animation:none}
@@ -354,12 +357,12 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-ghost" href="#proof">See the medical work I led</a>
       </div>
-      <p class="stats fade-in" style="--d:.8s">About one in five people in Israel is Arab: 2.157 million, 21.1% of the population. <cite>(<a href="https://www.cbs.gov.il/he/mediarelease/DocLib/2026/117/11_26_117e.pdf" target="_blank" rel="noopener">Israel Central Bureau of Statistics, April 2026</a>)</cite></p>
+      <p class="stats fade-in" style="--d:.8s">About one in five people in Israel is Arab: 2.157 million, 21.1% of the population. <cite>(<a href="https://www.cbs.gov.il/he/mediarelease/DocLib/2026/117/11_26_117e.pdf" target="_blank" rel="noopener">Israel Central Bureau of Statistics, April 2026<span class="sr"> (opens in a new tab)</span></a>)</cite></p>
     </div>
 
     <div class="hero-character">
       <div class="lvl fade-in" id="lvl" style="--d:.4s" role="img" aria-label="Career level 20 plus: studio founded 2007, in-house HealthTech at VIBRANT and AposHealth, brand, packaging and print, now medical device materials">
-        <div class="lvl-head"><b>Level 20+</b><span>10 of them in HealthTech</span></div>
+        <div class="lvl-head"><b>20+ years</b><span>10 in HealthTech</span></div>
         <div class="lvl-track" aria-hidden="true"><i class="lvl-fill" id="lvl-fill"></i>
           <span class="lvl-node" style="--x:4%;--c:#9b59f7"></span><span class="lvl-node" style="--x:36%;--c:#fff"></span><span class="lvl-node" style="--x:68%;--c:#2fb7c9"></span><span class="lvl-node end" style="--x:calc(100% - 9px);--c:#8be36a"></span>
         </div>
@@ -381,7 +384,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
           </div>
           <i class="glare"></i></div></div></div></div>
         <span class="shade" aria-hidden="true"></span>
-        <span class="dev-cap">VIBRANT app, my design</span>
+        <span class="dev-cap">VIBRANT app, my design. Sample patient data.</span>
       </div>
 
       <div class="minime-stand fade-in" style="--d:.6s">
@@ -417,7 +420,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
 <section id="proof" aria-labelledby="pr-h">
   <div class="wrap">
     <div class="stage-head">
-      <h2 id="pr-h" class="reveal">I learned this inside a medical device company</h2>
+      <h2 id="pr-h" class="reveal">I learned this inside medical device companies</h2>
       <p class="lede reveal">I led the UX/UI design of the VIBRANT app, and the brand, packaging and marketing for VIBRANT and AposHealth. These were in-house roles.</p>
     </div>
     <blockquote class="quote reveal">
@@ -448,7 +451,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
           <h3 id="br-h">Refill reorders, VIBRANT patients</h3>
           <div class="bar-row"><b>With the app</b><div class="bar-t" aria-hidden="true"><i style="--w:68%;--c:var(--green)"></i></div><em>68%</em></div>
           <div class="bar-row"><b>Without</b><div class="bar-t" aria-hidden="true"><i style="--w:34%;--c:var(--grape)"></i></div><em>34%</em></div>
-          <p>The 68% in my quote is this number: refill reorders among VIBRANT patients using the app, against 34% without it. Research presented at ACG 2024; an association, not proof that the app caused it. <a href="/work/healthtech.html">Full HealthTech case study</a></p>
+          <p>The 68% in my quote is this number: refill reorders among VIBRANT patients using the app, against 34% without it. Research presented at ACG 2024, reported as an association. <a href="/work/healthtech.html">Full HealthTech case study</a></p>
         </div>
       </div>
     </div>
@@ -613,7 +616,7 @@ document.addEventListener('pointerleave',()=>{ptr.active=false});
   const PH=matchMedia('(max-width:760px)').matches,on=()=>{box.classList.add('vid');cancelAnimationFrame(raf);raf=null};
   if(vid&&!RM&&SAF&&!PH&&vid.dataset.anim){
     addEventListener('load',()=>{const im=new Image();im.className='minime-vid';im.alt='';im.setAttribute('aria-hidden','true');
-      im.onload=()=>{vid.replaceWith(im);requestAnimationFrame(()=>requestAnimationFrame(on))};im.src=vid.dataset.anim})}
+      im.dataset.poster=vid.poster;im.dataset.anim=vid.dataset.anim;im.id='minime-anim';im.onload=()=>{im.onload=null;vid.replaceWith(im);requestAnimationFrame(()=>requestAnimationFrame(on))};im.src=vid.dataset.anim})}
   else if(vid&&!RM&&SAF&&PH&&vid.dataset.ios&&vid.canPlayType('video/mp4; codecs="avc1.4D401F"')){ /* iPhone: a light H.264 clip, colour on top and its alpha matte below, composited into a canvas */
     addEventListener('load',()=>{const [W,H]=(vid.dataset.wh||'276x582').split('x').map(Number),cv=document.createElement('canvas'),off=document.createElement('canvas'),cx=cv.getContext('2d'),ox=off.getContext('2d',{willReadFrequently:true});
       cv.width=W;cv.height=H;off.width=W;off.height=H*2;cv.className='minime-vid';cv.setAttribute('aria-hidden','true');
@@ -623,10 +626,10 @@ document.addEventListener('pointerleave',()=>{ptr.active=false});
       const tick=()=>{if(!vid.paused)fr();vid.requestVideoFrameCallback?vid.requestVideoFrameCallback(tick):requestAnimationFrame(tick)};
       vid.addEventListener('playing',()=>{try{fr()}catch(e){cv.remove();return}on();tick()},{once:true});
       vid.src=vid.dataset.ios;const pl=vid.play();if(pl&&pl.catch)pl.catch(()=>{box.classList.remove('vid')})});
-    new IntersectionObserver(es=>{if(!box.classList.contains('vid'))return;es[0].isIntersecting?vid.play().catch(()=>{}):vid.pause()}).observe(box)}
+    new IntersectionObserver(es=>{if(!box.classList.contains('vid'))return;es[0].isIntersecting&&!STILL()?vid.play().catch(()=>{}):vid.pause()}).observe(box)}
   else if(vid&&!RM&&!SAF&&vid.canPlayType('video/webm; codecs="vp09.00.10.08"')){
     addEventListener('load',()=>{vid.src=PH&&vid.dataset.m||vid.dataset.src;vid.addEventListener('playing',on,{once:true});const pl=vid.play();if(pl&&pl.catch)pl.catch(()=>{box.classList.remove('vid')})});
-    new IntersectionObserver(es=>{if(!box.classList.contains('vid'))return;es[0].isIntersecting?vid.play().catch(()=>{}):vid.pause()}).observe(box)}
+    new IntersectionObserver(es=>{if(!box.classList.contains('vid'))return;es[0].isIntersecting&&!STILL()?vid.play().catch(()=>{}):vid.pause()}).observe(box)}
   if(RM){addEventListener('pointermove',()=>{aim();const tr='translate('+tgt[0].toFixed(2)+' '+tgt[1].toFixed(2)+')';iL.setAttribute('transform',tr);iR.setAttribute('transform',tr)},{passive:true});return}
   new IntersectionObserver(es=>{if(box.classList.contains('vid'))return;if(es[0].isIntersecting){if(!raf)raf=requestAnimationFrame(step)}else{cancelAnimationFrame(raf);raf=null}}).observe(box);
   function shut(){svg.classList.remove('blink');void svg.getBoundingClientRect();svg.classList.add('blink')}
@@ -713,7 +716,9 @@ if(FINE&&!RM){const c=$('#cursor');let cx=ptr.x,cy=ptr.y;
 
 /* motion pause (WCAG 2.2.2): stops the field, cursor, phone screens, Mini-me and every CSS loop */
 (function(){const b=$('#still-btn');if(!b)return;b.addEventListener('click',()=>{const on=document.documentElement.classList.toggle('still');b.setAttribute('aria-pressed',on);const l=on?'Play motion':'Pause motion';b.setAttribute('aria-label',l);b.title=l;
-  document.querySelectorAll('video').forEach(v=>{on?v.pause():v.play().catch(()=>{})})})})();
+  document.querySelectorAll('video').forEach(v=>{on?v.pause():v.play().catch(()=>{})});
+  const im=$('#minime-anim');if(im&&im.dataset.poster)im.src=on?im.dataset.poster:im.dataset.anim;
+  const h=document.documentElement;if(on)h.classList.remove('has-cursor');else if(FINE&&ptr.active)h.classList.add('has-cursor')})})();
 </script>
 </body>
 </html>
