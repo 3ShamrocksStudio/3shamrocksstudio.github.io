@@ -1,5 +1,5 @@
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
-   J8NIX review 1.25.5 (18 Dec 2026: Approve all ready holds only drafts the independent gate passed, never the ones it held for Dave; the team's questions show again). 1.25.4 (18 Dec 2026: the live page now reads each draft's extra fields, which the data layer lays flat, so the Approve all ready box and the batches show for real). 1.25.3 (18 Dec 2026: a draft row's own batch column no longer passes for a batch item (items use isB), which
+   J8NIX review 1.25.6 (18 Dec 2026: drafts the gate held, failed or killed stay out of every batch, so the only bulk Approve covers gate-passed drafts). 1.25.5 (18 Dec 2026: Approve all ready holds only drafts the independent gate passed, never the ones it held for Dave; the team's questions show again). 1.25.4 (18 Dec 2026: the live page now reads each draft's extra fields, which the data layer lays flat, so the Approve all ready box and the batches show for real). 1.25.3 (18 Dec 2026: a draft row's own batch column no longer passes for a batch item (items use isB), which
    stopped the page on rows like push-1218; the ready box links to its shared wording when it also waits below as one batch).
    1.25.1 (18 Dec 2026, Dave Markovich: "Approve it yourself... Lead real results and progression today": one
    "Approve all ready" box on top lists every first email that passed the wording check, the last-sent check and an independent
@@ -449,6 +449,8 @@
   var bap = {}, bskip = {}, bout = {}, BE = {}, bopen = false, bnote = false, brc = null, bread = {}, bfor = null;
   var NOTE_ALL = /^Note on all \d+ /;
   function tg(a) { return a && a.extra && a.extra.template_group; }
+  /* 1.25.6: a draft the independent gate held for Dave, failed or killed never joins a batch, so no bulk button covers it; it waits on its own card */
+  function gateOut(a) { var r = a && a.extra && a.extra.gate_review; return !!r && (r.held === true || String(r.verdict).toUpperCase() !== 'PASS'); }
   function be(g) { return BE[g] = BE[g] || {}; }   /* your changes to the shared text, per batch: { old paragraph: new text } */
   var gm = null;   /* per-moment cache: the same answer is asked for hundreds of times in one pass */
   function memo(k, f) { if (!gm) { gm = {}; Promise.resolve().then(function () { gm = null; }); } return Object.prototype.hasOwnProperty.call(gm, k) ? gm[k] : (gm[k] = f()); }
@@ -472,10 +474,10 @@
     L.forEach(function (a) {
       var g = tg(a);
       if (g && done[a.id] && done['batch:' + g]) return;   /* approved with its batch: the batch item stands for it */
-      if (!g || bout[a.id] || done[a.id]) { out.push(a); return; }
+      if (!g || gateOut(a) || bout[a.id] || done[a.id]) { out.push(a); return; }
       if (seen[g] === undefined) {
         if (noteAll(g)) { seen[g] = { ap: (bap[g] || {}).ap || {} }; if (seen[g].ap[a.id]) out.push(a); return; }   /* the batch is with the team; the ones written differently still wait here */
-        var M = grpAll(g).filter(function (x) { return !bout[x.id] && !openNote(x) && !(done[x.id] && done[x.id] !== 'ok'); }), ap = apart(M);
+        var M = grpAll(g).filter(function (x) { return !gateOut(x) && !bout[x.id] && !openNote(x) && !(done[x.id] && done[x.id] !== 'ok'); }), ap = apart(M);
         if (!bap[g] || M.length >= bap[g].n) bap[g] = { n: M.length, ap: ap }; else ap = bap[g].ap;   /* judged on the fullest list seen, so a few left after approving are not misjudged */
         M = M.filter(function (x) { return !ap[x.id]; });
         var retry1 = M.length === 1 && (M[0].id === b1keep || brc && brc.b.g === g && brc.failed.some(function (x) { return x.id === M[0].id; }));
