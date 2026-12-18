@@ -12,6 +12,7 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/clg6guu.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@700&amp;text=%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%D8%B7%D8%B1%D8%A7%D8%B2&amp;display=swap">
 <!--
   DRAFT, NEEDS YOUR EYES. noindex,nofollow; /drafts/ is disallowed in robots.txt; not in sitemap.xml; not linked from any live page.
   v2, 18 Dec 2026: rebuilt in the live 3shamrocks.com look after Dave Markovich: "doesn't look like 3shamrocks brand identity at all".
@@ -26,7 +27,7 @@
          My design helped bring 68%+ retention."
   Sources: Arab population 2.157 million, 21.1%: Israel Central Bureau of Statistics, media release 117/2026, 19 Apr 2026 (linked on the page).
            68% vs 34% refill reorders with and without the VIBRANT app: research presented at ACG 2024 (as on the home page).
-           TIME Best Inventions 2023: the VIBRANT capsule. "More than 20 years, 10 of them in HealthTech": home page.
+           TIME Best Inventions 2023 went to the VIBRANT capsule; the page credits Dave only with its app and brand. "More than 20 years, 10 of them in HealthTech": home page.
   No music: the home's sound toggle is left out on purpose (QA/RA readers at work); the motion pause control sits in its place in the nav.
   Phone order: on phones the CBS line comes last, not under the level bar as the home stats do, because it is a sentence that needs the offer first.
   Carton: the three title words ("Instructions for use") and the model word are standard terms, shown to make the right-to-left point; no other Hebrew or Arabic on the page.
@@ -151,7 +152,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .ph::before,.ph::after{content:"";position:absolute;width:calc(var(--pw)*.014);border-radius:3px;background:linear-gradient(90deg,#2b2c31,#9fa0a7 60%,#55565c)}
 .ph::before{right:calc(var(--pw)*-.009);top:27%;height:15%}
 .ph::after{left:calc(var(--pw)*-.009);top:20%;height:9%;box-shadow:0 calc(var(--pw)*.17) 0 #6e6f75,0 calc(var(--pw)*.34) 0 #6e6f75}
-.dev-cap{display:block;margin-top:8px;text-align:center;font:600 13px/1.3 var(--font-b);color:var(--ink-3);letter-spacing:.01em;width:var(--pw);transform:rotate(6deg);transform-origin:50% 0}
+.dev-cap{display:block;margin-top:8px;white-space:nowrap;text-align:center;font:600 13px/1.3 var(--font-b);color:var(--ink-3);letter-spacing:.01em;width:var(--pw);transform:rotate(6deg);transform-origin:50% 0}
 .shade{display:block;width:74%;height:18px;margin:26px auto 0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.16),transparent);opacity:.55;animation:shade 6.5s ease-in-out infinite}
 @keyframes shade{0%,100%{transform:scaleX(1);opacity:.55}50%{transform:scaleX(.8);opacity:.32}}
 
@@ -172,8 +173,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .still-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:var(--rad);border:1px solid var(--line);color:var(--ink-3);transition:border-color .2s,color .2s,background .2s}
 .still-btn:hover{border-color:rgba(255,255,255,.34);color:#fff}.still-btn:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 .still-btn svg{width:15px;height:15px}.still-btn .i-play{display:none}
-.still-btn[aria-pressed=true]{border-color:rgba(139,227,106,.5);background:rgba(139,227,106,.16);color:#fff}
-.still-btn[aria-pressed=true] .i-pause{display:none}.still-btn[aria-pressed=true] .i-play{display:block}
+.still .still-btn{border-color:rgba(139,227,106,.5);background:rgba(139,227,106,.16);color:#fff}
+.still .still-btn .i-pause{display:none}.still .still-btn .i-play{display:block}
 @media(max-width:760px){.nav-links{gap:10px}.still-btn{width:36px;height:36px}}
 html.still *,html.still *::before,html.still *::after{animation-play-state:paused!important}
 html.still .ln>span,html.still .fade-in{animation-play-state:running!important} /* the opening reveal always finishes */
@@ -221,6 +222,8 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
 .c-langs>div{border-top:5px solid var(--c);padding-top:10px}
 .c-langs small{display:block;font:800 14px/1 var(--font-d);letter-spacing:.03em;margin-bottom:10px;text-transform:uppercase}
 .c-langs .rtl{text-align:right}
+[lang=ar]{font-family:"Noto Kufi Arabic",var(--font-b)}
+.q-note{color:var(--ink-3);font-weight:400}
 .c-t{display:block;font:700 15px/1.3 var(--font-b);margin-bottom:8px}
 .c-lines{display:flex;flex-direction:column;gap:7px}
 .c-langs .rtl .c-lines{align-items:flex-end}
@@ -341,7 +344,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
       <a class="hm" href="https://3shamrocks.com/#work">Work</a>
       <a class="hm" href="#proof">Medical work</a>
       <a class="hm" href="#offer">What you get</a>
-      <button class="still-btn" id="still-btn" type="button" aria-pressed="false" aria-label="Pause motion" title="Pause motion"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button>
+      <button class="still-btn" id="still-btn" type="button" aria-label="Pause motion" title="Pause motion"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button>
       <a class="nav-cta" href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet">Let's talk</a>
     </div>
   </div>
@@ -352,7 +355,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
   <div class="wrap">
     <div class="hero-content">
       <h1 id="h"><span class="ln"><span style="--d:.1s">Instructions</span></span><span class="ln"><span style="--d:.2s">patients can</span></span><span class="ln"><span style="--d:.3s">actually follow</span></span></h1>
-      <p class="hero-sub fade-in" style="--d:.5s">I'm Dave Markovich. I design labels, instructions for use (IFU) and patient app screens for medical devices, laid out so people with low vision and no medical background can follow them. In Israel that means Hebrew, Arabic and English on one carton.</p>
+      <p class="hero-sub fade-in" style="--d:.5s">I'm Dave Markovich. I design labels, instructions for use (IFU) and patient app screens for medical devices, laid out so people with low vision and no medical background can follow them. Hebrew is the base in Israel. Many patients read Arabic first, so I add Arabic and English to the same carton.</p>
       <p class="hero-offer fade-in" style="--d:.6s"><b>For medical device companies:</b> send me one label or leaflet and I'll review it for free. A leaflet already on the market works fine, and I'm happy to sign your NDA first. My email: <a class="u" href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a></p>
       <div class="hero-actions fade-in" style="--d:.7s">
         <a class="btn btn-primary" href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet">Send me a label or leaflet
@@ -363,15 +366,15 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
     </div>
 
     <div class="hero-character">
-      <div class="lvl fade-in" id="lvl" style="--d:.4s" role="img" aria-label="Career level 20 plus: studio founded 2007, in-house HealthTech at VIBRANT and AposHealth, TIME Best Inventions 2023 for the VIBRANT capsule, whose app and brand I designed, now medical device materials">
+      <div class="lvl fade-in" id="lvl" style="--d:.4s" role="img" aria-label="Career level 20 plus: studio founded 2007, 10 years of in-house HealthTech, the VIBRANT app and brand, now medical device materials">
         <div class="lvl-head"><b>Level 20+</b><span>20+ years, 10 in HealthTech</span></div>
         <div class="lvl-track" aria-hidden="true"><i class="lvl-fill" id="lvl-fill"></i>
           <span class="lvl-node" style="--x:4%;--c:#9b59f7"></span><span class="lvl-node" style="--x:36%;--c:#fff"></span><span class="lvl-node" style="--x:68%;--c:#2fb7c9"></span><span class="lvl-node end" style="--x:calc(100% - 9px);--c:#8be36a"></span>
         </div>
         <ol class="lvl-ms" aria-hidden="true">
           <li style="--x:4%"><b>2007</b>Studio</li>
-          <li style="--x:36%"><b>HealthTech</b>VIBRANT and AposHealth</li>
-          <li style="--x:68%"><b>TIME 2023</b>VIBRANT capsule</li>
+          <li style="--x:36%"><b>HealthTech</b>10 years in-house</li>
+          <li style="--x:68%"><b>VIBRANT</b>App and brand</li>
           <li style="--x:100%"><b>Now</b>Medtech</li>
         </ol>
       </div>
@@ -380,9 +383,9 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
         <div class="rig"><div class="ph"><div class="bez"><div class="scr">
           <div class="hero-media" id="hero-media">
             <img class="cur" src="/assets/work/vibrant/play/home.webp" alt="VIBRANT app home screen: this week's status, bowel movement report chart and treatment schedule" width="720" height="1456">
-            <img data-src="/assets/work/vibrant/play/calendar.webp" alt="VIBRANT app calendar: capsule activation date and time" width="720" height="1456">
-            <img data-src="/assets/work/vibrant/play/learn.webp" alt="VIBRANT app learning screen: short articles and a video about chronic constipation" width="720" height="1456">
-            <img data-src="/assets/work/vibrant/play/report.webp" alt="VIBRANT app report form with large answer buttons and drawings" width="720" height="1456">
+            <img data-src="/assets/work/vibrant/play/calendar.webp" aria-hidden="true" alt="VIBRANT app calendar: capsule activation date and time" width="720" height="1456">
+            <img data-src="/assets/work/vibrant/play/learn.webp" aria-hidden="true" alt="VIBRANT app learning screen: short articles and a video about chronic constipation" width="720" height="1456">
+            <img data-src="/assets/work/vibrant/play/report.webp" aria-hidden="true" alt="VIBRANT app report form with large answer buttons and drawings" width="720" height="1456">
           </div>
           <i class="glare"></i></div></div></div></div>
         <span class="shade" aria-hidden="true"></span>
@@ -427,7 +430,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
     </div>
     <blockquote class="quote reveal">
       <p>“There I learned the difference between a product that looks good and a product that works well. My design helped bring 68%+ retention.”</p>
-      <footer>Dave Markovich</footer>
+      <footer>Dave Markovich <span class="q-note">(refill reorders, figures below)</span></footer>
     </blockquote>
     <div class="proof-grid">
       <div>
@@ -508,7 +511,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
     </ul>
     <div class="terms">
       <div class="reveal"><h3>Price</h3><p>A fixed price, set after I see your files, with every line of the work written out.</p></div>
-      <div class="reveal"><h3>What stays with you</h3><p>Translation and regulatory sign-off stay with your translator and your QA/RA team. I set their text and flag any line that breaks in layout.</p></div>
+      <div class="reveal"><h3>What stays with you</h3><p>Translation and regulatory sign-off stay with your translator and your QA/RA team. I set their text, flag any line that breaks in layout, and keep every artwork versioned for your change control, with ISO 15223-1 symbols.</p></div>
     </div>
   </div>
 </section>
@@ -584,7 +587,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
   /* phone: the real VIBRANT screens take turns, as the home phone does */
   var imgs=[].slice.call(document.querySelectorAll('#hero-media img')),k=0;
   function ld(im){if(im&&im.dataset.src){im.src=im.dataset.src;im.removeAttribute('data-src')}}
-  if(!RM&&imgs.length>1)addEventListener('load',function(){ld(imgs[1]);setInterval(function(){if(document.documentElement.classList.contains('still')||document.hidden)return;imgs[k].classList.remove('cur');k=(k+1)%imgs.length;ld(imgs[k]);imgs[k].classList.add('cur');ld(imgs[(k+1)%imgs.length])},3200)});
+  if(!RM&&imgs.length>1)addEventListener('load',function(){ld(imgs[1]);setInterval(function(){if(document.documentElement.classList.contains('still')||document.hidden)return;imgs[k].classList.remove('cur');imgs[k].setAttribute('aria-hidden','true');k=(k+1)%imgs.length;ld(imgs[k]);imgs[k].classList.add('cur');imgs[k].removeAttribute('aria-hidden');ld(imgs[(k+1)%imgs.length])},3200)});
 })();
 </script>
 <script>
@@ -717,8 +720,8 @@ if(FINE&&!RM){const c=$('#cursor');let cx=ptr.x,cy=ptr.y;
 })();
 
 /* motion pause (WCAG 2.2.2): stops the field, cursor, phone screens, Mini-me and every CSS loop */
-(function(){const b=$('#still-btn');if(!b)return;b.addEventListener('click',()=>{const on=document.documentElement.classList.toggle('still');b.setAttribute('aria-pressed',on);const l=on?'Play motion':'Pause motion';b.setAttribute('aria-label',l);b.title=l;
-  document.querySelectorAll('video').forEach(v=>{on?v.pause():v.play().catch(()=>{})});
+(function(){const b=$('#still-btn');if(!b)return;b.addEventListener('click',()=>{const on=document.documentElement.classList.toggle('still');const l=on?'Play motion':'Pause motion';b.setAttribute('aria-label',l);b.title=l;
+  document.querySelectorAll('video').forEach(v=>{if(on)v.pause();else{const r=v.getBoundingClientRect(),m=v.closest('.minime');if(r.bottom>0&&r.top<innerHeight&&(!m||m.classList.contains('vid')))v.play().catch(()=>{})}});
   const im=$('#minime-anim');if(im&&im.dataset.poster)im.src=on?im.dataset.poster:im.dataset.anim;
   const h=document.documentElement;if(on)h.classList.remove('has-cursor');else if(FINE&&ptr.active)h.classList.add('has-cursor')})})();
 </script>
