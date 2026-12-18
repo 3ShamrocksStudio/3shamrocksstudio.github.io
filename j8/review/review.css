@@ -323,3 +323,17 @@ details.full summary{cursor:pointer;min-height:44px;display:flex;align-items:cen
 .batch .bback{margin:0 0 .6rem;padding:.6rem .8rem;border-radius:10px;background:#E3F5FF;color:#060833;font-size:.95rem}
 .batch .bacts{flex-wrap:wrap}
 .batch .bacts .bfoot{grid-column:1/-1;flex-basis:100%;width:100%;margin:2px 0 0}
+
+/* 1.25.0 Approve all ready: Royal frame on Mist, Indigo heading, Sky tick; the list scrolls inside, never the page */
+.rdy{margin-top:10px;background:var(--card);border:2px solid var(--royal);border-radius:var(--r);padding:16px 16px 14px;box-shadow:0 2px 0 var(--indigo)}
+.rdy h2{display:flex;align-items:center;gap:8px;margin:0 0 4px;font:800 22px/1.25 "Heebo",sans-serif;color:var(--indigo)}
+.rdy h2 svg{width:28px;height:28px;color:var(--royal);--j8-accent:var(--sky)}
+.rdy p{margin:0 0 10px;color:var(--ink-2);font-size:15px}
+.rdy .rst{margin:0 0 8px;color:var(--ink)}
+.rlist{margin:0 0 12px;padding:6px 10px 6px 34px;max-height:min(30dvh,240px);overflow:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--page);font-size:15px}
+.rlist li{padding:5px 0;border-bottom:1px solid var(--line)}
+.rlist li:last-child{border-bottom:0}
+.rlist bdi{font-weight:600;margin-inline-end:8px}
+.rlist span{color:var(--ink-3);font-size:14px;word-break:break-all}
+.rdy .btn{width:100%}
+.rdy .undo{min-height:44px;padding:0 16px;border:1px solid #7A84A3;border-radius:6px;background:#fff;color:#060833;font:inherit;font-weight:600;cursor:pointer}

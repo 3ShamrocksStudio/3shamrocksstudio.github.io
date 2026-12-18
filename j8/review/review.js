@@ -1,5 +1,8 @@
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
-   J8NIX review 1.24.1 (17 Dec 2026: next week's new notes marked show_early wait for your OK tonight, with their send day; 1.24.0 17 Dec 2026, Dave Markovich: "I have no lead follow up": follow-ups that go out within a day, and any draft linked by ?id, show now with their send time; 1.23.0 16 Dec 2026, drafts written from one template are one item: the shared text once, three real notes, one change for all, one tap for all, skip any, Undo all; 1.22.0 15 Dec 2026, one model draft approves the rest of its template group; 1.21.1 14 Dec 2026, a card can say what happens after OK (extra.after_ok); the queue follows the money order in rank and leaves held drafts out; 1.20.0: the link-fix buttons stay in view on phones and the skipped question keeps its Answer link; 1.19.0: the receipt says where the post goes; 1.18.0: posts you share yourself say so under the question; 1.17.0: receipts say when the link stayed in the text; 1.16.0: one-line receipt, the link reason sits under the question; 1.15.0: drafts that wait on the question go last after Answer later; 1.14.0: the beta question is answered right on the draft that needs it; 1.13.0: link fix is the main button, one heading on the question; 1.12.0: Approve always in reach, why folded, drafts that hang on the open question wait for it; 1.11.0: the team question on its own screen first, one-tap link fix, real hide of Back to Today; 1.10.0: Approve first and the question after it, link-rule warning, notes folded; 1.9.0: receipts name the draft, the team question on top, one Close; 1.8.0: answers in place, plain names; was 1.7.0, Dave Markovich: "J8NIX ... must also upgrade to a >97/100 rate and grade"): nothing opens a new tab
+   J8NIX review 1.25.0 (18 Dec 2026, Dave Markovich: "Approve it yourself... Lead real results and progression today": one
+   "Approve all ready" box on top lists every first email that passed the wording check, the last-sent check and an independent
+   review (extra.ready_gate), with its count and every recipient; one tap approves exactly those, Undo all takes them back;
+   drafts with a price never go in it and keep their own Approve). 1.24.1 (17 Dec 2026: next week's new notes marked show_early wait for your OK tonight, with their send day; 1.24.0 17 Dec 2026, Dave Markovich: "I have no lead follow up": follow-ups that go out within a day, and any draft linked by ?id, show now with their send time; 1.23.0 16 Dec 2026, drafts written from one template are one item: the shared text once, three real notes, one change for all, one tap for all, skip any, Undo all; 1.22.0 15 Dec 2026, one model draft approves the rest of its template group; 1.21.1 14 Dec 2026, a card can say what happens after OK (extra.after_ok); the queue follows the money order in rank and leaves held drafts out; 1.20.0: the link-fix buttons stay in view on phones and the skipped question keeps its Answer link; 1.19.0: the receipt says where the post goes; 1.18.0: posts you share yourself say so under the question; 1.17.0: receipts say when the link stayed in the text; 1.16.0: one-line receipt, the link reason sits under the question; 1.15.0: drafts that wait on the question go last after Answer later; 1.14.0: the beta question is answered right on the draft that needs it; 1.13.0: link fix is the main button, one heading on the question; 1.12.0: Approve always in reach, why folded, drafts that hang on the open question wait for it; 1.11.0: the team question on its own screen first, one-tap link fix, real hide of Back to Today; 1.10.0: Approve first and the question after it, link-rule warning, notes folded; 1.9.0: receipts name the draft, the team question on top, one Close; 1.8.0: answers in place, plain names; was 1.7.0, Dave Markovich: "J8NIX ... must also upgrade to a >97/100 rate and grade"): nothing opens a new tab
    (pages and PDFs show inside the card, other sites in a small popup window); a draft waits for Dave as soon as the team marks his note
    done; "with the team" stays folded below the draft and each item there takes a note; the receipt and end screen say what happens
    next with one clear button; the sign-in keeps what you typed.
@@ -265,6 +268,7 @@
     if (cb0) cb0.textContent = (n === 1 ? '1 to review' : cb0.textContent) + ': ' + items[i].members.length + ' ' + (items[i].members.length === 1 ? items[i].noun.slice(0, -1) : items[i].noun);
     if (ready && brc) document.getElementById('count').textContent = brc.run ? (brc.undoing ? 'Undoing' : 'Approving') : 'Approved ' + brc.ok + (brc.fail ? ', ' + brc.fail + ' not saved' : '');
     var fl = document.querySelector('.all'); if (fl) fl.hidden = EMBED || signedOut;
+    paintReady();
     document.getElementById('bar').innerHTML = items.map(function (a, k) { return '<i class="' + (done[a.id] ? 'done' : k === i && l ? 'now' : '') + '"></i>'; }).join('');
   }
   function render(dir) {
@@ -371,6 +375,49 @@
     L.reduce(function (pr, x) { return pr.then(function () { done[x.id] = 'ok'; return J8.approvals.approve(x.id).then(function () { bulk.ok++; bulk.okIds.push(x.id); }, function () { delete done[x.id]; bulk.fail++; }); }); }, Promise.resolve())
       .then(function () { bulk.run = false; render(0); show(bulk.ok + ' approved'); });
   }
+  /* ---------- 1.25.0: Approve all ready ---------- */
+  var rdy = document.getElementById('rdy'), rAll = null, rKey = '';
+  var PRICE = /₪|ש["״]ח|\bNIS\b|\bILS\b|מחיר של \d|\d[\d,.]*\s*\+\s*מע/;
+  function readyList() {
+    return J8.approvals.list().filter(function (x) {
+      var g = x.extra && x.extra.ready_gate;
+      return (!x.status || x.status === 'pending') && x.kind !== 'template' && x.source !== 'j8nix-app' && g && g.pass === true && g.price !== true
+        && !done[x.id] && !openNote(x) && !PRICE.test(text(x)) && !!mailOf(x) && (!PROJ || x.product === PROJ);
+    }).sort(function (a, b) { return (Number(a.rank) || 9) - (Number(b.rank) || 9); });
+  }
+  function rName(x) { return String(x.to || (x.extra && x.extra.company) || x.label || x.id); }
+  function paintReady(force) {
+    if (!rdy) return;
+    if (!ready || signedOut || ONE) { rdy.hidden = true; rKey = ''; return; }
+    var L = rAll ? [] : readyList(), k = rAll ? 'r:' + rAll.run + ':' + rAll.ok + ':' + rAll.fail + ':' + !!rAll.undone : L.map(function (x) { return x.id; }).join(',');
+    if (!force && k === rKey) return; rKey = k;
+    if (rAll) {
+      rdy.hidden = false;
+      rdy.innerHTML = rAll.run ? '<p class="rst" role="status">' + (rAll.undoing ? 'Undoing ' : 'Approving ') + (rAll.ok + rAll.fail) + ' of ' + rAll.ids.length + '…</p>'
+        : rAll.undone ? '<p class="rst" role="status">Undone. All ' + rAll.okIds.length + ' are back in your list. Nothing went out.</p>'
+        : '<h2><svg aria-hidden="true"><use href="#i-ok"/></svg>' + rAll.ok + ' approved</h2><p class="rst" role="status">They go out from dave@3shamrocks.com through your Mac, up to your 30 a day, at their planned time.' + (rAll.fail ? ' ' + rAll.fail + ' could not be saved and ' + (rAll.fail === 1 ? 'stays' : 'stay') + ' in your list.' : '') + '</p>'
+          + (rAll.ok ? '<button type="button" class="undo" data-r="undo">Undo all ' + rAll.ok + '</button>' : '');
+      return;
+    }
+    if (!L.length) { rdy.hidden = true; rdy.innerHTML = ''; return; }
+    rdy.hidden = false;
+    rdy.innerHTML = '<h2>' + L.length + (L.length === 1 ? ' first email is' : ' first emails are') + ' ready to go</h2>'
+      + '<p>Each one passed the wording check, the last-sent check (none of them heard from you before) and an independent review. No prices inside.</p>'
+      + '<ol class="rlist" tabindex="0" aria-label="Who gets them">' + L.map(function (x) { return '<li><bdi dir="auto">' + esc(rName(x)) + '</bdi><span>' + esc(mailOf(x)) + '</span></li>'; }).join('') + '</ol>'
+      + '<button type="button" class="btn ok" data-r="go"><svg aria-hidden="true"><use href="#i-ok"/></svg>Approve all ' + L.length + ' ready</button>';
+  }
+  function readyApprove() {
+    if (rAll && rAll.run) return; var L = readyList(); if (!L.length) return;
+    rAll = { ids: L.map(function (x) { return x.id; }), ok: 0, fail: 0, okIds: [], run: true }; paintReady(true);
+    L.reduce(function (pr, x) { return pr.then(function () { done[x.id] = 'ok'; return J8.approvals.approve(x.id).then(function () { rAll.ok++; rAll.okIds.push(x.id); }, function () { delete done[x.id]; rAll.fail++; }); }).then(function () { paintReady(true); }); }, Promise.resolve())
+      .then(function () { rAll.run = false; paintReady(true); show(rAll.ok + ' approved'); refresh(); });
+  }
+  function readyUndo() {
+    if (!rAll || rAll.run) return; var ids = rAll.okIds.slice(); rAll.run = true; rAll.undoing = true; rAll.ok = 0; rAll.fail = 0; rAll.ids = ids; paintReady(true);
+    ids.reduce(function (pr, id) { return pr.then(function () { return J8.approvals.undo(id).then(function () { delete done[id]; rAll.ok++; }, function () { rAll.fail++; }); }).then(function () { paintReady(true); }); }, Promise.resolve())
+      .then(function () { rAll.run = false; rAll.undoing = false; rAll.undone = true; paintReady(true); show('Undone'); refresh(); });
+  }
+  if (rdy) rdy.addEventListener('click', function (e) { var b = e.target.closest('[data-r]'); if (!b) return; e.preventDefault(); if (b.dataset.r === 'go') { b.disabled = true; readyApprove(); } else if (b.dataset.r === 'undo') { b.disabled = true; readyUndo(); } });
   function bulkUndo() {
     if (!bulk || bulk.run) return; var ids = bulk.okIds.slice(); bulk.run = true; render(0);
     ids.reduce(function (pr, id) { return pr.then(function () { return J8.approvals.undo(id).then(function () { delete done[id]; }, function () { }); }); }, Promise.resolve())
