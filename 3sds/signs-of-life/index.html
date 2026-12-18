@@ -25,7 +25,7 @@ h1,h2,h3,p{margin:0}
 .mark{width:132px;height:auto;display:block}
 .name{font-size:clamp(72px,8vw,124px);white-space:nowrap;color:var(--sol-paper);text-align:left}
 .name-en{font-size:44px;margin-top:16px;color:var(--sol-yellow);letter-spacing:.03em}
-.by{font-size:18px;text-align:right;color:var(--sol-paper);line-height:1.5}
+.by{font-size:18px;font-weight:700;text-align:right;color:var(--sol-paper);line-height:1.5}
 .by b{display:block;font:900 26px/1.1 var(--sol-font-d);color:var(--sol-paper);letter-spacing:.02em;margin-bottom:6px}
 .band{height:36px;background:var(--sol-paper);display:flex;gap:6px;padding:6px 0 0}
 .band i{flex:1;display:block}
@@ -51,19 +51,19 @@ h2{font:900 46px/1 var(--sol-font-d);margin-bottom:30px}
 .cast figure{margin:0;padding-bottom:36px}
 .cast .px{filter:drop-shadow(2px 0 0 #EFE5C8) drop-shadow(-2px 0 0 #EFE5C8) drop-shadow(0 2px 0 #EFE5C8) drop-shadow(0 -2px 0 #EFE5C8)}
 .cast figcaption{font:700 15px/1.4 var(--sol-font-b);color:var(--sol-ink);margin-top:14px;max-width:17em}
-.cast figcaption b{display:block;font:900 26px/1 var(--sol-font-d);color:var(--sol-ink);margin-bottom:6px}
+.cast figcaption b{display:block;font:900 24px/1 var(--sol-font-d);white-space:nowrap;color:var(--sol-ink);margin-bottom:6px}
 .cast .how{align-self:center;padding-bottom:36px;font-size:19px;line-height:1.45;color:var(--sol-ink);max-width:34em}
 .cast .how p+p{margin-top:14px}
-.cast .how b{color:var(--sol-ink);font-weight:800;box-shadow:inset 0 -6px 0 rgba(184,35,26,.35)}
+.cast .how b{color:var(--sol-ink);font-weight:800;box-shadow:inset 0 -3px 0 var(--sol-red)}
 .px.dz{width:240px}.px.ok{width:160px}
 /* colour */
-.rack{display:grid;grid-template-columns:3.4fr 2fr 1fr 1fr 1fr 1fr;gap:18px;align-items:end}
-.sw{min-height:300px;padding:52px 20px 18px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;--sol-hole:var(--sol-paper)}
+.rack{display:grid;grid-template-columns:2fr 1.4fr 1fr 1fr 1fr 1fr;gap:18px;align-items:stretch}
+.sw{min-height:340px;padding:52px 20px 18px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;--sol-hole:var(--sol-paper)}
 .sw b{font:900 30px/1 var(--sol-font-d)}
 .sw span{font-size:16px;line-height:1.4}
 .sw code{font:700 15px/1.2 var(--sol-font-b);letter-spacing:.04em;opacity:.9}
-.sw.paper{background:var(--sol-paper-2);min-height:360px}
-.sw.ink{background:var(--sol-paper);color:var(--sol-ink);min-height:340px;box-shadow:inset 0 0 0 4px var(--sol-ink)}
+.sw.paper{background:var(--sol-paper-2)}
+.sw.ink{background:var(--sol-paper);color:var(--sol-ink);box-shadow:inset 0 0 0 4px var(--sol-ink)}
 .sw.ink .aa{font:900 96px/.9 var(--sol-font-d);margin-bottom:auto;padding-top:8px}
 .sw.g{background:var(--sol-green)}
 .sw.y{background:var(--sol-yellow)}
@@ -79,7 +79,7 @@ h2{font:900 46px/1 var(--sol-font-d);margin-bottom:30px}
 .free p{font-size:18px;color:var(--sol-ink);margin-top:10px;max-width:36em}
 .free .price{font:900 72px/1 var(--sol-font-d)}
 .list{margin-top:10px}
-.row{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1.6fr) auto;gap:24px;align-items:center;padding:18px 0;border-bottom:1px solid var(--sol-line)}
+.row{display:grid;grid-template-columns:34px 300px minmax(0,1fr) 230px;gap:24px;align-items:center;padding:18px 0;border-bottom:1px solid var(--sol-line)}
 .row svg{width:34px;height:auto}
 .row .t{font:900 34px/1 var(--sol-font-d)}
 .row p{font-size:17px;color:var(--sol-ink)}
@@ -88,7 +88,7 @@ h2{font:900 46px/1 var(--sol-font-d);margin-bottom:30px}
 /* rules */
 .rules{columns:2;column-gap:72px;padding-bottom:36px}
 .rules p{break-inside:avoid;padding:14px 0 14px 30px;border-bottom:1px solid var(--sol-line);position:relative;font-size:17px}
-.rules p::before{content:"";position:absolute;left:0;top:22px;width:14px;height:9px;background:var(--sol-ink);clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% 100%,0 100%,0 4px)}
+.rules p::before{content:"";position:absolute;left:1px;top:18px;width:12px;height:17px;background:var(--sol-ink);clip-path:polygon(3px 0,calc(100% - 3px) 0,100% 3px,100% 100%,0 100%,0 3px)}
 .rules p b{font-weight:700}
 .btn-s{display:inline-flex;align-items:center;gap:14px;margin:8px 0 12px;padding:16px 26px;background:var(--sol-ink);color:var(--sol-paper);font:900 24px/1 var(--sol-font-d);text-decoration:none;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
 .btn-s i{width:12px;height:24px;background:var(--sol-strips);display:block}
