@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0E1328">
 <meta name="color-scheme" content="dark">
-<title>Patient materials in Hebrew, Arabic and English for medical devices, Dave Markovich, 3Shamrocks Studio</title>
+<title>Device instructions in Hebrew, Arabic and English, Dave Markovich, 3Shamrocks Studio</title>
 <meta name="description" content="Dave Markovich designs labels, instructions for use and patient app screens for medical devices, in Hebrew, Arabic and English, readable for people with low vision.">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
@@ -21,7 +21,9 @@
   the home nav and footer. Ground is a deep night with faint leaf and teal glows, not flat black (Dave Markovich, 17 Dec 2026).
   Goal line: 3Shamrocks Studio / Israeli medical device makers and registration holders (QA/RA, product and marketing leads) /
              send Dave Markovich one label or leaflet for a free review / becomes a fixed-price project, quoted and paid through Morning.
-  Source object: a patient instructions screen (step by step, large print, three languages) and the carton side panel.
+  Source objects: the instructions-for-use leaflet in three languages (hero), the VIBRANT work (proof), the carton side panel (carton),
+  the work order with a tear-off stub (offer). v4, 18 Dec 2026, after independent review K2 (66/100): hero built from the leaflet, level bar
+  and phone retired here, offer as a work order, each look with its own ground and accent.
   Words: Dave Markovich's own lines (15 Dec 2026): "I led the UX/UI design of the Vibrant app, and the brand, packaging and marketing for
          Vibrant and AposHealth"; "There I learned the difference between a product that looks good and a product that works well.
          My design helped bring 68%+ retention."
@@ -31,7 +33,6 @@
   No music: the home's sound toggle is left out on purpose (QA/RA readers at work); the motion pause control sits in its place in the nav.
   Phone order: on phones the CBS line comes last, not under the level bar as the home stats do, because it is a sentence that needs the offer first.
   Carton: the three title words ("Instructions for use") and the model word are standard terms, shown to make the right-to-left point; no other Hebrew or Arabic on the page.
-  Phone: real VIBRANT app screens (assets/work/vibrant/play), Dave Markovich's design, as the home shows real product screens.
   Images: Dave Markovich's in-house brand and app work for Vibrant Gastro (assets/work/healthtech). VIBRANT is its owner's trademark.
 -->
 <!-- 3sds-allow-file motion/fade-up-everywhere: matches the live 3shamrocks.com home page, which reveals each section the same way -->
@@ -53,22 +54,22 @@ html,body{overflow-x:hidden;overflow-x:clip;color:var(--ink);-webkit-font-smooth
 body{background:var(--night);font-family:var(--font-b);font-size:16px;line-height:1.6}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
-:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:2px solid var(--focus,var(--gold));outline-offset:3px;border-radius:4px}
 .wrap{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:0 24px}
 section{position:relative;padding:112px 0}
-h1,h2,h3{font-family:var(--font-d);font-weight:800;letter-spacing:-.01em;line-height:1.04;text-wrap:balance}
+h1,h2,h3{font-family:var(--font-d);font-weight:900;letter-spacing:-.01em;line-height:1.04;text-wrap:balance}
 h1,h2{text-transform:uppercase}
 h2{font-size:clamp(34px,5vw,64px)}
 .lede{font-size:18px;line-height:1.65;color:var(--ink-2);max-width:600px;margin-top:18px;text-wrap:pretty}
 #bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 /* cursor, as on the home page */
-#cursor{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--green);pointer-events:none;z-index:9999;opacity:0;transition:width .2s,height .2s,margin .2s,background .2s,opacity .2s;will-change:transform}
+#cursor{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--cyan);pointer-events:none;z-index:9999;opacity:0;transition:width .2s,height .2s,margin .2s,background .2s,opacity .2s;will-change:transform}
 html.has-cursor #cursor{opacity:1}
-#cursor.hot{width:34px;height:34px;margin:-17px 0 0 -17px;background:rgba(139,227,106,.14);box-shadow:0 0 0 1.5px var(--green)}
+#cursor.hot{width:34px;height:34px;margin:-17px 0 0 -17px;background:rgba(47,183,201,.16);box-shadow:0 0 0 1.5px var(--cyan)}
 /* the system pointer stays visible next to the green dot: a page about low vision should not hide it */
 .skip{position:absolute;left:12px;top:-60px;z-index:300;padding:10px 16px;border-radius:var(--rad);background:var(--green);color:#05060c;font:700 15px var(--font-b)}
 .skip:focus{top:12px}
-#scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:200;background:var(--green);transform-origin:left;transform:scaleX(0)}
+#scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:200;background:var(--acc,var(--gold));transform-origin:left;transform:scaleX(0)}
 
 /* buttons, as on the home page */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 28px;border-radius:var(--rad);font:700 16px var(--font-b);letter-spacing:.01em;transition:transform .25s var(--ease),background .2s}
@@ -80,7 +81,7 @@ html.has-cursor #cursor{opacity:1}
 
 /* nav, as on the home page */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .3s,box-shadow .3s}
-nav.scrolled{background:rgba(5,6,12,.74);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
+nav.scrolled{background:var(--navy);box-shadow:0 1px 0 var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
 .nav-logo img{height:36px;width:auto}
 .nav-links{display:flex;align-items:center;gap:28px;font:500 15px var(--font-b)}
@@ -100,7 +101,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .hero-sub{font-size:19px;line-height:1.6;color:var(--ink-2);max-width:560px;margin:24px 0 16px;text-wrap:pretty}
 .hero-offer{font-size:16px;line-height:1.6;color:var(--ink);max-width:560px;padding:2px 0 2px 16px;border-left:3px solid var(--teal);margin-bottom:28px;text-wrap:pretty}
 .hero-offer b{font-weight:700}
-.hero-offer a.u{color:var(--green);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.hero-offer a.u{color:var(--hero-link,var(--mint));font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
 .stats{font:500 15px/1.6 var(--font-b);color:var(--ink-2);max-width:560px;text-wrap:pretty}
@@ -172,9 +173,9 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 
 /* motion pause (WCAG 2.2.2) */
 .still-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:var(--rad);border:1px solid var(--line);color:var(--ink-3);transition:border-color .2s,color .2s,background .2s}
-.still-btn:hover{border-color:rgba(255,255,255,.34);color:#fff}.still-btn:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.still-btn:hover{border-color:rgba(255,255,255,.34);color:#fff}.still-btn:focus-visible{outline:2px solid var(--focus,var(--gold));outline-offset:3px}
 .still-btn svg{width:15px;height:15px}.still-btn .i-play{display:none}
-.still .still-btn{border-color:rgba(139,227,106,.5);background:rgba(139,227,106,.16);color:#fff}
+.still .still-btn{border-color:rgba(47,183,201,.55);background:rgba(47,183,201,.18);color:#fff}
 .still .still-btn .i-pause{display:none}.still .still-btn .i-play{display:block}
 @media(max-width:760px){.nav-links{gap:10px}.still-btn{width:36px;height:36px}}
 html.still *,html.still *::before,html.still *::after{animation-play-state:paused!important}
@@ -191,7 +192,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
 .plate{margin:0}
 .plate+.plate{margin-top:22px}
 .plate img{width:100%;height:auto;border-radius:16px;background:#0d0d14}
-.plate figcaption{text-wrap:pretty;margin-top:10px;font-size:14px;color:var(--ink-3)}
+.plate figcaption{text-wrap:pretty;margin-top:10px;font-size:15px;color:var(--ink-3)}
 .svcs{list-style:none;display:grid;gap:26px}
 .svc{display:flex;gap:16px;align-items:flex-start}
 .svc svg{width:38px;height:38px;flex:0 0 auto;color:#fff}
@@ -209,7 +210,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
 .bar-t{height:12px;border-radius:2px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);overflow:hidden}
 .bar-t i{display:block;height:100%;width:var(--w);background:var(--c);border-radius:2px;transform-origin:left;transform:scaleX(0);transition:transform 1.1s var(--ease)}
 .visible .bar-t i{transform:none}
-.bars p{margin-top:16px;font-size:14px;line-height:1.55;color:var(--ink-3)}
+.bars p{margin-top:16px;font-size:15px;line-height:1.55;color:var(--ink-3)}
 .bars p a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}.bars p a:hover{color:#fff}
 
 /* carton */
@@ -242,7 +243,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
 .c-notes{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;font-size:15px;line-height:1.45;color:var(--ink-2)}
 .c-notes li{display:flex;gap:10px;align-items:flex-start}
 .c-notes b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--green);color:#0b1a07;font:800 12px/22px var(--font-b);text-align:center}
-.carton figcaption{text-wrap:pretty;margin-top:20px;font-size:14px;color:var(--ink-3)}
+.carton figcaption{text-wrap:pretty;margin-top:20px;font-size:15px;color:var(--ink-3)}
 
 /* offer */
 .offer-grid{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
@@ -259,11 +260,11 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
 .f-tag{font-size:15px;color:var(--ink-2);max-width:300px}
 .f-col h3{font:700 15px var(--font-d);text-transform:none;letter-spacing:0;margin-bottom:12px}
 .f-col a{display:block;font-size:15px;color:var(--ink-2);padding:3px 0;transition:color .2s}
-.f-col a:hover{color:var(--green)}
-.f-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-3)}
+.f-col a:hover{color:var(--cyan)}
+.f-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-3)}
 .social{display:flex;gap:10px}
 .social a{width:38px;height:38px;display:grid;place-items:center;color:var(--ink-2);transition:color .2s}
-.social a:hover{color:var(--green)}
+.social a:hover{color:var(--cyan)}
 .social svg{width:30px;height:30px}
 @media(max-width:760px){.f-top{grid-template-columns:1fr 1fr}.f-top>div:first-child{grid-column:1/-1}}
 
@@ -393,7 +394,7 @@ html[data-look=b]{--hero-bg:var(--vdeep);--tile:var(--night);--proof-bg:var(--ni
 html[data-look=c]{--hero-bg:var(--navy);--tile:var(--vdeep);--proof-bg:var(--night);--carton-bg:var(--vdeep);--panel-b:var(--navy);
   --o-bg:var(--vdeep);--o-ink:var(--ink);--o-ink2:var(--ink-2);--o-card:var(--navy);--o-line:rgba(255,255,255,.12);--o-h:#fff;--o-stroke:#fff}
 .hero{background:var(--hero-bg)}
-nav.scrolled{background:rgba(14,19,40,.86)}
+nav.scrolled{background:var(--navy)}
 /* the logo tile behind Mini-me and his phone, leaf corners */
 .hero-character::before{content:"";position:absolute;z-index:0;left:-4%;right:-6%;top:104px;bottom:0;background:var(--tile);border-radius:28px 0 28px 0}
 html[data-look=b] .hero-character::before{box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
@@ -490,6 +491,85 @@ html[data-look=c] .band-offer .terms h3::before{content:"";display:inline-block;
 }
 @media (prefers-reduced-motion:reduce){.rv,.river-div.visible .rv{stroke-dashoffset:0;animation:none}.rv-cur{display:none}.carton[data-on] .c-dir::after{animation:none;opacity:0}}
 html.still .rv-cur{animation-play-state:paused!important}
+
+/* ===== v4, 18 Dec 2026, after independent review K2 (66/100). Each look is its own system:
+   A night ground, gold tile and gold accent; B mist (light) ground, violet-deep tile, violet accent; C violet-deep ground, ocean tile, cyan accent. */
+:root{--tile:var(--gold);--acc:var(--gold);--acc-sh:var(--vdeep);--acc-ink:var(--gink);--free-bg:var(--gold);--free-ink:#0E1328;--free-so:var(--vink);--wo-paper:#fff;
+  --hero-ink:var(--ink);--hero-ink2:var(--ink-2);--hero-link:var(--mint);--ghost:#fff}
+html[data-look=b]{--hero-bg:var(--mist);--tile:var(--vdeep);--acc:var(--violet);--acc-sh:var(--violet);--acc-ink:var(--vink);--free-bg:var(--vdeep);--free-ink:#fff;--free-so:var(--gold);
+  --hero-ink:#0E1328;--hero-ink2:rgba(14,19,40,.8);--hero-link:var(--vink);--ghost:#0E1328;--proof-bg:var(--vdeep);--carton-bg:var(--night);--panel-b:var(--navy);
+  --o-bg:var(--mist);--o-ink:#0E1328;--o-ink2:rgba(14,19,40,.8);--o-h:#0E1328;--focus:var(--vink)}
+html[data-look=c]{--hero-bg:var(--vdeep);--tile:var(--ocean);--acc:var(--cyan);--acc-sh:var(--night);--acc-ink:var(--oink);--free-bg:var(--cyan);--free-ink:#0E1328;--free-so:var(--vink);
+  --proof-bg:var(--night);--carton-bg:var(--navy);--o-bg:var(--navy);--wo-paper:var(--mist)}
+.hero{color:var(--hero-ink)}
+.hero-sub,.stats{color:var(--hero-ink2)}.hero-offer{color:var(--hero-ink)}.stats cite{color:var(--hero-ink2)}
+.btn-ghost{border-color:var(--ghost);color:var(--hero-ink)}
+html[data-look=b] .hero{position:relative;z-index:2}
+html[data-look=b] nav{background:var(--navy)}
+/* the leaflet: the hero's own object */
+.hero-character{min-height:600px;padding:0;align-items:flex-end;justify-content:flex-start}
+.hero-character::before{top:44px;bottom:0;left:0;right:-6%}
+.ifu{position:relative;z-index:3;flex:none;width:min(372px,70%);margin:0 0 48px 5%;transform:rotate(-4deg)}
+.ifu-sheet{background:var(--mist);color:#0E1328;border-radius:28px 0 28px 0;padding:22px 22px 18px;box-shadow:14px 14px 0 var(--acc-sh);animation:float 6.5s ease-in-out infinite}
+.ifu-top{display:grid;gap:4px;padding-bottom:12px;border-bottom:3px solid #0E1328}
+.ifu-top b{font:900 24px/1.02 var(--font-d);text-transform:uppercase;letter-spacing:-.01em}
+.ifu-top span{display:block;text-align:right;font:700 17px/1.25 var(--font-b)}
+.ifu-art{display:block;width:100%;height:auto;margin:12px 0 6px}
+.ifu-hold{stroke-dasharray:1;stroke-dashoffset:1;animation:ifuHold 3.2s linear infinite}
+@keyframes ifuHold{0%{stroke-dashoffset:1}80%,100%{stroke-dashoffset:0}}
+.ifu-ripple{opacity:0;animation:ifuRip 3.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ifuRip{0%,78%{opacity:0;transform:scale(.8)}86%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
+.ifu-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ifu-cols>div{display:flex;flex-direction:column;gap:6px;border-top:5px solid var(--c);padding-top:8px}
+.ifu-cols .rtl{align-items:flex-end}
+.ic-tag{font:900 13px/1 var(--font-d);font-style:normal;color:#0E1328;margin-bottom:2px}
+.ic-b{display:block;height:7px;width:var(--w);border-radius:2px;background:rgba(14,19,40,.72)}
+.ifu-warn{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 12px;background:var(--gold);border-radius:14px 0 14px 0}
+.ifu-warn svg{width:30px;height:30px;flex:none}
+.ifu-warn span{flex:1;display:grid;gap:6px}.ifu-warn i{display:block;height:9px;width:var(--w);border-radius:2px;background:#0E1328}
+.ifu-syms{display:flex;gap:8px;margin-top:12px}
+.ifu-syms span{display:inline-flex;align-items:center;border:2px solid #0E1328;border-radius:3px;padding:5px 8px;font:700 13px/1 var(--font-b)}
+.ifu-syms svg{width:15px;height:15px}
+.hero-character .minime-stand{margin:0 0 0 -54px}
+/* the work order */
+.band-offer{z-index:2;isolation:isolate}
+.wo{background:var(--wo-paper);color:#0E1328;border-radius:28px 0 28px 0;overflow:hidden;box-shadow:14px 14px 0 var(--acc-sh)}
+.wo-head{display:flex;align-items:center;gap:14px;padding:18px 28px;background:#0E1328;color:#fff}
+.wo-head b{font:900 22px/1 var(--font-d);text-transform:uppercase;color:var(--acc)}
+.wo-head>span:last-child{margin-left:auto;font:600 15px var(--font-b);color:rgba(246,244,255,.8)}
+.wo-punch{width:18px;height:18px;flex:none;border-radius:50%;background:var(--o-bg)}
+.wo-cols,.wo-list li{display:grid;grid-template-columns:44px minmax(0,1.05fr) minmax(0,1.6fr) minmax(0,.9fr);gap:20px;align-items:center;padding:16px 28px}
+.wo-cols{padding-top:14px;padding-bottom:12px;border-bottom:3px solid #0E1328;font:900 15px/1 var(--font-d);text-transform:uppercase;color:rgba(14,19,40,.72)}
+.wo-cols span:first-child{grid-column:2}
+.wo-list{list-style:none}
+.wo-list li{border-bottom:2px dashed rgba(14,19,40,.18)}
+.wo-list li:last-child{border-bottom:0}
+.wo-list .i3{width:40px;height:40px;color:#0E1328}
+.wo-list b{font:900 18px/1.25 var(--font-d)}
+.wo-list li>span{font-size:16px;line-height:1.5;color:rgba(14,19,40,.82)}
+.wo-list em{font:700 15px/1.35 var(--font-b);font-style:normal;color:var(--acc-ink)}
+.wo-list .wo-free{background:var(--free-bg);color:var(--free-ink);border-bottom:0}
+.wo-free .i3{color:var(--free-ink)}.wo-free>span,.wo-free em{color:var(--free-ink)}
+.wo-stub{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 28px;border-top:3px dashed rgba(14,19,40,.35);background:rgba(14,19,40,.05)}
+.wo-stub p{font-size:17px;line-height:1.55;max-width:560px}
+.terms.one{grid-template-columns:1fr}
+.terms.one p{max-width:760px}
+.band-offer .terms h3::before{background:var(--acc)!important}
+.quote::before{color:var(--acc)}
+.pin,.c-notes b{background:var(--acc);box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.c-box{box-shadow:14px 14px 0 var(--acc-sh)}
+html[data-look=c] .c-box{box-shadow:14px 14px 0 var(--night)}
+html[data-look=b] .c-box{box-shadow:14px 14px 0 var(--violet)}
+@media(max-width:980px){.hero-character{min-height:0;padding:20px 0 0;flex-wrap:nowrap;justify-content:center}.ifu{margin:0 0 36px}.hero-character::before{top:36px}}
+@media(max-width:760px){.wo-cols{display:none}.wo-list li{grid-template-columns:40px 1fr;gap:6px 14px;padding:16px 18px}.wo-list li>span,.wo-list em{grid-column:2}.wo-list .i3{grid-row:1/span 3;align-self:start}.wo-head{padding:16px 18px}.wo-head>span:last-child{display:none}.wo-stub{padding:18px}}
+@media(max-width:700px){
+  .hero h1{order:1}.river-h{order:2}.hero-sub{order:3}.hero-offer{order:4}.hero-actions{order:5}.stats{order:9}
+  .ifu{grid-row:6;grid-column:1/-1;justify-self:start;align-self:end;width:min(300px,76%);margin:10px 0 30px 2px;transform:rotate(-3deg)}
+  .hero-character .minime-stand{grid-row:6;grid-column:1/-1;justify-self:end;align-self:end;margin:0 -4px 12px 0}
+  .ifu-sheet{padding:16px 14px 14px;box-shadow:8px 8px 0 var(--acc-sh)}
+  .ifu-top b{font-size:19px}.ifu-top span{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.ifu-sheet,.ifu-hold,.ifu-ripple{animation:none}.ifu-hold{stroke-dashoffset:.25}}
 </style>
 </head>
 <body>
@@ -506,7 +586,7 @@ html.still .rv-cur{animation-play-state:paused!important}
       <a class="hm" href="#proof">Medical work</a>
       <a class="hm" href="#offer">What I deliver</a>
       <button class="still-btn" id="still-btn" type="button" aria-label="Pause motion" title="Pause motion"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button>
-      <a class="nav-cta" href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet">Let's talk</a>
+      <a class="nav-cta" href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet">Send a label</a>
     </div>
   </div>
 </nav>
@@ -515,43 +595,40 @@ html.still .rv-cur{animation-play-state:paused!important}
 <section class="hero" aria-labelledby="h">
   <div class="wrap">
     <div class="hero-content">
-      <h1 id="h"><span class="ln"><span style="--d:.1s">Instructions</span></span><span class="ln"><span style="--d:.2s">patients can</span></span><span class="ln"><span style="--d:.3s">actually follow</span></span></h1>
+      <h1 id="h"><span class="ln"><span style="--d:.1s">Device instructions</span></span><span class="ln"><span style="--d:.2s">patients can follow,</span></span><span class="ln"><span style="--d:.3s">in three languages</span></span></h1>
       <svg class="river-h fade-in" style="--d:.45s" viewBox="0 0 420 34" aria-hidden="true" focusable="false"><g fill="none" stroke-width="4" stroke-linecap="square"><path class="rv r1" pathLength="1" d="M2 6C90 6 120 14 210 14S330 6 418 6"/><path class="rv r2" pathLength="1" d="M2 14C90 14 120 22 210 22S330 14 418 14"/><path class="rv r3" pathLength="1" d="M2 22C90 22 120 30 210 30S330 22 418 22"/><path class="rv-cur" pathLength="1" d="M2 14C90 14 120 22 210 22S330 14 418 14"/></g></svg>
-      <p class="hero-sub fade-in" style="--d:.5s">I'm Dave Markovich. I design labels, instructions for use (IFU) and patient app screens for medical devices, laid out so people with low vision and no medical background can follow them. Hebrew is the base in Israel, and about one in five people here is Arab, so the same carton can carry Arabic and English beside it.</p>
+      <p class="hero-sub fade-in" style="--d:.5s">I'm Dave Markovich. I design labels, instructions for use (IFU) and patient app screens for medical devices, in Hebrew, Arabic and English, laid out so people with low vision and no medical background can follow them.</p>
       <p class="hero-offer fade-in" style="--d:.6s"><b>For medical device companies:</b> send me one label or leaflet and I'll review it for free. A leaflet already on the market works fine, and I'm happy to sign your NDA first. My email: <a class="u" href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a></p>
       <div class="hero-actions fade-in" style="--d:.7s">
         <a class="btn btn-primary" href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet">Send me a label or leaflet
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-ghost" href="#proof">See the medical work I led</a>
       </div>
-      <p class="stats fade-in" style="--d:.8s">About one in five people in Israel is Arab: 2.157 million, 21.1% of the population. <cite>(<a href="https://www.cbs.gov.il/he/mediarelease/DocLib/2026/117/11_26_117e.pdf" target="_blank" rel="noopener">Israel Central Bureau of Statistics, April 2026<span class="sr"> (opens in a new tab)</span></a>)</cite></p>
+      <p class="stats fade-in" style="--d:.8s">About one in five people in Israel is Arab: 2.157 million, 21.1% of the population, so one carton often needs Arabic beside the Hebrew. <cite>(<a href="https://www.cbs.gov.il/he/mediarelease/DocLib/2026/117/11_26_117e.pdf" target="_blank" rel="noopener">Israel Central Bureau of Statistics, April 2026<span class="sr"> (opens in a new tab)</span></a>)</cite></p>
     </div>
 
     <div class="hero-character">
-      <div class="lvl fade-in" id="lvl" style="--d:.4s" role="img" aria-label="Career level 20 plus: studio founded 2007, 10 years in HealthTech, the VIBRANT app and brand, now medical device materials">
-        <div class="lvl-head"><b>Level 20+</b><span>20+ years, 10 in HealthTech</span></div>
-        <div class="lvl-track" aria-hidden="true"><i class="lvl-fill" id="lvl-fill"></i>
-          <span class="lvl-node" style="--x:4%;--c:#9b59f7"></span><span class="lvl-node" style="--x:36%;--c:#fff"></span><span class="lvl-node" style="--x:68%;--c:#2fb7c9"></span><span class="lvl-node end" style="--x:calc(100% - 9px);--c:#8be36a"></span>
-        </div>
-        <ol class="lvl-ms" aria-hidden="true">
-          <li style="--x:4%"><b>2007</b>Studio</li>
-          <li style="--x:36%"><b>HealthTech</b>10 years</li>
-          <li style="--x:68%"><b>VIBRANT</b>App and brand</li>
-          <li style="--x:100%"><b>Now</b>Medtech</li>
-        </ol>
-      </div>
-
-      <div class="hero-dev fade-in" style="--d:.5s">
-        <div class="rig"><div class="ph"><div class="bez"><div class="scr">
-          <div class="hero-media" id="hero-media">
-            <img class="cur" src="/assets/work/vibrant/play/home.webp" alt="VIBRANT app home screen: this week's status, bowel movement report chart and treatment schedule" width="720" height="1456">
-            <img data-src="/assets/work/vibrant/play/calendar.webp" aria-hidden="true" alt="VIBRANT app calendar: capsule activation date and time" width="720" height="1456">
-            <img data-src="/assets/work/vibrant/play/learn.webp" aria-hidden="true" alt="VIBRANT app learning screen: short articles and a video about chronic constipation" width="720" height="1456">
-            <img data-src="/assets/work/vibrant/play/report.webp" aria-hidden="true" alt="VIBRANT app report form with large answer buttons and drawings" width="720" height="1456">
+      <div class="ifu fade-in" style="--d:.45s" role="img" aria-label="Illustration of a leaflet with instructions for use in English, Arabic and Hebrew: one step drawing shared by all three languages, a large-print warning and the ISO symbols. Not a real product.">
+        <div class="ifu-sheet" aria-hidden="true">
+          <div class="ifu-top"><b>Instructions for use</b><span lang="ar" dir="rtl">تعليمات الاستخدام</span><span lang="he" dir="rtl">הוראות שימוש</span></div>
+          <svg class="ifu-art" viewBox="0 0 320 140" focusable="false">
+            <path d="M34 34h118a24 24 0 0 1 24 24v58H58a24 24 0 0 1-24-24z" fill="#0E1328"/>
+            <path d="M50 48h62v36H50z" fill="#2FB7C9"/><path d="M58 58h30M58 66h44M58 74h22" stroke="#0E1328" stroke-width="4"/>
+            <circle cx="146" cy="84" r="15" fill="#F5C84B"/>
+            <circle class="ifu-hold" cx="146" cy="84" r="23" pathLength="1" fill="none" stroke="#9B59F7" stroke-width="5" transform="rotate(-90 146 84)"/>
+            <path class="ifu-ripple" d="M118 60a36 36 0 0 0 0 48M174 60a36 36 0 0 1 0 48" fill="none" stroke="#2FB7C9" stroke-width="3"/>
+            <path d="M262 26C238 30 214 44 192 66" fill="none" stroke="#5A2FC2" stroke-width="7"/>
+            <path d="M178 80l6-24 17 17z" fill="#5A2FC2"/>
+            <text x="246" y="112" fill="#0E1328" font-size="40" font-family="neutronic-rounded-black,system-ui" font-weight="900">3 s</text>
+          </svg>
+          <div class="ifu-cols">
+            <div style="--c:var(--violet)"><i class="ic-tag">EN</i><i class="ic-b" style="--w:94%"></i><i class="ic-b" style="--w:80%"></i><i class="ic-b" style="--w:62%"></i></div>
+            <div class="rtl" style="--c:var(--cyan)"><i class="ic-tag">AR</i><i class="ic-b" style="--w:90%"></i><i class="ic-b" style="--w:84%"></i><i class="ic-b" style="--w:56%"></i></div>
+            <div class="rtl" style="--c:var(--ocean)"><i class="ic-tag">HE</i><i class="ic-b" style="--w:88%"></i><i class="ic-b" style="--w:76%"></i><i class="ic-b" style="--w:60%"></i></div>
           </div>
-          <i class="glare"></i></div></div></div></div>
-        <span class="shade" aria-hidden="true"></span>
-        <span class="dev-cap"><b>68%+</b> retention from my VIBRANT app design<small>ACG 2024 research. Sample data on screen.</small></span>
+          <div class="ifu-warn"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3l10 18H2z" fill="none" stroke="#0E1328" stroke-width="2.6" stroke-linejoin="miter"/><path d="M12 10v5M12 17.5v.5" stroke="#0E1328" stroke-width="2.6"/></svg><span><i style="--w:92%"></i><i style="--w:64%"></i></span></div>
+          <div class="ifu-syms"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21V10l6 4v-4l6 4V3h3v4h2V3h3v18z"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 5h7a3 3 0 013 3v12a2 2 0 00-2-2H2zM22 5h-7a3 3 0 00-3 3v12a2 2 0 012-2h8z"/></svg></span><span>LOT</span><span>REF</span></div>
+        </div>
       </div>
 
       <div class="minime-stand fade-in" style="--d:.6s">
@@ -588,8 +665,8 @@ html.still .rv-cur{animation-play-state:paused!important}
   <div class="river-div reveal rd-top" aria-hidden="true"><svg viewBox="0 0 1200 30" preserveAspectRatio="none" focusable="false"><g fill="none" stroke-width="4" stroke-linecap="square" vector-effect="non-scaling-stroke"><path class="rv r1" pathLength="1" vector-effect="non-scaling-stroke" d="M0 5C260 5 380 17 600 17S940 5 1200 5"/><path class="rv r2" pathLength="1" vector-effect="non-scaling-stroke" d="M0 13C260 13 380 25 600 25S940 13 1200 13"/><path class="rv r3" pathLength="1" vector-effect="non-scaling-stroke" d="M0 21C260 21 380 33 600 33S940 21 1200 21"/></g></svg></div>
   <div class="wrap">
     <div class="stage-head">
-      <h2 id="pr-h" class="reveal">Looking good is easy, working well is the job</h2>
-      <p class="lede reveal">I led the UX/UI design of the VIBRANT app, and the brand, packaging and marketing for VIBRANT and AposHealth. These were in-house roles.</p>
+      <h2 id="pr-h" class="reveal">I have done this for a medical device before</h2>
+      <p class="lede reveal">More than 20 years in product design, 10 of them in HealthTech. I led the UX/UI design of the VIBRANT app, and the brand, packaging and marketing for VIBRANT and AposHealth. These were in-house roles.</p>
     </div>
     <blockquote class="quote reveal">
       <p>There I learned the difference between a product that looks good and a product that works well. My design helped bring 68%+ retention.</p>
@@ -617,8 +694,8 @@ html.still .rv-cur{animation-play-state:paused!important}
         </ul>
         <div class="bars reveal" role="group" aria-labelledby="br-h">
           <h3 id="br-h">Refill reorders, VIBRANT patients</h3>
-          <div class="bar-row"><b>With the app</b><div class="bar-t" aria-hidden="true"><i style="--w:68%;--c:var(--green)"></i></div><em>68%</em></div>
-          <div class="bar-row"><b>Without</b><div class="bar-t" aria-hidden="true"><i style="--w:34%;--c:var(--grape)"></i></div><em>34%</em></div>
+          <div class="bar-row"><b>With the app</b><div class="bar-t" aria-hidden="true"><i style="--w:68%;--c:var(--gold)"></i></div><em>68%</em></div>
+          <div class="bar-row"><b>Without</b><div class="bar-t" aria-hidden="true"><i style="--w:34%;--c:var(--vlight)"></i></div><em>34%</em></div>
           <p>68% of VIBRANT patients using the app reordered refills, against 34% without it (research presented at ACG 2024). This shows an association; it was not a controlled trial. <a href="/work/healthtech.html">Full HealthTech case study</a></p>
         </div>
       </div>
@@ -670,24 +747,31 @@ html.still .rv-cur{animation-play-state:paused!important}
   <div class="wrap">
     <div class="stage-head">
       <h2 id="of-h" class="reveal">From the carton to the app, one clear voice</h2>
-      <p class="lede reveal">Here is what I can take on for your team, one part or all of it.</p>
+      <p class="lede reveal">Here is what I can take on for your team, line by line. Pick one part or all of it.</p>
     </div>
-    <ul class="offer-grid">
-      <li class="svc feat reveal"><svg class="i3" style="--so:var(--vink)" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i3-lens"/></svg>
-        <div><b>A free first review</b><span>I mark up one label or leaflet you send me and tell you what I would fix first.</span></div></li>
-      <li class="svc reveal"><svg class="i3" style="--so:var(--cyan)" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i3-langs"/></svg>
-        <div><b>Label and instructions for use in three languages</b><span>Hebrew, Arabic and English laid out with the same care from your translator's text, right to left done properly.</span></div></li>
-      <li class="svc reveal"><svg class="i3" style="--so:var(--violet)" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i3-eye"/></svg>
-        <div><b>Large print and low-vision versions</b><span>Contrast checked, type sized for older eyes, a drawing for every step.</span></div></li>
-      <li class="svc reveal"><svg class="i3" style="--so:var(--ocean)" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i3-phone"/></svg>
-        <div><b>Patient app and website screens</b><span>Designed to the Israeli accessibility standard IS 5568 (WCAG 2.0 AA).</span></div></li>
-      <li class="svc reveal"><svg class="i3" style="--so:var(--gold)" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i3-doc"/></svg>
-        <div><b>Print files and an accessible PDF</b><span>Print-ready files, plus a tagged PDF for electronic instructions.</span></div></li>
-      <li class="svc reveal"><svg class="i3" style="--so:var(--violet)" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i3-link"/></svg>
-        <div><b>One look from carton to app</b><span>The carton, the leaflet, the app and the website read as one brand.</span></div></li>
-    </ul>
-    <div class="terms">
-      <div class="reveal"><h3>Price</h3><p>A fixed price, set after I see your files, with every line of the work written out.</p></div>
+    <div class="wo reveal">
+      <div class="wo-head"><span class="wo-punch" aria-hidden="true"></span><b>Work order</b><span>Patient materials for one device</span></div>
+      <div class="wo-cols" aria-hidden="true"><span>Item</span><span>What you get</span><span>Delivered as</span></div>
+      <ul class="wo-list">
+      <li class="wo-free"><svg class="i3" style="--so:var(--free-so)" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i3-lens"/></svg>
+        <b>A free first review</b><span>I mark up one label or leaflet you send me and tell you what I would fix first.</span><em><span class="sr">Delivered as: </span>A written review</em></li>
+      <li><svg class="i3" style="--so:var(--acc)" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i3-langs"/></svg>
+        <b>Label and IFU in three languages</b><span>Hebrew, Arabic and English laid out with the same care from your translator's text, right to left done properly.</span><em><span class="sr">Delivered as: </span>Print-ready artwork for each language</em></li>
+      <li><svg class="i3" style="--so:var(--acc)" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i3-eye"/></svg>
+        <b>Large print and low vision</b><span>Contrast checked, type sized for older eyes, a drawing for every step.</span><em><span class="sr">Delivered as: </span>Large-print artwork</em></li>
+      <li><svg class="i3" style="--so:var(--acc)" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i3-phone"/></svg>
+        <b>Patient app and website screens</b><span>Designed to the Israeli accessibility standard IS 5568 (WCAG 2.0 AA).</span><em><span class="sr">Delivered as: </span>Screens and a spec</em></li>
+      <li><svg class="i3" style="--so:var(--acc)" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i3-doc"/></svg>
+        <b>Print files and an accessible PDF</b><span>Print-ready files, plus a tagged PDF for electronic instructions.</span><em><span class="sr">Delivered as: </span>Print files and a tagged PDF</em></li>
+      <li><svg class="i3" style="--so:var(--acc)" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i3-link"/></svg>
+        <b>One look from carton to app</b><span>The carton, the leaflet, the app and the website read as one brand.</span><em><span class="sr">Delivered as: </span>A short style sheet</em></li>
+      </ul>
+      <div class="wo-stub">
+        <p><b>Price:</b> a fixed price, set after I see your files, with every line of the work written out.</p>
+        <a class="btn btn-primary" href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet">Send me a label or leaflet</a>
+      </div>
+    </div>
+    <div class="terms one">
       <div class="reveal"><h3>What stays with you</h3><p>Translation and regulatory sign-off stay with your translator and your QA/RA team. I set their text, flag any line that breaks in layout, and keep every artwork versioned for your change control, with ISO&nbsp;15223&#8209;1 symbols.</p></div>
     </div>
   </div>
@@ -705,8 +789,8 @@ html.still .rv-cur{animation-play-state:paused!important}
           </defs>
           <g class="ct-aura"><circle cx="433.5" cy="113" r="70" stroke="#8be36a"/><circle cx="433.5" cy="113" r="70" stroke="#2fb7c9"/><circle cx="433.5" cy="113" r="70" stroke="#9b59f7"/></g>
           <g>
-            <use class="ct-gl" href="#ctL" fill="#ff2bd6" fill-rule="evenodd"/>
-            <use class="ct-gl" href="#ctL" fill="#39ff8a" fill-rule="evenodd" style="animation-direction:reverse"/>
+            <use class="ct-gl" href="#ctL" fill="#9B59F7" fill-rule="evenodd"/>
+            <use class="ct-gl" href="#ctL" fill="#2FB7C9" fill-rule="evenodd" style="animation-direction:reverse"/>
             <use class="ct-letters" href="#ctL" fill-rule="evenodd"/>
           </g>
           <image class="ct-heart" href="/assets/studio/heart-on-dark.png" x="355.5" y="60" width="156" height="113.4"/>
@@ -720,11 +804,6 @@ html.still .rv-cur{animation-play-state:paused!important}
           <a href="mailto:dave@3shamrocks.com"><svg aria-hidden="true"><use href="#s-mail"/></svg>dave@3shamrocks.com</a>
           <a href="https://www.linkedin.com/in/davemarkovich/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#s-in"/></svg>LinkedIn</a>
         </div>
-        <figure class="g-quotes reveal">
-          <blockquote>&ldquo;Professional, creative and charming.&rdquo;</blockquote>
-          <blockquote>&ldquo;Thank you for your professional, courteous and patient service.&rdquo;</blockquote>
-          <figcaption><a href="https://maps.google.com/?cid=18334575276684160102" target="_blank" rel="noopener"><span class="g-star" aria-hidden="true">★</span> Google reviews, translated from Hebrew</a></figcaption>
-        </figure>
       </div>
     </div>
   </div>
@@ -735,9 +814,9 @@ html.still .rv-cur{animation-play-state:paused!important}
 <symbol id="i3-phone" viewBox="0 0 24 24"><path class="so" style="fill:var(--so);stroke:none" d="M9 6h6v7H9z"/><path d="M6 2h12v20H6zM10.5 18h3"/></symbol>
 <symbol id="i3-box" viewBox="0 0 24 24"><path class="so" style="fill:var(--so);stroke:none" d="M3 7l9-4 9 4-9 4z"/><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></symbol>
 <symbol id="i3-book" viewBox="0 0 24 24"><path class="so" style="fill:var(--so);stroke:none" d="M15.5 4h4v8l-2-1.6-2 1.6z"/><path d="M2 4h7a3 3 0 013 3v13a2 2 0 00-2-2H2zM22 4h-7a3 3 0 00-3 3v13a2 2 0 012-2h8z"/></symbol>
-<symbol id="i3-lens" viewBox="0 0 24 24"><circle class="so" cx="10" cy="10" r="3.2"/><circle cx="10" cy="10" r="7"/><path d="M15.4 15.4L21 21"/></symbol>
+<symbol id="i3-lens" viewBox="0 0 24 24"><circle class="so" style="fill:var(--so);stroke:none" cx="10" cy="10" r="3.2"/><circle cx="10" cy="10" r="7"/><path d="M15.4 15.4L21 21"/></symbol>
 <symbol id="i3-langs" viewBox="0 0 24 24"><path class="so" style="fill:var(--so);stroke:none" d="M14 19l4.4-3.4v6.8z"/><path d="M3 4h7M3 8h7M3 12h4.5M14 4h7M16.5 8h4.5M18 12h3M3 19h7M7.4 16.4L10 19l-2.6 2.6M18 19h3"/></symbol>
-<symbol id="i3-eye" viewBox="0 0 24 24"><circle class="so" cx="12" cy="12" r="3.4"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></symbol>
+<symbol id="i3-eye" viewBox="0 0 24 24"><circle class="so" style="fill:var(--so);stroke:none" cx="12" cy="12" r="3.4"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></symbol>
 <symbol id="i3-doc" viewBox="0 0 24 24"><path class="so" style="fill:var(--so);stroke:none" d="M14.5 2v5h5z"/><path d="M5 2h9.5L19 6.5V22H5zM9 12h6M9 16h4"/></symbol>
 <symbol id="i3-link" viewBox="0 0 24 24"><path class="so" style="fill:var(--so);stroke:none" d="M16.5 5.5h3v5h-3z"/><path d="M2.5 8h8v13h-8zM15 3h6v13h-6zM10.5 13H15M5.5 12h2.5"/></symbol>
 </defs></svg>
@@ -791,7 +870,7 @@ html.still .rv-cur{animation-play-state:paused!important}
   /* level bar fills node by node, as on the home page */
   var fill=document.getElementById('lvl-fill'),nodes=[].slice.call(document.querySelectorAll('.lvl-node')),ms=[].slice.call(document.querySelectorAll('.lvl-ms li')),X=[4,36,68,100];
   function light(k){nodes[k].classList.add('on');ms[k].classList.add('on')}
-  if(RM){fill.style.width='100%';nodes.forEach(function(n,k){light(k)})}
+  if(!fill){}else if(RM){fill.style.width='100%';nodes.forEach(function(n,k){light(k)})}
   else{var i=0;setTimeout(function next(){fill.style.width=X[i]+'%';setTimeout(function(){light(i);i++;if(i<X.length)setTimeout(next,240);else document.getElementById('lvl').classList.add('full')},i?720:480)},700)}
   /* phone: the real VIBRANT screens take turns, as the home phone does */
   var imgs=[].slice.call(document.querySelectorAll('#hero-media img')),k=0;
