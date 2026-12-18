@@ -402,6 +402,14 @@ A deliberate exception is allowed only with a reason the reviewer can read:
 - **Values change only in `tokens.json`**, then `node tools/3sds-tokens.js`; `node tools/3sds-tokens.js --check` fails when 3sds.css is stale.
 - **Supersedes:** where they conflict, this bible wins over `ops/brain/brandos/3SDS-LIVE.md` (v5-live), `DS-COMPLIANCE-SNAPSHOT.md` (v3: Heebo/Assistant as Hebrew faces, copyright line without Dave's name) and the brandos scorer genome (violet `#8239EA`, retired). Those files get a pointer here once Dave approves v2.
 
+### Brand depth bar (Dave Markovich, 18 Dec 2026)
+Every studio page, post and product screen meets all five before anyone sees it:
+1. **Palette, extensively:** at least 4 of the 5 logo hue families (navy, violet, ocean/teal, leaf/mint, gold) painted as section blocks, bands or stickers, not only as text. Checked by `brand/palette-thin`.
+2. **Original assets:** icons drawn for the page (one stroke style, palette inks), the real Mini-me once, real photos or screenshots. Adobe (Illustrator, Photoshop, After Effects, Firefly) for anything raster or animated. No stock, no icon-font defaults.
+3. **One interactive or animated piece that carries the message** (a drag slider, a counter, a sheet that ticks itself), not decoration. Reduced motion respected.
+4. **Verbal depth:** the customer's words, Dave's first person, one idea per line, numbers that are real and sourced.
+5. **Audit loop:** each live page and campaign is re-scored against real results (replies, clicks, paid) at least weekly by the evening scorecard, and the lowest-scoring part is rebuilt first.
+
 ### NEEDS YOUR EYES (Dave)
 1. Studio ground moves from flat black `#000` to night navy `#0E1328` with deep-violet bands (from your logo tile). Yes or keep black?
 2. 3S Meruba Black becomes the studio headline face (today the site uses Neutronic Rounded). Yes or keep Neutronic?
@@ -419,6 +427,7 @@ A deliberate exception is allowed only with a reason the reviewer can read:
 | 15 Dec 2026 | headlines never thin: one heavy face, matching glyph weight | section 4, `type/thin-headline` |
 | 17 Dec 2026 | rules alone failed: make right the default, wrong detectable | this v2 |
 | 18 Dec 2026 | medtech page "branded 3shamrocks, but doesn't look like 3shamrocks brand identity at all": it used the pending Meruba proposal and navy flat ground instead of the live home look | section 4 note, gate step 9, `brand/off-live-studio` |
+| 18 Dec 2026 | "Not branded enough": demand deeper visual and verbal brand language, the palette used extensively, original assets from Adobe and our own tools, animation and interactive assets, never default design, and a regular audit on real results | section 12 "Brand depth bar", `brand/palette-thin` (4+ hue families as backgrounds), golden reference `drafts/fix/` |
 
 ---
 

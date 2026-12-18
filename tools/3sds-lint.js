@@ -766,6 +766,18 @@ function lintFile(file) {
       if (studio) {
         if (!/neutronic-rounded/.test(raw)) add('P1', 'brand/off-live-studio', file, 1, 'Studio page without the live headline face (neutronic-rounded-black). Match the live 3shamrocks.com home: its fonts, particle field, buttons, nav and footer (Dave, 18 Dec 2026).');
         if (/3S Meruba|--sds-font-display/.test(raw) && /h1|h2/.test(raw)) add('P1', 'brand/off-live-studio', file, 1, 'Studio page uses 3S Meruba, a pending proposal Dave has not approved (bible section 12, item 2). Use neutronic-rounded-black as on the live home.');
+        /* brand/palette-thin (Dave Markovich, 18 Dec 2026: "Not branded enough... always use brand colors pallet extensively").
+           A studio page must paint at least 4 hue families of the logo palette as backgrounds (blocks, bands, stickers),
+           not only as text. Families: navy, violet, ocean/teal, leaf/mint, gold. */
+        { const vars = {}; raw.replace(/--([\w-]+)\s*:\s*(#[0-9a-fA-F]{3,8})/g, (m, n, v) => { vars[n] = v; return m; });
+          const fam = new Set(); const hexes = [];
+          raw.replace(/background(?:-color|-image)?\s*:([^;}]*)/g, (m, v) => { (v.match(/#[0-9a-fA-F]{6}\b/g) || []).forEach(h => hexes.push(h)); (v.match(/var\(--([\w-]+)/g) || []).forEach(r => { const n = r.slice(6); if (vars[n]) hexes.push(vars[n]); }); return m; });
+          for (const h of hexes) { const r = parseInt(h.slice(1, 3), 16) / 255, g = parseInt(h.slice(3, 5), 16) / 255, b = parseInt(h.slice(5, 7), 16) / 255;
+            const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; if (d < 0.12) continue;
+            let hue = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; hue = (hue * 60 + 360) % 360;
+            fam.add(hue >= 245 && hue < 320 ? 'violet' : hue >= 212 && hue < 245 ? 'navy' : hue >= 170 && hue < 212 ? 'teal' : hue >= 70 && hue < 170 ? 'leaf' : hue >= 30 && hue < 70 ? 'gold' : 'other'); }
+          fam.delete('other');
+          if (fam.size < 4) add('P1', 'brand/palette-thin', file, 1, 'Studio page paints only ' + fam.size + ' palette hue families as backgrounds (' + [...fam].join(', ') + '). Use at least 4 of navy, violet, ocean/teal, leaf/mint, gold as blocks or bands (Dave, 18 Dec 2026: "use brand colors pallet extensively").'); }
       } }
     findings = findings.concat(out);
   }
