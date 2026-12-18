@@ -180,8 +180,8 @@ section.f figcaption{color:var(--sol-ink)}
 .store p{font-size:16px;line-height:1.45}
 .store .files{display:flex;flex-direction:column;gap:6px;margin-top:4px}
 .store .files span{display:flex;justify-content:space-between;padding:10px 12px;background:var(--sol-paper-2);font:700 14px/1.2 var(--sol-font-b)}
-.store .btn-s{align-self:flex-start;margin-top:auto;white-space:nowrap}
-.store .px{width:150px;margin:6px auto 0;display:block}
+.store .btn-s{align-self:flex-start;margin-top:auto;white-space:nowrap;font-size:17px;padding:12px 18px}
+.store .px{width:100px;margin:4px auto 0;display:block}
 .store .beat{display:block;width:100%;margin:-4px 0 8px}
 .row4{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr) minmax(0,.85fr);gap:24px;margin-top:36px;align-items:start}
 .post{aspect-ratio:1;background:var(--sol-yellow);position:relative;overflow:hidden;padding:28px;display:flex;flex-direction:column}
@@ -199,7 +199,8 @@ section.f figcaption{color:var(--sol-ink)}
 .cover.quo{background:var(--sol-paper);box-shadow:inset 0 0 0 3px var(--sol-ink)}
 .cover.quo .wm{width:150px;margin:0 auto}
 .cover.quo .t{margin-top:44px;font-size:54px}
-.cover.quo ul{list-style:none;padding:0;margin:auto 0 18px;text-align:left;font:900 17px/1.2 var(--sol-font-d)}
+.cover.quo ul{list-style:none;padding:0;margin:auto 0 18px;text-align:left;font:900 15px/1.2 var(--sol-font-d)}
+.cover.quo li span:first-child{white-space:nowrap;margin-right:12px}.cover.quo li span:last-child{text-align:right}
 .cover.quo li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--sol-line)}
 .cover.quo .st{background-color:var(--sol-yellow)}
 .apps2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;margin-top:36px;align-items:stretch}
@@ -223,9 +224,10 @@ section.f figcaption{color:var(--sol-ink)}
 .cord{position:relative;margin-top:20px}
 .tags{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 22px;align-items:start;padding-top:44px}
 .tags::before{content:"";position:absolute;left:0;right:0;top:12px;height:3px;background:var(--sol-ink)}
-.rt{position:relative;background:var(--sol-paper-2);padding:46px 20px 22px;--sol-hole:var(--sol-paper);--mt:0px;margin-top:var(--mt)}
-.rt::after{content:"";position:absolute;left:50%;top:calc(-32px - var(--mt));width:2px;height:calc(46px + var(--mt));background:var(--sol-ink)}
-.rt:nth-child(4n+1){transform:rotate(-1.6deg);--mt:6px}.rt:nth-child(4n+2){transform:rotate(1.2deg);--mt:22px}.rt:nth-child(4n+3){transform:rotate(-.8deg)}.rt:nth-child(4n){transform:rotate(1.8deg);--mt:14px}
+.rw{position:relative;--mt:0px;margin-top:var(--mt)}
+.rw::after{content:"";position:absolute;left:50%;top:calc(-32px - var(--mt));width:2px;height:calc(46px + var(--mt));background:var(--sol-ink);z-index:1}
+.rt{position:relative;background:var(--sol-paper-2);padding:46px 20px 22px;--sol-hole:var(--sol-paper);height:100%}
+.rw:nth-child(4n+1){--mt:6px}.rw:nth-child(4n+1) .rt{transform:rotate(-1.6deg)}.rw:nth-child(4n+2){--mt:22px}.rw:nth-child(4n+2) .rt{transform:rotate(1.2deg)}.rw:nth-child(4n+3) .rt{transform:rotate(-.8deg)}.rw:nth-child(4n){--mt:14px}.rw:nth-child(4n) .rt{transform:rotate(1.8deg)}
 .rt h3{font:900 22px/1.05 var(--sol-font-d);margin-bottom:10px}
 .rt p{font-size:15px;line-height:1.45}
 .rt i{display:block;height:10px;margin:16px -20px -22px;background:var(--k)}
@@ -387,15 +389,15 @@ footer{background:var(--sol-paper-2);font-size:14px;padding:22px 0}
  <section>
   <h2>Rules</h2>
   <div class="cord"><div class="tags">
-   <div class="rt sol-tag"><h3>THE TAG SIGNS EVERYTHING</h3><p>Clipped top corners, a punched hole that shows what is behind it, a dashed perforation with one pulse jump. Plain panels stay square.</p><i style="--k:var(--sol-blue)"></i></div>
-   <div class="rt sol-tag"><h3>ONE COLOUR, ONE TOOL</h3><p>Cobalt accessibility, brick new face, ochre revive, leaf monthly. The rising set of four appears only on the master mark, the free check and suite pages.</p><i style="--k:var(--sol-red)"></i></div>
-   <div class="rt sol-tag"><h3>CARBON DOES THE ACTION</h3><p>One carbon button per screen, two clipped corners and a bar block for the tool it starts.</p><i style="--k:var(--sol-yellow)"></i></div>
-   <div class="rt sol-tag"><h3>MERUBA SPEAKS, FORMA EXPLAINS</h3><p>Meruba for headlines, prices and names, Latin in capitals only. Forma for reading.</p><i style="--k:var(--sol-green)"></i></div>
+   <div class="rw"><div class="rt sol-tag"><h3>THE TAG SIGNS EVERYTHING</h3><p>Clipped top corners, a punched hole that shows what is behind it, a dashed perforation with one pulse jump. Plain panels stay square.</p><i style="--k:var(--sol-blue)"></i></div></div>
+   <div class="rw"><div class="rt sol-tag"><h3>ONE COLOUR, ONE TOOL</h3><p>Cobalt accessibility, brick new face, ochre revive, leaf monthly. The rising set of four appears only on the master mark, the free check and suite pages.</p><i style="--k:var(--sol-red)"></i></div></div>
+   <div class="rw"><div class="rt sol-tag"><h3>CARBON DOES THE ACTION</h3><p>One carbon button per screen, two clipped corners and a bar block for the tool it starts.</p><i style="--k:var(--sol-yellow)"></i></div></div>
+   <div class="rw"><div class="rt sol-tag"><h3>MERUBA SPEAKS, FORMA EXPLAINS</h3><p>Meruba for headlines, prices and names, Latin in capitals only. Forma for reading.</p><i style="--k:var(--sol-green)"></i></div></div>
   </div><div class="tags two">
-   <div class="rt sol-tag"><h3>BUFF GROUND, NO GLOW</h3><p>Colour fields give weight. No gradient, no glow and never a solid black band. The studio's own green stays on studio pages.</p><i style="--k:var(--sol-blue)"></i></div>
-   <div class="rt sol-tag"><h3>REAL PROOF ONLY</h3><p>Real checks, real numbers, the real Mini-me. Mockups carry no sample scores.</p><i style="--k:var(--sol-red)"></i></div>
-   <div class="rt sol-tag"><h3>HEBREW FIRST</h3><p>Hebrew layouts run right to left, tool order included. English pages carry Hebrew names only, never Hebrew sentences.</p><i style="--k:var(--sol-yellow)"></i></div>
-   <div class="rt sol-tag"><h3>READABLE BY EVERYONE</h3><p>Every text pair passes WCAG AA, and colour never carries meaning alone: each bar has its tool name next to it.</p><i style="--k:var(--sol-green)"></i></div>
+   <div class="rw"><div class="rt sol-tag"><h3>BUFF GROUND, NO GLOW</h3><p>Colour fields give weight. No gradient, no glow and never a solid black band. The studio's own green stays on studio pages.</p><i style="--k:var(--sol-blue)"></i></div></div>
+   <div class="rw"><div class="rt sol-tag"><h3>REAL PROOF ONLY</h3><p>Real checks, real numbers, the real Mini-me. Mockups carry no sample scores.</p><i style="--k:var(--sol-red)"></i></div></div>
+   <div class="rw"><div class="rt sol-tag"><h3>HEBREW FIRST</h3><p>Hebrew layouts run right to left, tool order included. English pages carry Hebrew names only, never Hebrew sentences.</p><i style="--k:var(--sol-yellow)"></i></div></div>
+   <div class="rw"><div class="rt sol-tag"><h3>READABLE BY EVERYONE</h3><p>Every text pair passes WCAG AA, and colour never carries meaning alone: each bar has its tool name next to it.</p><i style="--k:var(--sol-green)"></i></div></div>
   </div></div>
   <div class="states">
    <figure><a class="btn-s " href="#" onclick="return false"><i></i><span>FREE CHECK</span></a><figcaption>Rest. Carbon, two clipped corners, a bar block.</figcaption></figure>
