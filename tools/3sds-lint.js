@@ -757,6 +757,16 @@ function lintFile(file) {
     for (const el of doc.els) for (const a of ['fill', 'stroke', 'stop-color']) if (el.attrs[a]) { const pc = parseColor(el.attrs[a]); if (pc) ctx.colors.push({ c: pc, bg: false, line: lineOf(doc.lidx, el.start), file }); }
     const { add, out } = mk(doc); paletteChecks(ctx, file, add, doc);
     for (const el of doc.els) if (el.tag === 'link' && /fonts\.googleapis\.com/.test(el.attrs.href || '')) { const m = /family=(Inter|Roboto|Poppins|Montserrat|Open\+Sans)\b/i.exec(el.attrs.href); if (m) add('P2', 'type/banned-font', file, lineOf(doc.lidx, el.start), 'Loads "' + m[1].replace('+', ' ') + '", a banned default face.'); }
+    /* brand/off-live-studio (Dave Markovich, 18 Dec 2026: "branded 3shamrocks, but doesn't look like 3shamrocks brand identity at all").
+       A 3Shamrocks Studio page (title says 3Shamrocks Studio, not inside 3sds/ or a product folder) must match the live home page:
+       neutronic-rounded-black headlines and forma-djr text. 3S Meruba as the studio face is a pending proposal (bible section 12, item 2). */
+    { const raw = fs.readFileSync(file, 'utf8'); const rel = path.relative(process.cwd(), file).replace(/\\/g, '/');
+      const title = (/<title>([\s\S]*?)<\/title>/i.exec(raw) || [, ''])[1];
+      const studio = /3Shamrocks Studio/i.test(title) && !/^3sds\//.test(rel) && (/^drafts\//.test(rel) || !rel.includes('/'));
+      if (studio) {
+        if (!/neutronic-rounded/.test(raw)) add('P1', 'brand/off-live-studio', file, 1, 'Studio page without the live headline face (neutronic-rounded-black). Match the live 3shamrocks.com home: its fonts, particle field, buttons, nav and footer (Dave, 18 Dec 2026).');
+        if (/3S Meruba|--sds-font-display/.test(raw) && /h1|h2/.test(raw)) add('P1', 'brand/off-live-studio', file, 1, 'Studio page uses 3S Meruba, a pending proposal Dave has not approved (bible section 12, item 2). Use neutronic-rounded-black as on the live home.');
+      } }
     findings = findings.concat(out);
   }
   const A = collectAllows(doc, sheets);

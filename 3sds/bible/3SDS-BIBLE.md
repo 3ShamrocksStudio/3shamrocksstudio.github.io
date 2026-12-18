@@ -113,6 +113,8 @@ Weights: display **900** (never below 800), strong 700, UI 500, text 400.
 | **HUD, numbers, data labels** | **3S Rogue Condensed** (`3sds/type/`) | `Arial Narrow`, `Arial` | Latin and digits only; 16px and up; levels, scores, days, timers, axis labels. Never placed directly above a heading (that is an eyebrow). |
 | **Reading text, EN and HE** | **Forma DJR Hebrew Text** (Adobe kit clg6guu: 400, 500, 700) | `Segoe UI`, `Arial Hebrew`, `Arial` | 17px / 1.6; one family for both languages so a line never switches face. |
 
+**Live studio look wins until Dave approves (18 Dec 2026).** Studio pages on 3shamrocks.com (home, offers, case studies, drafts) match the live home page: `neutronic-rounded-black` uppercase headlines, `forma-djr-hebrew-text` reading text, the leaf, teal and grape particle field, the career level bar, the tilted phone with Mini-me, green primary and white ghost buttons, 3px corners, the home nav and footer. 3S Meruba as the studio face is a proposal (section 12, item 2) and is not used on studio pages until Dave says yes. Products keep their own faces (section 9). Linter: `brand/off-live-studio` (P1).
+
 Hebrew pairing: Meruba Black for Hebrew headlines (same squarish heavy build as its Latin), Forma DJR Hebrew Text for reading. `omnes-hebrew` Black is the fallback where Meruba cannot load (Typekit pages).
 
 **Never as a display face:** Inter, Roboto, Poppins, Montserrat, Open Sans, Lato, Arial, Helvetica, system-ui and other OS defaults, Space Grotesk, Bricolage Grotesque (retired 1 Dec), Playfair, Fraunces, Instrument Serif, Cormorant, DM Serif, EB Garamond. Heebo and Assistant are body faces only.
@@ -387,7 +389,8 @@ A deliberate exception is allowed only with a reason the reviewer can read:
 6. **Visual support:** every section has its visual (section 7). One entrance animation.
 7. **Truth:** every number, screen and claim real, current and sourced; examples labelled.
 8. **IP:** copyright meta + visible line; client assets credited.
-9. **Report:** one line per check, PASS or FAIL, plus the lint summary. Tag anything that needs Dave **NEEDS YOUR EYES**.
+9. **Live match (studio pages):** screenshot the page next to the live 3shamrocks.com home at the same size. Same fonts, ground, buttons, nav, footer and signature devices, or it does not go to Dave. A proposal that is still under NEEDS YOUR EYES is never used as if approved.
+10. **Report:** one line per check, PASS or FAIL, plus the lint summary. Tag anything that needs Dave **NEEDS YOUR EYES**.
 
 ---
 
@@ -415,6 +418,7 @@ A deliberate exception is allowed only with a reason the reviewer can read:
 | 17 Dec 2026 | Dave decides from pictures, never from words: every design question comes as side-by-side images | section 12 |
 | 15 Dec 2026 | headlines never thin: one heavy face, matching glyph weight | section 4, `type/thin-headline` |
 | 17 Dec 2026 | rules alone failed: make right the default, wrong detectable | this v2 |
+| 18 Dec 2026 | medtech page "branded 3shamrocks, but doesn't look like 3shamrocks brand identity at all": it used the pending Meruba proposal and navy flat ground instead of the live home look | section 4 note, gate step 9, `brand/off-live-studio` |
 
 ---
 
