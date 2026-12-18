@@ -39,12 +39,12 @@ h2{font:900 46px/1 var(--sol-font-d);margin-bottom:30px}
 .alpha.en{font-size:clamp(18px,calc(2.6vw - 5px),36px);margin-top:12px;white-space:nowrap}
 .alpha.num{font-size:clamp(18px,calc(2.6vw - 5px),36px);margin-top:4px;white-space:nowrap}
 .spec{background:var(--sol-paper-2);padding:30px 30px 26px}
-.spec p{font-size:17px;color:var(--sol-ink-2)}
+.spec p{font-size:17px;color:var(--sol-ink)}
 .spec p+p{margin-top:14px}
 .spec b{color:var(--sol-ink)}
 .weights{display:flex;align-items:flex-end;gap:22px;margin:4px 0 22px}
 .weights span{font:900 120px/1 var(--sol-font-d)}
-.weights small{font:700 14px/1.3 var(--sol-font-b);color:var(--sol-ink-2);max-width:12em}
+.weights small{font:700 14px/1.3 var(--sol-font-b);color:var(--sol-ink);max-width:12em}
 /* character */
 .cast{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:48px;align-items:end;background:var(--sol-yellow);color:var(--sol-ink);padding:44px 48px 0;position:relative}
 .cast::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:var(--sol-strips-x) left bottom/100% 12px no-repeat,var(--sol-paper)}
@@ -52,7 +52,7 @@ h2{font:900 46px/1 var(--sol-font-d);margin-bottom:30px}
 .cast .px{filter:drop-shadow(2px 0 0 #EFE5C8) drop-shadow(-2px 0 0 #EFE5C8) drop-shadow(0 2px 0 #EFE5C8) drop-shadow(0 -2px 0 #EFE5C8)}
 .cast figcaption{font:700 15px/1.4 var(--sol-font-b);color:var(--sol-ink);margin-top:14px;max-width:17em}
 .cast figcaption b{display:block;font:900 26px/1 var(--sol-font-d);color:var(--sol-ink);margin-bottom:6px}
-.cast .how{align-self:center;padding-bottom:36px;font-size:17px;color:var(--sol-ink);max-width:34em}
+.cast .how{align-self:center;padding-bottom:36px;font-size:19px;line-height:1.45;color:var(--sol-ink);max-width:34em}
 .cast .how p+p{margin-top:14px}
 .cast .how b{color:var(--sol-ink);font-weight:800;box-shadow:inset 0 -6px 0 rgba(184,35,26,.35)}
 .px.dz{width:240px}.px.ok{width:160px}
@@ -60,28 +60,29 @@ h2{font:900 46px/1 var(--sol-font-d);margin-bottom:30px}
 .rack{display:grid;grid-template-columns:3.4fr 2fr 1fr 1fr 1fr 1fr;gap:18px;align-items:end}
 .sw{min-height:300px;padding:52px 20px 18px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;--sol-hole:var(--sol-paper)}
 .sw b{font:900 30px/1 var(--sol-font-d)}
-.sw span{font-size:15px;line-height:1.4}
+.sw span{font-size:16px;line-height:1.4}
 .sw code{font:700 15px/1.2 var(--sol-font-b);letter-spacing:.04em;opacity:.9}
 .sw.paper{background:var(--sol-paper-2);min-height:360px}
-.sw.ink{background:var(--sol-ink);color:var(--sol-paper);min-height:340px}
+.sw.ink{background:var(--sol-paper);color:var(--sol-ink);min-height:340px;box-shadow:inset 0 0 0 4px var(--sol-ink)}
+.sw.ink .aa{font:900 96px/.9 var(--sol-font-d);margin-bottom:auto;padding-top:8px}
 .sw.g{background:var(--sol-green)}
 .sw.y{background:var(--sol-yellow)}
 .sw.r{background:var(--sol-red);color:var(--sol-paper)}
 .sw.bl{background:var(--sol-blue);color:var(--sol-paper)}
 .ratio{display:flex;height:14px;margin-top:18px}
 .ratio i{display:block}
-.ratio-l{font-size:15px;color:var(--sol-ink-2);margin-top:8px}
+.ratio-l{font-size:17px;color:var(--sol-ink);margin-top:8px}
 /* tools */
 .free{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:36px;align-items:center;border-top:4px solid var(--sol-ink);border-bottom:4px solid var(--sol-ink);padding:28px 0}
 .free svg{width:96px;height:auto}
 .free .t{font:900 64px/1 var(--sol-font-d)}
-.free p{font-size:18px;color:var(--sol-ink-2);margin-top:10px;max-width:36em}
+.free p{font-size:18px;color:var(--sol-ink);margin-top:10px;max-width:36em}
 .free .price{font:900 72px/1 var(--sol-font-d)}
 .list{margin-top:10px}
 .row{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1.6fr) auto;gap:24px;align-items:center;padding:18px 0;border-bottom:1px solid var(--sol-line)}
 .row svg{width:34px;height:auto}
 .row .t{font:900 34px/1 var(--sol-font-d)}
-.row p{font-size:16px;color:var(--sol-ink-2)}
+.row p{font-size:17px;color:var(--sol-ink)}
 .row .price{font:900 30px/1 var(--sol-font-d);text-align:right;white-space:nowrap}
 .row .price small{font:700 13px var(--sol-font-b);color:var(--sol-ink-2);margin-left:6px}
 /* rules */
@@ -92,7 +93,17 @@ h2{font:900 46px/1 var(--sol-font-d);margin-bottom:30px}
 .btn-s{display:inline-flex;align-items:center;gap:14px;margin:8px 0 12px;padding:16px 26px;background:var(--sol-ink);color:var(--sol-paper);font:900 24px/1 var(--sol-font-d);text-decoration:none;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
 .btn-s i{width:12px;height:24px;background:var(--sol-strips);display:block}
 .btn-s:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--sol-paper),inset 0 0 0 6px var(--sol-ink)}
-.btn-note{font-size:15px;color:var(--sol-ink-2)}
+.btn-note{font-size:17px;color:var(--sol-ink)}
+.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.lk{display:flex;align-items:center;gap:22px;padding:44px 32px}
+.lk svg{width:64px;height:auto;flex:none}
+.lk .he{font:900 54px/1 var(--sol-font-d);white-space:nowrap}
+.lk .en{font:900 20px/1 var(--sol-font-d);letter-spacing:.03em;margin-top:8px}
+.lk.p{background:var(--sol-paper-2);color:var(--sol-ink)}.lk.p .en{color:var(--sol-red)}
+.lk.b{background:var(--sol-blue);color:var(--sol-paper)}.lk.b .en{color:var(--sol-yellow)}
+.lk.r{background:var(--sol-red);color:var(--sol-paper)}.lk.r .en{color:var(--sol-yellow)}
+.logo-l{font-size:17px;margin-top:16px;max-width:60em}
+@media (max-width:900px){.logos{grid-template-columns:1fr}}
 footer{background:var(--sol-green);color:var(--sol-ink);font-size:14px;padding:22px 0;margin-top:48px}
 @media(max-width:900px){
  .wrap{padding:0 20px}
@@ -111,7 +122,7 @@ footer{background:var(--sol-green);color:var(--sol-ink);font-size:14px;padding:2
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
-  <symbol id="tag" viewBox="0 0 60 90"><path d="M13 0H47L60 13V90H0V13Z" fill="currentColor"/><circle cx="30" cy="14" r="6" fill="#EFE5C8"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="23" fill="#EFE5C8">3S</text></symbol>
+  <symbol id="tag" viewBox="0 0 60 90"><path d="M13 0H47L60 13V90H0V13Z" fill="currentColor" stroke="#151413" stroke-width="5"/><circle cx="30" cy="14" r="6" fill="#151413"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="23" fill="#151413">3S</text></symbol>
  </defs>
 </svg>
 
@@ -146,13 +157,21 @@ footer{background:var(--sol-green);color:var(--sol-ink);font-size:14px;padding:2
  </section>
 
  <section>
+  <h2>Logo</h2>
+  <div class="logos"><div class="lk p"><svg viewBox="0 0 60 94" aria-hidden="true"><path d="M13 0H47L60 13V94H0V13Z" fill="#EFE5C8" stroke="#151413" stroke-width="4"/><circle cx="30" cy="14" r="6" fill="#151413"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="23" fill="#151413">3S</text><path d="M0 64.5H60" stroke="#151413" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="4" y="67" width="52" height="5" fill="#1F4FC8"/><rect x="4" y="73" width="52" height="5" fill="#B8231A"/><rect x="4" y="79" width="52" height="5" fill="#FFC72C"/><rect x="4" y="85" width="52" height="5" fill="#27B062"/></svg><div><div class="he" lang="he">סימני חיים</div><div class="en">SIGNS OF LIFE</div></div></div><div class="lk b"><svg viewBox="0 0 60 94" aria-hidden="true"><path d="M13 0H47L60 13V94H0V13Z" fill="#EFE5C8"/><circle cx="30" cy="14" r="6" fill="#151413"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="23" fill="#151413">3S</text><path d="M0 64.5H60" stroke="#151413" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="4" y="67" width="52" height="5" fill="#1F4FC8"/><rect x="4" y="73" width="52" height="5" fill="#B8231A"/><rect x="4" y="79" width="52" height="5" fill="#FFC72C"/><rect x="4" y="85" width="52" height="5" fill="#27B062"/></svg><div><div class="he" lang="he">סימני חיים</div><div class="en">SIGNS OF LIFE</div></div></div><div class="lk r"><svg viewBox="0 0 60 94" aria-hidden="true"><path d="M13 0H47L60 13V94H0V13Z" fill="#EFE5C8"/><circle cx="30" cy="14" r="6" fill="#151413"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="23" fill="#151413">3S</text><path d="M0 64.5H60" stroke="#151413" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="4" y="67" width="52" height="5" fill="#1F4FC8"/><rect x="4" y="73" width="52" height="5" fill="#B8231A"/><rect x="4" y="79" width="52" height="5" fill="#FFC72C"/><rect x="4" y="85" width="52" height="5" fill="#27B062"/></svg><div><div class="he" lang="he">סימני חיים</div><div class="en">SIGNS OF LIFE</div></div></div></div>
+  <p class="logo-l">The tag and the name together are the logo. Keep clear space of half the tag's width on every side. Smallest use: tag 24 px tall on screen, 8 mm in print. Buff tag on a strip colour, or an outlined buff tag on buff. Never on carbon, never recoloured, never stretched.</p>
+ </section>
+
+ <section>
   <h2>Character</h2>
   <div class="cast">
    <figure><picture><source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="/assets/studio/pixel/dazed-px@4x.webp?v=19"><source data-ko-loop type="image/webp" srcset="/assets/studio/pixel/ko-start@4x.webp?v=19"><img class="px dz" data-ko src="/assets/studio/pixel/ko-start@4x.png?v=19" width="480" height="1104" alt="Pixel Mini-me: a laptop drops on his head and knocks him out cold. A bump grows on his head, his eyes turn to X, his knees give way and he slumps to the floor with the laptop in his lap, while stars twinkle around his head"></picture><figcaption><b>Knocked out</b>The laptop drops, the bump grows, stars circle. Campaign, free check, empty states.</figcaption></figure>
    <figure><img class="px ok" src="/assets/studio/pixel/minime-px@4x.png?v=19" width="320" height="704" alt="Pixel Mini-me standing, awake, eyes wide open"><figcaption><b>Back on his feet</b>The site is alive. Results, reports, the store.</figcaption></figure>
    <div class="how">
-    <p><b>Always the real Mini-me.</b> Both sprites are built from Dave Markovich's own renders, snapped to one fixed 32-bit palette and cleaned by hand. Standing from his studio render, slumped on the floor from his campaign render, joined by a knees-out squat as the same laptop drops into his lap. Seated, his fingers wrap over the screen. Drawn by hand for the floor pose: splayed legs and boot soles turned to us. Drawn by hand on top: the cartoon eyes, the X eyes, the shamrock on the tee, the boots and soles, the keyboard deck, the red cartoon bump, the twinkling stars and the laptop. Kept from the real look: the green eyes, the ear stud, the belt, the wallet chain with a skull key, and his sleeve tattoos as small ink marks.</p>
-    <p>The standing figure is 174 pixels tall with a 1 pixel dark outline and 61 flat colours across the set (37 in the standing figure) from set ramps (skin, beard, cloth, silver, screen), in the spirit of 32-bit arcade games. The knockout plays once (under 2 seconds to the hit, with a jaw-drop take, eyes popped wide, as the laptop drops in from above), then the knocked-out sway loops; with reduced motion it shows the still knocked-out frame. Show it only at whole-number zoom (1x to 4x) with pixelated rendering, on buff or a strip colour, never blurred or stretched.</p>
+    <p><b>Always the real Mini-me.</b> Built from Dave Markovich's own renders. Never a new or invented face.</p>
+    <p><b>Two states.</b> Knocked out for a site that is down or dead to the world. Back on his feet for results and good news.</p>
+    <p><b>Pixel only.</b> Whole-number zoom (1x to 4x), pixelated, on buff or a strip colour. Never blurred, stretched or recoloured.</p>
+    <p><b>Motion.</b> The laptop drops once, under 2 seconds to the hit, then he sways out cold. Reduced motion shows the still frame.</p>
    </div>
   </div>
  </section>
@@ -161,7 +180,7 @@ footer{background:var(--sol-green);color:var(--sol-ink);font-size:14px;padding:2
   <h2>Colour</h2>
   <div class="rack">
    <div class="sw sol-tag paper"><b>TAG BUFF</b><code>#EFE5C8</code><span>The ground of every page, report and post. Panels in buff shade #E3D5AC.</span></div>
-   <div class="sw sol-tag ink"><b>CARBON</b><code>#151413</code><span>All type and every action button. Never a background field. Carbon on buff 14.6:1.</span></div>
+   <div class="sw sol-tag ink"><span class="aa" aria-hidden="true">AA</span><b>CARBON</b><code>#151413</code><span>Type, outlines and the one action button. Never a background field. 14.6:1 on buff.</span></div>
    <div class="sw sol-tag g"><b>GREEN</b><code>#27B062</code><span>Monthly care. Carbon text 6.6:1.</span></div>
    <div class="sw sol-tag y"><b>YELLOW</b><code>#FFC72C</code><span>Revive. Carbon text 11.8:1.</span></div>
    <div class="sw sol-tag r"><b>RED</b><code>#B8231A</code><span>New face. Buff text 5.1:1.</span></div>
@@ -174,16 +193,16 @@ footer{background:var(--sol-green);color:var(--sol-ink);font-size:14px;padding:2
  <section>
   <h2>Tools</h2>
   <div class="free">
-   <svg viewBox="0 0 60 90" aria-hidden="true"><use href="#tag" color="#151413"/><rect y="67" width="60" height="23" fill="#EFE5C8"/><rect y="67" width="60" height="5" fill="#1F4FC8"/><rect y="73" width="60" height="5" fill="#B8231A"/><rect y="79" width="60" height="5" fill="#FFC72C"/><rect y="85" width="60" height="5" fill="#27B062"/></svg>
+   <svg viewBox="0 0 60 90" aria-hidden="true"><use href="#tag" color="#EFE5C8"/><rect y="67" width="60" height="23" fill="#EFE5C8"/><rect y="67" width="60" height="5" fill="#1F4FC8"/><rect y="73" width="60" height="5" fill="#B8231A"/><rect y="79" width="60" height="5" fill="#FFC72C"/><rect y="85" width="60" height="5" fill="#27B062"/></svg>
    <div><div class="t" lang="he">בדיקת דופק</div><p>The free personal check, and the way into everything else. It carries all four strips because it decides which tool fits.</p></div>
    <div class="price">₪0</div>
   </div>
   <div class="list">
-   <div class="row"><svg viewBox="0 0 60 90" aria-hidden="true"><use href="#tag" color="#151413"/><rect y="67" width="60" height="23" fill="#27B062"/></svg><div class="t" lang="he">דופק חודשי</div><p>Monthly check, small fixes and a short report.</p><div class="price">₪290<small>a month + VAT</small></div></div>
-   <div class="row"><svg viewBox="0 0 60 90" aria-hidden="true"><use href="#tag" color="#151413"/><rect y="67" width="60" height="23" fill="#FFC72C"/></svg><div class="t" lang="he">החייאה</div><p>The existing site fixed in 7 working days.</p><div class="price">₪3,400<small>+ VAT</small></div></div>
-   <div class="row"><svg viewBox="0 0 60 90" aria-hidden="true"><use href="#tag" color="#151413"/><rect y="67" width="60" height="23" fill="#B8231A"/></svg><div class="t" lang="he">פנים חדשות</div><p>A refreshed logo and a new site.</p><div class="price">₪9,800<small>+ VAT</small></div></div>
-   <div class="row"><svg viewBox="0 0 60 90" aria-hidden="true"><use href="#tag" color="#151413"/><rect y="67" width="60" height="23" fill="#1F4FC8"/></svg><div class="t" lang="he">נגישות מלאה</div><p>IS 5568 accessibility for an existing site.</p><div class="price">₪3,900<small>+ VAT</small></div></div>
-   <div class="row"><svg viewBox="0 0 60 90" aria-hidden="true"><use href="#tag" color="#151413"/><rect y="67" width="60" height="23" fill="#151413"/><path d="M0 78.5H60" stroke="#EFE5C8" stroke-width="2"/></svg><div class="t" lang="he">בדיקה מהירה</div><p>The self-serve check and store downloads. Carbon strip.</p><div class="price">Store</div></div>
+   <div class="row"><svg viewBox="0 0 60 90" aria-hidden="true"><use href="#tag" color="#EFE5C8"/><rect y="67" width="60" height="23" fill="#27B062"/></svg><div class="t" lang="he">דופק חודשי</div><p>Monthly check, small fixes and a short report.</p><div class="price">₪290<small>a month + VAT</small></div></div>
+   <div class="row"><svg viewBox="0 0 60 90" aria-hidden="true"><use href="#tag" color="#EFE5C8"/><rect y="67" width="60" height="23" fill="#FFC72C"/></svg><div class="t" lang="he">החייאה</div><p>The existing site fixed in 7 working days.</p><div class="price">₪3,400<small>+ VAT</small></div></div>
+   <div class="row"><svg viewBox="0 0 60 90" aria-hidden="true"><use href="#tag" color="#EFE5C8"/><rect y="67" width="60" height="23" fill="#B8231A"/></svg><div class="t" lang="he">פנים חדשות</div><p>A refreshed logo and a new site.</p><div class="price">₪9,800<small>+ VAT</small></div></div>
+   <div class="row"><svg viewBox="0 0 60 90" aria-hidden="true"><use href="#tag" color="#EFE5C8"/><rect y="67" width="60" height="23" fill="#1F4FC8"/></svg><div class="t" lang="he">נגישות מלאה</div><p>IS 5568 accessibility for an existing site.</p><div class="price">₪3,900<small>+ VAT</small></div></div>
+   <div class="row"><svg viewBox="0 0 60 90" aria-hidden="true"><use href="#tag" color="#EFE5C8"/><rect y="67" width="60" height="23" fill="#151413"/><path d="M0 78.5H60" stroke="#EFE5C8" stroke-width="2"/></svg><div class="t" lang="he">בדיקה מהירה</div><p>The self-serve check and store downloads. Carbon strip.</p><div class="price">Store</div></div>
   </div>
  </section>
 
