@@ -139,7 +139,7 @@ bdi{unicode-bidi:isolate}
 .ticket .t-foot{display:flex;justify-content:space-between;margin-top:14px;font-weight:700;color:var(--ocean-ink)}
 body.hero-b .reno{display:none}
 body.hero-b .ticket{display:block}
-body.hero-b .stage{position:relative;padding-inline-end:150px}
+body.hero-b .stage{position:relative;padding-inline-end:190px}
 
 /* palette icons: one hue per line, original set */
 .ic{width:30px;height:30px;flex:none}
@@ -195,12 +195,10 @@ body.hero-b .stage{position:relative;padding-inline-end:150px}
 /* questions: night block with gold */
 .faq-s{background:var(--night);padding-block:96px}
 .faq{margin-top:36px;border-top:3px solid var(--gold)}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;padding:22px 0;font:900 clamp(20px,1.9vw,26px)/1.2 var(--font-d);display:flex;justify-content:space-between;align-items:center;gap:16px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary svg{width:28px;height:28px;color:var(--gold);flex:none;transition:transform .35s var(--sprout)}
-.faq details[open] summary svg{transform:rotate(135deg)}
-.faq p{padding:0 0 22px;color:var(--text-2);max-width:62ch}
+.faq>div{padding:24px 0;border-bottom:1px solid var(--line)}
+.faq dt{display:flex;gap:14px;align-items:center;font:900 clamp(20px,1.9vw,26px)/1.2 var(--font-d)}
+.faq dt svg{width:30px;height:30px;color:var(--gold);flex:none}
+.faq dd{margin:10px 0 0;padding-inline-start:44px;color:var(--text-2);max-width:62ch}
 
 /* close: the violet band */
 .close{background:var(--grape-ink);padding-block:96px;position:relative;overflow:hidden}
@@ -240,16 +238,16 @@ footer a{color:var(--text-2)}
 </head>
 <body>
 <a class="skip" href="#main">דלג לתוכן הראשי</a>
+<main id="main">
 <div class="top">
 <canvas id="field" aria-hidden="true"></canvas>
-<header class="nav">
+<header class="nav" role="banner">
   <div class="wrap">
     <a class="logo" href="/" aria-label="3Shamrocks Studio, לדף הבית"><img src="/assets/studio/3shamrocks.png" alt="3Shamrocks Studio" width="905" height="133"></a>
     <a class="nav-cta" href="#check">בדיקה חינם</a>
   </div>
 </header>
 
-<main id="main">
 <section class="hero" aria-labelledby="h1">
   <div class="wrap hero-g">
     <div>
@@ -366,7 +364,7 @@ footer a{color:var(--text-2)}
       <div><h3>בשביל מי זה</h3><ul>
         <li>עסקים קטנים ובינוניים עם אתר שנבנה לפני כמה שנים.</li>
         <li>מי שרוצה לדעת כמה אנשים לוחצים כדי לפנות אליו.</li>
-        <li>מי שרוצה שינוי אמיתי בשבוע, בלי לבנות אתר חדש מאפס.</li>
+        <li>מי שרוצה שינוי אמיתי תוך 5 ימי עבודה, בלי לבנות אתר חדש מאפס.</li>
       </ul></div>
       <div class="no"><h3>מה לא כלול</h3><ul>
         <li>אתר חדש, חנות, או הנגשה מלאה של כל האתר. על אלה מדברים בנפרד.</li>
@@ -381,11 +379,11 @@ footer a{color:var(--text-2)}
 <section class="faq-s" aria-labelledby="h-faq">
   <div class="wrap">
     <h2 id="h-faq">שאלות שעולות</h2>
-    <div class="faq">
-      <details><summary>מה אתה צריך ממני?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><p>גישת עריכה לאתר, או פרטים של מי שמנהל אותו, ואת הלוגו שלכם. אם יש לכם Google Analytics, גם גישה אליו. אם אין, אעזור לכם לפתוח חשבון בגוגל שלכם, כך שהנתונים תמיד שלכם.</p></details>
-      <details><summary>הלקוחות שלי מגיעים מהמלצות. למה לי אתר טוב יותר?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><p>הרבה פעמים גם מי שקיבל המלצה נכנס קודם לאתר. אם הוא לא מוצא מהר את הטלפון או לא מבין מה אתם עושים, הוא עובר לשם הבא ברשימה.</p></details>
-      <details><summary>מה קורה אחרי 5 הימים?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><p>אתם מקבלים צילומי מסך של לפני ואחרי. אחרי 14 יום אני שולח לכם כמה לחיצות לפנייה נספרו. אם תרצו להמשיך לשפר, נדבר על זה אז.</p></details>
-    </div>
+    <dl class="faq">
+      <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M3 5h18v11H9l-5 4v-4H3z"/><path d="M8 9h8M8 12h5"/></svg>מה אתה צריך ממני?</dt><dd>גישת עריכה לאתר, או פרטים של מי שמנהל אותו, ואת הלוגו שלכם. אם יש לכם Google Analytics, גם גישה אליו. אם אין, אעזור לכם לפתוח חשבון בגוגל שלכם, כך שהנתונים תמיד שלכם.</dd></div>
+      <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M3 5h18v11H9l-5 4v-4H3z"/><path d="M8 9h8M8 12h5"/></svg>הלקוחות שלי מגיעים מהמלצות. למה לי אתר טוב יותר?</dt><dd>הרבה פעמים גם מי שקיבל המלצה נכנס קודם לאתר. אם הוא לא מוצא מהר את הטלפון או לא מבין מה אתם עושים, הוא עובר לשם הבא ברשימה.</dd></div>
+      <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M3 5h18v11H9l-5 4v-4H3z"/><path d="M8 9h8M8 12h5"/></svg>מה קורה אחרי 5 הימים?</dt><dd>אתם מקבלים צילומי מסך של לפני ואחרי. אחרי 14 יום אני שולח לכם כמה לחיצות לפנייה נספרו. אם תרצו להמשיך לשפר, נדבר על זה אז.</dd></div>
+    </dl>
   </div>
 </section>
 
