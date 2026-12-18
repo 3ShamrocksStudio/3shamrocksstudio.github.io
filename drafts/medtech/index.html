@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/clg6guu.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@700&amp;text=%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%D8%B7%D8%B1%D8%A7%D8%B2&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@700&amp;text=%20-0123456789A%D8%A1%D8%A7%D8%A8%D8%AA%D8%AE%D8%AF%D8%B1%D8%B2%D8%B3%D8%B5%D8%B6%D8%B7%D8%B8%D8%B9%D8%BA%D9%84%D9%85%D9%86%D9%87%D9%88%D9%8A&amp;display=swap">
 <!--
   DRAFT, NEEDS YOUR EYES. noindex,nofollow; /drafts/ is disallowed in robots.txt; not in sitemap.xml; not linked from any live page.
   v2, 18 Dec 2026: rebuilt in the live 3shamrocks.com look after Dave Markovich: "doesn't look like 3shamrocks brand identity at all".
@@ -547,6 +547,23 @@ html[data-look=c]{--tile:var(--ocean)}
   .hero-sub{order:3}.hero-actions{order:4}
   .ifu,.hero-character .minime-stand{grid-row:5}
 }
+
+/* v9: pass 5 review fixes */
+@media(min-width:981px) and (max-width:1440px){.hero-character .ifu{width:min(286px,58%);margin-left:0}.minime{width:clamp(150px,12vw,190px)}}
+.ifu-top b{font-size:21px;text-wrap:balance}
+.ic-t{text-wrap:balance}
+.ifu-cols .rtl .ic-t{text-align:right}
+.ic-t[lang=ar]{font-family:'Noto Kufi Arabic',var(--font-b);font-size:12px;line-height:1.45}
+.ifu-cols{grid-template-columns:1.25fr 1fr 1fr}
+.nav-cta:hover{background:var(--mint)}
+.skip{background:var(--mint)}
+.c-box,.rv-sheet,.of-stamp{transform:none}
+.of-stamp:hover{transform:translateY(-4px)}
+.ifu-sheet{animation:none}
+.rv-cur{display:none}
+.plate img{background:var(--navy)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.contact-inner .ct-logo{width:96px;margin-bottom:18px}
 </style>
 </head>
 <body>
@@ -601,8 +618,8 @@ html[data-look=c]{--tile:var(--ocean)}
           </svg>
           <div class="ifu-cols">
             <div style="--c:var(--violet)"><i class="ic-tag">EN</i><i class="ic-t">1 Remove the cap</i><i class="ic-t">2 Press and hold</i><i class="ic-t">3 Wait for the beep</i></div>
-            <div class="rtl" style="--c:var(--cyan)"><i class="ic-tag">AR</i><i class="ic-b" style="--w:90%"></i><i class="ic-b" style="--w:84%"></i><i class="ic-b" style="--w:56%"></i></div>
-            <div class="rtl" style="--c:var(--ocean)"><i class="ic-tag">HE</i><i class="ic-b" style="--w:88%"></i><i class="ic-b" style="--w:76%"></i><i class="ic-b" style="--w:60%"></i></div>
+            <div class="rtl" style="--c:var(--cyan)"><i class="ic-tag">AR</i><i class="ic-t" lang="ar" dir="rtl">1 انزع الغطاء</i><i class="ic-t" lang="ar" dir="rtl">2 اضغط مع الاستمرار</i><i class="ic-t" lang="ar" dir="rtl">3 انتظر صوت التنبيه</i></div>
+            <div class="rtl" style="--c:var(--ocean)"><i class="ic-tag">HE</i><i class="ic-t" lang="he" dir="rtl">1 הסירו את המכסה</i><i class="ic-t" lang="he" dir="rtl">2 לחצו והחזיקו</i><i class="ic-t" lang="he" dir="rtl">3 המתינו לצפצוף</i></div>
           </div>
           <div class="ifu-warn"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="#0E1328" stroke-width="2.2"/><text x="12" y="16.6" text-anchor="middle" font-size="13.5" font-weight="900" font-family="Arial,sans-serif" fill="#0E1328">2</text><path d="M4.9 19.1L19.1 4.9" stroke="#0E1328" stroke-width="2.2"/></svg><span class="iw-t"><b>Do not reuse.</b> One device, one patient.</span></div>
           <div class="ifu-syms"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21V10l6 4v-4l6 4V3h3v4h2V3h3v18z"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 5h7a3 3 0 013 3v12a2 2 0 00-2-2H2zM22 5h-7a3 3 0 00-3 3v12a2 2 0 012-2h8z"/><path d="M17 10.2v5" stroke-width="2.4"/><circle cx="17" cy="7.6" r="1.2" fill="currentColor" stroke="none"/></svg></span><span>LOT</span><span>REF</span></div>
@@ -644,8 +661,8 @@ html[data-look=c]{--tile:var(--ocean)}
   <div class="wrap">
     <div class="pr-top">
     <div class="stage-head">
-      <h2 id="pr-h" class="reveal">I've designed for medical devices before</h2>
-      <p class="lede reveal">More than 20 years in product design, 10 of them in HealthTech. I led the UX/UI design of the VIBRANT app, and the brand, packaging and marketing for VIBRANT and AposHealth. These were in-house roles.</p>
+      <h2 id="pr-h" class="reveal">I've led medical design in-house, twice</h2>
+      <p class="lede reveal"><a href="/about/">More than 20 years in product design</a>, 10 of them in HealthTech. I led the UX/UI design of the VIBRANT app, and the brand, packaging and marketing for VIBRANT and AposHealth. These were in-house roles.</p>
     </div>
     <blockquote class="quote reveal">
       <p>There I learned the difference between a product that looks good and a product that works well. My design helped bring 68%+ retention.</p>
@@ -655,12 +672,12 @@ html[data-look=c]{--tile:var(--ocean)}
     <div class="proof-grid">
       <div>
         <figure class="plate reveal">
-          <img src="/assets/work/healthtech/vb-6.webp" width="1920" height="1080" alt="VIBRANT patient app tour screens and home screen, designed by Dave Markovich" loading="lazy">
-          <figcaption>VIBRANT patient app, tour and home screens. Work I led at Vibrant Gastro. Sample data.</figcaption>
+          <img src="/assets/work/healthtech/vb-5-steps.webp" width="1440" height="1080" alt="VIBRANT patient icons and step drawings: how to take the capsule and what to report, designed by Dave Markovich" loading="lazy">
+          <figcaption>VIBRANT patient icons and step drawings from the brand book I designed: how to take it and what to report. The capsule is Vibrant's own invention (<a href="https://time.com/collection/best-inventions-2023/6324369/an-innovative-approach/" target="_blank" rel="noopener">TIME Best Inventions 2023<span class="vh"> (opens in a new tab)</span></a>). I designed the app and the brand around it.</figcaption>
         </figure>
         <figure class="plate reveal">
-          <img src="/assets/work/healthtech/vb-5-steps.webp" width="1440" height="1080" alt="VIBRANT patient icons and step drawings: how to take the capsule and what to report, designed by Dave Markovich" loading="lazy">
-          <figcaption>VIBRANT patient icons and step drawings from the brand book I designed: how to take it and what to report. The capsule is Vibrant's own invention (TIME Best Inventions 2023). I designed the app and the brand around it.</figcaption>
+          <img src="/assets/work/healthtech/vb-6.webp" width="1920" height="1080" alt="VIBRANT patient app tour screens and home screen, designed by Dave Markovich" loading="lazy">
+          <figcaption>VIBRANT patient app, tour and home screens. Work I led at Vibrant Gastro. Sample data.</figcaption>
         </figure>
         <figure class="plate reveal">
           <img src="/assets/work/healthtech/ap-6.webp" width="1920" height="1080" alt="AposHealth illustration system for joints, gait and symptoms, designed by Dave Markovich" loading="lazy">
@@ -787,6 +804,20 @@ html[data-look=c]{--tile:var(--ocean)}
     </figure>
     <div class="ct-main">
       <div class="contact-inner">
+        <div class="ct-logo" id="ct-logo" role="img" aria-label="The 3Shamrocks logo">
+        <svg viewBox="190 40 470 740" aria-hidden="true">
+          <defs>
+            <path id="ctL" d="M215,191 215,233 310,233 311,234 316,234 325,237 331,242 335,249 336,256 337,257 337,264 338,265 338,449 337,450 239,450 239,491 337,491 338,492 338,677 337,678 336,689 332,698 328,702 320,706 312,707 311,708 215,708 215,750 304,750 305,749 321,748 338,743 346,739 356,732 361,727 367,719 373,707 377,694 378,682 379,681 379,259 378,258 378,252 372,231 365,219 356,209 346,202 338,198 321,193 306,192 305,191ZM525,188 524,189 516,189 515,190 510,190 509,191 505,191 501,193 498,193 483,200 477,204 465,217 461,224 457,235 457,238 455,243 455,250 454,251 454,441 455,442 456,449 459,455 463,460 470,465 478,469 480,469 493,476 495,476 508,483 510,483 523,490 525,490 538,497 540,497 553,504 555,504 568,511 570,511 583,518 585,518 593,523 594,687 591,697 582,707 577,710 567,713 562,713 561,714 529,714 528,713 523,713 517,711 507,705 501,698 498,692 496,685 496,679 495,678 495,591 454,591 454,685 455,686 455,693 456,694 457,703 464,721 470,730 479,739 488,745 502,751 505,751 514,754 520,754 521,755 568,755 569,754 576,754 577,753 589,751 595,748 597,748 610,741 615,737 623,728 630,715 632,709 632,706 634,701 634,695 635,694 635,514 630,501 626,496 619,491 613,489 596,480 594,480 577,471 575,471 558,462 556,462 539,453 537,453 496,433 496,300 495,299 495,263 496,262 495,261 495,258 496,257 497,249 501,242 511,234 519,231 533,230 534,229 555,229 556,230 568,231 579,236 589,247 592,254 593,263 594,264 594,377 602,377 603,378 611,378 612,379 635,381 635,257 634,256 634,249 633,248 632,240 626,224 618,212 604,200 592,194 578,190 574,190 573,189 566,189 565,188Z"/>
+          </defs>
+          <g class="ct-aura"><circle cx="433.5" cy="113" r="70" stroke="#8be36a"/><circle cx="433.5" cy="113" r="70" stroke="#2fb7c9"/><circle cx="433.5" cy="113" r="70" stroke="#9b59f7"/></g>
+          <g>
+            <use class="ct-gl" href="#ctL" fill="#ff2bd6" fill-rule="evenodd"/>
+            <use class="ct-gl" href="#ctL" fill="#39ff8a" fill-rule="evenodd" style="animation-direction:reverse"/>
+            <use class="ct-letters" href="#ctL" fill-rule="evenodd"/>
+          </g>
+          <image class="ct-heart" href="assets/studio/heart-on-dark.png" x="355.5" y="60" width="156" height="113.4"/>
+        </svg>
+      </div>
         <h2 id="ct-h" class="reveal">Send me one label and see what I would fix first</h2>
         <p class="contact-sub reveal">I'll reply with a short written review, at no cost: reading order, type size, contrast, symbols and right-to-left line breaks, and what I would fix first. A leaflet already on the market works fine, and I'm happy to sign your NDA first.</p>
         <a href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet" class="btn btn-primary reveal">Send me a label or leaflet</a>
@@ -920,7 +951,7 @@ if(FINE&&!RM){const c=$('#cursor');let cx=ptr.x,cy=ptr.y;
 /* page background: the home page's brand particle field, copied as is: it reacts to the cursor (wormhole when the mouse rests, constellation lines), to scroll and to clicks (bursts). The ground colour comes from the body background. */
 (function(){
   const cv=$('#bgfx');if(!cv)return;const ctx=cv.getContext('2d');let w=0,h=0,dpr=1;
-  const COL=['139,227,106','155,89,247','47,183,201','139,227,106','139,227,106','47,183,201']; /* leaf, grape and teal, as on the home field */
+  const COL=['245,200,75','189,245,207','155,89,247','47,183,201','181,140,255','245,200,75']; /* gold, mint, violet, cyan, light violet: the 3SDS firefly colours */
   const WT=[.26,.2,.2,.12,.08,.14];
   function pick(){let r=Math.random(),a=0;for(let i=0;i<WT.length;i++){a+=WT[i];if(r<a)return i}return 0}
   const sprites=COL.map(c=>{const s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba('+c+',1)');gr.addColorStop(.18,'rgba('+c+',.85)');gr.addColorStop(.45,'rgba('+c+',.18)');gr.addColorStop(1,'rgba('+c+',0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return s});
@@ -1008,9 +1039,8 @@ if(FINE&&!RM){const c=$('#cursor');let cx=ptr.x,cy=ptr.y;
   var fig=document.getElementById('carton-fig');if(!fig)return;
   var btns=[].slice.call(fig.querySelectorAll('.rd-btn')),say=document.getElementById('reader-say');
   var T={en:'English reads left to right.',ar:'Arabic reads right to left, and the model number A-21 stays left to right inside the line.',he:'Hebrew reads right to left, with the same hierarchy and spacing as the English.'};
-  var RMq=matchMedia('(prefers-reduced-motion: reduce)').matches,order=['en','ar','he'],k=0,timer=null,user=false;
-  function pick(l,quiet){fig.setAttribute('data-on',l);btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false')});if(!quiet)say.textContent=T[l];else say.textContent=T[l]}
-  btns.forEach(function(b){b.addEventListener('click',function(){user=true;clearInterval(timer);pick(b.dataset.l)})});
+  function pick(l){fig.setAttribute('data-on',l);btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false')});say.textContent=T[l]}
+  btns.forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.l)})});
 })();
 </script>
 </body>
