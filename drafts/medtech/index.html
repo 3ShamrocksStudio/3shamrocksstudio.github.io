@@ -104,7 +104,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
 .stats{font:500 15px/1.6 var(--font-b);color:var(--ink-2);max-width:560px;text-wrap:pretty}
-.stats cite{font-style:normal;color:var(--ink-3)}
+.stats cite{display:inline-block;font-style:normal;color:var(--ink-3)}
 .stats cite a{text-decoration:underline;text-underline-offset:3px}
 .fade-in{opacity:0;animation:fadeIn .9s var(--ease) forwards;animation-delay:var(--d,0s)}
 @keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -213,7 +213,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
 .bars p a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}.bars p a:hover{color:#fff}
 
 /* carton */
-.l-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:72px;align-items:center}
+.l-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center}
 .l-copy p{font-size:17px;line-height:1.7;color:var(--ink-2);max-width:520px;margin-top:18px}
 .carton{margin:0}
 .c-box{background:var(--paper);color:var(--paper-ink);border-radius:var(--rad);padding:26px 26px 22px;transform:rotate(-2deg)}
@@ -230,14 +230,14 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
 .c-lines{display:flex;flex-direction:column;gap:7px}
 .c-langs .rtl .c-lines{align-items:flex-end}
 .c-lines i{display:block;height:8px;border-radius:2px;background:rgba(16,20,42,.78);width:var(--w)}
-.c-lines i:first-child{height:12px}
+.c-lines i:first-of-type{height:12px}
 .c-model{margin-top:10px;font:700 13px/1 var(--font-b);color:#17708f;direction:ltr}
 .c-syms{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px;border-top:2px dashed rgba(16,20,42,.25)}
 .c-syms span{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--paper-ink);border-radius:3px;padding:6px 9px;font:700 13px/1 var(--font-b)}
 .c-syms svg{width:16px;height:16px}
 .pin{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--green);color:#0b1a07;font:800 12px/22px var(--font-b);text-align:center;font-style:normal;vertical-align:middle;box-shadow:0 0 0 3px rgba(139,227,106,.35)}
-#lb-h{font-size:clamp(34px,3.6vw,54px)}
-.c-syms .pin{align-self:center;border:0;padding:0;border-radius:50%;display:inline-block}
+#lb-h{font-size:clamp(32px,3vw,46px)}
+.c-syms .pin{align-self:center;border:0;padding:0;border-radius:50%;display:inline-block;font:800 12px/22px var(--font-b);text-align:center}
 .c-lines{position:relative}.c-lines .pin-b{position:absolute;right:-8px;top:-6px}
 .c-notes{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;font-size:15px;line-height:1.45;color:var(--ink-2)}
 .c-notes li{display:flex;gap:10px;align-items:flex-start}
@@ -407,7 +407,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
   <div class="wrap">
     <div class="hero-content">
       <h1 id="h"><span class="ln"><span style="--d:.1s">Instructions</span></span><span class="ln"><span style="--d:.2s">patients can</span></span><span class="ln"><span style="--d:.3s">actually follow</span></span></h1>
-      <p class="hero-sub fade-in" style="--d:.5s">I'm Dave Markovich. I design labels, instructions for use (IFU) and patient app screens for medical devices, laid out so people with low vision and no medical background can follow them. Hebrew is the base in Israel. Many Arab patients read Arabic first, so the same carton can carry Arabic and English beside it.</p>
+      <p class="hero-sub fade-in" style="--d:.5s">I'm Dave Markovich. I design labels, instructions for use (IFU) and patient app screens for medical devices, laid out so people with low vision and no medical background can follow them. Hebrew is the base in Israel, and about one in five people here is Arab, so the same carton can carry Arabic and English beside it.</p>
       <p class="hero-offer fade-in" style="--d:.6s"><b>For medical device companies:</b> send me one label or leaflet and I'll review it for free. A leaflet already on the market works fine, and I'm happy to sign your NDA first. My email: <a class="u" href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a></p>
       <div class="hero-actions fade-in" style="--d:.7s">
         <a class="btn btn-primary" href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet">Send me a label or leaflet
@@ -539,7 +539,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
       <ol class="c-notes">
         <li><b>A</b>The model number stays left to right inside the Arabic and Hebrew lines.</li>
         <li><b>B</b>Titles and body text sized for older eyes, in all three languages.</li>
-        <li><b>C</b>Symbols from ISO 15223&#8209;1, each explained in the instructions for use.</li>
+        <li><b>C</b>Symbols from ISO&nbsp;15223&#8209;1, each explained in the instructions for use.</li>
       </ol>
       <figcaption>What a review marks, on an illustration of a carton side panel: the title and model line in three languages, the body text shown as bars, and a symbol row. Not a real product.</figcaption>
     </figure>
@@ -568,7 +568,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
     </ul>
     <div class="terms">
       <div class="reveal"><h3>Price</h3><p>A fixed price, set after I see your files, with every line of the work written out.</p></div>
-      <div class="reveal"><h3>What stays with you</h3><p>Translation and regulatory sign-off stay with your translator and your QA/RA team. I set their text, flag any line that breaks in layout, and keep every artwork versioned for your change control, with ISO 15223&#8209;1 symbols.</p></div>
+      <div class="reveal"><h3>What stays with you</h3><p>Translation and regulatory sign-off stay with your translator and your QA/RA team. I set their text, flag any line that breaks in layout, and keep every artwork versioned for your change control, with ISO&nbsp;15223&#8209;1 symbols.</p></div>
     </div>
   </div>
 </section>
