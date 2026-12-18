@@ -35,7 +35,7 @@
   Carton: the three title words ("Instructions for use") and the model word are standard terms, shown to make the right-to-left point; no other Hebrew or Arabic on the page.
   Images: Dave Markovich's in-house brand and app work for Vibrant Gastro (assets/work/healthtech). VIBRANT is its owner's trademark.
 -->
-<!-- 3sds-allow-file motion/fade-up-everywhere: matches the live 3shamrocks.com home page, which reveals each section the same way -->
+<!-- 3sds-allow-file motion/fade-up-everywhere: the .reveal class stays only as a hook for the river dividers; it no longer fades anything (opacity 1, no transform), so the hero is the one entrance -->
 <style>
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved. */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -109,37 +109,17 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .stats cite a{text-decoration:underline;text-underline-offset:3px}
 .fade-in{opacity:0;animation:fadeIn .9s var(--ease) forwards;animation-delay:var(--d,0s)}
 @keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.hero-dev.fade-in{animation-name:fadeOnly} /* keeps the phone's tilt, as on the home */
 @keyframes fadeOnly{from{opacity:0}to{opacity:1}}
 
 .hero-character{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:680px;padding-top:120px}
 
 /* level bar, the home page's signature device */
-.lvl{position:absolute;left:0;right:0;top:4px;z-index:4;max-width:500px;margin:0 auto}
-.lvl-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
-.lvl-head b{font:800 17px var(--font-d);letter-spacing:-.02em;color:#fff}
-.lvl-head span{font:500 13px var(--font-b);color:var(--ink-3)}
-.lvl-track{position:relative;height:8px;border-radius:2px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
-.lvl-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:inherit;overflow:hidden;background:linear-gradient(90deg,#8be36a 0 25%,#2fb7c9 0 50%,#9b59f7 0 75%,#fff 0);background-size:500px 100%;transition:width .7s cubic-bezier(.45,.05,.25,1)}
-.lvl-fill::after{content:"";position:absolute;top:0;bottom:0;left:-30%;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);opacity:0}
-.lvl.full .lvl-fill::after{animation:sheen 1.3s .15s ease-out 1}
 @keyframes sheen{0%{left:-30%;opacity:1}100%{left:110%;opacity:1}}
-.lvl-node{position:absolute;top:50%;left:var(--x);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px rgba(255,255,255,.22);transition:background .3s,box-shadow .3s}
-.lvl-node.on{background:var(--c);box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),0 0 0 4px rgba(255,255,255,.06),0 0 14px 2px var(--c);animation:nodePop .5s var(--ease)}
 @keyframes nodePop{0%{transform:scale(1)}45%{transform:scale(1.55)}100%{transform:scale(1)}}
-.lvl-node.end{width:18px;height:18px;margin:-9px 0 0 -9px}
-.lvl-ms{list-style:none;position:relative;height:36px;margin-top:12px}
-.lvl-ms li{position:absolute;left:var(--x);transform:translateX(-50%);text-align:center;white-space:nowrap;font:500 12.5px/1.3 var(--font-b);color:var(--ink-3)}
-.lvl-ms li b{display:block;font:700 13px/1.3 var(--font-d);letter-spacing:-.01em;color:var(--ink-2)}
-.lvl-ms li:first-child{transform:none;left:0;text-align:left}
-.lvl-ms li:last-child{transform:none;left:auto;right:0;text-align:right}
-.lvl-ms li.on b{color:#fff}
 
 /* phone, as on the home page */
 .rig{position:relative;will-change:transform;animation:float 6.5s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-.hero-dev{position:absolute;left:0;top:calc(50% + 64px);transform:translateY(-50%) rotate(-6deg);z-index:3;--pw:clamp(190px,15.5vw,228px)}
-@media(min-width:1600px){.hero-dev{top:calc(50% + 100px)}}
 .ph{--r:calc(var(--pw)*.2);--fr:calc(var(--pw)*.016);position:relative;width:var(--pw);aspect-ratio:9/19.4;border-radius:var(--r);padding:var(--fr);
   background:linear-gradient(145deg,#c4c5cb 0%,#5b5c63 9%,#25262b 30%,#1a1b1f 55%,#3e3f45 82%,#b9bac0 100%);
   box-shadow:inset 0 0 0 .6px rgba(255,255,255,.55),inset 0 0 0 1.6px rgba(0,0,0,.55),0 26px 44px -18px rgba(0,0,0,.95),0 40px 100px -36px rgba(47,183,201,.35)}
@@ -148,13 +128,9 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .scr::before{content:"";position:absolute;z-index:7;top:2%;left:50%;width:30%;height:3.3%;transform:translateX(-50%);background:#030304;border-radius:100px}
 .glare{position:absolute;inset:0;z-index:6;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.05) 28%,transparent 29%,transparent 70%,rgba(255,255,255,.04) 100%)}
 /* real VIBRANT app screens, cycling as on the home page */
-.hero-media{position:absolute;inset:0;z-index:1;background:#fff}
-.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.04);transition:opacity .7s ease,transform 1.2s var(--ease)}
-.hero-media img.cur{opacity:1;transform:none}
 .ph::before,.ph::after{content:"";position:absolute;width:calc(var(--pw)*.014);border-radius:3px;background:linear-gradient(90deg,#2b2c31,#9fa0a7 60%,#55565c)}
 .ph::before{right:calc(var(--pw)*-.009);top:27%;height:15%}
 .ph::after{left:calc(var(--pw)*-.009);top:20%;height:9%;box-shadow:0 calc(var(--pw)*.17) 0 #6e6f75,0 calc(var(--pw)*.34) 0 #6e6f75}
-.dev-cap{display:block;margin-top:8px;white-space:nowrap;text-align:center;font:600 13px/1.3 var(--font-b);color:var(--ink-3);letter-spacing:.01em;width:var(--pw);transform:rotate(6deg);transform-origin:50% 0}
 .shade{display:block;width:74%;height:18px;margin:26px auto 0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.16),transparent);opacity:.55;animation:shade 6.5s ease-in-out infinite}
 @keyframes shade{0%,100%{transform:scaleX(1);opacity:.55}50%{transform:scaleX(.8);opacity:.32}}
 
@@ -269,7 +245,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
 @media(max-width:760px){.f-top{grid-template-columns:1fr 1fr}.f-top>div:first-child{grid-column:1/-1}}
 
 /* reveal */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal{opacity:1;transform:none} /* one entrance on the page (the hero); sections below show at once */
 .reveal.visible{opacity:1;transform:none}
 
 @media(max-width:760px){.nav-links .hm{display:none}}
@@ -277,9 +253,6 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
   .hero{min-height:auto;padding-top:104px}
   .hero .wrap{grid-template-columns:1fr;gap:8px}
   .hero-character{min-height:0;flex-wrap:wrap;justify-content:center;padding:28px 0 24px;align-items:flex-end;gap:0}
-  .lvl{position:relative;top:auto;flex:0 0 100%;max-width:520px;margin:0 auto 40px}
-  .hero-dev{position:relative;left:auto;top:auto;transform:rotate(-5deg);--pw:min(184px,42vw);margin-right:-4px}
-  .dev-cap{transform:rotate(5deg)}
   .minime-stand{margin-left:0}
   .minime{width:min(150px,36vw)}
   .proof-grid,.l-grid{grid-template-columns:1fr;gap:40px}
@@ -287,7 +260,6 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
   .carton{max-width:560px}
 }
 @media(max-width:700px){
-  .dev-cap{white-space:normal;font-size:12px}
   section{padding:72px 0}
   .wrap{padding:0 16px}
   nav .wrap{height:64px}
@@ -309,8 +281,6 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
   .hero-content,.hero-character{display:contents}
   .hero .wrap>*,.hero-content>*,.hero-character>*{grid-column:1/-1}
   .hero h1{order:1}
-  .lvl{order:2;position:relative;top:auto;margin:26px auto 0;width:100%}
-  .hero-dev{order:3;grid-column:1;justify-self:end;align-self:end;margin:22px -6px 18px 0;--pw:min(146px,36vw)}
   .minime-stand{order:3;grid-column:2;justify-self:start;align-self:end;margin:22px 0 18px}
   .minime{width:min(132px,34vw)}
   .hero-sub{order:4}
@@ -326,7 +296,6 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
   .rig{animation:none}
   .reveal{opacity:1;transform:none;transition:none}
   .bar-t i{transform:none;transition:none}
-  .lvl-fill{transition:none}
 }
 /* CONTACT: the River of Three, and the 3S logo growing out of it */
 .contact{position:relative;padding:150px 0;overflow:hidden;isolation:isolate}
@@ -365,23 +334,25 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
   .ct-main{grid-column:1}
   }
 @media(max-width:600px){.ct-logo{width:118px}}
-/* FOREST: the River of Three as a full-bleed living scene behind the contact section (js/forest.js) */
-.ct-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;--fx:40%;--fy:46%;--fk:1.04;-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.55) 10%,#000 24%,#000 70%,rgba(0,0,0,.5) 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.55) 10%,#000 24%,#000 70%,rgba(0,0,0,.5) 86%,transparent 100%)}
-.ct-bg img,.fr-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
-.ct-bg img{object-fit:cover;object-position:var(--fx) var(--fy);transform:scale(var(--fk))}
-.fr-gl{opacity:0;transition:opacity .9s ease}
-.ct-bg.fr-on .fr-gl{opacity:1}
-.ct-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(40% 58% at 71% 52%,rgba(4,2,14,.74),rgba(4,2,14,.42) 55%,rgba(4,2,14,0) 100%)}
-.fr-water{position:absolute;inset:0;opacity:0;mix-blend-mode:screen;background:repeating-linear-gradient(112deg,rgba(150,200,255,0) 0 18px,rgba(150,200,255,.2) 26px,rgba(150,200,255,0) 34px) 0 0/240px 240px;-webkit-mask:url(/assets/studio/forest/forest-water.png) var(--fx) var(--fy)/cover no-repeat;mask:url(/assets/studio/forest/forest-water.png) var(--fx) var(--fy)/cover no-repeat;transform:scale(var(--fk));animation:frFlow 4s linear infinite}
-.fr-2d.fr-on .fr-water{opacity:1}
-@keyframes frFlow{to{background-position:-240px 240px}}
-.ct-bg.fr-still::before{content:"";position:absolute;z-index:1;left:12%;top:20%;width:34%;height:46%;pointer-events:none;background:radial-gradient(closest-side,rgba(139,227,106,.2),rgba(47,183,201,.08) 60%,transparent);mix-blend-mode:screen}
-@media(max-width:900px){
-  .ct-bg{bottom:auto;height:min(150vw,760px);--fx:23%;--fy:50%;--fk:1.03;-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.6) 8%,#000 18%,#000 56%,rgba(0,0,0,.45) 78%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.6) 8%,#000 18%,#000 56%,rgba(0,0,0,.45) 78%,transparent 100%)}
-  .ct-bg::after{background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.35))}
-  .ct-main{padding-top:calc(min(150vw,760px)*.72)}
-  .ct-bg.fr-still::before{left:4%;width:66%;top:18%;height:42%}
-}
+/* CONTACT GROUND: night to violet-deep with the River of Three running through it (no photo) */
+.contact{background:linear-gradient(180deg,var(--night) 0%,var(--navy) 45%,var(--vdeep) 100%)}
+.ct-river{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.ct-river svg{width:100%;height:100%;display:block}
+@media (prefers-reduced-motion:no-preference){.cr1{animation:crDrift 14s ease-in-out infinite alternate}.cr2{animation:crDrift 18s ease-in-out infinite alternate-reverse}.cr3{animation:crDrift 22s ease-in-out infinite alternate}}
+@keyframes crDrift{to{transform:translateY(-18px)}}
+.rv-sheet{grid-column:1;grid-row:1;justify-self:center;margin:0;width:min(400px,100%);transform:rotate(-3deg)}
+.rv-paper{background:var(--mist);color:#0E1328;border-radius:6px;padding:22px 22px 18px;box-shadow:16px 16px 0 var(--violet)}
+.rv-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid #0E1328;padding-bottom:10px;margin-bottom:16px}
+.rv-top b{font:900 22px/1 var(--font-d)}.rv-top span{font:700 13px var(--font-b);color:var(--vink)}
+.rv-label{position:relative;background:#fff;border:2px solid #0E1328;border-radius:4px;padding:16px;display:grid;gap:12px;margin-bottom:16px}
+.rv-label div{display:flex;gap:8px}.rv-label i{display:block;height:10px;border-radius:2px;background:rgba(14,19,40,.18);flex:1}
+.rv-l1 i:first-child{flex:2.4;height:16px;background:#0E1328}.rv-l2 i{background:rgba(28,127,166,.35)}.rv-l3 i{height:7px}
+.rv-pin{position:absolute;left:var(--x);top:var(--y);width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--gold);border:3px solid #0E1328;display:grid;place-items:center;font:900 14px/1 var(--font-d)}
+.rv-notes{list-style:none;margin:0;padding:0;display:grid;gap:9px;font:600 15px/1.35 var(--font-b)}
+.rv-notes li{display:grid;grid-template-columns:30px 1fr;align-items:start}
+.rv-notes b{width:22px;height:22px;border-radius:50%;background:#0E1328;color:var(--gold);display:grid;place-items:center;font:900 12px/1 var(--font-d)}
+.rv-tag{margin:14px 0 0;font:700 12px var(--font-b);color:var(--vink)}
+@media(max-width:900px){.contact{padding:96px 0}.rv-sheet{grid-row:auto;margin:0 auto 56px;width:min(340px,88%)}}
 
 /* ===== 3S BRAND LAYER v3, 18 Dec 2026 (Dave Markovich: "Not branded enough... use brand colors pallet extensively")
    The full logo palette on the page: night, navy, violet-deep bands, violet, cyan, ocean, mint, gold; leaf stays the one action colour.
@@ -417,9 +388,6 @@ html[data-look=b] .hero-character::before{box-shadow:inset 0 0 0 1px rgba(255,25
 .i3{width:38px;height:38px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:square;stroke-linejoin:miter;color:#fff;overflow:visible}
 .i3 .so{fill:var(--so);stroke:none}
 /* gold proof tag under the phone */
-.dev-cap{white-space:normal;width:calc(var(--pw) + 64px);margin:14px 0 0 -6px;padding:10px 12px 11px;text-align:left;background:var(--gold);color:#0E1328;border-radius:14px 0 14px 0;font:600 13px/1.3 var(--font-b);letter-spacing:0}
-.dev-cap b{display:block;font:800 30px/1 var(--font-d);letter-spacing:-.03em;margin-bottom:3px}
-.dev-cap small{display:block;margin-top:5px;font:500 11.5px/1.3 var(--font-b);color:rgba(14,19,40,.78)}
 .shade{display:none}
 /* proof band */
 .band-proof{background:var(--proof-bg)}
@@ -446,7 +414,7 @@ html[data-look=c] .c-box{box-shadow:14px 14px 0 var(--night)}
 .c-model{color:var(--oink)}
 .c-dir{position:absolute;left:0;right:0;top:-5px;height:5px;overflow:hidden;pointer-events:none}
 .c-dir::after{content:"";position:absolute;top:0;width:28%;height:100%;background:#0E1328;opacity:0}
-.carton[data-on] .c-langs>div{opacity:.32}
+.carton[data-on] .c-langs>div{opacity:.6}
 .carton[data-on=en] .l-en,.carton[data-on=ar] .l-ar,.carton[data-on=he] .l-he{opacity:1;transform:translateY(-4px)}
 .carton[data-on=en] .l-en .c-dir::after{left:0;animation:dirL 1.5s var(--ease) infinite}
 .carton[data-on=ar] .l-ar .c-dir::after,.carton[data-on=he] .l-he .c-dir::after{right:0;animation:dirR 1.5s var(--ease) infinite}
@@ -476,15 +444,13 @@ html[data-look=c] .band-offer .terms h3::before{content:"";display:inline-block;
 .offer-grid .svc.feat{grid-column:1/-1;background:var(--gold);color:var(--night);border-color:transparent;align-items:center}
 .offer-grid .svc.feat b{font-size:22px;color:var(--night)}.offer-grid .svc.feat span{color:rgba(14,19,40,.82);font-size:16px}
 .band-offer .svc.feat .i3{color:var(--night);width:52px;height:52px}
-/* contact keeps the living forest; the footer sits on navy */
+/* the footer sits on navy */
 .site-foot{background:var(--navy)}
 @media(max-width:980px){.hero-character::before{left:-16px;right:-16px;top:80px;border-radius:28px 0 28px 0}}
 @media(max-width:700px){
   .hero-character::before{display:none}
   .hero .wrap{position:relative}
   .river-h{order:1;margin:14px 0 0}
-  .dev-cap{width:calc(var(--pw) + 18px);margin-left:-10px}
-  .dev-cap b{font-size:24px}
   .quote{padding-left:44px}.quote::before{font-size:72px;top:-8px}
   .c-box{box-shadow:8px 8px 0 var(--vdeep)}
   .offer-grid .svc{padding:22px}
@@ -563,12 +529,24 @@ html[data-look=b] .c-box{box-shadow:14px 14px 0 var(--violet)}
 @media(max-width:980px){.hero-character{min-height:0;padding:20px 0 0;flex-wrap:nowrap;justify-content:center}.ifu{margin:0 0 36px}.hero-character::before{top:36px}}
 @media(max-width:760px){.wo-cols{display:none}.wo-list li{grid-template-columns:40px 1fr;gap:6px 14px;padding:16px 18px}.wo-list li>span,.wo-list em{grid-column:2}.wo-list .i3{grid-row:1/span 3;align-self:start}.wo-head{padding:16px 18px}.wo-head>span:last-child{display:none}.wo-stub{padding:18px}}
 @media(max-width:700px){
-  .hero h1{order:1}.river-h{order:2}.hero-sub{order:3}.hero-offer{order:4}.hero-actions{order:5}.stats{order:9}
-  .ifu{grid-row:6;grid-column:1/-1;justify-self:start;align-self:end;width:min(300px,76%);margin:10px 0 30px 2px;transform:rotate(-3deg)}
-  .hero-character .minime-stand{grid-row:6;grid-column:1/-1;justify-self:end;align-self:end;margin:0 -4px 12px 0}
+  .hero h1{order:1}.river-h{order:2}.hero-sub{order:4}.hero-offer{order:6}.hero-actions{order:5}.stats{order:9}
+  .ifu{grid-row:3;grid-column:1/-1;justify-self:start;align-self:end;width:min(260px,70%);margin:10px 0 30px 2px;transform:rotate(-3deg)}
+  .hero-character .minime-stand{grid-row:3;grid-column:1/-1;justify-self:end;align-self:end;margin:0 -4px 12px 0}
   .ifu-sheet{padding:16px 14px 14px;box-shadow:8px 8px 0 var(--acc-sh)}
   .ifu-top b{font-size:19px}.ifu-top span{font-size:15px}
 }
+/* v5: proof heading with the quote beside it; offer heading with its stamp */
+.pr-top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:end;margin-bottom:56px}
+.pr-top .stage-head{margin-bottom:0}.pr-top .quote{margin:0}
+.of-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center;margin-bottom:56px}
+.of-top .stage-head{margin-bottom:0}
+.of-stamp{display:block;width:210px;transform:rotate(5deg);filter:drop-shadow(10px 10px 0 var(--vdeep));transition:transform .3s var(--ease)}
+.of-stamp:hover{transform:rotate(0) translateY(-4px)}
+.st-in{display:grid;justify-items:center;gap:6px;text-align:center;background:var(--gold);color:#0E1328;padding:24px 16px 22px;
+  -webkit-mask:radial-gradient(circle at 9px 9px,transparent 6px,#000 6.5px) -9px -9px/18px 18px;mask:radial-gradient(circle at 9px 9px,transparent 6px,#000 6.5px) -9px -9px/18px 18px}
+.st-in img{width:64px;height:auto}
+.st-in b{font:900 22px/1.05 var(--font-d)}.st-in span{font:700 15px var(--font-b);color:#0E1328}
+@media(max-width:900px){.pr-top,.of-top{grid-template-columns:1fr;gap:28px}.of-stamp{justify-self:start;width:190px}}
 @media (prefers-reduced-motion:reduce){.ifu-sheet,.ifu-hold,.ifu-ripple{animation:none}.ifu-hold{stroke-dashoffset:.25}}
 </style>
 </head>
@@ -619,7 +597,7 @@ html[data-look=b] .c-box{box-shadow:14px 14px 0 var(--violet)}
             <path class="ifu-ripple" d="M118 60a36 36 0 0 0 0 48M174 60a36 36 0 0 1 0 48" fill="none" stroke="#2FB7C9" stroke-width="3"/>
             <path d="M262 26C238 30 214 44 192 66" fill="none" stroke="#5A2FC2" stroke-width="7"/>
             <path d="M178 80l6-24 17 17z" fill="#5A2FC2"/>
-            <text x="246" y="112" fill="#0E1328" font-size="40" font-family="neutronic-rounded-black,system-ui" font-weight="900">3 s</text>
+            <text x="250" y="80" fill="#5A2FC2" font-size="17" font-family="neutronic-rounded-black,system-ui" font-weight="900">HOLD</text><text x="246" y="118" fill="#0E1328" font-size="40" font-family="neutronic-rounded-black,system-ui" font-weight="900">3 s</text>
           </svg>
           <div class="ifu-cols">
             <div style="--c:var(--violet)"><i class="ic-tag">EN</i><i class="ic-b" style="--w:94%"></i><i class="ic-b" style="--w:80%"></i><i class="ic-b" style="--w:62%"></i></div>
@@ -627,7 +605,7 @@ html[data-look=b] .c-box{box-shadow:14px 14px 0 var(--violet)}
             <div class="rtl" style="--c:var(--ocean)"><i class="ic-tag">HE</i><i class="ic-b" style="--w:88%"></i><i class="ic-b" style="--w:76%"></i><i class="ic-b" style="--w:60%"></i></div>
           </div>
           <div class="ifu-warn"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3l10 18H2z" fill="none" stroke="#0E1328" stroke-width="2.6" stroke-linejoin="miter"/><path d="M12 10v5M12 17.5v.5" stroke="#0E1328" stroke-width="2.6"/></svg><span><i style="--w:92%"></i><i style="--w:64%"></i></span></div>
-          <div class="ifu-syms"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21V10l6 4v-4l6 4V3h3v4h2V3h3v18z"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 5h7a3 3 0 013 3v12a2 2 0 00-2-2H2zM22 5h-7a3 3 0 00-3 3v12a2 2 0 012-2h8z"/></svg></span><span>LOT</span><span>REF</span></div>
+          <div class="ifu-syms"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21V10l6 4v-4l6 4V3h3v4h2V3h3v18z"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 5h7a3 3 0 013 3v12a2 2 0 00-2-2H2zM22 5h-7a3 3 0 00-3 3v12a2 2 0 012-2h8z"/><path d="M17 10.2v5" stroke-width="2.4"/><circle cx="17" cy="7.6" r="1.2" fill="currentColor" stroke="none"/></svg></span><span>LOT</span><span>REF</span></div>
         </div>
       </div>
 
@@ -662,16 +640,18 @@ html[data-look=b] .c-box{box-shadow:14px 14px 0 var(--violet)}
 </section>
 
 <section id="proof" class="band-proof" aria-labelledby="pr-h">
-  <div class="river-div reveal rd-top" aria-hidden="true"><svg viewBox="0 0 1200 30" preserveAspectRatio="none" focusable="false"><g fill="none" stroke-width="4" stroke-linecap="square" vector-effect="non-scaling-stroke"><path class="rv r1" pathLength="1" vector-effect="non-scaling-stroke" d="M0 5C260 5 380 17 600 17S940 5 1200 5"/><path class="rv r2" pathLength="1" vector-effect="non-scaling-stroke" d="M0 13C260 13 380 25 600 25S940 13 1200 13"/><path class="rv r3" pathLength="1" vector-effect="non-scaling-stroke" d="M0 21C260 21 380 33 600 33S940 21 1200 21"/></g></svg></div>
+  <div class="river-div reveal rd-top" aria-hidden="true"><svg viewBox="0 0 1200 30" preserveAspectRatio="none" focusable="false"><g fill="none" stroke-width="4" stroke-linecap="square"><path class="rv r1" pathLength="1" d="M0 5C260 5 380 17 600 17S940 5 1200 5"/><path class="rv r2" pathLength="1" d="M0 13C260 13 380 25 600 25S940 13 1200 13"/><path class="rv r3" pathLength="1" d="M0 21C260 21 380 33 600 33S940 21 1200 21"/></g></svg></div>
   <div class="wrap">
+    <div class="pr-top">
     <div class="stage-head">
       <h2 id="pr-h" class="reveal">I have done this for a medical device before</h2>
       <p class="lede reveal">More than 20 years in product design, 10 of them in HealthTech. I led the UX/UI design of the VIBRANT app, and the brand, packaging and marketing for VIBRANT and AposHealth. These were in-house roles.</p>
     </div>
     <blockquote class="quote reveal">
       <p>There I learned the difference between a product that looks good and a product that works well. My design helped bring 68%+ retention.</p>
-      <footer>Dave Markovich <span class="q-note">(refill reorders: 68% with the app, 34% without; figures below)</span></footer>
+      <footer>Dave Markovich <span class="q-note">The figure: refill reorders, 68% with the app against 34% without (research presented at ACG 2024, figures below).</span></footer>
     </blockquote>
+    </div>
     <div class="proof-grid">
       <div>
         <figure class="plate reveal">
@@ -704,7 +684,7 @@ html[data-look=b] .c-box{box-shadow:14px 14px 0 var(--violet)}
 </section>
 
 <section id="carton" class="band-carton" aria-labelledby="lb-h">
-  <div class="river-div reveal rd-top" aria-hidden="true"><svg viewBox="0 0 1200 30" preserveAspectRatio="none" focusable="false"><g fill="none" stroke-width="4" stroke-linecap="square" vector-effect="non-scaling-stroke"><path class="rv r1" pathLength="1" vector-effect="non-scaling-stroke" d="M0 5C260 5 380 17 600 17S940 5 1200 5"/><path class="rv r2" pathLength="1" vector-effect="non-scaling-stroke" d="M0 13C260 13 380 25 600 25S940 13 1200 13"/><path class="rv r3" pathLength="1" vector-effect="non-scaling-stroke" d="M0 21C260 21 380 33 600 33S940 21 1200 21"/></g></svg></div>
+  <div class="river-div reveal rd-top" aria-hidden="true"><svg viewBox="0 0 1200 30" preserveAspectRatio="none" focusable="false"><g fill="none" stroke-width="4" stroke-linecap="square"><path class="rv r1" pathLength="1" d="M0 5C260 5 380 17 600 17S940 5 1200 5"/><path class="rv r2" pathLength="1" d="M0 13C260 13 380 25 600 25S940 13 1200 13"/><path class="rv r3" pathLength="1" d="M0 21C260 21 380 33 600 33S940 21 1200 21"/></g></svg></div>
   <div class="wrap l-grid">
     <div class="l-copy">
       <h2 id="lb-h" class="reveal">Three languages, one carton, two directions</h2>
@@ -743,11 +723,14 @@ html[data-look=b] .c-box{box-shadow:14px 14px 0 var(--violet)}
 </section>
 
 <section id="offer" class="band-offer" aria-labelledby="of-h">
-  <div class="river-div reveal rd-top" aria-hidden="true"><svg viewBox="0 0 1200 30" preserveAspectRatio="none" focusable="false"><g fill="none" stroke-width="4" stroke-linecap="square" vector-effect="non-scaling-stroke"><path class="rv r1" pathLength="1" vector-effect="non-scaling-stroke" d="M0 5C260 5 380 17 600 17S940 5 1200 5"/><path class="rv r2" pathLength="1" vector-effect="non-scaling-stroke" d="M0 13C260 13 380 25 600 25S940 13 1200 13"/><path class="rv r3" pathLength="1" vector-effect="non-scaling-stroke" d="M0 21C260 21 380 33 600 33S940 21 1200 21"/></g></svg></div>
+  <div class="river-div reveal rd-top" aria-hidden="true"><svg viewBox="0 0 1200 30" preserveAspectRatio="none" focusable="false"><g fill="none" stroke-width="4" stroke-linecap="square"><path class="rv r1" pathLength="1" d="M0 5C260 5 380 17 600 17S940 5 1200 5"/><path class="rv r2" pathLength="1" d="M0 13C260 13 380 25 600 25S940 13 1200 13"/><path class="rv r3" pathLength="1" d="M0 21C260 21 380 33 600 33S940 21 1200 21"/></g></svg></div>
   <div class="wrap">
+    <div class="of-top">
     <div class="stage-head">
       <h2 id="of-h" class="reveal">From the carton to the app, one clear voice</h2>
       <p class="lede reveal">Here is what I can take on for your team, line by line. Pick one part or all of it.</p>
+    </div>
+    <a class="of-stamp" href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet" aria-label="Free first review: send me one label"><span class="st-in"><img src="/assets/studio/heart-on-dark.png" alt="" width="64" height="47"><b>Free first review</b><span>Send one label</span></span></a>
     </div>
     <div class="wo reveal">
       <div class="wo-head"><span class="wo-punch" aria-hidden="true"></span><b>Work order</b><span>Patient materials for one device</span></div>
@@ -778,9 +761,26 @@ html[data-look=b] .c-box{box-shadow:14px 14px 0 var(--violet)}
 </section>
 
 <section class="contact" id="contact" aria-labelledby="ct-h" data-noburst>
-  <div class="ct-bg" aria-hidden="true"><img src="/assets/studio/forest/forest-2400.webp" srcset="/assets/studio/forest/forest-1600.webp 1600w, /assets/studio/forest/forest-2400.webp 2400w" sizes="(max-width:900px) 230vw, 130vw" alt="" width="2400" height="1600" loading="lazy" decoding="async"></div>
+  <div class="ct-river" aria-hidden="true"><svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" focusable="false"><g fill="none" stroke-linecap="round"><path class="cr cr1" d="M-40 640C220 560 360 700 620 610S1020 430 1480 520" stroke="#9B59F7" stroke-width="58" opacity=".55"/><path class="cr cr2" d="M-40 700C260 620 420 760 680 670S1080 500 1480 590" stroke="#2FB7C9" stroke-width="40" opacity=".5"/><path class="cr cr3" d="M-40 752C300 690 470 800 740 724S1120 580 1480 650" stroke="#BDF5CF" stroke-width="24" opacity=".42"/><path d="M-40 180C300 120 520 250 820 170S1240 60 1480 120" stroke="#B58CFF" stroke-width="2" opacity=".35" stroke-dasharray="2 14"/></g></svg></div>
   <canvas class="ct-fx" id="ct-fx" aria-hidden="true"></canvas>
   <div class="wrap ct-grid">
+    <figure class="rv-sheet" aria-label="Sample review sheet: what a free first review looks like">
+      <div class="rv-paper">
+        <div class="rv-top"><b>Free first review</b><span>Sheet 1 of 1</span></div>
+        <div class="rv-label" aria-hidden="true">
+          <div class="rv-l1"><i></i><i></i><i></i></div>
+          <div class="rv-l2"><i></i><i></i></div>
+          <div class="rv-l3"><i></i><i></i><i></i><i></i></div>
+          <span class="rv-pin" style="--x:68%;--y:16%">A</span><span class="rv-pin" style="--x:18%;--y:52%">B</span><span class="rv-pin" style="--x:80%;--y:84%">C</span>
+        </div>
+        <ol class="rv-notes">
+          <li><b>A</b>The model number breaks the Arabic line.</li>
+          <li><b>B</b>Warning text is too small for older eyes.</li>
+          <li><b>C</b>This symbol is not explained in the IFU.</li>
+        </ol>
+        <p class="rv-tag">Sample. Not a real product.</p>
+      </div>
+    </figure>
     <div class="ct-main">
       <div class="ct-logo" id="ct-logo" role="img" aria-label="The 3Shamrocks logo">
         <svg viewBox="190 40 470 740" aria-hidden="true">
@@ -1022,7 +1022,7 @@ if(FINE&&!RM){const c=$('#cursor');let cx=ptr.x,cy=ptr.y;
 <script>
 /* draft only: ?look=a|b|c picks one of the three looks for Dave's side-by-side pictures */
 (function(){var m=/[?&]look=([abc])/.exec(location.search);document.documentElement.setAttribute('data-look',m?m[1]:'a')})();
-/* the carton reader: pick a language and the panel shows its reading direction. Cycles by itself until someone picks. */
+/* the carton reader: pick a language and the panel shows its reading direction. It never changes by itself. */
 (function(){
   var fig=document.getElementById('carton-fig');if(!fig)return;
   var btns=[].slice.call(fig.querySelectorAll('.rd-btn')),say=document.getElementById('reader-say');
@@ -1030,14 +1030,7 @@ if(FINE&&!RM){const c=$('#cursor');let cx=ptr.x,cy=ptr.y;
   var RMq=matchMedia('(prefers-reduced-motion: reduce)').matches,order=['en','ar','he'],k=0,timer=null,user=false;
   function pick(l,quiet){fig.setAttribute('data-on',l);btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false')});if(!quiet)say.textContent=T[l];else say.textContent=T[l]}
   btns.forEach(function(b){b.addEventListener('click',function(){user=true;clearInterval(timer);pick(b.dataset.l)})});
-  if(RMq)return;
-  new IntersectionObserver(function(es){
-    if(user)return;
-    if(es[0].isIntersecting&&!timer){pick(order[k],true);timer=setInterval(function(){if(document.documentElement.classList.contains('still')||document.hidden)return;k=(k+1)%3;pick(order[k],true)},3200)}
-    else if(!es[0].isIntersecting&&timer){clearInterval(timer);timer=null}
-  },{threshold:.4}).observe(fig);
 })();
 </script>
-<script src="/drafts/medtech/forest.js?v=1" defer></script>
 </body>
 </html>
