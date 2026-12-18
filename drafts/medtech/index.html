@@ -27,6 +27,8 @@
   Sources: Arab population 2.157 million, 21.1%: Israel Central Bureau of Statistics, media release 117/2026, 19 Apr 2026 (linked on the page).
            68% vs 34% refill reorders with and without the VIBRANT app: research presented at ACG 2024 (as on the home page).
            TIME Best Inventions 2023: the VIBRANT capsule. "More than 20 years, 10 of them in HealthTech": home page.
+  No music: the home's sound toggle is left out on purpose (QA/RA readers at work); the motion pause control sits in its place in the nav.
+  Phone: real VIBRANT app screens (assets/work/vibrant/play), Dave Markovich's design, as the home shows real product screens.
   Images: Dave Markovich's in-house brand and app work for Vibrant Gastro (assets/work/healthtech). VIBRANT is its owner's trademark.
 -->
 <!-- 3sds-allow motion/fade-up-everywhere: matches the live 3shamrocks.com home page, which reveals each section the same way -->
@@ -56,6 +58,13 @@ h1,h2{text-transform:uppercase}
 h2{font-size:clamp(34px,5vw,64px)}
 .lede{font-size:18px;line-height:1.65;color:var(--ink-2);max-width:600px;margin-top:18px;text-wrap:pretty}
 #bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+/* cursor, as on the home page */
+#cursor{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--green);pointer-events:none;z-index:9999;opacity:0;transition:width .2s,height .2s,margin .2s,background .2s,opacity .2s;will-change:transform}
+html.has-cursor #cursor{opacity:1}
+#cursor.hot{width:34px;height:34px;margin:-17px 0 0 -17px;background:rgba(139,227,106,.14);box-shadow:0 0 0 1.5px var(--green)}
+@media (hover:hover) and (pointer:fine){html.has-cursor body,html.has-cursor a,html.has-cursor button{cursor:none}}
+.skip{position:absolute;left:12px;top:-60px;z-index:300;padding:10px 16px;border-radius:var(--rad);background:var(--green);color:#05060c;font:700 15px var(--font-b)}
+.skip:focus{top:12px}
 #scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:200;background:var(--green);transform-origin:left;transform:scaleX(0)}
 
 /* buttons, as on the home page */
@@ -81,19 +90,22 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .hero{min-height:100svh;display:flex;align-items:center;padding:112px 0 40px;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;width:100%}
 .hero .wrap>*{min-width:0}
-.hero h1{font-size:clamp(36px,4vw,56px);line-height:1}
+.hero h1{font-size:clamp(38px,4.4vw,66px);line-height:1}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .hero h1 .ln>span{display:inline-block;white-space:nowrap;transform:translateY(105%);animation:lineUp .9s var(--ease) forwards;animation-delay:var(--d,0s)}
 @keyframes lineUp{to{transform:none}}
 .hero-sub{font-size:19px;line-height:1.6;color:var(--ink-2);max-width:560px;margin:24px 0 16px;text-wrap:pretty}
 .hero-offer{font-size:16px;line-height:1.6;color:var(--ink);max-width:560px;padding:2px 0 2px 16px;border-left:3px solid var(--teal);margin-bottom:28px;text-wrap:pretty}
 .hero-offer b{font-weight:700}
+.hero-offer a.u{text-decoration:underline;text-underline-offset:3px}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
 .stats{font:500 15px/1.6 var(--font-b);color:var(--ink-2);max-width:560px;text-wrap:pretty}
 .stats cite{font-style:normal;color:var(--ink-3)}
 .stats cite a{text-decoration:underline;text-underline-offset:3px}
 .fade-in{opacity:0;animation:fadeIn .9s var(--ease) forwards;animation-delay:var(--d,0s)}
 @keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-dev.fade-in{animation-name:fadeOnly} /* keeps the phone's tilt, as on the home */
+@keyframes fadeOnly{from{opacity:0}to{opacity:1}}
 
 .hero-character{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:680px;padding-top:120px}
 
@@ -103,13 +115,17 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .lvl-head b{font:800 17px var(--font-d);letter-spacing:-.02em;color:#fff}
 .lvl-head span{font:500 13px var(--font-b);color:var(--ink-3)}
 .lvl-track{position:relative;height:8px;border-radius:2px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
-.lvl-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:inherit;background:linear-gradient(90deg,#9b59f7 0 25%,#fff 0 50%,#2fb7c9 0 75%,#8be36a 0);transition:width .7s cubic-bezier(.45,.05,.25,1)}
+.lvl-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:inherit;overflow:hidden;background:linear-gradient(90deg,#8be36a 0 25%,#2fb7c9 0 50%,#9b59f7 0 75%,#fff 0);background-size:500px 100%;transition:width .7s cubic-bezier(.45,.05,.25,1)}
+.lvl-fill::after{content:"";position:absolute;top:0;bottom:0;left:-30%;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);opacity:0}
+.lvl.full .lvl-fill::after{animation:sheen 1.3s .15s ease-out 1}
+@keyframes sheen{0%{left:-30%;opacity:1}100%{left:110%;opacity:1}}
 .lvl-node{position:absolute;top:50%;left:var(--x);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px rgba(255,255,255,.22);transition:background .3s,box-shadow .3s}
-.lvl-node.on{background:var(--c);box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),0 0 0 4px rgba(255,255,255,.06),0 0 14px 2px var(--c)}
+.lvl-node.on{background:var(--c);box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),0 0 0 4px rgba(255,255,255,.06),0 0 14px 2px var(--c);animation:nodePop .5s var(--ease)}
+@keyframes nodePop{0%{transform:scale(1)}45%{transform:scale(1.55)}100%{transform:scale(1)}}
 .lvl-node.end{width:18px;height:18px;margin:-9px 0 0 -9px}
 .lvl-ms{list-style:none;position:relative;height:36px;margin-top:12px}
-.lvl-ms li{position:absolute;left:var(--x);transform:translateX(-50%);text-align:center;white-space:nowrap;font:500 11.5px/1.3 var(--font-b);color:var(--ink-3)}
-.lvl-ms li b{display:block;font:700 12.5px/1.3 var(--font-d);letter-spacing:-.01em;color:var(--ink-2)}
+.lvl-ms li{position:absolute;left:var(--x);transform:translateX(-50%);text-align:center;white-space:nowrap;font:500 12.5px/1.3 var(--font-b);color:var(--ink-3)}
+.lvl-ms li b{display:block;font:700 13px/1.3 var(--font-d);letter-spacing:-.01em;color:var(--ink-2)}
 .lvl-ms li:first-child{transform:none;left:0;text-align:left}
 .lvl-ms li:last-child{transform:none;left:auto;right:0;text-align:right}
 .lvl-ms li.on b{color:#fff}
@@ -125,23 +141,16 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .scr{position:relative;width:100%;height:100%;border-radius:calc(var(--r) - var(--fr) - var(--pw)*.028);overflow:hidden;background:var(--paper);isolation:isolate;color:var(--paper-ink)}
 .scr::before{content:"";position:absolute;z-index:7;top:2%;left:50%;width:30%;height:3.3%;transform:translateX(-50%);background:#030304;border-radius:100px}
 .glare{position:absolute;inset:0;z-index:6;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.05) 28%,transparent 29%,transparent 70%,rgba(255,255,255,.04) 100%)}
-/* the sample screen: one step of a patient instructions flow, large print, three languages */
-.app{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(var(--pw)*.15) calc(var(--pw)*.07) calc(var(--pw)*.1)}
-.app-langs{display:flex;gap:calc(var(--pw)*.025);margin-bottom:calc(var(--pw)*.06)}
-.app-langs span{flex:1;text-align:center;padding:calc(var(--pw)*.022) 0;border-radius:calc(var(--pw)*.03);font:700 calc(var(--pw)*.05)/1 var(--font-b);background:#e3e1f0;color:var(--paper-ink)}
-.app-langs span.on{background:var(--paper-ink);color:#fff}
-.app-top{display:flex;justify-content:space-between;align-items:baseline}
-.app-step{font:800 calc(var(--pw)*.05)/1 var(--font-d);letter-spacing:.02em;color:#17708f;text-transform:uppercase}
-.app-aa{font:700 calc(var(--pw)*.05)/1 var(--font-b);color:#3c4060}
-.app-dots{display:flex;gap:calc(var(--pw)*.02);margin:calc(var(--pw)*.035) 0 calc(var(--pw)*.05)}
-.app-dots i{flex:1;height:calc(var(--pw)*.018);border-radius:9px;background:#d7d4e6}
-.app-dots i.on{background:#17708f}
-.app-art{flex:1;display:grid;place-items:center;border-radius:calc(var(--pw)*.05);background:#e6f4f6;margin-bottom:calc(var(--pw)*.05)}
-.app-art svg{width:68%;height:auto}
-.app-say{font:800 calc(var(--pw)*.08)/1.12 var(--font-d);color:var(--paper-ink);margin-bottom:calc(var(--pw)*.05)}
-.app-next{display:flex;align-items:center;justify-content:center;padding:calc(var(--pw)*.045) 0;border-radius:calc(var(--pw)*.04);background:#17708f;color:#fff;font:700 calc(var(--pw)*.058)/1 var(--font-b)}
-.snap{position:absolute;z-index:5;left:50%;transform:translateX(-50%);bottom:1.4%;padding:.35em .8em;border-radius:99px;background:rgba(35,42,54,.86);color:#fff;font:600 max(10px,calc(var(--pw)*.046))/1 var(--font-b);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
-.shade{display:block;width:74%;height:18px;margin:26px auto 0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.16),transparent);opacity:.55}
+/* real VIBRANT app screens, cycling as on the home page */
+.hero-media{position:absolute;inset:0;z-index:1;background:#fff}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.04);transition:opacity .7s ease,transform 1.2s var(--ease)}
+.hero-media img.cur{opacity:1;transform:none}
+.ph::before,.ph::after{content:"";position:absolute;width:calc(var(--pw)*.014);border-radius:3px;background:linear-gradient(90deg,#2b2c31,#9fa0a7 60%,#55565c)}
+.ph::before{right:calc(var(--pw)*-.009);top:27%;height:15%}
+.ph::after{left:calc(var(--pw)*-.009);top:20%;height:9%;box-shadow:0 calc(var(--pw)*.17) 0 #6e6f75,0 calc(var(--pw)*.34) 0 #6e6f75}
+.snap{position:absolute;z-index:5;left:50%;transform:translateX(-50%);bottom:11%;padding:.45em .9em;border-radius:99px;background:rgba(20,24,34,.88);color:#fff;font:700 11px/1 var(--font-b);letter-spacing:.06em;white-space:nowrap}
+.shade{display:block;width:74%;height:18px;margin:26px auto 0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.16),transparent);opacity:.55;animation:shade 6.5s ease-in-out infinite}
+@keyframes shade{0%,100%{transform:scaleX(1);opacity:.55}50%{transform:scaleX(.8);opacity:.32}}
 
 /* Mini-me, as on the home page */
 .minime-stand{position:relative;z-index:4;margin-left:210px}
@@ -157,10 +166,14 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .minime-floor{position:absolute;left:10%;right:10%;bottom:-14px;height:24px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.12),transparent);z-index:1}
 
 /* motion pause (WCAG 2.2.2) */
-.still-btn{position:fixed;left:16px;bottom:16px;z-index:150;display:flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:var(--rad);background:rgba(5,6,12,.9);color:var(--ink-2);font:600 13px/1 var(--font-b);cursor:pointer;transition:color .2s,border-color .2s}
-.still-btn:hover{color:#fff;border-color:rgba(255,255,255,.3)}
-.still-btn svg{width:14px;height:14px}
+.still-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:var(--rad);border:1px solid var(--line);color:var(--ink-3);transition:border-color .2s,color .2s,background .2s}
+.still-btn:hover{border-color:rgba(255,255,255,.34);color:#fff}.still-btn:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.still-btn svg{width:15px;height:15px}.still-btn .i-play{display:none}
+.still-btn[aria-pressed=true]{border-color:rgba(139,227,106,.5);background:rgba(139,227,106,.16);color:#fff}
+.still-btn[aria-pressed=true] .i-pause{display:none}.still-btn[aria-pressed=true] .i-play{display:block}
+@media(max-width:760px){.nav-links{gap:10px}.still-btn{width:36px;height:36px}}
 html.still *,html.still *::before,html.still *::after{animation-play-state:paused!important}
+html.still .ln>span,html.still .fade-in{animation-play-state:running!important} /* the opening reveal always finishes */
 @media (prefers-reduced-motion:reduce){.still-btn{display:none}}
 
 /* proof */
@@ -191,6 +204,7 @@ html.still *,html.still *::before,html.still *::after{animation-play-state:pause
 .bar-t i{display:block;height:100%;width:var(--w);background:var(--c);border-radius:2px;transform-origin:left;transform:scaleX(0);transition:transform 1.1s var(--ease)}
 .visible .bar-t i{transform:none}
 .bars p{margin-top:16px;font-size:14px;line-height:1.55;color:var(--ink-3)}
+.bars p a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}.bars p a:hover{color:#fff}
 
 /* carton */
 .l-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:72px;align-items:center}
@@ -228,6 +242,7 @@ html.still *,html.still *::before,html.still *::after{animation-play-state:pause
 .cta-box h2{font-size:clamp(32px,4vw,54px)}
 .cta-box p{font-size:18px;line-height:1.6;color:var(--ink-2);max-width:560px;margin:18px 0 28px}
 .cta-copy{padding-bottom:56px}
+.cta-box p.cta-mail{margin:18px 0 0;font-size:16px;color:var(--ink-3)}.cta-mail a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .cta-mm{position:relative;width:190px;aspect-ratio:445/1009;margin-bottom:-6px}
 .cta-mm img{width:100%;height:100%}
 
@@ -236,7 +251,7 @@ html.still *,html.still *::before,html.still *::after{animation-play-state:pause
 .f-top{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;margin-bottom:40px}
 .f-logo{height:36px;width:auto;margin-bottom:12px}
 .f-tag{font-size:15px;color:var(--ink-2);max-width:300px}
-.f-col h4{font:700 15px var(--font-d);margin-bottom:12px}
+.f-col h3{font:700 15px var(--font-d);text-transform:none;letter-spacing:0;margin-bottom:12px}
 .f-col a{display:block;font-size:15px;color:var(--ink-2);padding:3px 0;transition:color .2s}
 .f-col a:hover{color:var(--green)}
 .f-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-3)}
@@ -269,10 +284,10 @@ html.still *,html.still *::before,html.still *::after{animation-play-state:pause
   nav .wrap{height:64px}
   .nav-logo img{height:26px}
   .hero{padding-top:88px}
-  .hero h1{font-size:clamp(28px,8.6vw,46px)}
+  .hero h1{font-size:clamp(34px,11.4vw,58px)}
   .hero h1 .ln>span{white-space:normal}
   .hero-sub{font-size:17px}
-  .lvl-ms li{font-size:10.5px}.lvl-ms li b{font-size:11.5px}
+  .lvl-ms li{font-size:12px}.lvl-ms li b{font-size:12.5px}
   .offer-grid,.terms{grid-template-columns:1fr}
   .terms{gap:24px}
   .bar-row{grid-template-columns:92px 1fr 52px;gap:10px}
@@ -309,29 +324,31 @@ html.still *,html.still *::before,html.still *::after{animation-play-state:pause
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <canvas id="bgfx" aria-hidden="true"></canvas>
+<div id="cursor" aria-hidden="true"></div>
 <div id="scroll-progress" aria-hidden="true"></div>
 
 <nav id="nav" aria-label="Main">
   <div class="wrap">
-    <a class="nav-logo" href="https://3shamrocks.com/" aria-label="3Shamrocks Studio home"><img src="/assets/studio/3shamrocks.png" alt="3Shamrocks Studio" height="36"></a>
+    <a class="nav-logo" href="https://3shamrocks.com/" aria-label="3Shamrocks Studio home"><img src="/assets/studio/3shamrocks.png" alt="3Shamrocks Studio" width="245" height="36"></a>
     <div class="nav-links">
       <a class="hm" href="https://3shamrocks.com/#work">Work</a>
       <a class="hm" href="#proof">Medical work</a>
       <a class="hm" href="#offer">What you get</a>
+      <button class="still-btn" id="still-btn" type="button" aria-pressed="false" aria-label="Pause motion" title="Pause motion"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button>
       <a class="nav-cta" href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet">Let's talk</a>
     </div>
   </div>
 </nav>
 
-<button class="still-btn" id="still-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Pause motion</span></button>
-<main>
+<main id="main">
 <section class="hero" aria-labelledby="h">
   <div class="wrap">
     <div class="hero-content">
-      <h1 id="h"><span class="ln"><span style="--d:.1s">Patient</span></span><span class="ln"><span style="--d:.2s">instructions that</span></span><span class="ln"><span style="--d:.3s">work as well as</span></span><span class="ln"><span style="--d:.4s">your device</span></span></h1>
-      <p class="hero-sub fade-in" style="--d:.5s">I'm Dave Markovich. I design labels, instructions for use and patient app screens for medical devices, in Hebrew, Arabic and English, laid out so people with low vision and no medical background can follow them.</p>
-      <p class="hero-offer fade-in" style="--d:.6s"><b>For medical device companies:</b> send me one label or leaflet and I'll review it for free. A leaflet already on the market works fine, and I'm happy to sign your NDA first.</p>
+      <h1 id="h"><span class="ln"><span style="--d:.1s">Instructions</span></span><span class="ln"><span style="--d:.2s">patients can</span></span><span class="ln"><span style="--d:.3s">actually follow</span></span></h1>
+      <p class="hero-sub fade-in" style="--d:.5s">I'm Dave Markovich. I design labels, instructions for use (IFU) and patient app screens for medical devices, in Hebrew, Arabic and English, laid out so people with low vision and no medical background can follow them.</p>
+      <p class="hero-offer fade-in" style="--d:.6s"><b>For medical device companies:</b> send me one label or leaflet and I'll review it for free. A leaflet already on the market works fine, and I'm happy to sign your NDA first. My email: <a class="u" href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a></p>
       <div class="hero-actions fade-in" style="--d:.7s">
         <a class="btn btn-primary" href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet">Send me a label or leaflet
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
@@ -341,7 +358,7 @@ html.still *,html.still *::before,html.still *::after{animation-play-state:pause
     </div>
 
     <div class="hero-character">
-      <div class="lvl fade-in" style="--d:.4s" role="img" aria-label="Career level 20 plus: studio founded 2007, in-house HealthTech at VIBRANT and AposHealth, brand, packaging and print, now medical device materials">
+      <div class="lvl fade-in" id="lvl" style="--d:.4s" role="img" aria-label="Career level 20 plus: studio founded 2007, in-house HealthTech at VIBRANT and AposHealth, brand, packaging and print, now medical device materials">
         <div class="lvl-head"><b>Level 20+</b><span>10 of them in HealthTech</span></div>
         <div class="lvl-track" aria-hidden="true"><i class="lvl-fill" id="lvl-fill"></i>
           <span class="lvl-node" style="--x:4%;--c:#9b59f7"></span><span class="lvl-node" style="--x:36%;--c:#fff"></span><span class="lvl-node" style="--x:68%;--c:#2fb7c9"></span><span class="lvl-node end" style="--x:calc(100% - 9px);--c:#8be36a"></span>
@@ -349,24 +366,20 @@ html.still *,html.still *::before,html.still *::after{animation-play-state:pause
         <ol class="lvl-ms" aria-hidden="true">
           <li style="--x:4%"><b>2007</b>Studio</li>
           <li style="--x:36%"><b>HealthTech</b>VIBRANT and AposHealth</li>
-          <li style="--x:68%"><b>Brand</b>Packaging and print</li>
+          <li style="--x:68%"><b>Brand</b>Packaging</li>
           <li style="--x:100%"><b>Now</b>Medtech</li>
         </ol>
       </div>
 
       <div class="hero-dev fade-in" style="--d:.5s">
-        <div class="rig"><div class="ph"><div class="bez"><div class="scr" role="img" aria-label="Sample patient app screen: step 2 of 4, large print, with a switch between English, Arabic and Hebrew">
-          <div class="app" aria-hidden="true">
-            <div class="app-langs"><span class="on">EN</span><span>AR</span><span>HE</span></div>
-            <div class="app-top"><span class="app-step">Step 2 of 4</span><span class="app-aa">A+</span></div>
-            <div class="app-dots"><i class="on"></i><i class="on"></i><i></i><i></i></div>
-            <div class="app-art">
-              <svg viewBox="0 0 120 100" fill="none" stroke="#10142a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="44" width="60" height="44" rx="8" fill="#fff"/><circle cx="60" cy="66" r="11" fill="#2fb7c9"/><path d="M60 12v20M50 22l10 10 10-10"/><path d="M96 54h10M96 66h14M96 78h10" stroke="#17708f"/></svg>
-            </div>
-            <div class="app-say">Press and hold the button for 3 seconds</div>
-            <div class="app-next">Next</div>
+        <div class="rig"><div class="ph"><div class="bez"><div class="scr">
+          <div class="hero-media" id="hero-media">
+            <img class="cur" src="/assets/work/vibrant/play/home.webp" alt="VIBRANT app home screen: this week's status, bowel movement report chart and treatment schedule" width="720" height="1456">
+            <img data-src="/assets/work/vibrant/play/calendar.webp" alt="VIBRANT app calendar: capsule activation date and time" width="720" height="1456">
+            <img data-src="/assets/work/vibrant/play/learn.webp" alt="VIBRANT app learning screen: short articles and a video about chronic constipation" width="720" height="1456">
+            <img data-src="/assets/work/vibrant/play/report.webp" alt="VIBRANT app report form with large answer buttons and drawings" width="720" height="1456">
           </div>
-          <span class="snap" aria-hidden="true">Sample screen</span>
+          <span class="snap" aria-hidden="true">VIBRANT app, my design</span>
           <i class="glare"></i></div></div></div></div>
         <span class="shade" aria-hidden="true"></span>
       </div>
@@ -419,7 +432,7 @@ html.still *,html.still *::before,html.still *::after{animation-play-state:pause
         </figure>
         <figure class="plate reveal">
           <img src="/assets/work/healthtech/vb-5.webp" width="1920" height="1080" alt="VIBRANT icon set, badges and step drawings from the brand book, designed by Dave Markovich" loading="lazy">
-          <figcaption>VIBRANT icons, badges and step drawings from the brand book.</figcaption>
+          <figcaption>VIBRANT icons, badges and step drawings from the brand book. The VIBRANT capsule was named one of TIME's Best Inventions of 2023; my part was its app and brand.</figcaption>
         </figure>
       </div>
       <div>
@@ -428,14 +441,14 @@ html.still *,html.still *::before,html.still *::after{animation-play-state:pause
             <div><b>The patient app</b><span>From wireframes to the shipped screens: schedule, daily report, progress against baseline and reminders.</span></div></li>
           <li class="svc reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l18-8 18 8v20l-18 8-18-8z"/><path d="M6 14l18 8 18-8M24 22v20"/><circle class="ao" cx="15" cy="26" r="3.5"/></svg>
             <div><b>Brand and packaging</b><span>Brand books, packaging, print and digital marketing, exhibition booths, presentations and videos, for VIBRANT and AposHealth.</span></div></li>
-          <li class="svc reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="18" r="12"/><path d="M16 27l-4 17 12-6 12 6-4-17"/><circle class="ao" cx="24" cy="18" r="4.5"/></svg>
-            <div><b>TIME Best Inventions 2023</b><span>The VIBRANT capsule was named one of TIME's Best Inventions of 2023. The honour went to the capsule; my part was its app and brand.</span></div></li>
+          <li class="svc reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h13a5 5 0 015 5v29a4 4 0 00-4-4H8zM40 8H27a5 5 0 00-5 5v29a4 4 0 014-4h14z"/><path class="ao" d="M31 18h4M31 25h4"/></svg>
+            <div><b>Patient education in plain words</b><span>Short articles and videos inside the app that explain the condition and the treatment, one idea per screen.</span></div></li>
         </ul>
         <div class="bars reveal" role="group" aria-labelledby="br-h">
           <h3 id="br-h">Refill reorders, VIBRANT patients</h3>
           <div class="bar-row"><b>With the app</b><div class="bar-t" aria-hidden="true"><i style="--w:68%;--c:var(--green)"></i></div><em>68%</em></div>
           <div class="bar-row"><b>Without</b><div class="bar-t" aria-hidden="true"><i style="--w:34%;--c:var(--grape)"></i></div><em>34%</em></div>
-          <p>The 68% is the refill reorder rate among VIBRANT patients using the app, against 34% without it, from data presented at ACG 2024.</p>
+          <p>The 68% in my quote is this number: refill reorders among VIBRANT patients using the app, against 34% without it. Research presented at ACG 2024; an association, not proof that the app caused it. <a href="/work/healthtech.html">Full HealthTech case study</a></p>
         </div>
       </div>
     </div>
@@ -458,10 +471,9 @@ html.still *,html.still *::before,html.still *::after{animation-play-state:pause
           <div class="rtl" style="--c:var(--grape)"><small>Hebrew</small><div class="c-lines"><i style="--w:84%"></i><i style="--w:90%"></i><i style="--w:74%"></i><i style="--w:46%"></i></div><div class="c-model">MODEL A-21</div></div>
         </div>
         <div class="c-syms">
-          <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 21V11l5 3v-3l5 3V5h5v16z"/></svg>MFR</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg>IFU</span>
+          <span title="Manufacturer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21V10l6 4v-4l6 4V3h3v4h2V3h3v18z"/></svg></span>
+          <span title="Consult instructions for use"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 5h7a3 3 0 013 3v12a2 2 0 00-2-2H2zM22 5h-7a3 3 0 00-3 3v12a2 2 0 012-2h8z"/><path d="M17 9v.01M17 11.5V15" stroke-linecap="round" stroke-width="2.2"/></svg></span>
           <span>LOT</span><span>REF</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11l9-7 9 7v10H3z"/></svg>Home use</span>
         </div>
       </div>
       <figcaption>Illustration of a carton side panel with three language blocks and a symbol row. Not a real product.</figcaption>
@@ -504,6 +516,7 @@ html.still *,html.still *::before,html.still *::after{animation-play-state:pause
         <p>I'll reply with a short written review, at no cost. A leaflet already on the market works fine, and I'm happy to sign your NDA first.</p>
         <a class="btn btn-primary" href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet">Send me a label or leaflet
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <p class="cta-mail">Or write to me at <a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a></p>
       </div>
       <div class="cta-mm"><img src="/assets/studio/minime_nobg.webp" alt="" width="445" height="1009" loading="lazy"></div>
     </div>
@@ -523,23 +536,19 @@ html.still *,html.still *::before,html.still *::after{animation-play-state:pause
         <p class="f-tag">Boutique product and design studio, since 2007. Senior design at startup speed.</p>
       </div>
       <div class="f-col">
-        <h4>Products</h4>
-        <a href="/work/shomer.html">SH&#10017;MER</a>
-        <a href="/work/lickpick.html">LickPick</a>
-        <a href="/work/trashure-hunters.html">Trashure-Hunters</a>
-        <a href="/work/chore-royale.html">Chore Royale</a>
-        <a href="/work/fairent.html">FaiRent</a>
+        <h3>Medical work</h3>
+        <a href="/work/healthtech.html">HealthTech case study</a>
+        <a href="#proof">The VIBRANT app</a>
+        <a href="#offer">What I deliver</a>
+        <a href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet">Free label review</a>
       </div>
       <div class="f-col">
-        <h4>Studio</h4>
+        <h3>Studio</h3>
         <a href="/#work">Work</a>
         <a href="/#identity">Brands</a>
         <a href="/about/">About</a>
-        <a href="/shop/">Shop for self-serve kits</a>
         <a href="mailto:dave@3shamrocks.com">Get in touch</a>
         <a href="/a11y/">Free accessibility check</a>
-        <a href="/curb/">Curb, accessibility check for founders</a>
-        <a href="/check/" lang="he">בדיקת עסק</a>
         <a href="/a11y/accessibility-statement.html">Accessibility statement / <span lang="he" dir="rtl" style="white-space:nowrap">הצהרת נגישות</span></a>
       </div>
     </div>
@@ -560,33 +569,25 @@ html.still *,html.still *::before,html.still *::after{animation-play-state:pause
   var nav=document.getElementById('nav'),bar=document.getElementById('scroll-progress');
   function onScroll(){nav.classList.toggle('scrolled',scrollY>20);var m=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(m>0?scrollY/m:0)+')'}
   addEventListener('scroll',onScroll,{passive:true});onScroll();
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.15});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
   document.querySelectorAll('.reveal').forEach(function(el){if(RM)el.classList.add('visible');else io.observe(el)});
   /* level bar fills node by node, as on the home page */
   var fill=document.getElementById('lvl-fill'),nodes=[].slice.call(document.querySelectorAll('.lvl-node')),ms=[].slice.call(document.querySelectorAll('.lvl-ms li')),X=[4,36,68,100];
   function light(k){nodes[k].classList.add('on');ms[k].classList.add('on')}
   if(RM){fill.style.width='100%';nodes.forEach(function(n,k){light(k)})}
-  else{var i=0;setTimeout(function next(){fill.style.width=X[i]+'%';setTimeout(function(){light(i);i++;if(i<X.length)setTimeout(next,240)},i?720:480)},700)}
-  /* brand particle field: leaf, teal and grape lights drifting up, as on the home page */
-  var cv=document.getElementById('bgfx');if(!cv||RM)return;var ctx=cv.getContext('2d'),w,h,dpr,ps=[];
-  var COL=['139,227,106','47,183,201','155,89,247'],WT=[.46,.32,.22];
-  function pick(){var r=Math.random(),a=0;for(var k=0;k<WT.length;k++){a+=WT[k];if(r<a)return k}return 0}
-  var spr=COL.map(function(c){var s=document.createElement('canvas');s.width=s.height=64;var g=s.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba('+c+',1)');gr.addColorStop(.18,'rgba('+c+',.85)');gr.addColorStop(.45,'rgba('+c+',.18)');gr.addColorStop(1,'rgba('+c+',0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return s});
-  function mk(init){var z=Math.random();return{x:Math.random()*w,y:init?Math.random()*h:h+20,s:(5+z*11)*dpr,vx:(Math.random()-.5)*.07,vy:-(.045+z*.17)*dpr,c:pick(),a:.22+z*.5,ph:Math.random()*6.28}}
-  function size(){dpr=Math.min(devicePixelRatio||1,1.5);w=cv.width=Math.round(innerWidth*dpr);h=cv.height=Math.round(innerHeight*dpr);var N=innerWidth<700?54:110;ps=[];for(var k=0;k<N;k++)ps.push(mk(true))}
-  size();addEventListener('resize',size);
-  var lastY=scrollY,sv=0;addEventListener('scroll',function(){sv+=(scrollY-lastY);lastY=scrollY},{passive:true});
-  (function frame(t){if(document.documentElement.classList.contains('still')){requestAnimationFrame(frame);return}ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='lighter';sv*=.9;
-    for(var k=0;k<ps.length;k++){var p=ps[k];p.x+=p.vx;p.y+=p.vy-sv*.02*dpr;if(p.y<-20||p.y>h+40){ps[k]=mk(false);continue}
-      ctx.globalAlpha=p.a*(.75+.25*Math.sin(t*.0012+p.ph));ctx.drawImage(spr[p.c],p.x-p.s,p.y-p.s,p.s*2,p.s*2)}
-    ctx.globalAlpha=1;requestAnimationFrame(frame)})(0);
+  else{var i=0;setTimeout(function next(){fill.style.width=X[i]+'%';setTimeout(function(){light(i);i++;if(i<X.length)setTimeout(next,240);else document.getElementById('lvl').classList.add('full')},i?720:480)},700)}
+  /* phone: the real VIBRANT screens take turns, as the home phone does */
+  var imgs=[].slice.call(document.querySelectorAll('#hero-media img')),k=0;
+  function ld(im){if(im&&im.dataset.src){im.src=im.dataset.src;im.removeAttribute('data-src')}}
+  if(!RM&&imgs.length>1)addEventListener('load',function(){ld(imgs[1]);setInterval(function(){if(document.documentElement.classList.contains('still')||document.hidden)return;imgs[k].classList.remove('cur');k=(k+1)%imgs.length;ld(imgs[k]);imgs[k].classList.add('cur');ld(imgs[(k+1)%imgs.length])},3200)});
 })();
 </script>
 <script>
 /* Mini-me, the same live eyes and idle loop as the home page */
-const $=(q,r=document)=>r.querySelector(q),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(pointer:fine)').matches,ptr={x:0,y:0,active:false};
-addEventListener('pointermove',e=>{ptr.x=e.clientX;ptr.y=e.clientY;ptr.active=true},{passive:true});
-document.documentElement.addEventListener('pointerleave',()=>{ptr.active=false});
+const $=(q,r=document)=>r.querySelector(q),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches,ptr={x:innerWidth/2,y:innerHeight/3,t:0,active:false};
+const STILL=()=>document.documentElement.classList.contains('still');
+addEventListener('pointermove',e=>{ptr.x=e.clientX;ptr.y=e.clientY;ptr.t=performance.now();ptr.active=e.pointerType==='mouse'||e.pointerType==='pen'},{passive:true});
+document.addEventListener('pointerleave',()=>{ptr.active=false});
 /* minime: only the eyes move. Irises follow the cursor; on touch screens they drift gently. Lids blink. */
 (function(){
   const box=$('#minime'),svg=$('#minime-eyes'),iL=$('#irisL'),iR=$('#irisR');if(!box||!svg)return;
@@ -596,6 +597,7 @@ document.documentElement.addEventListener('pointerleave',()=>{ptr.active=false})
     const dx=ptr.x-ex,dy=ptr.y-ey,dist=Math.hypot(dx,dy)||1,f=Math.min(1,dist/260);
     tgt=[dx/dist*MX*f,dy/dist*MY*f]}
   function step(t){
+    if(STILL()){raf=requestAnimationFrame(step);return}
     if(!FINE||!ptr.active){const k=t/1000;tgt=[Math.sin(k*.55)*MX*.6+Math.sin(k*1.3)*1.1,Math.sin(k*.4+1)*MY*.5]}else aim();
     cur[0]+=(tgt[0]-cur[0])*.14;cur[1]+=(tgt[1]-cur[1])*.14;
     const tr='translate('+cur[0].toFixed(2)+' '+cur[1].toFixed(2)+')';iL.setAttribute('transform',tr);iR.setAttribute('transform',tr);
@@ -631,7 +633,86 @@ document.documentElement.addEventListener('pointerleave',()=>{ptr.active=false})
   function blink(){if(box.classList.contains('vid'))return;shut();if(Math.random()<.2)setTimeout(shut,320);setTimeout(blink,3000+Math.random()*3000)}
   setTimeout(blink,1600);
 })();
-(function(){const b=$('#still-btn');if(!b)return;b.addEventListener('click',()=>{const on=document.documentElement.classList.toggle('still');b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Play motion':'Pause motion';
+const $$=(q,r=document)=>[...r.querySelectorAll(q)];
+/* cursor */
+if(FINE&&!RM){const c=$('#cursor');let cx=ptr.x,cy=ptr.y;
+  addEventListener('pointermove',function first(e){if(e.pointerType!=='mouse'&&e.pointerType!=='pen')return;cx=e.clientX;cy=e.clientY;document.documentElement.classList.add('has-cursor');removeEventListener('pointermove',first)},{passive:true}); /* no dot until the mouse moves */
+  (function loop(){if(STILL()){requestAnimationFrame(loop);return}cx+=(ptr.x-cx)*.3;cy+=(ptr.y-cy)*.3;c.style.transform='translate('+cx+'px,'+cy+'px)';requestAnimationFrame(loop)})();
+  document.addEventListener('pointerover',e=>c.classList.toggle('hot',!!e.target.closest('a,button,[role=button],.dev')));
+  document.addEventListener('mouseleave',()=>c.style.opacity=0);document.addEventListener('mouseenter',()=>c.style.opacity='');}
+
+/* page background: the home page's brand particle field, copied as is: it reacts to the cursor (wormhole when the mouse rests, constellation lines), to scroll and to clicks (bursts). The ground colour comes from the body background. */
+(function(){
+  const cv=$('#bgfx');if(!cv)return;const ctx=cv.getContext('2d');let w=0,h=0,dpr=1;
+  const COL=['139,227,106','155,89,247','47,183,201','139,227,106','139,227,106','47,183,201']; /* leaf colours only, no violet (1 Dec 2026) */
+  const WT=[.26,.2,.2,.12,.08,.14];
+  function pick(){let r=Math.random(),a=0;for(let i=0;i<WT.length;i++){a+=WT[i];if(r<a)return i}return 0}
+  const sprites=COL.map(c=>{const s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba('+c+',1)');gr.addColorStop(.18,'rgba('+c+',.85)');gr.addColorStop(.45,'rgba('+c+',.18)');gr.addColorStop(1,'rgba('+c+',0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return s});
+  let ps=[],blobs=[],waves=[],lastY=scrollY,sv=0,wh=0,lt=0;
+  function mk(init){const z=Math.random();return{x:Math.random()*w,y:init?Math.random()*h:h+20,z,s:(5+z*11)*dpr,vx:0,vy:0,bx:(Math.random()-.5)*.07,by:-(.045+z*.17),c:pick(),a:.22+z*.5,ph:Math.random()*6.28}}
+  function size(){dpr=Math.min(devicePixelRatio||1,1.5);w=cv.width=Math.round(innerWidth*dpr);h=cv.height=Math.round(innerHeight*dpr);
+    const N=innerWidth<700?54:110;ps=[];for(let i=0;i<N;i++)ps.push(mk(true));
+    blobs=[] /* flat black ground: aurora glows retired 1 Dec 2026 */}
+  size();addEventListener('resize',size);
+  addEventListener('scroll',()=>{sv+=(scrollY-lastY);lastY=scrollY},{passive:true});
+  /* click: the burst pushes the field out and throws small circles in the brand colours (the same field palette) */
+  const LC=COL;
+  const LS=LC.map(c=>{const s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba('+c+',1)');gr.addColorStop(.34,'rgba('+c+',1)');gr.addColorStop(.42,'rgba('+c+',.55)');gr.addColorStop(.62,'rgba('+c+',.16)');gr.addColorStop(1,'rgba('+c+',0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return s});
+  let dots=[];
+  function burst(x,y,n){if(RM)return;const t=performance.now();for(let i=0;i<n;i++){const a=Math.random()*6.283,sp=(1.6+Math.random()*4.2)*dpr;dots.push({x:x*dpr,y:y*dpr,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.2*dpr,r:0,vr:0,s:(6+Math.random()*9)*dpr,c:pick(),t0:t,life:1300+Math.random()*700})}}
+  window.__dotBurst=burst;
+  addEventListener('pointerdown',e=>{if(RM)return;waves.push({x:e.clientX*dpr,y:e.clientY*dpr,t:performance.now()});if(!e.target.closest('a,button,input,[data-noburst]'))burst(e.clientX,e.clientY,24)},{passive:true});
+  function frame(t){
+    ctx.clearRect(0,0,w,h);
+    ctx.globalCompositeOperation='lighter';
+    const mx=ptr.x*dpr,my=ptr.y*dpr,near=ptr.active&&FINE;
+    /* aurora: slow flowing glows, drift with scroll, lean toward the cursor */
+    for(const b of blobs){const k=t*.00004+b.ph;
+      const x=(b.x+Math.sin(k)*.12)*w+(near?(mx-w/2)*.06:0),y=(b.y+Math.cos(k*.8)*.1)*h-((scrollY*.08)%(h*.6))*(b.c%2?1:-1)*.3+(near?(my-h/2)*.05:0),r=b.r*Math.max(w,h);
+      const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+COL[b.c]+','+(b.c===3?.035:b.c===2?.05:.065)+')');g.addColorStop(1,'rgba('+COL[b.c]+',0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h)}
+    /* particles */
+    /* wormhole: while the mouse rests, the swirl around it widens toward the screen edges; any movement shrinks it back (Dave, 16 Dec 2026) */
+    const idleOn=near&&t-ptr.t>700,dtf=lt?Math.min(3,Math.max(0,(t-lt)/16.7)):1;lt=t;const whT=near?(idleOn?1:.35):0;wh+=(whT-wh)*(1-Math.pow(1-(whT>wh?.012:.02),dtf));if(wh<.002)wh=0;
+    /* tunnel: a small bright end point at the cursor, rings spaced in perspective (tight at the core, wide at the edges),
+       particles fall slowly in from the edges and speed up toward the core, then re-enter at the rim */
+    const R=(200+wh*(Math.hypot(w,h)/dpr*.62-200))*dpr,RR=R*R,R0=14*dpr,ko=1-wh;
+    if(wh>.02){const N=12,cx0=w/2,cy0=h/2,ph=(t*.00012)%1;for(let i=0;i<N;i++){const k=(i+1-ph)/N,e=Math.pow(k,2.2),rr=R0+(R*1.05-R0)*e,ox=mx+(cx0-mx)*e*.55,oy=my+(cy0-my)*e*.55;ctx.lineWidth=dpr*(1.4+2.6*e);ctx.lineCap='round';ctx.setLineDash([dpr*.5,dpr*(6+14*e)]);ctx.globalAlpha=1;ctx.strokeStyle='rgba('+(i%2?'47,183,201':'139,227,106')+','+(wh*(.05+.16*(1-e))*Math.min(1,k*8)).toFixed(3)+')';ctx.beginPath();ctx.ellipse(ox,oy,rr,rr*.84,t*.0005+k*2.4,0,6.2832);ctx.stroke()}ctx.setLineDash([]);ctx.lineCap='butt';
+      const cgr=ctx.createRadialGradient(mx,my,0,mx,my,R0*2.2);cgr.addColorStop(0,'rgba(139,227,106,'+(.32*wh).toFixed(3)+')');cgr.addColorStop(1,'rgba(47,183,201,0)');ctx.fillStyle=cgr;ctx.fillRect(mx-R0*2.2,my-R0*2.2,R0*4.4,R0*4.4)}
+    sv*=.9;waves=waves.filter(v=>t-v.t<1500);
+    const close=[];
+    for(const p of ps){
+      const dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy;
+      let mag=1;if(near&&d2<RR){const d=Math.sqrt(d2)||1,f=(1-d/R),f0=Math.max(0,1-d/(200*dpr)),pull=d<34*dpr?-.25:.32;if(wh===0){p.vx+=(-dx/d*pull-dy/d*.12)*f0*dpr;p.vy+=(-dy/d*pull+dx/d*.12)*f0*dpr}if(wh>0){/* spiral in: always falling toward the cursor, turning faster as it nears the core (same turn as the rings) */const u=d/R,th=Math.atan2(dy,dx)+wh*(.004+.085*Math.pow(1-u,3))*dtf,r2=Math.max(0,d-(.3+.7*wh)*Math.min(1,wh*3)*(.7+4.2*Math.pow(1-u,2))*dpr*dtf);p.px=p.x;p.py=p.y;const bl=Math.min(1,wh*3);p.x+=(mx+Math.cos(th)*r2-p.x)*bl;p.y+=(my+Math.sin(th)*r2-p.y)*bl;p.vx=p.vy=0;p.tr=1;if(wh>.4&&r2<4*dpr){const a=Math.random()*6.2832,rr=R*(.82+Math.random()*.18);p.x=p.px=mx+Math.cos(a)*rr;p.y=p.py=my+Math.sin(a)*rr;p.vx=p.vy=0}}mag=(1+1.5*f0*f0*ko)*(1-wh)+wh*(.12+1.25*d/R);if(d<260*dpr&&wh<.5)close.push(p)}
+      if(!p.tr)for(const v of waves){const rr=(t-v.t)*.9*dpr,ddx=p.x-v.x,ddy=p.y-v.y,dd=Math.hypot(ddx,ddy)||1,band=Math.abs(dd-rr);if(band<40*dpr){const f=(1-band/(40*dpr))*(1-(t-v.t)/1500)*1.4*dpr;p.vx+=ddx/dd*f;p.vy+=ddy/dd*f}}
+      p.vx*=.93;p.vy*=.93;
+      const dr=p.tr?0:1;p.x+=p.vx+(p.bx*dpr+Math.sin(t*.00028+p.ph)*.1*dpr)*dr;p.y+=p.vy+(p.by*dpr-sv*(.15+p.z*.5)*dpr*.35)*dr;
+      if(p.y<-30)Object.assign(p,mk(false));if(p.y>h+40){p.y=-20;p.x=Math.random()*w}
+      if(p.x<-30)p.x=w+30;if(p.x>w+30)p.x=-30;
+      const tw=.75+.25*Math.sin(t*.0013+p.ph*3),ss=p.s*mag;
+      ctx.globalAlpha=Math.min(1,p.a*tw*(mag>1?1+(mag-1)*.6:1))*(wh>0&&p.tr?Math.min(1,Math.hypot(p.x-mx,p.y-my)/(R*.06)):1);ctx.drawImage(sprites[p.c],p.x-ss,p.y-ss,ss*2,ss*2);if(wh>.1&&p.tr&&Math.abs(p.x-p.px)+Math.abs(p.y-p.py)<60*dpr){ctx.strokeStyle='rgba('+COL[p.c]+','+(.45*wh*p.a).toFixed(3)+')';ctx.lineWidth=Math.max(.5,ss*.35);ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke()}p.tr=0}
+    /* constellation lines near the cursor */
+    ctx.globalAlpha=1;ctx.lineWidth=dpr*.8;
+    for(let i=0;i<close.length;i++)for(let j=i+1;j<close.length;j++){const a=close[i],b=close[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<110*dpr){ctx.strokeStyle='rgba(47,183,201,'+(.3*(1-d/(110*dpr))).toFixed(3)+')';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
+    ctx.globalCompositeOperation='source-over';
+    dots=dots.filter(l=>t-l.t0<l.life);
+    for(const l of dots){const k=(t-l.t0)/l.life;l.vx*=.962;l.vy=l.vy*.962+.035*dpr;l.x+=l.vx;l.y+=l.vy;l.r+=l.vr;
+      ctx.globalAlpha=k<.12?k/.12:Math.max(0,1-(k-.55)/.45);const sz=l.s*(k<.15?.4+4*k:1);ctx.save();ctx.translate(l.x,l.y);ctx.rotate(l.r);ctx.drawImage(LS[l.c],-sz,-sz,sz*2,sz*2);ctx.restore()}
+    ctx.globalAlpha=1;fxDots(t)}
+  /* the contact section paints its river over this fixed canvas, so its burst circles are redrawn on a layer above the river and below the text */
+  const cf=$('#ct-fx'),cg=cf&&cf.getContext('2d');let cfOn=false;
+  function fxDots(t){if(!cg)return;if(!dots.length){if(cfOn){cg.clearRect(0,0,cf.width,cf.height);cfOn=false}return}
+    const r=cf.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){if(cfOn){cg.clearRect(0,0,cf.width,cf.height);cfOn=false}return}
+    const W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);if(cf.width!==W||cf.height!==H){cf.width=W;cf.height=H}else cg.clearRect(0,0,W,H);cfOn=true;
+    for(const l of dots){const k=(t-l.t0)/l.life;cg.globalAlpha=k<.12?k/.12:Math.max(0,1-(k-.55)/.45);const sz=l.s*(k<.15?.4+4*k:1);cg.save();cg.translate(l.x-r.left*dpr,l.y-r.top*dpr);cg.rotate(l.r);cg.drawImage(LS[l.c],-sz,-sz,sz*2,sz*2);cg.restore()}
+    cg.globalAlpha=1}
+  if(RM){frame(0);addEventListener('resize',()=>frame(0));return}
+  let run=true;document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)requestAnimationFrame(loop)});
+  function loop(t){if(!run)return;if(!STILL())frame(t);requestAnimationFrame(loop)}
+  requestAnimationFrame(loop);
+})();
+
+/* motion pause (WCAG 2.2.2): stops the field, cursor, phone screens, Mini-me and every CSS loop */
+(function(){const b=$('#still-btn');if(!b)return;b.addEventListener('click',()=>{const on=document.documentElement.classList.toggle('still');b.setAttribute('aria-pressed',on);const l=on?'Play motion':'Pause motion';b.setAttribute('aria-label',l);b.title=l;
   document.querySelectorAll('video').forEach(v=>{on?v.pause():v.play().catch(()=>{})})})})();
 </script>
 </body>
