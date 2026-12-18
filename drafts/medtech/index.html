@@ -59,6 +59,7 @@ img{max-width:100%;display:block}
 section{position:relative;padding:112px 0}
 h1,h2,h3{font-family:var(--font-d);font-weight:900;letter-spacing:-.01em;line-height:1.04;text-wrap:balance}
 h1,h2{text-transform:uppercase}
+section[id]{scroll-margin-top:84px}
 h2{font-size:clamp(34px,5vw,64px)}
 .lede{font-size:18px;line-height:1.65;color:var(--ink-2);max-width:600px;margin-top:18px;text-wrap:pretty}
 #bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
@@ -265,7 +266,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
   nav .wrap{height:64px}
   .nav-logo img{height:26px}
   .hero{padding-top:88px}
-  .hero h1{font-size:clamp(34px,11.4vw,58px)}
+  .hero h1{font-size:clamp(32px,9.4vw,42px)}
   .hero h1 .ln>span{white-space:normal}
   .hero-sub{font-size:17px}
   .lvl-ms li{font-size:11.5px}.lvl-ms li b{font-size:12px}
@@ -316,7 +317,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
 .ct-logo.glitch .ct-letters{animation:ctJit .42s steps(1) 1}
 @keyframes ctGlitch{0%{opacity:.9;transform:translate(-7px,0)}25%{opacity:.8;transform:translate(6px,3px)}50%{opacity:.9;transform:translate(-3px,-2px)}75%{opacity:.6;transform:translate(4px,0)}100%{opacity:0;transform:none}}
 @keyframes ctJit{0%{transform:translate(2px,0)}50%{transform:translate(-2px,1px)}100%{transform:none}}
-.contact-inner{max-width:560px;position:relative;z-index:2}
+.contact-inner{max-width:560px;position:relative;z-index:2;background:rgba(14,19,40,.72);border-radius:28px 0 28px 0;padding:44px 40px}
 .contact h2{text-shadow:0 4px 30px rgba(0,0,0,.6)}
 .contact-sub{font-size:19px;line-height:1.6;color:var(--ink-2);margin:20px auto 34px;max-width:480px;text-wrap:balance}
 .g-star{color:#fbbc04}
@@ -395,17 +396,17 @@ html[data-look=b] .hero-character::before{box-shadow:inset 0 0 0 1px rgba(255,25
 .quote{border-left:0;padding:0 0 0 64px;position:relative}
 .quote::before{content:"\201C";position:absolute;left:0;top:-14px;font:800 96px/1 var(--font-d);color:var(--gold)}
 .quote footer{color:rgba(246,244,255,.72)}
-.plate img{border-radius:28px 0 28px 0}
+.plate img{border-radius:10px}
 .plate figcaption{color:rgba(246,244,255,.72)}
 .band-proof .svc span{color:rgba(246,244,255,.82)}
-.bars{background:var(--panel-b);border:0;border-radius:28px 0 28px 0;padding:28px}
+.bars{background:var(--panel-b);border:0;border-radius:10px;padding:28px}
 .bars h3{color:var(--mint)}
 .bar-row em{color:#fff}
 .bar-row:first-of-type em{color:var(--gold)}
 .bars p{color:rgba(246,244,255,.72)}
 /* carton band */
 .band-carton{background:var(--carton-bg)}
-.c-box{border-radius:28px 0 28px 0;background:var(--mist);box-shadow:14px 14px 0 var(--vdeep)}
+.c-box{border-radius:10px;background:var(--mist);box-shadow:14px 14px 0 var(--vdeep)}
 html[data-look=c] .c-box{box-shadow:14px 14px 0 var(--night)}
 .c-langs>div{position:relative;transition:opacity .45s var(--ease),transform .45s var(--ease)}
 .c-langs small{color:#0E1328}
@@ -434,7 +435,7 @@ html[data-look=c] .c-box{box-shadow:14px 14px 0 var(--night)}
 .band-offer .lede,.band-offer .svc span,.band-offer .terms p{color:var(--o-ink2)}
 .band-offer .rv.r3{stroke:var(--leaf)}
 .offer-grid{gap:18px}
-.offer-grid .svc{background:var(--o-card);border:1px solid var(--o-line);border-radius:28px 0 28px 0;padding:26px;transition:transform .3s var(--ease),border-color .3s}
+.offer-grid .svc{background:var(--o-card);border:1px solid var(--o-line);border-radius:10px;padding:26px;transition:transform .3s var(--ease),border-color .3s}
 .offer-grid .svc:hover{transform:translateY(-4px);border-color:var(--cyan)}
 .band-offer .i3{color:var(--o-stroke);width:44px;height:44px}
 .terms{border-top:1px solid var(--o-line)}
@@ -489,14 +490,17 @@ html[data-look=b] nav{background:var(--navy)}
 .ifu-cols>div{display:flex;flex-direction:column;gap:6px;border-top:5px solid var(--c);padding-top:8px}
 .ifu-cols .rtl{align-items:flex-end}
 .ic-tag{font:900 13px/1 var(--font-d);font-style:normal;color:#0E1328;margin-bottom:2px}
+.ic-t{display:block;font:700 11px/1.25 var(--font-b);font-style:normal;color:#0E1328;white-space:nowrap}
 .ic-b{display:block;height:7px;width:var(--w);border-radius:2px;background:rgba(14,19,40,.72)}
-.ifu-warn{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 12px;background:var(--gold);border-radius:14px 0 14px 0}
+.ifu-warn{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 12px;background:var(--gold);border-radius:8px}
+.iw-t{font:600 13px/1.3 var(--font-b);color:#0E1328}.iw-t b{font-weight:800}
 .ifu-warn svg{width:30px;height:30px;flex:none}
 .ifu-warn span{flex:1;display:grid;gap:6px}.ifu-warn i{display:block;height:9px;width:var(--w);border-radius:2px;background:#0E1328}
 .ifu-syms{display:flex;gap:8px;margin-top:12px}
 .ifu-syms span{display:inline-flex;align-items:center;border:2px solid #0E1328;border-radius:3px;padding:5px 8px;font:700 13px/1 var(--font-b)}
 .ifu-syms svg{width:15px;height:15px}
-.hero-character .minime-stand{margin:0 0 0 -54px}
+.hero-character .minime-stand{margin:0 0 0 18px}
+.hero-character .ifu{width:min(336px,60%)}
 /* the work order */
 .band-offer{z-index:2;isolation:isolate}
 .wo{background:var(--wo-paper);color:#0E1328;border-radius:28px 0 28px 0;overflow:hidden;box-shadow:14px 14px 0 var(--acc-sh)}
@@ -538,6 +542,7 @@ html[data-look=b] .c-box{box-shadow:14px 14px 0 var(--violet)}
 /* v5: proof heading with the quote beside it; offer heading with its stamp */
 .pr-top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:end;margin-bottom:56px}
 .pr-top .stage-head{margin-bottom:0}.pr-top .quote{margin:0}
+.pr-top .quote p{font:700 21px/1.45 var(--font-b);letter-spacing:0}.pr-top .quote::before{font-size:72px;top:-10px}.pr-top .quote{padding-left:52px}
 .of-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center;margin-bottom:56px}
 .of-top .stage-head{margin-bottom:0}
 .of-stamp{display:block;width:210px;transform:rotate(5deg);filter:drop-shadow(10px 10px 0 var(--vdeep));transition:transform .3s var(--ease)}
@@ -578,7 +583,7 @@ html[data-look=b] .c-box{box-shadow:14px 14px 0 var(--violet)}
       <h1 id="h"><span class="ln"><span style="--d:.1s">Device instructions</span></span><span class="ln"><span style="--d:.2s">patients can follow,</span></span><span class="ln"><span style="--d:.3s">in three languages</span></span></h1>
       <svg class="river-h fade-in" style="--d:.45s" viewBox="0 0 420 34" aria-hidden="true" focusable="false"><g fill="none" stroke-width="4" stroke-linecap="square"><path class="rv r1" pathLength="1" d="M2 6C90 6 120 14 210 14S330 6 418 6"/><path class="rv r2" pathLength="1" d="M2 14C90 14 120 22 210 22S330 14 418 14"/><path class="rv r3" pathLength="1" d="M2 22C90 22 120 30 210 30S330 22 418 22"/><path class="rv-cur" pathLength="1" d="M2 14C90 14 120 22 210 22S330 14 418 14"/></g></svg>
       <p class="hero-sub fade-in" style="--d:.5s">I'm Dave Markovich. I design labels, instructions for use (IFU) and patient app screens for medical devices, in Hebrew, Arabic and English, laid out so people with low vision and no medical background can follow them.</p>
-      <p class="hero-offer fade-in" style="--d:.6s"><b>For medical device companies:</b> send me one label or leaflet and I'll review it for free. A leaflet already on the market works fine, and I'm happy to sign your NDA first. My email: <a class="u" href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a></p>
+      <p class="hero-offer fade-in" style="--d:.6s"><b>For medical device companies:</b> send me one label or leaflet and I'll review it for free, under your NDA if you like.</p>
       <div class="hero-actions fade-in" style="--d:.7s">
         <a class="btn btn-primary" href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet">Send me a label or leaflet
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
@@ -602,11 +607,11 @@ html[data-look=b] .c-box{box-shadow:14px 14px 0 var(--violet)}
             <text x="250" y="80" fill="#5A2FC2" font-size="17" font-family="neutronic-rounded-black,system-ui" font-weight="900">HOLD</text><text x="246" y="118" fill="#0E1328" font-size="40" font-family="neutronic-rounded-black,system-ui" font-weight="900">3 s</text>
           </svg>
           <div class="ifu-cols">
-            <div style="--c:var(--violet)"><i class="ic-tag">EN</i><i class="ic-b" style="--w:94%"></i><i class="ic-b" style="--w:80%"></i><i class="ic-b" style="--w:62%"></i></div>
+            <div style="--c:var(--violet)"><i class="ic-tag">EN</i><i class="ic-t">1 Remove the cap</i><i class="ic-t">2 Press and hold</i><i class="ic-t">3 Wait for the beep</i></div>
             <div class="rtl" style="--c:var(--cyan)"><i class="ic-tag">AR</i><i class="ic-b" style="--w:90%"></i><i class="ic-b" style="--w:84%"></i><i class="ic-b" style="--w:56%"></i></div>
             <div class="rtl" style="--c:var(--ocean)"><i class="ic-tag">HE</i><i class="ic-b" style="--w:88%"></i><i class="ic-b" style="--w:76%"></i><i class="ic-b" style="--w:60%"></i></div>
           </div>
-          <div class="ifu-warn"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3l10 18H2z" fill="none" stroke="#0E1328" stroke-width="2.6" stroke-linejoin="miter"/><path d="M12 10v5M12 17.5v.5" stroke="#0E1328" stroke-width="2.6"/></svg><span><i style="--w:92%"></i><i style="--w:64%"></i></span></div>
+          <div class="ifu-warn"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3l10 18H2z" fill="none" stroke="#0E1328" stroke-width="2.6" stroke-linejoin="miter"/><path d="M12 10v5M12 17.5v.5" stroke="#0E1328" stroke-width="2.6"/></svg><span class="iw-t"><b>Do not reuse.</b> One device, one patient.</span></div>
           <div class="ifu-syms"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21V10l6 4v-4l6 4V3h3v4h2V3h3v18z"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 5h7a3 3 0 013 3v12a2 2 0 00-2-2H2zM22 5h-7a3 3 0 00-3 3v12a2 2 0 012-2h8z"/><path d="M17 10.2v5" stroke-width="2.4"/><circle cx="17" cy="7.6" r="1.2" fill="currentColor" stroke="none"/></svg></span><span>LOT</span><span>REF</span></div>
         </div>
       </div>
@@ -663,6 +668,10 @@ html[data-look=b] .c-box{box-shadow:14px 14px 0 var(--violet)}
         <figure class="plate reveal">
           <img src="/assets/work/healthtech/vb-5-steps.webp" width="1440" height="1080" alt="VIBRANT patient icons and step drawings: how to take the capsule and what to report, designed by Dave Markovich" loading="lazy">
           <figcaption>VIBRANT patient icons and step drawings from the brand book I designed: how to take it and what to report. The capsule is Vibrant's own invention (TIME Best Inventions 2023). I designed the app and the brand around it.</figcaption>
+        </figure>
+        <figure class="plate reveal">
+          <img src="/assets/work/healthtech/ap-6.webp" width="1920" height="1080" alt="AposHealth illustration system for joints, gait and symptoms, designed by Dave Markovich" loading="lazy">
+          <figcaption>AposHealth illustration system for joints, gait and symptoms, from the brand work I led in-house.</figcaption>
         </figure>
       </div>
       <div>
@@ -784,20 +793,6 @@ html[data-look=b] .c-box{box-shadow:14px 14px 0 var(--violet)}
       </div>
     </figure>
     <div class="ct-main">
-      <div class="ct-logo" id="ct-logo" role="img" aria-label="The 3Shamrocks logo">
-        <svg viewBox="190 40 470 740" aria-hidden="true">
-          <defs>
-            <path id="ctL" d="M215,191 215,233 310,233 311,234 316,234 325,237 331,242 335,249 336,256 337,257 337,264 338,265 338,449 337,450 239,450 239,491 337,491 338,492 338,677 337,678 336,689 332,698 328,702 320,706 312,707 311,708 215,708 215,750 304,750 305,749 321,748 338,743 346,739 356,732 361,727 367,719 373,707 377,694 378,682 379,681 379,259 378,258 378,252 372,231 365,219 356,209 346,202 338,198 321,193 306,192 305,191ZM525,188 524,189 516,189 515,190 510,190 509,191 505,191 501,193 498,193 483,200 477,204 465,217 461,224 457,235 457,238 455,243 455,250 454,251 454,441 455,442 456,449 459,455 463,460 470,465 478,469 480,469 493,476 495,476 508,483 510,483 523,490 525,490 538,497 540,497 553,504 555,504 568,511 570,511 583,518 585,518 593,523 594,687 591,697 582,707 577,710 567,713 562,713 561,714 529,714 528,713 523,713 517,711 507,705 501,698 498,692 496,685 496,679 495,678 495,591 454,591 454,685 455,686 455,693 456,694 457,703 464,721 470,730 479,739 488,745 502,751 505,751 514,754 520,754 521,755 568,755 569,754 576,754 577,753 589,751 595,748 597,748 610,741 615,737 623,728 630,715 632,709 632,706 634,701 634,695 635,694 635,514 630,501 626,496 619,491 613,489 596,480 594,480 577,471 575,471 558,462 556,462 539,453 537,453 496,433 496,300 495,299 495,263 496,262 495,261 495,258 496,257 497,249 501,242 511,234 519,231 533,230 534,229 555,229 556,230 568,231 579,236 589,247 592,254 593,263 594,264 594,377 602,377 603,378 611,378 612,379 635,381 635,257 634,256 634,249 633,248 632,240 626,224 618,212 604,200 592,194 578,190 574,190 573,189 566,189 565,188Z"/>
-          </defs>
-          <g class="ct-aura"><circle cx="433.5" cy="113" r="70" stroke="#8be36a"/><circle cx="433.5" cy="113" r="70" stroke="#2fb7c9"/><circle cx="433.5" cy="113" r="70" stroke="#9b59f7"/></g>
-          <g>
-            <use class="ct-gl" href="#ctL" fill="#9B59F7" fill-rule="evenodd"/>
-            <use class="ct-gl" href="#ctL" fill="#2FB7C9" fill-rule="evenodd" style="animation-direction:reverse"/>
-            <use class="ct-letters" href="#ctL" fill-rule="evenodd"/>
-          </g>
-          <image class="ct-heart" href="/assets/studio/heart-on-dark.png" x="355.5" y="60" width="156" height="113.4"/>
-        </svg>
-      </div>
       <div class="contact-inner">
         <h2 id="ct-h" class="reveal">Send me one label and see what I would fix first</h2>
         <p class="contact-sub reveal">I'll reply with a short written review, at no cost: reading order, type size, contrast, symbols and right-to-left line breaks, and what I would fix first. A leaflet already on the market works fine, and I'm happy to sign your NDA first.</p>
