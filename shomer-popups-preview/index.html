@@ -2251,7 +2251,7 @@ function flTeamSend(id){ if(window._flTmBusy){ if(window._flTmBusy!==id) _flErr(
   if(!recs.length){ _flBgSet(id,{v:prev.concat(bad).slice(-20)}); try{ respLog(id,_flClean('התראה לצוות השומרים: '+nb())); }catch(e){}
    if(open){ var nx=document.getElementById('fl-next'); if(nx&&nx.disabled){ _flRender(id); var g=document.getElementById('fl-tm-go'); if(g) g.focus(); } else _flTeamRedraw(); _flErr('team',nb()+'. התקשרו או פנו בקשר, ואפשר לנסות שוב.'); } else { _flTeamToast(id,nb(),1); _flTeamRedraw(); } return; }
   var lab='נשלחה '+nm(recs,'ל')+(bad.length?'. '+nb():'')+dm, val={v:prev.concat(recs,bad).slice(-20)};
-  if(open){ var cF=_flGet(id).v.team; if(cF&&cF.na) val.na=cF.na; window._flTmNoKeep=1; _flSet(id,'team',val,lab); _flSay((dm?'הדגמה, לא יצאה התראה אמיתית. ':'')+'נשלחה '+nm(recs,'ל')+(bad.length?'. '+nb()+', התקשרו':'')+'. התשובות יופיעו כאן.'); }
+  if(open){ var cF=_flGet(id).v.team; if(cF&&cF.na) val.na=cF.na; window._flTmNoKeep=1; _flSet(id,'team',val,lab); _flSay((dm?'הדגמה, לא יצאה התראה אמיתית. סומנה ':'נשלחה ')+nm(recs,'ל')+(bad.length?'. '+nb()+', התקשרו':'')+'. התשובות יופיעו כאן.'); }
   else { _flBgSet(id,val); try{ respLog(id,_flClean('התראה לצוות השומרים: '+lab)); }catch(e){} _flTeamToast(id,lab,bad.length>0); _flTeamRedraw(); } }); }
 function _flBgStage(id,s0){ try{ var o=_liveEvents[id]; if(!o) return; var c=_flCur(o,_flGet(id)); if(s0!=null&&c<=s0) return;
  if(c>=1) _flStatus(id,'inprog','שלב הקליטה הושלם'); if(c>=3){ _flStatus(id,'handled','שלב הטיפול הושלם, נשאר לתעד ולסגור'); try{ _scMark(id,'resolve'); }catch(e){} } }catch(e){} }
