@@ -5,7 +5,7 @@
 <meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#05060c">
+<meta name="theme-color" content="#0E1328">
 <meta name="color-scheme" content="dark">
 <title>Patient materials in Hebrew, Arabic and English for medical devices, Dave Markovich, 3Shamrocks Studio</title>
 <meta name="description" content="Dave Markovich designs labels, instructions for use and patient app screens for medical devices, in Hebrew, Arabic and English, readable for people with low vision.">
@@ -39,7 +39,7 @@
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved. */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#05060c;--ink:#f6f4ff;--ink-2:rgba(236,232,255,.78);--ink-3:rgba(236,232,255,.6);
+  --bg:#0E1328;--night:#0E1328;--navy:#18204A;--vdeep:#2E2373;--violet:#9B59F7;--vlight:#B58CFF;--ocean:#1C7FA6;--cyan:#2FB7C9;--leaf:#8BE36A;--mint:#BDF5CF;--gold:#F5C84B;--mist:#F1EFFA;--vink:#5A2FC2;--oink:#0F6487;--gink:#8A6200;--ink:#f6f4ff;--ink-2:rgba(236,232,255,.78);--ink-3:rgba(236,232,255,.6);
   --green:#8be36a;--teal:#2fb7c9;--grape:#9b59f7;
   --line:rgba(255,255,255,.12);--panel:rgba(255,255,255,.045);--rad:3px;
   --paper:#f6f4ff;--paper-ink:#10142a;
@@ -50,17 +50,17 @@
 }
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 html,body{overflow-x:hidden;overflow-x:clip;color:var(--ink);-webkit-font-smoothing:antialiased}
-body{background:radial-gradient(60% 50% at 85% 6%,rgba(47,183,201,.18),transparent 70%),radial-gradient(55% 50% at 0% 55%,rgba(139,227,106,.12),transparent 70%),radial-gradient(60% 55% at 100% 100%,rgba(155,89,247,.16),transparent 72%),linear-gradient(180deg,#0a0d1c,var(--bg) 60%);background-attachment:fixed;font-family:var(--font-b);font-size:16px;line-height:1.6}
+body{background:var(--night);font-family:var(--font-b);font-size:16px;line-height:1.6}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
 .wrap{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:0 24px}
-section{position:relative;z-index:1;padding:112px 0}
+section{position:relative;padding:112px 0}
 h1,h2,h3{font-family:var(--font-d);font-weight:800;letter-spacing:-.01em;line-height:1.04;text-wrap:balance}
 h1,h2{text-transform:uppercase}
 h2{font-size:clamp(34px,5vw,64px)}
 .lede{font-size:18px;line-height:1.65;color:var(--ink-2);max-width:600px;margin-top:18px;text-wrap:pretty}
-#bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 /* cursor, as on the home page */
 #cursor{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--green);pointer-events:none;z-index:9999;opacity:0;transition:width .2s,height .2s,margin .2s,background .2s,opacity .2s;will-change:transform}
 html.has-cursor #cursor{opacity:1}
@@ -381,6 +381,116 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
   .ct-main{padding-top:calc(min(150vw,760px)*.72)}
   .ct-bg.fr-still::before{left:4%;width:66%;top:18%;height:42%}
 }
+
+/* ===== 3S BRAND LAYER v3, 18 Dec 2026 (Dave Markovich: "Not branded enough... use brand colors pallet extensively")
+   The full logo palette on the page: night, navy, violet-deep bands, violet, cyan, ocean, mint, gold; leaf stays the one action colour.
+   Signature devices: River of Three (hero line and section dividers), leaf corners on object panels, fireflies over the grounds,
+   the level bar, Mini-me, heavy headlines. Custom 3S icons (24px grid, 2.4px square-capped stroke, one solid shape, coloured by role).
+   Three looks for Dave to pick from pictures: html[data-look=a|b|c]. A is the default. */
+:root{--hero-bg:var(--night);--tile:var(--vdeep);--proof-bg:var(--vdeep);--carton-bg:var(--night);--panel-b:var(--night);
+  --o-bg:var(--mist);--o-ink:#0E1328;--o-ink2:rgba(14,19,40,.8);--o-card:#fff;--o-line:rgba(14,19,40,.12);--o-h:#0E1328;--o-stroke:#0E1328}
+html[data-look=b]{--hero-bg:var(--vdeep);--tile:var(--night);--proof-bg:var(--night);--carton-bg:var(--navy);--panel-b:var(--navy)}
+html[data-look=c]{--hero-bg:var(--navy);--tile:var(--vdeep);--proof-bg:var(--night);--carton-bg:var(--vdeep);--panel-b:var(--navy);
+  --o-bg:var(--vdeep);--o-ink:var(--ink);--o-ink2:var(--ink-2);--o-card:var(--navy);--o-line:rgba(255,255,255,.12);--o-h:#fff;--o-stroke:#fff}
+.hero{background:var(--hero-bg)}
+nav.scrolled{background:rgba(14,19,40,.86)}
+/* the logo tile behind Mini-me and his phone, leaf corners */
+.hero-character::before{content:"";position:absolute;z-index:0;left:-4%;right:-6%;top:104px;bottom:0;background:var(--tile);border-radius:28px 0 28px 0}
+html[data-look=b] .hero-character::before{box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.hero-character>*{z-index:2}
+/* River of Three under the headline */
+.river-h{display:block;width:min(420px,88%);height:auto;margin:18px 0 4px;overflow:visible}
+.rv{stroke-dasharray:1;stroke-dashoffset:1;animation:rvDraw 1.4s cubic-bezier(.6,.05,.25,1) forwards}
+.r1{stroke:var(--violet)}.r2{stroke:var(--cyan);animation-delay:.12s}.r3{stroke:var(--leaf);animation-delay:.24s}
+.river-h .r1{animation-delay:.7s}.river-h .r2{animation-delay:.82s}.river-h .r3{animation-delay:.94s}
+@keyframes rvDraw{to{stroke-dashoffset:0}}
+.rv-cur{stroke:var(--mint);stroke-width:4;stroke-dasharray:.07 .93;stroke-dashoffset:1;opacity:0;animation:rvCur 4.8s 2.4s linear infinite}
+@keyframes rvCur{0%{stroke-dashoffset:1.07;opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+.river-div{position:absolute;left:0;right:0;top:0;height:38px;transform:translateY(-50%);z-index:3;pointer-events:none}
+.river-div svg{display:block;width:100%;height:100%;overflow:visible}
+.river-div.reveal{opacity:1;transform:translateY(-50%)}
+.river-div .rv{animation:none}
+.river-div.visible .rv{animation:rvDraw 1.6s cubic-bezier(.6,.05,.25,1) forwards}
+.river-div.visible .r2{animation-delay:.14s}.river-div.visible .r3{animation-delay:.28s}
+/* custom icons */
+.i3{width:38px;height:38px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:square;stroke-linejoin:miter;color:#fff;overflow:visible}
+.i3 .so{fill:var(--so);stroke:none}
+/* gold proof tag under the phone */
+.dev-cap{white-space:normal;width:calc(var(--pw) + 34px);margin:14px 0 0 -6px;padding:10px 12px 11px;text-align:left;background:var(--gold);color:#0E1328;border-radius:14px 0 14px 0;font:600 13px/1.3 var(--font-b);letter-spacing:0}
+.dev-cap b{display:block;font:800 30px/1 var(--font-d);letter-spacing:-.03em;margin-bottom:3px}
+.dev-cap small{display:block;margin-top:5px;font:500 11.5px/1.3 var(--font-b);color:rgba(14,19,40,.78)}
+.shade{display:none}
+/* proof band */
+.band-proof{background:var(--proof-bg)}
+.band-proof .lede{color:rgba(246,244,255,.84)}
+.quote{border-left:0;padding:0 0 0 64px;position:relative}
+.quote::before{content:"\201C";position:absolute;left:0;top:-14px;font:800 96px/1 var(--font-d);color:var(--gold)}
+.quote footer{color:rgba(246,244,255,.72)}
+.plate img{border-radius:28px 0 28px 0}
+.plate figcaption{color:rgba(246,244,255,.72)}
+.band-proof .svc span{color:rgba(246,244,255,.82)}
+.bars{background:var(--panel-b);border:0;border-radius:28px 0 28px 0;padding:28px}
+.bars h3{color:var(--mint)}
+.bar-row em{color:#fff}
+.bar-row:first-of-type em{color:var(--gold)}
+.bars p{color:rgba(246,244,255,.72)}
+/* carton band */
+.band-carton{background:var(--carton-bg)}
+.c-box{border-radius:28px 0 28px 0;background:var(--mist);box-shadow:14px 14px 0 var(--vdeep)}
+html[data-look=c] .c-box{box-shadow:14px 14px 0 var(--night)}
+.c-langs>div{position:relative;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.c-langs small{color:#0E1328}
+.l-en small{color:var(--vink)}.l-ar small{color:var(--oink)}.l-he small{color:var(--oink)}
+.pin,.c-notes b{background:var(--gold);color:#0E1328;box-shadow:0 0 0 3px rgba(245,200,75,.38)}
+.c-model{color:var(--oink)}
+.c-dir{position:absolute;left:0;right:0;top:-5px;height:5px;overflow:hidden;pointer-events:none}
+.c-dir::after{content:"";position:absolute;top:0;width:28%;height:100%;background:#0E1328;opacity:0}
+.carton[data-on] .c-langs>div{opacity:.32}
+.carton[data-on=en] .l-en,.carton[data-on=ar] .l-ar,.carton[data-on=he] .l-he{opacity:1;transform:translateY(-4px)}
+.carton[data-on=en] .l-en .c-dir::after{left:0;animation:dirL 1.5s var(--ease) infinite}
+.carton[data-on=ar] .l-ar .c-dir::after,.carton[data-on=he] .l-he .c-dir::after{right:0;animation:dirR 1.5s var(--ease) infinite}
+@keyframes dirL{0%{transform:translateX(-100%);opacity:1}100%{transform:translateX(360%);opacity:1}}
+@keyframes dirR{0%{transform:translateX(100%);opacity:1}100%{transform:translateX(-360%);opacity:1}}
+.reader{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.reader-q{font:700 14px var(--font-b);color:var(--ink-2);margin-right:4px}
+.rd-btn{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:10px 16px;border-radius:3px;font:700 15px/1.2 var(--font-b);color:var(--ink);box-shadow:inset 0 0 0 2px rgba(246,244,255,.3);transition:background .2s,color .2s,box-shadow .2s}
+.rd-btn:hover{box-shadow:inset 0 0 0 2px var(--cyan)}
+.rd-btn[aria-pressed=true]{background:var(--cyan);color:#0E1328;box-shadow:none}
+.rd-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.reader-say{min-height:1.5em;margin:0 0 22px;font:500 15px/1.5 var(--font-b);color:var(--mint)}
+.carton figcaption{color:rgba(246,244,255,.72)}
+/* offer band: mist (A, B) or violet-deep (C) */
+.band-offer{background:var(--o-bg);color:var(--o-ink)}
+.band-offer h2{color:var(--o-h)}
+.band-offer .lede,.band-offer .svc span,.band-offer .terms p{color:var(--o-ink2)}
+.band-offer .rv.r3{stroke:var(--leaf)}
+.offer-grid{gap:18px}
+.offer-grid .svc{background:var(--o-card);border:1px solid var(--o-line);border-radius:28px 0 28px 0;padding:26px;transition:transform .3s var(--ease),border-color .3s}
+.offer-grid .svc:hover{transform:translateY(-4px);border-color:var(--cyan)}
+.band-offer .i3{color:var(--o-stroke);width:44px;height:44px}
+.terms{border-top:1px solid var(--o-line)}
+.band-offer .terms h3{color:var(--o-h)}
+html:not([data-look=c]) .band-offer .terms h3::before{content:"";display:inline-block;width:12px;height:12px;margin-right:10px;background:var(--gold);border-radius:6px 0 6px 0;vertical-align:.08em}
+html[data-look=c] .band-offer .terms h3::before{content:"";display:inline-block;width:12px;height:12px;margin-right:10px;background:var(--gold);border-radius:6px 0 6px 0;vertical-align:.08em}
+.offer-grid .svc.feat{grid-column:1/-1;background:var(--night);color:var(--ink);border-color:transparent;align-items:center}
+.offer-grid .svc.feat b{font-size:22px;color:#fff}.offer-grid .svc.feat span{color:var(--ink-2);font-size:16px}
+.band-offer .svc.feat .i3{color:#fff;width:52px;height:52px}
+html[data-look=c] .offer-grid .svc.feat{background:var(--night)}
+/* contact keeps the living forest; the footer sits on navy */
+.site-foot{background:var(--navy)}
+@media(max-width:980px){.hero-character::before{left:-16px;right:-16px;top:80px;border-radius:28px 0 28px 0}}
+@media(max-width:700px){
+  .hero-character::before{display:none}
+  .hero .wrap{position:relative}
+  .river-h{order:1;margin:14px 0 0}
+  .dev-cap{width:calc(var(--pw) + 18px);margin-left:-10px}
+  .dev-cap b{font-size:24px}
+  .quote{padding-left:44px}.quote::before{font-size:72px;top:-8px}
+  .c-box{box-shadow:8px 8px 0 var(--vdeep)}
+  .offer-grid .svc{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){.rv,.river-div.visible .rv{stroke-dashoffset:0;animation:none}.rv-cur{display:none}.carton[data-on] .c-dir::after{animation:none;opacity:0}}
+html.still .rv-cur{animation-play-state:paused!important}
 </style>
 </head>
 <body>
@@ -407,6 +517,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
   <div class="wrap">
     <div class="hero-content">
       <h1 id="h"><span class="ln"><span style="--d:.1s">Instructions</span></span><span class="ln"><span style="--d:.2s">patients can</span></span><span class="ln"><span style="--d:.3s">actually follow</span></span></h1>
+      <svg class="river-h fade-in" style="--d:.45s" viewBox="0 0 420 34" aria-hidden="true" focusable="false"><g fill="none" stroke-width="4" stroke-linecap="square"><path class="rv r1" pathLength="1" d="M2 6C90 6 120 14 210 14S330 6 418 6"/><path class="rv r2" pathLength="1" d="M2 14C90 14 120 22 210 22S330 14 418 14"/><path class="rv r3" pathLength="1" d="M2 22C90 22 120 30 210 30S330 22 418 22"/><path class="rv-cur" pathLength="1" d="M2 14C90 14 120 22 210 22S330 14 418 14"/></g></svg>
       <p class="hero-sub fade-in" style="--d:.5s">I'm Dave Markovich. I design labels, instructions for use (IFU) and patient app screens for medical devices, laid out so people with low vision and no medical background can follow them. Hebrew is the base in Israel, and about one in five people here is Arab, so the same carton can carry Arabic and English beside it.</p>
       <p class="hero-offer fade-in" style="--d:.6s"><b>For medical device companies:</b> send me one label or leaflet and I'll review it for free. A leaflet already on the market works fine, and I'm happy to sign your NDA first. My email: <a class="u" href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a></p>
       <div class="hero-actions fade-in" style="--d:.7s">
@@ -441,7 +552,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
           </div>
           <i class="glare"></i></div></div></div></div>
         <span class="shade" aria-hidden="true"></span>
-        <span class="dev-cap">VIBRANT app, my design.<br>Sample data.</span>
+        <span class="dev-cap"><b>68%+</b> retention with the VIBRANT app I designed<small>ACG 2024 research. Sample data on screen.</small></span>
       </div>
 
       <div class="minime-stand fade-in" style="--d:.6s">
@@ -474,10 +585,11 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
   </div>
 </section>
 
-<section id="proof" aria-labelledby="pr-h">
+<section id="proof" class="band-proof" aria-labelledby="pr-h">
+  <div class="river-div reveal rd-top" aria-hidden="true"><svg viewBox="0 0 1200 30" preserveAspectRatio="none" focusable="false"><g fill="none" stroke-width="4" stroke-linecap="square" vector-effect="non-scaling-stroke"><path class="rv r1" pathLength="1" vector-effect="non-scaling-stroke" d="M0 5C260 5 380 17 600 17S940 5 1200 5"/><path class="rv r2" pathLength="1" vector-effect="non-scaling-stroke" d="M0 13C260 13 380 25 600 25S940 13 1200 13"/><path class="rv r3" pathLength="1" vector-effect="non-scaling-stroke" d="M0 21C260 21 380 33 600 33S940 21 1200 21"/></g></svg></div>
   <div class="wrap">
     <div class="stage-head">
-      <h2 id="pr-h" class="reveal">I learned this inside medical device companies</h2>
+      <h2 id="pr-h" class="reveal">Looking good is easy, working well is the job</h2>
       <p class="lede reveal">I led the UX/UI design of the VIBRANT app, and the brand, packaging and marketing for VIBRANT and AposHealth. These were in-house roles.</p>
     </div>
     <blockquote class="quote reveal">
@@ -497,11 +609,11 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
       </div>
       <div>
         <ul class="svcs">
-          <li class="svc reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="5"/><path d="M21 38h6"/><circle class="ao" cx="24" cy="21" r="5"/></svg>
+          <li class="svc reveal"><svg class="i3" style="--so:var(--gold)" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i3-phone"/></svg>
             <div><b>The patient app</b><span>From wireframes to the shipped screens: schedule, daily report, progress against baseline and reminders.</span></div></li>
-          <li class="svc reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l18-8 18 8v20l-18 8-18-8z"/><path d="M6 14l18 8 18-8M24 22v20"/><circle class="ao" cx="15" cy="26" r="3.5"/></svg>
+          <li class="svc reveal"><svg class="i3" style="--so:var(--cyan)" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i3-box"/></svg>
             <div><b>Brand and packaging</b><span>Brand books, packaging, print and digital marketing, exhibition booths, presentations and videos, for VIBRANT and AposHealth.</span></div></li>
-          <li class="svc reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h13a5 5 0 015 5v29a4 4 0 00-4-4H8zM40 8H27a5 5 0 00-5 5v29a4 4 0 014-4h14z"/><path class="ao" d="M31 18h4M31 25h4"/></svg>
+          <li class="svc reveal"><svg class="i3" style="--so:var(--mint)" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i3-book"/></svg>
             <div><b>Patient education in plain words</b><span>Short articles and videos inside the app that explain the condition and the treatment, one idea per screen.</span></div></li>
         </ul>
         <div class="bars reveal" role="group" aria-labelledby="br-h">
@@ -515,20 +627,28 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
   </div>
 </section>
 
-<section aria-labelledby="lb-h">
+<section id="carton" class="band-carton" aria-labelledby="lb-h">
+  <div class="river-div reveal rd-top" aria-hidden="true"><svg viewBox="0 0 1200 30" preserveAspectRatio="none" focusable="false"><g fill="none" stroke-width="4" stroke-linecap="square" vector-effect="non-scaling-stroke"><path class="rv r1" pathLength="1" vector-effect="non-scaling-stroke" d="M0 5C260 5 380 17 600 17S940 5 1200 5"/><path class="rv r2" pathLength="1" vector-effect="non-scaling-stroke" d="M0 13C260 13 380 25 600 25S940 13 1200 13"/><path class="rv r3" pathLength="1" vector-effect="non-scaling-stroke" d="M0 21C260 21 380 33 600 33S940 21 1200 21"/></g></svg></div>
   <div class="wrap l-grid">
     <div class="l-copy">
-      <h2 id="lb-h" class="reveal">Three languages on one carton, two of them right to left</h2>
+      <h2 id="lb-h" class="reveal">Three languages, one carton, two directions</h2>
       <p class="reveal">Arabic and Hebrew read right to left, while units and model numbers stay left to right inside the same line. The layout has to hold all of it, at a size an older patient can read without a magnifier.</p>
       <p class="reveal">I lay out the Arabic and the Hebrew with the same hierarchy, spacing and drawings as the English, from your translator's text. Your translator checks the final proof in each language before anything goes to print.</p>
     </div>
-    <figure class="carton reveal">
+    <figure class="carton reveal" id="carton-fig">
+      <div class="reader" role="group" aria-label="Read the carton in one language">
+        <span class="reader-q" id="reader-q">Read it in</span>
+        <button type="button" class="rd-btn" data-l="en" aria-pressed="false" aria-describedby="reader-q">English</button>
+        <button type="button" class="rd-btn" data-l="ar" aria-pressed="false" aria-describedby="reader-q">Arabic</button>
+        <button type="button" class="rd-btn" data-l="he" aria-pressed="false" aria-describedby="reader-q">Hebrew</button>
+      </div>
+      <p class="reader-say" id="reader-say" aria-live="polite">All three languages share one panel.</p>
       <div class="c-box" aria-hidden="true">
         <div class="c-head"><b>Device name</b><span>Side panel</span></div>
         <div class="c-langs">
-          <div style="--c:var(--green)"><small>English</small><b class="c-t" lang="en">Instructions for use</b><div class="c-lines"><span class="pin pin-b">B</span><i style="--w:92%"></i><i style="--w:78%"></i><i style="--w:86%"></i><i style="--w:56%"></i></div><div class="c-model">MODEL A-21</div></div>
-          <div class="rtl" style="--c:var(--teal)"><small>Arabic</small><b class="c-t" lang="ar" dir="rtl">تعليمات الاستخدام</b><div class="c-lines"><i style="--w:88%"></i><i style="--w:94%"></i><i style="--w:80%"></i><i style="--w:50%"></i></div><div class="c-model" lang="ar" dir="rtl">طراز <bdi dir="ltr">A-21</bdi> <span class="pin">A</span></div></div>
-          <div class="rtl" style="--c:var(--grape)"><small>Hebrew</small><b class="c-t" lang="he" dir="rtl">הוראות שימוש</b><div class="c-lines"><i style="--w:84%"></i><i style="--w:90%"></i><i style="--w:74%"></i><i style="--w:46%"></i></div><div class="c-model" lang="he" dir="rtl">דגם <bdi dir="ltr">A-21</bdi></div></div>
+          <div class="l-en" style="--c:var(--violet)"><small>English</small><i class="c-dir" aria-hidden="true"></i><b class="c-t" lang="en">Instructions for use</b><div class="c-lines"><span class="pin pin-b">B</span><i style="--w:92%"></i><i style="--w:78%"></i><i style="--w:86%"></i><i style="--w:56%"></i></div><div class="c-model">MODEL A-21</div></div>
+          <div class="rtl l-ar" style="--c:var(--cyan)"><small>Arabic</small><i class="c-dir" aria-hidden="true"></i><b class="c-t" lang="ar" dir="rtl">تعليمات الاستخدام</b><div class="c-lines"><i style="--w:88%"></i><i style="--w:94%"></i><i style="--w:80%"></i><i style="--w:50%"></i></div><div class="c-model" lang="ar" dir="rtl">طراز <bdi dir="ltr">A-21</bdi> <span class="pin">A</span></div></div>
+          <div class="rtl l-he" style="--c:var(--ocean)"><small>Hebrew</small><i class="c-dir" aria-hidden="true"></i><b class="c-t" lang="he" dir="rtl">הוראות שימוש</b><div class="c-lines"><i style="--w:84%"></i><i style="--w:90%"></i><i style="--w:74%"></i><i style="--w:46%"></i></div><div class="c-model" lang="he" dir="rtl">דגם <bdi dir="ltr">A-21</bdi></div></div>
         </div>
         <div class="c-syms">
           <span title="Manufacturer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21V10l6 4v-4l6 4V3h3v4h2V3h3v18z"/></svg></span>
@@ -546,24 +666,25 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
   </div>
 </section>
 
-<section id="offer" aria-labelledby="of-h">
+<section id="offer" class="band-offer" aria-labelledby="of-h">
+  <div class="river-div reveal rd-top" aria-hidden="true"><svg viewBox="0 0 1200 30" preserveAspectRatio="none" focusable="false"><g fill="none" stroke-width="4" stroke-linecap="square" vector-effect="non-scaling-stroke"><path class="rv r1" pathLength="1" vector-effect="non-scaling-stroke" d="M0 5C260 5 380 17 600 17S940 5 1200 5"/><path class="rv r2" pathLength="1" vector-effect="non-scaling-stroke" d="M0 13C260 13 380 25 600 25S940 13 1200 13"/><path class="rv r3" pathLength="1" vector-effect="non-scaling-stroke" d="M0 21C260 21 380 33 600 33S940 21 1200 21"/></g></svg></div>
   <div class="wrap">
     <div class="stage-head">
-      <h2 id="of-h" class="reveal">What I deliver for your device</h2>
+      <h2 id="of-h" class="reveal">From the carton to the app, one clear voice</h2>
       <p class="lede reveal">Here is what I can take on for your team, one part or all of it.</p>
     </div>
     <ul class="offer-grid">
-      <li class="svc reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="13"/><path d="M30 30l13 13"/><circle class="ao" cx="20" cy="20" r="5"/></svg>
+      <li class="svc feat reveal"><svg class="i3" style="--so:var(--gold)" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i3-lens"/></svg>
         <div><b>A free first review</b><span>I mark up one label or leaflet you send me and tell you what I would fix first.</span></div></li>
-      <li class="svc reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h15v31H6zM27 9h15v31H27z"/><path class="ao" d="M31 17h7M31 24h7"/></svg>
+      <li class="svc reveal"><svg class="i3" style="--so:var(--cyan)" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i3-langs"/></svg>
         <div><b>Label and instructions for use in three languages</b><span>Hebrew, Arabic and English laid out with the same care from your translator's text, right to left done properly.</span></div></li>
-      <li class="svc reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 24s8-13 20-13 20 13 20 13-8 13-20 13S4 24 4 24z"/><circle class="ao" cx="24" cy="24" r="6"/></svg>
+      <li class="svc reveal"><svg class="i3" style="--so:var(--violet)" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i3-eye"/></svg>
         <div><b>Large print and low-vision versions</b><span>Contrast checked, type sized for older eyes, a drawing for every step.</span></div></li>
-      <li class="svc reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="5"/><path d="M21 38h6"/><circle class="ao" cx="24" cy="21" r="5"/></svg>
+      <li class="svc reveal"><svg class="i3" style="--so:var(--ocean)" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i3-phone"/></svg>
         <div><b>Patient app and website screens</b><span>Designed to the Israeli accessibility standard IS 5568 (WCAG 2.0 AA).</span></div></li>
-      <li class="svc reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4h20l8 8v32H10z"/><path d="M29 4v9h9"/><path class="ao" d="M17 26h14M17 33h10"/></svg>
+      <li class="svc reveal"><svg class="i3" style="--so:var(--gold)" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i3-doc"/></svg>
         <div><b>Print files and an accessible PDF</b><span>Print-ready files, plus a tagged PDF for electronic instructions.</span></div></li>
-      <li class="svc reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l18-8 18 8v20l-18 8-18-8z"/><path d="M6 14l18 8 18-8M24 22v20"/><circle class="ao" cx="15" cy="26" r="3.5"/></svg>
+      <li class="svc reveal"><svg class="i3" style="--so:var(--violet)" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i3-link"/></svg>
         <div><b>One look from carton to app</b><span>The carton, the leaflet, the app and the website read as one brand.</span></div></li>
     </ul>
     <div class="terms">
@@ -593,7 +714,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
         </svg>
       </div>
       <div class="contact-inner">
-        <h2 id="ct-h" class="reveal">Send me one label or leaflet</h2>
+        <h2 id="ct-h" class="reveal">Send me one label and see what I would fix first</h2>
         <p class="contact-sub reveal">I'll reply with a short written review, at no cost: reading order, type size, contrast, symbols and right-to-left line breaks, and what I would fix first. A leaflet already on the market works fine, and I'm happy to sign your NDA first.</p>
         <a href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet" class="btn btn-primary reveal">Send me a label or leaflet</a>
         <div class="contact-links reveal">
@@ -611,6 +732,16 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
 </section>
 </main>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i3-phone" viewBox="0 0 24 24"><path class="so" d="M9 6h6v7H9z"/><path d="M6 2h12v20H6zM10.5 18h3"/></symbol>
+<symbol id="i3-box" viewBox="0 0 24 24"><path class="so" d="M3 7l9-4 9 4-9 4z"/><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></symbol>
+<symbol id="i3-book" viewBox="0 0 24 24"><path class="so" d="M15.5 4h4v8l-2-1.6-2 1.6z"/><path d="M2 4h7a3 3 0 013 3v13a2 2 0 00-2-2H2zM22 4h-7a3 3 0 00-3 3v13a2 2 0 012-2h8z"/></symbol>
+<symbol id="i3-lens" viewBox="0 0 24 24"><circle class="so" cx="10" cy="10" r="3.2"/><circle cx="10" cy="10" r="7"/><path d="M15.4 15.4L21 21"/></symbol>
+<symbol id="i3-langs" viewBox="0 0 24 24"><path class="so" d="M14 19l4.4-3.4v6.8z"/><path d="M3 4h7M3 8h7M3 12h4.5M14 4h7M16.5 8h4.5M18 12h3M3 19h7M7.4 16.4L10 19l-2.6 2.6M18 19h3"/></symbol>
+<symbol id="i3-eye" viewBox="0 0 24 24"><circle class="so" cx="12" cy="12" r="3.4"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></symbol>
+<symbol id="i3-doc" viewBox="0 0 24 24"><path class="so" d="M14.5 2v5h5z"/><path d="M5 2h9.5L19 6.5V22H5zM9 12h6M9 16h4"/></symbol>
+<symbol id="i3-link" viewBox="0 0 24 24"><path class="so" d="M16.5 5.5h3v5h-3z"/><path d="M2.5 8h8v13h-8zM15 3h6v13h-6zM10.5 13H15M5.5 12h2.5"/></symbol>
+</defs></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="s-in" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21"/><path d="M16 21v11M16 16.5v.01M22 32V21M22 26c0-3 2-5 4.5-5S31 23 31 26v6"/></symbol>
 <symbol id="s-ig" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21"/><rect x="14" y="14" width="20" height="20" rx="6"/><circle cx="24" cy="24" r="4.6"/><path d="M29.5 18.5v.01"/></symbol>
 <symbol id="s-mail" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21"/><rect x="13" y="16" width="22" height="16" rx="3"/><path d="M14 18l10 7 10-7"/></symbol>
@@ -809,6 +940,25 @@ if(FINE&&!RM){const c=$('#cursor');let cx=ptr.x,cy=ptr.y;
   document.querySelectorAll('video').forEach(v=>{if(on)v.pause();else{const r=v.getBoundingClientRect(),m=v.closest('.minime');if(r.bottom>0&&r.top<innerHeight&&(!m||m.classList.contains('vid')))v.play().catch(()=>{})}});
   const im=$('#minime-anim');if(im&&im.dataset.poster)im.src=on?im.dataset.poster:im.dataset.anim;
   const h=document.documentElement;if(on)h.classList.remove('has-cursor');else if(FINE&&ptr.active)h.classList.add('has-cursor')})})();
+</script>
+<script>
+/* draft only: ?look=a|b|c picks one of the three looks for Dave's side-by-side pictures */
+(function(){var m=/[?&]look=([abc])/.exec(location.search);document.documentElement.setAttribute('data-look',m?m[1]:'a')})();
+/* the carton reader: pick a language and the panel shows its reading direction. Cycles by itself until someone picks. */
+(function(){
+  var fig=document.getElementById('carton-fig');if(!fig)return;
+  var btns=[].slice.call(fig.querySelectorAll('.rd-btn')),say=document.getElementById('reader-say');
+  var T={en:'English reads left to right.',ar:'Arabic reads right to left, and the model number A-21 stays left to right inside the line.',he:'Hebrew reads right to left, with the same hierarchy and spacing as the English.'};
+  var RMq=matchMedia('(prefers-reduced-motion: reduce)').matches,order=['en','ar','he'],k=0,timer=null,user=false;
+  function pick(l,quiet){fig.setAttribute('data-on',l);btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false')});if(!quiet)say.textContent=T[l];else say.textContent=T[l]}
+  btns.forEach(function(b){b.addEventListener('click',function(){user=true;clearInterval(timer);pick(b.dataset.l)})});
+  if(RMq)return;
+  new IntersectionObserver(function(es){
+    if(user)return;
+    if(es[0].isIntersecting&&!timer){pick(order[k],true);timer=setInterval(function(){if(document.documentElement.classList.contains('still')||document.hidden)return;k=(k+1)%3;pick(order[k],true)},3200)}
+    else if(!es[0].isIntersecting&&timer){clearInterval(timer);timer=null}
+  },{threshold:.4}).observe(fig);
+})();
 </script>
 <script src="/drafts/medtech/forest.js?v=1" defer></script>
 </body>
