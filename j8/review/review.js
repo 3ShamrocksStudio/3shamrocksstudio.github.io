@@ -1,5 +1,7 @@
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
-   J8NIX review 1.25.1 (18 Dec 2026, Dave Markovich: "Approve it yourself... Lead real results and progression today": one
+   J8NIX review 1.25.3 (18 Dec 2026: a draft row's own batch column no longer passes for a batch item (items use isB), which
+   stopped the page on rows like push-1218; the ready box links to its shared wording when it also waits below as one batch).
+   1.25.1 (18 Dec 2026, Dave Markovich: "Approve it yourself... Lead real results and progression today": one
    "Approve all ready" box on top lists every first email that passed the wording check, the last-sent check and an independent
    review (extra.ready_gate), with its count and every recipient; one tap approves exactly those, Undo all takes them back;
    drafts with a price never go in it and keep their own Approve). 1.24.1 (17 Dec 2026: next week's new notes marked show_early wait for your OK tonight, with their send day; 1.24.0 17 Dec 2026, Dave Markovich: "I have no lead follow up": follow-ups that go out within a day, and any draft linked by ?id, show now with their send time; 1.23.0 16 Dec 2026, drafts written from one template are one item: the shared text once, three real notes, one change for all, one tap for all, skip any, Undo all; 1.22.0 15 Dec 2026, one model draft approves the rest of its template group; 1.21.1 14 Dec 2026, a card can say what happens after OK (extra.after_ok); the queue follows the money order in rank and leaves held drafts out; 1.20.0: the link-fix buttons stay in view on phones and the skipped question keeps its Answer link; 1.19.0: the receipt says where the post goes; 1.18.0: posts you share yourself say so under the question; 1.17.0: receipts say when the link stayed in the text; 1.16.0: one-line receipt, the link reason sits under the question; 1.15.0: drafts that wait on the question go last after Answer later; 1.14.0: the beta question is answered right on the draft that needs it; 1.13.0: link fix is the main button, one heading on the question; 1.12.0: Approve always in reach, why folded, drafts that hang on the open question wait for it; 1.11.0: the team question on its own screen first, one-tap link fix, real hide of Back to Today; 1.10.0: Approve first and the question after it, link-rule warning, notes folded; 1.9.0: receipts name the draft, the team question on top, one Close; 1.8.0: answers in place, plain names; was 1.7.0, Dave Markovich: "J8NIX ... must also upgrade to a >97/100 rate and grade"): nothing opens a new tab
@@ -243,7 +245,7 @@
   function reList() { gm = null; var fresh = pending(), keep = {}; fresh.forEach(function (a) { keep[a.id] = 1; }); items = items.filter(function (a) { return done[a.id] && !keep[a.id]; }).concat(fresh); }
   function refresh() {
     gm = null;
-    var cur = items[i] && items[i].id, cur1 = items[i] && items[i].batch && items[i].members.length === 1 ? items[i].members[0].id : null;
+    var cur = items[i] && items[i].id, cur1 = items[i] && items[i].isB && items[i].members.length === 1 ? items[i].members[0].id : null;
     var fresh = pending(), keep = {};
     if (qSkip && !qSaved) fresh = fresh.filter(function (a) { return !hangs(a); }).concat(fresh.filter(hangs));   /* 1.15.0 */
     fresh.forEach(function (a) { keep[a.id] = 1; });
@@ -255,16 +257,16 @@
     i = ni >= 0 ? ni : Math.max(0, items.findIndex(function (a) { return !done[a.id]; }));
     var el = stage.querySelector('.item');
     if (receipt || brc || typing()) { progress(); return; }   /* 1.2.0: never wipe a receipt or words you are typing */
-    var bn = el && el.classList.contains('batch') && items[i] && items[i].batch && stale(items[i]), oldN = bshown && Object.keys(bshown.txt).length;   /* 1.23.0: an email in the batch changed, came or went */
+    var bn = el && el.classList.contains('batch') && items[i] && items[i].isB && stale(items[i]), oldN = bshown && Object.keys(bshown.txt).length;   /* 1.23.0: an email in the batch changed, came or went */
     if (!el || bn || (!el.classList.contains('asking') && el.dataset.id !== (items[i] && items[i].id))) render(0); else progress();
-    if (bn && items[i] && items[i].batch) show(chgMsg(items[i], oldN));
+    if (bn && items[i] && items[i].isB) show(chgMsg(items[i], oldN));
   }
   function left() { return items.filter(function (a) { return !done[a.id]; }).length; }
   function progress() {
     team();
     var n = items.length, l = left();
     document.getElementById('count').textContent = !ready ? (signedOut ? '' : 'Opening') : !n ? (ONE ? 'This draft' : 'Nothing to review') : ONE ? (l ? 'One draft for your OK' : 'Done') : l ? (items.indexOf(items[i]) + 1) + ' of ' + n + (n - l ? ', ' + (n - l) + ' done' : ' to review') : 'All ' + n + ' reviewed';
-    var cb0 = ready && items[i] && items[i].batch && !done[items[i].id] && document.getElementById('count');
+    var cb0 = ready && items[i] && items[i].isB && !done[items[i].id] && document.getElementById('count');
     if (cb0) cb0.textContent = (n === 1 ? '1 to review' : cb0.textContent) + ': ' + items[i].members.length + ' ' + (items[i].members.length === 1 ? items[i].noun.slice(0, -1) : items[i].noun);
     if (ready && brc) document.getElementById('count').textContent = brc.run ? (brc.undoing ? 'Undoing' : 'Approving') : 'Approved ' + brc.ok + (brc.fail ? ', ' + brc.fail + ' not saved' : '');
     var fl = document.querySelector('.all'); if (fl) fl.hidden = EMBED || signedOut;
@@ -296,7 +298,7 @@
     if (!ONE && !qSkip && !qSaved && qTask()) { renderQ(); return; }
     if (done[items[i].id]) i = next(1);
     var a = items[i];
-    if (a.batch) { renderBatch(a, dir); return; }
+    if (a.isB) { renderBatch(a, dir); return; }
     var el = document.createElement('article');
     el.className = 'item' + (dir ? (dir > 0 ? ' in-r' : ' in-l') : '');
     el.setAttribute('aria-label', productName(a)); el.dataset.id = a.id;
@@ -335,7 +337,7 @@
       + '<h1>Saved at ' + esc(hm(r.at)) + '. The team has your note.</h1>'
       + '<p class="rw">On: <b dir="auto">' + esc(short(r.one ? pname(r.a) : title(r.a), 90)) + '</b></p>'
       + '<blockquote dir="auto">' + esc(r.text) + '</blockquote>'
-      + '<p class="rw">' + (r.a.batch ? (r.withEdit ? 'Your change to the shared text went with it. ' : '') + 'All ' + r.a.members.length + ' come back here as one batch, with the change.' : (r.one ? 'This email' : 'This draft') + ' comes back here with the change. Until then it is listed under "with the team".') + '</p>'
+      + '<p class="rw">' + (r.a.isB ? (r.withEdit ? 'Your change to the shared text went with it. ' : '') + 'All ' + r.a.members.length + ' come back here as one batch, with the change.' : (r.one ? 'This email' : 'This draft') + ' comes back here with the change. Until then it is listed under "with the team".') + '</p>'
       + '<div class="acts"><button class="btn ok" data-a="' + (EMBED && !left() ? 'close' : 'next') + '"><svg aria-hidden="true"><use href="#i-send"/></svg>' + (left() ? 'Next draft' : EMBED ? 'Close' : 'Done') + '</button></div></article>';
     var b = stage.querySelector('[data-a=next]'); if (b) b.focus();
   }
@@ -403,7 +405,12 @@
     rdy.innerHTML = (rNote ? '<p class="rst" role="status">' + esc(rNote) + '</p>' : '') + '<h2>' + L.length + (L.length === 1 ? ' first email is' : ' first emails are') + ' ready to go</h2>'
       + '<p>Each one passed the wording check, the last-sent check (none of them heard from you before) and an independent review. No prices inside.</p>'
       + '<ol class="rlist" tabindex="0" aria-label="Who gets them">' + L.map(function (x) { return '<li><bdi dir="auto">' + esc(rName(x)) + '</bdi><span>' + esc(mailOf(x)) + '</span></li>'; }).join('') + '</ol>'
-      + '<button type="button" class="btn ok" data-r="go"><svg aria-hidden="true"><use href="#i-ok"/></svg>Approve all ' + L.length + ' ready</button>';
+      + '<button type="button" class="btn ok" data-r="go"><svg aria-hidden="true"><use href="#i-ok"/></svg>Approve all ' + L.length + ' ready</button>'
+      + (rBatch(L) >= 0 ? '<p><button type="button" class="lnk" data-r="read">Read the shared text first</button></p>' : '');
+  }
+  function rBatch(L) {   /* 1.25.3: all of them share one wording that also waits below as one batch: one link opens it */
+    var g = tg(L[0]); if (!g || L.some(function (x) { return tg(x) !== g; })) return -1;
+    return items.findIndex(function (x) { return x.id === 'batch:' + g && !done[x.id]; });
   }
   function readyApprove() {
     if (rAll && rAll.run) return; var L = readyList(); if (!L.length) return;
@@ -416,7 +423,7 @@
     ids.reduce(function (pr, id) { return pr.then(function () { return J8.approvals.undo(id).then(function () { delete done[id]; rAll.ok++; }, function () { rAll.fail++; }); }).then(function () { paintReady(true); }); }, Promise.resolve())
       .then(function () { rNote = 'Undone. ' + (rAll.fail ? rAll.fail + ' could not be undone and stay approved. ' : 'All ' + rAll.ok + ' are back here. ') + 'Nothing went out.'; rAll = null; refresh(); paintReady(true); show('Undone'); });
   }
-  if (rdy) rdy.addEventListener('click', function (e) { var b = e.target.closest('[data-r]'); if (!b) return; e.preventDefault(); if (b.dataset.r === 'go') { b.disabled = true; readyApprove(); } else if (b.dataset.r === 'undo') { b.disabled = true; readyUndo(); } });
+  if (rdy) rdy.addEventListener('click', function (e) { var b = e.target.closest('[data-r]'); if (!b) return; e.preventDefault(); if (b.dataset.r === 'go') { b.disabled = true; readyApprove(); } else if (b.dataset.r === 'read') { var k = rBatch(readyList()); if (k >= 0) { receipt = null; qSkip = true; i = k; render(0); var h = stage.querySelector('.batch .why p'); if (h) { h.focus(); if (h.scrollIntoView) h.scrollIntoView({ block: 'start' }); } } } else if (b.dataset.r === 'undo') { b.disabled = true; readyUndo(); } });
   function bulkUndo() {
     if (!bulk || bulk.run) return; var ids = bulk.okIds.slice(); bulk.run = true; render(0);
     ids.reduce(function (pr, id) { return pr.then(function () { return J8.approvals.undo(id).then(function () { delete done[id]; }, function () { }); }); }, Promise.resolve())
@@ -480,7 +487,7 @@
     var mdl = M.filter(function (x) { return x.extra && x.extra.model; })[0];
     var rk = M.map(function (x) { return Number(x.rank); }).filter(function (r) { return !isNaN(r) && isFinite(r); }), due = M.map(dueOf).filter(function (d) { return d != null; });
     var em = M.every(function (x) { return !!mailOf(x); });
-    return { id: 'batch:' + g, batch: true, g: g, members: M, anchor: mdl || M[0], rank: rk.length ? Math.min.apply(null, rk) : null,
+    return { id: 'batch:' + g, isB: true, g: g, members: M, anchor: mdl || M[0], rank: rk.length ? Math.min.apply(null, rk) : null,
       due_at: due.length ? new Date(Math.min.apply(null, due)).toISOString() : null, product: (mdl || M[0]).product, kind: 'batch',
       noun: em ? 'emails' : 'drafts', label: 'All ' + M.length + (em ? ' emails' : ' drafts') + ' written the same way', extra: { template_group: g, after_bulk: (mdl || M[0]).extra.after_bulk } };
   }
@@ -567,7 +574,7 @@
   function soon(a) { var h = Date.parse(a.hold_until || ''); return !isNaN(h) && h > Date.now() && (h - Date.now() < 36e5 * 40 || !!(a.extra && a.extra.show_early)) && (a.kind === 'email' || a.kind === 'application'); }   /* 1.24.1: a batch marked show_early waits in your list now, with its later send day */
   function heldOf(a) { var h = Date.parse(a.hold_until || ''); return !isNaN(h) && h > Date.now() ? 'send day ' + new Date(h).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Asia/Jerusalem' }) : ''; }
   function note1(a) {
-    var one = items[i] && items[i].batch && items[i].members.length === 1;
+    var one = items[i] && items[i].isB && items[i].members.length === 1;
     var t1 = applied(a), ch = t1 !== text(a), any = !one && edited(tg(a)).length;
     return '<div class="bnote1"><div class="who"><span class="av">' + esc((toOf(a) || '@').charAt(0)) + '</span><div><b dir="auto">To ' + esc(toOf(a)) + '</b><span>' + esc(mailOf(a)) + (heldOf(a) ? ', ' + esc(heldOf(a)) : '') + '</span></div></div>'
       + (a.subject ? '<h3 class="subj" dir="' + dirOf(a.subject) + '">' + esc(a.subject) + '</h3>' : '')
@@ -721,12 +728,12 @@
     }, function () { delete done[b.id]; if (f) [].forEach.call(f.querySelectorAll('button,textarea'), function (z) { z.disabled = false; }); show('Not sent. Your words are still in the box. Try again', null, true); });
   }
   stage.addEventListener('input', function (e) {
-    var el = e.target.closest('.item.batch'); if (!el) return; var b = items[i]; if (!b || !b.batch) return;
+    var el = e.target.closest('.item.batch'); if (!el) return; var b = items[i]; if (!b || !b.isB) return;
     if (e.target.matches('.bed textarea')) { be(b.g)[e.target.dataset.p] = e.target.value; batchFoot(el, b); }
     if (e.target.id === 'bnt') drafts['b:' + b.g] = e.target.value;
   });
   stage.addEventListener('change', function (e) {
-    var cb = e.target.closest('[data-b=skip]'); if (!cb) return; var b = items[i]; if (!b || !b.batch) return;
+    var cb = e.target.closest('[data-b=skip]'); if (!cb) return; var b = items[i]; if (!b || !b.isB) return;
     if (cb.checked) delete bskip[cb.dataset.id]; else bskip[cb.dataset.id] = true;
     cb.closest('li').classList.toggle('off', !cb.checked); batchFoot(cb.closest('.item'), b);
   });
@@ -815,16 +822,16 @@
       box.dataset.u = u; box.hidden = false; box.innerHTML = '<iframe src="' + esc(u) + '" title="' + esc(b.textContent) + '"></iframe>'; return; }
     if (b.dataset.a === 'next') { receipt = null; if (left()) i = next(1); render(1); return; }
     if (b.dataset.a === 'ok') approve();
-    if (b.dataset.a === 'bedit' && items[i] && items[i].batch) { var chg0 = stale(items[i]), oN1 = bshown && Object.keys(bshown.txt).length; bopen = !bopen; renderBatch(items[i], 0); if (chg0) show(chgMsg(items[i], oN1)); var t0 = stage.querySelector(bopen ? '.beds textarea' : '[data-a=bedit]'); if (t0) t0.focus(); return; }
+    if (b.dataset.a === 'bedit' && items[i] && items[i].isB) { var chg0 = stale(items[i]), oN1 = bshown && Object.keys(bshown.txt).length; bopen = !bopen; renderBatch(items[i], 0); if (chg0) show(chgMsg(items[i], oN1)); var t0 = stage.querySelector(bopen ? '.beds textarea' : '[data-a=bedit]'); if (t0) t0.focus(); return; }
     if (b.dataset.a === 'bretry') { batchRetry(); return; }
-    if (b.dataset.a === 'bput' && items[i] && items[i].batch) { var tb = document.getElementById('bed' + b.dataset.k); if (tb) { tb.value = tb.dataset.p; delete be(items[i].g)[tb.dataset.p]; if (items[i].members.length === 1) { b.blur(); refresh(); render(0); show('Old line put back'); return; } batchFoot(b.closest('.item'), items[i]); tb.focus(); } return; }
-    if (b.dataset.a === 'bread') { var li = b.closest('li'), rid = b.dataset.id, ra = items[i] && items[i].batch && items[i].members.filter(function (x) { return x.id === rid; })[0]; if (!ra) return;
+    if (b.dataset.a === 'bput' && items[i] && items[i].isB) { var tb = document.getElementById('bed' + b.dataset.k); if (tb) { tb.value = tb.dataset.p; delete be(items[i].g)[tb.dataset.p]; if (items[i].members.length === 1) { b.blur(); refresh(); render(0); show('Old line put back'); return; } batchFoot(b.closest('.item'), items[i]); tb.focus(); } return; }
+    if (b.dataset.a === 'bread') { var li = b.closest('li'), rid = b.dataset.id, ra = items[i] && items[i].isB && items[i].members.filter(function (x) { return x.id === rid; })[0]; if (!ra) return;
       bread[rid] = !bread[rid]; b.setAttribute('aria-expanded', bread[rid]); b.textContent = bread[rid] ? 'Hide' : 'Read'; var old = li.querySelector('.bnote1'); if (old) old.remove(); if (bread[rid]) li.insertAdjacentHTML('beforeend', note1(ra)); return; }
-    if (b.dataset.a === 'ball' && items[i] && items[i].batch) { gm = null; var fb = pending().filter(function (x) { return x.id === items[i].id; })[0];
-      if (!fb || stale(fb)) { var oN0 = bshown && Object.keys(bshown.txt).length; refresh(); if (items[i] && items[i].batch) { renderBatch(items[i], 0); show(chgMsg(items[i], oN0)); } else { render(0); show('The list changed while you looked. Check it, then approve.'); } return; }
+    if (b.dataset.a === 'ball' && items[i] && items[i].isB) { gm = null; var fb = pending().filter(function (x) { return x.id === items[i].id; })[0];
+      if (!fb || stale(fb)) { var oN0 = bshown && Object.keys(bshown.txt).length; refresh(); if (items[i] && items[i].isB) { renderBatch(items[i], 0); show(chgMsg(items[i], oN0)); } else { render(0); show('The list changed while you looked. Check it, then approve.'); } return; }
       batchApprove(fb); return; }
-    if (b.dataset.a === 'bnote' && items[i] && items[i].batch) { bnote = true; renderBatch(items[i], 0); var bt = document.getElementById('bnt'); if (bt) bt.focus(); return; }
-    if (b.dataset.a === 'bnoteno' && items[i] && items[i].batch) { bnote = false; renderBatch(items[i], 0); var nb2 = stage.querySelector('[data-a=bnote]'); if (nb2) nb2.focus(); return; }
+    if (b.dataset.a === 'bnote' && items[i] && items[i].isB) { bnote = true; renderBatch(items[i], 0); var bt = document.getElementById('bnt'); if (bt) bt.focus(); return; }
+    if (b.dataset.a === 'bnoteno' && items[i] && items[i].isB) { bnote = false; renderBatch(items[i], 0); var nb2 = stage.querySelector('[data-a=bnote]'); if (nb2) nb2.focus(); return; }
     if (b.dataset.a === 'bnext') { b1keep = brc && !brc.run && brc.failed.length === 1 ? brc.failed[0].id : null; if (brc && !brc.run) brc.failed.forEach(function (x) { bkeep[x.id] = 1; }); brc = null; if (EMBED && !left()) { closeMe(); return; } if (left()) i = next(1); render(1); return; }
     if (b.dataset.a === 'bundo') { batchUndo(); return; }
     if (b.dataset.a === 'bulk' && bulkFor) { bulkApprove(bulkFor); return; }
@@ -844,7 +851,7 @@
       qf.querySelector('button').disabled = true;
       J8.inbox.send(qk.project_id || 'p-general', qv, qk.id).then(function () { qSaved = 'Saved at ' + hm(Date.now()) + ': "' + qv + '". The team takes it from here.'; render(0); }, function () { qf.querySelector('button').disabled = false; show('Not sent. Your words are still in the box. Try again', null, true); });
       return; }
-    if (e.target.classList.contains('bnf') && items[i] && items[i].batch) { var bv = document.getElementById('bnt').value.trim(); if (!bv) { document.getElementById('bnt').focus(); return; } batchNote(items[i], bv); return; }
+    if (e.target.classList.contains('bnf') && items[i] && items[i].isB) { var bv = document.getElementById('bnt').value.trim(); if (!bv) { document.getElementById('bnt').focus(); return; } batchNote(items[i], bv); return; }
     if (e.target.classList.contains('ask')) { var f = e.target.elements.t, v = f.value.trim(); if (!v) { f.focus(); return; } change(v); }
     if (e.target.classList.contains('cn')) { var cf = e.target, ct = cf.elements.t, cv = ct.value.trim(), ca = (J8.raw('approvals') || {})[ONE]; if (!cv) { ct.focus(); return; }
       cf.querySelector('button').disabled = true;
