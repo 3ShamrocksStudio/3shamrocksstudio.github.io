@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/clg6guu.css">
 <link rel="preload" as="font" type="font/woff2" href="/3sds/signs-of-life/3S-Meruba-Black.woff2?v=10" crossorigin>
-<link rel="stylesheet" href="/3sds/signs-of-life/sol.css?v=10">
+<link rel="stylesheet" href="/3sds/signs-of-life/sol.css?v=11">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;overflow-x:hidden;background:var(--sol-paper);color:var(--sol-ink);font:400 17px/1.55 var(--sol-font-b);-webkit-font-smoothing:antialiased}
@@ -36,37 +36,42 @@ h2{font:900 46px/1 var(--sol-font-d);margin-bottom:30px}
 .type{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:start}
 .alpha{font:900 74px/1.14 var(--sol-font-d)}
 .alpha.he{word-spacing:.16em;text-align:right}
-.alpha.en{font-size:clamp(18px,calc(2.6vw - 5px),36px);margin-top:12px;white-space:nowrap}
+.alpha.en{font-size:clamp(18px,calc(2.6vw - 5px),36px);margin-top:44px;white-space:nowrap}
 .alpha.num{font-size:clamp(18px,calc(2.6vw - 5px),36px);margin-top:4px;white-space:nowrap}
 .spec{background:var(--sol-paper-2);padding:30px 30px 26px}
 .spec p{font-size:17px;color:var(--sol-ink)}
 .spec p+p{margin-top:14px}
+.scale{width:100%;border-collapse:collapse;margin-top:40px}
+.scale td{padding:14px 0;border-bottom:1px solid var(--sol-line);vertical-align:baseline}
+.scale td:first-child{width:46%;white-space:nowrap;overflow:hidden}
+.scale td+td{font-size:16px;padding-left:24px}
+.scale tr:first-child td{border-top:4px solid var(--sol-ink)}
 .spec b{color:var(--sol-ink)}
 .weights{display:flex;align-items:flex-end;gap:22px;margin:4px 0 22px}
 .weights span{font:900 120px/1 var(--sol-font-d)}
 .weights small{font:700 14px/1.3 var(--sol-font-b);color:var(--sol-ink);max-width:12em}
 /* character */
-.cast{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:48px;align-items:end;background:var(--sol-yellow);color:var(--sol-ink);padding:44px 48px 0;position:relative}
+.cast{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:48px;align-items:end;background:var(--sol-yellow);color:var(--sol-ink);padding:24px 48px 0;position:relative}
 .cast::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:var(--sol-strips-x) left bottom/100% 12px no-repeat,var(--sol-paper)}
 .cast figure{margin:0;padding-bottom:36px}
 .cast .px{filter:drop-shadow(2px 0 0 #EFE5C8) drop-shadow(-2px 0 0 #EFE5C8) drop-shadow(0 2px 0 #EFE5C8) drop-shadow(0 -2px 0 #EFE5C8)}
-.cast figcaption{font:700 15px/1.4 var(--sol-font-b);color:var(--sol-ink);margin-top:14px;max-width:17em;min-height:96px}
+.cast figcaption{font:700 15px/1.4 var(--sol-font-b);color:var(--sol-ink);margin:14px auto 0;max-width:15em;min-height:96px;text-align:center}
 .cast figcaption b{display:block;font:900 24px/1 var(--sol-font-d);white-space:nowrap;color:var(--sol-ink);margin-bottom:6px}
 .cast .how{align-self:center;padding-bottom:36px;font-size:19px;line-height:1.45;color:var(--sol-ink);max-width:34em}
 .cast .how p+p{margin-top:14px}
-.cast .how b{color:var(--sol-ink);font-weight:800;box-shadow:inset 0 -3px 0 var(--sol-red)}
-.px.dz{width:240px}.px.ok{width:160px}
+.cast .how b{color:var(--sol-ink);font-weight:800}
+.px.dz{width:240px;margin-bottom:-10px}.px.ok{width:160px}
+.cast figure .px{margin-left:auto;margin-right:auto}
 /* colour */
-.rack{display:grid;grid-template-columns:1.7fr 1.3fr repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+.rack{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;align-items:stretch}
 .sw{min-height:340px;padding:52px 20px 18px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;--sol-hole:var(--sol-paper)}
 .sw b{font:900 24px/1 var(--sol-font-d)}
-.sw.paper b,.sw.ink b{font-size:30px}
-.sw.g b,.sw.y b,.sw.r b,.sw.bl b{font-size:22px}
-.sw span{font-size:16px;line-height:1.4}
+.sw span{font-size:15px;line-height:1.4;min-height:6.3em}
+.sw code+code{margin-top:-2px}
 .sw code{font:700 15px/1.2 var(--sol-font-b);letter-spacing:.04em;opacity:.9}
 .sw.paper{background:var(--sol-paper-2)}
 .sw.ink{background:var(--sol-paper);color:var(--sol-ink);box-shadow:inset 0 0 0 4px var(--sol-ink)}
-.sw.ink .aa{font:900 96px/.9 var(--sol-font-d);margin-bottom:auto;padding-top:8px}
+.sw.ink .aa{font:900 72px/.9 var(--sol-font-d);margin-bottom:auto;padding-top:8px}
 .sw.g{background:var(--sol-green)}
 .sw.y{background:var(--sol-yellow)}
 .sw.r{background:var(--sol-red);color:var(--sol-paper)}
@@ -105,8 +110,40 @@ h2{font:900 46px/1 var(--sol-font-d);margin-bottom:30px}
 .lk.b{background:var(--sol-blue);color:var(--sol-paper)}.lk.b .en{color:var(--sol-yellow)}
 .lk.r{background:var(--sol-red);color:var(--sol-paper)}.lk.r .en{color:var(--sol-yellow)}
 .logo-l{font-size:17px;margin-top:16px;max-width:60em}
+.use{display:grid;grid-template-columns:1.3fr .8fr 2fr;gap:6px;margin-top:6px}
+.use>div{background:var(--sol-paper-2);padding:24px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between}
+.use p{font-size:15px;line-height:1.4;margin-top:14px}
+.cs{align-self:center;display:inline-flex;align-items:center;gap:12px;padding:22px;outline:2px dashed var(--sol-ink);outline-offset:-2px;position:relative}
+.cs svg{width:40px}.cs .he{font:900 28px/1 var(--sol-font-d);white-space:nowrap}
+.min{display:flex;align-items:flex-end;gap:18px}.min svg{height:24px;width:auto}.min svg+svg{height:48px}
+.donts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:none!important;padding:0!important}
+.dn{background:var(--sol-paper-2);display:flex;flex-direction:column;justify-content:space-between;min-height:230px}
+.dn .ill{flex:1;display:grid;place-items:center;padding:18px}
+.dn .ill svg{width:44px;height:auto}
+.dn b{display:block;background:var(--sol-red);color:var(--sol-paper);font:900 15px/1 var(--sol-font-d);padding:10px 12px;letter-spacing:.03em}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:end}
+.apps figure{margin:0}
+.apps figcaption{font-size:15px;margin-top:12px}
+.post{aspect-ratio:1;background:var(--sol-yellow);position:relative;overflow:hidden;padding:26px;display:flex;flex-direction:column}
+.post .h{font:900 44px/.92 var(--sol-font-d);max-width:6.5em}
+.post .px{position:absolute;right:18px;bottom:0;width:150px}
+.post .btn-s{margin-top:auto;align-self:flex-start;font-size:17px;padding:12px 18px}
+.post .lg{position:absolute;top:24px;right:24px;width:30px}
+.cover{aspect-ratio:1/1.3;background:var(--sol-paper-2);padding:52px 28px 0;display:flex;flex-direction:column;position:relative}
+.cover .t{font:900 46px/1 var(--sol-font-d)}
+.cover .k{font:900 20px/1 var(--sol-font-d);margin-top:10px;letter-spacing:.03em}
+.cover .px{width:96px;margin:auto auto 0}
+.cover .st{height:44px;background:var(--sol-green);margin:0 -28px;border-top:2px dashed var(--sol-ink)}
+.phone{width:62%;margin:0 auto;aspect-ratio:9/18;border:6px solid var(--sol-ink);border-radius:30px;background:var(--sol-paper);overflow:hidden;display:flex;flex-direction:column;padding:22px 16px 0}
+.phone .lgr{display:flex;align-items:center;gap:8px}.phone .lgr svg{width:20px}.phone .lgr span{font:900 15px/1 var(--sol-font-d)}
+.phone .h{font:900 30px/.92 var(--sol-font-d);margin-top:26px}
+.phone .in{margin-top:22px;border:2px solid var(--sol-ink);padding:10px;font-size:14px;color:var(--sol-ink-2)}
+.phone .btn-s{font-size:15px;padding:12px 14px;margin-top:12px;justify-content:center}
+.phone .sb{margin:auto -16px 0;height:16px;display:flex;gap:4px}.phone .sb i{flex:1}
+
 @media (max-width:900px){.logos{grid-template-columns:1fr}}
-footer{background:var(--sol-green);color:var(--sol-ink);font-size:14px;padding:22px 0;margin-top:48px}
+footer{background:var(--sol-paper-2);color:var(--sol-ink);font-size:14px;padding:22px 0}
+.foot-band{height:14px;margin-top:56px;display:flex;gap:6px}.foot-band i{flex:1}
 @media(max-width:900px){
  .wrap{padding:0 20px}
  .top .wrap,.type,.cast{grid-template-columns:1fr}
@@ -117,6 +154,7 @@ footer{background:var(--sol-green);color:var(--sol-ink);font-size:14px;padding:2
  .free{grid-template-columns:auto 1fr}.free .price{grid-column:1/-1;font-size:52px}.free .t{font-size:40px}
  .row{grid-template-columns:28px 1fr auto}.row p{grid-column:2/-1}
  .rules{columns:1}
+ .use,.apps{grid-template-columns:1fr}.donts{grid-template-columns:1fr 1fr}.scale td:first-child{width:auto}
  h2{font-size:34px}
 }
 </style>
@@ -124,13 +162,13 @@ footer{background:var(--sol-green);color:var(--sol-ink);font-size:14px;padding:2
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
-  <symbol id="tag" viewBox="0 0 60 90"><path d="M13 0H47L60 13V90H0V13Z" fill="currentColor" stroke="#151413" stroke-width="5"/><circle cx="30" cy="14" r="6" fill="#151413"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="23" fill="#151413">3S</text></symbol>
+  <symbol id="tag" viewBox="0 0 60 90"><path d="M13 0H47L60 13V90H0V13Z" fill="currentColor" stroke="#151413" stroke-width="5"/><circle cx="30" cy="14" r="5.5" fill="#EFE5C8" stroke="#151413" stroke-width="3"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="23" fill="#151413">3S</text></symbol>
  </defs>
 </svg>
 
 <header class="top">
  <div class="wrap">
-  <svg class="mark" viewBox="0 0 60 94" role="img" aria-label="Signs of Life tag mark"><path d="M13 0H47L60 13V94H0V13Z" fill="#EFE5C8"/><circle cx="30" cy="14" r="6" fill="#151413"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="23" fill="#151413">3S</text><path d="M0 64.5H60" stroke="#151413" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="4" y="67" width="52" height="5" fill="#1F4FC8"/><rect x="4" y="73" width="52" height="5" fill="#B8231A"/><rect x="4" y="79" width="52" height="5" fill="#FFC72C"/><rect x="4" y="85" width="52" height="5" fill="#27B062"/></svg>
+  <svg class="mark" viewBox="0 0 60 94" role="img" aria-label="Signs of Life tag mark"><path d="M13 0H47L60 13V94H0V13Z" fill="#EFE5C8"/><circle cx="30" cy="14" r="5.5" fill="#EFE5C8" stroke="#151413" stroke-width="3"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="23" fill="#151413">3S</text><path d="M0 64.5H60" stroke="#151413" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="4" y="67" width="52" height="5" fill="#1F4FC8"/><rect x="4" y="73" width="52" height="5" fill="#B8231A"/><rect x="4" y="79" width="52" height="5" fill="#FFC72C"/><rect x="4" y="85" width="52" height="5" fill="#27B062"/></svg>
   <div>
    <div class="d name" lang="he">סימני חיים</div>
    <div class="d name-en">SIGNS OF LIFE</div>
@@ -156,12 +194,24 @@ footer{background:var(--sol-green);color:var(--sol-ink);font-size:14px;padding:2
     <p>Latin capitals, numbers and the shekel sign follow the same rules, so names and prices sit in one family. Reading text stays in Forma DJR Hebrew Text from our Adobe kit. There is no third font.</p>
    </div>
   </div>
+  <table class="scale">
+   <tr><td><span class="d" style="font-size:56px">STILL ALIVE?</span></td><td>Display. 64 to 168 px, line height 0.92. One per screen.</td></tr>
+   <tr><td><span class="d" style="font-size:46px">TYPEFACE</span></td><td>Section heading. 46 px (34 px on phones), line height 1.</td></tr>
+   <tr><td><span class="d" style="font-size:34px" lang="he">החייאה ₪3,400</span></td><td>Tool names and prices. 30 to 34 px.</td></tr>
+   <tr><td><span style="font-size:17px">Your site gets a short report every month.</span></td><td>Reading text. Forma DJR 17 px, line height 1.55.</td></tr>
+   <tr><td><span style="font-size:14px">Prices exclude VAT.</span></td><td>Small print. Forma DJR 14 px, never smaller.</td></tr>
+  </table>
  </section>
 
  <section>
   <h2>Logo</h2>
-  <div class="logos"><div class="lk p"><svg viewBox="0 0 60 94" aria-hidden="true"><path d="M13 0H47L60 13V94H0V13Z" fill="#EFE5C8" stroke="#151413" stroke-width="4"/><circle cx="30" cy="14" r="6" fill="#151413"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="23" fill="#151413">3S</text><path d="M0 64.5H60" stroke="#151413" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="4" y="67" width="52" height="5" fill="#1F4FC8"/><rect x="4" y="73" width="52" height="5" fill="#B8231A"/><rect x="4" y="79" width="52" height="5" fill="#FFC72C"/><rect x="4" y="85" width="52" height="5" fill="#27B062"/></svg><div><div class="he" lang="he">סימני חיים</div><div class="en">SIGNS OF LIFE</div></div></div><div class="lk b"><svg viewBox="0 0 60 94" aria-hidden="true"><path d="M13 0H47L60 13V94H0V13Z" fill="#EFE5C8"/><circle cx="30" cy="14" r="6" fill="#151413"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="23" fill="#151413">3S</text><path d="M0 64.5H60" stroke="#151413" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="4" y="67" width="52" height="5" fill="#1F4FC8"/><rect x="4" y="73" width="52" height="5" fill="#B8231A"/><rect x="4" y="79" width="52" height="5" fill="#FFC72C"/><rect x="4" y="85" width="52" height="5" fill="#27B062"/></svg><div><div class="he" lang="he">סימני חיים</div><div class="en">SIGNS OF LIFE</div></div></div><div class="lk r"><svg viewBox="0 0 60 94" aria-hidden="true"><path d="M13 0H47L60 13V94H0V13Z" fill="#EFE5C8"/><circle cx="30" cy="14" r="6" fill="#151413"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="23" fill="#151413">3S</text><path d="M0 64.5H60" stroke="#151413" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="4" y="67" width="52" height="5" fill="#1F4FC8"/><rect x="4" y="73" width="52" height="5" fill="#B8231A"/><rect x="4" y="79" width="52" height="5" fill="#FFC72C"/><rect x="4" y="85" width="52" height="5" fill="#27B062"/></svg><div><div class="he" lang="he">סימני חיים</div><div class="en">SIGNS OF LIFE</div></div></div></div>
+  <div class="logos"><div class="lk p"><svg viewBox="0 0 60 94" aria-hidden="true"><path d="M13 0H47L60 13V94H0V13Z" fill="#EFE5C8" stroke="#151413" stroke-width="4"/><circle cx="30" cy="14" r="5.5" fill="#EFE5C8" stroke="#151413" stroke-width="3"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="23" fill="#151413">3S</text><path d="M0 64.5H60" stroke="#151413" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="4" y="67" width="52" height="5" fill="#1F4FC8"/><rect x="4" y="73" width="52" height="5" fill="#B8231A"/><rect x="4" y="79" width="52" height="5" fill="#FFC72C"/><rect x="4" y="85" width="52" height="5" fill="#27B062"/></svg><div><div class="he" lang="he">סימני חיים</div><div class="en">SIGNS OF LIFE</div></div></div><div class="lk b"><svg viewBox="0 0 60 94" aria-hidden="true"><path d="M13 0H47L60 13V94H0V13Z" fill="#EFE5C8"/><circle cx="30" cy="14" r="5.5" fill="#EFE5C8" stroke="#151413" stroke-width="3"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="23" fill="#151413">3S</text><path d="M0 64.5H60" stroke="#151413" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="4" y="67" width="52" height="5" fill="#1F4FC8"/><rect x="4" y="73" width="52" height="5" fill="#B8231A"/><rect x="4" y="79" width="52" height="5" fill="#FFC72C"/><rect x="4" y="85" width="52" height="5" fill="#27B062"/></svg><div><div class="he" lang="he">סימני חיים</div><div class="en">SIGNS OF LIFE</div></div></div><div class="lk r"><svg viewBox="0 0 60 94" aria-hidden="true"><path d="M13 0H47L60 13V94H0V13Z" fill="#EFE5C8"/><circle cx="30" cy="14" r="5.5" fill="#EFE5C8" stroke="#151413" stroke-width="3"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="23" fill="#151413">3S</text><path d="M0 64.5H60" stroke="#151413" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="4" y="67" width="52" height="5" fill="#1F4FC8"/><rect x="4" y="73" width="52" height="5" fill="#B8231A"/><rect x="4" y="79" width="52" height="5" fill="#FFC72C"/><rect x="4" y="85" width="52" height="5" fill="#27B062"/></svg><div><div class="he" lang="he">סימני חיים</div><div class="en">SIGNS OF LIFE</div></div></div></div>
   <p class="logo-l">The tag and the name together are the logo. Keep clear space of half the tag's width on every side. Smallest use: tag 24 px tall on screen, 8 mm in print. Buff tag on a strip colour, or an outlined buff tag on buff. Never on carbon, never recoloured, never stretched.</p>
+  <div class="use">
+   <div><div class="cs"><svg viewBox="0 0 60 94" aria-hidden="true"><path d="M13 0H47L60 13V94H0V13Z" fill="#EFE5C8" stroke="#151413" stroke-width="4"/><circle cx="30" cy="14" r="5.5" fill="#EFE5C8" stroke="#151413" stroke-width="3"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="23" fill="#151413">3S</text><path d="M0 64.5H60" stroke="#151413" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="4" y="67" width="52" height="5" fill="#1F4FC8"/><rect x="4" y="73" width="52" height="5" fill="#B8231A"/><rect x="4" y="79" width="52" height="5" fill="#FFC72C"/><rect x="4" y="85" width="52" height="5" fill="#27B062"/></svg><span class="he" lang="he">סימני חיים</span></div><p>Clear space: half the tag's width on every side, shown by the dashed line.</p></div>
+   <div><div class="min"><svg viewBox="0 0 60 94" aria-hidden="true"><path d="M13 0H47L60 13V94H0V13Z" fill="#EFE5C8" stroke="#151413" stroke-width="4"/><circle cx="30" cy="14" r="5.5" fill="#EFE5C8" stroke="#151413" stroke-width="3"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="23" fill="#151413">3S</text><path d="M0 64.5H60" stroke="#151413" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="4" y="67" width="52" height="5" fill="#1F4FC8"/><rect x="4" y="73" width="52" height="5" fill="#B8231A"/><rect x="4" y="79" width="52" height="5" fill="#FFC72C"/><rect x="4" y="85" width="52" height="5" fill="#27B062"/></svg><svg viewBox="0 0 60 94" aria-hidden="true"><path d="M13 0H47L60 13V94H0V13Z" fill="#EFE5C8" stroke="#151413" stroke-width="4"/><circle cx="30" cy="14" r="5.5" fill="#EFE5C8" stroke="#151413" stroke-width="3"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="23" fill="#151413">3S</text><path d="M0 64.5H60" stroke="#151413" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="4" y="67" width="52" height="5" fill="#1F4FC8"/><rect x="4" y="73" width="52" height="5" fill="#B8231A"/><rect x="4" y="79" width="52" height="5" fill="#FFC72C"/><rect x="4" y="85" width="52" height="5" fill="#27B062"/></svg></div><p>Smallest tag: 24 px tall on screen, 8 mm in print.</p></div>
+   <div class="donts"><div class="dn"><div class="ill"><svg style="width:84px;height:62px" preserveAspectRatio="none" viewBox="0 0 60 94" aria-hidden="true"><path d="M13 0H47L60 13V94H0V13Z" fill="#EFE5C8"/><circle cx="30" cy="14" r="5.5" fill="#EFE5C8" stroke="#151413" stroke-width="3"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="23" fill="#151413">3S</text><path d="M0 64.5H60" stroke="#151413" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="4" y="67" width="52" height="5" fill="#1F4FC8"/><rect x="4" y="73" width="52" height="5" fill="#B8231A"/><rect x="4" y="79" width="52" height="5" fill="#FFC72C"/><rect x="4" y="85" width="52" height="5" fill="#27B062"/></svg></div><b>✕ STRETCHED</b></div><div class="dn"><div class="ill"><svg viewBox="0 0 60 94" aria-hidden="true"><path d="M13 0H47L60 13V94H0V13Z" fill="#27B062"/><circle cx="30" cy="14" r="5.5" fill="#EFE5C8" stroke="#151413" stroke-width="3"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="23" fill="#EFE5C8">3S</text><path d="M0 64.5H60" stroke="#151413" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="4" y="67" width="52" height="5" fill="#1F4FC8"/><rect x="4" y="73" width="52" height="5" fill="#B8231A"/><rect x="4" y="79" width="52" height="5" fill="#FFC72C"/><rect x="4" y="85" width="52" height="5" fill="#27B062"/></svg></div><b>✕ RECOLOURED</b></div><div class="dn"><div class="ill"><svg style="transform:rotate(-18deg)" viewBox="0 0 60 94" aria-hidden="true"><path d="M13 0H47L60 13V94H0V13Z" fill="#EFE5C8"/><circle cx="30" cy="14" r="5.5" fill="#EFE5C8" stroke="#151413" stroke-width="3"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="23" fill="#151413">3S</text><path d="M0 64.5H60" stroke="#151413" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="4" y="67" width="52" height="5" fill="#1F4FC8"/><rect x="4" y="73" width="52" height="5" fill="#B8231A"/><rect x="4" y="79" width="52" height="5" fill="#FFC72C"/><rect x="4" y="85" width="52" height="5" fill="#27B062"/></svg></div><b>✕ ROTATED</b></div><div class="dn"><div class="ill"><svg viewBox="0 0 60 94" aria-hidden="true"><path d="M13 0H47L60 13V94H0V13Z" fill="#EFE5C8"/><circle cx="30" cy="14" r="5.5" fill="#EFE5C8" stroke="#151413" stroke-width="3"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="23" fill="#151413">3S</text><path d="M0 64.5H60" stroke="#151413" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="4" y="67" width="52" height="5" fill="#27B062"/><rect x="4" y="73" width="52" height="5" fill="#FFC72C"/><rect x="4" y="79" width="52" height="5" fill="#B8231A"/><rect x="4" y="85" width="52" height="5" fill="#1F4FC8"/></svg></div><b>✕ STRIPS REORDERED</b></div></div>
+  </div>
  </section>
 
  <section>
@@ -181,12 +231,12 @@ footer{background:var(--sol-green);color:var(--sol-ink);font-size:14px;padding:2
  <section>
   <h2>Colour</h2>
   <div class="rack">
-   <div class="sw sol-tag paper"><b>TAG BUFF</b><code>#EFE5C8</code><span>The ground of every page, report and post. Panels in buff shade #E3D5AC.</span></div>
-   <div class="sw sol-tag ink"><span class="aa" aria-hidden="true">AA</span><b>CARBON</b><code>#151413</code><span>Type, outlines and the one action button. Never a background field. 14.6:1 on buff.</span></div>
-   <div class="sw sol-tag g"><b>GREEN</b><code>#27B062</code><span>Monthly care. Carbon text 6.6:1.</span></div>
-   <div class="sw sol-tag y"><b>YELLOW</b><code>#FFC72C</code><span>Revive. Carbon text 11.8:1.</span></div>
-   <div class="sw sol-tag r"><b>RED</b><code>#B8231A</code><span>New face. Buff text 5.1:1.</span></div>
-   <div class="sw sol-tag bl"><b>BLUE</b><code>#1F4FC8</code><span>Accessibility. Buff text 5.6:1.</span></div>
+   <div class="sw sol-tag paper"><b>BUFF</b><code>#EFE5C8</code><code>RGB 239 229 200</code><span>The ground of every page, report and post. Panels in #E3D5AC.</span></div>
+   <div class="sw sol-tag ink"><span class="aa" aria-hidden="true">AA</span><b>CARBON</b><code>#151413</code><code>RGB 21 20 19</code><span>Type, outlines, the action button. Never a field. 14.6:1 on buff.</span></div>
+   <div class="sw sol-tag g"><b>GREEN</b><code>#27B062</code><code>RGB 39 176 98</code><span>Monthly care. Carbon text 6.6:1.</span></div>
+   <div class="sw sol-tag y"><b>YELLOW</b><code>#FFC72C</code><code>RGB 255 199 44</code><span>Revive. Carbon text 11.8:1.</span></div>
+   <div class="sw sol-tag r"><b>RED</b><code>#B8231A</code><code>RGB 184 35 26</code><span>New face. Buff text 5.1:1.</span></div>
+   <div class="sw sol-tag bl"><b>BLUE</b><code>#1F4FC8</code><code>RGB 31 79 200</code><span>Accessibility. Buff text 5.6:1.</span></div>
   </div>
   <div class="ratio" aria-hidden="true"><i style="flex:60;background:var(--sol-paper-2)"></i><i style="flex:9;background:var(--sol-blue)"></i><i style="flex:9;background:var(--sol-red)"></i><i style="flex:9;background:var(--sol-yellow)"></i><i style="flex:9;background:var(--sol-green)"></i><i style="flex:4;background:var(--sol-ink)"></i></div>
   <p class="ratio-l">Mix on any screen: about 60 buff and 36 strip colour, with carbon only for type and the action button, never as a background. Suite pieces (this board, the suite home, the campaign) run the four colours as fields in strip order. On a tool's own screens its colour leads.</p>
@@ -209,6 +259,15 @@ footer{background:var(--sol-green);color:var(--sol-ink);font-size:14px;padding:2
  </section>
 
  <section>
+  <h2>In use</h2>
+  <div class="apps">
+   <figure><div class="post"><div class="h">IS YOUR SITE STILL ALIVE?</div><svg class="lg" viewBox="0 0 60 94" aria-hidden="true"><path d="M13 0H47L60 13V94H0V13Z" fill="#EFE5C8"/><circle cx="30" cy="14" r="5.5" fill="#EFE5C8" stroke="#151413" stroke-width="3"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="23" fill="#151413">3S</text><path d="M0 64.5H60" stroke="#151413" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="4" y="67" width="52" height="5" fill="#1F4FC8"/><rect x="4" y="73" width="52" height="5" fill="#B8231A"/><rect x="4" y="79" width="52" height="5" fill="#FFC72C"/><rect x="4" y="85" width="52" height="5" fill="#27B062"/></svg><img class="px" src="/assets/studio/pixel/dazed-px@4x.webp?v=19" alt="" width="480" height="1104"><a class="btn-s" href="#" onclick="return false"><i></i><span>FREE CHECK</span></a></div><figcaption>Campaign post, 1080 x 1080. Yellow field, knocked-out Mini-me, one button.</figcaption></figure>
+   <figure><div class="cover sol-tag"><div class="t" lang="he">דופק חודשי</div><div class="k">MONTHLY REPORT</div><img class="px" src="/assets/studio/pixel/minime-px@4x.png?v=19" alt="" width="320" height="704"><div class="st"></div></div><figcaption>Monthly report cover, A4. The cover is a tag with the tool's green strip.</figcaption></figure>
+   <figure><div class="phone"><div class="lgr"><svg viewBox="0 0 60 94" aria-hidden="true"><path d="M13 0H47L60 13V94H0V13Z" fill="#EFE5C8" stroke="#151413" stroke-width="4"/><circle cx="30" cy="14" r="5.5" fill="#EFE5C8" stroke="#151413" stroke-width="3"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="23" fill="#151413">3S</text><path d="M0 64.5H60" stroke="#151413" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="4" y="67" width="52" height="5" fill="#1F4FC8"/><rect x="4" y="73" width="52" height="5" fill="#B8231A"/><rect x="4" y="79" width="52" height="5" fill="#FFC72C"/><rect x="4" y="85" width="52" height="5" fill="#27B062"/></svg><span lang="he">סימני חיים</span></div><div class="h">IS YOUR SITE STILL ALIVE?</div><div class="in">Your website address</div><a class="btn-s" href="#" onclick="return false"><i></i><span>FREE CHECK</span></a><div class="sb"><i style="background:var(--sol-blue)"></i><i style="background:var(--sol-red)"></i><i style="background:var(--sol-yellow)"></i><i style="background:var(--sol-green)"></i></div></div><figcaption>Free check on a phone. Buff screen, all four strips, one carbon button.</figcaption></figure>
+  </div>
+ </section>
+
+ <section>
   <h2>Rules</h2>
   <div class="rules">
    <p><b>The tag is the signature.</b> Clipped top corners, punched hole, perforated strip at the bottom. Every card, price, report cover and avatar is a tag.</p>
@@ -224,6 +283,7 @@ footer{background:var(--sol-green);color:var(--sol-ink);font-size:14px;padding:2
   <p class="btn-note">The one action button: carbon, two clipped corners, a strip block.</p>
  </section>
 </main>
+<div class="foot-band" aria-hidden="true"><i style="background:var(--sol-blue)"></i><i style="background:var(--sol-red)"></i><i style="background:var(--sol-yellow)"></i><i style="background:var(--sol-green)"></i></div>
 <footer><div class="wrap">© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved. Signs of Life, the 3S Meruba typeface, the tag marks, the pixel Mini-me and this guide are 3Shamrocks Studio IP.</div></footer>
 <script>/* start on the awake frame; when it comes into view, load the knockout, play it once, then loop the knocked-out sway */
 (function(){var P='/assets/studio/pixel/',T=2090;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.querySelectorAll('img[data-ko]').forEach(function(i){var s=i.closest('picture').querySelector('source[data-ko-loop]');if(!s)return;var done=false,run=function(){if(done)return;done=true;var l=new Image();l.src=P+'knockout-loop@4x.webp?v=17';var k=new Image();k.onload=function(){s.srcset=k.src;setTimeout(function(){s.srcset=l.src},T)};k.src=P+'knockout@4x.webp?v=17'};if(!('IntersectionObserver' in window)){run();return}var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){io.disconnect();run()}},{threshold:.35});io.observe(i)})})();</script>
