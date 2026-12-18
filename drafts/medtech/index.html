@@ -542,10 +542,12 @@ html[data-look=b] .c-box{box-shadow:14px 14px 0 var(--violet)}
 .of-top .stage-head{margin-bottom:0}
 .of-stamp{display:block;width:210px;transform:rotate(5deg);filter:drop-shadow(10px 10px 0 var(--vdeep));transition:transform .3s var(--ease)}
 .of-stamp:hover{transform:rotate(0) translateY(-4px)}
-.st-in{display:grid;justify-items:center;gap:6px;text-align:center;background:var(--gold);color:#0E1328;padding:24px 16px 22px;
-  -webkit-mask:radial-gradient(circle at 9px 9px,transparent 6px,#000 6.5px) -9px -9px/18px 18px;mask:radial-gradient(circle at 9px 9px,transparent 6px,#000 6.5px) -9px -9px/18px 18px}
-.st-in img{width:64px;height:auto}
-.st-in b{font:900 22px/1.05 var(--font-d)}.st-in span{font:700 15px var(--font-b);color:#0E1328}
+.st-in{display:block;background:var(--gold);padding:9px;
+  -webkit-mask:radial-gradient(circle 6px at 9px 9px,#0000 96%,#000) -9px -9px/18px 18px round,linear-gradient(#000 0 0) content-box;
+  mask:radial-gradient(circle 6px at 9px 9px,#0000 96%,#000) -9px -9px/18px 18px round,linear-gradient(#000 0 0) content-box}
+.st-c{display:grid;justify-items:center;gap:6px;text-align:center;color:#0E1328;padding:16px 12px 14px;border:2px dashed rgba(14,19,40,.4)}
+.st-c img{width:64px;height:auto}
+.st-c b{font:900 22px/1.05 var(--font-d)}.st-c span{font:700 15px var(--font-b);color:#0E1328}
 @media(max-width:900px){.pr-top,.of-top{grid-template-columns:1fr;gap:28px}.of-stamp{justify-self:start;width:190px}}
 @media (prefers-reduced-motion:reduce){.ifu-sheet,.ifu-hold,.ifu-ripple{animation:none}.ifu-hold{stroke-dashoffset:.25}}
 </style>
@@ -730,7 +732,7 @@ html[data-look=b] .c-box{box-shadow:14px 14px 0 var(--violet)}
       <h2 id="of-h" class="reveal">From the carton to the app, one clear voice</h2>
       <p class="lede reveal">Here is what I can take on for your team, line by line. Pick one part or all of it.</p>
     </div>
-    <a class="of-stamp" href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet" aria-label="Free first review: send me one label"><span class="st-in"><img src="/assets/studio/heart-on-dark.png" alt="" width="64" height="47"><b>Free first review</b><span>Send one label</span></span></a>
+    <a class="of-stamp" href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet" aria-label="Free first review: send me one label"><span class="st-in"><span class="st-c"><img src="/assets/studio/heart-on-dark.png" alt="" width="64" height="47"><b>Free first review</b><span>Send one label</span></span></span></a>
     </div>
     <div class="wo reveal">
       <div class="wo-head"><span class="wo-punch" aria-hidden="true"></span><b>Work order</b><span>Patient materials for one device</span></div>
