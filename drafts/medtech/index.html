@@ -186,6 +186,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
 .quote p{font:800 clamp(22px,2.4vw,32px)/1.25 var(--font-d);letter-spacing:-.01em;color:#fff;text-wrap:balance}
 .quote footer{margin-top:14px;font:500 15px var(--font-b);color:var(--ink-3);border:0;padding:0;background:none}
 .proof-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.proof-grid>div:last-child{position:sticky;top:96px}
 .plate{margin:0}
 .plate+.plate{margin-top:22px}
 .plate img{width:100%;height:auto;border-radius:16px;background:#0d0d14}
@@ -245,13 +246,11 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
 
 /* call to action, with Mini-me */
 .cta{padding-bottom:96px}
-.cta-box{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:end;padding:56px 56px 0;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(139,227,106,.08),rgba(47,183,201,.06) 45%,rgba(155,89,247,.07));overflow:hidden}
+.cta-box{display:grid;grid-template-columns:1fr;gap:48px;align-items:end;padding:56px 56px 0;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(139,227,106,.08),rgba(47,183,201,.06) 45%,rgba(155,89,247,.07));overflow:hidden}
 .cta-box h2{font-size:clamp(32px,4vw,54px)}
 .cta-box p{font-size:18px;line-height:1.6;color:var(--ink-2);max-width:560px;margin:18px 0 28px}
 .cta-copy{padding-bottom:56px}
 .cta-box p.cta-mail{margin:18px 0 0;font-size:16px;color:var(--ink-3)}.cta-mail a{color:#fff;text-decoration:underline;text-underline-offset:3px}
-.cta-mm{position:relative;width:190px;aspect-ratio:445/1009;margin-bottom:-6px}
-.cta-mm img{width:100%;height:100%}
 
 /* footer, as on the home page */
 .site-foot{position:relative;z-index:1;border-top:1px solid var(--line);padding:56px 0 36px;background:rgba(5,6,12,.6)}
@@ -283,6 +282,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
   .minime-stand{margin-left:0}
   .minime{width:min(150px,36vw)}
   .proof-grid,.l-grid{grid-template-columns:1fr;gap:40px}
+  .proof-grid>div:last-child{position:static}
   .carton{max-width:560px}
 }
 @media(max-width:700px){
@@ -303,7 +303,6 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
   .c-langs small{font-size:12px}
   .cta-box{grid-template-columns:1fr;padding:32px 22px 0;gap:0}
   .cta-copy{padding-bottom:8px}
-  .cta-mm{width:120px;justify-self:end}
   .quote p{font-size:21px}
   /* as on the home page: Mini-me and his phone land right under the headline, the copy follows */
   .hero .wrap{grid-template-columns:1fr 1fr;gap:0}
@@ -355,7 +354,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
   <div class="wrap">
     <div class="hero-content">
       <h1 id="h"><span class="ln"><span style="--d:.1s">Instructions</span></span><span class="ln"><span style="--d:.2s">patients can</span></span><span class="ln"><span style="--d:.3s">actually follow</span></span></h1>
-      <p class="hero-sub fade-in" style="--d:.5s">I'm Dave Markovich. I design labels, instructions for use (IFU) and patient app screens for medical devices, laid out so people with low vision and no medical background can follow them. Hebrew is the base in Israel. Many patients read Arabic first, so I add Arabic and English to the same carton.</p>
+      <p class="hero-sub fade-in" style="--d:.5s">I'm Dave Markovich. I design labels, instructions for use (IFU) and patient app screens for medical devices, laid out so people with low vision and no medical background can follow them. Hebrew is the base in Israel. Many patients read Arabic first, so the same carton can carry Arabic and English beside it.</p>
       <p class="hero-offer fade-in" style="--d:.6s"><b>For medical device companies:</b> send me one label or leaflet and I'll review it for free. A leaflet already on the market works fine, and I'm happy to sign your NDA first. My email: <a class="u" href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a></p>
       <div class="hero-actions fade-in" style="--d:.7s">
         <a class="btn btn-primary" href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet">Send me a label or leaflet
@@ -430,7 +429,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
     </div>
     <blockquote class="quote reveal">
       <p>“There I learned the difference between a product that looks good and a product that works well. My design helped bring 68%+ retention.”</p>
-      <footer>Dave Markovich <span class="q-note">(refill reorders, figures below)</span></footer>
+      <footer>Dave Markovich <span class="q-note">(refill reorders: 68% with the app, 34% without; figures below)</span></footer>
     </blockquote>
     <div class="proof-grid">
       <div>
@@ -456,7 +455,7 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
           <h3 id="br-h">Refill reorders, VIBRANT patients</h3>
           <div class="bar-row"><b>With the app</b><div class="bar-t" aria-hidden="true"><i style="--w:68%;--c:var(--green)"></i></div><em>68%</em></div>
           <div class="bar-row"><b>Without</b><div class="bar-t" aria-hidden="true"><i style="--w:34%;--c:var(--grape)"></i></div><em>34%</em></div>
-          <p>68% of VIBRANT patients using the app reordered refills, against 34% without it (research presented at ACG 2024). An association, not a trial. <a href="/work/healthtech.html">Full HealthTech case study</a></p>
+          <p>68% of VIBRANT patients using the app reordered refills, against 34% without it (research presented at ACG 2024). This shows an association; it was not a controlled trial. <a href="/work/healthtech.html">Full HealthTech case study</a></p>
         </div>
       </div>
     </div>
@@ -526,7 +525,6 @@ html.still .ln>span,html.still .fade-in{animation-play-state:running!important} 
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
         <p class="cta-mail">Or write to me at <a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a></p>
       </div>
-      <div class="cta-mm"><img src="/assets/studio/minime_nobg.webp" alt="" width="445" height="1009" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -641,7 +639,6 @@ document.addEventListener('pointerleave',()=>{ptr.active=false});
   function blink(){if(box.classList.contains('vid'))return;shut();if(Math.random()<.2)setTimeout(shut,320);setTimeout(blink,3000+Math.random()*3000)}
   setTimeout(blink,1600);
 })();
-const $$=(q,r=document)=>[...r.querySelectorAll(q)];
 /* cursor */
 if(FINE&&!RM){const c=$('#cursor');let cx=ptr.x,cy=ptr.y;
   addEventListener('pointermove',function first(e){if(e.pointerType!=='mouse'&&e.pointerType!=='pen')return;cx=e.clientX;cy=e.clientY;document.documentElement.classList.add('has-cursor');removeEventListener('pointermove',first)},{passive:true}); /* no dot until the mouse moves */
@@ -652,7 +649,7 @@ if(FINE&&!RM){const c=$('#cursor');let cx=ptr.x,cy=ptr.y;
 /* page background: the home page's brand particle field, copied as is: it reacts to the cursor (wormhole when the mouse rests, constellation lines), to scroll and to clicks (bursts). The ground colour comes from the body background. */
 (function(){
   const cv=$('#bgfx');if(!cv)return;const ctx=cv.getContext('2d');let w=0,h=0,dpr=1;
-  const COL=['139,227,106','155,89,247','47,183,201','139,227,106','139,227,106','47,183,201']; /* leaf colours only, no violet (1 Dec 2026) */
+  const COL=['139,227,106','155,89,247','47,183,201','139,227,106','139,227,106','47,183,201']; /* leaf, grape and teal, as on the home field */
   const WT=[.26,.2,.2,.12,.08,.14];
   function pick(){let r=Math.random(),a=0;for(let i=0;i<WT.length;i++){a+=WT[i];if(r<a)return i}return 0}
   const sprites=COL.map(c=>{const s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba('+c+',1)');gr.addColorStop(.18,'rgba('+c+',.85)');gr.addColorStop(.45,'rgba('+c+',.18)');gr.addColorStop(1,'rgba('+c+',0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return s});
