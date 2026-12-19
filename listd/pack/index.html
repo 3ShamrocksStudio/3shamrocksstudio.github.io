@@ -176,6 +176,7 @@ function fail(m){$("fail").textContent=m;$("fail").hidden=false;}
 function busy(on,t){$("loading").hidden=!on;if(t)$("loading-t").textContent=t;$("open").disabled=on;}
 function tokenFrom(s){var m=String(s||"").match(/[0-9a-f]{48}/);return m?m[0]:null;}
 var token=tokenFrom(location.hash)||tokenFrom(store.get("sl_last_token"));
+var hopped=false;
 var fmt=function(d){try{return new Date(d).toLocaleDateString("he-IL");}catch(e){return "";}};
 
 function start(){
@@ -201,10 +202,10 @@ function open(){
   busy(true,"פותחים את החבילה. בפעם הראשונה זה לוקח עד חצי דקה.");
   post("mamlitz-pack",{action:"open",token:token,license_key:key}).then(function(j){
     busy(false);
-    if(!j.ok&&j.reason==="license_used"&&tokenFrom("#t="+(j.token||""))){
-      token=tokenFrom("#t="+j.token);store.set("sl_key_"+token,key);
-      try{history.replaceState(null,"","#t="+token);}catch(e){}
-      start();return;}
+    if(!j.ok&&j.reason==="license_used"&&!hopped){var t2=tokenFrom("#t="+(j.token||""));
+      if(t2&&t2!==token){hopped=true;token=t2;store.set("sl_key_"+token,key);
+        try{history.replaceState(null,"","#t="+token);}catch(e){}
+        start();return;}}
     if(!j.ok){fail(MSG[j.reason]||MSG.server_error);return;}
     store.set("sl_key_"+token,key);
     render(j,key);

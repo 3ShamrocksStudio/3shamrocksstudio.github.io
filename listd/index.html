@@ -633,13 +633,14 @@ function setBuy(id,url,label){
 }
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[aria-disabled="true"]');if(a)e.preventDefault();});
 
+function offBuy(id){var a=$(id);a.href="#plans";a.setAttribute("aria-disabled","true");a.removeAttribute("target");a.textContent="התשלום נפתח בקרוב";}
 fetch(API,{method:"GET"}).then(function(r){return r.json();}).then(function(j){
   if(!j||!j.ok)return;
   if(!j.ready){ready=false;$("not-ready").hidden=false;$("go").disabled=true;$("go").textContent="הבדיקה נפתחת בקרוב";}
-  if(okShop(j.pack_url))SHOP.pack=j.pack_url;
-  if(okShop(j.watch_url))SHOP.watch=j.watch_url;
-  setBuy("buy-pack",j.pack_url,"לקנות את חבילת התיקון");
-  setBuy("buy-watch",j.watch_url,"להירשם למעקב החודשי");
+  SHOP.pack=j.ready&&okShop(j.pack_url)?j.pack_url:null;
+  SHOP.watch=j.ready&&okShop(j.watch_url)?j.watch_url:null;
+  if(SHOP.pack)setBuy("buy-pack",SHOP.pack,"לקנות את חבילת התיקון");else offBuy("buy-pack");
+  if(SHOP.watch)setBuy("buy-watch",SHOP.watch,"להירשם למעקב החודשי");else offBuy("buy-watch");
 }).catch(function(){});
 
 var FIELDS={business:"כתבו את שם העסק (2 עד 80 תווים).",city:"כתבו את העיר (2 עד 40 תווים).",category:"כתבו את התחום ברבים, למשל רופאי שיניים.",website:"כתבו את כתובת האתר, בצורה כמו example.co.il.",blocked:"את הכתובת הזו אי אפשר לבדוק. בודקים רק אתרים ציבוריים.",dns_failed:"לא מצאתי אתר בכתובת הזו. בדקו את האיות ונסו שוב."};

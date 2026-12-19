@@ -134,6 +134,9 @@ h1,h2,h3{font-weight:900;line-height:1.02;letter-spacing:-.025em;text-wrap:balan
 .cells .cell:last-child{border-right:0}
 .cell h3{font-size:1.15rem;font-weight:800;letter-spacing:-.01em}
 .cell .unit{font:600 .8rem/1.3 var(--mono);color:var(--muted);margin-top:4px}
+.hist ul{margin:6px 0 12px;padding-left:20px}
+.hist-l{list-style:none;margin:14px 0 0;padding:0;font:500 .86rem/1.4 var(--mono);color:var(--ink)}
+.hist-l li{padding:8px 0 8px 12px;border-left:4px solid var(--petrol);border-bottom:1px solid var(--concrete)}
 .c-score{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .gauge{position:relative;width:184px;height:184px;margin-top:8px}
 .gauge svg{width:100%;height:100%}
@@ -449,6 +452,11 @@ section.blk{padding-block:84px}
         </section>
       </div>
 
+      <section class="cell hist" id="hist" hidden aria-labelledby="h-hist" style="border-right:0">
+        <h3 id="h-hist">Your site over time</h3>
+        <div id="hist-body"></div>
+      </section>
+
       <div class="sh-cta">
         <div>
           <h3>Get the full report, with the fixes</h3>
@@ -556,6 +564,20 @@ section.blk{padding-block:84px}
       h+='<path d="M60 60L'+x0.toFixed(3)+' '+y0.toFixed(3)+'A'+R+' '+R+' 0 '+(a1-a0>Math.PI?1:0)+' 1 '+x1.toFixed(3)+' '+y1.toFixed(3)+'Z" fill="'+p.col+'" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>';a0=a1;});
     svg.innerHTML=h;}
 
+  function histHtml(m){
+    if(m.error) return '<p class="unit">Your history couldn\'t load this time. Check again in a few minutes.</p>';
+    var nm=function(id){var x=m.titles&&m.titles[id];return esc(x?x.title:id);};
+    var dt=function(s){try{return new Date(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}catch(x){return '';}};
+    var ul=function(t,ids){return '<p><b>'+t+' ('+ids.length+')</b></p>'+(ids.length?'<ul>'+ids.map(function(i){return '<li>'+nm(i)+'</li>';}).join('')+'</ul>':'<p class="unit">None</p>');};
+    var h='<p class="unit">Watching '+esc(m.watched_url||'')+'. Next automatic check around '+esc(dt(m.next_check_at))+'.</p>';
+    if(m.last_auto_status&&m.last_auto_status!=='ok') h+='<p class="unit">The last weekly check couldn\'t finish. I\'ll try again within a day.</p>';
+    if(!m.this_check_saved) h+='<p class="unit">This check was on another page, so it isn\'t in the history. The history follows one page.</p>';
+    var hs=m.history||[]; if(!hs.length) return h+'<p>No checks in the history yet.</p>';
+    var t=hs[0];
+    h+=t.compared?((!t.fixed.length&&!t.new.length)?'<p>Same issue types as the check before.</p>':ul('Fixed since the check before',t.fixed)+ul('New since the check before',t.new)):'<p>This is the first check in your history. From the next one you\'ll see what got fixed and what\'s new.</p>';
+    h+='<ol class="hist-l">'+hs.map(function(e){return '<li>'+esc(dt(e.at))+' · score '+(e.score==null?'-':e.score)+' · '+(e.issues|0)+' issue types'+(e.compared?' · fixed '+e.fixed.length+' · new '+e.new.length:'')+' · '+(e.auto?'weekly check':'your check')+'</li>';}).join('')+'</ol>';
+    return h;
+  }
   function render(d,isSample){
     var lab=$('rep-label');
     lab.textContent=isSample?'Sample report. A real scan, name withheld.':(d.paid?'Full report, unlocked with your key.':'Your free report, live from this scan.');
@@ -603,6 +625,7 @@ section.blk{padding-block:84px}
     if(!list.length) h='<p class="empty">No issues found in the checks that apply to this page. Nice work.</p>';
     if(d.hidden_findings&&!d.paid) h+='<div class="more-locked"><b>'+d.hidden_findings+' more issue'+(d.hidden_findings>1?'s':'')+' found on this page.</b><a class="btn p sm" href="'+esc(d.buy_url||'https://markodave.gumroad.com/l/accessibility-report-pro')+'" target="_blank" rel="noopener">See all, with fixes, for $29</a></div>';
     $('finds').innerHTML=h;
+    if(d.paid&&d.monitor&&!isSample){$('hist-body').innerHTML=histHtml(d.monitor);$('hist').hidden=false;}else $('hist').hidden=true;
     if(d.buy_url) $('buy').href=d.buy_url;
     /* email me this report: only after a real free scan, never on the sample */
     var free=!isSample&&!d.paid&&typeof d.score==='number';
