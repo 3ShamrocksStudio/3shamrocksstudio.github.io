@@ -565,7 +565,7 @@ summary.f-row::-webkit-details-marker{display:none}
           <li>חמשת התיקונים החשובים ביותר, לפי הבדיקה שלכם.</li>
         </ul>
         <p class="small">החבילה נוצרת אוטומטית מיד אחרי התשלום, לפי הבדיקה שהרצתם כאן.</p>
-        <a class="btn" id="buy-pack" href="#plans" aria-disabled="true">התשלום נפתח בקרוב</a>
+        <a class="btn" id="buy-pack" href="https://markodave.gumroad.com/l/listd-fix-pack" target="_blank" rel="noopener">לקנות את חבילת התיקון<span class="sr-only"> (נפתח בחלון חדש)</span></a>
       </div>
       <div class="plan watch">
         <h3>מעקב חודשי</h3>
@@ -577,7 +577,7 @@ summary.f-row::-webkit-details-marker{display:none}
           <li>ביטול בכל רגע.</li>
         </ul>
         <p class="small">בלי דוחות במייל. הכול בקישור שלכם.</p>
-        <a class="btn" id="buy-watch" href="#plans" aria-disabled="true">התשלום נפתח בקרוב</a>
+        <a class="btn" id="buy-watch" href="https://markodave.gumroad.com/l/listd-monthly" target="_blank" rel="noopener">להירשם למעקב החודשי<span class="sr-only"> (נפתח בחלון חדש)</span></a>
       </div>
     </div>
     <p class="small" style="margin-top:18px">כבר קניתם? <a href="pack/">פתחו את החבילה שלכם</a>.</p>
@@ -623,12 +623,12 @@ var $=function(id){return document.getElementById(id);};
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});};
 var store={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
 var ready=true;
-var SHOP={pack:null,watch:null};
+var SHOP={pack:"https://markodave.gumroad.com/l/listd-fix-pack",watch:"https://markodave.gumroad.com/l/listd-monthly"};
 var okShop=function(u){return !!u&&/^https:\/\/[\w.-]*gumroad\.com\//.test(u);};
 
 function setBuy(id,url,label){
   var a=$(id);
-  if(okShop(url)){a.href=url;a.removeAttribute("aria-disabled");a.textContent=label;a.target="_blank";a.rel="noopener";
+  if(okShop(url)&&a.href!==url){a.href=url;a.removeAttribute("aria-disabled");a.textContent=label;a.target="_blank";a.rel="noopener";
     var s=document.createElement("span");s.className="sr-only";s.textContent=" (נפתח בחלון חדש)";a.appendChild(s);}
 }
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[aria-disabled="true"]');if(a)e.preventDefault();});
