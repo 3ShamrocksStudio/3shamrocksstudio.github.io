@@ -586,7 +586,7 @@ section.blk{padding-block:84px}
     pie($('pie'),pp);
     $('pie').setAttribute('aria-label',ptot?'Pie chart: '+pp.map(function(p){return PR[p.k][0]+' '+p.v}).join(', '):'Pie chart: no WCAG failures to show');
     $('pkey').innerHTML=pp.map(function(p){return '<li><i style="background:'+p.col+'"></i><span>'+PR[p.k][0]+'<small>'+PR[p.k][1]+'</small></span><b>'+p.v+'</b></li>'}).join('');
-    $('pie-note').textContent=!ptot?'No failed WCAG checks to split.':(d.hidden_findings&&!d.paid?'Based on the '+ptot+' issue types shown. '+d.hidden_findings+' more are in the full report.':'Based on all '+ptot+' issue types found.');
+    $('pie-note').textContent=!ptot?'No failed WCAG checks to split.':(d.hidden_findings&&!d.paid?'Based on the '+ptot+' issue types shown. '+d.hidden_findings+(d.hidden_findings>1?' more are':' more is')+' in the full report.':'Based on all '+ptot+' issue types found.');
     /* signals */
     var sig=[],st=d.statement||{},ov=d.overlays||[];
     sig.push(st.found?['ok','✓','Accessibility statement found','Good. Keep it up to date.']:['no','!','No accessibility statement found','In Israel, sites that serve the public need one.']);
