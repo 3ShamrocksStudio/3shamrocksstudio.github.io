@@ -71,8 +71,9 @@ var J8 = (function () {
     var o = {}, v = {};
     rows.forEach(function (row) { var k = row.id || row.day; o[k] = toDoc(row); v[k] = row.version; }); /* j8_day is keyed by day */
     data[c] = o; ver[c] = v;
-    cache(); emit(c);
+    cacheSoon(); emit(c);   /* 17.8.1: one write of the phone's copy after a full load, not one per table */
   }
+  var cacheT = null; function cacheSoon() { clearTimeout(cacheT); cacheT = setTimeout(cache, 400); }
   function cache() { if (state.org) store('j8v4:cache:' + state.org, JSON.stringify(data)); }
   function fromCache(org) {
     try { var d = JSON.parse(store('j8v4:cache:' + org) || 'null'); if (d) COLS.forEach(function (c) { data[c] = d[c] || {}; emit(c); }); } catch (e) { /* ignore */ }
@@ -263,6 +264,7 @@ var J8 = (function () {
   function num(x) { return x == null || x === '' ? null : Number(x); }
   function byLine() { return 'J8NIX app · ' + (state.user ? state.user.email : ''); }
   var capQ = Promise.resolve();
+  var inboxC = null;
 
   var api = {
     COLLECTIONS: COLS.slice(),
@@ -445,7 +447,7 @@ var J8 = (function () {
           return id;
         });
       },
-      list: function (limit) { return list('comments').sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); }).slice(0, limit || 1e9); },
+      list: function (limit) { if (!inboxC || inboxC.src !== data.comments) inboxC = { src: data.comments, v: list('comments').sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); }) }; return inboxC.v.slice(0, limit || 1e9); },   /* sorted once per change of the notes, not on every call */
       forProject: function (p) { return api.inbox.list().filter(function (x) { return x.p === p; }); },
       forApproval: function (a) { return api.inbox.list().filter(function (x) { return x.approval_id === a; }); },
       forTask: function (t) { return api.inbox.list().filter(function (x) { return x.task_id === t; }); },

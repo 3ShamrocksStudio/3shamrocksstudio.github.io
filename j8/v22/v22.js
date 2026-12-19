@@ -81,14 +81,17 @@
     var N = (safe(function () { return J().inbox.forApproval(a.id); }, []) || []).filter(function (m) { return m.author && !isNaN(t(m.at)); });
     return N.some(function (m) { var rv = t(a.revised_at); return m.status !== 'done' && !(rv > t(m.at)); });
   }
-  function queue() {
+  var MEMO = null;   /* one render pass: queue() and steps() are worked out once, not once per project and per sort comparison */
+  function memo(k, f) { if (!MEMO) return f(); return k in MEMO ? MEMO[k] : (MEMO[k] = f()); }
+  function queue() { return memo('queue', queue0); }
+  function queue0() {
     var L = (safe(function () { return J().approvals.pending(); }, []) || []).filter(function (a) { return a.kind !== 'template'; });
     var team = L.filter(openNote).length; return { mine: L.length - team, team: team };
   }
 
   /* ---------- 21.1.0: every step links straight to its item ---------- */
   var GENERIC = /^https:\/\/3shamrocks\.com\/j8\/?(?:#\/?(?:approve|next|today))?$|^https:\/\/3shamrocks\.com\/j8\/review\/?$/i;
-  function mineAp(proj) { return (safe(function () { return J().approvals.pending(); }, []) || []).filter(function (a) { return a.kind !== 'template' && !openNote(a) && (!proj || a.product === proj); }); }
+  function mineAp(proj) { var A = memo('mineAp', function () { return (safe(function () { return J().approvals.pending(); }, []) || []).filter(function (a) { return a.kind !== 'template' && !openNote(a); }); }); return A.filter(function (a) { return !proj || a.product === proj; }); }
   function host(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
   function target(link, proj, text) {
     link = String(link || '').trim(); if (!/^https:\/\//i.test(link)) return null;
@@ -175,7 +178,8 @@
     return (safe(function () { return J().tasks.open(); }, []) || []).filter(function (k) { return String(k.owner || '').toLowerCase() === 'dave' && k.extra && k.extra.ask && k.extra.ask.options && !k.extra.routine; })
       .sort(function (a, b) { return String(b.created || b.updated_at || '').localeCompare(String(a.created || a.updated_at || '')); })[0] || null;
   }
-  function steps() {
+  function steps() { return memo('steps', steps0); }
+  function steps0() {
     var me = safe(function () { return J().tasks.open(); }, []) || [], qa0 = qAsk();
     var eod = t(day(Date.now()));
     var AP = safe(function () { return J().raw('approvals'); }, {}) || {};
@@ -352,7 +356,7 @@
     return '<a class="hero' + (anyOpen() ? ' quiet' : '') + '" href="../review/?embed=1" data-x="pop" data-t="Your approvals"><span class="big">' + (n + (qAsk() ? 1 : 0)) + '</span><span class="t"><b>' + (qAsk() ? '1 question and ' + n + (n === 1 ? ' draft wait for you' : ' drafts wait for you') : n === 1 ? 'draft waits for your OK' : 'drafts wait for your OK') + '</b><span>' + (qAsk() ? 'The question first, then one draft at a time.' : 'One at a time. Most urgent first.') + '</span></span><span class="go">Start' + icon('send') + '</span></a>';
   }
   function vWeek() {   /* 21.1.0: your decisions this week, each saved with its time */
-    var since = Date.now() - 7 * 864e5, u = safe(function () { return J().user(); }, null), uid = u && u.id;
+    var since = Date.now() - 7 * 864e5, u = safe(function () { return J().auth.user(); }, null), uid = u && u.id;
     var D = (safe(function () { return J().approvals.decided(); }, []) || []).filter(function (a) { return uid && a.decided_by === uid && t(a.decided_at) > since; });
     var ok = D.filter(function (a) { return /approved|edited|queued|sent/.test(a.status || ''); }).length, no = D.filter(function (a) { return a.status === 'killed'; }).length;
     var dn = (safe(function () { return J().tasks.list(); }, []) || []).filter(function (k) { return k.status === 'done' && t(k.done_at) > since && String(k.owner || '').toLowerCase() === 'dave'; }).length;
@@ -433,7 +437,7 @@
   }
   function wcut(x, n) { x = clean(x).replace(/\s+/g, ' '); return x.length > n ? x.slice(0, n).replace(/[\s,.;:!?]+\S*$/, '') + '\u2026' : x; }
   function vTalk() {
-    var u = safe(function () { return J().user(); }, null), L = (safe(function () { return J().inbox.list(); }, []) || []).filter(function (m) { return m.author && (!u || !u.id || m.author === u.id); }).slice(0, S.more.msgs ? 60 : 12);
+    var u = safe(function () { return J().auth.user(); }, null), L = (safe(function () { return J().inbox.list(); }, []) || []).filter(function (m) { return m.author && (!u || !u.id || m.author === u.id); }).slice(0, S.more.msgs ? 60 : 12);
     L = L.filter(function (m) { return msgState(m).c === 'you'; }).concat(L.filter(function (m) { return msgState(m).c !== 'you'; }));   /* 21.19.0: what waits for you comes first */
     var wy = L.filter(function (m) { return msgState(m).ok; }).length;
     var P = projAll().filter(function (p) { return grp(p) === 'active' && !p.hidden; }).sort(byOrder);
@@ -543,9 +547,9 @@
      due-date check rewrites them every morning, which is not progress. */
     var best = { ts: NaN, what: '' };
     function take(ts, what) { if (!isNaN(ts) && ts <= Date.now() + 6e4 && (isNaN(best.ts) || ts > best.ts)) best = { ts: ts, what: what }; }
-    (safe(function () { return J().tasks.list(); }, []) || []).forEach(function (k) { if (k.project_id === p.id && k.status === 'done') take(t(k.done_at), 'step done'); });
-    (safe(function () { return J().approvals.list(); }, []) || []).forEach(function (a) { if (a.product === p.id && a.status === 'sent') take(t(a.sent_at), 'message sent'); });
-    (safe(function () { return J().runs.list(); }, []) || []).forEach(function (r) { if (r.moved && (r.project === p.id || (r.projects || []).indexOf(p.id) >= 0)) take(t(r.ended || r.started), 'team moved it'); });
+    memo('tasksL', function () { return safe(function () { return J().tasks.list(); }, []) || []; }).forEach(function (k) { if (k.project_id === p.id && k.status === 'done') take(t(k.done_at), 'step done'); });
+    memo('apL', function () { return safe(function () { return J().approvals.list(); }, []) || []; }).forEach(function (a) { if (a.product === p.id && a.status === 'sent') take(t(a.sent_at), 'message sent'); });
+    memo('runsL', function () { return safe(function () { return J().runs.list(); }, []) || []; }).forEach(function (r) { if (r.moved && (r.project === p.id || (r.projects || []).indexOf(p.id) >= 0)) take(t(r.ended || r.started), 'team moved it'); });
     return best;
   }
   function ago(ts) {
@@ -690,7 +694,7 @@
     if (!S.ready) return;
     var a = document.activeElement; if (!force && a && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) return;
     if (!force && [].some.call(pg.querySelectorAll('textarea'), function (x) { return x.value.trim(); })) return;   /* 21.0.3: never wipe unsent words */
-    var h = S.tab === 'projects' ? vProjects() : S.tab === 'talk' ? vTalk() : S.tab === 'team' ? vTeam() : S.tab === 'today' ? vToday() : vProgress();
+    MEMO = {}; var h; try { h = S.tab === 'projects' ? vProjects() : S.tab === 'talk' ? vTalk() : S.tab === 'team' ? vTeam() : S.tab === 'today' ? vToday() : vProgress(); } finally { MEMO = null; }
     h = keyFit(h); nav(); if (h !== last || force) { last = h; pg.innerHTML = h; restore(); }
   }
   function keyFit(h) {   /* 21.8.0: a colour key shows only the colours used on this screen */
