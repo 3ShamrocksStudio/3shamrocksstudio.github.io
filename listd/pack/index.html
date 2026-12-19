@@ -201,6 +201,10 @@ function open(){
   busy(true,"פותחים את החבילה. בפעם הראשונה זה לוקח עד חצי דקה.");
   post("mamlitz-pack",{action:"open",token:token,license_key:key}).then(function(j){
     busy(false);
+    if(!j.ok&&j.reason==="license_used"&&tokenFrom("#t="+(j.token||""))){
+      token=tokenFrom("#t="+j.token);store.set("sl_key_"+token,key);
+      try{history.replaceState(null,"","#t="+token);}catch(e){}
+      start();return;}
     if(!j.ok){fail(MSG[j.reason]||MSG.server_error);return;}
     store.set("sl_key_"+token,key);
     render(j,key);
