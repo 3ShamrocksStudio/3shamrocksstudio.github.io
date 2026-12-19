@@ -548,6 +548,8 @@ html[data-look=c]{--tile:var(--ocean)}
   .ifu,.hero-character .minime-stand{grid-row:5}
 }
 
+/* v10: monthly upkeep row */
+.wo-list .wo-month{background:rgba(245,200,75,.16)}
 /* v9: pass 5 review fixes */
 @media(min-width:981px) and (max-width:1440px){.hero-character .ifu{width:min(286px,58%);margin-left:0}.minime{width:clamp(150px,12vw,190px)}}
 .ifu-top b{font-size:21px;text-wrap:balance}
@@ -769,9 +771,11 @@ html[data-look=c]{--tile:var(--ocean)}
         <b>Print files and an accessible PDF</b><span>Print-ready files, plus a tagged PDF for electronic instructions.</span><em><span class="sr">Delivered as: </span>Print files and a tagged PDF</em></li>
       <li><svg class="i3" style="--so:var(--acc)" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i3-link"/></svg>
         <b>One look from carton to app</b><span>The carton, the leaflet, the app and the website read as one brand.</span><em><span class="sr">Delivered as: </span>A short style sheet</em></li>
+      <li class="wo-month"><svg class="i3" style="--so:var(--gold)" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i3-cycle"/></svg>
+        <b>Monthly upkeep</b><span>Every label change, new device version or new language after launch, set in all three languages and versioned for your change control.</span><em><span class="sr">Delivered as: </span>Updated artwork, every month</em></li>
       </ul>
       <div class="wo-stub">
-        <p><b>Price:</b> a fixed price, set after I see your files, with every line of the work written out.</p>
+        <p><b>Price:</b> a fixed price for the first set, written out line by line after I see your files. Monthly upkeep is one fixed monthly fee, so every change after launch is covered.</p>
         <a class="btn btn-primary" href="mailto:dave@3shamrocks.com?subject=Free%20review%20of%20one%20label%20or%20leaflet">Send me a label or leaflet</a>
       </div>
     </div>
@@ -839,6 +843,7 @@ html[data-look=c]{--tile:var(--ocean)}
 <symbol id="i3-langs" viewBox="0 0 24 24"><path class="so" style="fill:var(--so);stroke:none" d="M14 19l4.4-3.4v6.8z"/><path d="M3 4h7M3 8h7M3 12h4.5M14 4h7M16.5 8h4.5M18 12h3M3 19h7M7.4 16.4L10 19l-2.6 2.6M18 19h3"/></symbol>
 <symbol id="i3-eye" viewBox="0 0 24 24"><circle class="so" style="fill:var(--so);stroke:none" cx="12" cy="12" r="3.4"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></symbol>
 <symbol id="i3-doc" viewBox="0 0 24 24"><path class="so" style="fill:var(--so);stroke:none" d="M14.5 2v5h5z"/><path d="M5 2h9.5L19 6.5V22H5zM9 12h6M9 16h4"/></symbol>
+<symbol id="i3-cycle" viewBox="0 0 24 24"><circle class="so" style="fill:var(--so);stroke:none" cx="12" cy="12" r="3.2"/><path d="M20 12a8 8 0 01-14 5.3M4 12a8 8 0 0114-5.3M18 2.5v4.2h-4.2M6 21.5v-4.2h4.2"/></symbol>
 <symbol id="i3-link" viewBox="0 0 24 24"><path class="so" style="fill:var(--so);stroke:none" d="M16.5 5.5h3v5h-3z"/><path d="M2.5 8h8v13h-8zM15 3h6v13h-6zM10.5 13H15M5.5 12h2.5"/></symbol>
 </defs></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="s-in" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21"/><path d="M16 21v11M16 16.5v.01M22 32V21M22 26c0-3 2-5 4.5-5S31 23 31 26v6"/></symbol>
