@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '22.2.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '22.3.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };   /* typed: what you wrote and have not sent, per box */
   var pg = document.getElementById('pg');
 
@@ -641,6 +641,49 @@
       + '<p class="sum">' + (you ? you + ' wait on you. ' : 'None waits on you. ') + 'Soonest step first.</p>'
       + '<ul class="list">' + D.map(row).join('') + '</ul></section>';
   }
+  /* 22.3.0 (20 Dec 2026, Dave Markovich: "in j8nix also provide all necessary links and steps to follow, for best, quickest, easiest and fastest processes"):
+     "Today, in order" on top of Progress. The list lives in j8_day.plan.order for today, so the team updates it without a new build:
+     [{t, line, min, href, label, href2, label2, ap:[draft ids], prod:'p-x', task:'task id', manual:true}]. A step leaves the list by itself
+     once its drafts are decided or its task is done; a step with nothing to check gets a Done tap (saved on this phone and told to the team). */
+  function todayKey() { try { return new Date().toLocaleDateString('en-CA', { timeZone: TZ }); } catch (e) { return ''; } }
+  function tMark(i) { try { return localStorage.getItem('j8today:' + todayKey() + ':' + i) === '1'; } catch (e) { return false; } }
+  function orderList() {
+    var D = safe(function () { return J().raw('day'); }, {}) || {}, row = D[todayKey()], plan = row && (row.plan || (row.extra && row.extra.plan));
+    var L = plan && Array.isArray(plan.order) ? plan.order : [];
+    if (!L.length) return [];
+    var AP = {}; memo('apL', function () { return safe(function () { return J().approvals.list(); }, []) || []; }).forEach(function (a) { AP[a.id] = a; });
+    var open = function (a) { return a && (!a.status || a.status === 'pending'); };
+    return L.map(function (x, i) {
+      if (!x || !x.t) return null;
+      var left = null, done = false;
+      if (Array.isArray(x.ap) && x.ap.length) { left = x.ap.filter(function (id) { return open(AP[id]); }).length; done = !left; }
+      if (x.prod) { var n = Object.keys(AP).filter(function (k) { var a = AP[k]; return open(a) && a.product === x.prod && a.kind !== 'template'; }).length; left = (left || 0) + n; done = !left; }
+      if (x.task) { var tk = safe(function () { return J().tasks.get(x.task); }, null), tOpen = !!tk && (!tk.status || tk.status === 'open'); done = (x.ap || x.prod) ? done && !tOpen : !tOpen; }
+      if (x.manual && !x.ap && !x.prod && !x.task) done = tMark(i);
+      return done ? null : { x: x, i: i, left: left };
+    }).filter(Boolean);
+  }
+  function oLink(href, label, title, cls) {
+    href = String(href || ''); if (!href) return '';
+    if (href.charAt(0) === '#') return '<a class="btn go ' + (cls || '') + '" href="' + esc(href) + '">' + icon('open') + '<span>' + esc(label || 'Open') + '</span></a>';
+    var tg = target(href, null, label); if (!tg) return '';
+    if (label) tg.label = label;
+    return openBtn(tg, title, cls);
+  }
+  function vOrder() {
+    var L = orderList(); if (!L.length) return '';
+    var mins = L.reduce(function (s, o) { return s + (Number(o.x.min) || 0); }, 0);
+    return '<section class="sec today-order"><h2>Today, in order <span class="c">' + L.length + '</span></h2><p class="sub">Most money first' + (mins ? ', about ' + mins + ' minutes in all' : '') + '. Tap a step to see what to do.</p><ol class="list">'
+      + L.map(function (o, n) {
+        var x = o.x, key = 'to:' + o.i, op = !!S.open[key];
+        var chip = o.left != null && o.left > 1 ? '<span class="chip you">' + o.left + ' left</span>' : x.min ? '<span class="chip min">' + esc(x.min) + ' min</span>' : '';
+        return '<li><button type="button" class="row" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot you"></span><span class="ttl" dir="auto">' + (n + 1) + '. ' + esc(clean(x.t)) + '</span>' + chip + chev() + '</button>'
+          + (op ? '<div class="det" dir="auto">' + (x.line ? '<p>' + esc(clean(x.line)) + '</p>' : '') + (x.min && o.left != null && o.left > 1 ? '<p class="meta">About ' + esc(x.min) + ' min</p>' : '')
+            + '<div class="acts">' + oLink(x.href, x.label, clean(x.t), 'pri') + oLink(x.href2, x.label2, clean(x.t), '')
+            + (x.manual && !x.ap && !x.prod && !x.task ? '<button type="button" class="btn txt" data-x="tdone" data-id="' + o.i + '" data-t="' + esc(clean(x.t)) + '">' + icon('ok') + 'Done</button>' : '') + '</div></div>' : '')
+          + '</li>';
+      }).join('') + '</ol></section>';
+  }
   function vProgress() {
     MV = {}; WK.t = 0;
     var A = projAll(), act = A.filter(function (p) { return !p.hidden && (grp(p) === 'active' || grp(p) === 'waiting'); }).sort(function (a, b) { return (need(b) - need(a)) || byOrder(a, b); });
@@ -650,6 +693,7 @@
     var d = safe(function () { return new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: TZ }); }, '');
     var hr = Number(safe(function () { return new Date().toLocaleTimeString('en-GB', { hour: '2-digit', hour12: false, timeZone: TZ }); }, '12'));
     var h = '<div class="hello"><h1>' + (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + ', Dave Markovich</h1><p>' + esc(d) + '</p></div>';
+    h += vOrder();   /* 22.3.0: today's steps in order, on top */
     /* pulse: three plain facts, each one tap from its detail */
     var m = safe(function () { return J().money.summary(); }, null), b = m && m.booked_ils != null ? Number(m.booked_ils) : null, f = flow(null);
     h += '<div class="pulse">'
@@ -744,6 +788,13 @@
     if (x === 'open') { S.open[id] = !S.open[id]; render(true); return; }
     if (x === 'more') { S.more[id] = !S.more[id]; render(true); return; }
     if (x === 'fix') { S.typed[id] = 'Please fix ' + (b.getAttribute('data-n') || 'this helper') + '. It reported a problem on its last run.'; S.open['n:' + id] = true; render(true); var ta = pg.querySelector('form[data-k="' + id + '"] textarea'); if (ta) ta.focus(); return; }
+    if (x === 'tdone') {   /* 22.3.0: a Today step with nothing J8NIX can check: kept on this phone, and the team is told */
+      try { localStorage.setItem('j8today:' + todayKey() + ':' + id, '1'); } catch (e2) { }
+      var tt0 = b.getAttribute('data-t') || 'a step';
+      var sp = safe(function () { return J().inbox.send('p-general', 'Done from Today, in order: ' + tt0); }, null); if (sp && sp.catch) sp.catch(function () { });
+      toast('Done: ' + cut(tt0, 40) + '. The team has it.', function () { try { localStorage.removeItem('j8today:' + todayKey() + ':' + id); } catch (e3) { } render(true); });
+      render(true); return;
+    }
     if (x === 'done') {
       b.disabled = true;
       J().tasks.done(id).then(function () { toast('Done. Next step is on top.', function () { J().tasks.undo(id).then(function () { render(true); }); }); render(true); },
