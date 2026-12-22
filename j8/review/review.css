@@ -382,3 +382,7 @@ a.lnk.leave{font-weight:600}
 .ctx .cxh0{margin:0 0 6px}
 .ctx .cxw .cxp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink);font-size:13.5px}
 .ctx .cxs{max-height:340px}
+
+/* 1.31.1: a failed save is never mistaken for a saved one */
+.rcpt.nsav{border-left:6px solid #C2410C}
+.rcpt.nsav h1{color:#9A3412}
