@@ -75,7 +75,7 @@
     });
     recent.sort(function (a, b) { return b.ts - a.ts; }); recent = recent.slice(0, 5); if (D.done_all) doneAll = D.done_all;
     var nameOf = {}; all.forEach(function (p) { nameOf[p.id] = short(p.name); });
-    (D.mine || []).forEach(function (m) { if (m.length < 5) m = [m[0], null, m[1], m[2], null]; var dd = m[3] ? String(m[3]).slice(0, 10) : '';
+    (D.mine || []).forEach(function (m) { if (m.length < 5) m = [m[0], null, m[1], m[2], null]; if (/nothing needed from you/i.test(m[2] || '')) return; var dd = m[3] ? String(m[3]).slice(0, 10) : '';
       mine.push({ pid: m[0], id: m[1], p: nameOf[m[0]] || 'Studio', title: m[2], due: dd || null, late: !!dd && dd < today, sev: m[4], mine: true }); });
     var sv = function (x) { return x.sev in SEV ? SEV[x.sev] : 2; }, bucket = function (x) { return !x.due ? 1 : x.due < today ? 2 : 0; };
     var rank = function (a, b) { var A = bucket(a), B = bucket(b); if (A !== B) return A - B;
@@ -146,7 +146,7 @@
       var steps = myS.concat(teamS);
       var x = x0, st = stageOf(p), waiting = p.status === 'waiting', pins = [], GAP = { kind: 'gap' }, s0 = t(x.started), mts = t(p.milestone_at), pr = PR[p.id];
       pins.push(isNaN(s0) ? GAP : { kind: 'done', label: dShort(s0, now), aria: 'Started ' + dShort(s0, now), pop: { tag: 'Done', title: short(p.name) + ' started', lines: ['First step on ' + dShort(s0, now) + '.'], src: 'J8NIX steps and cards' } });
-      pins.push(!x.ndone ? GAP : { kind: 'done', label: x.ndone + ' done', aria: x.ndone + ' steps done', pop: { tag: 'Done', title: x.ndone + ' steps done', lines: (x.recent || []).map(function (r) { return dShort(t(r[1]), now) + ': ' + r[0]; }), src: 'J8NIX steps marked done' } });
+      pins.push(!x.ndone ? GAP : { kind: 'done', label: x.ndone + ' done', aria: x.ndone + (x.ndone === 1 ? ' step done' : ' steps done'), pop: { tag: 'Done', title: x.ndone + (x.ndone === 1 ? ' step done' : ' steps done'), lines: (x.recent || []).map(function (r) { return dShort(t(r[1]), now) + ': ' + r[0]; }), src: 'J8NIX steps marked done' } });
       var projPop = { tag: waiting ? 'Waiting' : 'Now', title: short(p.name) + ', ' + (st.set ? st.label.charAt(0).toLowerCase() + st.label.slice(1) : 'stage not set'), lines: [noMoney(dated(p.now))], steps: steps, more: x.nopen > steps.length ? x.nopen + ' open steps in all.' : '', src: 'J8NIX project page and steps', link: x.okwait ? { href: '/j8/review/', text: x.okwait + ' cards to review in J8NIX' } : null };
       pins.push({ kind: waiting ? 'wait' : 'now', label: waiting ? 'Waiting' : 'Now', aria: 'Now: ' + st.label, pop: projPop });
       pins.push(!p.next ? GAP : { kind: 'next', label: st.next || 'Next', aria: 'Next: ' + first(p.next), pop: { tag: 'Next', title: st.next ? 'Next stage: ' + st.next : 'What comes next', lines: [p.next], src: 'J8NIX project page' } });
@@ -160,14 +160,14 @@
       else if (p.milestone && !isNaN(mts)) nx = { lbl: 'Next milestone', txt: msParts(p.milestone).label + ', ' + dShort(mts, now) };
       else if (pr) nx = { lbl: 'Next milestone, proposed', txt: pr.text };
       else nx = { lbl: 'Next', txt: first(p.next) };
-      nx.txt = noMoney(nx.txt).replace(/^Team:\s*/, '');
+      nx.txt = noMoney(nx.txt).replace(/^Team:\s*/, ''); nx.txt = nx.txt.charAt(0).toUpperCase() + nx.txt.slice(1);
       var phrase = nx.lbl + ': ' + nx.txt;
       return { id: p.id, name: p.name, short: short(p.name), waiting: waiting, nx: nx, mineNext: !!(lead && lead.mine && !waiting), pop: projPop, stage: st, phrase: phrase, pins: pins, okwait: x.okwait || 0, nopen: x.nopen || 0 };
     });
     var fz = frozen.map(function (p) {
       var x = w(p.id), m = /(Parked|Back on)\s+(\d{1,2}\s\w{3})/.exec(p.now || ''), s0 = t(x.started), back = p.next && !/^None/.test(p.next) ? p.next : '';
       var pins = [isNaN(s0) ? { kind: 'gap' } : { kind: 'done', label: dShort(s0, now), aria: 'Started ' + dShort(s0, now), pop: { tag: 'Done', title: short(p.name) + ' started', lines: ['First step on ' + dShort(s0, now) + '.'], src: 'J8NIX steps' } },
-        !x.ndone ? { kind: 'gap' } : { kind: 'done', label: x.ndone + ' done', aria: x.ndone + ' steps done', pop: { tag: 'Done', title: x.ndone + ' steps done', lines: (x.recent || []).map(function (r) { return dShort(t(r[1]), now) + ': ' + r[0]; }), src: 'J8NIX steps' } },
+        !x.ndone ? { kind: 'gap' } : { kind: 'done', label: x.ndone + ' done', aria: x.ndone + (x.ndone === 1 ? ' step done' : ' steps done'), pop: { tag: 'Done', title: x.ndone + (x.ndone === 1 ? ' step done' : ' steps done'), lines: (x.recent || []).map(function (r) { return dShort(t(r[1]), now) + ': ' + r[0]; }), src: 'J8NIX steps' } },
         { kind: 'frz', label: m ? 'Frozen ' + m[2] : 'Frozen', aria: 'Frozen', pop: { tag: 'Frozen', title: short(p.name) + ' is frozen', lines: [noMoney(dated(p.now))], src: 'J8NIX project page' } },
         { kind: 'unset', label: 'Comes back', aria: 'What brings it back', pop: { tag: 'Frozen', title: 'What brings ' + short(p.name) + ' back', lines: [back || 'No plan to bring it back yet.'], src: 'J8NIX project page' } }];
       return { name: short(p.name), when: m ? m[2] : '', pins: pins, pop: { tag: 'Frozen', title: p.name, lines: [noMoney(dated(p.now)), back ? 'To bring it back: ' + back : ''], src: 'J8NIX project page' } };
@@ -294,5 +294,5 @@
     return r;
   }
 
-  window.J8TL = { VER: '2.3.0', model: model, fromJ: fromJ, html: html, mount: mount };
+  window.J8TL = { VER: '2.3.1', model: model, fromJ: fromJ, html: html, mount: mount };
 })();
