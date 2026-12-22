@@ -563,7 +563,7 @@ summary.f-row::-webkit-details-marker{display:none}
           <li>קוד נתונים מובנים (schema.org) עם פרטי העסק, מוכן להדבקה, והוראות ל-Wix, ל-WordPress ולאתרים אחרים.</li>
           <li>טקסט "אודות" ו-5 שאלות נפוצות בעברית, כתובים כך ש-AI יבין מי אתם, מה אתם עושים ואיפה.</li>
           <li>רשימת בדיקה לשם, כתובת וטלפון ב-7 מקומות, עם קישורים.</li>
-          <li>חמשת התיקונים החשובים ביותר, לפי הבדיקה שלכם.</li>
+          <li>כל התיקונים שהבדיקה מצאה אצלכם, מהחשוב ביותר, עם מה בדיוק לשנות.</li>
         </ul>
         <p class="small">החבילה נוצרת אוטומטית מיד אחרי התשלום, לפי הבדיקה שהרצתם כאן.</p>
         <a class="btn" id="buy-pack" href="https://markodave.gumroad.com/l/listd-fix-pack" target="_blank" rel="noopener">לקנות את חבילת התיקון<span class="sr-only"> (נפתח בחלון חדש)</span></a>
@@ -705,7 +705,7 @@ function item(c,i){
   return h+"</div></details></li>";
 }
 function reportHtml(checks){
-  var h="",n=0,locked=checks.filter(function(c){return c.locked;}).length;
+  var h="",n=0,locked=checks.filter(function(c){return c.locked;}).length,toFix=checks.filter(function(c){return c.locked&&(c.status==="must"||c.status==="should");}).length;
   GROUP.forEach(function(g){
     var list=checks.filter(function(c){return c.status===g[0];});
     if(!list.length)return;
@@ -715,7 +715,7 @@ function reportHtml(checks){
   });
   if(locked){
     h+='<form class="unlock" id="unlock" novalidate aria-labelledby="unlock-h"><h3 id="unlock-h">הדוח המלא</h3>';
-    h+="<p>עוד "+locked+" שורות מחכות עם הראיות והתיקון לכל אחת. השאירו מייל, והדוח המלא נפתח כאן מיד.</p>";
+    h+="<p>"+(toFix?(toFix===1?"עוד דבר אחד לתקן מחכה":"עוד "+toFix+" דברים לתקן מחכים")+" עם הראיות והתיקון, ועוד מה שנבדק ועבר.":"כאן מחכות הראיות לכל מה שנבדק.")+" השאירו מייל, והדוח המלא נפתח כאן מיד.</p>";
     h+='<div class="link-box"><label class="sr-only" for="lead-email">המייל שלכם</label><input id="lead-email" type="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="name@business.co.il" aria-describedby="lead-err"><button class="btn" type="submit" id="unlock-go">פתחו לי את הדוח</button></div>';
     h+='<label class="consent"><input type="checkbox" id="lead-ok" required aria-describedby="lead-err"> <span>אני מסכים/ה לקבל מ-Listd (3Shamrocks Studio, דייב מרקוביץ\', <bdi dir="ltr">dave@3shamrocks.com</bdi>) מיילים עם הדוח, עדכונים והצעות על השירות. אפשר להסיר בכל רגע: בקישור ההסרה שבכל מייל, או בתשובה "הסר".</span></label>';
     h+='<p class="err" id="lead-err" hidden></p></form>';
@@ -748,7 +748,7 @@ function render(j){
     return '<a class="opt'+cls+'" href="'+(ok?esc(url):"#plans")+'"'+(ok?' target="_blank" rel="noopener"':' aria-disabled="true"')+"><b>"+name+"</b><span>"+line+'</span><span class="pr">'+price+(per?" <small>"+per+"</small>":"")+"</span>"+(ok?'<span class="sr-only"> (נפתח בחלון חדש)</span>':"")+"</a>";
   };
   h+='<div class="pay"><h3>'+(j.verdict==="in"?"להישאר ברשימה":"להיכנס לרשימה")+"</h3>";
-  h+="<p>אני מתקן לכם את מה שהבדיקה מצאה, לפי הסדר שלמעלה. אף אחד לא יכול להבטיח שה-AI ימליץ עליכם.</p>";
+  h+="<p>מקבלים את התיקונים למה שהבדיקה מצאה, מוכנים להעתקה, לפי הסדר שלמעלה. אף אחד לא יכול להבטיח שה-AI ימליץ עליכם.</p>";
   h+=opt(SHOP.pack,"","חבילת תיקון","הקוד, הטקסטים ורשימת הבדיקה, לפי הדוח הזה. תשלום אחד.","490 ₪","");
   h+=opt(SHOP.watch," alt","מעקב חודשי","החבילה, ובדיקה חוזרת מתי שרוצים. ביטול בכל רגע.","149 ₪","לחודש");
   h+='<div class="keep"><p>שמרו את הקישור האישי. דרכו פותחים את החבילה אחרי התשלום, והוא לא מופיע בשום מקום אחר.</p>';

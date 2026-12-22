@@ -86,6 +86,10 @@ function buildJsonLd(row: any, r: any, g: any) {
 }
 
 function buildFixes(row: any, r: any) {
+  // the check they bought from already lists what to fix, most important first
+  if (Array.isArray(r.todo)) {
+    return r.todo.slice(0, 10).map((c: any) => ({ title: s(c?.title, 120), detail: [s(c?.summary, 400), String(c?.fix || "").trim().slice(0, 3000)].filter(Boolean).join("\n") })).filter((x: any) => x.title);
+  }
   const out: { title: string; detail: string }[] = [];
   const fieldHe: Record<string, string> = { city: "העיר או הכתובת", address: "הכתובת", services: "סוג העסק והשירותים", phone: "הטלפון", name: "שם העסק", other: "פרט" };
   for (const d of (r.differences || []).slice(0, 2)) {

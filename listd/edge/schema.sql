@@ -10,8 +10,8 @@
 --     email exists but is never collected by the page.
 --   mamlitz_hits: daily counters (per hashed IP, per license hash, global). No personal data.
 --   mamlitz_config: Gumroad product ids, buy URLs (empty = buying shows "coming soon"), IP salt.
--- Retention: pg_cron job mamlitz_cleanup (03:17 UTC daily) deletes checks 90 days after last use
---   (updated_at) and counters older than 3 days.
+-- Retention: pg_cron job mamlitz_cleanup (03:17 UTC daily) deletes unpaid checks 90 days after last use
+--   (updated_at; a check with a paid pack stays) and counters older than 3 days.
 -- Access: RLS on, no policies, all grants revoked from anon/authenticated; functions use the service role.
 
 CREATE TABLE IF NOT EXISTS public.mamlitz_checks (
@@ -65,7 +65,7 @@ REVOKE EXECUTE ON FUNCTION public.mamlitz_hit(text) FROM PUBLIC, anon, authentic
 GRANT EXECUTE ON FUNCTION public.mamlitz_hit(text) TO service_role;
 
 SELECT cron.schedule('mamlitz_cleanup', '17 3 * * *',
-  $c$DELETE FROM public.mamlitz_checks WHERE updated_at < now() - interval '90 days';
+  $c$DELETE FROM public.mamlitz_checks WHERE updated_at < now() - interval '90 days' AND license_hash IS NULL;
      DELETE FROM public.mamlitz_hits WHERE day < (now() AT TIME ZONE 'Asia/Jerusalem')::date - 3;$c$);
 
 -- ---------- listd-site: the door check for a website (site.ts + site-he.ts + shared.ts) ----------

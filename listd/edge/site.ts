@@ -12,7 +12,7 @@
 // No GEMINI_API_KEY -> design and content return not_ready; speed and a11y still run.
 // GET -> { ok, ai_ready }
 // deno-lint-ignore-file no-explicit-any
-import { clean, clientIp, config, gemini, geminiKey, hit, newToken, noDash, responder, rest, SB_URL, sha256 } from "./shared.ts";
+import { clean, clientIp, config, gemini, geminiKey, hit, newToken, noDash, responder, rest, SB_KEY, SB_URL, sha256 } from "./shared.ts";
 import { AUDIT_HE, METRIC_HE } from "./site-he.ts";
 import { CHECK_BY_ID } from "https://raw.githubusercontent.com/3ShamrocksStudio/3shamrocksstudio.github.io/bda88d75475a9fe68af5afd60ac2dab49a6e19b5/a11y/engine/engine.ts";
 
@@ -265,7 +265,7 @@ async function runA11y(url: string, ip: string, deadline: number): Promise<any> 
   try {
     const r = await fetch(`${SB_URL}/functions/v1/a11y-scan`, {
       method: "POST",
-      headers: { "content-type": "application/json", "x-forwarded-for": ip },
+      headers: { "content-type": "application/json", authorization: `Bearer ${SB_KEY}`, "x-listd-visitor": ip },
       body: JSON.stringify({ url, lang: "he" }),
       signal: AbortSignal.timeout(Math.min(30_000, deadline - Date.now())),
     });

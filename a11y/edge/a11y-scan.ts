@@ -5,7 +5,7 @@
 // and POST /a11y-scan/cron (pg_cron, token in Vault) re-checks each active monitor site weekly.
 // deno-lint-ignore-file no-explicit-any
 import { DOMParser } from "jsr:@b-fuze/deno-dom@0.1.56";
-import { ADVISORY, CHECK_BY_ID, ENGINE_VERSION, LEGAL, runChecks, statementTemplates, WEIGHTS } from "https://raw.githubusercontent.com/3ShamrocksStudio/3shamrocksstudio.github.io/672bcd003de8898629833665f24fa1584bb4e809/a11y/engine/engine.ts";
+import { ADVISORY, CHECK_BY_ID, ENGINE_VERSION, LEGAL, runChecks, statementTemplates, WEIGHTS } from "https://raw.githubusercontent.com/3ShamrocksStudio/3shamrocksstudio.github.io/9c9ec3ce0873295e50756bcfdb8fbef7e63c361d/a11y/engine/engine.ts";
 declare const EdgeRuntime: { waitUntil(p: Promise<unknown>): void } | undefined;
 
 const SB_URL = Deno.env.get("SUPABASE_URL") || "";
@@ -200,7 +200,7 @@ async function fetchPage(start: URL, lang: string): Promise<{ html: string; fina
 
 // ---------- license ----------
 const baseHost = (h: string) => h.toLowerCase().replace(/^www\./, "").replace(/\.$/, "");
-async function verifyLicense(key: string, productId: string): Promise<{ ok: boolean; reason?: string }> {
+async function verifyLicense(key: string, productId: string): Promise<{ ok: boolean; reason?: string; since?: number }> {
   try {
     const r = await fetch("https://api.gumroad.com/v2/licenses/verify", {
       method: "POST",
@@ -217,7 +217,7 @@ async function verifyLicense(key: string, productId: string): Promise<{ ok: bool
     for (const f of ["subscription_ended_at", "subscription_cancelled_at", "subscription_failed_at"]) {
       if (!p[f]) continue;
       const end = Date.parse(p[f]);
-      if (isNaN(end) || end <= Date.now()) return { ok: false, reason: "license_revoked" };
+      if (isNaN(end) || end <= Date.now()) return { ok: false, reason: f === "subscription_failed_at" ? "payment_failed" : "license_revoked", since: isNaN(end) ? undefined : end };
     }
     return { ok: true };
   } catch {
@@ -243,7 +243,7 @@ async function verifyAny(key: string, cfg: Record<string, string>): Promise<{ ok
   if (mon) {
     const b = await verifyLicense(key, mon);
     if (b.ok) return { ...b, tier: "monitor" };
-    if (b.reason === "license_revoked") return b;
+    if (b.reason === "license_revoked" || b.reason === "payment_failed") return b;
     failed = failed || b.reason === "license_check_failed";
   }
   for (const [pid, n] of creditProducts(cfg)) {
@@ -410,7 +410,9 @@ async function recheckMonitor(m: any, productId: string): Promise<string> {
   const key = await rest("rpc/a11y_mon_key_get", { method: "POST", body: JSON.stringify({ p_key_hash: m.key_hash }) });
   if (typeof key !== "string" || !/^[A-Za-z0-9-]{1,100}$/.test(key) || (await sha256("lic|" + key)) !== m.key_hash) return await end("no_key");
   const v = await verifyLicense(key, productId);
-  if (!v.ok) return v.reason === "license_check_failed" ? await retry("license_check_failed", 6 * 3600_000) : await end(v.reason || "license_invalid");
+  // a failed card is often fixed within days: keep the site on watch for 14 days and try again daily
+  if (v.reason === "payment_failed" && v.since && Date.now() - v.since < 14 * DAY_MS) return await retry("payment_failed", DAY_MS);
+  if (!v.ok) return v.reason === "license_check_failed" ? await retry("license_check_failed", 6 * 3600_000) : await end(v.reason === "payment_failed" ? "payment_failed_ended" : v.reason || "license_invalid");
   const bound = await boundDomain(m.key_hash);
   if (bound && bound !== m.domain) return await end("license_other_domain");
   let target: URL;
@@ -480,7 +482,7 @@ async function runMonitorBatch(): Promise<{ ran: number; results: string[] }> {
       results.push("error");
     }
   }
-  const ENDS = new Set(["no_key", "license_invalid", "license_revoked", "license_other_domain", "bad_url"]);
+  const ENDS = new Set(["no_key", "license_invalid", "license_revoked", "payment_failed_ended", "license_other_domain", "bad_url"]);
   const n = (f: (s: string) => boolean) => results.filter(f).length;
   await logRun({
     due: due.length,
@@ -550,7 +552,11 @@ Deno.serve(async (req) => {
   } catch {
     return err("unavailable", 503);
   }
-  const ip = (req.headers.get("x-forwarded-for") || req.headers.get("cf-connecting-ip") || "0").split(",")[0].trim();
+  // A visitor can write their own x-forwarded-for, so the platform's headers key the limit. Only our own server
+  // (the Listd door check, holding the service key) may pass on the visitor it is scanning for.
+  const inner = !!SB_KEY && req.headers.get("authorization") === `Bearer ${SB_KEY}`;
+  const xff = (req.headers.get("x-forwarded-for") || "").split(",").map((s) => s.trim()).filter(Boolean);
+  const ip = ((inner && req.headers.get("x-listd-visitor")) || req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || xff[xff.length - 1] || "0").trim();
   const ipHash = (await sha256((cfg.ip_salt || "s") + "|" + ip)).slice(0, 32);
   const hour = new Date();
   hour.setUTCMinutes(0, 0, 0);
@@ -573,7 +579,7 @@ Deno.serve(async (req) => {
     const n = await hitCounter("ipl:" + ipHash, hour.toISOString());
     if (n > PAID_PER_HOUR_IP) return err("rate_limited", 429, { retry_after_s: 3600 - (Date.now() - hour.getTime()) / 1000 | 0 });
     const v = await verifyAny(license, cfg);
-    if (!v.ok) return err(v.reason!, 402);
+    if (!v.ok) return err(v.reason === "payment_failed" ? "license_revoked" : v.reason!, 402);
     tier = v.tier!;
     keyHash = await sha256("lic|" + license);
     if (tier === "credits") {
@@ -586,9 +592,6 @@ Deno.serve(async (req) => {
       const cur = await boundDomain(keyHash);
       if (cur && cur !== baseHost(target.hostname)) return err("license_other_domain", 403, { bound_domain: cur });
     }
-    const cap = tier === "credits" ? CREDIT_PER_KEY_DAY : PAID_PER_KEY_DAY;
-    const used = await hitCounter("lic:" + keyHash, day.toISOString());
-    if (used > cap) return err("license_daily_cap", 429, { cap });
     paid = true;
   } else {
     const n = await hitCounter("ip:" + ipHash, hour.toISOString());
@@ -603,6 +606,16 @@ Deno.serve(async (req) => {
   const gate = gatePage(page.html);
   if ("error" in gate) return err(gate.error, 422);
   const doc = gate.doc;
+  const t0 = Date.now();
+  const r = runChecks(doc, page.html, page.finalUrl, lang);
+  const ms = Date.now() - t0;
+  if (paid) {
+    // a page the check can't really read gives no report, so it must not use up a key, a credit or a daily check
+    if (r.score === null) return err("js_or_blocked", 422);
+    const cap = tier === "credits" ? CREDIT_PER_KEY_DAY : PAID_PER_KEY_DAY;
+    const used = await hitCounter("lic:" + keyHash, day.toISOString());
+    if (used > cap) return err("license_daily_cap", 429, { cap });
+  }
   if (paid && tier === "credits") {
     const c = await useCredit(keyHash, baseHost(finalUrl.hostname), creditTotal);
     if (!c.ok) return err("credits_used_up", 402, { credits: creditTotal, used: c.used });
@@ -611,9 +624,6 @@ Deno.serve(async (req) => {
     const b = await bindDomain(keyHash, baseHost(finalUrl.hostname));
     if (!b.ok) return err("license_other_domain", 403, { bound_domain: b.bound });
   }
-  const t0 = Date.now();
-  const r = runChecks(doc, page.html, page.finalUrl, lang);
-  const ms = Date.now() - t0;
 
   const findings = paid ? r.findings : r.findings.slice(0, FREE_TOP).map(({ fix: _f, code: _c, ...rest }) => rest);
   const counts = { critical: 0, serious: 0, moderate: 0, minor: 0 } as Record<string, number>;
@@ -635,11 +645,13 @@ Deno.serve(async (req) => {
   }
 
   // log: host only, no personal data
-  rest("a11y_scans", {
+  const logged = rest("a11y_scans", {
     method: "POST",
     headers: { Prefer: "return=minimal" },
     body: JSON.stringify({ host: baseHost(finalUrl.hostname).slice(0, 253), score: r.score, lang, paid, n_findings: r.findings.length, engine: ENGINE_VERSION, js_rendered: r.stats.jsRendered }),
   }).catch(() => {});
+  if (typeof EdgeRuntime !== "undefined" && EdgeRuntime?.waitUntil) EdgeRuntime.waitUntil(logged);
+  else await logged;
 
   return json({
     ok: true,

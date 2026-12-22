@@ -111,7 +111,7 @@ footer bdi{white-space:nowrap}
 
   <form id="tok-form" class="card" hidden novalidate>
     <h2>איזו בדיקה?</h2>
-    <p class="small">הדביקו את הקישור האישי שקיבלתם בסוף הבדיקה. אין לכם קישור? <a href="../#check">הריצו בדיקה</a> וחזרו לכאן.</p>
+    <p class="small">הדביקו את הקישור האישי שקיבלתם בסוף הבדיקה. אין לכם קישור? <a href="../#check">הריצו בדיקה</a> וחזרו לכאן. קניתם ומשהו לא נפתח? השיבו לקבלה של Gumroad או כתבו ל-<a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a>. בדרך כלל אני עונה תוך 2 ימי עבודה.</p>
     <div class="field">
       <label for="tok">הקישור האישי</label>
       <input id="tok" type="text" class="ltr" autocomplete="off" spellcheck="false" placeholder="https://3shamrocks.com/listd/pack/#t=...">
@@ -148,6 +148,7 @@ footer bdi{white-space:nowrap}
 var BASE="https://otkvebgrdiayjnqrytrn.supabase.co/functions/v1/";
 var $=function(id){return document.getElementById(id);};
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});};
+var plain=function(t){return String(t==null?"":t).replace(/\*\*|__/g,"").replace(/^[ \t]*#{1,6}[ \t]+/gm,"").replace(/^([ \t]*)[*-][ \t]+/gm,"$1• ");};
 var store={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
 var MSG={
   license_invalid:"המפתח לא נמצא. העתיקו אותו שוב מהקבלה של Gumroad.",
@@ -160,8 +161,10 @@ var MSG={
   not_ready:"המערכת נפתחת בקרוב. נסו שוב בעוד כמה ימים.",
   ai_unavailable:"ה-AI לא ענה הפעם. נסו שוב בעוד דקה.",
   rate_limited:"הגעתם למגבלה היומית. נסו שוב מחר.",
+  dns_failed:"לא הצלחתי להגיע לאתר מהבדיקה. בדקו שהוא עובד ונסו שוב.",
+  blocked:"אי אפשר לבדוק את הכתובת הזו.",
   busy:"היום כבר רצו הרבה בדיקות. נסו שוב מחר.",
-  not_found:"לא מצאתי את הבדיקה. אולי עברו 90 יום מהשימוש האחרון והיא נמחקה. הריצו בדיקה חדשה.",
+  not_found:"לא מצאתי את הבדיקה. בדיקה בלי חבילה נמחקת אחרי 90 יום. הריצו בדיקה חדשה, או כתבו לי ל-dave@3shamrocks.com אם קניתם.",
   invalid:"משהו בפרטים לא תקין. בדקו את המפתח ואת הקישור.",
   server_error:"משהו נשבר אצלי. נסו שוב בעוד דקה.",
   network:"אין חיבור לשרת. בדקו את האינטרנט ונסו שוב."
@@ -225,7 +228,7 @@ function render(j,key){
   h+='<p class="small muted">'+(j.plan==="watch"?"מעקב חודשי. החבילה עודכנה ב-"+esc(fmt(j.pack_at))+" ותתעדכן שוב אחרי "+esc(fmt(j.next_refresh))+".":"חבילת תיקון. נוצרה ב-"+esc(fmt(j.pack_at))+" לפי הבדיקה מ-"+esc(fmt(p.based_on))+".")+" שמרו את המפתח כדי לחזור לכאן.</p>";
 
   if(j.plan==="watch"){
-    h+='<div class="card"><h2>בדיקה חוזרת</h2><p class="small">מריצים שוב את אותה בדיקה ורואים אם משהו השתנה. עד 5 פעמים ביום.</p><button class="btn" type="button" id="rerun">הריצו את הבדיקה שוב</button><div id="rerun-out"></div></div>';
+    h+='<div class="card"><h2>בדיקה חוזרת</h2><p class="small">מריצים שוב את אותה בדיקה ורואים מה השתפר ומה עוד נשאר. עד 5 פעמים ביום.</p><button class="btn" type="button" id="rerun">הריצו את הבדיקה שוב</button><div id="rerun-out"></div></div>';
   }
 
   var ld=(p.jsonld&&p.jsonld.code)||"{}";
@@ -252,13 +255,13 @@ function render(j,key){
   var n=p.nap||{};
   h+='<div class="sec"><h2><span class="sec-n">3</span>שם, כתובת וטלפון: אותו דבר בכל מקום</h2>';
   h+="<p>מודלי AI לומדים מהרבה מקורות. כשהפרטים זהים בכולם, קל להם לזהות אתכם נכון. אלה הפרטים מהבדיקה שלכם:</p>";
-  h+='<dl class="nap"><dt>שם</dt><dd>'+esc(n.name)+"</dd><dt>עיר</dt><dd>"+esc(n.city)+"</dd><dt>כתובת</dt><dd>"+esc(n.address||"לא מצאתי באתר")+"</dd><dt>טלפון</dt><dd dir=\"ltr\" style=\"text-align:right\">"+esc(n.phone||"לא מצאנו באתר")+"</dd>"+(n.website?'<dt>אתר</dt><dd dir="ltr" style="text-align:right">'+esc(n.website)+"</dd>":"")+"</dl>";
+  h+='<dl class="nap"><dt>שם</dt><dd>'+esc(n.name)+"</dd><dt>עיר</dt><dd>"+esc(n.city)+"</dd><dt>כתובת</dt><dd>"+esc(n.address||"לא מצאתי באתר")+"</dd><dt>טלפון</dt><dd dir=\"ltr\" style=\"text-align:right\">"+esc(n.phone||"לא מצאתי באתר")+"</dd>"+(n.website?'<dt>אתר</dt><dd dir="ltr" style="text-align:right">'+esc(n.website)+"</dd>":"")+"</dl>";
   h+="<p>עברו על כל מקום ובדקו שהפרטים זהים לגמרי:</p><ul class=\"dirs\">";
   (n.directories||[]).forEach(function(d){h+='<li><a href="'+esc(d.url)+'" target="_blank" rel="noopener">'+esc(d.name)+'<span class="sr-only"> (נפתח בחלון חדש)</span></a><div class="small muted">'+esc(d.why)+"</div></li>";});
   h+="</ul></div>";
 
-  h+='<div class="sec"><h2><span class="sec-n">4</span>חמשת התיקונים החשובים</h2><p>לפי הבדיקה שלכם, מהחשוב ביותר:</p><ol class="fixes">';
-  (p.fixes||[]).forEach(function(f){h+="<li><strong>"+esc(f.title)+"</strong>"+esc(f.detail)+"</li>";});
+  h+='<div class="sec"><h2><span class="sec-n">4</span>מה לתקן, מהחשוב ביותר</h2><p>לפי הבדיקה שלכם:</p><ol class="fixes">';
+  (p.fixes||[]).forEach(function(f){h+="<li><strong>"+esc(f.title)+"</strong><span style=\"white-space:pre-wrap\">"+esc(plain(f.detail))+"</span></li>";});
   h+="</ol></div>";
 
   var box=$("pack");box.innerHTML=h;box.hidden=false;$("key-form").hidden=true;
@@ -270,12 +273,17 @@ function render(j,key){
 function rerun(key){
   var b=$("rerun");b.disabled=true;$("fail").hidden=true;
   busy(true,"מריצים את הבדיקה שוב. זה לוקח בערך חצי דקה.");
-  post("mamlitz-check",{action:"rerun",token:token,license_key:key}).then(function(j){
+  post("listd-guestlist",{action:"rerun",token:token,license_key:key}).then(function(j){
     busy(false);b.disabled=false;
     if(!j.ok){fail(MSG[j.reason]||MSG.server_error);return;}
-    var r=j.result||{},h='<div class="score"><b>'+esc(r.score)+'</b><ul>';
-    (r.reasons||[]).forEach(function(x){h+="<li>"+esc(x)+"</li>";});
+    var r=j.result||{},pv=j.previous,h='<div class="score"><b>'+esc(r.score)+'</b><ul>';
+    if(pv)h+="<li>"+(r.score===pv.score?"אותו ציון כמו ב-"+esc(fmt(pv.checked_at))+".":"הציון ב-"+esc(fmt(pv.checked_at))+" היה "+esc(pv.score)+".")+"</li>";
+    (j.better||[]).forEach(function(x){h+="<li>השתפר: "+esc(x)+"</li>";});
+    (j.worse||[]).forEach(function(x){h+="<li>ירד: "+esc(x)+"</li>";});
     h+="</ul></div>";
+    var todo=(j.checks||[]).filter(function(c){return c.status==="must"||c.status==="should";});
+    if(todo.length){h+="<h3>מה עוד כדאי לתקן</h3>";todo.forEach(function(c){h+='<details><summary>'+esc(c.title)+"</summary><p>"+esc(c.summary)+"</p>"+(c.fix?'<div class="text" style="white-space:pre-wrap">'+esc(plain(c.fix))+"</div>":"")+"</details>";});}
+    h+='<p class="small muted">ה-AI לא עונה תמיד אותו דבר, ולכן הציון יכול לזוז קצת גם בלי שינוי באתר.</p>';
     if((r.rec_names||[]).length){h+='<p class="small muted">שמות שה-AI הציע (לא אומתו): '+r.rec_names.map(function(n){return n.you?"<strong>"+esc(n.name)+" (אתם)</strong>":esc(n.name);}).join(", ")+"</p>";}
     $("rerun-out").innerHTML=h;
     $("done-msg").textContent="הבדיקה החוזרת מוכנה: ציון "+r.score+" מתוך 100.";

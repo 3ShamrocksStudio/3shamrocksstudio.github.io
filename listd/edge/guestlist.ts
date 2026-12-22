@@ -5,17 +5,26 @@
 // GET  -> { ok, ready, method }
 // POST { business, city, field, website }                 -> new check (website required)
 // POST { action:'unlock', id, email, consent:true }        -> saves the lead (explicit consent) and returns the full report
+// POST { action:'rerun', token, license_key }              -> monthly subscriber: the same method again, with what changed
 // Gemini answers from what it learned; no search tools are sent (not on the free tier).
 // deno-lint-ignore-file no-explicit-any
-import { clean, clientIp, config, gemini, geminiKey, hit, newToken, noDash, responder, rest, sha256 } from "./shared.ts";
+import { bindLicense, clean, cleanLicense, clientIp, config, gemini, geminiKey, hit, isToken, newToken, noDash, responder, rest, sha256, verifyLicense } from "./shared.ts";
 import { nameMatches, norm, sigTokens } from "./match.ts";
 import { aiChecks, decodeEntities, METHOD_V, ordered, parseRobots, publicView, robotsAllows, score, setWeights, siteChecks, visibleText } from "./method.ts";
 import { checkTarget, safeGet, UA_TOKEN } from "./net.ts";
 import { cleanNames, garbled, parseNames } from "./names.ts";
 
+// today's count without adding to it (same Israel day as public.mamlitz_hit)
+async function used(bucket: string): Promise<number> {
+  const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem" }).format(new Date());
+  const r = await rest(`mamlitz_hits?bucket=eq.${encodeURIComponent(bucket)}&day=eq.${day}&select=n`);
+  return Number(r?.[0]?.n || 0);
+}
+
 const PER_IP_DAY = 3;
 const GLOBAL_DAY = 200;
 const UNLOCK_PER_IP_DAY = 10;
+const RERUN_PER_KEY_DAY = 5;
 const SITE_CHARS = 8000;
 const ANSWER_CHARS = 2500;
 const METHOD_NAME = "שיטת רשימת האורחים™";
@@ -191,6 +200,9 @@ async function runGuestList(business: string, city: string, field: string, site:
     question_know: qk, answer_know: ak, knows, knowledge_summary: an ? str(an.knowledge_summary, 400) : "",
     ai_facts: ff(an?.ai_facts, false), site: { given: true, ok: !!text, url: home.url, error: home.error || (homeOk ? null : `http_${home.status}`), has_jsonld: /application\/ld\+json/i.test(home.text || "") },
     site_facts, differences, score: total, parts: null, reasons: [],
+    // what the paid pack and the next re-run compare against
+    todo: checks.filter((c) => c.status === "must" || c.status === "should").map((c) => ({ id: c.id, status: c.status, title: c.title, summary: c.summary, fix: c.fix })),
+    status: Object.fromEntries(checks.map((c) => [c.id, c.status])),
   };
   return { checks, total, verdict, phrasings, model, v1, finalUrl: home.url };
 }
@@ -251,6 +263,50 @@ Deno.serve(async (req) => {
       return R.json({ ok: true, checks: publicView(row.checks?.checks || [], true) });
     }
 
+    // ----- re-run for a monthly subscriber: the same method as the check they bought from -----
+    if (body?.action === "rerun") {
+      const key = cleanLicense(body.license_key);
+      if (!isToken(body.token) || !key) return R.json({ ok: false, reason: "invalid", field: !key ? "license_key" : "token" }, 400);
+      if (!geminiKey()) return R.json({ ok: false, reason: "not_ready" }, 503);
+      const rows = await rest(`mamlitz_checks?token=eq.${body.token}&select=id,token,business,city,category,website,plan,license_hash,result`);
+      const row = rows?.[0];
+      if (!row) return R.json({ ok: false, reason: "not_found" }, 404);
+      const lic = await verifyLicense(key, cfg.gumroad_watch_product_id || "");
+      if (!lic.ok) return R.json({ ok: false, reason: lic.reason }, lic.reason === "license_check_failed" ? 502 : 403);
+      const kh = await sha256(key);
+      const bind = await bindLicense(row, kh);
+      if (bind) return R.json({ ok: false, reason: bind }, 403);
+      const val = validate({ business: row.business, city: row.city, field: row.category, website: row.website });
+      if (!("v" in val)) return R.json({ ok: false, reason: "invalid", field: val.field }, 400);
+      const bad = await checkTarget(val.v.site);
+      if (bad) return R.json({ ok: false, reason: bad === "dns_failed" ? "dns_failed" : "blocked" }, 400);
+      if (await hit(`rerun:${kh}`) > RERUN_PER_KEY_DAY) return R.json({ ok: false, reason: "rate_limited" }, 429);
+      if (await hit("gl:global") > GLOBAL_DAY) return R.json({ ok: false, reason: "busy" }, 429);
+      let out: any;
+      try {
+        out = await runGuestList(row.business, row.city, row.category, val.v.site);
+      } catch (e) {
+        console.error("rerun failed", (e as Error).message);
+        return R.json({ ok: false, reason: "ai_unavailable" }, 502);
+      }
+      if (out.blocked) return R.json({ ok: false, reason: out.blocked === "dns_failed" ? "dns_failed" : "blocked" }, 400);
+      // compare only against a result of the same method; an older method's score would show a change that never happened
+      const old = row.result || {}, same = old.method === METHOD_V && typeof old.score === "number";
+      const rank: Record<string, number> = { must: 0, should: 1, pass: 2 };
+      const better: string[] = [], worse: string[] = [];
+      if (same && old.status) for (const c of out.checks) {
+        const was = rank[old.status[c.id]], now = rank[c.status];
+        if (was === undefined || now === undefined || was === now) continue;
+        (now > was ? better : worse).push(c.title);
+      }
+      await rest(`mamlitz_checks?id=eq.${row.id}`, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ result: out.v1, plan: "watch", license_hash: kh, updated_at: new Date().toISOString() }) });
+      return R.json({
+        ok: true, token: row.token, business: row.business, city: row.city, category: row.category, score: out.total, verdict: out.verdict,
+        previous: same ? { score: old.score, checked_at: old.checked_at } : null, better, worse,
+        checks: publicView(out.checks, true), checked_at: out.v1.checked_at, result: { score: out.total, reasons: [], rec_names: out.v1.rec_names, checked_at: out.v1.checked_at },
+      });
+    }
+
     // ----- new check -----
     const val = validate(body);
     if (!("v" in val)) return R.json({ ok: false, reason: "invalid", field: val.field }, 400);
@@ -258,7 +314,7 @@ Deno.serve(async (req) => {
     // refuse private, loopback, metadata and non-web targets before any work is done or counted
     const bad = await checkTarget(val.v.site);
     if (bad) return R.json({ ok: false, reason: bad === "dns_failed" ? "dns_failed" : "blocked", field: "website" }, 400);
-    if (await hit(`gl:ip:${ipHash}`) > PER_IP_DAY) return R.json({ ok: false, reason: "rate_limited" }, 429);
+    if (await used(`gl:ip:${ipHash}`) >= PER_IP_DAY) return R.json({ ok: false, reason: "rate_limited" }, 429);
     if (await hit("gl:global") > GLOBAL_DAY) return R.json({ ok: false, reason: "busy" }, 429);
     const { business, city, field, site } = val.v;
     let out: any;
@@ -269,6 +325,7 @@ Deno.serve(async (req) => {
       return R.json({ ok: false, reason: "ai_unavailable" }, 502);
     }
     if (out.blocked) return R.json({ ok: false, reason: out.blocked === "dns_failed" ? "dns_failed" : "blocked", field: "website" }, 400);
+    await hit(`gl:ip:${ipHash}`);
     const id = crypto.randomUUID(), token = newToken();
     let domain = site.hostname;
     try { domain = new URL(out.finalUrl).hostname; } catch { /* */ }
