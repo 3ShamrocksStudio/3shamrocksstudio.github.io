@@ -1,13 +1,13 @@
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
-   J8NIX Timeline 1.1.0 (22 Dec 2026, staging, not linked from the live J8NIX yet).
-   Goal line: J8NIX for Dave Markovich. In a few seconds he sees when the studio started, what is done, where it is today, what to do now,
-   what comes next and where it should be today, tomorrow, in 1 week and in 1, 2, 6 and 12 months. One action: tap a stop to open what it means.
-   Money: keeps every day on the route to ₪100k collected by 31 Mar 2027 (M1) and the milestones after it.
-   Source object: the Trail Map (3SDS 6.1) on J8NIX's mission board. One route from the first pin to the far flag; stops are pins on the path,
-   no numbers; the ringed royal pin is "you are here"; the far flags are the milestones (M1, M3, M4, M5).
-   Data, all live: j8_plans (the milestones you approved on 20 Dec, plus the 23 Nov cash plan and the 8 Dec proposal), j8_money (cash collected),
-   j8_projects (stage, now, next, milestone), j8_tasks and j8_approvals (start and done). Nothing is typed in here. A plan stop is a target,
-   never a result. The "plan line" between checkpoints is a straight line between your approved checkpoints: a projection, and labelled so. */
+   J8NIX Timeline 2.0.0 (22 Dec 2026, staging, not linked from the live J8NIX yet).
+   Goal line: J8NIX for Dave Markovich. J8NIX is about finishing work: in a few seconds he sees when everything started, what is done,
+   where each product, tool and process stands today, what to do now, what comes next, and which milestones should be done today,
+   tomorrow, in 1 week and in 1, 2, 6 and 12 months. The $16M destination stays as the far flag. No money totals on this screen.
+   One action: tap a dot to open what it means, with the steps and the cards waiting for his OK.
+   Source object: the Trail Map (3SDS 6.1) on J8NIX's mission board. One mission line from the first pin to the far flag, then one small
+   route per project. Colour logic: temperature means distance from today. What is settled is cool, what is close is warm, today is hottest.
+   Data, all live: j8_projects (status, stage, now, next, milestone), j8_tasks (start, steps done, open steps), j8_approvals (cards waiting
+   for an OK), j8_plans (only the far goals M3 and M5). Milestones marked "proposed" are my proposals where J8NIX has none; never approved. */
 (function () {
   'use strict';
   var TZ = 'Asia/Jerusalem', DAY = 864e5;
@@ -16,189 +16,183 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function t(x) { if (!x) return NaN; var s = String(x); if (/^\d{4}-\d{2}-\d{2}$/.test(s)) s += 'T12:00:00+02:00'; return Date.parse(s); }
   function dayKey(ms) { return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(ms); }
-  function dShort(ms, now) {
-    var y = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, year: 'numeric' }).format(ms), yn = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, year: 'numeric' }).format(now);
-    return new Intl.DateTimeFormat('en-GB', { timeZone: TZ, day: 'numeric', month: 'short', year: y === yn ? undefined : 'numeric' }).format(ms);
-  }
-  function wday(ms) { return new Intl.DateTimeFormat('en-GB', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short' }).format(ms); }
-  function ils(n) { return '₪' + Math.round(n).toLocaleString('en-US'); }
-  function k(n, cur) { cur = cur || '₪'; if (n >= 1e6) return cur + (n / 1e6).toFixed(n % 1e6 ? 1 : 0).replace(/\.0$/, '') + 'M'; if (n >= 1e3) return cur + (n / 1e3).toFixed(n % 1e3 >= 100 ? 1 : 0).replace(/\.0$/, '') + 'k'; return cur + Math.round(n); }
+  function yr(ms) { return new Intl.DateTimeFormat('en-GB', { timeZone: TZ, year: 'numeric' }).format(ms); }
+  function dShort(ms, now) { return new Intl.DateTimeFormat('en-GB', { timeZone: TZ, day: 'numeric', month: 'short', year: yr(ms) === yr(now) ? undefined : 'numeric' }).format(ms); }
+  function mShort(ms) { return new Intl.DateTimeFormat('en-GB', { timeZone: TZ, month: 'short', year: 'numeric' }).format(ms); }
   function addMonths(ms, m) { var d = new Date(ms); d.setMonth(d.getMonth() + m); return d.getTime(); }
-  function first(s) {   /* the first whole sentence; common abbreviations do not end it */
+  function first(s) {
     s = String(s || '').trim().replace(/\b(incl|e\.g|etc|vs)\./gi, '$1\u2024');
     var m = /^(.+?[.!?])(\s+[A-Z0-9\u20aa\u0590-\u05ff]|$)/.exec(s); s = (m ? m[1] : s).replace(/\u2024/g, '.');
     return /^[a-z][a-z]/.test(s) ? s.charAt(0).toUpperCase() + s.slice(1) : s;
   }
-  function clean(s) { return String(s || '').replace(/\s*\((card|task|id)\s[^)]*\)/gi, '').trim(); }   /* internal card ids stay out of what Dave reads */
-  function byWho(b) { b = String(b || ''); if (/J8NIX app/i.test(b)) return 'you, in the J8NIX app'; b = b.replace(/^Dave\b/, 'you'); return b.replace(/\s*\(.*\)$/, '').split('\u00b7')[0].trim() || 'you'; }
   function cut(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s; }
-
-  /* ---------- plans: short names, kinds ---------- */
-  function mtag(p) { var m = /^M(\d)\b/.exec(p.goal || ''); return m ? 'M' + m[1] : ''; }
-  function isCash(p) { return p.unit === 'ILS' && !/month|recurring/i.test(p.goal || ''); }
-  function shortOf(p) {   /* a target, worded as a goal so it never reads as a result */
-    var n = Number(p.target), g = String(p.goal || ''), pre = /stretch/i.test(g) || (p.extra && p.extra.stretch === true) ? 'Stretch: ' : 'Goal: ';
-    if (p.unit === 'ILS' && /month|recurring/i.test(g)) return pre + k(n) + ' a month';
-    if (p.unit === 'ILS') { var extra = !mtag(p) && /,\s*([^,]*care plans[^,]*)/i.exec(g); return pre + k(n) + ' collected' + (extra ? ', ' + extra[1].replace(/\s*live$/, '') : ''); }
-    if (p.unit === 'USD') return pre + (/exit/i.test(g) ? k(n, '$') + ' or an exit' : k(n, '$') + ' booked');
-    if (p.unit === 'councils') return pre + n + ' paying councils';
-    return cut(g, 40);
-  }
-  function approved(p) { return !!p.chosen; }
-
+  function cap(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
+  function short(name) { return String(name || '').replace(/\s*\([^)]*\)\s*$/, '').replace(/:.*$/, '').trim(); }
   function phraseOf(s) {   /* the status line keeps its own date, and "today" in it means that date */
     s = String(s || ''); var m = /^(\d{1,2}\s\w{3}):\s*/.exec(s), d = m ? m[1] : '';
     var body = first(s.replace(/^\d{1,2}\s\w{3}:\s*/, ''));
-    if (d) body = body.replace(/\(checked today\)/gi, '(checked ' + d + ')');
-    body = cut(body, 100);
+    if (d) body = body.replace(/\(checked today\)/gi, '(checked ' + d + ')').replace(/\btoday\b/g, 'on ' + d);
+    body = cut(body, 110);
     return d ? d + ': ' + body : body;
+  }
+  function msLabel(txt) {   /* a milestone, worded as the work it stands for */
+    txt = String(txt || ''); var m = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(txt);
+    if (m && /[₪$€]|\d+k\b/i.test(m[1])) return cap(m[2]);
+    return cap(m ? m[1] : txt);
+  }
+  function stageOf(p) {
+    var names = Array.isArray(p.stages) && p.stages.length ? p.stages : DST, n = names.length, s = Number(p.stage);
+    if (!(s >= 1)) return { set: false, label: 'Stage not set' };
+    s = Math.min(s, n);
+    return { set: true, i: s, n: n, name: names[s - 1], next: names[s] || null, label: 'Stage ' + s + ' of ' + n + ': ' + names[s - 1] };
   }
 
   /* ---------- the model (same shape live and in the preview) ---------- */
   function model(D, now) {
     now = now || Date.now();
-    var today = dayKey(now), P = (D.plans || []).filter(function (p) { return p.status !== 'dropped' && !isNaN(t(p.deadline)); });
-    var money = D.money || {}, have = Number(money.booked_ils || 0);
-    var m1 = P.filter(function (p) { return mtag(p) === 'M1' && approved(p); })[0] || P.filter(function (p) { return isCash(p) && approved(p); }).sort(function (a, b) { return b.target - a.target; })[0];
-    var GOAL = m1 ? Number(m1.target) : null;
-    /* the first project start on record, and every step done so far */
-    var W0 = D.work || {}, firstStart = NaN, doneAll = 0;
-    Object.keys(W0).forEach(function (id) { var x = t(W0[id].started); if (!isNaN(x) && (isNaN(firstStart) || x < firstStart)) firstStart = x; doneAll += Number(W0[id].ndone || 0); });
-    var stops = [];
-    if (!isNaN(firstStart)) stops.push({ ts: firstStart, kind: 'done', w: 'First project started', pop: { tag: 'Done', title: 'First project started', lines: ['The first step or draft on record in J8NIX.', doneAll + ' steps done across the projects since then.'], src: 'Steps and drafts in J8NIX' } });
-    (money.payments || []).forEach(function (x) { stops.push({ ts: t(x.date), kind: 'done', w: ils(x.ils) + ' came in', pop: { tag: 'Done', title: ils(x.ils) + ' came in', lines: [x.source ? 'From ' + x.source + '.' : ''], src: 'Money total in J8NIX' } }); });
-    /* when each plan was chosen: one pin per plan name */
-    var chosen = {};
-    P.forEach(function (p) { if (!p.chosen_at || !p.chosen) return; var key = p.chosen; if (!chosen[key] || t(p.chosen_at) < chosen[key].ts) chosen[key] = { ts: t(p.chosen_at), p: p }; });
-    Object.keys(chosen).forEach(function (key) {
-      var c = chosen[key], nm = key.length > 2 ? key.replace(/\s+\d{1,2}\s\w{3}$/, '') : 'Cash plan';
-      stops.push({ ts: c.ts, kind: 'done', w: nm + (key.length > 2 ? ' approved' : ' chosen'), pop: { tag: 'Done', title: nm + (key.length > 2 ? ' approved' : ' chosen (option ' + key + ')'), lines: ['By ' + byWho(c.p.chosen_by) + '.', key.length > 2 ? 'It set the checkpoints on this route.' : 'Its goal: ' + c.p.goal + '.'], src: 'Plans in J8NIX' } });
-    });
-    /* the future: every plan with a deadline still ahead, one pin per date and target */
-    var seen = {}, fut = P.filter(function (p) { return t(p.deadline) >= t(today); }).sort(function (a, b) { return t(a.deadline) - t(b.deadline) || (mtag(b) ? 1 : 0) - (mtag(a) ? 1 : 0) || (approved(b) ? 1 : 0) - (approved(a) ? 1 : 0); });
-    fut.forEach(function (p) {
-      var key = p.deadline + '|' + p.target + '|' + p.unit; if (seen[key]) return; seen[key] = 1;
-      var ts = t(p.deadline), left = Math.ceil((ts - t(today)) / DAY), lines = [p.goal + '.'];
-      if (isCash(p)) lines.push(ils(have) + ' collected today, so ' + ils(Math.max(0, p.target - have)) + ' to go' + (left > 0 ? ' in ' + left + (left === 1 ? ' day.' : ' days.') : '.'));
-      if (p.extra && p.extra.stretch && typeof p.extra.stretch === 'number') lines.push('Stretch: ' + ils(p.extra.stretch) + '.');
-      if (p.bottleneck) lines.push('What it takes: ' + cut(clean(p.bottleneck), 200));
-      stops.push({ ts: ts, kind: approved(p) ? 'plan' : 'proposed', m: mtag(p), w: shortOf(p), plan: p,
-        pop: { tag: approved(p) ? 'Target' : 'Proposed', title: (mtag(p) ? mtag(p) + ': ' : '') + shortOf(p), lines: lines, src: approved(p) ? 'Plan you approved ' + dShort(t(p.chosen_at), now) + ' in J8NIX' : 'Proposed ' + (p.updated_at ? dShort(t(p.updated_at), now) : '') + ', not approved yet' } });
-    });
-    stops.sort(function (a, b) { return a.ts - b.ts; });
-    var nextIdx = -1;
-    for (var i = 0; i < stops.length; i++) if (stops[i].ts >= t(today) && stops[i].kind !== 'done') { nextIdx = i; break; }
-    /* plan line: straight between the approved cash checkpoints, from the baseline of the plan you approved */
-    var cash = P.filter(function (p) { return approved(p) && isCash(p); }).sort(function (a, b) { return t(a.deadline) - t(b.deadline); });
-    var base = cash.filter(function (p) { return p.chosen_at; }).sort(function (a, b) { return t(b.chosen_at) - t(a.chosen_at); })[0];
-    var pts = [];
-    if (base) { pts.push([t(dayKey(t(base.chosen_at))), Number(base.baseline || 0)]); cash.forEach(function (p) { if (t(p.deadline) > pts[0][0]) pts.push([t(p.deadline), Number(p.target)]); }); }
-    pts.sort(function (a, b) { return a[0] - b[0]; });
-    var dedup = []; pts.forEach(function (x) { if (!dedup.length || dedup[dedup.length - 1][0] !== x[0]) dedup.push(x); else dedup[dedup.length - 1] = x; });
-    function line(ms) { if (dedup.length < 2 || ms < dedup[0][0] || ms > dedup[dedup.length - 1][0]) return null; for (var j = 1; j < dedup.length; j++) if (ms <= dedup[j][0]) { var a = dedup[j - 1], b = dedup[j]; return a[1] + (b[1] - a[1]) * (ms - a[0]) / (b[0] - a[0]); } return null; }
-    var lineNow = line(t(today));
-    /* what to do now: today's first step in J8NIX if the team set one, else what the plan says blocks the next goal */
-    var ord = D.today && D.today.length ? D.today[0] : null, nxP = nextIdx >= 0 && stops[nextIdx].plan;
-    var doNow = ord ? { label: 'Do now', text: cut(clean(ord.t || ord.title || ''), 110) } : nxP && nxP.bottleneck ? { label: 'For the next goal', text: cut(first(clean(nxP.bottleneck)), 110) } : null;
-    var nowStop = { ts: t(today), kind: 'now', w: ils(have) + ' collected', pop: { tag: 'Now', title: 'Today: ' + ils(have) + ' collected', lines: [
-      GOAL ? ils(have) + ' of ' + ils(GOAL) + ' (' + (have / GOAL * 100).toFixed(1) + '%).' : '',
-      lineNow != null ? 'The plan line says about ' + ils(lineNow) + ' by today, so ' + (have >= lineNow ? 'you are on it.' : ils(lineNow - have) + ' behind it.') : '',
-      doNow ? doNow.label + ': ' + doNow.text : ''
-    ], src: 'Money total in J8NIX, updated ' + (money.updated_at ? dShort(t(money.updated_at), now) : 'not recorded') } };
-    var at = stops.findIndex(function (s) { return s.ts > t(today) || (s.ts >= t(today) && s.kind !== 'done'); });
-    if (at < 0) at = stops.length;
-    stops.splice(at, 0, nowStop);
-    if (nextIdx >= 0) { var ni = stops.indexOf(stops.filter(function (s) { return s.kind === 'plan' || s.kind === 'proposed'; })[0]); if (ni >= 0) { stops[ni].next = true; stops[ni].pop.tag = 'Next'; } }
+    var today = dayKey(now), W = D.work || {}, PR = D.proposed || {};
+    var all = (D.projects || []).slice().sort(function (a, b) { return (Number(a.order) || 99) - (Number(b.order) || 99); });
+    var live = all.filter(function (p) { return p.status === 'active' || p.status === 'waiting'; });
+    var frozen = all.filter(function (p) { return p.status === 'parked'; });
+    var ended = all.filter(function (p) { return p.status === 'done' || p.status === 'killed'; });
+    var w = function (id) { return W[id] || { started: null, nall: 0, ndone: 0, recent: [], open: [], nopen: 0, okwait: 0 }; };
 
-    /* where we want to be: fixed horizons from today */
-    var H = [['Today', 0, 'd'], ['Tomorrow', 1, 'd'], ['In 1 week', 7, 'd'], ['In 1 month', 1, 'm'], ['In 2 months', 2, 'm'], ['In 6 months', 6, 'm'], ['In 12 months', 12, 'm']];
-    var tgt = fut.filter(function (p, ix, arr) { return arr.findIndex(function (q) { return q.deadline === p.deadline && q.target === p.target && q.unit === p.unit; }) === ix; });
-    var horizons = H.map(function (h) {
-      var ms = h[2] === 'd' ? t(today) + h[1] * DAY : t(dayKey(addMonths(t(today), h[1]))), v = line(ms);
-      var nx = tgt.filter(function (p) { return t(p.deadline) >= ms; })[0], near = nx && t(nx.deadline) - ms <= 45 * DAY;   /* a target counts for a horizon only when it falls within 45 days after it */
-      var o = { label: h[0], date: wday(ms), ms: ms, value: v, next: nx };
-      o.big = v != null ? 'Should be ' + k(v) : near ? shortOf(nx) : 'No target set';
-      o.sub = v != null ? (h[1] === 0 && h[2] === 'd' ? 'you have ' + k(have) : 'on the plan line') : near ? 'by ' + dShort(t(nx.deadline), now) + (approved(nx) ? '' : ', proposed') : nx ? 'next: ' + shortOf(nx).replace(/^(Goal|Stretch): /, '') + ', ' + dShort(t(nx.deadline), now) + (approved(nx) ? '' : ', proposed') : 'nothing set in J8NIX';
-      o.kind = v != null ? 'line' : near ? (approved(nx) ? 'plan' : 'proposed') : 'unset';
-      var L = [];
-      if (v != null) { L.push('About ' + ils(v) + ' collected by ' + dShort(ms, now) + ', on a straight line between your checkpoints.'); if (h[1] === 0) L.push('You have ' + ils(have) + ' today.'); if (nx) L.push('Heading to ' + shortOf(nx) + ' by ' + dShort(t(nx.deadline), now) + '.'); }
-      else if (nx) { L.push((near ? 'The closest target is ' : 'The next one is ') + shortOf(nx) + ' by ' + dShort(t(nx.deadline), now) + '.'); if (!approved(nx)) L.push('That target was proposed, and is not approved yet.'); }
-      else L.push('No target is set in J8NIX for this date yet.');
-      if (v == null && nx && !near) L.unshift('No target is set in J8NIX for this date.');
-      o.pop = { tag: v != null ? 'Projection' : near ? (approved(nx) ? 'Target' : 'Proposed') : 'Not set', title: h[0] + ', ' + wday(ms), lines: L, src: v != null ? 'My projection from the plan you approved' : 'Plans in J8NIX' };
+    var started = NaN, startedBy = '', doneAll = 0, recent = [], mine = [];
+    all.forEach(function (p) {
+      var x = w(p.id), s = t(x.started);
+      if (!isNaN(s) && (isNaN(started) || s < started)) { started = s; startedBy = short(p.name); }
+      doneAll += Number(x.ndone) || 0;
+      (x.recent || []).forEach(function (r) { recent.push({ p: short(p.name), title: r[0], ts: t(r[1]) }); });
+      if (p.status === 'active' || p.status === 'waiting') (x.open || []).forEach(function (o) { if (/^dave$/i.test(o[2] || '') && (!o[1] || o[1] <= today)) mine.push({ p: short(p.name), title: o[0], due: o[1] }); });
+    });
+    recent.sort(function (a, b) { return b.ts - a.ts; }); recent = recent.slice(0, 5);
+
+    /* milestones of everything that is moving or waiting */
+    var MS = [];
+    live.forEach(function (p) {
+      var ts = t(p.milestone_at);
+      if (p.milestone && !isNaN(ts)) MS.push({ p: p, name: short(p.name), label: msLabel(p.milestone), full: p.milestone, ts: ts, key: dayKey(ts), proposed: false });
+      else if (PR[p.id] && !isNaN(t(PR[p.id].at))) MS.push({ p: p, name: short(p.name), label: PR[p.id].text, full: PR[p.id].text, ts: t(PR[p.id].at), key: dayKey(t(PR[p.id].at)), proposed: true });
+    });
+    MS.sort(function (a, b) { return a.ts - b.ts || (a.proposed - b.proposed); });
+    var late = MS.filter(function (m) { return m.key < today; }), due = MS.filter(function (m) { return m.key === today; }), ahead = MS.filter(function (m) { return m.key > today; });
+
+    function msLines(list) { return list.map(function (m) { return m.name + ': ' + m.label + (m.proposed ? ' (proposed)' : ''); }); }
+
+    /* the mission line */
+    var stops = [];
+    if (!isNaN(started)) stops.push({ kind: 'done', ts: started, top: dShort(started, now), w: 'Started', pop: { tag: 'Done', title: 'The first project started', lines: [dShort(started, now) + ': ' + startedBy + '.', 'Every product, tool and process on this page started from here.'], src: 'J8NIX steps and cards' } });
+    if (doneAll) stops.push({ kind: 'done', ts: recent.length ? recent[0].ts : now - DAY, top: recent.length ? 'to ' + dShort(recent[0].ts, now) : '', w: doneAll + ' steps done', pop: { tag: 'Done', title: doneAll + ' steps done so far', lines: ['The latest ones:'].concat(recent.map(function (r) { return dShort(r.ts, now) + ', ' + r.p + ': ' + r.title; })), src: 'J8NIX steps marked done' } });
+    var nowLines = [];
+    if (due.length) nowLines.push('Due today: ' + msLines(due).join('; ') + '.');
+    if (late.length) nowLines.push('Past its date: ' + msLines(late).join('; ') + '.');
+    if (mine.length) nowLines.push('Your steps for today:'), mine.forEach(function (m) { nowLines.push(m.p + ': ' + m.title + (m.due && m.due < today ? ' (was due ' + dShort(t(m.due), now) + ')' : '')); });
+    if (D.okwait_all) nowLines.push(D.okwait_all + ' cards wait for your OK in J8NIX review: approve, change or skip each one.');
+    stops.push({ kind: 'now', ts: now, top: 'Today', w: due.length ? due[0].name + ': ' + due[0].label : live.length + ' projects moving', here: true,
+      doNow: mine.length ? { label: 'Do now', text: mine.length + (mine.length === 1 ? ' step waits' : ' steps wait') + ' for you' } : null,
+      pop: { tag: 'Now', title: 'Where we are today', lines: nowLines.length ? nowLines : ['Nothing is due today.'], src: 'J8NIX projects, steps and cards', link: D.okwait_all ? { href: '/j8/review/', text: 'Open J8NIX review' } : null } });
+    var groups = {};
+    ahead.forEach(function (m) { (groups[m.key] = groups[m.key] || []).push(m); });
+    Object.keys(groups).sort().forEach(function (k, i) {
+      var g = groups[k], allProp = g.every(function (m) { return m.proposed; });
+      stops.push({ kind: allProp ? 'proposed' : 'flag', ts: g[0].ts, top: 'by ' + dShort(g[0].ts, now), w: g.length === 1 ? g[0].name + ': ' + g[0].label : g.length + ' milestones', next: i === 0,
+        pop: { tag: allProp ? 'Proposed' : 'Milestone', title: g.length === 1 ? g[0].label : g.length + ' milestones by ' + dShort(g[0].ts, now), lines: msLines(g).concat(g.some(function (m) { return m.proposed; }) ? ['"Proposed" means I suggest it because J8NIX has no milestone for that project yet. It is not approved.'] : []), src: 'J8NIX project milestones' } });
+    });
+    (D.plans || []).slice().sort(function (a, b) { return t(a.deadline) - t(b.deadline); }).forEach(function (pl, i, arr) {
+      var dest = i === arr.length - 1, goal = String(pl.goal || '').replace(/^M\d:\s*/, '');
+      stops.push({ kind: dest ? 'dest' : 'far', ts: t(pl.deadline), top: 'by ' + mShort(t(pl.deadline)), w: dest ? 'The destination: ' + goal : cap(goal),
+        pop: { tag: dest ? 'Destination' : 'Far milestone', title: dest ? 'The destination: ' + goal : cap(goal), lines: [(dest ? 'The far goal everything on this page leads to. ' : '') + 'Target date ' + dShort(t(pl.deadline), now) + '.', pl.chosen_at ? 'You approved it on ' + dShort(t(pl.chosen_at), now) + '.' : 'Not approved yet.'], src: 'J8NIX plans' } });
+    });
+
+    /* where we want to be */
+    var H = [['Today', 0, 'd'], ['Tomorrow', 1, 'd'], ['1 week', 7, 'd'], ['1 month', 1, 'm'], ['2 months', 2, 'm'], ['6 months', 6, 'm'], ['12 months', 12, 'm']];
+    var prevKey = null, horizons = H.map(function (h) {
+      var end = h[2] === 'd' ? now + h[1] * DAY : addMonths(now, h[1]), endKey = dayKey(end);
+      var items = MS.filter(function (m) { return prevKey === null ? m.key <= today : m.key > prevKey && m.key <= endKey; });
+      var nextUp = MS.filter(function (m) { return m.key > endKey; })[0];
+      prevKey = endKey;
+      var real = items.filter(function (m) { return !m.proposed; }), lead = real[0] || items[0];
+      var o = { label: h[0], date: dShort(end, now), kind: items.length ? (real.length ? 'set' : 'proposed') : 'none' };
+      if (lead) { o.big = lead.name + ': ' + lead.label; o.sub = items.length > 1 ? '+' + (items.length - 1) + ' more' : lead.proposed ? 'proposed' : (lead.key < today ? 'past its date' : ''); }
+      else if (nextUp) { o.big = 'Nothing due'; o.sub = 'Next: ' + nextUp.name + ', ' + dShort(nextUp.ts, now); }
+      else { var far = (D.plans || []).filter(function (pl) { return t(pl.deadline) > end; })[0]; o.big = 'No milestone set yet'; o.sub = far ? 'Next set: ' + String(far.goal).split(':')[0] + ', ' + mShort(t(far.deadline)) : ''; }
+      o.pop = { tag: h[0], title: items.length ? 'Should be done by ' + dShort(end, now) : 'Nothing due by ' + dShort(end, now), lines: items.length ? msLines(items) : [o.sub ? cap(o.sub) + '.' : 'No milestone is set for this time.'], src: 'J8NIX project milestones' };
       return o;
     });
 
-    /* every project */
-    var projects = (D.projects || []).map(function (p) {
-      var ST = Array.isArray(p.stages) && p.stages.length ? p.stages : DST, i = p.stage == null || !(Number(p.stage) >= 1) ? -1 : Math.min(ST.length - 1, Number(p.stage) - 1);
-      var W = (D.work || {})[p.id] || {}, st = t(W.started), mt = t(p.milestone_at), late = !isNaN(mt) && dayKey(mt) < today, isToday = !isNaN(mt) && dayKey(mt) === today;
-      var pins = [];
-      pins.push({ kind: isNaN(st) ? 'unset' : 'done', start: true, label: isNaN(st) ? 'Start' : dShort(st, now), pop: { tag: isNaN(st) ? 'Not set' : 'Started', title: isNaN(st) ? 'Start not recorded' : 'Started ' + dShort(st, now), lines: isNaN(st) ? ['J8NIX has no step or draft for this project yet, so its start date is not recorded.'] : ['First step or draft logged in J8NIX.', W.nall ? W.ndone + ' of ' + W.nall + ' steps done so far.' : ''], src: 'Steps and drafts in J8NIX' } });
-      ST.forEach(function (s, j) {
-        var kd = i < 0 ? 'plan' : j < i ? 'done' : j === i ? 'now' : j === i + 1 ? 'next' : 'plan';
-        var L = [];
-        if (kd === 'now') { L.push(cut(p.now, 240)); if (p.next) L.push('Next: ' + cut(p.next, 160)); }
-        else if (kd === 'done') { L.push('Stage done.'); if (j === i - 1 && W.recent && W.recent.length) L.push('Latest done step: ' + cut(W.recent[0][0], 110) + ' (' + dShort(t(W.recent[0][1]), now) + ').'); }
-        else if (kd === 'next') L.push('Comes after ' + ST[i] + '.');
-        else L.push(i < 0 ? 'Stage not set in J8NIX.' : 'Later on the route.');
-        pins.push({ kind: kd, label: s, pop: { tag: { done: 'Done', now: 'Now', next: 'Next', plan: 'Later' }[kd], title: s, lines: L, src: 'Project stage in J8NIX' } });
-      });
-      pins.push({ kind: p.milestone ? (late ? 'late' : 'flag') : 'unset', flag: true, label: p.milestone ? (isNaN(mt) ? 'No date' : dShort(mt, now)) : 'Not set',
-        pop: { tag: p.milestone ? (late ? 'Late' : isToday ? 'Today' : 'Target') : 'Not set', title: p.milestone || 'No milestone set', lines: p.milestone ? [isNaN(mt) ? 'No date set.' : (late ? 'The date was ' + dShort(mt, now) + ', and it has passed.' : isToday ? 'Due today.' : 'Due ' + dShort(mt, now) + ', in ' + Math.ceil((mt - t(today)) / DAY) + ' days.'), p.milestone_by ? 'Set by ' + (p.milestone_by === 'plan' ? 'the plan' : p.milestone_by) + '.' : ''] : ['This project has no milestone in J8NIX yet.'], src: 'Project milestone in J8NIX' } });
-      return { id: p.id, name: p.name, waiting: p.status === 'waiting', stage: i >= 0 ? ST[i] : null, of: (i + 1) + ' of ' + ST.length, phrase: p.status === 'waiting' && p.next ? 'Waiting for ' + cut(first(p.next).replace(/^([A-Z])(?=[a-z])/, function (c) { return c.toLowerCase(); }), 100) : phraseOf(p.now), pins: pins, done: W.ndone || 0, all: W.nall || 0 };
+    /* one route per project */
+    var lanes = live.map(function (p) {
+      var x = w(p.id), st = stageOf(p), waiting = p.status === 'waiting', pins = [], s0 = t(x.started), mts = t(p.milestone_at), pr = PR[p.id];
+      if (!isNaN(s0)) pins.push({ kind: 'done', label: dShort(s0, now), aria: 'Started ' + dShort(s0, now), pop: { tag: 'Done', title: short(p.name) + ' started', lines: ['First step on ' + dShort(s0, now) + '.'], src: 'J8NIX steps and cards' } });
+      if (x.ndone) pins.push({ kind: 'done', label: x.ndone + ' done', aria: x.ndone + ' steps done', pop: { tag: 'Done', title: x.ndone + ' steps done', lines: (x.recent || []).map(function (r) { return dShort(t(r[1]), now) + ': ' + r[0]; }), src: 'J8NIX steps marked done' } });
+      pins.push({ kind: waiting ? 'wait' : 'now', label: waiting ? 'Waiting' : 'Now', aria: 'Now: ' + st.label, pop: { tag: waiting ? 'Waiting' : 'Now', title: st.set ? st.label : short(p.name) + ' today', lines: [p.now, x.nopen ? x.nopen + ' open steps. Due first:' : ''].concat((x.open || []).map(function (o) { return o[0] + (o[1] ? ' (' + dShort(t(o[1]), now) + ')' : ''); })), src: 'J8NIX project page and steps', link: x.okwait ? { href: '/j8/review/', text: x.okwait + ' cards wait for your OK' } : null } });
+      if (p.next) pins.push({ kind: 'next', label: st.next || 'Next', aria: 'Next: ' + first(p.next), pop: { tag: 'Next', title: st.next ? 'Next stage: ' + st.next : 'What comes next', lines: [p.next], src: 'J8NIX project page' } });
+      if (p.milestone && !isNaN(mts)) { var mk = dayKey(mts), k = mk < today ? 'late' : mk === today ? 'today' : 'flag';
+        pins.push({ kind: k, label: k === 'today' ? 'Today' : dShort(mts, now), aria: 'Milestone: ' + msLabel(p.milestone), pop: { tag: k === 'late' ? 'Past its date' : 'Milestone', title: msLabel(p.milestone), lines: [p.milestone + (msLabel(p.milestone) !== cap(p.milestone) ? '' : ''), (k === 'today' ? 'Due today, ' : k === 'late' ? 'Was due ' : 'Due ') + dShort(mts, now) + '.'], src: 'J8NIX project milestone' } }); }
+      else if (pr) pins.push({ kind: 'proposed', label: dShort(t(pr.at), now), aria: 'Proposed milestone: ' + pr.text, pop: { tag: 'Proposed', title: pr.text, lines: ['By ' + dShort(t(pr.at), now) + '.', 'I propose this because J8NIX has no milestone for ' + short(p.name) + ' yet. It is not approved.'], src: 'my proposal' } });
+      else pins.push({ kind: 'unset', label: 'Not set', aria: 'No milestone set', pop: { tag: 'Not set', title: 'No milestone set', lines: [waiting ? 'It waits on: ' + first(p.next) : 'J8NIX has no milestone for this project yet.'], src: 'J8NIX project page' } });
+      var phrase = waiting ? 'Waiting for ' + first(p.next).replace(/^(\w)/, function (c) { return /^(Your|Their)\b/.test(first(p.next)) ? c.toLowerCase() : c.toLowerCase(); }) : phraseOf(p.now);
+      return { id: p.id, name: p.name, short: short(p.name), waiting: waiting, stage: st, phrase: phrase, pins: pins, okwait: x.okwait || 0, nopen: x.nopen || 0 };
     });
-
-    var fm = (money.payments || []).map(function (x) { return t(x.date); }).filter(function (x) { return !isNaN(x); }).sort()[0];
-    return { now: now, today: today, have: have, goal: GOAL, started: firstStart, firstMoney: fm, doneAll: doneAll, doNow: doNow, baseAt: base && base.chosen_at ? t(base.chosen_at) : NaN, stops: stops, horizons: horizons, projects: projects, lineNow: lineNow };
+    var fz = frozen.map(function (p) { var m = /(Parked|Back on)\s+(\d{1,2}\s\w{3})/.exec(p.now || ''); return { name: short(p.name), when: m ? m[2] : '', pop: { tag: 'Frozen', title: p.name, lines: [p.now, p.next && !/^None/.test(p.next) ? 'To bring it back: ' + p.next : ''], src: 'J8NIX project page' } }; });
+    var fin = ended.filter(function (p) { return p.status === 'done'; }).map(function (p) { return short(p.name); }), stop = ended.filter(function (p) { return p.status === 'killed'; }).map(function (p) { return short(p.name); });
+    return { now: now, started: started, startedBy: startedBy, doneAll: doneAll, counts: { moving: live.filter(function (p) { return p.status === 'active'; }).length, waiting: live.filter(function (p) { return p.status === 'waiting'; }).length, frozen: frozen.length, finished: fin.length, stopped: stop.length },
+      stops: stops, horizons: horizons, lanes: lanes, frozen: fz, ended: { pop: { tag: 'Ended', title: fin.length + ' finished, ' + stop.length + ' stopped', lines: ['Finished: ' + fin.join(', ') + '.', 'Stopped: ' + stop.join(', ') + '.'], src: 'J8NIX projects' } },
+      dest: (D.plans || []).slice(-1)[0] || null };
   }
 
-  /* ---------- live adapter: the same input from window.J8 ---------- */
+  /* ---------- live adapter: window.J8 is an object ---------- */
   function fromJ(J) {
     var api = typeof J === 'function' ? J() : J, s = function (f, d) { try { var v = f(); return v == null ? d : v; } catch (e) { return d; } };
-    var projects = s(function () { return api.projects.list(); }, []).filter(function (p) { return (p.status === 'active' || p.status === 'waiting') && !p.hidden; })
-      .sort(function (a, b) { return (Number(a.order) || 99) - (Number(b.order) || 99); })
-      .map(function (p) { return { id: p.id, name: p.name, status: p.status, stage: p.stage, now: p.now, next: p.next, milestone: p.milestone, milestone_at: p.milestone_at, milestone_by: p.milestone_by, stages: p.extra && p.extra.stages }; });
-    var work = {}, T = s(function () { return api.tasks.list(); }, []), A = s(function () { return api.approvals.list(); }, []);
-    projects.forEach(function (p) { work[p.id] = { started: null, nall: 0, ndone: 0, lastdone: null, recent: [] }; });
-    T.forEach(function (x) { var w = work[x.project_id]; if (!w) return; w.nall++; if (x.created_at && (!w.started || x.created_at < w.started)) w.started = x.created_at; if (x.status === 'done') { w.ndone++; if (x.done_at) w.recent.push([x.title, String(x.done_at).slice(0, 10)]); } });
-    A.forEach(function (a) { var w = work[a.product], c = a.created; if (!w || !c || !/^\d{4}/.test(c)) return; var iso = new Date(Date.parse(c)).toISOString(); if (!w.started || iso < w.started) w.started = iso; });
-    Object.keys(work).forEach(function (k2) { work[k2].recent.sort(function (a, b) { return String(b[1]).localeCompare(String(a[1])); }); work[k2].recent = work[k2].recent.slice(0, 3); });
-    var m = s(function () { return api.money.summary(); }, {}) || {};
-    var dayRow = s(function () { var d = api.raw('day') || {}, k2 = dayKey(Date.now()); return d[k2]; }, null), order = dayRow && (dayRow.plan || {}).order;
-    return { today: Array.isArray(order) ? order : null, projects: projects, work: work, plans: s(function () { return api.plans.list(); }, []), money: { booked_ils: m.booked_ils, updated_at: m.updated_at || m.updated, payments: (m.extra && m.extra.payments) || [] } };
+    var P = s(function () { return api.projects.list(); }, []), T = s(function () { return api.tasks.list(); }, []), A = s(function () { return api.approvals.list(); }, []);
+    var work = {}, today = dayKey(Date.now()), proposed = {};
+    P.forEach(function (p) { work[p.id] = { started: null, nall: 0, ndone: 0, recent: [], open: [], nopen: 0, okwait: 0 }; if (p.extra && p.extra.milestone_proposed) proposed[p.id] = p.extra.milestone_proposed; });
+    T.forEach(function (x) { var w = work[x.project_id]; if (!w) return; w.nall++; if (x.created_at && (!w.started || x.created_at < w.started)) w.started = x.created_at;
+      if (x.status === 'done') { w.ndone++; if (x.done_at) w.recent.push([x.title, String(x.done_at).slice(0, 10)]); }
+      else if (!/^(cancelled|killed|dropped)$/.test(x.status || '')) { w.nopen++; w.open.push([x.title, x.due || null, x.owner || '']); } });
+    var okAll = 0;
+    A.forEach(function (a) { if (a.status === 'pending') { okAll++; if (work[a.product]) work[a.product].okwait++; } var w = work[a.product], c = a.created; if (!w || !c || !/^\d{4}/.test(c)) return; var iso = new Date(Date.parse(c)).toISOString(); if (!w.started || iso < w.started) w.started = iso; });
+    Object.keys(work).forEach(function (k) { var w = work[k]; w.recent.sort(function (a, b) { return String(b[1]).localeCompare(String(a[1])); }); w.recent = w.recent.slice(0, 3);
+      w.open.sort(function (a, b) { return (/^dave$/i.test(b[2]) - /^dave$/i.test(a[2])) || String(a[1] || '9').localeCompare(String(b[1] || '9')); }); w.open = w.open.slice(0, 3); });
+    var plans = s(function () { return api.plans.list(); }, []).filter(function (p) { return /^M[35]:/.test(p.goal || ''); });
+    return { projects: P.map(function (p) { return { id: p.id, name: p.name, status: p.status, stage: p.stage, order: p.order, now: p.now, next: p.next, milestone: p.milestone, milestone_at: p.milestone_at, stages: p.extra && p.extra.stages }; }), work: work, proposed: proposed, plans: plans.map(function (p) { return { id: p.id, goal: p.goal, deadline: p.deadline, chosen_at: p.chosen_at }; }), okwait_all: okAll };
   }
 
   /* ---------- render ---------- */
   var ICON = {
-    done: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.3l2.8 2.8 6.2-6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    flag: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 14V2.5M4 3h7.5l-2 2.6 2 2.6H4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>'
+    done: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.3l2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    flag: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 14V2.5M4.5 3h7l-2 2.6 2 2.6h-7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg>',
+    wait: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5v7M10.5 4.5v7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'
   };
-  function pinHtml(kind, id, aria, extra) { return '<button type="button" class="pin k-' + kind + (extra || '') + '" data-tl="' + id + '" aria-label="' + esc(aria) + '">' + (kind === 'done' ? ICON.done : kind === 'flag' || kind === 'late' ? ICON.flag : '') + '</button>'; }
+  function pinHtml(kind, id, aria) { var ic = kind === 'done' ? ICON.done : /^(flag|late|today|proposed|far|dest)$/.test(kind) ? ICON.flag : kind === 'wait' ? ICON.wait : ''; return '<button type="button" class="pin k-' + kind + '" data-tl="' + id + '" aria-label="' + esc(aria) + '">' + ic + '</button>'; }
 
   function html(M) {
-    var POP = [], add = function (p) { POP.push(p); return POP.length - 1; };
+    var POP = [], add = function (p) { POP.push(p); return POP.length - 1; }, c = M.counts;
     var n = M.stops.length, nowI = M.stops.findIndex(function (s) { return s.kind === 'now'; });
-    var o = '<header class="tl-head"><h1>' + (M.goal ? 'Where we are on the way to ' + ils(M.goal) : 'Where we are') + '</h1><p>' + (isNaN(M.started) ? '' : 'Started ' + dShort(M.started, M.now) + '. ') + (isNaN(M.firstMoney) ? '' : 'First money in ' + dShort(M.firstMoney, M.now) + '. ') + M.doneAll + ' steps done. Today ' + ils(M.have) + (M.goal ? ' of ' + ils(M.goal) : '') + ' collected.</p></header>';
-    o += '<section class="tl-main" aria-labelledby="tl-m"><h2 id="tl-m">The main goal, from the first pin to the far flag</h2>'
-      + '<ol class="route" style="--n:' + n + ';--done:' + ((nowI + 0.5) / n * 100).toFixed(2) + '%">';
+    var o = '<header class="tl-head"><h1>Everything 3Shamrocks, step by step</h1><p>' + (isNaN(M.started) ? '' : 'Started ' + dShort(M.started, M.now) + '. ') + M.doneAll + ' steps done. ' + c.moving + ' projects moving, ' + c.waiting + ' waiting, ' + c.frozen + ' frozen.</p></header>';
+    o += '<section class="tl-main" aria-labelledby="tl-m"><h2 id="tl-m">The mission line</h2><ol class="route" style="--n:' + n + ';--done:' + ((nowI + 0.5) / n * 100).toFixed(2) + '%">';
     M.stops.forEach(function (s) {
-      var id = add(s.pop), kd = s.kind === 'now' ? 'now' : s.next ? 'next' : s.m && s.kind === 'plan' ? 'flag' : s.kind;
-      o += '<li class="stop s-' + kd + '">' + pinHtml(kd, id, s.pop.title + ', ' + dShort(s.ts, M.now) + ', ' + s.pop.tag) + '<span class="sd">' + esc(s.kind === 'now' ? 'Today' : (s.plan ? 'by ' : '') + dShort(s.ts, M.now)) + (s.m ? ' <b>' + esc(s.m) + '</b>' : '') + '</span><span class="sw">' + esc(s.w.replace(/^Goal: /, '')) + '</span>' + (s.kind === 'now' ? '<span class="here">You are here</span>' + (M.doNow ? '<span class="dn"><b>' + esc(M.doNow.label) + ':</b> ' + esc(M.doNow.text) + '</span>' : '') : s.next ? '<span class="nx">Next</span>' : '') + '</li>';
+      var id = add(s.pop), kd = s.kind === 'flag' && s.next ? 'next' : s.kind;
+      o += '<li class="stop s-' + kd + '">' + pinHtml(kd === 'next' ? 'flag' : kd, id, s.w + ', ' + s.top) + '<span class="sd">' + esc(s.top) + '</span><span class="sw">' + esc(s.w) + '</span>'
+        + (s.here ? '<span class="here">You are here</span>' + (s.doNow ? '<span class="dn"><b>' + esc(s.doNow.label) + ':</b> ' + esc(s.doNow.text) + '</span>' : '') : s.next ? '<span class="nx">Next</span>' : '') + '</li>';
     });
-    o += '</ol><p class="tlkey" aria-hidden="true"><span><i class="pin k-done"></i>Done</span><span><i class="pin k-now"></i>Now</span><span><i class="pin k-next"></i>Next</span><span><i class="pin k-plan"></i>Target</span><span><i class="pin k-flag"></i>Milestone</span><span><i class="pin k-proposed"></i>Proposed</span></p></section>';
+    o += '</ol><p class="tlkey" aria-hidden="true"><span><i class="pin k-done"></i>Done</span><span><i class="pin k-now"></i>Today</span><span><i class="pin k-flag"></i>Milestone</span><span><i class="pin k-proposed"></i>Proposed</span><span><i class="pin k-dest"></i>Destination</span></p></section>';
     o += '<section class="tl-hz" aria-labelledby="tl-h"><h2 id="tl-h">Where we want to be</h2><ol class="hz">';
-    M.horizons.forEach(function (h) { var id = add(h.pop); o += '<li><button type="button" class="hzb h-' + h.kind + '" data-tl="' + id + '"><span class="hl">' + esc(h.label) + '</span><span class="hd">' + esc(h.date) + '</span><b>' + esc(h.big) + '</b><span class="hs">' + esc(h.sub) + '</span></button></li>'; });
-    o += '</ol><p class="fine">The plan line is a straight line between the checkpoints you approved' + (isNaN(M.baseAt) ? '' : ' on ' + dShort(M.baseAt, M.now)) + '. It is my projection, not money in the bank.</p></section>';
+    M.horizons.forEach(function (h) { var id = add(h.pop); o += '<li><button type="button" class="hzb h-' + h.kind + '" data-tl="' + id + '"><span class="hl">' + esc(h.label) + '</span><span class="hd">' + esc(h.date) + '</span><b>' + esc(h.big) + '</b><span class="hs">' + esc(h.sub || '') + '</span></button></li>'; });
+    o += '</ol></section>';
     o += '<section class="tl-proj" aria-labelledby="tl-p"><h2 id="tl-p">Every project on its own route</h2><ul class="prs">';
-    M.projects.forEach(function (p) {
-      var np = p.pins.length, ni = p.pins.findIndex(function (x) { return x.kind === 'now'; });
-      o += '<li class="pr' + (p.waiting ? ' wait' : '') + '"><div class="pn"><b>' + esc(p.name) + '</b><em>' + esc(p.stage ? (p.waiting ? 'Waiting, ' : '') + p.of + ': ' + p.stage : 'Stage not set') + '</em><span>' + esc(p.phrase) + '</span></div><ol class="tlmini" style="--n:' + np + ';--done:' + (ni < 0 ? 0 : ((ni + 0.5) / np * 100)).toFixed(2) + '%">';
-      p.pins.forEach(function (x) { var id = add(x.pop); o += '<li class="mp mk-' + x.kind + (x.start ? ' m-start' : '') + (x.flag ? ' m-flag' : '') + '">' + pinHtml(x.kind, id, (x.start ? 'Start: ' : x.flag ? 'Milestone: ' : 'Stage: ') + x.pop.title + ', ' + x.pop.tag) + '<span class="ml">' + esc(x.start || x.flag ? x.label : '') + '</span></li>'; });
+    M.lanes.forEach(function (p) {
+      var np = p.pins.length, ni = p.pins.findIndex(function (x) { return x.kind === 'now' || x.kind === 'wait'; });
+      o += '<li class="pr' + (p.waiting ? ' wait' : '') + '"><div class="pn"><b>' + esc(p.short) + '</b><em>' + esc((p.waiting ? 'Waiting. ' : '') + p.stage.label) + '</em><span>' + esc(p.phrase) + '</span>'
+        + (p.okwait ? '<a class="okc" href="/j8/review/">' + p.okwait + ' wait for your OK</a>' : '') + '</div><ol class="tlmini" style="--n:' + np + ';--done:' + (ni < 0 ? 0 : ((ni + 0.5) / np * 100)).toFixed(2) + '%">';
+      p.pins.forEach(function (x) { var id = add(x.pop); o += '<li class="mp mk-' + x.kind + '">' + pinHtml(x.kind, id, x.aria) + '<span class="ml">' + esc(x.label) + '</span></li>'; });
       o += '</ol></li>';
     });
     o += '</ul></section>';
-    o += '<dialog class="tl-pop" id="tl-pop" aria-labelledby="tl-pt"><form method="dialog"><p class="pt"><span class="tag"></span></p><h3 id="tl-pt"></h3><div class="tlpl"></div><p class="ps"></p><button class="x" value="close">Close</button></form></dialog>';
+    o += '<section class="tl-frz" aria-labelledby="tl-f"><h2 id="tl-f">Frozen until you bring them back</h2><ul class="fz">';
+    M.frozen.forEach(function (f) { var id = add(f.pop); o += '<li><button type="button" class="fzb" data-tl="' + id + '"><b>' + esc(f.name) + '</b>' + (f.when ? '<span>since ' + esc(f.when) + '</span>' : '') + '</button></li>'; });
+    o += '</ul><button type="button" class="endb" data-tl="' + add(M.ended.pop) + '">' + esc(M.ended.pop.title) + '</button></section>';
+    o += '<dialog class="tl-pop" id="tl-pop" aria-labelledby="tl-pt"><form method="dialog"><p class="pt"><span class="tag"></span></p><h3 id="tl-pt"></h3><div class="tlpl"></div><p class="pl2"></p><p class="ps"></p><button class="x" value="close">Close</button></form></dialog>';
     return { html: '<div class="tl">' + o + '</div>', pops: POP };
   }
 
@@ -208,14 +202,15 @@
     root.addEventListener('click', function (e) {
       var b = e.target.closest('[data-tl]'); if (!b) { if (e.target === dlg) dlg.close(); return; }
       var p = r.pops[Number(b.getAttribute('data-tl'))]; if (!p) return;
-      var tag = dlg.querySelector('.tag'); tag.textContent = p.tag; tag.className = 'tag t-' + String(p.tag).toLowerCase().replace(/\s+/g, '-');
+      var tag = dlg.querySelector('.tag'); tag.textContent = p.tag; tag.className = 'tag t-' + String(p.tag).toLowerCase().replace(/[^a-z]+/g, '-');
       dlg.querySelector('h3').textContent = p.title;
       dlg.querySelector('.tlpl').innerHTML = (p.lines || []).filter(Boolean).map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('');
+      dlg.querySelector('.pl2').innerHTML = p.link ? '<a href="' + esc(p.link.href) + '">' + esc(p.link.text) + '</a>' : '';
       dlg.querySelector('.ps').textContent = p.src ? 'Source: ' + p.src : '';
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
     });
     return r;
   }
 
-  window.J8TL = { VER: '1.1.2', model: model, fromJ: fromJ, html: html, mount: mount };
+  window.J8TL = { VER: '2.0.0', model: model, fromJ: fromJ, html: html, mount: mount };
 })();
