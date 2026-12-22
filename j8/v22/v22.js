@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '23.1.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '23.2.2', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -548,11 +548,11 @@
   function moved(p) { if (!MV[p.id]) MV[p.id] = moved0(p); return MV[p.id]; }
   function moved0(p) {   /* the last real move: newest of a step done, a message sent, a team run that moved it. Lead cards are left out: the daily
      due-date check rewrites them every morning, which is not progress. */
-    var best = { ts: NaN, what: '' };
-    function take(ts, what) { if (!isNaN(ts) && ts <= Date.now() + 6e4 && (isNaN(best.ts) || ts > best.ts)) best = { ts: ts, what: what }; }
-    memo('tasksL', function () { return safe(function () { return J().tasks.list(); }, []) || []; }).forEach(function (k) { if (k.project_id === p.id && k.status === 'done') take(t(k.done_at), 'step done'); });
-    memo('apL', function () { return safe(function () { return J().approvals.list(); }, []) || []; }).forEach(function (a) { if (a.product === p.id && a.status === 'sent') take(t(a.sent_at), 'message sent'); });
-    memo('runsL', function () { return safe(function () { return J().runs.list(); }, []) || []; }).forEach(function (r) { if (r.moved && (r.project === p.id || (r.projects || []).indexOf(p.id) >= 0)) take(t(r.ended || r.started), 'team moved it'); });
+    var best = { ts: NaN, what: '', label: '' };
+    function take(ts, what, label) { if (!isNaN(ts) && ts <= Date.now() + 6e4 && (isNaN(best.ts) || ts > best.ts)) best = { ts: ts, what: what, label: label || '' }; }
+    memo('tasksL', function () { return safe(function () { return J().tasks.list(); }, []) || []; }).forEach(function (k) { if (k.project_id === p.id && k.status === 'done') take(t(k.done_at), 'step done', tShow(k)); });
+    memo('apL', function () { return safe(function () { return J().approvals.list(); }, []) || []; }).forEach(function (a) { if (a.product === p.id && a.status === 'sent') take(t(a.sent_at), 'message sent', a.kind === 'post' ? 'Post published' : a.kind === 'application' ? 'Job form sent' : 'Email sent'); });
+    memo('runsL', function () { return safe(function () { return J().runs.list(); }, []) || []; }).forEach(function (r) { if (r.moved && (r.project === p.id || (r.projects || []).indexOf(p.id) >= 0)) take(t(r.ended || r.started), 'team moved it', r.name ? 'Team run: ' + clean(r.name) : 'Team moved it'); });
     return best;
   }
   function ago(ts) {
@@ -583,11 +583,20 @@
   }
   function boardRow(p) {
     var key = 'pg:' + p.id, op = !!S.open[key], mv = moved(p), pc = pace(p, mv), w = waits(p), g = stg(p), ph = nothing(p.next) ? '' : first(p.next);
+    var det = op ? boardDet(p, mv, g) : '';
+    return '<li class="brow ' + pc + (op ? ' open' : '') + '"><button type="button" class="bline" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '">'
+      + '<span class="bn"><span class="pdot"></span><span class="nm" dir="auto">' + esc(short(p.name)) + '</span>' + (ph ? '<span class="ph" dir="auto">' + esc(cut(ph, 70)) + '</span>' : '') + '</span>'
+      + trackHtml(p)
+      + '<span class="mv">' + esc(grp(p) === 'active' ? ago(mv.ts) : 'Last update ' + (upd(p) || 'not recorded')) + '</span>'
+      + '<span class="wo ' + w.c + '">' + (w.c === 'you' ? (w.n ? 'You (' + w.n + ')' : 'You') : esc(w.w)) + '</span>' + chev() + '</button>' + det + '</li>';
+  }
+  function boardDet(p, mv, g) {   /* 23.2.0: the opened project, shared by the board and the home's Projects */
     var det = '';
-    if (op) {
+    {
       var wk = work(p), f = flow(p.id), full;
       S.open['pgx:' + p.id] = true; full = projRow(p, 'pgx'); delete S.open['pgx:' + p.id];
-      var inner = (/<div class="det"[\s\S]*<\/div><\/li>$/.exec(full) || [''])[0].replace(/<\/li>$/, '').replace(stageLine(p), '');
+      var inner = (/<div class="det"[\s\S]*<\/div><\/li>$/.exec(full) || [''])[0].replace(/<\/li>$/, '').replace(stageLine(p), '')
+      inner = inner.replace(/\s*\((?:batch|group)\s+[a-z0-9]+(?:-[a-z0-9]+)+\)/gi, '').replace(/\b(batch|group)\s+[a-z0-9]*\d[a-z0-9]*(?:-[a-z0-9]+)+\b/gi, '$1');   /* 23.2.0: no internal ids on screen */
       det = '<div class="drill">'
         + '<div class="facts">'
         + '<div><span>Stage</span><b>' + (g ? (g.i + 1) + ' of ' + g.N + ', ' + esc(g.ST[g.i]) : 'Not set') + '</b>' + (g && g.i < g.N - 1 ? '<small>Next: ' + esc(g.ST[g.i + 1]) + '</small>' : '') + '</div>'
@@ -596,11 +605,7 @@
         + '<div><span>Last 7 days</span><b>' + (!f ? 'Not available' : f.sent ? f.sent + ' sent' : 'Nothing sent') + '</b>' + (f && (f.sent || f.ans) ? '<small>' + flowTxt(f) + '</small>' : '') + '</div>'
         + '</div>' + inner + '</div>';
     }
-    return '<li class="brow ' + pc + (op ? ' open' : '') + '"><button type="button" class="bline" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '">'
-      + '<span class="bn"><span class="pdot"></span><span class="nm" dir="auto">' + esc(short(p.name)) + '</span>' + (ph ? '<span class="ph" dir="auto">' + esc(cut(ph, 70)) + '</span>' : '') + '</span>'
-      + trackHtml(p)
-      + '<span class="mv">' + esc(grp(p) === 'active' ? ago(mv.ts) : 'Last update ' + (upd(p) || 'not recorded')) + '</span>'
-      + '<span class="wo ' + w.c + '">' + (w.c === 'you' ? (w.n ? 'You (' + w.n + ')' : 'You') : esc(w.w)) + '</span>' + chev() + '</button>' + det + '</li>';
+    return det;
   }
 
   /* ---------- 22.2.0 (17 Dec 2026, Dave Markovich: "I have no "lead" follow up, I'm blind to all processes and need to know what's happening,
@@ -728,6 +733,70 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
             + (x.manual && !x.ap && !x.prod && !x.task ? '<button type="button" class="btn txt" data-x="tdone" data-id="' + o.i + '" data-t="' + esc(clean(x.t)) + '">' + icon('ok') + 'Done</button>' : '') + '</div></div>' : '')
           + '</li>';
       }).join('') + '</ol></section>';
+  }
+
+  /* ---------- 23.2.0 (22 Dec 2026, home piece 3): Projects. One line per project: its logo, the next step, the stage, the last real thing done,
+     and whether it is on time or behind, with the reason. Projects that wait on him come first, then the ones behind. Six lines, the rest one tap away.
+     Behind = a step past its due date, or no real move for 7 days or more. No money anywhere. The old board stays on the old Progress screen. */
+  var LOGO = { 'p-a11y': 'curb', 'p-listd': 'listd', 'p-shomer': 'shomer', 'p-command': 'shomer', 'p-tnufa': 'shomer', 'p-services': 'studio', 'p-site': 'studio', 'p-gumroad': 'studio', 'p-payments': 'studio', 'p-j8nix': 'j8nix' };
+  function logoHtml(p) {
+    var f = LOGO[p.id];
+    if (f) return '<img class="plogo" src="logos/' + f + '.png?v=1" alt="" width="32" height="32" loading="lazy">';
+    var nm = short(p.name), ini = (nm.match(/[A-Za-z\u0590-\u05FF0-9]/) || ['?'])[0].toUpperCase();
+    return '<span class="plogo mono" aria-hidden="true">' + esc(ini) + '</span>';
+  }
+  function lateStep(p) {   /* the oldest open step of this project past its due day */
+    var now = Date.now(), L = memo('tasksL', function () { return safe(function () { return J().tasks.list(); }, []) || []; }).filter(function (k) {
+      if (k.project_id !== p.id || k.status === 'done' || k.status === 'dropped') return false; var d = t(k.due); return !isNaN(d) && d + DAY < now; });
+    L.sort(function (a, b) { return t(a.due) - t(b.due); }); return L[0] || null;
+  }
+  function onTime(p, mv) {
+    var pc = pace(p, mv), ls = lateStep(p), d = isNaN(mv.ts) ? null : Math.floor((Date.now() - mv.ts) / DAY);
+    if (grp(p) === 'waiting') return { c: 'out', w: 'Outside answer', why: 'Waits for an answer from outside.' };
+    if (ls) return { c: 'bad', w: 'Behind', why: 'A step was due ' + dShort(t(ls.due)) + ': ' + cut(tShow(ls), 60) };
+    if (pc === 'stuck') return { c: 'bad', w: 'Behind', why: d == null ? 'No real move recorded yet.' : 'No real move for ' + d + ' days.' };
+    if (pc === 'slow') return { c: 'slow', w: 'Quiet ' + d + ' days', why: 'Quiet for ' + d + ' days.' };
+    return { c: 'ok', w: 'On time', why: 'Moved in the last 2 days.' };
+  }
+  function projLine(p) {
+    var key = 'hp:' + p.id, op = !!S.open[key], mv = moved(p), g = stg(p), w = waits(p), ot = onTime(p, mv), nx = nothing(p.next) ? '' : first(p.next);
+    var last = isNaN(mv.ts) ? 'Nothing done yet on record' : 'Done ' + dShort(mv.ts) + ': ' + (mv.label || mv.what);
+    return '<li class="pl2 ' + ot.c + (op ? ' open' : '') + '"><button type="button" class="pline" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '">'
+      + logoHtml(p)
+      + '<span class="pn"><span class="nm" dir="auto">' + esc(short(p.name)) + (w.c === 'you' ? ' <em class="yb">You' + (w.n ? ' ' + w.n : '') + '</em>' : '') + '</span>'
+      + '<span class="pnx" dir="auto">' + (nx ? 'Next: ' + esc(cut(nx, 90)) : 'Next step not set') + '</span></span>'
+      + '<span class="ps">' + (g ? esc(g.ST[g.i]) + ' <small>' + (g.i + 1) + ' of ' + g.N + '</small>' : 'Stage not set') + '</span>'
+      + '<span class="pd" dir="auto">' + esc(cut(last, 64)) + '</span>'
+      + '<span class="pt ' + ot.c + '" title="' + esc(ot.why) + '">' + esc(ot.w) + '</span>' + chev() + '</button>'
+      + (op ? '<div class="pwhy"><b>' + esc(ot.w) + ':</b> ' + esc(ot.why) + '</div>' + boardDet(p, mv, g) : '') + '</li>';
+  }
+
+  /* 23.2.0: phone reminders reach only devices that turned them on; this line shows on a device that has not */
+  function pushLine() {
+    var P = safe(function () { return J().push; }, null);
+    if (!P || !safe(function () { return P.supported(); }, false)) return '';
+    if (S.pushOn === undefined) { S.pushOn = null; P.enabled().then(function (v) { S.pushOn = !!v; if (!v) render(); }, function () { S.pushOn = true; }); return ''; }
+    if (S.pushOn !== false) return '';
+    return '<p class="pushl"><span>Reminders for steps with a deadline can reach this device. They come at most 3 times a day, never at night or on Shabbat.</span><button type="button" class="pri2" data-x="push">Turn on reminders</button></p>';
+  }
+  function vProjHome() {
+    var A = projAll(), act = A.filter(function (p) { return !p.hidden && (grp(p) === 'active' || grp(p) === 'waiting'); });
+    var rk = function (p) { var o = onTime(p, moved(p)); return (waits(p).c === 'you' ? 0 : 4) + (o.c === 'bad' ? 0 : o.c === 'slow' ? 1 : o.c === 'out' ? 3 : 2); };
+    act.sort(function (a, b) { return rk(a) - rk(b) || byOrder(a, b); });
+    var rest = A.filter(function (p) { return !p.hidden && act.indexOf(p) < 0; });
+    var O = act.map(function (p) { return onTime(p, moved(p)).c; }), bad = O.filter(function (c) { return c === 'bad'; }).length, ok = O.filter(function (c) { return c === 'ok'; }).length;
+    var all = !!S.more['hp:all'], L = all ? act : act.slice(0, 6);
+    var h = '<section class="sec projs"><h2>Projects <span class="c">' + act.length + '</span></h2>'
+      + '<p class="sum">' + [ok ? ok + ' on time' : '', bad ? bad + ' behind' : '', act.length - ok - bad ? (act.length - ok - bad) + ' quiet or waiting outside' : ''].filter(Boolean).join(', ') + '. Yours first, then the ones behind.</p>'
+      + '<div class="phead" aria-hidden="true"><span></span><span>Project and next step</span><span>Stage</span><span>Last thing done</span><span>On time?</span><span></span></div>'
+      + (L.length ? '<ul class="plist">' + L.map(projLine).join('') + '</ul>' : '<p class="calm">No active projects.</p>');
+    if (act.length > 6) h += '<button type="button" class="more" data-x="more" data-id="hp:all">' + (all ? 'Show fewer' : 'Show all ' + act.length) + '</button>';
+    if (rest.length) {
+      var o2 = !!S.more['g:rest'];
+      h += '<button type="button" class="more" data-x="more" data-id="g:rest">' + (o2 ? 'Hide paused and finished' : 'Paused, frozen and finished: ' + rest.length) + '</button>'
+        + (o2 ? '<ul class="list">' + rest.sort(byOrder).map(function (p) { return projRow(p, 'pr'); }).join('') + '</ul>' : '');
+    }
+    return h + '</section>';
   }
   function vBoard() {   /* 23.0.0: the board, shared by the new home and the old Progress screen */
     var A = projAll(), act = A.filter(function (p) { return !p.hidden && (grp(p) === 'active' || grp(p) === 'waiting'); }).sort(function (a, b) { return (need(b) - need(a)) || byOrder(a, b); });
@@ -860,9 +929,9 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var hr = Number(safe(function () { return new Date().toLocaleTimeString('en-GB', { hour: '2-digit', hour12: false, timeZone: TZ }); }, '12'));
     var W = waitList(), now = W.L[0] || null, rest = W.L.slice(1), dr = !now && W.other;
     var h = '<div class="hello"><h1>' + (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + ', Dave Markovich</h1><p>' + esc(d) + '</p></div>';
-    h += '<div class="chg"><p><b>New:</b> Leads moving shows every stage with its count. Projects come next.</p>' + notes('t:rq-1222-home', 'What should change on this home?', 'Tell me what to change') + '</div>';
+    h += '<div class="chg"><p><b>New:</b> Projects show every next step and whether it is on time or behind, with the reason.</p>' + notes('t:rq-1222-home', 'What should change on this home?', 'Tell me what to change') + '</div>';
     h += '<div class="ops">' + vNow(now, W.other) + vWait(W, rest, dr) + '</div>';
-    h += vPipe() + vBoard();
+    h += vPipe() + vProjHome();   /* pushLine() waits: the older approval alerts send about 200 a day and must follow the 3-a-day rule first */
     h += '<p class="team1"><a href="#progress">Open the old Progress screen</a><a href="#talk">Write to the team</a></p>';
     return h;
   }
@@ -948,6 +1017,12 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     if (x === 'pop') { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); openPop(b.getAttribute('href'), b.getAttribute('data-t') || 'J8NIX', b.getAttribute('data-full')); return; }
     if (x === 'open') { S.open[id] = !S.open[id]; render(true); return; }
     if (x === 'more') { S.more[id] = !S.more[id]; render(true); return; }
+    if (x === 'push') {   /* 23.2.0: turn on phone reminders on this device (the device asks for permission) */
+      b.disabled = true;
+      J().push.enable().then(function () { S.pushOn = true; toast('Reminders are on for this device.', null, false, 5000); render(true); },
+        function (er) { b.disabled = false; toast(er && er.code === 'denied' ? 'This device said no to notifications. You can allow them in its settings.' : er && er.code === 'unsupported' ? 'This browser cannot show reminders. Open J8NIX from the installed app.' : 'Could not turn on reminders. Try again.', null, true); });
+      return;
+    }
     if (x === 'fix') { S.typed[id] = 'Please fix ' + (b.getAttribute('data-n') || 'this helper') + '. It reported a problem on its last run.'; S.open['n:' + id] = true; render(true); var ta = pg.querySelector('form[data-k="' + id + '"] textarea'); if (ta) ta.focus(); return; }
     if (x === 'tdone') {   /* 22.3.0: a Today step with nothing J8NIX can check: kept on this phone, and the team is told */
       try { localStorage.setItem('j8today:' + todayKey() + ':' + id, '1'); } catch (e2) { }

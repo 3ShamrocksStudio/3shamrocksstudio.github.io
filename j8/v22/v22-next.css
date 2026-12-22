@@ -485,3 +485,8 @@ a{color:var(--ink)}
   .pt{justify-self:start}
 }
 @media (prefers-reduced-motion:reduce){.pline .chev{transition:none}}
+.pushl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0 0;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);font-size:14px;color:var(--ink-2)}
+.pushl span{flex:1 1 260px}
+.pushl .pri2{all:unset;cursor:pointer;font:700 14px/1 "Heebo",sans-serif;color:#fff;background:var(--indigo);border-radius:10px;padding:11px 16px}
+.pushl .pri2:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.projs .more{margin:12px 18px 0 0}
