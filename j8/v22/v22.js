@@ -38,8 +38,11 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '22.3.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
-  var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };   /* typed: what you wrote and have not sent, per box */
+  var VER = '22.3.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
+  /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
+  try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
+  function saveTyped() { try { localStorage.setItem('j8v22:typed', JSON.stringify(S.typed)); } catch (e1) { } }   /* typed: what you wrote and have not sent, per box */
   var pg = document.getElementById('pg');
 
   /* ---------- helpers ---------- */
@@ -758,6 +761,7 @@
     var f = e.target.closest && e.target.closest('form'); if (f && f.id === 'ask' && e.target.name === 'p') { S.typed.askP = e.target.value; return; } if (!f || e.target.name !== 't' || f.closest('.pop')) return;
     var k = f.id === 'ask' ? 'ask' : f.getAttribute('data-k'); if (!k) return;
     if (e.target.value.trim()) S.typed[k] = e.target.value; else delete S.typed[k];
+    saveTyped();
   });
   function route() { var h = (location.hash || '#home').slice(1), sid = (/^today\/([\w-]{1,80})$/.exec(h) || [])[1]; if (sid) { h = 'today'; S.open['s:' + sid] = true; S.more.steps = true; }
     S.tab = ROUTES.indexOf(h) >= 0 ? h : 'home'; last = ''; var to = document.getElementById('toast'); if (to) to.className = 'toast'; render(true); var el = sid && document.querySelector('[data-id="s:' + sid + '"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' }); else window.scrollTo(0, 0); }
@@ -809,7 +813,7 @@
     else if (k.indexOf('p:') === 0) proj = k.slice(2);
     else if (k.indexOf('t:') === 0) { task = k.slice(2); var tk = safe(function () { return J().tasks.get(task); }, null); proj = (tk && tk.project_id) || 'p-general'; }
     else if (k.indexOf('r:') === 0) { proj = 'p-general'; var rr = (safe(function () { return J().routines.list(); }, []) || []).filter(function (x) { return x.id === k.slice(2); })[0]; if (rr) txt = clean(rr.name || rr.arm) + ': ' + txt; }
-    J().inbox.send(proj, txt, task).then(function () { f.elements.t.value = ''; delete S.typed[f.id === 'ask' ? 'ask' : k]; btn.disabled = false; render(true); toast('Saved at ' + hhmm(Date.now()) + '. Sent to the ' + (proj === 'p-general' ? 'whole team' : projName(proj) + ' team') + '. The team usually answers within the hour.', null, false, 9000); },
+    J().inbox.send(proj, txt, task).then(function () { f.elements.t.value = ''; delete S.typed[f.id === 'ask' ? 'ask' : k]; saveTyped(); btn.disabled = false; render(true); toast('Saved at ' + hhmm(Date.now()) + '. Sent to the ' + (proj === 'p-general' ? 'whole team' : projName(proj) + ' team') + '. The team usually answers within the hour.', null, false, 9000); },
       function () { btn.disabled = false; toast('Not sent. Your words are still in the box. Try again.', null, true); });
   });
   window.addEventListener('hashchange', route);

@@ -1,5 +1,5 @@
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
-   J8NIX review 1.25.7 (18 Dec 2026: after Approve all ready, held cards say their send day). 1.25.6 (18 Dec 2026: drafts the gate held, failed or killed stay out of every batch, so the only bulk Approve covers gate-passed drafts). 1.25.5 (18 Dec 2026: Approve all ready holds only drafts the independent gate passed, never the ones it held for Dave; the team's questions show again). 1.25.4 (18 Dec 2026: the live page now reads each draft's extra fields, which the data layer lays flat, so the Approve all ready box and the batches show for real). 1.25.3 (18 Dec 2026: a draft row's own batch column no longer passes for a batch item (items use isB), which
+   J8NIX review 1.25.8 (22 Dec 2026: no box loses what you type: the page never redraws while any box has focus or unsent words, every draft is kept on the device until sent, no silent cut at 400 characters). 1.25.7 (18 Dec 2026: after Approve all ready, held cards say their send day). 1.25.6 (18 Dec 2026: drafts the gate held, failed or killed stay out of every batch, so the only bulk Approve covers gate-passed drafts). 1.25.5 (18 Dec 2026: Approve all ready holds only drafts the independent gate passed, never the ones it held for Dave; the team's questions show again). 1.25.4 (18 Dec 2026: the live page now reads each draft's extra fields, which the data layer lays flat, so the Approve all ready box and the batches show for real). 1.25.3 (18 Dec 2026: a draft row's own batch column no longer passes for a batch item (items use isB), which
    stopped the page on rows like push-1218; the ready box links to its shared wording when it also waits below as one batch).
    1.25.1 (18 Dec 2026, Dave Markovich: "Approve it yourself... Lead real results and progression today": one
    "Approve all ready" box on top lists every first email that passed the wording check, the last-sent check and an independent
@@ -33,7 +33,12 @@
     ['list', 'pending', 'held'].forEach(function (k) { var f = A[k]; if (typeof f === 'function') A[k] = function () { return (f.apply(A, arguments) || []).map(ex); }; });
     var raw = J8.raw; if (typeof raw === 'function') J8.raw = function (c) { var o = raw.apply(J8, arguments); if ((c === 'approvals' || c === 'tasks') && o) { var m = {}; Object.keys(o).forEach(function (k) { m[k] = ex(o[k]); }); return m; } return o; };
   })();
-  var items = [], done = {}, i = 0, ready = false, drafts = {}, receipt = null, signedOut = false, mail = '';   /* 1.2.0: drafts = your unsent words per item; receipt = the note you just sent */
+  var items = [], done = {}, i = 0, ready = false, drafts = {}, receipt = null, signedOut = false, mail = '';
+  /* 1.25.8 (22 Dec 2026, Dave Markovich: "I try to type in comments and multiple times it's deleting everything I wrote"): every unsent word is
+     kept on this device as you type (j8rv:drafts) and comes back after a refresh, a crash or a new visit, until it is sent. */
+  var DK = 'j8rv:drafts';
+  try { var d0 = JSON.parse(localStorage.getItem(DK) || '{}'); if (d0 && typeof d0 === 'object') drafts = d0; } catch (e0) { }
+  function saveDrafts() { try { var o = {}; Object.keys(drafts).forEach(function (k) { if (k !== 'undefined' && drafts[k] && String(drafts[k]).trim()) o[k] = drafts[k]; }); localStorage.setItem(DK, JSON.stringify(o)); } catch (e1) { } }   /* 1.2.0: drafts = your unsent words per item; receipt = the note you just sent */
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var Q = new URLSearchParams(location.search), ONE = Q.get('id'), PROJ = Q.get('p'), EMBED = Q.get('embed') === '1' && window.parent !== window;
   if (EMBED) document.documentElement.classList.add('embedded');   /* 1.10.0: the popup bar already shows J8NIX */
@@ -220,10 +225,10 @@
     var TN = L.reduce(function (t, a) { var m0 = noteOf(a), x0 = m0 && NOTE_ALL.test(m0.text) && /^Note on all (\d+)/.exec(m0.text); return t + (x0 ? +x0[1] : 1); }, 0);
     box.innerHTML = '<button type="button" aria-expanded="' + open + '">' + TN + ' ' + (TN === 1 ? TW.slice(0, -1) + ' is' : TW + ' are') + ' being redone after your note' + (L.length === 1 ? '' : 's') + '. ' + (TN === 1 ? 'It comes' : 'They come') + ' back here.</button><ul>'
       + L.map(function (a) { var m = noteOf(a), r = lastLine(m.reply), bg = NOTE_ALL.test(m.text) && a.extra && a.extra.template_group, rd = bg ? redoneN(bg, m) : 0;
-        var x = openT[a.id] ? ' class="x"' : '';
+        if (drafts['tn:' + a.id]) openT[a.id] = true; var x = openT[a.id] ? ' class="x"' : '';
         var tt0 = NOTE_ALL.test(m.text) ? 'All ' + (+(/^Note on all (\d+)/.exec(m.text) || [])[1] || '') + ' ' + ((/^Note on all \d+ (\w+)/.exec(m.text) || [])[1] || 'drafts') + ' written the same way' : tg(a) ? pname(a) : title(a);
         return '<li' + x + ' data-id="' + esc(a.id) + '"><button type="button" aria-expanded="' + !!openT[a.id] + '"><b dir="auto">' + esc(tt0) + '</b><span dir="auto">You wrote at ' + esc(hm(m.at)) + ': ' + esc(plain(m.text).split('\n')[0]) + (/\n\nMy change to the shared text/.test(m.text) ? ' (with your change to the shared text)' : '') + '</span></button>'
-          + '<div class="tx"><p dir="auto">' + esc(r ? 'Team: ' + plain(r) : 'The team has not answered yet.') + '</p>' + (rd ? '<p dir="auto">' + rd + ' of ' + noteN(bg, m) + ' redone so far.</p>' : '') + '' + '<form class="tn"><textarea name="t" rows="1" placeholder="Add to your note" aria-label="Add to your note on ' + esc(tt0) + '"></textarea><button type="submit" class="ico send" aria-label="Send"><svg aria-hidden="true"><use href="#i-send"/></svg></button></form></div></li>'; }).join('') + '</ul>';
+          + '<div class="tx"><p dir="auto">' + esc(r ? 'Team: ' + plain(r) : 'The team has not answered yet.') + '</p>' + (rd ? '<p dir="auto">' + rd + ' of ' + noteN(bg, m) + ' redone so far.</p>' : '') + '' + '<form class="tn"><textarea name="t" rows="1" placeholder="Add to your note" aria-label="Add to your note on ' + esc(tt0) + '">' + esc(drafts['tn:' + a.id] || '') + '</textarea><button type="submit" class="ico send" aria-label="Send"><svg aria-hidden="true"><use href="#i-send"/></svg></button></form></div></li>'; }).join('') + '</ul>';
   }
   var openT = {}, qSaved = '';
   function qTask() { var T = J8.raw('tasks') || {}; return Object.keys(T).map(function (k) { return Object.assign({ id: k }, T[k]); }).filter(function (k) { return String(k.owner || '').toLowerCase() === 'dave' && (k.status || 'open') === 'open' && k.extra && k.extra.ask && k.extra.ask.options && !k.extra.routine; }).sort(function (a, b) { return String(b.created || b.updated_at || '').localeCompare(String(a.created || a.updated_at || '')); })[0]; }
@@ -248,7 +253,7 @@
     e.preventDefault(); var f = e.target, li = f.closest('li'), v = f.elements.t.value.trim(); if (!v) return;
     var a = all().filter(function (x) { return x.id === li.dataset.id; })[0]; if (!a) return; f.querySelector('button').disabled = true;
     var bn0 = batchNoteOf(a); if (bn0) v = bn0.text.slice(0, bn0.text.indexOf('): ') + 3) + 'More: ' + v;   /* 1.23.0: a follow-up on a batch note is for all of them too */
-    J8.inbox.send(a.product || 'p-general', v, null, a.id).then(function () { f.elements.t.value = ''; show('Saved at ' + hm(Date.now()) + '. The team has it'); team(); },
+    J8.inbox.send(a.product || 'p-general', v, null, a.id).then(function () { f.elements.t.value = ''; delete drafts['tn:' + a.id]; show('Saved at ' + hm(Date.now()) + '. The team has it'); team(); },
       function () { f.querySelector('button').disabled = false; show('Not sent. Your words are still in the box. Try again', null, true); });
   });
   function reList() { gm = null; var fresh = pending(), keep = {}; fresh.forEach(function (a) { keep[a.id] = 1; }); items = items.filter(function (a) { return done[a.id] && !keep[a.id]; }).concat(fresh); }
@@ -299,7 +304,7 @@
         + (c && c.nv ? '<a class="btn ok" href="./?id=' + encodeURIComponent(c.nv) + (EMBED ? '&embed=1' : '') + '"><svg aria-hidden="true"><use href="#i-send"/></svg>Open the new version</a>' : c && c.gone && !more ? '<a class="btn ok" href="./' + (EMBED ? '?embed=1' : '') + '"><svg aria-hidden="true"><use href="#i-send"/></svg>Open your drafts</a>' : '')
         + (more ? '<a class="btn ok" href="./' + (EMBED ? '?embed=1' : '') + '"><svg aria-hidden="true"><use href="#i-send"/></svg>' + (qTask() && !qSaved ? 'Review 1 question and ' + (more === 1 ? '1 draft' : more + ' drafts') : 'Review the next ' + (more === 1 ? 'draft' : more + ' drafts')) + '</a>' : '')
         + (undoL ? '<p><button type="button" class="undo" data-a="undo">Undo the approval</button></p>' : '')
-        + (cnSaved ? '<p class="cnok" role="status">' + esc(cnSaved) + '</p>' : nb ? '<form class="cn" autocomplete="off"><label for="cnt">Something to add or fix? Tell the team.</label><div class="cnr"><textarea id="cnt" name="t" rows="2" maxlength="400" placeholder="' + esc((c && c.hint) || hint((c && c.a) || (last && last.a))) + '">' + esc(drafts.cn || '') + '</textarea><button type="submit" class="btn chg"><svg aria-hidden="true"><use href="#i-send"/></svg>Send</button></div></form>' : '')
+        + (cnSaved ? '<p class="cnok" role="status">' + esc(cnSaved) + '</p>' : nb ? '<form class="cn" autocomplete="off"><label for="cnt">Something to add or fix? Tell the team.</label><div class="cnr"><textarea id="cnt" name="t" rows="2" placeholder="' + esc((c && c.hint) || hint((c && c.a) || (last && last.a))) + '">' + esc(drafts.cn || '') + '</textarea><button type="submit" class="btn chg"><svg aria-hidden="true"><use href="#i-send"/></svg>Send</button></div></form>' : '')
         + (EMBED ? '' : more ? '' : '<p><a href="../v22/#home">Back to Progress</a></p>') + '</div>';
       var cb = stage.querySelector('.end .btn'); if (cb && !nb) cb.focus();
       return;
@@ -316,7 +321,7 @@
       + (hangs(a) ? '<div class="acts hold"><p>This draft talks about the beta. Answer this first, then Approve shows here:</p>' + qBox() + (items.filter(function (z) { return !done[z.id]; }).length > 1 ? '<button type="button" class="btn ghost" data-a="later">Skip this draft for now</button>' : '') : LNK ? '<div class="acts lnkfix"><button class="btn ok" data-a="mvlink"><svg aria-hidden="true"><use href="#i-chg"/></svg>Send back to move the link</button><button class="btn ghost" data-a="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Approve with the link in the text</button>' : '<div class="acts"><button class="btn ok" data-a="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Approve</button>')
       + '<button class="btn chg" data-a="chg"><svg aria-hidden="true"><use href="#i-chg"/></svg>Comment or change</button></div>'
 
-      + '<form class="ask" autocomplete="off"><input name="t" maxlength="400" placeholder="What should change?" aria-label="What should change?">'
+      + '<form class="ask" autocomplete="off"><input name="t" placeholder="What should change?" aria-label="What should change?">'
       + '<button type="button" class="ico mic" data-a="mic" aria-label="Say it"><svg aria-hidden="true"><use href="#i-mic"/></svg></button>'
       + '<button type="submit" class="ico send" aria-label="Send change"><svg aria-hidden="true"><use href="#i-send"/></svg></button></form>'
       + (!ONE && qSkip && !qSaved && qTask() && !(items[i] && hangs(items[i])) ? '<p class="selfh">The team\u2019s question still waits for you. <button type="button" class="lnk" data-a="qback">Answer it now</button></p>' : '');
@@ -335,7 +340,7 @@
     var bq = document.getElementById('bar'); if (bq) bq.innerHTML = '<i class="now q"></i>' + bq.innerHTML.replace(/ class="now"/g, '');
     stage.innerHTML = '<article class="item qfirst">' + qBox()
       + '<p class="rw">The team needs your answer before the drafts that depend on it.</p>'
-      + '<form class="qn" autocomplete="off"><label for="qnt">Something else? Tell the team.</label><div class="cnr"><textarea id="qnt" name="t" rows="1" maxlength="400" placeholder="For example: production goes live on 20 Dec"></textarea><button type="submit" class="btn chg"><svg aria-hidden="true"><use href="#i-send"/></svg>Send</button></div></form>'
+      + '<form class="qn" autocomplete="off"><label for="qnt">Something else? Tell the team.</label><div class="cnr"><textarea id="qnt" name="t" rows="1" placeholder="For example: production goes live on 20 Dec">' + esc(drafts['q:' + ((qTask() || {}).id || '')] || '') + '</textarea><button type="submit" class="btn chg"><svg aria-hidden="true"><use href="#i-send"/></svg>Send</button></div></form>'
       + '<p><button type="button" class="lnk" data-a="qskip">Answer later and see the drafts</button></p></article>';
     team();
   }
@@ -784,6 +789,7 @@
 
   var tt;
   function show(m, undo, err) {
+    saveDrafts();
     toast.querySelector('span').textContent = m;
     toast.classList.toggle('err', !!err);
     undoBtn.hidden = !undo; undoBtn.onclick = undo ? function () { toast.classList.remove('show'); undo(); } : null;
@@ -811,7 +817,7 @@
       var box = e.currentTarget, r = box.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, yv = e.clientY - r.top;
       var old = box.querySelector('.pin-ed'); if (old) old.remove();
       var f = document.createElement('form'); f.className = 'pin-ed'; f.style.left = Math.min(x, 60) + '%'; f.style.top = yv + 'px';
-      f.innerHTML = '<input maxlength="300" placeholder="What should change here?" aria-label="Comment for this spot"><button type="submit" class="ico send" aria-label="Add pin"><svg aria-hidden="true"><use href="#i-send"/></svg></button>';
+      f.innerHTML = '<input placeholder="What should change here?" aria-label="Comment for this spot"><button type="submit" class="ico send" aria-label="Add pin"><svg aria-hidden="true"><use href="#i-send"/></svg></button>';
       box.appendChild(f); f.querySelector('input').focus();
       f.onsubmit = function (ev) { ev.preventDefault(); ev.stopPropagation(); var t = f.querySelector('input').value.trim(); f.remove(); if (!t) return;
         (pins[items[i].id] = pins[items[i].id] || []).push({ x: Math.round(x), y: Math.round(yv + frameScroll(el.querySelector('iframe'))), t: t }); drawPins(el); };
@@ -864,22 +870,26 @@
     if (b.dataset.a === 'pin') { var on = !el.classList.contains('pinning'); el.classList.toggle('pinning', on); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Done pinning' : 'Pin a comment'; }
     if (b.dataset.a === 'pins-send') sendPins();
   });
-  stage.addEventListener('input', function (e) { var it = e.target.closest('.item'); if (it && e.target.name === 't') drafts[it.dataset.id] = e.target.value; });
-  function typing() { var f = stage.querySelector('.ask input, .end textarea, .bnf textarea'); return bopen && !!stage.querySelector('.beds') || !!(f && (f.value.trim() || document.activeElement === f)) || !!stage.querySelector('.pin-ed') || !!(document.activeElement && document.activeElement.matches && document.activeElement.matches('.batch .bed textarea')); }
+  stage.addEventListener('input', function (e) { var it = e.target.closest('.item'); if (it && it.dataset.id && e.target.name === 't') drafts[it.dataset.id] = e.target.value; });
+  function typing() {   /* 1.25.8: any box on the page with focus or unsent words, the question screen and the team box included, stops a redraw */
+    var act = document.activeElement, box = function (x) { return x && (String(x.value || '').trim() || act === x); };
+    if ([].some.call(document.querySelectorAll('#stage textarea, #stage input:not([type=hidden]):not([type=checkbox]):not([type=radio]), #team textarea'), box)) return true;
+    return bopen && !!stage.querySelector('.beds') || !!stage.querySelector('.pin-ed'); }
   var cnSaved = null;   /* the receipt for a note on a closed draft: kept across refreshes */
-  stage.addEventListener('input', function (e) { if (e.target.closest('.cn')) drafts.cn = e.target.value; });
+  stage.addEventListener('input', function (e) { if (e.target.closest('.cn')) drafts.cn = e.target.value; if (e.target.id === 'qnt') { var qk0 = qTask(); if (qk0) drafts['q:' + qk0.id] = e.target.value; } saveDrafts(); });
+  document.getElementById('team').addEventListener('input', function (e) { var li = e.target.closest('li[data-id]'); if (li && e.target.tagName === 'TEXTAREA') { drafts['tn:' + li.dataset.id] = e.target.value; saveDrafts(); } });
   stage.addEventListener('submit', function (e) {
     e.preventDefault();
     if (e.target.classList.contains('qn')) { var qf = e.target, qv = qf.elements.t.value.trim(), qk = qTask(); if (!qv || !qk) { qf.elements.t.focus(); return; }
       qf.querySelector('button').disabled = true;
-      J8.inbox.send(qk.project_id || 'p-general', qv, qk.id).then(function () { qSaved = 'Saved at ' + hm(Date.now()) + ': "' + qv + '". The team takes it from here.'; render(0); }, function () { qf.querySelector('button').disabled = false; show('Not sent. Your words are still in the box. Try again', null, true); });
+      J8.inbox.send(qk.project_id || 'p-general', qv, qk.id).then(function () { delete drafts['q:' + qk.id]; saveDrafts(); qSaved = 'Saved at ' + hm(Date.now()) + ': "' + qv + '". The team takes it from here.'; render(0); }, function () { qf.querySelector('button').disabled = false; show('Not sent. Your words are still in the box. Try again', null, true); });
       return; }
     if (e.target.classList.contains('bnf') && items[i] && items[i].isB) { var bv = document.getElementById('bnt').value.trim(); if (!bv) { document.getElementById('bnt').focus(); return; } batchNote(items[i], bv); return; }
     if (e.target.classList.contains('ask')) { var f = e.target.elements.t, v = f.value.trim(); if (!v) { f.focus(); return; } change(v); }
     if (e.target.classList.contains('cn')) { var cf = e.target, ct = cf.elements.t, cv = ct.value.trim(), ca = (J8.raw('approvals') || {})[ONE]; if (!cv) { ct.focus(); return; }
       cf.querySelector('button').disabled = true;
       J8.inbox.send((ca && ca.product) || (last && last.a.product) || 'p-general', cv, null, ONE).then(function () {
-        delete drafts.cn; cnSaved = 'Saved at ' + hm(Date.now()) + '. The team has your note.'; cf.outerHTML = '<p class="cnok" role="status">' + esc(cnSaved) + '</p>';
+        delete drafts.cn; saveDrafts(); cnSaved = 'Saved at ' + hm(Date.now()) + '. The team has your note.'; cf.outerHTML = '<p class="cnok" role="status">' + esc(cnSaved) + '</p>';
       }, function () { cf.querySelector('button').disabled = false; show('Not sent. Your words are still in the box. Try again', null, true); }); }
   });
   function dictate(btn, input) {
