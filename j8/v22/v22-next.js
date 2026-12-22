@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '23.4.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '23.4.2', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -765,6 +765,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     if (pc === 'slow') return { c: 'slow', w: 'Quiet ' + d + ' days', why: 'Quiet for ' + d + ' days.' };
     return { c: 'ok', w: 'On time', why: 'Moved in the last 2 days.' };
   }
+  var PUSHBTN = true;   /* live copy keeps this false until the 3-a-day alert cap is in the database */
   var HOT = {};   /* 23.4.0: only the 2 projects furthest behind show red; the others behind show amber */
   function nextStep(p) {   /* the next real step: yours first, then the team's oldest open one; the project's own line when none */
     var L = memo('tasksL', function () { return safe(function () { return J().tasks.list(); }, []) || []; }).filter(function (k) { return k.project_id === p.id && k.status !== 'done' && k.status !== 'dropped'; });
@@ -792,7 +793,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     if (!P || !safe(function () { return P.supported(); }, false)) return '';
     if (S.pushOn === undefined) { S.pushOn = null; P.enabled().then(function (v) { S.pushOn = !!v; if (!v) render(); }, function () { S.pushOn = true; }); return ''; }
     if (S.pushOn !== false) return '';
-    return '<p class="pushl"><span>Reminders for steps with a deadline can reach this device. They come at most 3 times a day, never at night or on Shabbat.</span><button type="button" class="pri2" data-x="push">Turn on reminders</button></p>';
+    return '<p class="pushl"><span>Get a reminder on this phone when a step is yours. At most 3 a day, never at night.</span><button type="button" class="pri2" data-x="push">Turn on reminders</button></p>';
   }
 
   /* ---------- 23.3.0 (22 Dec 2026, home pieces 4 and 5): J8NIX is doing, and Today and next. Real rows only: helper runs from the run log,
@@ -1032,6 +1033,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var dr = !now && W.other;
     var h = '<div class="hello"><h1>' + (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + ', Dave Markovich</h1><p>' + esc(d) + '</p></div>';
     h += '<div class="chg"><p><b>New:</b> one badge per row, and the next real step for each project.</p>' + notes('t:rq-1222-home', 'What should change on this home?', 'Tell me what to change') + '</div>';
+    if (PUSHBTN) h += pushLine();   /* 23.4.1: one tap turns reminders on for this phone; shown only where they are off */
     h += '<div class="ops">' + vNow(now, W.other) + vWait(W, rest, dr) + '</div>';
     h += vPipe() + vProjHome() + '<div class="ops2">' + vDoing() + vSoon() + '</div>';   /* pushLine() waits: the older approval alerts send about 200 a day and must follow the 3-a-day rule first */
     h += '<p class="team1"><a href="#progress">Open the old Progress screen</a><a href="#talk">Write to the team</a></p>';
