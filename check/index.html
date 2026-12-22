@@ -446,7 +446,7 @@ var S={he:{
     facts:"ה-AI מוסר ללקוחות פרטים לא נכונים עליכם. לקוח שמתקשר למספר ישן או מגיע לעיר אחרת לא חוזר.",
     bots:"האתר חוסם בוטים של AI. מה שהם לא קוראים, הם לא ממליצים עליו.",
     index:"דף הבית סגור למנועי חיפוש. מי שלא מופיע בחיפוש, קשה לו להופיע בתשובות של ה-AI.",
-    schema:"אין באתר כרטיס עסק בקוד. זו הדרך הכי ברורה להגיד ל-AI ולגוגל מה אתם, איפה אתם ואיך מתקשרים.",
+    schema:"כרטיס עסק מלא בקוד הוא הדרך הכי ברורה להגיד ל-AI ולגוגל מה אתם, איפה אתם ואיך מתקשרים.",
     nap:"שם, טלפון ועיר לא כתובים בבירור בדף. ה-AI לא ימליץ על עסק כשהוא לא בטוח איפה הוא ואיך משיגים אותו.",
     hebrew:"בדף יש מעט מדי טקסט שאפשר לקרוא. ה-AI ממליץ על מה שהוא מצליח להבין.",
     proof:"אין בדף ביקורות או קישורים לפרופילים. ביקורות הן אחד המקורות שמהם ה-AI בונה המלצות.",
@@ -543,7 +543,7 @@ var S={he:{
     facts:"The AI tells customers wrong details about you. A customer who calls an old number or goes to the wrong city doesn't come back.",
     bots:"Your site blocks AI bots. What they can't read, they don't recommend.",
     index:"Your homepage is closed to search engines. What doesn't show up in search rarely shows up in AI answers.",
-    schema:"Your site has no business card in its code. It's the clearest way to tell AI and Google what you are, where you are and how to reach you.",
+    schema:"A complete business card in your code is the clearest way to tell AI and Google what you are, where you are and how to reach you.",
     nap:"Your name, phone and city aren't clearly written on the page. AI won't recommend a business when it isn't sure where it is or how to reach it.",
     hebrew:"The page has too little readable text. AI recommends what it can understand.",
     proof:"No reviews or profile links on the page. Reviews are one of the sources AI builds recommendations from.",
@@ -665,7 +665,7 @@ function flagHtml(x){
     var c=x.c,ev0=(c.evidence&&c.evidence[0])?plain(c.evidence[0]):"";
     h+='<p class="src"><span class="cap l" aria-hidden="true"></span>'+esc(T("srcL"))+"</p>";
     h+='<h4 lang="he" dir="auto">'+esc(c.title)+"</h4>";
-    h+='<p><span class="lb">'+esc(T("found"))+'</span><span lang="he" dir="auto">'+esc(c.summary)+(ev0&&ev0!==c.summary?" "+esc(ev0.length>220?ev0.slice(0,217)+"…":ev0):"")+"</span></p>";
+    h+='<p><span class="lb">'+esc(T("found"))+'</span><span lang="he" dir="auto">'+esc(c.summary)+(ev0&&ev0!==c.summary?(/[.!?:]\s*$/.test(c.summary||"")?" ":". ")+esc(ev0.length>220?ev0.slice(0,217)+"…":ev0):"")+"</span></p>";
     h+='<p class="why"><span class="lb">'+esc(T("why"))+"</span>"+esc(T("whyL")[c.id]||T("whyL")._)+"</p>";
   }else{
     var f=x.f;
@@ -748,6 +748,7 @@ function render(fresh){
   h+='<p class="scores">'+T("sc")(L.ok?esc(L.score):null,C.ok&&C.score!=null?esc(C.score):null)+"</p>";
   var top=topThree(L,C);
   h+='<h3 class="res-h3">'+esc(top.length===3?T("top3"):T("topN"))+"</h3>";
+  if(T("heNote")&&top.some(function(x){return x.src==="l";}))h+='<p class="he-note">'+esc(T("heNote"))+"</p>";
   h+=top.length?'<ul class="flags">'+top.map(flagHtml).join("")+"</ul>":"<p>"+esc(L.ok&&C.ok&&C.score!=null?T("topNone"):T("topPart"))+"</p>";
   h+='<details class="fold" id="fold-l"><summary><span class="cap l" aria-hidden="true"></span><span><b>'+esc(T("foldL"))+"</b><small>"+esc(L.ok?T("lSum")(L):T("stFail"))+'</small></span><span class="tg" aria-hidden="true">'+esc(T("open"))+'</span></summary><div class="fold-body">'+listdBody(L)+"</div></details>";
   h+='<details class="fold" id="fold-c"><summary><span class="cap c" aria-hidden="true"></span><span><b>'+esc(T("foldC"))+"</b><small>"+esc(C.ok?T("cSum")(C):T("stFail"))+'</small></span><span class="tg" aria-hidden="true">'+esc(T("open"))+'</span></summary><div class="fold-body">'+curbBody(C)+"</div></details>";
