@@ -432,3 +432,61 @@ a{color:var(--ink)}
 .chg p{margin:0;flex:1 1 280px}
 .chg .ntog{margin-top:0;min-height:40px}
 .chg .note,.chg .mine{flex-basis:100%}
+
+/* 23.1.0 (22 Dec 2026): Leads moving. Six stages in a row, each a count; tap one to see who is in it. Hot marks a stage that waits on you. */
+.pipe>h2,.projs>h2{font:800 21px/1.2 "Heebo",sans-serif;color:var(--ink);letter-spacing:-.01em}
+.stages{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;counter-reset:st}
+.stg2{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:76px;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);position:relative}
+.stg2 b{font:800 26px/1.05 "Heebo",sans-serif;color:var(--ink)}
+.stg2 span{font-size:13px;font-weight:600;line-height:1.25;color:var(--ink-2)}
+.stg2:hover{border-color:var(--line-2)}
+.stg2:focus-visible{outline:3px solid var(--royal);outline-offset:2px}
+.stg2.on{border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--ink)}
+.stg2.hot{border-color:#E4532B;background:#FFF4EE}
+.stg2.hot b{color:#B23A0E}
+.stlist{margin:0 0 12px}
+.stlist h3{margin:0 0 6px;font:700 15px/1.3 "Heebo",sans-serif;color:var(--ink-2)}
+.pipe .wyh{margin:0 0 6px;font:700 15px/1.3 "Heebo",sans-serif;color:var(--ink-2)}
+.pipe .wyou{margin-top:4px}
+.pipe .lnk{min-height:0;display:inline}
+@media (min-width:960px){
+  .stages{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .stages li+li .stg2::before{content:"";position:absolute;left:-9px;top:50%;width:8px;height:2px;background:var(--line-2)}
+}
+/* 23.2.0 (22 Dec 2026): home Projects, one line per project with its logo, next step, stage, last thing done and on time or behind */
+.projs .phead{display:none}
+.plist{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.pl2+.pl2{border-top:1px solid var(--line)}
+.pline{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:32px minmax(0,1fr) auto 18px;grid-template-areas:"lg pn pt ch" "lg ps ps ps" "lg pd pd pd";gap:4px 12px;padding:12px 14px;align-items:center}
+.pline:hover{background:#F8FAFE}
+.pline:focus-visible{outline:3px solid var(--royal);outline-offset:-3px}
+.pline .chev{grid-area:ch;width:18px;height:18px;color:var(--ink-3);transition:transform .15s}
+.pl2.open .pline .chev{transform:rotate(90deg)}
+.plogo{grid-area:lg;align-self:start;width:32px;height:32px;border-radius:9px;display:block}
+.plogo.mono{display:grid;place-items:center;background:#FFE6DA;color:#B23A0E;font:800 15px/1 "Heebo",sans-serif}
+.pn{grid-area:pn;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pn .nm{font:700 15px/1.3 "Heebo",sans-serif;color:var(--ink)}
+.pn .yb{font-style:normal;font:700 11px/1 "Heebo",sans-serif;color:#B23A0E;background:#FFE6DA;border-radius:999px;padding:3px 7px;margin-inline-start:6px;vertical-align:2px}
+.pn .pnx{font-size:13px;line-height:1.35;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ps{grid-area:ps;font-size:13px;color:var(--ink-2)}
+.ps small{color:var(--ink-3);font-size:12px}
+.pd{grid-area:pd;font-size:13px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pt{grid-area:pt;font:700 12px/1 "Heebo",sans-serif;border-radius:999px;padding:5px 9px;white-space:nowrap}
+.pt.ok{background:var(--sky-2);color:#0B5F86}
+.pt.slow{background:var(--indigo-2);color:var(--indigo)}
+.pt.bad{background:var(--red-2);color:var(--red)}
+.pt.out{background:#F3F0E8;color:#5C4A1E}
+.pwhy{padding:0 14px 6px 58px;font-size:14px;color:var(--ink-2)}
+.pl2 .drill{padding-inline-start:58px}
+@media (min-width:960px){
+  .projs .phead{display:grid;grid-template-columns:32px minmax(0,1.6fr) 170px minmax(0,1.1fr) 120px 18px;gap:16px;padding:0 16px 8px;font-size:12px;color:var(--ink-3);font-weight:500}
+  .pline{grid-template-columns:32px minmax(0,1.6fr) 170px minmax(0,1.1fr) 120px 18px;grid-template-areas:"lg pn ps pd pt ch";gap:16px;padding:12px 16px}
+  .plogo{align-self:center}
+  .pt{justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){.pline .chev{transition:none}}
+.pushl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0 0;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);font-size:14px;color:var(--ink-2)}
+.pushl span{flex:1 1 260px}
+.pushl .pri2{all:unset;cursor:pointer;font:700 14px/1 "Heebo",sans-serif;color:#fff;background:var(--indigo);border-radius:10px;padding:11px 16px}
+.pushl .pri2:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.projs .more{margin:12px 18px 0 0}

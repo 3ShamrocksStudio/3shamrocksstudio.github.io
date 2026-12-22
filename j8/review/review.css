@@ -414,3 +414,10 @@ a.lnk.leave{font-weight:600}
 .ctx .onesent{margin-left:26px;color:var(--ink-2)}
 
 .allb > .acts{margin-bottom:12px}
+
+/* 1.33.2 */
+.ctx .cxpl{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);text-align:left}
+.ctx .cxm .lnk{font-size:14px;font-weight:700;color:var(--royal)}
+.batch .bacts .leaveb{grid-column:1/-1;justify-content:center;min-height:40px;font-size:15px}
+@media (max-width:560px){.prog #count{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}.prog .bar{display:none}.prog .all{font-size:13px;white-space:nowrap}.prog .wm{height:22px;width:auto}}
+.ctx .cxp bdi{display:block}

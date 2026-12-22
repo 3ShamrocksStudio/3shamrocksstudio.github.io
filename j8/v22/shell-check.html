@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="J8NIX">
 <link rel="icon" type="image/svg+xml" href="../icons/j8-icon-2026-12-22.svg">
 <link rel="apple-touch-icon" href="../icons/j8-touch-180-2026-12-22.png">
-<link rel="stylesheet" href="v22-next.css?v=23.1.1">
+<link rel="stylesheet" href="v22-next.css?v=23.3.0">
 <link rel="stylesheet" href="timeline.css?v=2.9.5">
 </head>
 <body>
@@ -47,9 +47,11 @@
 <nav class="dock" id="dock" aria-label="J8NIX screens"></nav>
 <div class="toast" id="toast" role="status" aria-live="assertive"><span></span><button type="button" id="undo" hidden>Undo</button></div>
 
+<script>window.addEventListener("error",function(e){var p=document.createElement("pre");p.id="jserr";p.style.cssText="white-space:pre-wrap;padding:12px;color:#C8283A";p.textContent="Error: "+e.message+" at "+e.lineno+":"+e.colno;document.body.appendChild(p);});window.addEventListener("unhandledrejection",function(e){var p=document.createElement("pre");p.style.cssText="white-space:pre-wrap;padding:12px;color:#C8283A";p.textContent="Rejection: "+(e.reason&&(e.reason.stack||e.reason));document.body.appendChild(p);});</script>
 <script>window.J8V22_NO_AUTOSTART = true;</script>
 <script src="timeline.js?v=2.9.3a"></script>
-<script src="v22-next.js?v=23.1.1"></script>
+<script src="duealerts.js?v=0.3.1"></script>
+<script src="v22-next.js?v=23.3.0"></script>
 <script>/* Shell check (staging test only): the live J8NIX 22 shell with a stand-in data layer built from the encrypted snapshot.
    Nothing here can write: every action resolves without touching J8NIX. Opens only with its key. */
 (async function () {
@@ -67,10 +69,10 @@
     (w.recent || []).forEach(function (r, i) { T.push({ id: pid + '-r' + i, project_id: pid, title: r[0], status: 'done', done_at: r[1] + 'T10:00:00Z', owner: 'team', created_at: w.started }); });
     for (var i = (w.recent || []).length; i < (w.ndone || 0); i++) T.push({ id: pid + '-d' + i, project_id: pid, title: 'Done step', status: 'done', done_at: '2026-11-20T10:00:00Z', owner: 'team', created_at: w.started }); });
   var A = []; Object.keys(D.work).forEach(function (pid) { for (var i = 0; i < (D.work[pid].okwait || 0); i++) A.push({ id: pid + '-a' + i, product: pid, status: 'pending', created: '2026-12-20T10:00:00Z' }); });
-  var DL = [];
+  var DL = [], RUNS = [], ROUT = [];
   if (D.home) {   /* real rows (tasks, approvals without their text, deals) so the home can be checked on today's data */
     T = T.filter(function (x) { return x.status !== 'open'; }).concat(D.home.tasks || []);
-    A = D.home.approvals || []; DL = D.home.deals || [];
+    A = D.home.approvals || []; DL = D.home.deals || []; RUNS = D.home.runs || []; ROUT = D.home.routines || [];
   }
   var held = function (a) { var h = Date.parse(a.hold_until || ''); return !isNaN(h) && h > Date.now(); };
   var AM = {}; A.forEach(function (a) { AM[a.id] = a; });
@@ -82,7 +84,7 @@
     tasks: { list: function () { return T; }, open: function () { return T.filter(function (x) { return x.status === 'open'; }); }, get: function (id) { return T.filter(function (x) { return x.id === id; })[0] || null; }, done: ok, undo: ok, drop: ok, edit: ok },
     approvals: { list: function () { return A; }, pending: function () { return A.filter(function (a) { return a.source !== 'j8nix-app' && !held(a); }); }, held: function () { return A.filter(held); }, decided: none },
     plans: { list: function () { return D.plans; } }, inbox: { list: none, send: ok, forApproval: none },
-    money: { summary: function () { return null; } }, routines: { list: none }, runs: { list: none, lastByArm: function () { return {}; } }, deals: { list: function () { return DL; } } };
+    money: { summary: function () { return null; } }, routines: { list: function () { return ROUT; } }, runs: { list: function () { return RUNS; }, lastByArm: function () { return {}; } }, deals: { list: function () { return DL; } } };
   window.J8V22.start();
 })();
 </script>
