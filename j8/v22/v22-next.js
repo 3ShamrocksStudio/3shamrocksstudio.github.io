@@ -673,7 +673,8 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
       else body = L[k].length ? '<ul class="list">' + L[k].map(leadRow).join('') + '</ul>' : '<p class="calm">Nobody here yet.</p>';
       h += '<div class="stlist"><h3>' + x[1] + '</h3>' + body + '</div>';
     });
-    if (you.length) h += '<ul class="list wyou">' + you.map(leadRow).join('') + '</ul>';
+    var anyOpen = LST.some(function (x) { return S.open['lst:' + x[0]]; });
+    if (you.length && !anyOpen) h += '<h3 class="wyh">Waiting on you</h3><ul class="list wyou">' + you.map(leadRow).join('') + '</ul>';
     return h + '</section>';
   }
   function vLeads() {
