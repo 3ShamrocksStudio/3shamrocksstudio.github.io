@@ -573,7 +573,7 @@ summary.f-row::-webkit-details-marker{display:none}
         <p class="price">149 ₪ <small>לחודש</small></p>
         <ul>
           <li>כל מה שיש בחבילת התיקון.</li>
-          <li>קישור אישי שבו מריצים את הבדיקה מחדש, מתי שרוצים.</li>
+          <li>קישור אישי שבו מריצים את הבדיקה מחדש, עד 5 פעמים ביום, ורואים מה השתפר ומה ירד.</li>
           <li>החבילה מתעדכנת פעם בחודש לפי הבדיקה האחרונה שלכם.</li>
           <li>ביטול בכל רגע.</li>
         </ul>
@@ -581,7 +581,7 @@ summary.f-row::-webkit-details-marker{display:none}
         <a class="btn" id="buy-watch" href="https://markodave.gumroad.com/l/listd-monthly" target="_blank" rel="noopener">להירשם למעקב החודשי<span class="sr-only"> (נפתח בחלון חדש)</span></a>
       </div>
     </div>
-    <p class="small" style="margin-top:18px">כבר קניתם? <a href="pack/">פתחו את החבילה שלכם</a>.</p>
+    <p class="small" style="margin-top:18px">כבר קניתם? <a href="pack/">פתחו את החבילה שלכם</a>. שאלה לפני הקנייה או אחריה? כתבו לי ל-<a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a>. בדרך כלל אני עונה תוך 2 ימי עבודה.</p>
   </div>
 </section>
 
@@ -598,7 +598,7 @@ summary.f-row::-webkit-details-marker{display:none}
     </ul>
 
     <h3 id="privacy" style="margin-top:28px">פרטיות</h3>
-    <p class="small">מה שאתם מקלידים נשלח ל-Gemini API של Google. בשימוש החינמי, Google עשויה להשתמש בזה כדי לשפר את המודלים שלה. אני שומר רק את מה שצריך כדי להציג לכם את התוצאה ואת החבילה: שם העסק, העיר, התחום, כתובת האתר, התוצאה, וגיבוב (hash) של כתובת ה-IP כדי להגביל שימוש לרעה. הכול נמחק 90 יום אחרי השימוש האחרון. מייל נשמר רק אם השארתם אותו וסימנתם הסכמה כדי לפתוח את הדוח המלא. אז אני שומר אותו עם הבדיקה עד שנה, ואפשר לבקש הסרה בכל רגע ב-<a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a> או בתשובה "הסר" לכל מייל. התשלום מתבצע ב-Gumroad. את הביקורים והלחיצות בעמוד אני סופר בלי עוגיות, בלי כתובת IP ובלי מזהה: רק העמוד, שם האתר שממנו הגעתם, נייד או מחשב, והשפה.</p>
+    <p class="small">מה שאתם מקלידים נשלח ל-Gemini API של Google. בשימוש החינמי, Google עשויה להשתמש בזה כדי לשפר את המודלים שלה. אני שומר רק את מה שצריך כדי להציג לכם את התוצאה ואת החבילה: שם העסק, העיר, התחום, כתובת האתר, התוצאה, וגיבוב (hash) של כתובת ה-IP כדי להגביל שימוש לרעה. הכול נמחק 90 יום אחרי השימוש האחרון. בדיקה שנקנתה לה חבילה נשארת כדי שהחבילה תמשיך להיפתח, עד שתבקשו למחוק. מייל נשמר רק אם השארתם אותו וסימנתם הסכמה כדי לפתוח את הדוח המלא. אז אני שומר אותו עם הבדיקה עד שנה, ואפשר לבקש הסרה בכל רגע ב-<a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a> או בתשובה "הסר" לכל מייל. התשלום מתבצע ב-Gumroad. את הביקורים והלחיצות בעמוד אני סופר בלי עוגיות, בלי כתובת IP ובלי מזהה: רק העמוד, שם האתר שממנו הגעתם, נייד או מחשב, והשפה.</p>
     <p class="small">בבדיקה המלאה לאתר, כתובת האתר נשלחת ל-Google PageSpeed Insights, ו-Google טוענת את הדף ומצלמת אותו. צילום המסך והטקסט הגלוי של הדף נשלחים ל-Gemini API של Google לבדיקת העיצוב והתוכן. אני שומר את הכתובת, את התוצאה (כולל צילום המסך הראשון) וגיבוב של כתובת ה-IP, ומוחק אחרי 90 יום. אל תבדקו כאן דפים עם מידע פרטי.</p>
 
     <h3 id="a11y" style="margin-top:28px">הצהרת נגישות</h3>
@@ -657,7 +657,7 @@ function validate(v){
 }
 var MSG={not_ready:"הבדיקה נפתחת בקרוב. אפשר לחזור לכאן בעוד כמה ימים.",rate_limited:"הגעתם ל-3 בדיקות היום. אפשר לבדוק שוב מחר.",busy:"היום כבר רצו הרבה בדיקות. נסו שוב מחר.",ai_unavailable:"ה-AI לא ענה הפעם. נסו שוב בעוד דקה.",origin:"הבדיקה עובדת רק מהדף הזה.",server_error:"משהו נשבר אצלי. נסו שוב בעוד דקה.",network:"אין חיבור לשרת. בדקו את האינטרנט ונסו שוב."};
 
-var timer=null;
+var timer=null,QUIET=false;
 $("f").addEventListener("submit",function(e){
   e.preventDefault();
   if(!ready)return;
@@ -726,7 +726,7 @@ function render(j){
   var v=VERDICT[j.verdict]||VERDICT.out,sh=j.sheet||{},names=sh.names||[],h="";
   var link=location.origin+location.pathname.replace(/[^\/]*$/,"")+"pack/#t="+j.token;
   store.set("sl_last_token",j.token);
-  LAST={id:j.id,checks:j.checks||[]};
+  LAST={id:j.id,checks:j.checks||[],full:j};
 
   // the printed list with the stamp on it
   h+='<div class="sheet"><span class="stamp big '+v[0]+'" aria-hidden="true">'+v[1]+"</span>";
@@ -760,11 +760,13 @@ function render(j){
   $("check").classList.add("has-result");
   var box=$("result");box.innerHTML=h;box.hidden=false;
   box.classList.remove("fresh");void box.offsetWidth;box.classList.add("fresh");
-  box.focus({preventScroll:true});box.scrollIntoView({behavior:"smooth",block:"start"});
+  keep(j);if(!QUIET){box.focus({preventScroll:true});box.scrollIntoView({behavior:"smooth",block:"start"});}
   $("copy").addEventListener("click",function(){var i=$("mylink");i.select();var done=function(){$("copy").textContent="הועתק";};
     if(navigator.clipboard)navigator.clipboard.writeText(i.value).then(done,function(){document.execCommand("copy");done();});else{document.execCommand("copy");done();}});
   wireUnlock();
 }
+// the result stays when the visitor goes to pay and comes back, or reloads (this browser tab only, one day)
+function keep(j){try{sessionStorage.setItem("sl_result",JSON.stringify({at:Date.now(),j:j}));}catch(e){}}
 function wireUnlock(){
   var f=$("unlock");if(!f)return;
   f.addEventListener("submit",function(e){
@@ -778,13 +780,17 @@ function wireUnlock(){
     .then(function(r){return r.json().catch(function(){return {ok:false};});})
     .then(function(j){
       if(!j||!j.ok){err.textContent=j&&j.reason==="rate_limited"?"יותר מדי ניסיונות היום. נסו שוב מחר.":j&&j.field==="email"?"המייל לא נראה תקין. נסו שוב.":"משהו נשבר אצלי. נסו שוב בעוד דקה.";err.hidden=false;$("unlock-go").disabled=false;$("unlock-go").textContent="פתחו לי את הדוח";return;}
-      LAST.checks=j.checks;var rp=$("report");rp.innerHTML=reportHtml(j.checks);
+      LAST.checks=j.checks;LAST.full.checks=j.checks;keep(LAST.full);var rp=$("report");rp.innerHTML=reportHtml(j.checks);
       rp.classList.remove("fresh");void rp.offsetWidth;rp.classList.add("fresh");
       $("done-msg").textContent="הדוח המלא פתוח.";
       var first=rp.querySelector("h3");if(first){first.setAttribute("tabindex","-1");first.focus();}
     }).catch(function(){err.textContent="אין חיבור לשרת. נסו שוב.";err.hidden=false;$("unlock-go").disabled=false;$("unlock-go").textContent="פתחו לי את הדוח";});
   });
 }
+try{var kp=JSON.parse(sessionStorage.getItem("sl_result")||"null");
+  if(kp&&kp.j&&kp.j.ok&&kp.j.token&&Date.now()-kp.at<864e5){QUIET=true;render(kp.j);$("done-msg").textContent="";["business","city"].forEach(function(n){$(n).value=kp.j[n]||"";});$("category").value=kp.j.field||"";$("website").value=kp.j.domain||"";}
+}catch(e){}
+QUIET=false;
 })();
 </script>
 <script>

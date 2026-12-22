@@ -5,7 +5,7 @@
 // and POST /a11y-scan/cron (pg_cron, token in Vault) re-checks each active monitor site weekly.
 // deno-lint-ignore-file no-explicit-any
 import { DOMParser } from "jsr:@b-fuze/deno-dom@0.1.56";
-import { ADVISORY, CHECK_BY_ID, ENGINE_VERSION, LEGAL, runChecks, statementTemplates, WEIGHTS } from "https://raw.githubusercontent.com/3ShamrocksStudio/3shamrocksstudio.github.io/9c9ec3ce0873295e50756bcfdb8fbef7e63c361d/a11y/engine/engine.ts";
+import { ADVISORY, CHECK_BY_ID, ENGINE_VERSION, LEGAL, runChecks, statementTemplates, WEIGHTS } from "https://raw.githubusercontent.com/3ShamrocksStudio/3shamrocksstudio.github.io/47fe11b0a13b7d48dcccfd3b458d1cae9556eb6b/a11y/engine/engine.ts";
 declare const EdgeRuntime: { waitUntil(p: Promise<unknown>): void } | undefined;
 
 const SB_URL = Deno.env.get("SUPABASE_URL") || "";
@@ -430,6 +430,7 @@ async function recheckMonitor(m: any, productId: string): Promise<string> {
   const g = gatePage(page.html);
   if ("error" in g) return await retry(g.error, DAY_MS);
   const r = runChecks(g.doc, page.html, page.finalUrl, lang);
+  if (r.score === null) return await retry("js_or_blocked", DAY_MS); // an unreadable week is not a week with everything fixed
   await recordHistory(m.key_hash, m.domain, r, true);
   await patchMonitor(m.key_hash, { next_check_at: isoIn(7 * DAY_MS), last_auto_at: new Date().toISOString(), last_auto_status: "ok" });
   return "ok";
@@ -579,19 +580,14 @@ Deno.serve(async (req) => {
     const n = await hitCounter("ipl:" + ipHash, hour.toISOString());
     if (n > PAID_PER_HOUR_IP) return err("rate_limited", 429, { retry_after_s: 3600 - (Date.now() - hour.getTime()) / 1000 | 0 });
     const v = await verifyAny(license, cfg);
-    if (!v.ok) return err(v.reason === "payment_failed" ? "license_revoked" : v.reason!, 402);
+    if (!v.ok) return err(v.reason!, 402);
     tier = v.tier!;
     keyHash = await sha256("lic|" + license);
     if (tier === "credits") {
       creditTotal = v.credits || 0;
-      const sites = await creditSites(keyHash);
-      creditUsed = sites.length;
-      if (!sites.includes(baseHost(target.hostname)) && creditUsed >= creditTotal) return err("credits_used_up", 402, { credits: creditTotal, used: creditUsed });
-    } else {
-      // refuse early if bound elsewhere; bind only after the page was fetched and parsed
-      const cur = await boundDomain(keyHash);
-      if (cur && cur !== baseHost(target.hostname)) return err("license_other_domain", 403, { bound_domain: cur });
     }
+    // which site a key belongs to is decided below, by the address the page really opens at:
+    // brand.com that forwards to brand.co.il is the same customer and the same site
     paid = true;
   } else {
     const n = await hitCounter("ip:" + ipHash, hour.toISOString());
@@ -601,7 +597,6 @@ Deno.serve(async (req) => {
   const page = await fetchPage(target, lang);
   if ("error" in page) return err(page.error, 422, page.status ? { http_status: page.status } : {});
   const finalUrl = new URL(page.finalUrl);
-  if (paid && baseHost(finalUrl.hostname) !== baseHost(target.hostname)) return err("license_other_domain", 403, { bound_domain: baseHost(target.hostname) });
 
   const gate = gatePage(page.html);
   if ("error" in gate) return err(gate.error, 422);

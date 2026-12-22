@@ -14,15 +14,19 @@ import { aiChecks, decodeEntities, METHOD_V, ordered, parseRobots, publicView, r
 import { checkTarget, safeGet, UA_TOKEN } from "./net.ts";
 import { cleanNames, garbled, parseNames } from "./names.ts";
 
-// today's count without adding to it (same Israel day as public.mamlitz_hit)
-async function used(bucket: string): Promise<number> {
-  const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem" }).format(new Date());
-  const r = await rest(`mamlitz_hits?bucket=eq.${encodeURIComponent(bucket)}&day=eq.${day}&select=n`);
-  return Number(r?.[0]?.n || 0);
+// a check that never ran is given back to the visitor (same Israel day as public.mamlitz_hit)
+async function giveBack(bucket: string): Promise<void> {
+  try {
+    const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem" }).format(new Date());
+    const q = `mamlitz_hits?bucket=eq.${encodeURIComponent(bucket)}&day=eq.${day}`;
+    const n = Number((await rest(`${q}&select=n`))?.[0]?.n || 0);
+    if (n > 0) await rest(`${q}&n=eq.${n}`, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ n: n - 1 }) });
+  } catch { /* at worst one try stays counted */ }
 }
 
 const PER_IP_DAY = 3;
 const GLOBAL_DAY = 200;
+const TRIES_PER_IP_DAY = 8; // failed runs give the check back, but still count here
 const UNLOCK_PER_IP_DAY = 10;
 const RERUN_PER_KEY_DAY = 5;
 const SITE_CHARS = 8000;
@@ -314,7 +318,8 @@ Deno.serve(async (req) => {
     // refuse private, loopback, metadata and non-web targets before any work is done or counted
     const bad = await checkTarget(val.v.site);
     if (bad) return R.json({ ok: false, reason: bad === "dns_failed" ? "dns_failed" : "blocked", field: "website" }, 400);
-    if (await used(`gl:ip:${ipHash}`) >= PER_IP_DAY) return R.json({ ok: false, reason: "rate_limited" }, 429);
+    if (await hit(`gl:try:${ipHash}`) > TRIES_PER_IP_DAY) return R.json({ ok: false, reason: "rate_limited" }, 429);
+    if (await hit(`gl:ip:${ipHash}`) > PER_IP_DAY) return R.json({ ok: false, reason: "rate_limited" }, 429);
     if (await hit("gl:global") > GLOBAL_DAY) return R.json({ ok: false, reason: "busy" }, 429);
     const { business, city, field, site } = val.v;
     let out: any;
@@ -322,10 +327,13 @@ Deno.serve(async (req) => {
       out = await runGuestList(business, city, field, site);
     } catch (e) {
       console.error("guestlist failed", (e as Error).message);
+      await giveBack(`gl:ip:${ipHash}`);
       return R.json({ ok: false, reason: "ai_unavailable" }, 502);
     }
-    if (out.blocked) return R.json({ ok: false, reason: out.blocked === "dns_failed" ? "dns_failed" : "blocked", field: "website" }, 400);
-    await hit(`gl:ip:${ipHash}`);
+    if (out.blocked) {
+      await giveBack(`gl:ip:${ipHash}`);
+      return R.json({ ok: false, reason: out.blocked === "dns_failed" ? "dns_failed" : "blocked", field: "website" }, 400);
+    }
     const id = crypto.randomUUID(), token = newToken();
     let domain = site.hostname;
     try { domain = new URL(out.finalUrl).hostname; } catch { /* */ }
