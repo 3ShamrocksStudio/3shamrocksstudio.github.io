@@ -732,14 +732,14 @@
   function ctxBatch(b) {
     var M = b.members || [], n = M.length, cats = {}, cities = {}, firsts = 0, fus = 0, sites = 0;
     M.forEach(function (a) { var e = exOf(a), c = catOf(e); if (c) cats[c] = (cats[c] || 0) + 1; if (e.city) cities[plain(e.city)] = (cities[plain(e.city)] || 0) + 1; if (siteOf(a)) sites++; if (histOf(a).length) fus++; else firsts++; });
-    var top = function (o) { return Object.keys(o).sort(function (x, y) { return o[y] - o[x]; }).slice(0, 3).map(function (k) { return k + (o[k] > 1 ? ' (' + o[k] + ')' : ''); }).join(', '); };
+    var top = function (o) { return Object.keys(o).sort(function (x, y) { return o[y] - o[x]; }).slice(0, 3).map(function (k) { return '<bdi>' + esc(k) + '</bdi>' + (o[k] > 1 ? ' (' + o[k] + ')' : ''); }).join(', '); };
     var a0 = b.anchor || M[0] || {}, pn = [], cps = [];
     M.forEach(function (a) { var p = projOf(a); if (pn.indexOf(p) < 0) pn.push(p); var cp = exOf(a).campaign; if (cp && cps.indexOf(cp) < 0) cps.push(cp); });
-    var w = whyOf(a0), held = M.filter(function (a) { var h = isoMs(a.hold_until); return !isNaN(h) && h > Date.now(); }), hmin = held.length ? Math.min.apply(null, held.map(function (a) { return isoMs(a.hold_until); })) : NaN;
+    var e0 = exOf(a0), w = plain(String(e0.why || e0.offer_fit || e0.service || '')), held = M.filter(function (a) { var h = isoMs(a.hold_until); return !isNaN(h) && h > Date.now(); }), hmin = held.length ? Math.min.apply(null, held.map(function (a) { return isoMs(a.hold_until); })) : NaN;
     var after = !isNaN(hmin) ? 'They go out from ' + new Date(hmin).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Jerusalem' }) + ' through your Mac, up to your 30 a day.' : SENDS.replace(/^After you approve, /, '').replace(/^./, function (c) { return c.toUpperCase(); });
     return '<dl class="ctx" aria-label="About these emails">' + row('Project', esc(pn.join(', ')) + (cps.length ? ' \u00b7 ' + esc(cps.map(plain).join(', ')) : ''))
-      + row('For', n + ' businesses' + (top(cats) ? ': ' + esc(top(cats)) : '') + (top(cities) ? '. In ' + esc(top(cities)) : '') + (sites ? '. ' + sites + ' with their site linked in the list' : ''))
-      + row('Why them', (M.filter(function (a) { return !!findingOf(a); }).length * 2 > n ? 'Each one has its own finding from their site, shown in the list below.' : '') + (w ? (M.some(findingOf) ? ' ' : '') + esc(short(w, 120)) : ''))
+      + row('For', n + ' businesses' + (top(cats) ? ': ' + top(cats) : '') + (top(cities) ? '. In ' + top(cities) : '') + (sites ? '. ' + sites + ' with their site linked in the list' : ''))
+      + row('Why them', (M.filter(function (a) { return !!findingOf(a); }).length * 2 > n ? 'Each one has its own finding from their site, shown in the list below.' : '') + (w ? (M.some(findingOf) ? ' Fits: ' : '') + esc(short(w, 120)) : ''))
       + row('Before', firsts === n ? 'First contact for all ' + n + '.' : fus + ' heard from you before, ' + firsts + ' are first contact. Each one shows its history in the list.')
       + row('After you approve', esc(after)) + row('If you leave them', 'Nothing goes out. They wait here.') + '</dl>';
   }
