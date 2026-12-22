@@ -2,13 +2,13 @@
 // Pure: takes a parsed Document (deno-dom) and returns findings. No network.
 // deno-lint-ignore-file no-explicit-any
 
-export const ENGINE_VERSION = "1.3.0";
+export const ENGINE_VERSION = "1.4.0";
 
 /** Best-practice, AAA or heuristic checks: reported as "advisory", never scored. */
 export const ADVISORY = new Set([
   "html-dir", "link-vague", "empty-heading", "heading-order", "missing-h1", "landmark-main", "landmark-nav", "skip-link",
   "autoplay-no-pause", "new-window", "small-text", "required-indicator", "form-errors", "label-placeholder-only",
-  "a11y-statement-unverified",
+  "a11y-statement-unverified", "aria-hidden-focus",
 ]);
 /** Legal (not WCAG) checks: reported separately, never scored. */
 export const LEGAL = new Set(["a11y-statement"]);
@@ -580,7 +580,7 @@ function selfHidden(el: any): boolean {
   const st = styleOf(el);
   if (st["display"] === "none" || st["visibility"] === "hidden") return true;
   const cl = attr(el, "class");
-  if (cl && /(^|\s)(d-none|hidden|hide|is-hidden|invisible|display-none|u-hidden|displaynone)(\s|$)/i.test(cl)) return true;
+  if (cl && /(^|\s)(d-none|hidden|hide|is-hidden|invisible|display-none|u-hidden|displaynone)(\s|$)/i.test(cl) && !/(^|\s)[a-z0-9]+:(block|flex|grid|inline|inline-block|inline-flex|table|contents|visible)(\s|$)/i.test(cl)) return true;
   return false;
 }
 function notRendered(el: any): boolean {
@@ -643,7 +643,7 @@ function labelledBy(ctx: Ctx, el: any): string | null {
   if (!v) return null;
   const parts = v.split(/\s+/).filter(Boolean).map((id: string) => ctx.byId.get(id)?.[0]).filter(Boolean);
   if (!parts.length) return null;
-  return norm(parts.map((p: any) => norm(attr(p, "aria-label")) || textOf(ctx, p, 1)).join(" "));
+  return norm(parts.map((p: any) => norm(attr(p, "aria-label")) || textOf(ctx, p, 1) || norm(p.textContent)).join(" "));
 }
 /** accessible name, simplified accname. Returns { name, source } */
 function accName(ctx: Ctx, el: any): { name: string; src: string } {
@@ -998,6 +998,7 @@ export function runChecks(doc: any, rawHtml: string, pageUrl: string, lang: "he"
     const ty = (attr(el, "type") || "text").toLowerCase();
     if (t === "input" && ["hidden", "submit", "reset", "button", "image"].includes(ty)) continue;
     if (ariaHiddenAncestor(el)) continue;
+    if (attr(el, "tabindex") === "-1" && (attr(el, "autocomplete") || "").toLowerCase() === "off") continue; // spam trap
     const n = accName(ctx, el);
     const id = t === "select" ? "select-name" : "form-label";
     app(id);
@@ -1250,10 +1251,12 @@ export function runChecks(doc: any, rawHtml: string, pageUrl: string, lang: "he"
       if (!fg) fg = fgColorOf(e);
       if (!bg) bg = bgColorOf(e);
       if (fg && bg) break;
+      if (attr(e, "class") || attr(e, "id")) { bg = "complex"; break; } // a stylesheet may set either colour here
     }
     if (!fg || !bg || bg === "complex") continue;
     const f = parseColor(fg), b = parseColor(bg);
     if (!f || !b) continue;
+    if (/^h[1-6]$/.test(tag(el)) && !st["font-size"] || ancestor(el, (e) => !!styleOf(e)["font-size"] || /^h[1-6]$/.test(tag(e))) || ancestor(el, (e) => has(e, "disabled")) || has(el, "disabled")) { if (contrast(f, b) >= 3 || has(el, "disabled")) continue; }
     app("color-contrast");
     const px = pxSize(st["font-size"]) || 16;
     const bold = /bold|[6-9]00/.test(st["font-weight"] || "") || ["b", "strong", "h1", "h2", "h3"].includes(tag(el));
@@ -1266,8 +1269,8 @@ export function runChecks(doc: any, rawHtml: string, pageUrl: string, lang: "he"
     if (css) {
       app("focus-outline");
       const rules = css.replace(/\/\*[\s\S]*?\*\//g, "").match(/[^{}]+\{[^{}]*\}/g) || [];
-      const kill = rules.filter((r) => /:focus(?!-within)/.test(r.split("{")[0]) && /outline\s*:\s*(none|0)\b/.test(r) && !/box-shadow|border|text-decoration|background/.test(r.split("{")[1]));
-      const replaced = rules.some((r) => /:focus(-visible)?/.test(r.split("{")[0]) && /outline\s*:\s*(?!none|0\b)[^;}]+|box-shadow\s*:/.test(r.split("{")[1]));
+      const kill = rules.filter((r) => /:focus(?!-within)/.test(r.split("{")[0]) && !/:not\(\s*:focus-visible/.test(r.split("{")[0]) && /outline\s*:\s*(none|0)\b/.test(r) && !/box-shadow|border|text-decoration|background/.test(r.split("{")[1]));
+      const replaced = rules.some((r) => /:focus(-visible)?/.test(r.split("{")[0]) && /outline\s*:(?!\s*(?:none|0)\b)[^;}]+|box-shadow\s*:/.test(r.split("{")[1]));
       if (kill.length && !replaced) hit("focus-outline", doc.querySelector("style"));
     }
   }
@@ -1281,7 +1284,7 @@ export function runChecks(doc: any, rawHtml: string, pageUrl: string, lang: "he"
     if (statement.found) break;
     if (tag(a) !== "a") continue;
     const h = (attr(a, "href") || "").trim();
-    if (!h || h === "#" || /^javascript:/i.test(h)) continue;
+    if (!h || h.startsWith("#") || /^javascript:/i.test(h)) continue;
     const n = norm(accName(ctx, a).name);
     let sameSite = true;
     try {
@@ -1291,7 +1294,7 @@ export function runChecks(doc: any, rawHtml: string, pageUrl: string, lang: "he"
       sameSite = lh === ph || root(lh) === root(ph) || lh.endsWith("." + ph) || ph.endsWith("." + lh);
     } catch { /* relative or odd href: treat as same site */ }
     const explicit = /הצהרת\s*(ה)?נגישות|accessibility statement|erklärung zur barrierefreiheit|déclaration d.accessibilité|declaración de accesibilidad|dichiarazione di accessibilità|toegankelijkheidsverklaring/i.test(n);
-    if ((pass === 1 && explicit) || (pass === 2 && sameSite && (STMT.test(n) || /accessib|negishut|nagishut|negishot|%d7%a0%d7%92%d7%99%d7%a9%d7%95%d7%aa|נגישות|barrierefrei/i.test(h)))) {
+    if ((pass === 1 && explicit) || (pass === 2 && sameSite && (/^\s*(נגישות|הסדרי נגישות|accessibility)\s*$/i.test(n) || /(^|\/)(accessibility(-statement)?|accessibility-policy|negishut|nagishut|negishot|%d7%a0%d7%92%d7%99%d7%a9%d7%95%d7%aa|נגישות|barrierefreiheit)(\.\w+)?\/?([?#]|$)/i.test(h)))) {
       statement = { found: true, href: h.slice(0, 200), text: n.slice(0, 80) };
       break;
     }
