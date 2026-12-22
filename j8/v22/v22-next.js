@@ -919,7 +919,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var hr = Number(safe(function () { return new Date().toLocaleTimeString('en-GB', { hour: '2-digit', hour12: false, timeZone: TZ }); }, '12'));
     var W = waitList(), now = W.L[0] || null, rest = W.L.slice(1), dr = !now && W.other;
     var h = '<div class="hello"><h1>' + (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + ', Dave Markovich</h1><p>' + esc(d) + '</p></div>';
-    h += '<div class="chg"><p><b>New:</b> Projects show each one's next step and whether it is on time or behind, with the reason.</p>' + notes('t:rq-1222-home', 'What should change on this home?', 'Tell me what to change') + '</div>';
+    h += '<div class="chg"><p><b>New:</b> Projects show every next step and whether it is on time or behind, with the reason.</p>' + notes('t:rq-1222-home', 'What should change on this home?', 'Tell me what to change') + '</div>';
     h += '<div class="ops">' + vNow(now, W.other) + vWait(W, rest, dr) + '</div>';
     h += vPipe() + vProjHome();
     h += '<p class="team1"><a href="#progress">Open the old Progress screen</a><a href="#talk">Write to the team</a></p>';
