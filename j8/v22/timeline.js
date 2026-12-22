@@ -50,7 +50,7 @@
     'p-expert': { text: 'Keep or stop decided from the research', at: '2026-12-31' },
     'p-posters': { text: 'First venue agrees to show the posters', at: '2027-01-31' }
   };
-  var EXTRA_MS = [{ pid: 'p-shomer', text: 'Day-14 launch post out', at: '2027-01-05' }, { pid: 'p-services', text: '18 new clinic notes sent', at: '2026-12-23' }, { pid: 'p-command', text: '5 councils using SH✡MER Command', at: '2027-12-15' }];
+  var EXTRA_MS = [{ pid: 'p-shomer', text: 'Day-14 launch post out', at: '2027-01-05' }, { pid: 'p-command', text: '5 councils using SH✡MER Command', at: '2027-12-15' }];
   var MULTI = { 'p-services': 1, 'p-a11y': 1 };   /* their cards also sit under other names, so review opens in full */
   var MONEY = /[₪$€]\s?\d|\d[\d,.]*\s?(₪|\$|€|k\b)|\+ VAT|\bper month\b|\/month\b/i;
   function noMoney(s) {   /* no prices on this page: drop every sentence or part that names an amount */
@@ -220,14 +220,14 @@
       else if (!/^(cancelled|killed|dropped)$/.test(x.status || '')) { w.nopen++; } });
     var PEND = s(function () { return api.approvals.pending(); }, null), pendIds = PEND ? PEND.reduce(function (o, a) { o[a.id] = 1; return o; }, {}) : null;
     var doneAllJ = T.filter(function (x) { return x.status === 'done' && x.project_id !== 'p-qa'; }).length;
-    var okAll = 0, ALIAS = { services: 'p-services', 'site-fix': 'p-services', a11y: 'p-a11y' }, mine = [], actions = {};
+    var okAll = 0, heldAll = 0, ALIAS = { services: 'p-services', 'site-fix': 'p-services', a11y: 'p-a11y' }, mine = [], actions = {};
     T.forEach(function (x) { if (x.status === 'done' || /^(cancelled|killed|dropped)$/.test(x.status || '') || x.project_id === 'p-qa') return; if (/^dave$/i.test(x.owner || '')) { if (x.action) actions[x.id] = String(x.action).slice(0, 400); } if (/^dave$/i.test(x.owner || '')) mine.push([x.project_id || 'p-general', x.id, x.title, x.due || null, x.sev || null]); else if (work[x.project_id]) (work[x.project_id].team = work[x.project_id].team || []).push([x.id, x.title, x.due || null, x.owner || '', x.sev || null]); });
     Object.keys(work).forEach(function (k) { var w = work[k]; if (w.team) w.team = w.team.sort(function (a, b) { return ((a[4] in SEV ? SEV[a[4]] : 2) - (b[4] in SEV ? SEV[b[4]] : 2)) || String(a[2] || '9').localeCompare(String(b[2] || '9')); }).slice(0, 3); });
     A.forEach(function (a) { var held = Date.parse(a.hold_until || '') > Date.now(), pid = work[a.product] ? a.product : ALIAS[a.product];
-      if (pendIds ? pendIds[a.id] : (a.status === 'pending' && !held)) { okAll++; if (work[pid]) work[pid].okwait++; } var w = work[a.product], c = a.created; if (!w || !c || !/^\d{4}/.test(c)) return; var iso = new Date(Date.parse(c)).toISOString(); if (!w.started || iso < w.started) w.started = iso; });
+      if (pendIds ? pendIds[a.id] : (a.status === 'pending' && !held)) { okAll++; if (work[pid]) work[pid].okwait++; } else if (a.status === 'pending' && held && !(a.extra && a.extra.no_send)) heldAll++; var w = work[a.product], c = a.created; if (!w || !c || !/^\d{4}/.test(c)) return; var iso = new Date(Date.parse(c)).toISOString(); if (!w.started || iso < w.started) w.started = iso; });
     Object.keys(work).forEach(function (k) { var w = work[k]; w.recent.sort(function (a, b) { return String(b[1]).localeCompare(String(a[1])); }); w.recent = w.recent.slice(0, 3); });
     var plans = s(function () { return api.plans.list(); }, []).filter(function (p) { return /^M[35]:/.test(p.goal || ''); });
-    return { projects: P.map(function (p) { return { id: p.id, name: p.name, status: p.status, stage: p.stage, order: p.order, now: p.now, next: p.next, milestone: p.milestone, milestone_at: p.milestone_at, stages: p.stages || (p.extra && p.extra.stages) }; }), work: work, proposed: proposed, mine: mine, done_all: doneAllJ, plans: plans.map(function (p) { return { id: p.id, goal: p.goal, deadline: p.deadline, chosen_at: p.chosen_at }; }), okwait_all: okAll, actions: actions, extra_ms: EXTRA_MS };
+    return { projects: P.map(function (p) { return { id: p.id, name: p.name, status: p.status, stage: p.stage, order: p.order, now: p.now, next: p.next, milestone: p.milestone, milestone_at: p.milestone_at, stages: p.stages || (p.extra && p.extra.stages) }; }), work: work, proposed: proposed, mine: mine, done_all: doneAllJ, plans: plans.map(function (p) { return { id: p.id, goal: p.goal, deadline: p.deadline, chosen_at: p.chosen_at }; }), okwait_all: okAll, held_all: heldAll, actions: actions, extra_ms: EXTRA_MS };
   }
 
   /* ---------- render ---------- */
@@ -344,5 +344,5 @@
     return r;
   }
 
-  window.J8TL = { VER: '2.8.4', model: model, fromJ: fromJ, html: html, mount: mount };
+  window.J8TL = { VER: '2.8.5', model: model, fromJ: fromJ, html: html, mount: mount };
 })();
