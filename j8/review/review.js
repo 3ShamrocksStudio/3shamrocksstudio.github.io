@@ -739,7 +739,7 @@
     var after = !isNaN(hmin) ? 'They go out from ' + new Date(hmin).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Jerusalem' }) + ' through your Mac, up to your 30 a day.' : SENDS.replace(/^After you approve, /, '').replace(/^./, function (c) { return c.toUpperCase(); });
     return '<dl class="ctx" aria-label="About these emails">' + row('Project', esc(pn.join(', ')) + (cps.length ? ' \u00b7 ' + esc(cps.map(plain).join(', ')) : ''))
       + row('For', n + ' businesses' + (top(cats) ? ': ' + top(cats) : '') + (top(cities) ? '. In ' + top(cities) : '') + (sites ? '. ' + sites + ' with their site linked in the list' : ''))
-      + row('Why them', (M.filter(function (a) { return !!findingOf(a); }).length * 2 > n ? 'Each one has its own finding from their site, shown in the list below.' : '') + (w ? (M.some(findingOf) ? ' Fits: ' : '') + esc(short(w, 120)) : ''))
+      + row('Why them', (M.filter(function (a) { return /^Their site: /.test(whyOf(a)); }).length * 2 > n ? 'Each one has a real problem we found on their own site, named in their email (see the list below).' : '') + (w && M.every(function (a) { var x = exOf(a); return plain(String(x.why || x.offer_fit || x.service || '')) === w; }) ? ' Fits: ' + esc(short(w, 120)) : ''))
       + row('Before', firsts === n ? 'First contact for all ' + n + '.' : fus + ' heard from you before, ' + firsts + ' are first contact. Each one shows its history in the list.')
       + row('After you approve', esc(after)) + row('If you leave them', 'Nothing goes out. They wait here.') + '</dl>';
   }
