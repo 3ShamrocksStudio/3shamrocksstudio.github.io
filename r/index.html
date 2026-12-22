@@ -89,10 +89,13 @@ fetch(RPC,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},bo
   var d=j.result||{},score=typeof d.score==='number'?d.score:null,C=2*Math.PI*50;
   var col=score==null?'var(--minor)':score>=90?'var(--pass)':score>=70?'var(--serious)':'var(--crit)';
   var dt='';try{dt=new Date(d.scanned_at||j.created_at).toLocaleDateString('he-IL',{day:'numeric',month:'long',year:'numeric'})}catch(x){}
-  var fs=(d.findings||[]).filter(function(f){return f.kind!=='legal'}).slice(0,3);
+  /* only WCAG failures count; two rules can misfire (hidden menus, stylesheet colours), so they never lead or count here */
+  var SHAKY={'aria-hidden-focus':1,'color-contrast':1};
+  var wc=(d.findings||[]).filter(function(f){return f.kind==='wcag'&&!SHAKY[f.id]});
+  var fs=wc.slice(0,3);
   var sevHe={critical:'חמור מאוד',serious:'חמור',moderate:'בינוני',minor:'קל'};
   var sevC={critical:'var(--crit)',serious:'var(--serious)',moderate:'var(--moderate)',minor:'var(--minor)'};
-  var total=(d.findings||[]).filter(function(f){return f.kind!=='legal'}).length+(d.hidden_findings||0);
+  var total=wc.length+(d.hidden_findings||0);
   var h='<section class="hero"><div class="dial" role="img" aria-label="ציון '+esc(score)+' מתוך 100"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#E6E4DE" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="'+col+'" stroke-width="12" stroke-dasharray="'+(score==null?0:C*score/100)+' '+C+'" transform="rotate(-90 60 60)"/></svg><b>'+esc(score==null?'?':score)+'</b></div>';
   h+='<div><h1>בדקתי את עמוד הבית שלכם</h1><p class="host">'+esc(j.host)+'</p><p class="sum">בדיקה אוטומטית לפי WCAG 2.1 ברמה AA'+(dt?', '+esc(dt):'')+'. '+(total===1?'נמצא סוג בעיה אחד.':total?'נמצאו '+esc(total)+' סוגי בעיות.':'לא נמצאו כשלים בבדיקה האוטומטית.')+'</p></div></section>';
   if(fs.length){
