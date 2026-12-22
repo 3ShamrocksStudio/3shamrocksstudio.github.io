@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '23.1.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '23.1.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -650,7 +650,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     return {
       chk: em.filter(function (a) { return (a.extra || {}).no_send; }).length,
       ok: em.filter(function (a) { return !(a.extra || {}).no_send && !openNote(a); }).length,
-      sent: f ? f.sent : null, f: f,
+      sent: AL.length ? AL.filter(function (a) { return a.status === 'sent' && (a.kind === 'email' || a.kind === 'other') && t(a.sent_at) >= Date.now() - 7 * DAY; }).length : null, f: f,   /* 23.1.1: emails and hand-sent notes to leads, not posts, pages or job forms */
       ans: by(['reply', 'demo_booked', 'demo_done']), off: by(['proposal', 'procurement']), cli: by(['paid']),
       you: D.filter(function (d) { return d.stage !== 'lost' && d.stage !== 'paid' && (d.extra || {}).waits === 'you'; })
     };
@@ -669,7 +669,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
       var k = x[0], body;
       if (k === 'ok') body = '<p class="calm">' + L.ok + ' emails are ready for your OK. <a class="lnk" href="../review/?embed=1" data-x="pop" data-t="Your approvals">Open them</a></p>';
       else if (k === 'chk') body = '<p class="calm">' + L.chk + ' emails are checked and held back: each waits for its send day or for your tick on the people you know.</p>';
-      else if (k === 'sent') body = '<p class="calm">' + (L.f ? L.f.sent + ' sent in the last 7 days, ' + flowTxt(L.f) + '.' : 'Not available right now.') + '</p>';
+      else if (k === 'sent') body = '<p class="calm">' + (L.sent == null ? 'Not available right now.' : L.sent + ' emails went out in the last 7 days.' + (L.f ? ' Answers to everything sent: ' + flowTxt(L.f) + '.' : '')) + '</p>';
       else body = L[k].length ? '<ul class="list">' + L[k].map(leadRow).join('') + '</ul>' : '<p class="calm">Nobody here yet.</p>';
       h += '<div class="stlist"><h3>' + x[1] + '</h3>' + body + '</div>';
     });
