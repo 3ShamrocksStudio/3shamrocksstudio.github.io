@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '22.3.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '22.4.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -727,8 +727,8 @@
   }
 
   /* ---------- nav ---------- */
-  var TABS = [['home', 'Progress', 'today'], ['approvals', 'Approve', 'ok'], ['talk', 'Talk', 'talk']];
-  var ROUTES = ['home', 'today', 'projects', 'talk', 'team'];   /* 22.0.0: older screens still open by link */
+  var TABS = [['home', 'Progress', 'today'], ['timeline', 'Timeline', 'route'], ['approvals', 'Approve', 'ok'], ['talk', 'Talk', 'talk']];
+  var ROUTES = ['home', 'today', 'projects', 'talk', 'team', 'timeline'];   /* 22.0.0: older screens still open by link */
   function nav() {
     var q = S.ready ? queue().mine + (qAsk() ? 1 : 0) : 0;
     var a = function (cls) { return TABS.map(function (x) { var ap = x[0] === 'approvals'; return '<a class="' + cls + '" href="' + (ap ? '../review/?embed=1" data-x="pop" data-t="Your approvals' : '#' + x[0]) + '"' + (S.tab === x[0] ? ' aria-current="page"' : '') + '>' + icon(x[2]) + '<span>' + x[1] + '</span>' + (x[0] === 'approvals' && q ? '<span class="n">' + q + '</span>' : '') + '</a>'; }).join(''); };
@@ -741,8 +741,24 @@
     if (!S.ready) return;
     var a = document.activeElement; if (!force && a && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) return;
     if (!force && [].some.call(pg.querySelectorAll('textarea'), function (x) { return x.value.trim(); })) return;   /* 21.0.3: never wipe unsent words */
-    MEMO = {}; var h; try { h = S.tab === 'projects' ? vProjects() : S.tab === 'talk' ? vTalk() : S.tab === 'team' ? vTeam() : S.tab === 'today' ? vToday() : vProgress(); } finally { MEMO = null; }
-    h = keyFit(h); nav(); if (h !== last || force) { last = h; pg.innerHTML = h; restore(); }
+    MEMO = {}; var h; try { h = S.tab === 'projects' ? vProjects() : S.tab === 'talk' ? vTalk() : S.tab === 'team' ? vTeam() : S.tab === 'today' ? vToday() : S.tab === 'timeline' ? vTimeline() : vProgress(); } finally { MEMO = null; }
+    h = keyFit(h); nav(); if (h !== last || force) { last = h; pg.innerHTML = h; restore(); if (S.tab === 'timeline') tlMount(true); } else if (S.tab === 'timeline') tlMount(false);
+  }
+  /* 22.4.0 (22 Dec 2026, Dave Markovich in J8NIX: "Put it live"): the timeline screen (timeline.js 2.9.x, J8TL) on live J8NIX data.
+     Every project on its own route, steps split into his and J8NIX's, the $16M destination as the far flag, no money totals.
+     Phone reminders (duealerts.js) are not loaded here yet. Revert: git revert, or drop 'timeline' from ROUTES and TABS. */
+  var TLAT = 0;
+  function vTimeline() {
+    return '<p class="tlnew">New in J8NIX: the timeline. Tell me what to change and I fix it next.</p>'
+      + note('t:rq-1217-j8timelines', 'What should change on the timeline?')
+      + '<div id="tlroot"><p class="tl">Opening the timeline…</p></div>';
+  }
+  function tlMount(fresh) {   /* redraws only when nothing is open or being typed in it, at most every 30 seconds unless the screen was just drawn */
+    var root = document.getElementById('tlroot'); if (!root || !window.J8TL) return;
+    if (!fresh) { if (Date.now() - TLAT < 3e4) return; var dl = root.querySelector('dialog[open]'), a = document.activeElement; if (dl || (a && root.contains(a) && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName))) return; if ([].some.call(root.querySelectorAll('textarea'), function (x) { return x.value.trim(); })) return; }
+    TLAT = Date.now();
+    try { window.J8TL.mount(root, window.J8TL.model(window.J8TL.fromJ(J), Date.now()), { api: J() }); }
+    catch (e) { root.innerHTML = '<p class="tl">The timeline could not open: ' + esc(String(e.message || e)) + '</p>'; }
   }
   function keyFit(h) {   /* 21.8.0: a colour key shows only the colours used on this screen */
     var body = h.replace(/<p class="key"[\s\S]*?<\/p>/g, ''), used = {};

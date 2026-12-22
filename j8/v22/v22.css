@@ -34,7 +34,7 @@ svg.ic{width:24px;height:24px;flex:none}
 .tab .n{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--royal);color:#fff;font-size:13px;font-weight:700;display:inline-grid;place-items:center}
 
 /* bottom dock on phones */
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
 .dock a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;text-decoration:none;color:var(--ink-3);font-size:12px;font-weight:500;position:relative;min-height:52px}
 .dock a svg{width:26px;height:26px}
 .dock a[aria-current="page"]{color:var(--ink);font-weight:700}
@@ -394,3 +394,7 @@ a{color:var(--ink)}
 }
 @media (prefers-reduced-motion:reduce){.bline .chev{transition:none}}
 .sec>.sum{margin:-4px 0 10px;font-size:14px;color:var(--ink-3)}   /* 22.2.0: decisions and leads */
+
+/* 22.4.0 timeline screen */
+.tlnew{margin:4px 0 8px;font-weight:700;color:var(--ink-2)}
+#tlroot{margin-top:12px}
