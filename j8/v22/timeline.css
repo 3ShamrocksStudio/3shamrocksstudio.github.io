@@ -5,19 +5,19 @@
    Three colour options for Dave to choose from (A is my pick); each keeps J8NIX royal and the light page, and adds warm tones.
    Every text colour below passes 4.5:1 on its background. Phone first: the mission line runs down; from 900 px it runs across. */
 .tl{
-  --done:#2AB9FF;--done-ink:#0B2A6B;--done-soft:#E3F5FF;
+  --cool:#2AB9FF;--cool-ink:#0B2A6B;--cool-soft:#E3F5FF;
   --hot:#EE5A24;--hot-ink:#B23A0E;--hot-soft:#FFE6DA;
   --warm:#F5C84B;--warm-ink:#8A6200;--warm-mark:#5C3F00;--warm-soft:#FFF6DC;
   --far:#5A2FC2;--dest:#2E2373;--late:#C8283A;
   --tl-page:var(--page);
   max-width:1180px;margin:0 auto;padding:20px 16px 48px}
 html[data-pal="b"] .tl{
-  --done:#2FB7C9;--done-ink:#063A40;--done-soft:#E2F6F8;
+  --cool:#2FB7C9;--cool-ink:#063A40;--cool-soft:#E2F6F8;
   --hot:#F29100;--hot-ink:#8F4E00;--hot-soft:#FFF0D6;
   --warm:#9B59F7;--warm-ink:#5A2FC2;--warm-mark:#fff;--warm-soft:#F1EAFE;
   --far:#2A44C6;--dest:#2E2373}
 html[data-pal="c"] .tl{
-  --done:#00C2A8;--done-ink:#00332D;--done-soft:#DDF7F3;
+  --cool:#00C2A8;--cool-ink:#00332D;--cool-soft:#DDF7F3;
   --hot:#FF6A3D;--hot-ink:#A8431D;--hot-soft:#FFE9E0;
   --warm:#FF8A5B;--warm-ink:#A8431D;--warm-mark:#3A1600;--warm-soft:#FFF0E8;
   --far:#9B59F7;--dest:#2E2373;--tl-page:#F1EFFA}
@@ -25,7 +25,7 @@ html[data-pal="c"] body{background:#F1EFFA}
 
 .tl-head{margin:4px 0 18px}
 .tl-head h1{margin:0;font:800 clamp(28px,3.8vw,42px)/1.06 "Heebo",sans-serif;letter-spacing:-.02em;color:var(--ink)}
-.tl-head h1::after{content:"";display:block;width:132px;height:6px;margin-top:12px;border-radius:3px;background:linear-gradient(90deg,var(--done) 0 33%,var(--hot) 33% 66%,var(--warm) 66%)}
+.tl-head h1::after{content:"";display:block;width:132px;height:6px;margin-top:12px;border-radius:3px;background:linear-gradient(90deg,var(--cool) 0 33%,var(--hot) 33% 66%,var(--warm) 66%)}
 .tl-head p{margin:12px 0 0;font-size:17px;color:var(--ink-2)}
 .tl section{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px;margin:0 0 16px}
 .tl h2{margin:0 0 18px;font:800 20px/1.25 "Heebo",sans-serif;color:var(--ink)}
@@ -35,7 +35,7 @@ html[data-pal="c"] body{background:#F1EFFA}
 .tl button.pin::after{content:"";position:absolute;inset:-11px}
 .tl button.pin:hover{transform:scale(1.15)}
 .tl .pin svg{width:14px;height:14px}
-.tl .k-done{background:var(--done);border-color:var(--done);color:var(--done-ink)}
+.tl .k-done{background:var(--cool);border-color:var(--cool);color:var(--cool-ink)}
 .tl .k-now,.tl .k-today{width:30px;height:30px;background:var(--hot);border-color:var(--hot);box-shadow:0 0 0 6px var(--hot-soft);color:#fff}
 .tl .k-flag,.tl .k-next{background:var(--warm);border-color:var(--warm);color:var(--warm-mark)}
 .tl .k-proposed{border:3px dashed var(--warm-ink);background:var(--warm-soft);color:var(--warm-ink)}
@@ -52,7 +52,7 @@ html[data-pal="c"] body{background:#F1EFFA}
 .stop>.pin{position:absolute;left:4px;top:2px}
 .stop>.k-now,.stop>.k-dest{left:0;top:0}
 .stop::before{content:"";position:absolute;left:14px;top:16px;bottom:-4px;border-left:3px dashed var(--warm)}
-.stop.s-done::before{border-left:3px solid var(--done)}
+.stop.s-done::before{border-left:3px solid var(--cool)}
 .stop.s-now::before{border-left:3px solid;border-image:linear-gradient(var(--hot),var(--warm)) 1}
 .stop.s-far::before{border-left-color:var(--far)}
 .stop:last-child::before{display:none}
@@ -64,7 +64,7 @@ html[data-pal="c"] body{background:#F1EFFA}
 .s-dest .sw{color:var(--dest);font-weight:800}
 .dn{display:block;margin-top:6px;font-size:14px;line-height:1.35;color:var(--ink-2)}
 .dn b{color:var(--hot-ink);font-weight:800}
-.nx{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:var(--r);background:var(--warm-soft);color:var(--warm-ink);font:800 12px/1.5 "Heebo",sans-serif}
+.tlnx{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:var(--r);background:var(--warm-soft);color:var(--warm-ink);font:800 12px/1.5 "Heebo",sans-serif}
 .here{display:inline-block;white-space:nowrap;margin-top:4px;padding:2px 9px;border-radius:var(--r);background:var(--hot-ink);color:#fff;font:700 12px/1.5 "Heebo",sans-serif}
 .tlkey{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
 .tlkey span{display:inline-flex;align-items:center;gap:7px}
@@ -97,7 +97,7 @@ html[data-pal="c"] body{background:#F1EFFA}
 .tlmini{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
 .mp{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0}
 .mp::before{content:"";position:absolute;left:50%;right:-50%;top:10px;border-top:2px dashed var(--line-2)}
-.mp.mk-done::before{border-top:2px solid var(--done)}
+.mp.mk-done::before{border-top:2px solid var(--cool)}
 .mp.mk-now::before,.mp.mk-wait::before{border-top:2px dashed var(--hot)}
 .mp:last-child::before{display:none}
 .tlmini button.pin::after{inset:-6px}
@@ -124,7 +124,7 @@ html[data-pal="c"] body{background:#F1EFFA}
 .tl-pop form{padding:20px 20px 18px}
 .tl-pop .pt{margin:0 0 8px}
 .tag{display:inline-block;padding:3px 9px;border-radius:var(--r);font:700 12px/1.5 "Heebo",sans-serif;background:var(--warm-soft);color:var(--warm-ink)}
-.t-done{background:var(--done-soft);color:var(--done-ink)}
+.t-done{background:var(--cool-soft);color:var(--cool-ink)}
 .t-now,.t-today{background:var(--hot-soft);color:var(--hot-ink)}
 .t-past-its-date{background:var(--red-2);color:var(--late)}
 .t-waiting,.t-far-milestone,.t-destination{background:var(--indigo-2);color:var(--far)}
@@ -157,7 +157,7 @@ html[data-pal="c"] body{background:#F1EFFA}
   .stop>.pin,.stop>.k-now,.stop>.k-dest{position:relative;left:auto;top:auto;margin:4px 0 10px}
   .stop>.k-now,.stop>.k-dest{margin:0 0 6px}
   .stop::before{left:50%;right:-50%;top:14px;bottom:auto;border-left:0;border-top:3px dashed var(--warm)}
-  .stop.s-done::before{border-left:0;border-top:3px solid var(--done)}
+  .stop.s-done::before{border-left:0;border-top:3px solid var(--cool)}
   .stop.s-now::before{border-left:0;border-top:3px solid;border-image:linear-gradient(90deg,var(--hot),var(--warm)) 1}
   .stop.s-far::before{border-top-color:var(--far)}
   .sw{font-size:15px}
@@ -168,3 +168,4 @@ html[data-pal="c"] body{background:#F1EFFA}
   @keyframes tlIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 }
 @media (prefers-reduced-motion:reduce){.tl *{transition:none!important;animation:none!important}}
+.mp.mk-gap{min-height:22px}
