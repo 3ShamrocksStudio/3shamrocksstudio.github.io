@@ -426,7 +426,7 @@
     SC.startPayment(o).then(function(r){
       if(r!=='placeholder'){ free(); return; }
       return SC.sendRequest({kind:o.plan==='pilot'?'pilot':'licence',name:o.contact,org:o.org,role:o.role,email:o.email,phone:o.phone,
-        notes:o.plan_name+' · '+ils(o.total)+' כולל מע"מ · משלם: '+o.payer+(o.tax_id?' ('+o.tax_id+')':'')+' · תושבים: '+o.residents+(o.credit?' · קיזוז פיילוט '+ils(o.credit):'')}).then(function(saved){ free();
+        notes:o.plan_name+' · '+ils(o.total)+' כולל מע"מ · משלם: '+o.payer+' · תושבים: '+o.residents+(o.credit?' · קיזוז פיילוט '+ils(o.credit):'')}).then(function(saved){ free();
       if(saved){ $('soon-h').textContent='ההזמנה התקבלה'; $('soon-p').textContent='דייב יחזור אליכם בתוך יום עסקים עם הצעת מחיר מסודרת וקישור לתשלום מאובטח. לא נאסף שום פרט תשלום.'; $('soon-mail').hidden=true; }
       SC.track('order_request',{plan:o.plan,saved:saved});
       hideAll(); $('soon').hidden=false; stepper(3);
