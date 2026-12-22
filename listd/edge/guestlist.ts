@@ -25,7 +25,9 @@ async function giveBack(bucket: string): Promise<void> {
 }
 
 const PER_IP_DAY = 3;
-const GLOBAL_DAY = 200;
+// The AI plan allows about 100 of these checks a day. Free visitors stop at 75, so a paying customer always gets a turn.
+const FREE_DAY = 75;
+const PAID_DAY = 25;
 const TRIES_PER_IP_DAY = 8; // failed runs give the check back, but still count here
 const UNLOCK_PER_IP_DAY = 10;
 const RERUN_PER_KEY_DAY = 5;
@@ -285,7 +287,7 @@ Deno.serve(async (req) => {
       const bad = await checkTarget(val.v.site);
       if (bad) return R.json({ ok: false, reason: bad === "dns_failed" ? "dns_failed" : "blocked" }, 400);
       if (await hit(`rerun:${kh}`) > RERUN_PER_KEY_DAY) return R.json({ ok: false, reason: "rate_limited" }, 429);
-      if (await hit("gl:global") > GLOBAL_DAY) return R.json({ ok: false, reason: "busy" }, 429);
+      if (await hit("gl:paid") > PAID_DAY) return R.json({ ok: false, reason: "busy" }, 429);
       let out: any;
       try {
         out = await runGuestList(row.business, row.city, row.category, val.v.site);
@@ -320,7 +322,10 @@ Deno.serve(async (req) => {
     if (bad) return R.json({ ok: false, reason: bad === "dns_failed" ? "dns_failed" : "blocked", field: "website" }, 400);
     if (await hit(`gl:try:${ipHash}`) > TRIES_PER_IP_DAY) return R.json({ ok: false, reason: "rate_limited" }, 429);
     if (await hit(`gl:ip:${ipHash}`) > PER_IP_DAY) return R.json({ ok: false, reason: "rate_limited" }, 429);
-    if (await hit("gl:global") > GLOBAL_DAY) return R.json({ ok: false, reason: "busy" }, 429);
+    if (await hit("gl:global") > FREE_DAY) {
+      await giveBack(`gl:ip:${ipHash}`);
+      return R.json({ ok: false, reason: "busy" }, 429);
+    }
     const { business, city, field, site } = val.v;
     let out: any;
     try {

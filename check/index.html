@@ -302,7 +302,7 @@ footer a:hover{color:var(--yellow)}
 
     <!-- The offer: the same prices and Gumroad links that are live on curb/, a11y/, listd/ and a11y/fix/
          (checked 3 Dec 2026: all four products published, license keys on, IDs match the edge config). -->
-    <section id="offer" aria-labelledby="offer-h">
+    <section id="offer" aria-labelledby="offer-h" hidden>
       <div class="sheet">
         <h2 id="offer-h" data-t="offerH">הצעד הבא</h2>
         <p data-t="offerP">אני יכול לתקן את מה שהבדיקה מוצאת, או לתת לכם את כל מה שצריך כדי לתקן בעצמכם. אף אחד לא יכול להבטיח שה-AI ימליץ עליכם, ובדיקה אוטומטית לא מחליפה בדיקה של אדם.</p>
@@ -601,7 +601,7 @@ $("f").addEventListener("submit",function(e){
   var v={website:$("website").value.trim(),business:$("business").value.trim(),category:$("category").value.trim(),city:$("city").value.trim()};
   var bad=validate(v);if(bad){$(bad).focus();return;}
   busy=true;STATE={l:null,c:null,input:v};
-  $("fail").hidden=true;$("result").hidden=true;$("mylink").hidden=true;$("done-msg").textContent="";
+  $("fail").hidden=true;$("result").hidden=true;$("mylink").hidden=true;$("offer").hidden=true;$("done-msg").textContent="";
   var go=$("go");go.disabled=true;go.textContent=T("going");
   $("run").hidden=false;try{$("run").scrollIntoView({block:"nearest"});}catch(x){}
   setRow("run-l","busy",T("stL")(q1(v.category,v.city)));
@@ -619,7 +619,7 @@ $("f").addEventListener("submit",function(e){
     // a field the AI check refused: show it on the form, no half result
     if(!L.ok&&(L.reason==="invalid"&&L.field&&FIELDS.indexOf(L.field)>=0||L.reason==="blocked"||L.reason==="dns_failed")&&!C.ok){
       var k=L.reason==="invalid"?L.field:"website";showErr(k,L.reason==="invalid"?T("e")[k]:T("e")[L.reason]);$(k).focus();ev("check_fail");return;}
-    if(!L.ok&&!C.ok){$("opt-curb").hidden=true;$("fail").textContent=T("bothFail")+lErr(L)+" "+cErr(C);$("fail").hidden=false;ev("check_fail");return;}
+    if(!L.ok&&!C.ok){$("fail").textContent=T("bothFail")+lErr(L)+" "+cErr(C);$("fail").hidden=false;ev("check_fail");return;}
     STATE.l=L;STATE.c=C;STATE.secs=Math.round((Date.now()-t0)/1000);
     if(L.ok&&L.token){store.set("sl_last_token",L.token);}
     ev("check_done");
@@ -756,6 +756,10 @@ function render(fresh){
   h+='<p class="small" style="margin-top:14px">'+esc(T("checkedWith")(dt,L.ok?L.model:""))+"</p>";
   // never offer the full accessibility report for a page it can't read or that has nothing to fix
   var oc=$("opt-curb");if(oc)oc.hidden=!!(STATE.c&&(!C.ok||C.score==null||!(wcagN(C)+(C.legal_count||0))));
+  // the AI pack is only for a check that found something to fix; prices come after the result, never before it
+  $("opt-listd").hidden=!(L.ok&&(L.checks||[]).some(function(c){return c.status==="must"||c.status==="should";}));
+  $("opt-fix").hidden=!!oc.hidden&&!!(C.ok&&C.score!=null);
+  $("offer").hidden=$("opt-listd").hidden&&$("opt-fix").hidden&&oc.hidden;
   var box=$("result");box.innerHTML=h;box.hidden=false;
   if(L.ok&&L.token){
     $("mylink-in").value=location.origin+"/listd/pack/#t="+L.token;$("mylink").hidden=false;

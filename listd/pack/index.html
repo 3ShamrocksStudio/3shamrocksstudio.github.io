@@ -135,6 +135,16 @@ footer bdi{white-space:nowrap}
     <span class="sr-only" id="done-msg"></span>
   </div>
 
+  <div id="help" class="sec">
+    <h2>משהו לא נפתח?</h2>
+    <dl class="faq">
+      <dt>לא מוצאים את המפתח?</dt><dd>חפשו "Gumroad" במייל, גם בספאם. לא שם? <a href="https://gumroad.com/license-key-lookup" target="_blank" rel="noopener">מצאו אותו ב-Gumroad<span class="sr-only"> (נפתח בחלון חדש)</span></a> עם המייל שאיתו שילמתם.</dd>
+      <dt>איבדתם את הקישור האישי?</dt><dd>הריצו <a href="../#check">בדיקה חדשה</a> לאותו עסק, פתחו את הקישור שמופיע בסוף והדביקו את המפתח. אני אעביר אתכם לחבילה שכבר קניתם.</dd>
+      <dt>איך מפסיקים את המעקב החודשי?</dt><dd>בקבלה של Gumroad לוחצים על "subscription settings" ומבטלים. הכול ממשיך לעבוד עד סוף החודש ששילמתם עליו.</dd>
+      <dt>עדיין תקועים?</dt><dd>כתבו לי ל-<a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a> עם שם העסק, ואני אסדר את זה. בדרך כלל אני עונה תוך 2 ימי עבודה.</dd>
+    </dl>
+  </div>
+
   <div id="pack" hidden tabindex="-1"></div>
 </main>
 
@@ -142,6 +152,7 @@ footer bdi{white-space:nowrap}
   <div class="wrap">כל הזכויות שמורות. <bdi dir="ltr">© 2026 3Shamrocks Studio (Dave Markovich)</bdi> | <a href="https://3shamrocks.com/">3Shamrocks Studio</a> | <a href="../#privacy">פרטיות</a> | <a href="../#a11y">נגישות</a></div>
 </footer>
 
+<script src="/js/cal.js?v=1" defer></script>
 <script>
 (function(){
 "use strict";
@@ -228,7 +239,7 @@ function render(j,key){
   h+='<p class="small muted">'+(j.plan==="watch"?"מעקב חודשי. החבילה עודכנה ב-"+esc(fmt(j.pack_at))+" ותתעדכן שוב אחרי "+esc(fmt(j.next_refresh))+".":"חבילת תיקון. נוצרה ב-"+esc(fmt(j.pack_at))+" לפי הבדיקה מ-"+esc(fmt(p.based_on))+".")+" שמרו את המפתח כדי לחזור לכאן.</p>";
 
   if(j.plan==="watch"){
-    h+='<div class="card"><h2>בדיקה חוזרת</h2><p class="small">מריצים שוב את אותה בדיקה ורואים מה השתפר ומה עוד נשאר. עד 5 פעמים ביום.</p><button class="btn" type="button" id="rerun">הריצו את הבדיקה שוב</button><div id="rerun-out"></div></div>';
+    h+='<div class="card"><h2>בדיקה חוזרת</h2><p class="small">מריצים שוב את אותה בדיקה ורואים מה השתפר ומה עוד נשאר. עד 5 פעמים ביום.</p><button class="btn" type="button" id="rerun">הריצו את הבדיקה שוב</button><div id="rerun-out"></div><p class="small" style="margin:14px 0 6px">האתר משתנה, וגם ה-AI. תזכורת פעם בחודש ביומן שלכם תחזיר אתכם לכאן. אני לא שולח מיילים.</p><button class="btn ghost" type="button" id="remind">תזכורת כל חודש</button><p class="small" id="remind-msg" role="status" aria-live="polite" style="margin:8px 0 0"></p></div>';
   }
 
   var ld=(p.jsonld&&p.jsonld.code)||"{}";
@@ -264,9 +275,11 @@ function render(j,key){
   (p.fixes||[]).forEach(function(f){h+="<li><strong>"+esc(f.title)+"</strong><span style=\"white-space:pre-wrap\">"+esc(plain(f.detail))+"</span></li>";});
   h+="</ol></div>";
 
-  var box=$("pack");box.innerHTML=h;box.hidden=false;$("key-form").hidden=true;
+  var box=$("pack");box.innerHTML=h;box.hidden=false;$("help").hidden=true;$("key-form").hidden=true;
   $("done-msg").textContent="החבילה פתוחה.";$("paid").hidden=false;
   box.focus();
+  var rm=$("remind");if(rm)rm.addEventListener("click",function(){if(!window.s3cal)return;
+    window.s3cal.save({title:"להריץ שוב את הבדיקה של Listd: "+j.business,text:"מה השתפר ומה ירד מאז החודש שעבר. זה הקישור האישי שלכם.",url:location.origin+location.pathname+"#t="+token,monthly:true,file:"listd-reminder"});$("remind-msg").textContent="פתחו את הקובץ כדי להוסיף ליומן.";});
   var rr=$("rerun");if(rr)rr.addEventListener("click",function(){rerun(key);});
 }
 
