@@ -864,7 +864,7 @@ function render(j){
     if((a.issues||[]).length){h+='<ol class="fixes">';a.issues.forEach(function(f){h+="<li><b>"+esc(f.title)+(KIND_HE[f.kind]?" ("+KIND_HE[f.kind]+")":"")+"</b><p>"+esc(f.why)+"</p>"+(f.fix?"<p><strong>איך מתקנים:</strong> "+esc(f.fix)+"</p>":"")+(f.count?'<p class="small muted">נמצא ב-'+esc(f.count)+(f.count===1?" מקום":" מקומות")+" בקוד העמוד</p>":"")+"</li>";});h+="</ol>";}
   }
   h+='<p class="small" style="margin-top:12px">בישראל, עסק שנותן שירות לציבור חייב, ברוב המקרים, שהאתר שלו יעמוד בתקן הישראלי 5568 (ברמה AA), ושיפרסם הצהרת נגישות. יש פטורים, למשל לעסקים קטנים מאוד לפי מחזור. <a href="https://3shamrocks.com/a11y/website-accessibility-law-israel.html">מי חייב ומי פטור</a>. מידע כללי, לא ייעוץ משפטי.</p>';
-  if(a.status==="ok")h+='<p class="small">רוצים שאתקן את הנגישות בשבילכם? <a href="https://3shamrocks.com/a11y/fix/">נגיש בשבוע</a>.</p>';
+  if(a.status==="ok")h+='<p class="small">רוצים שאתקן את הנגישות בשבילכם? <a href="https://3shamrocks.com/a11y/fix/">כך זה עובד</a>.</p>';
   h+="</div>";
 
   // 3. design (AI opinion)

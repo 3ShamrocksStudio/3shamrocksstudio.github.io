@@ -191,8 +191,24 @@ h1,h2,h3{font-weight:900;line-height:1.02;letter-spacing:-.025em;text-wrap:balan
 .sh-cta h3{font-size:1.8rem}
 .sh-cta p{color:var(--on-dark);margin-top:8px}
 .sh-cta .acts{display:flex;flex-direction:column;gap:12px}
-.lic{display:flex;gap:8px;margin-top:4px}
-.lic input{flex:1;min-width:0;border:0;border-radius:6px;padding:12px;font:500 .92rem/1 var(--mono);color:var(--ink)}
+.lic{display:grid;gap:6px;margin-top:10px;padding-top:14px;border-top:1px solid #3E474B}
+.sh-cta .lic-h{color:#fff;font-weight:800;margin:0}
+.lic label{font-size:.86rem;color:var(--on-dark)}
+.sh-cta .cta-ref{font-size:.9rem}
+.sh-cta .cta-ref a{color:#fff}
+.sheet.wait>*:not(.sh-head){display:none}
+.sheet.noscore .buyonly{display:none}
+.find pre{margin:8px 0 0;font:500 .82rem/1.5 var(--mono);background:var(--asphalt);color:#fff;padding:12px 14px;border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.stm{padding:24px 28px;border-bottom:1px solid var(--line)}
+.stm h3{font-size:1.4rem;font-weight:800}
+.stm>p{margin-top:8px;color:var(--ink-2);max-width:44em}
+.stm-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+.stm-f label{font:600 .8rem/1.3 var(--mono);color:var(--muted);display:grid;gap:6px}
+.stm-f input{width:100%;border:0;border-radius:6px;box-shadow:inset 0 0 0 2px var(--ink-2);padding:12px;font:600 1rem/1.2 var(--sans);color:var(--ink)}
+.stm .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.stmt{border:1px solid var(--line);background:var(--paper);padding:20px;margin-top:18px}
+.stmt h3{font-size:1.2rem;margin-top:0}.stmt h4{margin-top:14px}.stmt p,.stmt ul{margin-top:8px}
+.lic input{width:100%;min-width:0;border:0;border-radius:6px;padding:12px;font:500 .92rem/1 var(--mono);color:var(--ink)}
 .lic input::placeholder{color:#5A6569}
 .lic .btn{padding:12px 16px 10px}
 .lic-msg{font-size:.88rem;color:#fff;min-height:1.2em}
@@ -335,7 +351,7 @@ section.blk{padding-block:84px}
 }
 @media print{.row2>.cell:first-child{position:static}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://3shamrocks.com/curb/#app", "name": "Curb", "url": "https://3shamrocks.com/curb/", "description": "Paste a URL. In about 20 seconds you get a score, clear charts of what works and what doesn't, and what to fix first. Built for founders who'd rather fix it now than after the first complaint.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "inLanguage": "en", "image": "https://3shamrocks.com/assets/brand-v3/curb/share-1200x630.png", "publisher": {"@type": "Organization", "@id": "https://3shamrocks.com/#studio", "name": "3Shamrocks Studio", "url": "https://3shamrocks.com/"}, "offers": [{"@type": "Offer", "name": "Scan", "description": "The scan is free forever.", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Full report", "description": "Every issue on the page, where it is, and the exact code to fix it. Plus a ready draft of your accessibility statement. One site, $29.", "price": "29", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/accessibility-report-pro"}, {"@type": "Offer", "name": "Weekly watch", "description": "The full report, every week. $12 a month.", "price": "12", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/accessibility-monitor", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "12", "priceCurrency": "USD", "unitCode": "MON", "billingDuration": "P1M"}}, {"@type": "Offer", "name": "Studio pack, 10 sites", "description": "One license key, 10 client sites: a full report and statement draft for each.", "price": "149", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/curb-studio-10"}, {"@type": "Offer", "name": "Studio pack, 50 sites", "description": "One license key, 50 client sites: a full report and statement draft for each.", "price": "490", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/curb-studio-50"}]}, {"@type": "FAQPage", "@id": "https://3shamrocks.com/curb/#faq", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Does a passing score mean my site is compliant?", "acceptedAnswer": {"@type": "Answer", "text": "No. Automated checks find part of the problems, not all of them. Curb tells you what a machine can see. A full audit also needs a person to test with a keyboard and a screen reader. This isn't legal advice."}}, {"@type": "Question", "name": "I have an accessibility widget. Am I covered?", "acceptedAnswer": {"@type": "Answer", "text": "Widgets add a menu on top of your site. They don't fix the code underneath, so the issues Curb finds stay there. Curb tells you if it sees a widget."}}, {"@type": "Question", "name": "Which pages do you check?", "acceptedAnswer": {"@type": "Answer", "text": "The address you paste, usually your homepage. Paste any other page to check it too."}}, {"@type": "Question", "name": "What do you store?", "acceptedAnswer": {"@type": "Answer", "text": "The site's host name and score. For rate limiting, a salted one-way hash of your IP for about 3 days. For buyers, a hash of the license key and the site it's tied to. No names, and your email only if you leave it for the report: kept with the site and score for up to a year, only to email you about your site's accessibility. Visits and button clicks are counted without cookies, IP or any ID: only the page, the name of the site you came from, phone or computer, and language."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://3shamrocks.com/curb/#app", "name": "Curb", "url": "https://3shamrocks.com/curb/", "description": "Paste a URL. In about 20 seconds you get a score, clear charts of what works and what doesn't, and what to fix first. Built for founders who'd rather fix it now than after the first complaint.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "inLanguage": "en", "image": "https://3shamrocks.com/assets/brand-v3/curb/share-1200x630.png", "publisher": {"@type": "Organization", "@id": "https://3shamrocks.com/#studio", "name": "3Shamrocks Studio", "url": "https://3shamrocks.com/"}, "offers": [{"@type": "Offer", "name": "Scan", "description": "The scan is free forever.", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Full report", "description": "Every issue found on the page with examples, how to fix each one with sample code, and an accessibility statement draft in English and Hebrew. One site, $29.", "price": "29", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/accessibility-report-pro"}, {"@type": "Offer", "name": "Weekly watch", "description": "The full report plus an automatic weekly re-check of one page, with a dated history. $12 a month.", "price": "12", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/accessibility-monitor", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "12", "priceCurrency": "USD", "unitCode": "MON", "billingDuration": "P1M"}}, {"@type": "Offer", "name": "Studio pack, 10 sites", "description": "One license key, 10 client sites: a full report and statement draft for each.", "price": "149", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/curb-studio-10"}, {"@type": "Offer", "name": "Studio pack, 50 sites", "description": "One license key, 50 client sites: a full report and statement draft for each.", "price": "490", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/curb-studio-50"}]}, {"@type": "FAQPage", "@id": "https://3shamrocks.com/curb/#faq", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Does a passing score mean my site is compliant?", "acceptedAnswer": {"@type": "Answer", "text": "No. Automated checks find part of the problems, not all of them. Curb tells you what a machine can see. A full audit also needs a person to test with a keyboard and a screen reader. This isn't legal advice."}}, {"@type": "Question", "name": "I have an accessibility widget. Am I covered?", "acceptedAnswer": {"@type": "Answer", "text": "Widgets add a menu on top of your site. They don't fix the code underneath, so the issues Curb finds stay there. Curb tells you if it sees a widget."}}, {"@type": "Question", "name": "Which pages do you check?", "acceptedAnswer": {"@type": "Answer", "text": "The address you paste, usually your homepage. Paste any other page to check it too."}}, {"@type": "Question", "name": "What happens after I pay?", "acceptedAnswer": {"@type": "Answer", "text": "Gumroad emails you a license key right away. Come back here, type your site and paste the key under \"Already bought?\", and the full report opens on this page. One key covers one site. Can't find the key or stuck? Reply to the Gumroad email and it reaches me."}}, {"@type": "Question", "name": "What if it isn't what I needed?", "acceptedAnswer": {"@type": "Answer", "text": "Email me within 14 days of buying the report or the weekly watch and you get a full refund."}}, {"@type": "Question", "name": "What do you store?", "acceptedAnswer": {"@type": "Answer", "text": "The site's host name and score. For rate limiting, a salted one-way hash of your IP for about 3 days. For buyers, a hash of the license key and the site it's tied to. No names, and your email only if you leave it for the report: kept with the site and score for up to a year, only to email you about your site's accessibility. Visits and button clicks are counted without cookies, IP or any ID: only the page, the name of the site you came from, phone or computer, and language."}}]}]}</script>
 </head>
 <body>
 
@@ -361,7 +377,7 @@ section.blk{padding-block:84px}
         <button class="btn y" type="submit" id="go">Scan it</button>
       </form>
       <p class="status" id="status" role="status" aria-live="polite"></p>
-      <p class="micro">Free, with no sign-up. Checks against WCAG 2.1 and the Israeli standard IS 5568, on English and Hebrew sites.</p>
+      <p class="micro">Free, with no sign-up, up to 10 scans an hour. Checks against WCAG 2.1 and the Israeli standard IS 5568, on English and Hebrew sites.</p>
     </div>
     <figure class="mini" aria-label="Preview of a Curb report: a real sample scan of an Israeli online store's homepage, scored 54 out of 100.">
       <div class="mini-top"><b>Curb report</b><span>Real sample scan</span></div>
@@ -391,7 +407,7 @@ section.blk{padding-block:84px}
         </div>
         <dl class="fields">
           <div><dt>Scanned</dt><dd id="r-date">30 Nov 2026</dd></div>
-          <div><dt>Page</dt><dd>Homepage</dd></div>
+          <div><dt>Page</dt><dd id="r-page">Homepage</dd></div>
           <div><dt>Checks applied</dt><dd id="r-checks">31</dd></div>
         </dl>
         <div class="sh-acts"><button class="btn o sm" type="button" id="share" hidden>Send this to whoever fixes your site</button><button class="btn o sm" type="button" id="pdf">Save as PDF</button><span class="share-msg" id="share-msg" aria-live="polite"></span></div>
@@ -457,15 +473,23 @@ section.blk{padding-block:84px}
         <div id="hist-body"></div>
       </section>
 
+      <section class="stm" id="stm" hidden aria-labelledby="h-stm">
+        <h3 id="h-stm">Your accessibility statement draft</h3>
+        <p>Fill in what you know and get a draft in English and Hebrew, based on this check. Read it and update it before you publish. It isn't legal advice or a compliance certificate.</p>
+        <form id="stmform" novalidate><div class="stm-f"><label>Business name<input id="st-BIZ" autocomplete="organization"></label><label>Accessibility contact<input id="st-WHO" autocomplete="name"></label><label>Phone<input id="st-PHONE" type="tel" autocomplete="tel"></label><label>Email<input id="st-EMAIL" type="email" autocomplete="email"></label><label>Date<input id="st-DATE" type="date"></label></div><div class="acts"><button class="btn p" type="submit">Create the draft</button><button class="btn o" type="button" id="stm-copy" hidden>Copy the HTML</button><span class="share-msg" id="stm-msg" role="status" aria-live="polite"></span></div></form>
+        <div id="stm-out" tabindex="-1"></div>
+      </section>
+
       <div class="sh-cta">
         <div>
-          <h3>Get the full report, with the fixes</h3>
-          <p>Every issue on the page, where it is, and the exact code to fix it. Plus a ready draft of your accessibility statement. One site, $29.</p>
+          <h3 id="cta-h">Get the full report, with the fixes</h3>
+          <p id="cta-p">Every issue on the page with examples of where it is, how to fix each one with sample code, and a draft of your accessibility statement in English and Hebrew. One site, $29.</p>
+          <p class="cta-ref">14-day money-back guarantee. Questions before or after you buy: <a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a>, usually answered within 2 working days.</p>
         </div>
         <div class="acts">
-          <a class="btn y" id="buy" href="https://markodave.gumroad.com/l/accessibility-report-pro" target="_blank" rel="noopener">Get the full report for $29</a>
-          <a class="btn ow" href="https://markodave.gumroad.com/l/accessibility-monitor" target="_blank" rel="noopener">Or watch it weekly for $12/mo</a>
-          <form class="lic" id="licform" novalidate><label for="lic" class="vh">License key</label><input id="lic" placeholder="Already bought? Paste your key"><button class="btn y" type="submit">Unlock</button></form>
+          <a class="btn y buyonly" id="buy" href="https://markodave.gumroad.com/l/accessibility-report-pro" target="_blank" rel="noopener">Get the full report for $29</a>
+          <a class="btn ow buyonly" href="https://markodave.gumroad.com/l/accessibility-monitor" target="_blank" rel="noopener">Or watch it weekly for $12/mo</a>
+          <form class="lic" id="licform" novalidate><p class="lic-h">Already bought? Open your report here.</p><label for="lic-u">Your site</label><input id="lic-u" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="yourstartup.com" aria-describedby="lic-msg"><label for="lic">Key from your Gumroad email</label><input id="lic" type="text" autocomplete="off" spellcheck="false" aria-describedby="lic-msg"><button class="btn y" type="submit" id="lic-go">Open my report</button></form>
           <p class="lic-msg" id="lic-msg" aria-live="polite"></p>
         </div>
       </div>
@@ -509,10 +533,11 @@ section.blk{padding-block:84px}
     <h2 id="h-price">What it costs</h2>
     <p class="intro">The scan is free forever. Buy the full report once, or keep your site in check with a weekly watch. Scan first, so you know Curb can read your site before you pay.</p>
     <div class="pair">
-      <article class="plan main"><h3>Full report</h3><p class="pr">$29<small> once, one site</small></p><p class="pd">Everything wrong, and how to fix it.</p><ul><li>Every issue, with where it is</li><li>The exact code fix for each</li><li>Accessibility statement draft</li><li>Up to 10 full re-checks a day</li></ul><a class="btn y" href="https://markodave.gumroad.com/l/accessibility-report-pro" target="_blank" rel="noopener">Get the full report</a></article>
-      <article class="plan mon"><h3>Weekly watch</h3><p class="pr">$12<small> a month</small></p><p class="pd">Stay fixed as your site changes.</p><ul><li>The full report, every week</li><li>Score history, so you see progress</li><li>Know when a new change breaks something</li><li>Cancel any time</li></ul><a class="btn ow" href="https://markodave.gumroad.com/l/accessibility-monitor" target="_blank" rel="noopener">Start the weekly watch</a></article>
+      <article class="plan main"><h3>Full report</h3><p class="pr">$29<small> once, one site</small></p><p class="pd">Everything wrong, and how to fix it.</p><ul><li>Every issue found, with up to 3 examples of where it is</li><li>How to fix each one, with sample code</li><li>Accessibility statement draft, English and Hebrew</li><li>Up to 10 full re-checks a day</li></ul><a class="btn y" href="https://markodave.gumroad.com/l/accessibility-report-pro" target="_blank" rel="noopener">Get the full report</a></article>
+      <article class="plan mon"><h3>Weekly watch</h3><p class="pr">$12<small> a month</small></p><p class="pd">Stay fixed as your site changes.</p><ul><li>Everything in the full report</li><li>One page re-checked automatically every week</li><li>A dated history: what got fixed, what's new</li><li>Open it here with your key whenever you like. No emails from me</li><li>Cancel any time</li></ul><a class="btn ow" href="https://markodave.gumroad.com/l/accessibility-monitor" target="_blank" rel="noopener">Start the weekly watch</a></article>
     </div>
-    <p class="after">No developer on the team? I can fix it in your code for you. In Israel it's a fixed ₪3,900 + VAT, done in a week. <a href="/a11y/fix/">See what's included</a></p>
+    <p class="after">Both come with a 14-day money-back guarantee: email <a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a> and you get it all back.</p>
+    <p class="after">No developer on the team? I can fix it in your code for you. In Israel it's ₪1,490 + VAT for a site of up to 10 pages. <a href="/a11y/fix/">See what's included</a></p>
     <p class="after">Building sites for clients? One license key covers many sites: each client site uses one credit and gets its own full report and statement draft. <a href="https://markodave.gumroad.com/l/curb-studio-10" target="_blank" rel="noopener">10 sites for $149</a> or <a href="https://markodave.gumroad.com/l/curb-studio-50" target="_blank" rel="noopener">50 sites for $490</a>. Recommend Curb to a client or a fellow builder and earn 30% of every sale and monthly renewal they make: <a href="https://markodave.gumroad.com/affiliates" target="_blank" rel="noopener">join as a partner</a>.</p>
   </div>
 </section>
@@ -524,6 +549,8 @@ section.blk{padding-block:84px}
       <div><dt>Does a passing score mean my site is compliant?</dt><dd>No. Automated checks find part of the problems, not all of them. Curb tells you what a machine can see. A full audit also needs a person to test with a keyboard and a screen reader. This isn't legal advice.</dd></div>
       <div><dt>I have an accessibility widget. Am I covered?</dt><dd>Widgets add a menu on top of your site. They don't fix the code underneath, so the issues Curb finds stay there. Curb tells you if it sees a widget.</dd></div>
       <div><dt>Which pages do you check?</dt><dd>The address you paste, usually your homepage. Paste any other page to check it too.</dd></div>
+      <div><dt>What happens after I pay?</dt><dd>Gumroad emails you a license key right away. Come back here, type your site and paste the key under "Already bought?", and the full report opens on this page. One key covers one site. Can't find the key or stuck? Reply to the Gumroad email and it reaches me.</dd></div>
+      <div><dt>What if it isn't what I needed?</dt><dd>Email me within 14 days of buying the report or the weekly watch and you get a full refund.</dd></div>
       <div><dt>What do you store?</dt><dd>The site's host name and score. For rate limiting, a salted one-way hash of your IP for about 3 days. For buyers, a hash of the license key and the site it's tied to. No names, and your email only if you leave it for the report: kept with the site and score for up to a year, only to email you about your site's accessibility. Visits and button clicks are counted without cookies, IP or any ID: only the page, the name of the site you came from, phone or computer, and language.</dd></div>
     </dl>
     <p class="after">Guides I wrote for founders: <a href="/curb/european-accessibility-act/">the European Accessibility Act for online stores</a>, <a href="/curb/ada-website-lawsuits/">ADA website lawsuits</a> and <a href="/curb/free-accessibility-check/">what a free scan finds and misses</a>.</p>
@@ -543,7 +570,7 @@ section.blk{padding-block:84px}
   var API='https://otkvebgrdiayjnqrytrn.supabase.co/functions/v1/a11y-scan';
   var SEV=[['critical','Critical','--crit'],['serious','Serious','--serious'],['moderate','Moderate','--moderate'],['minor','Minor','--minor']];
   var PR={1:['Perceivable','Can people see and hear it?','--p1'],2:['Operable','Can they use it by keyboard and touch?','--p2'],3:['Understandable','Is it clear and predictable?','--p3'],4:['Robust','Does it work with assistive tech?','--p4']};
-  var ERR={rate_limited:"You've used this hour's free scans. Try again in an hour.",blocked_host:"This address can't be scanned.",blocked_ip:"This address can't be scanned.",bad_port:"Only sites on the standard ports can be scanned.",bad_scheme:"Only http or https addresses can be scanned.",bad_url:"That address isn't valid. Try something like example.com",dns_failed:"I couldn't find that site. Check the address.",timeout:"The site didn't respond within 10 seconds.",fetch_failed:"I couldn't connect to the site.",http_error:"The site returned an error.",not_html:"That address isn't a web page.",too_large:"The page is larger than 3MB.",too_many_redirects:"Too many redirects.",blocked_by_site:"This site blocks automated checks, so Curb can't scan it. Nothing was charged. Here's what to do: ask whoever runs the site to let the check through, or email dave@3shamrocks.com and I'll help.",empty_page:"The page was empty.",js_or_blocked:"I couldn't see this page's content. It may block automated checks or build everything with JavaScript. Nothing was charged. Here's what to do: try another page of the site, or email dave@3shamrocks.com and I'll help.",parse_failed:"I couldn't read the page.",license_invalid:"That key wasn't found. Check you copied all of it.",license_revoked:"This license was revoked.",license_check_failed:"I couldn't verify the key right now. Try again in a few minutes.",license_other_domain:"This key is tied to another site: ",license_daily_cap:"You've used today's 10 full checks for this key.",unavailable:"The scanner is busy. Try again in a few minutes.",network:"Connection problem. Check your internet and try again.",generic:"Something went wrong. Please try again."};
+  var ERR={rate_limited:"The 10 free scans for this hour are used up on your network. They open again at the top of the hour.",blocked_host:"That doesn't look like a public website. Type it like example.com",blocked_ip:"This address can't be scanned.",bad_port:"Only sites on the standard ports can be scanned.",bad_scheme:"Only http or https addresses can be scanned.",bad_url:"That address isn't valid. Try something like example.com",dns_failed:"I couldn't find that site. Check the address.",timeout:"The site didn't respond within 10 seconds. Try again, or try a lighter page of the same site.",fetch_failed:"I couldn't connect to the site. It may be down or closed to visitors from abroad. Try again in a few minutes, or email dave@3shamrocks.com and I'll look.",http_error:"The site returned an error instead of a page. Open it in your browser to check it's up, then scan again.",not_html:"That address isn't a web page.",too_large:"This page is too heavy to scan (over 3MB of code). Try another page of the same site, like the contact page.",too_many_redirects:"Too many redirects.",blocked_by_site:"This site blocks automated checks, so Curb can't scan it. Nothing was charged. Here's what to do: ask whoever runs the site to let the check through, or email dave@3shamrocks.com and I'll help.",empty_page:"The page was empty.",js_or_blocked:"I couldn't see this page's content. It may block automated checks or build everything with JavaScript. Nothing was charged. Here's what to do: try another page of the site, or email dave@3shamrocks.com and I'll help.",parse_failed:"I couldn't read the page.",license_invalid:"That key wasn't found. Check you copied all of it.",license_revoked:"This license was revoked.",license_check_failed:"I couldn't verify the key right now. Try again in a few minutes.",license_other_domain:"This key is tied to another site: ",license_daily_cap:"You've used today's 10 full checks for this key.",unavailable:"The scanner is busy. Try again in a few minutes.",credits_used_up:"All the site credits on this key are used. Sites you already checked can still be checked again.",network:"Connection problem. Check your internet and try again.",generic:"Something went wrong. Please try again."};
   function $(i){return document.getElementById(i)}
   function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -578,7 +605,11 @@ section.blk{padding-block:84px}
     h+='<ol class="hist-l">'+hs.map(function(e){return '<li>'+esc(dt(e.at))+' · score '+(e.score==null?'-':e.score)+' · '+(e.issues|0)+' issue types'+(e.compared?' · fixed '+e.fixed.length+' · new '+e.new.length:'')+' · '+(e.auto?'weekly check':'your check')+'</li>';}).join('')+'</ol>';
     return h;
   }
+  function pageName(u){try{var x=new URL(u);return x.pathname==='/'&&!x.search?'Homepage':decodeURI(x.pathname+x.search).slice(0,60);}catch(e){return 'Homepage';}}
   function render(d,isSample){
+    var sheet=document.querySelector('.sheet'),noScore=d.score==null;
+    sheet.classList.remove('wait');sheet.classList.toggle('noscore',noScore||!!d.paid);
+    $('r-page').textContent=isSample?'Homepage':pageName(d.url);
     var lab=$('rep-label');
     lab.textContent=isSample?'Sample report. A real scan, name withheld.':(d.paid?'Full report, unlocked with your key.':'Your free report, live from this scan.');
     lab.className='kind'+(isSample?'':(d.paid?' paid':' live'));
@@ -587,13 +618,13 @@ section.blk{padding-block:84px}
     $('r-date').textContent=dt.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
     $('r-checks').textContent=d.checks_run!=null?d.checks_run:'';
     /* 1. score dial */
-    arc($('g-arc'),d.score); count($('g-num'),d.score);
-    var v=d.score>=90?['Strong','Few barriers found. Keep checking as the site changes.']:d.score>=70?['Fair','Most people can use it, but some will hit barriers.']:['Needs work','Some visitors will get stuck. Start with the critical issues below.'];
+    arc($('g-arc'),noScore?0:d.score); if(noScore)$('g-num').textContent='?'; else count($('g-num'),d.score);
+    var v=noScore?['No score','This page is built by JavaScript in the browser, so Curb saw almost none of it. A score would mislead you. Try another page of the site, or email dave@3shamrocks.com and I\'ll look at it.']:d.score>=90?['Strong','Few barriers found. Keep checking as the site changes.']:d.score>=70?['Fair','Most people can use it, but some will hit barriers.']:['Needs work','Some visitors will get stuck. Start with the critical issues below.'];
     $('g-verdict').textContent=v[0]; $('g-sub').textContent=v[1];
-    $('g-img').setAttribute('aria-label','Score '+d.score+' out of 100, '+v[0]);
+    $('g-img').setAttribute('aria-label',noScore?'No score for this page':'Score '+d.score+' out of 100, '+v[0]);
     /* 2. severity bars, scaled to the largest count */
     var c=d.counts||{},parts=SEV.map(function(s){return {l:s[1],v:c[s[0]]||0,col:css(s[2])}}),types=parts.reduce(function(a,p){return a+p.v},0),mx=Math.max.apply(null,parts.map(function(p){return p.v}));
-    $('sev-unit').textContent=types?'Types of issue found: '+types:(d.legal_count?'No WCAG failures found. 1 legal item to check below':'No WCAG failures found');
+    $('sev-unit').textContent=types?'Types of issue found: '+types:(d.legal_count?'No WCAG failures found. 1 legal item to check below':noScore?'Not enough of the page to check':'No WCAG failures found');
     $('sev').innerHTML=parts.map(function(p){return '<div class="sev-row"><span>'+p.l+'</span><span class="sev-track" aria-hidden="true"><span class="sev-fill" style="background:'+p.col+'" data-w="'+(mx?p.v/mx*100:0)+'"></span></span><span class="n">'+p.v+'</span></div>'}).join('');
     /* the engine counts advisory checks inside failed_count; show them apart so the numbers agree */
     var pa=d.passed_count||0,fl=d.failed_count||0,ad=Math.min(fl,d.advisory_count||0),fa=fl-ad,na=d.na_count||0,tot=pa+fl+na;
@@ -602,33 +633,42 @@ section.blk{padding-block:84px}
     $('chk-key').innerHTML='<span style="--c:var(--pass)">Passed <b>'+pa+'</b></span><span style="--c:var(--crit)">Failed <b>'+fa+'</b></span>'+(ad?'<span style="--c:var(--yellow)">Advice only <b>'+ad+'</b></span>':'')+'<span style="--c:var(--na)">Not on this page <b>'+na+'</b></span>';
     setTimeout(function(){[].forEach.call(document.querySelectorAll('#sev .sev-fill'),function(b){b.style.width=b.dataset.w+'%'})},60);
     /* 3. principles pie, from the issue types shown */
-    var P={1:0,2:0,3:0,4:0},wc=(d.findings||[]).filter(function(f){return f.kind!=='advisory'});
+    var P={1:0,2:0,3:0,4:0},wc=(d.findings||[]).filter(function(f){return f.kind!=='advisory'}),adv=d.paid?(d.findings||[]).filter(function(f){return f.kind==='advisory'}):[];
+    /* only real issues count as "more in the full report"; advice is named as advice */
+    var hid=d.paid?0:Math.max(0,types+(d.legal_count||0)-wc.length),jsH=!!(d.stats&&d.stats.jsHeavy);
     wc.forEach(function(f){var k=String(f.wcag||'').charAt(0);if(P[k]!=null)P[k]++;});
     var pp=[1,2,3,4].map(function(k){return {k:k,v:P[k],col:css(PR[k][2])}}),ptot=P[1]+P[2]+P[3]+P[4];
     pie($('pie'),pp);
     $('pie').setAttribute('aria-label',ptot?'Pie chart: '+pp.map(function(p){return PR[p.k][0]+' '+p.v}).join(', '):'Pie chart: no WCAG failures to show');
     $('pkey').innerHTML=pp.map(function(p){return '<li><i style="background:'+p.col+'"></i><span>'+PR[p.k][0]+'<small>'+PR[p.k][1]+'</small></span><b>'+p.v+'</b></li>'}).join('');
-    $('pie-note').textContent=!ptot?'No failed WCAG checks to split.':(d.hidden_findings&&!d.paid?'Based on the '+ptot+' issue types shown. '+d.hidden_findings+(d.hidden_findings>1?' more are':' more is')+' in the full report.':'Based on all '+ptot+' issue types found.');
+    $('pie-note').textContent=!ptot?'No failed WCAG checks to split.':(hid?'Based on the issue types shown. '+hid+(hid>1?' more are':' more is')+' in the full report.':'Based on the '+ptot+' issue type'+(ptot>1?'s':'')+' found.');
     /* signals */
     var sig=[],st=d.statement||{},ov=d.overlays||[];
-    sig.push(st.found?['ok','✓','Accessibility statement found','Good. Keep it up to date.']:['no','!','No accessibility statement found','In Israel, sites that serve the public need one.']);
-    sig.push(ov.length?['info','i','Overlay widget detected: '+ov.join(', '),"A widget doesn't fix the code. These issues are still there."]:['ok','✓','No overlay widget','Fixes go in the code, where they belong.']);
+    sig.push(st.found?['ok','✓','Accessibility statement found','Good. Keep it up to date.']:(st.unverified||noScore)?['info','i','No statement link in the page code',"It may load later. Check your footer by eye."]:['no','!','No accessibility statement found','In Israel, sites that serve the public need one.']);
+    sig.push(ov.length?['info','i','Overlay widget detected: '+ov.join(', '),"A widget doesn't fix the code. These issues are still there."]:(jsH||noScore)?['info','i','No overlay widget in the page code','It may load later. Check by eye.']:['ok','✓','No overlay widget','Fixes go in the code, where they belong.']);
     sig.push(d.stats&&d.stats.lang?['ok','✓','Page language is set ('+d.stats.lang+')','Screen readers pronounce the text correctly.']:['no','!','Page language not set','Screen readers may read it in the wrong accent.']);
-    sig.push(c.critical?['no','!',c.critical+' critical issue'+(c.critical>1?'s':''),'These block some people completely. Fix them first.']:['ok','✓','No critical issues','Nothing that fully blocks people.']);
+    sig.push(c.critical?['no','!',c.critical+' critical issue'+(c.critical>1?'s':''),'These block some people completely. Fix them first.']:noScore?['info','i','Critical issues: not checked','There was too little of the page to read.']:['ok','✓','No critical issues','Nothing found that fully blocks people.']);
     $('sig').innerHTML=sig.map(function(s){return '<li><span class="ic '+s[0]+'" aria-hidden="true">'+s[1]+'</span><span><b>'+esc(s[2])+'</b><span>'+esc(s[3])+'</span></span></li>'}).join('');
     /* findings */
     var col={critical:css('--crit'),serious:css('--serious'),moderate:css('--moderate'),minor:css('--minor')},ord=['critical','serious','moderate','minor'];
     var list=wc.slice().sort(function(a,b){return ord.indexOf(a.severity)-ord.indexOf(b.severity)});
     $('find-n').textContent=list.length?list.length+' issue type'+(list.length>1?'s':'')+' shown, most severe first':'';
-    var h=list.map(function(f){var ex=(f.examples&&f.examples[0]&&f.examples[0].selector)||'';
-      return '<article class="find" style="--c:'+col[f.severity]+'"><div><h4>'+esc(f.title)+'</h4><p class="sv">'+esc(f.severity.charAt(0).toUpperCase()+f.severity.slice(1))+', WCAG '+esc(f.wcag)+' level '+esc(f.level)+'</p><p>'+esc(f.why)+'</p>'+(ex?'<code>'+esc(ex)+'</code>':'')+(f.fix?'<p><b>Fix: </b>'+esc(f.fix)+'</p>':(d.paid?'':'<p class="locked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Code fix in the full report</p>'))+'</div><div class="side"><span class="cnt">'+esc(f.count)+'</span><span class="wc">in the page code</span></div></article>'}).join('');
-    if(!list.length) h='<p class="empty">No issues found in the checks that apply to this page. Nice work.</p>';
-    if(d.hidden_findings&&!d.paid) h+='<div class="more-locked"><b>'+d.hidden_findings+' more issue'+(d.hidden_findings>1?'s':'')+' found on this page.</b><a class="btn p sm" href="'+esc(d.buy_url||'https://markodave.gumroad.com/l/accessibility-report-pro')+'" target="_blank" rel="noopener">See all, with fixes, for $29</a></div>';
+    var h=list.concat(adv).map(function(f){var exs=(f.examples||[]).slice(0,d.paid?3:1),tip=f.kind==='advisory',ex=exs.map(function(x){return '<code>'+esc((d.paid&&x.snippet)||x.selector||'')+'</code>'}).join('');
+      return '<article class="find" style="--c:'+(tip?css('--petrol'):col[f.severity])+'"><div><h4>'+esc(f.title)+'</h4><p class="sv">'+(tip?'Advice, doesn\'t lower the score':f.kind==='legal'?'Legal requirement, '+esc(f.wcag):esc(f.severity.charAt(0).toUpperCase()+f.severity.slice(1))+', WCAG '+esc(f.wcag)+' level '+esc(f.level))+'</p><p>'+esc(f.why)+'</p>'+ex+(f.fix?'<p><b>Fix: </b>'+esc(f.fix)+'</p>'+(f.code?'<pre><code style="all:unset">'+esc(f.code)+'</code></pre>':''):(d.paid?'':'<p class="locked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Code fix in the full report</p>'))+'</div><div class="side"><span class="cnt">'+esc(f.count)+'</span><span class="wc">in the page code</span></div></article>'}).join('');
+    if(!list.length&&!adv.length) h='<p class="empty">'+(noScore?'Curb couldn\'t read enough of this page to say what to fix.':'No issues found in the checks that apply to this page. Nice work. Automated checks see part of the picture, so a keyboard test is still worth ten minutes.')+'</p>';
+    if(hid&&!noScore) h+='<div class="more-locked"><b>'+hid+' more issue type'+(hid>1?'s':'')+' found on this page.</b><a class="btn p sm" href="'+esc(d.buy_url||'https://markodave.gumroad.com/l/accessibility-report-pro')+'" target="_blank" rel="noopener">See all, with fixes, for $29</a></div>';
     if(d.paid&&!isSample) h+='<p class="after">Know a business owner or a site builder who should check their site? Share Curb with them and earn 30% of what they buy, monthly renewals included: <a href="https://markodave.gumroad.com/affiliates" target="_blank" rel="noopener">join as a partner</a>.</p>';
     $('finds').innerHTML=h;
     if(d.paid&&d.monitor&&!isSample){$('hist-body').innerHTML=histHtml(d.monitor);$('hist').hidden=false;}else $('hist').hidden=true;
     if(d.buy_url) $('buy').href=d.buy_url;
+    /* the call to buy follows what the scan really found */
+    $('cta-h').textContent=d.paid?'Your full report is open':noScore?'Curb can\'t read this page well enough to sell you a report':(!isSample&&!types)?'Nothing failed. Keep it that way':'Get the full report, with the fixes';
+    $('cta-p').hidden=!!d.paid||noScore||(!isSample&&!types);
+    $('buy').hidden=!isSample&&!types;
+    draft=d.paid&&d.statement_draft?d.statement_draft:null;$('stm').hidden=!draft;$('stm-out').innerHTML='';$('stm-copy').hidden=true;$('stm-msg').textContent='';
+    if(draft&&!$('st-DATE').value)$('st-DATE').value=new Date().toISOString().slice(0,10);
     /* email me this report: only after a real free scan, never on the sample */
+    if(d.credits&&!isSample) $('lic-msg').textContent='Full report open. '+d.credits.left+' of '+d.credits.total+' site credits left.';
     var free=!isSample&&!d.paid&&typeof d.score==='number';
     mailD=free?{domain:d.host,score:d.score,counts:c,ids:list.slice(0,3).map(function(f){return f.id})}:null;
     $('mail').hidden=!free;
@@ -649,29 +689,37 @@ section.blk{padding-block:84px}
     fetch(MAIL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,consent:true,domain:mailD.domain,score:mailD.score,counts:mailD.counts,ids:mailD.ids,lang:'en'})}).then(function(r){return r.json()}).then(function(j){
       btn.disabled=false;btn.textContent='Email me the report';
       if(!j.ok){bad(MERR[j.error]||MERR.generic);if(j.error==='bad_email'){inp.setAttribute('aria-invalid','true');inp.focus();}return;}
-      $('mailform').hidden=true;msg.className='mail-msg ok';msg.textContent="Thanks. I'll email your report soon.";msg.focus();
+      $('mailform').hidden=true;msg.className='mail-msg ok';msg.textContent="Thanks. I'll email it to you, usually within 2 working days. This page's link opens a fresh copy any time.";msg.focus();
     }).catch(function(){btn.disabled=false;btn.textContent='Email me the report';bad(ERR.network);});
   });
 
-  var last='';
-  function scan(url,license){
-    var s=$('status'); s.className='status'; s.innerHTML='<span class="spin" aria-hidden="true"></span>'+(license?'Checking your key and running the full check…':'Scanning '+esc(url)+'… this takes about 20 seconds.');
-    $('go').disabled=true;
+  var draft=null;
+  $('stmform').addEventListener('submit',function(e){e.preventDefault();if(!draft)return;
+    var fill=function(t,he){return t.replace(/\{\{(BIZ|DATE|WHO|PHONE|EMAIL)\}\}/g,function(m,k){var x=$('st-'+k).value.trim();return x?(k==='PHONE'||k==='EMAIL'?'<bdi dir="ltr">'+esc(x)+'</bdi>':esc(x)):(he?'[למלא]':'[to fill]');});};
+    $('stm-out').innerHTML=fill(draft.en,false)+fill(draft.he,true);$('stm-copy').hidden=false;$('stm-out').focus();});
+  $('stm-copy').addEventListener('click',function(){var t=[].map.call($('stm-out').querySelectorAll('article'),function(a){return a.outerHTML.replace(/ class="stmt"/,'');}).join('\n\n');
+    if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$('stm-msg').textContent='Copied.';},function(){$('stm-msg').textContent='Select the draft and copy it by hand.';});});
+  var real=false;
+  function scan(url,license,fromLink){
+    var s=$('status'),sheet=document.querySelector('.sheet'),hold=!license&&(fromLink||real);
+    if(hold){sheet.classList.add('wait');$('share').hidden=true;$('r-host').textContent=url.replace(/^https?:\/\//i,'');$('r-page').textContent='';$('r-checks').textContent='';$('r-date').textContent='';$('rep-label').textContent='Scanning now, about 20 seconds.';} s.className='status'; s.innerHTML='<span class="spin" aria-hidden="true"></span>'+(license?'Checking your key and running the full check…':'Scanning '+esc(url)+'… this takes about 20 seconds.');
+    $('go').disabled=true;$('lic-go').disabled=true;
+    if(license)$('lic-msg').textContent='Checking your key and running the full check…';
     var body={url:url,lang:'en'}; if(license) body.license=license;
     if(!license) ev('scan');
     fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){
-      $('go').disabled=false;
+      $('go').disabled=false;$('lic-go').disabled=false;
       if(!j.ok){ev('scan_fail');var m=ERR[j.error]||ERR.generic;if(j.error==='license_other_domain'&&j.bound_domain)m+=j.bound_domain;if(j.error==='http_error'&&j.status)m+=' ('+j.status+')';
-        if(license){if(/^(blocked_by_site|js_or_blocked|empty_page|timeout|fetch_failed|http_error)$/.test(j.error))m+=' Your key is still unused and not tied to this site. Bought it for this site? Email dave@3shamrocks.com for a full refund.';$('lic-msg').textContent=m;s.textContent='';}else{s.className='status bad';s.textContent=m;}return;}
-      last=url; s.textContent=''; $('lic-msg').textContent=license?'Full report unlocked.':'';
+        if(license){s.textContent='';if(/^(blocked_by_site|js_or_blocked|empty_page|timeout|fetch_failed|http_error)$/.test(j.error))m+=' Your key is still unused and not tied to this site. Bought it for this site? Email dave@3shamrocks.com for a full refund.';$('lic-msg').textContent=m;s.textContent='';}else{s.className='status bad';s.textContent=m;if(hold)$('rep-label').textContent=m;}return;}
+      real=true;$('lic-u').value=j.url||url; s.textContent=''; $('lic-msg').textContent=license?'Full report unlocked.':'';
       ev(license?'unlock_ok':'scan_ok');
-      try{history.replaceState(null,'','?url='+encodeURIComponent(j.host||url)+'#report')}catch(x){}
+      try{history.replaceState(null,'','?url='+encodeURIComponent((j.url||url).replace(/^https:\/\//i,'').replace(/\/$/,''))+'#report')}catch(x){}
       $('share').hidden=false;
       render(j,false); document.getElementById('report').scrollIntoView({behavior:still?'auto':'smooth'});
-    }).catch(function(){ $('go').disabled=false; s.className='status bad'; s.textContent=ERR.network; });
+    }).catch(function(){ $('go').disabled=false;$('lic-go').disabled=false; if(license){s.textContent='';$('lic-msg').textContent=ERR.network;return;} s.className='status bad'; s.textContent=ERR.network; if(hold)$('rep-label').textContent=ERR.network; });
   }
   $('scanform').addEventListener('submit',function(e){e.preventDefault();var v=$('u').value.trim();if(!v){$('status').className='status bad';$('status').textContent='Paste a website address first, like example.com';$('u').focus();return;}scan(v,'');});
-  $('licform').addEventListener('submit',function(e){e.preventDefault();var k=$('lic').value.trim();if(!k){$('lic-msg').textContent='Paste the key from your Gumroad email.';return;}var u=last||$('u').value.trim();if(!u){$('lic-msg').textContent='Scan your site first, then unlock it.';$('u').focus();return;}scan(u,k);});
+  $('licform').addEventListener('submit',function(e){e.preventDefault();var k=$('lic').value.trim();var u=$('lic-u').value.trim();if(!u){$('lic-msg').textContent='Type the site this key is for, like example.com';$('lic-u').focus();return;}if(!k){$('lic-msg').textContent='Paste the key from your Gumroad email.';$('lic').focus();return;}scan(u,k);});
   [].forEach.call(document.querySelectorAll('[data-focus]'),function(a){a.addEventListener('click',function(){setTimeout(function(){$('u').focus()},400)})});
   function ev(e){try{if(window.s3hit)window.s3hit(e)}catch(x){}}
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
@@ -683,7 +731,7 @@ section.blk{padding-block:84px}
     if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){m.textContent=u;});else m.textContent=u;});
   render(SAMPLE,true);
   var q=null;try{q=new URLSearchParams(location.search).get('url')}catch(x){}
-  if(q&&/^[\w.-]+(\.[a-z]{2,})(\/[^\s]*)?$|^https?:\/\//i.test(q)&&q.length<300){$('u').value=q;scan(q,'');}
+  if(q&&/^[^\s\/]+\.[^\s\/]{2,}([\/?]\S*)?$|^https?:\/\//i.test(q)&&q.length<300){$('u').value=q;scan(q,'',true);}
 })();
 </script>
 <script src="/js/hits.js?v=h2" defer></script>
