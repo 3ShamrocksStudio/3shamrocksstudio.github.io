@@ -159,7 +159,12 @@ function nearHeading(el: any): string {
     const at = list.indexOf(el), isH = (x: any) => /^h[2-6]$/.test(tag(x)) && !!words(x);
     const before = (at < 0 ? [] : list.slice(0, at)).filter(isH), all = list.filter(isH);
     const h = before.length ? before[before.length - 1] : all.length === 1 ? all[0] : null;
-    if (h) return cut(words(h), 70);
+    if (h) {
+      // several links under one heading ("Our services": Read more, Read more): the heading names none of them
+      const from = before.length ? list.indexOf(h) : 0, next = before.length ? list.findIndex((x, i) => i > at && isH(x)) : -1;
+      const twins = new Set(list.slice(from, next < 0 ? undefined : next).filter((x) => tag(x) === "a" && words(x) === words(el)).map((x) => attr(x, "href").split("#")[0]));
+      return tag(el) === "a" && twins.size > 1 ? "" : cut(words(h), 70);
+    }
     if (all.length > 1) break; // the headings around belong to other things
   }
   return "";

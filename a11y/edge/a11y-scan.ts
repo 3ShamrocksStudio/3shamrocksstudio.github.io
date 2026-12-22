@@ -386,6 +386,8 @@ async function monitorView(keyHash: string, domain: string, lang: "he" | "en", m
     if (!titles[id]) titles[id] = { title: CHECK_BY_ID[id]?.title?.[lang] || id, kind: LEGAL.has(id) ? "legal" : ADVISORY.has(id) ? "advisory" : "wcag" };
     return id;
   };
+  // the same issue in more or fewer places than the check before
+  const moved = (a: any, b: any) => Object.keys(b || {}).filter((id) => id in (a || {}) && a[id] !== b[id]).map((id) => ({ id: name(id), was: a[id], now: b[id] }));
   const history = chrono.map((h, i) => {
     const prev = i > 0 ? chrono[i - 1] : null;
     const cur = Object.keys(h.check_counts || {});
@@ -400,6 +402,8 @@ async function monitorView(keyHash: string, domain: string, lang: "he" | "en", m
       engine_changed: !!prev && prev.engine !== h.engine,
       fixed: prev ? before.filter((id) => !(id in (h.check_counts || {}))).map(name) : [],
       new: prev ? cur.filter((id) => !(id in (prev.check_counts || {}))).map(name) : [],
+      was: prev?.score ?? null,
+      moved: prev ? moved(prev.check_counts, h.check_counts) : [],
     };
   }).slice(-MON_HISTORY).reverse(); // newest first
   const more = (await watchList(keyHash).catch(() => [])).map((w) => {
@@ -414,6 +418,7 @@ async function monitorView(keyHash: string, domain: string, lang: "he" | "en", m
       was: prev?.score ?? null,
       fixed: prev ? Object.keys(prev.checks || {}).filter((id) => !has(cur, id)).map(name) : [],
       new: prev ? Object.keys(cur.checks || {}).filter((id) => !has(prev, id)).map(name) : [],
+      moved: prev ? moved(prev.checks, cur.checks) : [],
       status: w.last_auto_status || null,
       checks: w.history.length,
     };
@@ -444,11 +449,19 @@ async function watchPage(keyHash: string, domain: string, finalUrl: string, r: a
 }
 /** weekly re-check of the extra pages. The subscription itself is verified with the first page (recheckMonitor) */
 async function recheckPages(until: number): Promise<void> {
+  const n: Record<string, number> = {};
+  try {
+    await recheckDue(until, n);
+  } finally {
+    if (Object.keys(n).length) console.log("a11y-watch pages", JSON.stringify(n)); // counts only
+  }
+}
+async function recheckDue(until: number, n: Record<string, number>): Promise<void> {
   const due: any[] = (await rest(`a11y_watch_pages?next_check_at=lte.${encodeURIComponent(new Date().toISOString())}&select=key_hash,page_url,domain,history&order=next_check_at.asc&limit=${WATCH_BATCH}`)) || [];
   for (const w of due) {
     if (Date.now() > until) return;
     const set = (v: Record<string, unknown>) => rest(watchAt(w.key_hash, w.page_url), { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify(v) });
-    const later = (status: string) => set({ next_check_at: isoIn(DAY_MS), last_auto_at: new Date().toISOString(), last_auto_status: status });
+    const later = (status: string) => (n[status] = (n[status] || 0) + 1, set({ next_check_at: isoIn(DAY_MS), last_auto_at: new Date().toISOString(), last_auto_status: status }));
     await set({ next_check_at: isoIn(3600_000) }); // claim: an overlapping run skips it
     try {
       const m = (await rest(`a11y_monitors?key_hash=eq.${w.key_hash}&select=domain,active,lang,last_auto_status`))?.[0];
@@ -467,9 +480,11 @@ async function recheckPages(until: number): Promise<void> {
       else {
         const g = gatePage(page.html), r = "error" in g ? null : runChecks(g.doc, page.html, page.finalUrl, lang);
         if (!r || r.score === null) await later("error" in g ? g.error : "js_or_blocked");
-        else await set({ next_check_at: isoIn(7 * DAY_MS), last_auto_at: new Date().toISOString(), last_auto_status: "ok", history: [...(Array.isArray(w.history) ? w.history : []), watchEntry(r, true)].slice(-WATCH_KEEP) });
+        else n.ok = (n.ok || 0) + 1, await set({ next_check_at: isoIn(7 * DAY_MS), last_auto_at: new Date().toISOString(), last_auto_status: "ok", history: [...(Array.isArray(w.history) ? w.history : []), watchEntry(r, true)].slice(-WATCH_KEEP) });
       }
-    } catch { /* claimed for an hour: tried again then */ }
+    } catch {
+      n.error = (n.error || 0) + 1; // claimed for an hour: tried again then
+    }
   }
 }
 // Called after a successful paid scan with a monitor key: (re)activate the monitor, save the key in Vault

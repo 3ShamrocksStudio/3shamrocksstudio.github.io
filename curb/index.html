@@ -540,7 +540,7 @@ section.blk{padding-block:84px}
     <p class="intro">The scan is free forever. Buy the full report once, or keep your site in check with a weekly watch. Scan first, so you know Curb can read your site before you pay.</p>
     <div class="pair">
       <article class="plan main"><h3>Full report</h3><p class="pr">$29<small> once, one site</small></p><p class="pd">Everything wrong, and how to fix it.</p><ul><li>Every issue, with up to 40 places where it appears</li><li>Most fixes written on your own code, ready to copy</li><li>Your other pages too, up to 60 page checks a day</li><li>One fix list file for whoever fixes your site</li><li>Accessibility statement draft, English and Hebrew</li></ul><a class="btn y" href="https://markodave.gumroad.com/l/accessibility-report-pro" target="_blank" rel="noopener">Get the full report</a></article>
-      <article class="plan mon"><h3>Weekly watch</h3><p class="pr">$12<small> a month</small></p><p class="pd">Stay fixed as your site changes.</p><ul><li>Everything in the full report</li><li>Up to 6 pages of your site re-checked automatically every week</li><li>For each page: its score, what got fixed and what's new</li><li>Open it here with your key whenever you like. No emails from me</li><li>Cancel any time</li></ul><a class="btn ow" href="https://markodave.gumroad.com/l/accessibility-monitor" target="_blank" rel="noopener">Start the weekly watch</a></article>
+      <article class="plan mon"><h3>Weekly watch</h3><p class="pr">$12<small> a month</small></p><p class="pd">Stay fixed as your site changes.</p><ul><li>Everything in the full report</li><li>Up to 6 pages of your site re-checked automatically every week: the ones you check with your key</li><li>For each page: its score, what got fixed and what's new</li><li>Open it here with your key whenever you like. No emails from me</li><li>Cancel any time</li></ul><a class="btn ow" href="https://markodave.gumroad.com/l/accessibility-monitor" target="_blank" rel="noopener">Start the weekly watch</a></article>
     </div>
       <figure class="eg"><figcaption><b>What one fix looks like in the full report</b><span class="unit">An example, not a real customer's site</span></figcaption>
         <ol class="cf"><li class="cf-one"><p class="cf-at">Where: <code>div.card &gt; a</code></p><p class="cf-l">Your code now</p><pre class="cf-now"><code>&lt;a href="/shoes/trail"&gt;Read more&lt;/a&gt;</code></pre><p class="cf-l cf-ok">Fixed</p><pre class="cf-new"><code>&lt;a href="/shoes/trail" aria-label="Read more: Trail shoes"&gt;Read more&lt;/a&gt;</code></pre><p class="cf-chk">Most fixes come like this, for up to 40 places of each issue, with a button to copy them and one file for whoever fixes your site.</p></li></ol>
@@ -576,7 +576,7 @@ section.blk{padding-block:84px}
   </div>
 </footer>
 
-<script src="/js/curb-full.js?v=3"></script>
+<script src="/js/curb-full.js?v=4"></script>
 <script>
 (function(){
   var API='https://otkvebgrdiayjnqrytrn.supabase.co/functions/v1/a11y-scan';
@@ -613,7 +613,7 @@ section.blk{padding-block:84px}
     if(!m.this_check_saved) h+='<p class="unit">This check was on another page, so it isn\'t in the history. Six pages are on the watch already: remove one below to make room.</p>';
     var hs=m.history||[]; if(!hs.length) return h+'<p>No checks in the history yet.</p>';
     var t=hs[0];
-    h+=t.compared?((!t.fixed.length&&!t.new.length)?'<p>Same issue types as the check before.</p>':ul('Fixed since the check before',t.fixed)+ul('New since the check before',t.new)):'<p>This is the first check in your history. From the next one you\'ll see what got fixed and what\'s new.</p>';
+    h+=t.compared?((!t.fixed.length&&!t.new.length)?'<p>'+((t.moved||[]).length?'Same issue types as the check before, but not in the same number of places. The table below shows where.':'No change since the check before.')+'</p>':ul('Fixed since the check before',t.fixed)+ul('New since the check before',t.new)):'<p>This is the first check in your history. From the next one you\'ll see what got fixed and what\'s new.</p>';
     h+='<ol class="hist-l">'+hs.map(function(e){return '<li>'+esc(dt(e.at))+' · score '+(e.score==null?'-':e.score)+' · '+(e.issues|0)+' issue types'+(e.compared?' · fixed '+e.fixed.length+' · new '+e.new.length:'')+' · '+(e.auto?'weekly check':'your check')+'</li>';}).join('')+'</ol>';
     return h;
   }
@@ -728,6 +728,9 @@ section.blk{padding-block:84px}
     if(!license) ev('scan');
     var my=++turn,send=ask;
     send(body).then(function(j){
+      // the address forwards to a site this browser already has a key for: open the full report there
+      var k=j.ok&&!saved&&!license&&hostOf(j.url||url)!==hostOf(url)?mem(j.url):'';
+      if(k)return send({url:url,lang:'en',license:k}).then(function(p){if(p.ok){mem(url,k);done(p);}else done(j);});
       // a remembered key that can't open the report never blocks the free check
       if(j.ok||!saved||!/^(license_|payment_failed|js_or_blocked$|moved_site$)/.test(j.error||''))return done(j);
       if(/^license_(invalid|revoked)$/.test(j.error))mem(url,null);
