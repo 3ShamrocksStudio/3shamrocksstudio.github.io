@@ -374,3 +374,6 @@ details.full summary{cursor:pointer;min-height:44px;display:flex;align-items:cen
 .ctx .cxw .cxp{margin-left:26px}
 .leave1{flex-basis:100%;margin:6px 0 0;font-size:14px;color:var(--ink-2)}
 a.lnk.leave{font-weight:600}
+/* 1.30.3: buttons keep their own height in a tall side column; the leave line spans the row */
+.acts{align-content:start}
+.acts .leave1{grid-column:1/-1}
