@@ -339,3 +339,13 @@ details.full summary{cursor:pointer;min-height:44px;display:flex;align-items:cen
 .rdy .btn{width:100%}
 .rdy .undo{min-height:44px;padding:0 16px;border:1px solid #7A84A3;border-radius:6px;background:#fff;color:#060833;font:inherit;font-weight:600;cursor:pointer}
 .end a.btn.ok,.end a.btn.ok:visited{color:#fff}   /* 1.26.3: the end screen button text was dark on dark */
+/* 1.27.0: what you need to decide, on every card and batch start */
+.ctx{margin:0 0 12px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sky);border-radius:var(--r);display:grid;gap:6px;font-size:14px;line-height:1.45}
+.ctx .cx{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:baseline}
+.ctx dt{margin:0;font-weight:700;color:var(--ink-3);font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+.ctx dd{margin:0;color:var(--ink)}
+.ctx dd b{font-weight:700}
+.ctx details{margin-top:2px}.ctx summary{cursor:pointer;color:var(--royal);font-weight:600;font-size:13px}
+.ctx details p{margin:4px 0 0;color:var(--ink-2)}
+.ctx .lnk{color:var(--royal);font-weight:600}
+@media (max-width:560px){.ctx .cx{grid-template-columns:1fr;gap:0}.ctx dt{font-size:11px}}
