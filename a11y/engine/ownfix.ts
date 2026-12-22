@@ -23,6 +23,8 @@ export interface FixCtx {
   /** ids in the page plus the ones already suggested, so no two fields ever get the same one */
   ids: Set<string>;
   given: Map<any, string>;
+  /** tags that already have a fix */
+  touched: Set<any>;
 }
 
 const tag = (el: any) => (el?.nodeName || "").toLowerCase();
@@ -116,10 +118,11 @@ const ICONS: [RegExp, string, string][] = [
   [W("waze"), "Directions in Waze", "ניווט ב-Waze"],
 ];
 const ACTIONS: [RegExp, string, string][] = [
-  [W("add-?to-?(cart|bag)"), "Add to cart", "הוספה לעגלה"],
+  [W("add[-_]?to[-_]?(cart|bag)"), "Add to cart", "הוספה לעגלה"],
   [W("hamburger|burger|menu-?(toggle|btn|button|trigger|icon|opener)|(toggle|open|mobile)-?menu|nav(bar|igation)?-?(toggle|toggler|trigger)|(fa-)?bars"), "Open menu", "פתיחת התפריט"],
   [W("close|dismiss|times|xmark"), "Close", "סגירה"],
   [W("search|magnifier|magnifying-glass"), "Search", "חיפוש"],
+  [W("remove([-_]?from[-_]?(cart|bag))?|delete|trash"), "Remove", "הסרה"],
   [W("cart|basket|shopping-bag|minicart"), "Shopping cart", "עגלת קניות"],
   [W("wishlist|favou?rites?|heart"), "Add to favourites", "הוספה למועדפים"],
   [W("account|login|signin|sign-in"), "My account", "החשבון שלי"],
@@ -157,12 +160,28 @@ function nearHeading(el: any): string {
   }
   return "";
 }
+const decode = (x: string) => {
+  try {
+    return decodeURIComponent(x);
+  } catch {
+    return x;
+  }
+};
 /** what the site calls itself: og:site_name, or the short side of the title */
 function siteName(c: FixCtx): string {
   const og = norm(attr(c.doc.querySelector('meta[property="og:site_name"]'), "content"));
   if (og) return cut(og, 60);
   const parts = c.title.split(/\s[|\-\u2013\u2014\u00b7]\s/).map(norm).filter(Boolean);
-  return parts.length > 1 ? parts.sort((a, b) => a.length - b.length)[0].slice(0, 60) : "";
+  // the side of the title that looks like the site's address; without one, a person fills it in
+  let host = "";
+  try {
+    host = new URL(c.pageUrl).hostname.toLowerCase().replace(/^www\./, "").split(".")[0].replace(/[^a-z0-9]/g, "");
+  } catch { /* keep empty */ }
+  const hit = parts.find((x) => {
+    const w = x.toLowerCase().replace(/[^a-z0-9]/g, "");
+    return w.length > 2 && host.length > 2 && (w.includes(host) || host.includes(w));
+  });
+  return hit ? hit.slice(0, 60) : "";
 }
 function fromSlug(href: string, base: string): string {
   try {
@@ -234,12 +253,29 @@ function langGuess(c: FixCtx): { lang: string; dir: string } {
   const best = COMMON.map(([l, re]) => [l, n(re)] as [string, number]).sort((a, b) => b[1] - a[1]);
   return best[0][1] >= 8 && best[0][1] >= best[1][1] * 2 ? { lang: best[0][0], dir: "" } : { lang: "", dir: "" };
 }
+/** change one property of an inline style and leave the rest exactly as written (urls with ";" inside, !important, order) */
 const styleEdit = (el: any, prop: string, val: string) => {
-  const parts = attr(el, "style").split(";").map((x) => x.trim()).filter(Boolean);
-  const i = parts.findIndex((p) => p.split(":")[0].trim().toLowerCase() === prop);
-  if (i >= 0) parts[i] = `${prop}: ${val}`;
-  else parts.push(`${prop}: ${val}`);
-  return parts.join("; ");
+  const css = attr(el, "style"), parts: string[] = [];
+  let cur = "", depth = 0, q = "";
+  for (const ch of css) {
+    if (q) q = ch === q ? "" : q;
+    else if (ch === '"' || ch === "'") q = ch;
+    else if (ch === "(") depth++;
+    else if (ch === ")") depth = Math.max(0, depth - 1);
+    if (ch === ";" && !q && !depth) {
+      parts.push(cur);
+      cur = "";
+    } else cur += ch;
+  }
+  if (cur.trim()) parts.push(cur);
+  let done = false;
+  const out = parts.map((x) => {
+    if (x.split(":")[0].trim().toLowerCase() !== prop) return x;
+    done = true;
+    return `${/^\s*/.exec(x)![0]}${prop}:${/:\s/.test(x) ? " " : ""}${val}${/!\s*important/i.test(x) ? " !important" : ""}`;
+  });
+  if (!done) out.push(`${out.length ? " " : ""}${prop}: ${val}`);
+  return out.join(";");
 };
 
 /** extra facts the check already knows about an element (the level a heading should have, the two colours it measured) */
@@ -256,7 +292,11 @@ export interface Meta {
 export function ownFix(id: string, el: any, c: FixCtx, meta: Meta = {}): OwnFix | null {
   try {
     const f = make(id, el, c, meta);
-    if (f && /…/.test(f.after) && !/…/.test(words(el))) f.part = true;
+    if (!f) return f;
+    if (/…/.test(f.after) && !/…/.test(words(el))) f.part = true;
+    // two changes to one tag: each starts from the page as it is, so the second must not undo the first
+    if (c.touched.has(el) && f.before.startsWith("<" + tag(el))) f.note = (f.note ? f.note + " " : "") + (c.hebrew ? "לתגית הזאת יש עוד תיקון בדוח. עשו את שני השינויים על אותה תגית." : "This tag has another fix in this report. Make both changes on the same tag.");
+    c.touched.add(el);
     return f;
   } catch {
     return null; // the general sample code still shows
@@ -331,6 +371,14 @@ function make(id: string, el: any, c: FixCtx, meta: Meta): OwnFix | null {
     case "select-name":
     case "label-placeholder-only": {
       const ph = norm(attr(el, "placeholder")).replace(/[*:]+$/, "").trim();
+      // the words are already there, only not connected: connect them instead of writing them twice
+      if (!attr(el, "aria-label") && !["checkbox", "radio"].includes(attr(el, "type").toLowerCase())) {
+        const near = el.previousElementSibling;
+        if (near && tag(near) === "label" && !has(near, "for") && words(near) && !near.querySelector("input,select,textarea")) {
+          const old = attr(el, "id"), fid = old || newId(el, (attr(el, "name") || t) + "-field");
+          return { before: `${whole(near)}\n${open(el)}`, after: `${whole(near, { set: { for: fid } })}\n${open(el, old ? {} : { set: { id: fid } })}`, check: true };
+        }
+      }
       const key = [attr(el, "type"), attr(el, "name"), attr(el, "id"), attr(el, "autocomplete")].join(" ");
       const first = t === "select" ? norm(words(el.querySelector("option"))) : "";
       const w = ph || attr(el, "type") !== "text" && pick(FIELDS, attr(el, "type"), he) || pick(FIELDS, attr(el, "name"), he) || pick(FIELDS, attr(el, "id"), he) || pick(FIELDS, key, he) || (/^(choose|select|בחר)/i.test(first) ? first : "");
@@ -354,8 +402,8 @@ function make(id: string, el: any, c: FixCtx, meta: Meta): OwnFix | null {
       if (pic && !words(el)) return make("img-alt", pic, c, meta);
       const h = attr(el, "href");
       let w = (pick(SITES, h, he) || pick(ICONS, hints(el), he));
-      if (/^tel:/i.test(h)) w = (he ? "חייגו " : "Call ") + h.slice(4).replace(/[^\d+*-]/g, "");
-      else if (/^mailto:/i.test(h)) w = (he ? "מייל אל " : "Email ") + h.slice(7).split("?")[0];
+      if (/^tel:/i.test(h)) w = (he ? "חייגו " : "Call ") + decode(h.slice(4)).replace(/[^\d+*-]/g, "");
+      else if (/^mailto:/i.test(h)) w = (he ? "מייל אל " : "Email ") + decode(h.slice(7).split("?")[0]);
       else if (!w) {
         const home = (() => {
           try {
@@ -371,7 +419,9 @@ function make(id: string, el: any, c: FixCtx, meta: Meta): OwnFix | null {
       return same(open(el), open(el, { set: { "aria-label": w || P("Where the link goes", "לאן הקישור מוביל") } }), true);
     }
     case "link-vague": {
-      const now = words(el), slug = fromSlug(attr(el, "href"), c.pageUrl), near = nearHeading(el) || (he && !/[\u05d0-\u05ea]/.test(slug) ? "" : slug);
+      const now = words(el);
+      if (!now) return null;
+      const slug = fromSlug(attr(el, "href"), c.pageUrl), near = nearHeading(el) || (he && !/[\u05d0-\u05ea]/.test(slug) ? "" : slug);
       return same(whole(el), whole(el, { set: { "aria-label": `${now}: ${near || P("about what", "על מה")}` } }), true);
     }
     case "new-window": {
@@ -381,7 +431,8 @@ function make(id: string, el: any, c: FixCtx, meta: Meta): OwnFix | null {
       return same(whole(el), whole(el, { set: { "aria-label": `${own || now} ${note}` } }));
     }
     case "empty-heading":
-      return { before: whole(el, {}, Array.from(el.children || []).length ? "…" : ""), after: whole(el, {}, P("The title of this part, or delete the line", "הכותרת של החלק הזה, או למחוק את השורה")), check: true };
+      if (Array.from(el.children || []).length) return null; // a logo or a link sits in it: only its own words are missing
+      return { before: whole(el, {}, ""), after: whole(el, {}, P("The title of this part, or delete the line", "הכותרת של החלק הזה, או למחוק את השורה")), check: true };
     case "heading-order": {
       if (!meta.level || !/^h[1-6]$/.test(t)) return null;
       const kids = Array.from(el.children || []).length || words(el).length > 120;
@@ -395,15 +446,20 @@ function make(id: string, el: any, c: FixCtx, meta: Meta): OwnFix | null {
       const h = Array.from(c.doc.querySelectorAll("h2,h3")).find((x: any) => words(x) && !/cookie|privacy|עוגיות|פרטיות/i.test(words(x)) && !side(x)) as any;
       if (h) {
         const plain = !Array.from(h.children || []).length && words(h).length <= 120;
-        return { before: plain ? whole(h) : `${open(h)} … </${tag(h)}>`, after: whole(h, { name: "h1" }), check: true };
+        return { before: plain ? whole(h) : `${open(h)} … </${tag(h)}>`, after: whole(h, { name: "h1" }), check: true, note: he ? "אם אחריה באות כותרות h3, הפכו אותן ל-h2. שמרו על המראה ב-CSS." : "If h3 headings come right after it, make them h2. Keep the look with CSS." };
       }
       const ti = norm(c.title.split(/\s[|\-\u2013\u2014]\s/)[0]);
       return { before: he ? "<!-- אין h1 בעמוד -->" : "<!-- the page has no h1 -->", after: `<h1>${escT(cut(ti || P("The main title of the page", "הכותרת הראשית של העמוד"), 80))}</h1>`, check: true };
     }
     case "landmark-main": {
-      const cand = c.doc.querySelector('#main, #content, #main-content, #page-content, #primary, .main-content, .site-content, .page-content, .main');
-      if (!cand || tag(cand) !== "div" && tag(cand) !== "section") return null;
-      return { before: open(cand) + " … </" + tag(cand) + ">", after: open(cand, { name: "main" }) + " … </main>" };
+      const no = (x: any) => ["header", "footer", "nav", "aside", "dialog"].includes(tag(x)) || has(x, "hidden") || attr(x, "aria-hidden") === "true" || /popup|modal|offcanvas|sidebar|(^|[\s_-])(menu|bar)([\s_-]|$)/i.test(attr(x, "class") + " " + attr(x, "id"));
+      for (const q of ["#main", "#content", "#main-content", "#page-content", "#primary", ".main-content", ".site-content", ".page-content", ".main"]) {
+        for (const x of Array.from(c.doc.querySelectorAll(q)) as any[]) {
+          if (!["div", "section"].includes(tag(x)) || no(x) || up(x, no) || x.querySelector("header nav, footer, body > nav") || words(x).length < 40) continue;
+          return { before: open(x) + " … </" + tag(x) + ">", after: open(x, { name: "main", drop: ["role"] }) + " … </main>", check: true };
+        }
+      }
+      return null;
     }
     case "landmark-nav": {
       const host = new URL(c.pageUrl).hostname.replace(/^www\./, "");
@@ -416,7 +472,7 @@ function make(id: string, el: any, c: FixCtx, meta: Meta): OwnFix | null {
       const m = c.doc.querySelector('main[id], #main, #content, #main-content, #page-content, #primary');
       if (!m) return null; // no place to jump to yet: the general advice explains both steps
       const b = open(c.doc.body || el);
-      return { before: b, after: `${b}\n<a class="skip" href="#${escA(attr(m, "id"))}">${he ? "דלגו לתוכן" : "Skip to content"}</a>` };
+      return { before: b, after: `${b}\n<a class="skip" href="#${escA(attr(m, "id"))}">${he ? "דלגו לתוכן" : "Skip to content"}</a>\n<style>.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style>` };
     }
     case "duplicate-id-ref": {
       const id0 = attr(el, "id"), field = ["input", "select", "textarea"].includes(t);
@@ -431,16 +487,25 @@ function make(id: string, el: any, c: FixCtx, meta: Meta): OwnFix | null {
       return gone.length ? same(open(el), open(el, { drop: gone })) : null;
     }
     case "tabindex-positive":
-      return same(open(el), ["a", "button", "input", "select", "textarea"].includes(t) ? open(el, { drop: ["tabindex"] }) : open(el, { set: { tabindex: "0" } }));
+      return same(open(el), (["button", "input", "select", "textarea"].includes(t) || t === "a" && has(el, "href")) ? open(el, { drop: ["tabindex"] }) : open(el, { set: { tabindex: "0" } }));
     case "aria-role-invalid":
       return same(open(el), open(el, { drop: ["role"] }));
     case "aria-attr-invalid": {
-      const typo: Record<string, string> = { "aria-labeledby": "aria-labelledby", "aria-labelled": "aria-label", "aria-lable": "aria-label", "aria-labled": "aria-label", "aria-role": "role", "aria-expand": "aria-expanded", "aria-discribedby": "aria-describedby", "aria-description": "aria-description" };
+      const typo: Record<string, string> = { "aria-labeledby": "aria-labelledby", "aria-labelled": "aria-labelledby", "aria-lable": "aria-label", "aria-labled": "aria-label", "aria-role": "role", "aria-expand": "aria-expanded", "aria-discribedby": "aria-describedby", "aria-description": "aria-description" };
       const bad = (el.getAttributeNames?.() || []).filter((n: string) => n.startsWith("aria-") && meta.bad?.includes(n));
       if (!bad.length) return null;
       const set: Record<string, string> = {};
-      for (const b of bad) if (typo[b] && typo[b] !== b) set[typo[b]] = attr(el, b);
-      return same(open(el), open(el, { drop: bad, set }));
+      for (const b of bad) {
+        const to = typo[b], v = attr(el, b);
+        if (!to || to === b || has(el, to)) continue;
+        if (/by$/.test(to) && !v.split(/\s+/).filter(Boolean).every((x) => c.doc.getElementById(x))) {
+          // the name points at nothing, or the words themselves were written there
+          if (to === "aria-labelledby" && /\s|[\u05d0-\u05ea]/.test(v.trim()) && !has(el, "aria-label")) set["aria-label"] = v;
+          continue;
+        }
+        set[to] = v;
+      }
+      return same(open(el), open(el, { drop: bad, set }), true);
     }
     case "frame-title": {
       const s = attr(el, "src") || attr(el, "data-src");
@@ -454,7 +519,7 @@ function make(id: string, el: any, c: FixCtx, meta: Meta): OwnFix | null {
     case "video-captions":
       return { before: open(el, {}), after: whole(el, {}, `\n  …\n  <track kind="captions" src="${P("captions file", "קובץ כתוביות")}.vtt" srclang="${he ? "he" : "en"}" label="${he ? "עברית" : "English"}" default>\n`), check: true };
     case "blink-marquee":
-      return Array.from(el.children || []).length ? null : { before: whole(el, {}, escT(words(el))), after: `<p>${escT(words(el))}</p>` };
+      return Array.from(el.children || []).length ? null : { before: whole(el, {}, escT(words(el))), after: whole(el, { name: "p", drop: ["behavior", "direction", "scrollamount", "scrolldelay", "loop", "truespeed", "bgcolor", "width", "height", "hspace", "vspace"] }, escT(words(el))) };
     case "table-headers": {
       const row = el.querySelector("tr"), kids = Array.from(row?.children || []) as any[], cells = kids.filter((x) => tag(x) === "td");
       // only a plain first row can be rewritten safely: no spans, classes or links lost on the way
@@ -470,6 +535,7 @@ function make(id: string, el: any, c: FixCtx, meta: Meta): OwnFix | null {
       return { before: lis.join("\n"), after: `<ul>\n${lis.map((x) => "  " + x).join("\n")}\n</ul>` };
     }
     case "small-text":
+      if (/font-size\s*:\s*[\d.]+\s*(r?em|%|ex|ch|v[wh])/i.test(attr(el, "style"))) return null; // depends on the text around it
       return same(whole(el), whole(el, { set: { style: styleEdit(el, "font-size", "14px") } }));
     case "color-contrast": {
       if (!meta.fg || !meta.bg) return null;
@@ -481,15 +547,16 @@ function make(id: string, el: any, c: FixCtx, meta: Meta): OwnFix | null {
     case "autocomplete-valid": {
       const ty = attr(el, "type").toLowerCase(), n = [attr(el, "name"), attr(el, "id")];
       const is = (re: RegExp) => n.some((x) => re.test(x));
+      if (is(/card|cc[_-]?(num|exp|cvc|cvv)|cvv|cvc|otp|code|pin|token|search/i)) return same(open(el), open(el, { drop: ["autocomplete"] }), true);
       const v = ty === "email" || is(/^e-?mail$/i) ? "email" : ty === "tel" || is(/^(phone|tel|telephone|mobile)$/i) ? "tel" : is(/^(first[_-]?name|fname)$/i) ? "given-name" : is(/^(last[_-]?name|lname|surname)$/i) ? "family-name" : is(/^(name|full[_-]?name|your[_-]?name)$/i) ? "name" : "";
-      return same(open(el), v ? open(el, { set: { autocomplete: v } }) : open(el, { drop: ["autocomplete"] }));
+      return same(open(el), v ? open(el, { set: { autocomplete: v } }) : open(el, { drop: ["autocomplete"] }), true);
     }
     case "required-indicator":
       return same(open(el), open(el, { set: { required: "" } }));
     case "form-errors":
       return same(open(el, {}), open(el, { set: { role: "alert" } }));
     case "a11y-statement":
-      return { before: he ? "<!-- אין קישור להצהרת נגישות בקוד העמוד -->" : "<!-- no link to an accessibility statement in the page code -->", after: `<a href="/accessibility-statement">${he ? "הצהרת נגישות" : "Accessibility statement"}</a>`, check: true };
+      return { before: he ? "<!-- אין קישור להצהרת נגישות בקוד העמוד -->" : "<!-- no link to an accessibility statement in the page code -->", after: `<a href="/accessibility-statement">${he ? "הצהרת נגישות" : "Accessibility statement"}</a>`, check: true, note: he ? "קודם פרסמו עמוד עם ההצהרה, ואז קשרו לכתובת שלו. טיוטה מחכה בדוח הזה." : "Publish the statement page first, then link to its address. A draft is in this report." };
   }
   return null; // nested controls, focus styles and the like need a person's judgement: the general advice stays
 }

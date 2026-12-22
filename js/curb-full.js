@@ -35,7 +35,7 @@
   /* what the reader has to know before using this fix */
   function hints(x,L){
     var a=[];if(x.note)a.push(x.note);
-    if(x.part)a.push(L.part);else if(/^<[^>]*>$/.test(x.after)&&x.after.indexOf('</')<0&&!VOID.test(x.after))a.push(L.tag);
+    var last=String(x.before||'').split('\n').pop();if(x.part)a.push(L.part);else if(last.indexOf('</')<0&&last.charAt(1)!=='!'&&!VOID.test(last))a.push(L.tag);
     if(x.check)a.push(L.check);return a;
   }
   function one(x,L){
@@ -114,6 +114,7 @@
         if(mine!==st||st.run!==me) return;
         var miss=function(){if(st.bad.indexOf(urls[i])<0)st.bad.push(urls[i]);};
         if(j.ok&&j.paid){if(hostOf(j)===st.host){j.asked=urls[i];keep(j);}else miss();}
+        else if(j.error==='license_other_domain'||j.error==='moved_site') miss();
         else if(j.ok||/^(license_|payment_failed|rate_limited|credits_|network)/.test(j.error||'')) stop=j.ok?L.key:o.err(j);
         else miss();
         i++;next();

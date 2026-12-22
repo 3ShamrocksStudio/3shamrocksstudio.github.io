@@ -302,10 +302,6 @@ function gatePage(html: string): { doc: any } | { error: string } {
   }
   if (!doc) return { error: "parse_failed" };
   const pageTitle = (doc.querySelector("title")?.textContent || "").trim();
-  if (
-    /^(error: the request could not be satisfied|just a moment|attention required|access denied|forbidden|403|captcha|are you a robot|security check|one moment)/i.test(pageTitle) ||
-    /cf-challenge|challenge-platform\/h\/|_incapsula_resource|px-captcha/i.test(html.slice(0, 20000))
-  ) return { error: "blocked_by_site" };
   // visible body text (no script/style); tiny pages like example.com are fine, empty shells are not
   const bodyEl = doc.body || doc.querySelector("body");
   let bodyText = "";
@@ -315,25 +311,28 @@ function gatePage(html: string): { doc: any } | { error: string } {
   };
   if (bodyEl) walkText(bodyEl);
   const textLen = bodyText.replace(/\s+/g, " ").trim().length;
+  // a page with its own menu, main part or phone link is a real page, whatever words it uses
+  const site = !!doc.querySelector("nav, main, a[href^='tel:'], a[href^='mailto:']"), head = html.slice(0, 20000);
+  if (!site && textLen < 1500 && /^(error: the request could not be satisfied|just a moment|attention required|access denied|forbidden|403\b(?!\()|captcha|are you a robot|security check|one moment|robot challenge|sucuri website firewall|request rejected)/i.test(pageTitle)) return { error: "blocked_by_site" };
+  if (!site && textLen < 600 && /cf-challenge|challenge-platform\/h\/|_incapsula_resource|px-captcha/i.test(head)) return { error: "blocked_by_site" };
   const nScripts = doc.querySelectorAll("script").length;
-  const challenge = /enable javascript|javascript is (required|disabled)|checking your browser|cdn-cgi\/challenge|captcha-delivery|awswaf|perimeterx|bm-verify|sec-cpt|incapsula|pardon our interruption/i.test(html.slice(0, 20000));
+  const challenge = /enable javascript|javascript is (required|disabled)|checking your browser|cdn-cgi\/challenge|captcha-delivery|awswaf|perimeterx|bm-verify|sec-cpt|incapsula|pardon our interruption/i.test(head);
   if (textLen < 50) {
     if (!nScripts && !challenge && !(bodyEl?.children?.length)) return { error: "empty_page" };
     return { error: "js_or_blocked" }; // bot-challenge stub, error stub or JS-only shell
   }
-  if (textLen < 300 && challenge) return { error: "js_or_blocked" };
+  if (textLen < 300 && challenge && !site) return { error: "js_or_blocked" };
   // a short refusal served as if it were the page: a score for it would be a score for the wrong page.
   // Only the page's own headline counts, and only when nothing on the page belongs to a real site.
-  const bare = !doc.querySelector("nav, form, main, footer, a[href^='tel:'], a[href^='mailto:'], h2, ul") && doc.querySelectorAll("body *").length < 25;
-  if (bare && textLen < 600) {
-    const lead = ((doc.querySelector("h1")?.textContent || "") + " " + bodyText.replace(/\s+/g, " ").trim().slice(0, 90)).trim();
-    if (REFUSED.test(lead)) return { error: "blocked_by_site" };
-    if (!pageTitle && textLen < 200 && !doc.querySelector("h1, img, a[href]")) return { error: "js_or_blocked" };
+  if (!site && textLen < 1500 && doc.querySelectorAll("body *").length < 60) {
+    const flat = bodyText.replace(/\s+/g, " ").trim(), h = ((doc.querySelector("h1") || doc.querySelector("h2"))?.textContent || "").replace(/\s+/g, " ").trim();
+    if (REFUSED.test(h) || REFUSED.test(flat)) return { error: "blocked_by_site" };
+    if (!pageTitle && textLen < 200 && /loading|please wait|one moment|redirect|browser|טוען|רגע/i.test(flat) && !doc.querySelector("h1, h2, ul, form, img, a[href]")) return { error: "js_or_blocked" };
   }
   return { doc };
 }
 
-const REFUSED = /^(sorry,? )?(access (to this (page|site) )?(has been |is |was )?(denied|blocked|forbidden)|((your|the|this) )?request (has been |was |is |could not be )?(blocked|denied|rejected|satisfied)|(you|your ip( address)?) (have been|has been|are|is) (blocked|banned)|(error )?403\b|forbidden( you\b|$)|verify(ing)? (that )?you are (a )?human|checking your browser|unusual (traffic|activity))/i;
+const REFUSED = /^(sorry,? )?(access (to this (page|site) )?(has been |is |was )?(denied|blocked|forbidden)|((your|the|this) )?request (has been |was |is |could not be )?(blocked|denied|rejected|satisfied)|(you|your ip( address)?) (have been|has been|are|is) (blocked|banned)|(error )?403\b|forbidden( you\b|$)|the requested url was rejected|(your )?access to this (site|service|page) has been limited|not acceptable!|web page blocked|attack id\b|resource limit is reached|robot challenge|sucuri website firewall|הגישה (לאתר |לעמוד |לדף )?(נחסמה|נדחתה)|אין לך הרשאה|verify(ing)? (that )?you are (a )?human|checking your browser|unusual (traffic|activity))/i;
 
 // ---------- monitor (subscription): history + weekly re-check ----------
 // Stored per (key_hash, domain): date, score, counts, per-check counts, engine version. Nothing else.
