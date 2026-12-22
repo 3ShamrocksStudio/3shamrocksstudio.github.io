@@ -349,3 +349,19 @@ details.full summary{cursor:pointer;min-height:44px;display:flex;align-items:cen
 .ctx details p{margin:4px 0 0;color:var(--ink-2)}
 .ctx .lnk{color:var(--royal);font-weight:600}
 @media (max-width:560px){.ctx .cx{grid-template-columns:1fr;gap:0}.ctx dt{font-size:11px}}
+.ctx .cxf{display:block;margin-top:2px}
+.ctx .cxl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 16px}
+.ctx .cxl li{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-bottom:1px solid var(--line);line-height:1.35}
+.ctx .cxl li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctx .cxl li a{flex:none;font-size:13px}
+.ctx .cxw{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.ctx .cxw li{display:block;padding:6px 0}
+.ctx .cxn{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.ctx .cxn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctx .cxp{color:var(--ink-2);font-size:13px;margin-top:2px}
+.ctx + .why .whyd{display:none}
+.ctx .cxs{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:var(--r);padding:4px 10px;background:#FAFBFE}
+.ctx .cxk{display:flex;align-items:center;gap:8px;min-width:0;cursor:pointer}
+.ctx .cxk input{width:18px;height:18px;flex:none;accent-color:var(--royal)}
+.ctx .cxw li.off{opacity:.45}
+.ctx .cxh{margin:6px 0 0;font-size:12px;color:var(--ink-3)}
