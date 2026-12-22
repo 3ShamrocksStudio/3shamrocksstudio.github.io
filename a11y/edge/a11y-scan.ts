@@ -21,6 +21,9 @@ const SITE_PAGES = 12; // other pages of the site offered to a buyer
 const MON_HISTORY = 30; // rows returned to the buyer
 const MON_BATCH = 5; // monitor sites re-checked per hourly cron run
 const DAY_MS = 86_400_000;
+const WATCH_MORE = 5; // pages on the weekly watch besides the first one
+const WATCH_BATCH = 6; // of those, re-checked per hourly cron run
+const WATCH_KEEP = 14; // checks kept per page
 const MAX_BYTES = 3 * 1024 * 1024;
 const TIMEOUT_MS = 10_000;
 const MAX_REDIRECTS = 3;
@@ -389,7 +392,75 @@ async function monitorView(keyHash: string, domain: string, lang: "he" | "en", m
       new: prev ? cur.filter((id) => !(id in (prev.check_counts || {}))).map(name) : [],
     };
   }).slice(-MON_HISTORY).reverse(); // newest first
-  return { watched_url: m.page_url, next_check_at: m.next_check_at, last_auto_at: m.last_auto_at || null, last_auto_status: m.last_auto_status || null, this_check_saved: saved, history, titles };
+  const more = (await watchList(keyHash).catch(() => [])).map((w) => {
+    const [cur, prev] = [w.history[w.history.length - 1], w.history[w.history.length - 2]];
+    const has = (h: any, id: string) => id in (h?.checks || {});
+    return {
+      url: w.page_url,
+      score: cur?.score ?? null,
+      at: cur?.at || null,
+      compared: !!prev,
+      engine_changed: !!prev && prev.engine !== cur.engine,
+      was: prev?.score ?? null,
+      fixed: prev ? Object.keys(prev.checks || {}).filter((id) => !has(cur, id)).map(name) : [],
+      new: prev ? Object.keys(cur.checks || {}).filter((id) => !has(prev, id)).map(name) : [],
+      status: w.last_auto_status || null,
+      checks: w.history.length,
+    };
+  });
+  return { pages: more, pages_max: WATCH_MORE + 1, watched_url: m.page_url, next_check_at: m.next_check_at, last_auto_at: m.last_auto_at || null, last_auto_status: m.last_auto_status || null, this_check_saved: saved, history, titles };
+}
+// ---------- more pages of the same site on the weekly watch ----------
+// One row per (key_hash, page): when it is next due and its last checks (date, score, counts per check). Nothing else.
+const watchAt = (keyHash: string, url: string) => `a11y_watch_pages?key_hash=eq.${keyHash}&page_url=eq.${encodeURIComponent(url)}`;
+async function watchList(keyHash: string): Promise<any[]> {
+  const rows: any[] = (await rest(`a11y_watch_pages?key_hash=eq.${keyHash}&select=page_url,last_auto_status,history&order=created_at.asc&limit=${WATCH_MORE}`)) || [];
+  return rows.map((w) => ({ ...w, history: Array.isArray(w.history) ? w.history : [] }));
+}
+function watchEntry(r: any, auto: boolean) {
+  const { counts, byCheck } = tally(r);
+  return { at: new Date().toISOString(), score: r.score ?? null, counts, checks: byCheck, engine: ENGINE_VERSION, auto };
+}
+/** the buyer checked another page of the site: it joins the watch while there is room. True when it is on the watch */
+async function watchPage(keyHash: string, domain: string, finalUrl: string, r: any): Promise<boolean> {
+  const rows = await watchList(keyHash), old = rows.find((w) => samePage(w.page_url, finalUrl));
+  if (old) {
+    await rest(watchAt(keyHash, old.page_url), { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ history: [...old.history, watchEntry(r, false)].slice(-WATCH_KEEP) }) });
+    return true;
+  }
+  if (rows.length >= WATCH_MORE) return false;
+  await rest("a11y_watch_pages", { method: "POST", headers: { Prefer: "return=minimal,resolution=ignore-duplicates" }, body: JSON.stringify({ key_hash: keyHash, page_url: pageKey(new URL(finalUrl)), domain, next_check_at: isoIn(7 * DAY_MS), history: [watchEntry(r, false)] }) });
+  return true;
+}
+/** weekly re-check of the extra pages. The subscription itself is verified with the first page (recheckMonitor) */
+async function recheckPages(until: number): Promise<void> {
+  const due: any[] = (await rest(`a11y_watch_pages?next_check_at=lte.${encodeURIComponent(new Date().toISOString())}&select=key_hash,page_url,domain,history&order=next_check_at.asc&limit=${WATCH_BATCH}`)) || [];
+  for (const w of due) {
+    if (Date.now() > until) return;
+    const set = (v: Record<string, unknown>) => rest(watchAt(w.key_hash, w.page_url), { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify(v) });
+    const later = (status: string) => set({ next_check_at: isoIn(DAY_MS), last_auto_at: new Date().toISOString(), last_auto_status: status });
+    await set({ next_check_at: isoIn(3600_000) }); // claim: an overlapping run skips it
+    try {
+      const m = (await rest(`a11y_monitors?key_hash=eq.${w.key_hash}&select=domain,active,lang,last_auto_status`))?.[0];
+      if (!m || !m.active || m.domain !== w.domain || m.last_auto_status === "payment_failed") {
+        await set({ next_check_at: isoIn(DAY_MS) }); // no paid subscription right now: nothing is checked
+        continue;
+      }
+      const target = new URL(w.page_url), lang: "he" | "en" = m.lang === "en" ? "en" : "he";
+      if (baseHost(target.hostname) !== m.domain) {
+        await later("moved");
+        continue;
+      }
+      const page = await fetchPage(target, lang);
+      if ("error" in page) await later(page.error);
+      else if (!samePage(w.page_url, page.finalUrl)) await later("moved");
+      else {
+        const g = gatePage(page.html), r = "error" in g ? null : runChecks(g.doc, page.html, page.finalUrl, lang);
+        if (!r || r.score === null) await later("error" in g ? g.error : "js_or_blocked");
+        else await set({ next_check_at: isoIn(7 * DAY_MS), last_auto_at: new Date().toISOString(), last_auto_status: "ok", history: [...(Array.isArray(w.history) ? w.history : []), watchEntry(r, true)].slice(-WATCH_KEEP) });
+      }
+    } catch { /* claimed for an hour: tried again then */ }
+  }
 }
 // Called after a successful paid scan with a monitor key: (re)activate the monitor, save the key in Vault
 // for the weekly subscription re-check, add this check to the history if it is the watched page.
@@ -404,8 +475,9 @@ async function monitorOnScan(keyHash: string, key: string, domain: string, final
     m = { ...m, active: true, ended_at: null, last_auto_status: null, next_check_at: isoIn(7 * DAY_MS) };
     await patchMonitor(keyHash, { active: true, ended_at: null, last_auto_status: null, next_check_at: m.next_check_at });
   }
-  const saved = m.domain === domain && samePage(m.page_url, finalUrl);
+  let saved = m.domain === domain && samePage(m.page_url, finalUrl);
   if (saved) await recordHistory(keyHash, domain, r, false);
+  else if (m.domain === domain) saved = await watchPage(keyHash, domain, finalUrl, r).catch(() => false);
   return await monitorView(keyHash, domain, lang, m, saved);
 }
 // Weekly re-check of one monitor: re-verify the subscription, then scan through the same SSRF-guarded fetch.
@@ -455,6 +527,7 @@ async function purgeMonitors() {
   for (const o of old) {
     await rest("rpc/a11y_mon_key_clear", { method: "POST", body: JSON.stringify({ p_key_hash: o.key_hash }) });
     await del(`a11y_history?key_hash=eq.${o.key_hash}`);
+    await del(`a11y_watch_pages?key_hash=eq.${o.key_hash}`);
     await del(`a11y_monitors?key_hash=eq.${o.key_hash}`);
   }
   await del(`a11y_history?checked_at=lt.${encodeURIComponent(new Date(Date.now() - 400 * DAY_MS).toISOString())}`);
@@ -495,6 +568,7 @@ async function runMonitorBatch(): Promise<{ ran: number; results: string[] }> {
       results.push("error");
     }
   }
+  await recheckPages(started + 90_000).catch(() => {});
   const ENDS = new Set(["no_key", "license_invalid", "license_revoked", "payment_failed_ended", "license_other_domain", "bad_url"]);
   const n = (f: (s: string) => boolean) => results.filter(f).length;
   await logRun({
@@ -590,7 +664,7 @@ Deno.serve(async (req) => {
   if (license) {
     if (!paidOn) return err("paid_not_available", 400);
     const n = await hitCounter("ipl:" + ipHash, hour.toISOString());
-    if (n > PAID_PER_HOUR_IP) return err("rate_limited", 429, { retry_after_s: 3600 - (Date.now() - hour.getTime()) / 1000 | 0 });
+    if (n > PAID_PER_HOUR_IP) return err("rate_limited_key", 429, { retry_after_s: 3600 - (Date.now() - hour.getTime()) / 1000 | 0 });
     const v = await verifyAny(license, cfg);
     if (!v.ok) return err(v.reason!, 402);
     tier = v.tier!;
@@ -604,6 +678,19 @@ Deno.serve(async (req) => {
   } else {
     const n = await hitCounter("ip:" + ipHash, hour.toISOString());
     if (n > FREE_PER_HOUR) return err("rate_limited", 429, { limit: FREE_PER_HOUR, retry_after_s: 3600 - (Date.now() - hour.getTime()) / 1000 | 0 });
+  }
+
+  // a subscriber takes a page off the weekly watch: no page is fetched and no check is used
+  if (typeof body?.unwatch === "string") {
+    if (tier !== "monitor" || body.unwatch.length > 2048) return err("bad_request", 400);
+    try {
+      const m = (await rest(`a11y_monitors?key_hash=eq.${keyHash}&select=*`))?.[0];
+      if (!m) return err("bad_request", 400);
+      await rest(watchAt(keyHash, body.unwatch), { method: "DELETE", headers: { Prefer: "return=minimal" } });
+      return json({ ok: true, monitor: await monitorView(keyHash, m.domain, lang, m, true) });
+    } catch {
+      return err("unavailable", 503);
+    }
   }
 
   const page = await fetchPage(target, lang);

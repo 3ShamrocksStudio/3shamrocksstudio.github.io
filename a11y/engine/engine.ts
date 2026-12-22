@@ -1358,7 +1358,7 @@ export function runChecks(doc: any, rawHtml: string, pageUrl: string, lang: "he"
   const overlays = OVERLAYS.filter((o) => o.re.test(blob)).map((o) => o.name);
 
   // build findings
-  const fixCtx = { doc, pageUrl, hebrew: hebrewRatio > 0.5 && heb > 40, title, ids: new Set<string>(byId.keys()), given: new Map(), touched: new Set() };
+  const fixCtx = { doc, pageUrl, hebrew: hebrewRatio > 0.5 && heb > 40, title, ids: new Set<string>(byId.keys()), given: new Map(), touched: new Set(), names: new Map() };
   const findings: Finding[] = [];
   const deductions: { id: string; points: number }[] = [];
   for (const def of CHECKS) {

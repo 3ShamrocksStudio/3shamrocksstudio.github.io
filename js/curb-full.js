@@ -9,7 +9,7 @@
       title:'The rest of your site',intro:function(n){return 'Your key covers the whole site, not one page. I found '+n+(n>1?' more pages':' more page')+' linked from here. Tick up to 5.';},
       none:'I found no links to other pages of this site in the page code. To check another page, type its address in the box above. Your key still works for it.',
       go:function(n){return n?'Check '+n+(n>1?' pages':' page'):'Tick a page first';},busy:function(i,n,p){return 'Checking page '+i+' of '+n+': '+p;},done:function(n){return n+(n>1?' pages':' page')+' checked. The summary is below.';},
-      page:'Page',score:'Score',issues:'Issue types',key:'Your key was not sent with this check. Paste it again above and check once more.',open:'Open',opened:'Showing',fail:'Could not be read',home:'Homepage',max:'Up to 5 pages at a time.',
+      page:'Page',score:'Score',issues:'Issue types',wT:'Pages on your weekly watch',wI:function(n){return 'Every page you check with your key joins the watch, up to '+n+' pages. Each one is checked again every week.';},wS:'Since the check before',w1:'First check',w0:'No change',wF:'Fixed',wN:'New',wOff:'Remove',wMain:'Always on',wBad:"I couldn't read it this week. I'll try again within a day.",wEng:'The checker was updated between these two checks, so part of the change can come from that.',wErr:"That didn't work. Try again in a minute.",wGone:function(p){return p+' is off the watch.';},day:function(d){return 'checked '+d;},key:'Your key was not sent with this check. Paste it again above and check once more.',open:'Open',opened:'Showing',fail:'Could not be read',home:'Homepage',max:'Up to 5 pages at a time.',
       all:'On every page you checked',allSub:'These usually sit in the header, the footer or the shared template. Fix them once and every page gets better.',some:'Only on some pages',on:function(a,b){return 'on '+a+' of '+b+' pages';},clean:'No failed checks on these pages.',
       file:'Download the fix list',fileHint:'A text file for whoever fixes your site: up to 40 places of each issue, the code as it is now and, for most of them, the code to put instead.',
       fTitle:'Curb fix list for ',fPage:'PAGE: ',fScore:'score ',fWhy:'Why it matters: ',fFix:'How to fix: ',fPlace:'Place ',fNow:'NOW:',fNew:'FIXED:',fEx:'Example:',fWords:'Some fixes suggest words (a picture description, a button name). Read them first, and fill in anything in [brackets].',fSev:{critical:'critical',serious:'serious',moderate:'moderate',minor:'minor'},fAdv:'advice',fLegal:'legal requirement',
@@ -20,7 +20,7 @@
       title:'שאר העמודים באתר',intro:function(n){return 'המפתח שלכם מכסה את כל האתר, לא רק עמוד אחד. '+(n>1?'מצאתי עוד '+n+' עמודים שמקושרים מכאן.':'מצאתי עוד עמוד אחד שמקושר מכאן.')+' סמנו עד 5.';},
       none:'לא מצאתי בקוד העמוד קישורים לעמודים אחרים באתר. כדי לבדוק עמוד נוסף, כתבו את הכתובת שלו בתיבה למעלה. המפתח עובד גם עליו.',
       go:function(n){return n?(n>1?'בדיקת '+n+' עמודים':'בדיקת עמוד אחד'):'סמנו קודם עמוד';},busy:function(i,n,p){return 'בודק עמוד '+i+' מתוך '+n+': '+p;},done:function(n){return (n>1?n+' עמודים נבדקו.':'עמוד אחד נבדק.')+' הסיכום למטה.';},
-      page:'עמוד',score:'ציון',issues:'סוגי בעיות',key:'המפתח לא נשלח עם הבדיקה הזאת. הדביקו אותו שוב למעלה ובדקו שוב.',open:'פתיחה',opened:'מוצג',fail:'לא הצלחתי לקרוא',home:'דף הבית',max:'עד 5 עמודים בכל פעם.',
+      page:'עמוד',score:'ציון',issues:'סוגי בעיות',wT:'העמודים במעקב השבועי',wI:function(n){return 'כל עמוד שבודקים עם המפתח נכנס למעקב, עד '+n+' עמודים. כל אחד נבדק שוב פעם בשבוע.';},wS:'מאז הבדיקה הקודמת',w1:'בדיקה ראשונה',w0:'בלי שינוי',wF:'תוקנו',wN:'חדשות',wOff:'הסרה',wMain:'תמיד במעקב',wBad:'השבוע לא הצלחתי לקרוא את העמוד. אנסה שוב בתוך יום.',wEng:'הבודק עודכן בין שתי הבדיקות, אז חלק מהשינוי יכול לנבוע מזה.',wErr:'זה לא הצליח. נסו שוב בעוד דקה.',wGone:function(p){return p+' כבר לא במעקב.';},day:function(d){return 'נבדק ב-'+d;},key:'המפתח לא נשלח עם הבדיקה הזאת. הדביקו אותו שוב למעלה ובדקו שוב.',open:'פתיחה',opened:'מוצג',fail:'לא הצלחתי לקרוא',home:'דף הבית',max:'עד 5 עמודים בכל פעם.',
       all:'בכל העמודים שבדקתם',allSub:'בדרך כלל הן נמצאות בתפריט, בתחתית העמוד או בתבנית המשותפת. מתקנים פעם אחת, וכל העמודים משתפרים.',some:'רק בחלק מהעמודים',on:function(a,b){return 'ב-'+a+' מתוך '+b+' עמודים';},clean:'אין בדיקות שנכשלו בעמודים האלה.',
       file:'הורדת רשימת התיקונים',fileHint:'קובץ טקסט למי שמתקן לכם את האתר: עד 40 מקומות לכל בעיה, הקוד כמו שהוא היום, ולרובם גם הקוד שצריך לשים במקומו.',
       fTitle:'רשימת התיקונים של Curb עבור ',fPage:'עמוד: ',fScore:'ציון ',fWhy:'למה זה חשוב: ',fFix:'איך מתקנים: ',fPlace:'מקום ',fNow:'עכשיו:',fNew:'אחרי התיקון:',fEx:'דוגמה:',fWords:'חלק מהתיקונים מציעים מילים (תיאור תמונה, שם של כפתור). קראו אותן קודם, ומלאו את מה שב[סוגריים].',fSev:{critical:'קריטי',serious:'חמור',moderate:'בינוני',minor:'קל'},fAdv:'המלצה',fLegal:'דרישה חוקית',
@@ -29,6 +29,8 @@
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function path(u,L){try{var x=new URL(u);return x.pathname==='/'?L.home:decodeURI(x.pathname);}catch(e){return u;}}
   function same(a,b){try{var x=new URL(a),y=new URL(b);return x.hostname.replace(/^www\./,'')===y.hostname.replace(/^www\./,'')&&x.pathname.replace(/\/+$/,'')===y.pathname.replace(/\/+$/,'');}catch(e){return a===b;}}
+  /* a long address breaks at its own signs, not in the middle of a word */
+  function brk(t){return esc(t).replace(/(.)([\/_.-])(?=.)/g,'$1$2<wbr>');}
   function real(f){return f.kind!=='advisory';}
 
   var VOID=/^<(img|input|meta|br|hr|link|area|source|track)\b/i;
@@ -73,13 +75,36 @@
     var ks=Object.keys(by).map(function(k){return by[k];}).sort(function(a,b){return b.n-a.n;});
     return {all:n>1?ks.filter(function(x){return x.n===n;}):[],some:n>1?ks.filter(function(x){return x.n<n;}):[]};
   }
+  /* a page checked on another day says so */
+  function when(p,L,lang){var d=new Date(p.scanned_at||0);if(!p.scanned_at||d.toDateString()===new Date().toDateString())return '';
+    var x='';try{x=d.toLocaleDateString(lang==='he'?'he-IL':'en-GB',{day:'numeric',month:'short'});}catch(e){}return x?' <small class="cf-day">'+esc(L.day(x))+'</small>':'';}
+  /* the pages stay in this browser for a week, so a reload doesn't lose the work */
+  function boxKey(){return 'curb-pages:'+st.lang+':'+st.host;}
+  function put(){try{localStorage.setItem(boxKey(),JSON.stringify({at:Date.now(),links:st.links,pages:st.pages.map(function(p){var q={};for(var k in p)if(k!=='monitor'&&k!=='site_pages')q[k]=p[k];return q;})}));}catch(e){try{localStorage.removeItem(boxKey());}catch(x){}}}
+  function get(){try{var v=JSON.parse(localStorage.getItem(boxKey())||'null');if(!v||Date.now()-v.at>7*864e5||!Array.isArray(v.pages))return;
+    st.pages=v.pages.filter(function(p){return p&&p.ok&&p.paid&&hostOf(p)===st.host;});st.links=(v.links||[]).filter(function(l){return l&&/^https?:/.test(l.url);}).slice(0,12);}catch(e){}}
+  /* only the newest answer about the watch counts: an older report can be drawn again later */
+  function seen(j){var t=Date.parse(j.scanned_at)||0;if(j.monitor&&j.monitor.pages&&t>=(st.monAt||0)){st.mon=j.monitor;st.monAt=t;}}
+  /* ---- the weekly watch: every page, its score and what changed ---- */
+  function watch(m,o){
+    var box=o.watch;if(!box||!m||!m.pages)return;
+    var L=W[o.lang]||W.en,h0=(m.history||[])[0],rows=[{url:m.watched_url,main:true,score:h0?h0.score:null,compared:!!(h0&&h0.compared),fixed:h0?h0.fixed:[],new:h0?h0.new:[],engine_changed:!!(h0&&h0.engine_changed),status:m.last_auto_status}].concat(m.pages);
+    var nm=function(id){var x=m.titles&&m.titles[id];return x?x.title:id;},li=function(t,a){return a.length?'<p><b>'+esc(t)+'</b></p><ul class="cf-u">'+a.map(function(i){return '<li>'+esc(nm(i))+'</li>';}).join('')+'</ul>':'';};
+    box.innerHTML='<h4>'+esc(L.wT)+'</h4><p class="cf-p">'+esc(L.wI(m.pages_max||6))+'</p><p class="cf-say" role="status" tabindex="-1"></p><table class="cf-t"><thead><tr><th scope="col">'+esc(L.page)+'</th><th scope="col">'+esc(L.score)+'</th><th scope="col">'+esc(L.wS)+'</th><td></td></tr></thead><tbody>'+
+      rows.map(function(p,i){var n=p.fixed.length+p['new'].length,ch=!p.compared?esc(L.w1):!n?esc(L.w0):'<details><summary>'+[p.fixed.length?esc(L.wF)+' '+p.fixed.length:'',p['new'].length?esc(L.wN)+' '+p['new'].length:''].filter(Boolean).join(', ')+'</summary>'+li(L.wF,p.fixed)+li(L.wN,p['new'])+(p.engine_changed?'<p class="cf-p">'+esc(L.wEng)+'</p>':'')+'</details>';
+        return '<tr><th scope="row"><bdi dir="ltr">'+brk(path(p.url,L))+'</bdi></th><td>'+(p.score==null?'-':p.score)+'</td><td>'+ch+(p.status&&p.status!=='ok'&&!p.main?'<p class="cf-p">'+esc(L.wBad)+'</p>':'')+'</td><td>'+(p.main?'<span class="cf-on">'+esc(L.wMain)+'</span>':'<button type="button" class="cf-open cf-off no-print" data-i="'+i+'">'+esc(L.wOff)+'<span class="cf-sr"> '+esc(path(p.url,L))+'</span></button>')+'</td></tr>';}).join('')+'</tbody></table>';
+    [].forEach.call(box.querySelectorAll('.cf-off'),function(b){b.addEventListener('click',function(){
+      var u=rows[+b.dataset.i].url;b.disabled=true;
+      o.unwatch(u).then(function(j){if(j&&j.ok&&j.monitor){if(st){st.mon=j.monitor;st.monAt=Date.now();}watch(j.monitor,o);}else b.disabled=false;
+        var e=box.querySelector('.cf-say');e.textContent=j&&j.ok?L.wGone(path(u,L)):L.wErr;e.focus();});});});
+  }
   function view(o,cur){
     var L=W[o.lang]||W.en,left=st.links.filter(function(l){return !st.pages.some(function(p){return same(p.url,l.url);})&&!st.pages.some(function(p){return p.asked&&same(p.asked,l.url);});}),busy=!!st.run,fresh=0;st.o=o;st.cur=cur;
     var h='<h3 id="cf-h">'+esc(L.title)+'</h3><p class="cf-say" role="status" aria-live="polite" tabindex="-1"></p>';
     if(st.pages.length>1||st.bad.length){
       h+='<table class="cf-t"><thead><tr><th scope="col">'+esc(L.page)+'</th><th scope="col">'+esc(L.score)+'</th><th scope="col">'+esc(L.issues)+'</th><td></td></tr></thead><tbody>'+
-        st.pages.map(function(p,i){var on=same(p.url,cur.url);return '<tr><th scope="row"'+(path(p.url,L)===L.home?' class="cf-home"':'')+'><bdi dir="ltr">'+esc(path(p.url,L))+'</bdi></th><td>'+(p.score==null?'-':p.score)+'</td><td>'+(p.findings||[]).filter(real).length+'</td><td>'+(on?'<span class="cf-on">'+esc(L.opened)+'</span>':'<button type="button" class="cf-open" data-i="'+i+'">'+esc(L.open)+'<span class="cf-sr"> '+esc(path(p.url,L))+'</span></button>')+'</td></tr>';}).join('')+
-        st.bad.map(function(u){return '<tr><th scope="row"><bdi dir="ltr">'+esc(path(u,L))+'</bdi></th><td colspan="3">'+esc(L.fail)+'</td></tr>';}).join('')+'</tbody></table>';
+        st.pages.map(function(p,i){var on=same(p.url,cur.url);return '<tr><th scope="row"'+(path(p.url,L)===L.home?' class="cf-home"':'')+'><bdi dir="ltr">'+brk(path(p.url,L))+'</bdi>'+when(p,L,o.lang)+'</th><td>'+(p.score==null?'-':p.score)+'</td><td>'+(p.findings||[]).filter(real).length+'</td><td>'+(on?'<span class="cf-on">'+esc(L.opened)+'</span>':'<button type="button" class="cf-open" data-i="'+i+'">'+esc(L.open)+'<span class="cf-sr"> '+esc(path(p.url,L))+'</span></button>')+'</td></tr>';}).join('')+
+        st.bad.map(function(u){return '<tr><th scope="row"><bdi dir="ltr">'+brk(path(u,L))+'</bdi></th><td colspan="3">'+esc(L.fail)+'</td></tr>';}).join('')+'</tbody></table>';
       var g=groups();
       if(g.all.length) h+='<h4>'+esc(L.all)+'</h4><p class="cf-p">'+esc(L.allSub)+'</p><ul class="cf-u">'+g.all.map(function(x){return '<li>'+esc(x.title)+'</li>';}).join('')+'</ul>';
       if(g.some.length) h+='<h4>'+esc(L.some)+'</h4><ul class="cf-u">'+g.some.map(function(x){return '<li>'+esc(x.title)+' <span class="cf-p">('+esc(L.on(x.n,st.pages.length))+')</span></li>';}).join('')+'</ul>';
@@ -113,7 +138,7 @@
       o.check(urls[i]).then(function(j){
         if(mine!==st||st.run!==me) return;
         var miss=function(){if(st.bad.indexOf(urls[i])<0)st.bad.push(urls[i]);};
-        if(j.ok&&j.paid){if(hostOf(j)===st.host){j.asked=urls[i];keep(j);}else miss();}
+        if(j.ok&&j.paid){if(hostOf(j)===st.host){j.asked=urls[i];keep(j);put();seen(j);watch(st.mon,st.o);}else miss();}
         else if(j.error==='license_other_domain'||j.error==='moved_site') miss();
         else if(j.ok||/^(license_|payment_failed|rate_limited|credits_|network)/.test(j.error||'')) stop=j.ok?L.key:o.err(j);
         else miss();
@@ -123,10 +148,11 @@
   }
   function mount(j,o){
     var h=hostOf(j);
-    if(!st||st.host!==h||st.lang!==o.lang) st={host:h,lang:o.lang,pages:[],links:[],bad:[]};
+    if(!st||st.host!==h||st.lang!==o.lang) {st={host:h,lang:o.lang,pages:[],links:[],bad:[]};get();}
+    seen(j);
     keep(j);
     (j.site_pages||[]).forEach(function(l){if(st.links.length<12&&!st.links.some(function(x){return same(x.url,l.url);}))st.links.push(l);});
-    o.box.hidden=false;view(o,j);if(st.run&&st.run.text)say(st.run.text);
+    put();o.box.hidden=false;view(o,j);watch(st.mon||j.monitor,o);if(st.run&&st.run.text)say(st.run.text);
   }
 
   /* ---- one plain text file for the developer ---- */
@@ -151,7 +177,7 @@
     var b=new Blob(['\ufeff'+list(lang)],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');
     a.href=URL.createObjectURL(b);a.download='curb-fixes-'+st.host.replace(/[^\w.-]+/g,'-')+'.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
   }
-  window.s3curb={places:places,owned:owned,taste:taste,mount:mount,text:list,hide:function(box){if(st)st.run=null;box.hidden=true;box.innerHTML='';}};
+  window.s3curb={forget:function(){st=null;},places:places,owned:owned,taste:taste,mount:mount,text:list,hide:function(box){if(st)st.run=null;box.hidden=true;box.innerHTML='';}};
 
   var s=document.createElement('style');
   s.textContent='.cf{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:14px}.cf-one{border-inline-start:3px solid var(--cf-line);padding-inline-start:12px;min-width:0}'+
@@ -160,9 +186,10 @@
     '.cf-one pre code{all:unset;white-space:pre-wrap;overflow-wrap:anywhere}.cf-one pre.cf-new{border:2px solid var(--cf-ok);background:var(--cf-bg);color:var(--cf-ink)}'+
     '.cf-act{display:flex;gap:10px;align-items:center;margin-top:6px;min-height:36px}.cf-copy,.cf-open{font:700 .86rem/1 inherit;font-family:inherit;color:inherit;background:transparent;border:1.5px solid currentColor;border-radius:5px;padding:9px 13px;min-height:36px;cursor:pointer}.cf-copy:hover,.cf-open:hover{text-decoration:underline}.cf-open:disabled{opacity:.6;cursor:default}'+
     '.cf-chk{font-size:.86rem;margin-top:6px!important}.cf-more{margin-top:12px}.cf-more>summary{cursor:pointer;font-weight:700;padding:8px 0}'+
-    '.cf-t{width:100%;border-collapse:collapse;margin:12px 0}.cf-t th,.cf-t td{padding:9px 8px;border-bottom:1px solid var(--cf-line);text-align:start;vertical-align:middle;font-size:.94rem}.cf-t tbody th{font-weight:700;overflow-wrap:anywhere}.cf-t tbody th.cf-home{white-space:nowrap}'+
+    '.cf-t{width:100%;border-collapse:collapse;margin:12px 0}.cf-t th,.cf-t td{padding:9px 8px;border-bottom:1px solid var(--cf-line);text-align:start;vertical-align:middle;font-size:.94rem}.cf-t tbody th{font-weight:700;overflow-wrap:break-word;max-width:46vw}.cf-t tbody th.cf-home{white-space:nowrap}'+
     '.cf-p{font-size:.94rem}.cf-u{margin:6px 0 14px;padding-inline-start:20px}.cf-u li{margin:4px 0}.cf-site h4{margin:16px 0 4px}'+
     '.cf-form fieldset{border:0;margin:12px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:4px 18px}.cf-form legend{margin-bottom:8px}.cf-c{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer;min-width:0}.cf-c input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--cf-ok)}.cf-c span{min-width:0}.cf-c small{display:block;font-size:.8rem;overflow-wrap:anywhere}'+
+    '.cf-day{display:block;font-weight:400;font-size:.8rem}.cf-t details>summary{cursor:pointer;padding:6px 0}.cf-watch{margin-top:18px}'+
     '.cf-say{font-weight:700;margin:10px 0}.cf-say:empty{margin:0}.cf-say:focus{outline:none}.cf-dl{margin-top:10px}.cf-dl .cf-p{margin-top:8px}.cf-on{font-size:.86rem;font-weight:700}'+
     '.cf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@media print{.cf-act,.cf-form,.cf-dl,.cf-open{display:none!important}}';
   document.head.appendChild(s);

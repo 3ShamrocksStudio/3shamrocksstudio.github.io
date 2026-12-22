@@ -23,6 +23,8 @@ export interface FixCtx {
   /** ids in the page plus the ones already suggested, so no two fields ever get the same one */
   ids: Set<string>;
   given: Map<any, string>;
+  /** names already given to links, and where each one goes: two links to different pages never get the same name */
+  names: Map<string, string>;
   /** tags that already have a fix */
   touched: Set<any>;
 }
@@ -148,15 +150,17 @@ function hints(el: any): string {
   // layout classes say how a thing is shown, not what it does ("elementor-hidden-phone", "display-inline", "d-md-none")
   return out.join(" ").split(/\s+/).filter((x) => x && !/hidden|hide|visible|display|responsive|^(d|col|row|wp-block|elementor-(element|col|size|align|position|view|shape))-/i.test(x)).join(" ");
 }
-/** the name of the thing around the element: the nearest heading in the same card */
+/** the name of the thing around the element: the last heading before it in the same block (never the page's own h1) */
 function nearHeading(el: any): string {
   let e = el;
   for (let i = 0; e && i < 5; i++, e = e.parentElement) {
     if (["body", "main", "html"].includes(tag(e))) break;
-    const hs = Array.from(e.querySelectorAll?.("h1,h2,h3,h4,h5,h6") || []) as any[];
-    if (hs.length > 3) break; // a list of cards: the nearest heading would be a guess
-    const h = hs.find((x) => words(x));
+    const list = Array.from(e.querySelectorAll?.("h2,h3,h4,h5,h6," + tag(el)) || []) as any[];
+    const at = list.indexOf(el), isH = (x: any) => /^h[2-6]$/.test(tag(x)) && !!words(x);
+    const before = (at < 0 ? [] : list.slice(0, at)).filter(isH), all = list.filter(isH);
+    const h = before.length ? before[before.length - 1] : all.length === 1 ? all[0] : null;
     if (h) return cut(words(h), 70);
+    if (all.length > 1) break; // the headings around belong to other things
   }
   return "";
 }
@@ -328,6 +332,17 @@ function make(id: string, el: any, c: FixCtx, meta: Meta): OwnFix | null {
     c.given.set(x, id);
     return id;
   };
+  /** the first name that no other address on this page already has */
+  const own = (el: any, list: string[], wrap = (x: string) => x): string => {
+    const to = attr(el, "href").split("#")[0];
+    for (const x of list.filter(Boolean)) {
+      const k = wrap(x).toLowerCase(), had = c.names.get(k);
+      if (had !== undefined && had !== to) continue;
+      c.names.set(k, to);
+      return x;
+    }
+    return "";
+  };
   const same = (before: string, after: string, check = false): OwnFix | null => before === after ? null : { before, after, ...(check ? { check: true } : {}) };
   switch (id) {
     case "html-lang": {
@@ -364,7 +379,7 @@ function make(id: string, el: any, c: FixCtx, meta: Meta): OwnFix | null {
       // on a Hebrew page an English file name is not a description a visitor can use
       const fits = (s: string) => he && !/[\u05d0-\u05ea]/.test(s) ? "" : s;
       const w = norm(attr(el, "title")) || (link ? norm(attr(link, "title")) || norm(attr(link, "aria-label")) || pick(SITES, attr(link, "href"), he) : "") || (cap ? cut(cap, 90) : "") ||
-        (/logo/i.test(file + " " + hints(el)) && siteName(c) || "") || (link && toHome(attr(link, "href"), c) ? siteName(c) || (he ? "דף הבית" : "Home page") : "") || (link ? nearHeading(link) : "") || fits(nameFromFile(file)) || (link ? fits(fromSlug(attr(link, "href"), c.pageUrl)) : "");
+        (/logo/i.test(file + " " + hints(el)) && siteName(c) || "") || (link && toHome(attr(link, "href"), c) ? siteName(c) || (he ? "דף הבית" : "Home page") : "") || (link ? own(link, [nearHeading(link), fits(nameFromFile(file)), fits(fromSlug(attr(link, "href"), c.pageUrl))]) : fits(nameFromFile(file)));
       const blank = link ? P("Where the link goes", "לאן הקישור מוביל") : P("What the picture shows", "מה רואים בתמונה");
       return same(open(el), open(el, { set: { alt: w || blank } }), true);
     }
@@ -397,7 +412,7 @@ function make(id: string, el: any, c: FixCtx, meta: Meta): OwnFix | null {
       const said = pickOne && !w ? norm(attr(el, "value")).replace(/^(on|yes|1|true)$/i, "") : w;
       const after = pickOne
         ? `${now}\n<label for="${escA(fid)}">${escT(said || P("What ticking this means", "מה המשמעות של הסימון"))}</label>`
-        : `<label for="${escA(fid)}">${escT(w || P("What to type here", "מה כותבים כאן"))}</label>\n${now}`;
+        : `<label for="${escA(fid)}">${escT(w || (t === "select" ? P("What to choose here", "מה בוחרים כאן") : P("What to type here", "מה כותבים כאן")))}</label>\n${now}`;
       return { before: open(el), after, check: true };
     }
     case "button-name": {
@@ -416,14 +431,14 @@ function make(id: string, el: any, c: FixCtx, meta: Meta): OwnFix | null {
       else if (!w) {
         const home = toHome(h, c);
         const slug = fromSlug(h, c.pageUrl);
-        w = (home ? (he ? "דף הבית" : "Home page") : "") || pick(ACTIONS, hints(el), he) || nearHeading(el) || (he && !/[\u05d0-\u05ea]/.test(slug) ? "" : slug);
+        w = (home ? (he ? "דף הבית" : "Home page") : "") || pick(ACTIONS, hints(el), he) || own(el, [nearHeading(el), he && !/[\u05d0-\u05ea]/.test(slug) ? "" : slug]);
       }
       return same(open(el), open(el, { set: { "aria-label": w || P("Where the link goes", "לאן הקישור מוביל") } }), true);
     }
     case "link-vague": {
       const now = words(el);
       if (!now) return null;
-      const slug = fromSlug(attr(el, "href"), c.pageUrl), near = nearHeading(el) || (he && !/[\u05d0-\u05ea]/.test(slug) ? "" : slug);
+      const slug = fromSlug(attr(el, "href"), c.pageUrl), near = own(el, [nearHeading(el), he && !/[\u05d0-\u05ea]/.test(slug) ? "" : slug], (x) => `${now}: ${x}`);
       return same(whole(el), whole(el, { set: { "aria-label": `${now}: ${near || P("about what", "על מה")}` } }), true);
     }
     case "new-window": {

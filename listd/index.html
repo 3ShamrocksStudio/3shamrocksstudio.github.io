@@ -326,7 +326,7 @@ footer img{height:32px;width:auto;display:block}
 @media(max-width:599px){.sheet .asked{padding-left:0;padding-top:58px}}
 @media(min-width:860px){.plan-pair{align-items:stretch}.plan ul{flex:1 0 auto}}
 .story .row .true{text-wrap:balance}
-footer bdi{white-space:nowrap}
+footer bdi{white-space:nowrap}@media (max-width:350px){footer bdi{white-space:normal}}
 
 /* 1 Dec: the Guest List report. Each finding is a line on the doorman's sheet with a small stamp:
    red "לתקן", ink "כדאי לתקן", blue "עבר". Passed lines get the highlighter swipe. */
@@ -392,6 +392,7 @@ summary.f-row::-webkit-details-marker{display:none}
 .fine-c{font-size:14px;color:var(--muted)}
 /* the verdict stamp sits top-left on the result sheet, clear of the struck-out row and the score */
 @media(min-width:600px){.result .sheet .stamp.big{top:18px;bottom:auto}.result .sheet .asked{padding-left:250px}}
+bdi{overflow-wrap:anywhere}form>*,.row>*{min-width:0}
 </style>
 <script src="/js/hits.js?v=h2" defer></script>
 </head>

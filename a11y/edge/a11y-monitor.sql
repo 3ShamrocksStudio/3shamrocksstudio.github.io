@@ -132,3 +132,22 @@ CREATE TABLE IF NOT EXISTS public.a11y_monitor_runs (
 );
 ALTER TABLE public.a11y_monitor_runs ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.a11y_monitor_runs FROM anon, authenticated;
+
+-- Migration a11y_watch_pages (22 Dec 2026): the weekly watch follows up to 5 more pages of the same site.
+-- Per (key_hash, page): the page address, when it is next due and its last 14 checks (date, score, counts). Nothing else.
+-- Deleted together with the monitor, 90 days after the subscription ends. Additive only.
+CREATE TABLE IF NOT EXISTS public.a11y_watch_pages (
+  key_hash text NOT NULL CHECK (key_hash ~ '^[0-9a-f]{64}$'),
+  page_url text NOT NULL CHECK (length(page_url) <= 2048),
+  domain text NOT NULL CHECK (length(domain) <= 253),
+  next_check_at timestamptz NOT NULL DEFAULT now() + interval '7 days',
+  last_auto_at timestamptz,
+  last_auto_status text CHECK (last_auto_status IS NULL OR length(last_auto_status) <= 40),
+  history jsonb NOT NULL DEFAULT '[]'::jsonb,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (key_hash, page_url)
+);
+ALTER TABLE public.a11y_watch_pages ENABLE ROW LEVEL SECURITY;
+CREATE INDEX IF NOT EXISTS a11y_watch_pages_due ON public.a11y_watch_pages (next_check_at);
+REVOKE ALL ON public.a11y_watch_pages FROM anon, authenticated;
+GRANT ALL ON public.a11y_watch_pages TO service_role;
