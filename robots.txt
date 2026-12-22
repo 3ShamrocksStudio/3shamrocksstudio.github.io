@@ -3,6 +3,7 @@ User-agent: *
 Disallow: /drafts/
 Disallow: /ops/
 Disallow: /j8/
+Disallow: /r/
 Allow: /
 
 # Named search and AI answer crawlers, allowed explicitly (same rules as above).
@@ -22,6 +23,7 @@ User-agent: Claude-User
 Disallow: /drafts/
 Disallow: /ops/
 Disallow: /j8/
+Disallow: /r/
 Allow: /
 
 Sitemap: https://3shamrocks.com/sitemap.xml

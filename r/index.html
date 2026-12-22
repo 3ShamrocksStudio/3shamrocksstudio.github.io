@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#007A82">
+<title>תוצאת בדיקת נגישות · Curb</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@700;800;900&family=Overpass+Mono:wght@600&family=IBM+Plex+Sans+Hebrew:wght@400;700&display=swap">
+<link rel="icon" type="image/png" href="/assets/brand-v3/curb/icon-512.png">
+<!-- Curb private result page · © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved. -->
+<style>
+:root{
+  --asphalt:#1B2124; --petrol:#007A82; --petrol-deep:#005E66; --petrol-tint:#DDF3F0;
+  --yellow:#FFD60A; --paper:#F6F5F1; --concrete:#E6E4DE; --line:#D6D3CB; --white:#FFFFFF;
+  --ink:#1B2124; --ink-2:#3C4549; --muted:#5A6569;
+  --crit:#FF4A3D; --serious:#FF8C1A; --moderate:#FFD60A; --minor:#9AA5A9; --pass:#1FBF6A;
+  --crit-ink:#D0281C; --pass-ink:#137A45;
+  --sans:"IBM Plex Sans Hebrew","Overpass",Arial,sans-serif; --head:"Overpass","IBM Plex Sans Hebrew",Arial,sans-serif; --mono:"Overpass Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--petrol-deep)}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.top{background:var(--asphalt);color:var(--white);border-bottom:6px solid var(--yellow)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px}
+.top img{width:36px;height:36px;border-radius:8px}
+.top b{font:900 1.25rem/1 var(--head);letter-spacing:.01em}
+.top span{color:#B9C2C4;font-size:.9rem}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;padding:28px 0 8px}
+.dial{position:relative;width:132px;height:132px}
+.dial svg{width:132px;height:132px}
+.dial b{position:absolute;inset:0;display:grid;place-items:center;font:900 2.6rem/1 var(--head)}
+h1{font:900 clamp(1.5rem,4.6vw,2.15rem)/1.15 var(--head);margin:0 0 8px}
+.host{font:600 .95rem/1.4 var(--mono);color:var(--ink-2);direction:ltr;unicode-bidi:isolate}
+.sum{margin:6px 0 0;color:var(--ink-2)}
+h2{font:800 1.25rem/1.3 var(--head);margin:30px 0 12px}
+.find{background:var(--white);border-right:6px solid var(--c,var(--crit));border-radius:4px;padding:14px 16px;margin:0 0 12px;box-shadow:0 1px 0 var(--line)}
+.find h3{margin:0 0 4px;font:700 1.05rem/1.35 var(--sans)}
+.find .sv{margin:0 0 6px;font:600 .82rem/1.3 var(--mono);color:var(--muted)}
+.find p{margin:0}
+.more{background:var(--petrol-tint);border-radius:4px;padding:14px 16px;font-weight:700}
+.offers{display:grid;gap:14px;margin:8px 0 0}
+.offer{background:var(--white);border:2px solid var(--ink);border-radius:4px;padding:18px}
+.offer h3{margin:0 0 6px;font:800 1.1rem/1.3 var(--head)}
+.offer p{margin:0 0 12px;color:var(--ink-2)}
+.btn{display:inline-block;background:var(--yellow);color:var(--ink);font:800 1rem/1 var(--head);padding:14px 18px;border-radius:4px;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.btn.o{background:transparent;box-shadow:inset 0 0 0 2px var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--petrol);outline-offset:3px}
+.note{font-size:.92rem;color:var(--muted);margin:22px 0 0}
+.state{padding:48px 0;font-size:1.1rem}
+footer{margin:40px 0 0;padding:18px 0 28px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:520px){.hero{grid-template-columns:1fr}.dial{margin:0 auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><img src="/assets/brand-v3/curb/icon-512.png" alt="" width="36" height="36"><b>Curb</b><span>בדיקת נגישות לאתרים</span></div></header>
+<main class="wrap" id="main" aria-live="polite">
+  <p class="state" id="state">טוען את התוצאה...</p>
+</main>
+<footer class="wrap">
+  <p>העמוד הזה פרטי: הוא לא מופיע בחיפוש ונשלח רק לבעלי האתר. כדי למחוק אותו, כתבו לי ל־<a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a> ואמחק אותו.</p>
+  <p>&copy; 2026 <a href="https://3shamrocks.com/">3Shamrocks Studio</a> (Dave Markovich). All rights reserved.</p>
+</footer>
+<script src="/js/hits.js?v=h2" defer></script>
+<script>
+(function(){
+"use strict";
+var RPC='https://otkvebgrdiayjnqrytrn.supabase.co/rest/v1/rpc/get_result_page',K='sb_publishable_ZSMgkwuVwKwqrMgEIlG4Nw_-CmQ_Yct';
+var STUDIO10='https://markodave.gumroad.com/l/curb-studio-10';
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ev(e){try{if(window.s3hit)window.s3hit(e)}catch(x){}}
+var main=$('main');
+function fail(msg){main.innerHTML='<p class="state">'+esc(msg)+'</p>';}
+var t=null;try{t=new URLSearchParams(location.search).get('t')}catch(x){}
+if(!t||!/^[0-9a-f]{24}$/.test(t)){fail('הקישור לא שלם. אפשר להריץ בדיקה חדשה בעמוד הבדיקה.');return;}
+fetch(RPC,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({p_token:t})})
+.then(function(r){return r.json()}).then(function(j){
+  if(!j||j.removed){fail('העמוד הזה הוסר או שאינו קיים.');return;}
+  var d=j.result||{},score=typeof d.score==='number'?d.score:null,C=2*Math.PI*50;
+  var col=score==null?'var(--minor)':score>=90?'var(--pass)':score>=70?'var(--serious)':'var(--crit)';
+  var dt='';try{dt=new Date(d.scanned_at||j.created_at).toLocaleDateString('he-IL',{day:'numeric',month:'long',year:'numeric'})}catch(x){}
+  var fs=(d.findings||[]).filter(function(f){return f.kind!=='legal'}).slice(0,3);
+  var sevHe={critical:'חמור מאוד',serious:'חמור',moderate:'בינוני',minor:'קל'};
+  var sevC={critical:'var(--crit)',serious:'var(--serious)',moderate:'var(--moderate)',minor:'var(--minor)'};
+  var total=(d.findings||[]).filter(function(f){return f.kind!=='legal'}).length+(d.hidden_findings||0);
+  var h='<section class="hero"><div class="dial" role="img" aria-label="ציון '+esc(score)+' מתוך 100"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#E6E4DE" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="'+col+'" stroke-width="12" stroke-dasharray="'+(score==null?0:C*score/100)+' '+C+'" transform="rotate(-90 60 60)"/></svg><b>'+esc(score==null?'?':score)+'</b></div>';
+  h+='<div><h1>בדקתי את עמוד הבית שלכם</h1><p class="host">'+esc(j.host)+'</p><p class="sum">בדיקה אוטומטית לפי WCAG 2.1 ברמה AA'+(dt?', '+esc(dt):'')+'. '+(total?'נמצאו '+esc(total)+' סוגי בעיות.':'לא נמצאו כשלים בבדיקה האוטומטית.')+'</p></div></section>';
+  if(fs.length){
+    h+='<h2>מה כדאי לתקן קודם</h2>';
+    fs.forEach(function(f){h+='<article class="find" style="--c:'+(sevC[f.severity]||'var(--minor)')+'"><h3>'+esc(f.title)+'</h3><p class="sv">'+esc(sevHe[f.severity]||'')+' · WCAG '+esc(f.wcag)+' · '+esc(f.count)+' מקומות בקוד</p><p>'+esc(f.why)+'</p></article>';});
+    var rest=total-fs.length;
+    if(rest>0) h+='<p class="more">ועוד '+esc(rest)+' סוגי בעיות מופיעים בדוח המלא.</p>';
+  }
+  h+='<h2>איך ממשיכים מכאן</h2><div class="offers">';
+  h+='<div class="offer"><h3>הדוח המלא, עם קוד התיקון לכל בעיה</h3><p>כל הבעיות שנמצאו, מה בדיוק לשנות בקוד, וטיוטה של הצהרת נגישות. מריצים שוב את הבדיקה על האתר שלכם ופותחים את הדוח המלא.</p><a class="btn" id="go-full" href="/a11y/?url='+encodeURIComponent(j.url)+'">לבדיקה ולדוח המלא</a></div>';
+  h+='<div class="offer"><h3>בונים אתרים ללקוחות?</h3><p>מפתח אחד ל־10 אתרים: לכל אתר של לקוח דוח מלא משלו, עם התיקונים וטיוטת הצהרת נגישות.</p><a class="btn o" id="go-studio" href="'+STUDIO10+'" target="_blank" rel="noopener">מפתח ל־10 אתרים<span class="sr-only"> (נפתח בחלון חדש)</span></a></div>';
+  h+='<div class="offer"><h3>מעדיפים שאתקן בשבילכם?</h3><p>אני מתקן את מה שנמצא, במחיר קבוע ומוסכם מראש.</p><a class="btn o" id="go-fix" href="/a11y/fix/">לפרטים על התיקון</a></div>';
+  h+='</div><p class="note">בדיקה אוטומטית מוצאת חלק מבעיות הנגישות, לא את כולן. זו התחלה טובה, לא אישור נגישות ולא ייעוץ משפטי.</p>';
+  main.innerHTML=h;
+  document.title='תוצאת בדיקת נגישות: '+j.host+' · Curb';
+  $('go-full').addEventListener('click',function(){ev('cta_click')});
+  $('go-studio').addEventListener('click',function(){ev('buy_click')});
+  $('go-fix').addEventListener('click',function(){ev('fix_click')});
+}).catch(function(){fail('לא הצלחתי לטעון את התוצאה. נסו שוב בעוד דקה.');});
+})();
+</script>
+</body>
+</html>
