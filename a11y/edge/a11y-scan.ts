@@ -340,11 +340,21 @@ const REFUSED = /^(sorry,? )?(access (to this (page|site) )?(has been |is |was )
 // ---------- monitor (subscription): history + weekly re-check ----------
 // Stored per (key_hash, domain): date, score, counts, per-check counts, engine version. Nothing else.
 const isoIn = (ms: number) => new Date(Date.now() + ms).toISOString();
-const pageKey = (u: URL) => `${u.protocol}//${u.host}${u.pathname}`; // no query string, no fragment
+// what the address needs to open the right page (?id=2 is another page than ?id=1); campaign tags and anything that looks
+// like a sign-in or a visitor's own details is never stored
+const pageQuery = (u: URL) => {
+  const q = new URLSearchParams();
+  for (const [k, v] of [...u.searchParams].sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)) {
+    if (!/^(utm_|gclid|gbraid|wbraid|fbclid|msclkid|mc_|_ga|_gl|ref$|ver$|v$)|token|key|sess|sid$|auth|pass|pwd|code|mail|phone|user|name|sig|hash|nonce/i.test(k) && v.length <= 80 && !v.includes("@")) q.append(k, v);
+  }
+  const s = q.toString();
+  return s ? "?" + s : "";
+};
+const pageKey = (u: URL) => `${u.protocol}//${u.host}${u.pathname}${pageQuery(u)}`; // no fragment
 const samePage = (a: string, b: string) => {
   try {
     const x = new URL(a), y = new URL(b);
-    return baseHost(x.hostname) === baseHost(y.hostname) && x.pathname.replace(/\/+$/, "") === y.pathname.replace(/\/+$/, "");
+    return baseHost(x.hostname) === baseHost(y.hostname) && x.pathname.replace(/\/+$/, "") === y.pathname.replace(/\/+$/, "") && pageQuery(x) === pageQuery(y);
   } catch {
     return false;
   }
@@ -414,7 +424,7 @@ async function monitorView(keyHash: string, domain: string, lang: "he" | "en", m
 // One row per (key_hash, page): when it is next due and its last checks (date, score, counts per check). Nothing else.
 const watchAt = (keyHash: string, url: string) => `a11y_watch_pages?key_hash=eq.${keyHash}&page_url=eq.${encodeURIComponent(url)}`;
 async function watchList(keyHash: string): Promise<any[]> {
-  const rows: any[] = (await rest(`a11y_watch_pages?key_hash=eq.${keyHash}&select=page_url,last_auto_status,history&order=created_at.asc&limit=${WATCH_MORE}`)) || [];
+  const rows: any[] = (await rest(`a11y_watch_pages?key_hash=eq.${keyHash}&select=page_url,last_auto_status,history&order=created_at.asc&limit=${WATCH_MORE + 5}`)) || [];
   return rows.map((w) => ({ ...w, history: Array.isArray(w.history) ? w.history : [] }));
 }
 function watchEntry(r: any, auto: boolean) {
@@ -477,7 +487,7 @@ async function monitorOnScan(keyHash: string, key: string, domain: string, final
   }
   let saved = m.domain === domain && samePage(m.page_url, finalUrl);
   if (saved) await recordHistory(keyHash, domain, r, false);
-  else if (m.domain === domain) saved = await watchPage(keyHash, domain, finalUrl, r).catch(() => false);
+  else if (m.domain === domain) saved = await watchPage(keyHash, domain, finalUrl, r); // a database failure is not "no room": the caller says history is unavailable
   return await monitorView(keyHash, domain, lang, m, saved);
 }
 // Weekly re-check of one monitor: re-verify the subscription, then scan through the same SSRF-guarded fetch.
@@ -568,7 +578,6 @@ async function runMonitorBatch(): Promise<{ ran: number; results: string[] }> {
       results.push("error");
     }
   }
-  await recheckPages(started + 90_000).catch(() => {});
   const ENDS = new Set(["no_key", "license_invalid", "license_revoked", "payment_failed_ended", "license_other_domain", "bad_url"]);
   const n = (f: (s: string) => boolean) => results.filter(f).length;
   await logRun({
@@ -578,6 +587,7 @@ async function runMonitorBatch(): Promise<{ ran: number; results: string[] }> {
     ended: n((s) => ENDS.has(s)),
     failed: n((s) => s !== "ok" && s !== "moved" && !ENDS.has(s)),
   });
+  await recheckPages(started + 90_000).catch(() => {}); // after the log, so a run that is cut short still leaves one
   return { ran: results.length, results };
 }
 

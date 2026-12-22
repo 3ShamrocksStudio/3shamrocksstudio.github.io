@@ -27,8 +27,9 @@
       fNote:'בדיקה אוטומטית מוצאת חלק מהבעיות, לא את כולן. בדקו גם עם מקלדת ועם קורא מסך. זה לא ייעוץ משפטי.',fMade:'הוכן ב-Curb, 3shamrocks.com/a11y, בתאריך ',fQ:'שאלות: dave@3shamrocks.com',other:function(n){return '(עוד '+n+' כאלה בעמוד הזה)';}}
   };
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function path(u,L){try{var x=new URL(u);return x.pathname==='/'?L.home:decodeURI(x.pathname);}catch(e){return u;}}
-  function same(a,b){try{var x=new URL(a),y=new URL(b);return x.hostname.replace(/^www\./,'')===y.hostname.replace(/^www\./,'')&&x.pathname.replace(/\/+$/,'')===y.pathname.replace(/\/+$/,'');}catch(e){return a===b;}}
+  function path(u,L){try{var x=new URL(u);return x.pathname==='/'&&!x.search?L.home:decodeURI(x.pathname+x.search).slice(0,90);}catch(e){return u;}}
+  function q(x){return x.search.replace(/^\?/,'').split('&').filter(function(k){return k&&!/^(utm_|gclid|gbraid|wbraid|fbclid|msclkid|mc_|_ga|_gl|ref=)/i.test(k);}).sort().join('&');}
+  function same(a,b){try{var x=new URL(a),y=new URL(b);return x.hostname.replace(/^www\./,'')===y.hostname.replace(/^www\./,'')&&x.pathname.replace(/\/+$/,'')===y.pathname.replace(/\/+$/,'')&&q(x)===q(y);}catch(e){return a===b;}}
   /* a long address breaks at its own signs, not in the middle of a word */
   function brk(t){return esc(t).replace(/(.)([\/_.-])(?=.)/g,'$1$2<wbr>');}
   function real(f){return f.kind!=='advisory';}
@@ -80,9 +81,11 @@
     var x='';try{x=d.toLocaleDateString(lang==='he'?'he-IL':'en-GB',{day:'numeric',month:'short'});}catch(e){}return x?' <small class="cf-day">'+esc(L.day(x))+'</small>':'';}
   /* the pages stay in this browser for a week, so a reload doesn't lose the work */
   function boxKey(){return 'curb-pages:'+st.lang+':'+st.host;}
-  function put(){try{localStorage.setItem(boxKey(),JSON.stringify({at:Date.now(),links:st.links,pages:st.pages.map(function(p){var q={};for(var k in p)if(k!=='monitor'&&k!=='site_pages')q[k]=p[k];return q;})}));}catch(e){try{localStorage.removeItem(boxKey());}catch(x){}}}
+  function put(){try{localStorage.setItem(boxKey(),JSON.stringify({at:Date.now(),links:st.links,pages:st.pages.map(function(p){var c={};for(var k in p)if(k!=='monitor'&&k!=='site_pages')c[k]=p[k];return c;})}));}catch(e){try{localStorage.removeItem(boxKey());}catch(x){}}}
+  function young(p){return Date.now()-(Date.parse(p.scanned_at)||0)<7*864e5;}
+  try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('curb-pages:')===0){var v=null;try{v=JSON.parse(localStorage.getItem(k));}catch(e){}if(!v||!Array.isArray(v.pages)||!v.pages.some(young))localStorage.removeItem(k);}});}catch(e){}
   function get(){try{var v=JSON.parse(localStorage.getItem(boxKey())||'null');if(!v||Date.now()-v.at>7*864e5||!Array.isArray(v.pages))return;
-    st.pages=v.pages.filter(function(p){return p&&p.ok&&p.paid&&hostOf(p)===st.host;});st.links=(v.links||[]).filter(function(l){return l&&/^https?:/.test(l.url);}).slice(0,12);}catch(e){}}
+    st.pages=v.pages.filter(function(p){return p&&p.ok&&p.paid&&young(p)&&hostOf(p)===st.host;});st.links=(v.links||[]).filter(function(l){return l&&/^https?:/.test(l.url);}).slice(0,12);}catch(e){}}
   /* only the newest answer about the watch counts: an older report can be drawn again later */
   function seen(j){var t=Date.parse(j.scanned_at)||0;if(j.monitor&&j.monitor.pages&&t>=(st.monAt||0)){st.mon=j.monitor;st.monAt=t;}}
   /* ---- the weekly watch: every page, its score and what changed ---- */
@@ -95,7 +98,7 @@
         return '<tr><th scope="row"><bdi dir="ltr">'+brk(path(p.url,L))+'</bdi></th><td>'+(p.score==null?'-':p.score)+'</td><td>'+ch+(p.status&&p.status!=='ok'&&!p.main?'<p class="cf-p">'+esc(L.wBad)+'</p>':'')+'</td><td>'+(p.main?'<span class="cf-on">'+esc(L.wMain)+'</span>':'<button type="button" class="cf-open cf-off no-print" data-i="'+i+'">'+esc(L.wOff)+'<span class="cf-sr"> '+esc(path(p.url,L))+'</span></button>')+'</td></tr>';}).join('')+'</tbody></table>';
     [].forEach.call(box.querySelectorAll('.cf-off'),function(b){b.addEventListener('click',function(){
       var u=rows[+b.dataset.i].url;b.disabled=true;
-      o.unwatch(u).then(function(j){if(j&&j.ok&&j.monitor){if(st){st.mon=j.monitor;st.monAt=Date.now();}watch(j.monitor,o);}else b.disabled=false;
+      o.unwatch(u).then(function(j){if(j&&j.ok&&j.monitor){if(st){st.mon=j.monitor;}watch(j.monitor,o);}else b.disabled=false;
         var e=box.querySelector('.cf-say');e.textContent=j&&j.ok?L.wGone(path(u,L)):L.wErr;e.focus();});});});
   }
   function view(o,cur){
@@ -122,7 +125,7 @@
       f.addEventListener('change',sync);sync();
       f.addEventListener('submit',function(e){e.preventDefault();run(bs.filter(function(b){return b.checked;}).map(function(b){return b.value;}),o,cur);});
     }
-    [].forEach.call(o.box.querySelectorAll('.cf-open'),function(b){b.disabled=busy;b.addEventListener('click',function(){o.open(st.pages[+b.dataset.i]);});});
+    [].forEach.call(o.box.querySelectorAll('.cf-open'),function(b){b.disabled=busy;b.addEventListener('click',function(){var p=st.pages[+b.dataset.i];if(!p.monitor&&st.mon)p.monitor=st.mon;o.open(p);});});
     o.box.querySelector('#cf-file').addEventListener('click',function(){save(o.lang);});
   }
   /* one run at a time. The box can be drawn again meanwhile (another page opened, the same site checked again), so the words always go to the box on screen */

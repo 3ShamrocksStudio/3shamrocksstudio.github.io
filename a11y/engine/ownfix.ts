@@ -334,7 +334,10 @@ function make(id: string, el: any, c: FixCtx, meta: Meta): OwnFix | null {
   };
   /** the first name that no other address on this page already has */
   const own = (el: any, list: string[], wrap = (x: string) => x): string => {
-    const to = attr(el, "href").split("#")[0];
+    let to = attr(el, "href").split("#")[0];
+    try {
+      to = new URL(to, c.pageUrl).href.replace(/\/$/, "");
+    } catch { /* compare as written */ }
     for (const x of list.filter(Boolean)) {
       const k = wrap(x).toLowerCase(), had = c.names.get(k);
       if (had !== undefined && had !== to) continue;
@@ -378,8 +381,13 @@ function make(id: string, el: any, c: FixCtx, meta: Meta): OwnFix | null {
       const file = attr(el, "data-src") || attr(el, "data-lazy-src") || attr(el, "src");
       // on a Hebrew page an English file name is not a description a visitor can use
       const fits = (s: string) => he && !/[\u05d0-\u05ea]/.test(s) ? "" : s;
-      const w = norm(attr(el, "title")) || (link ? norm(attr(link, "title")) || norm(attr(link, "aria-label")) || pick(SITES, attr(link, "href"), he) : "") || (cap ? cut(cap, 90) : "") ||
-        (/logo/i.test(file + " " + hints(el)) && siteName(c) || "") || (link && toHome(attr(link, "href"), c) ? siteName(c) || (he ? "דף הבית" : "Home page") : "") || (link ? own(link, [nearHeading(link), fits(nameFromFile(file)), fits(fromSlug(attr(link, "href"), c.pageUrl))]) : fits(nameFromFile(file)));
+      const home = !!link && toHome(attr(link, "href"), c), fromFile = nameFromFile(file), site = siteName(c);
+      // "acme-logo.png" and "logo.png" are this site's logo; "nike-logo.png" is somebody else's
+      const brand = fromFile.toLowerCase().replace(/logo|white|black|dark|light|header|footer|main|site|web|mobile|desktop|small|large|new|final|copy|\d+/g, " ").replace(/[^a-z\u05d0-\u05ea]+/g, "");
+      const ours = !brand || site.toLowerCase().replace(/[^a-z\u05d0-\u05ea]+/g, "").includes(brand);
+      const social = link ? pick(SITES, attr(link, "href"), he) : "", slug = link ? fits(fromSlug(attr(link, "href"), c.pageUrl)) : "";
+      const w = norm(attr(el, "title")) || (cap && !link ? cut(cap, 90) : "") || (home ? site || (he ? "דף הבית" : "Home page") : "") || (!link && /logo/i.test(file + " " + hints(el)) && ours ? site : "") ||
+        (link ? own(link, [norm(attr(link, "title")), norm(attr(link, "aria-label")), social, cap ? cut(cap, 90) : "", nearHeading(link), fits(fromFile), slug, social && slug ? `${social}: ${slug}` : ""]) : fits(fromFile));
       const blank = link ? P("Where the link goes", "לאן הקישור מוביל") : P("What the picture shows", "מה רואים בתמונה");
       return same(open(el), open(el, { set: { alt: w || blank } }), true);
     }
@@ -425,13 +433,14 @@ function make(id: string, el: any, c: FixCtx, meta: Meta): OwnFix | null {
       const pic = (Array.from(el.querySelectorAll?.("img") || []) as any[]).find((x) => !norm(attr(x, "alt")));
       if (pic && !words(el)) return make("img-alt", pic, c, meta);
       const h = attr(el, "href");
-      let w = (pick(SITES, h, he) || pick(ICONS, hints(el), he));
+      let w = "";
       if (/^tel:/i.test(h)) w = (he ? "חייגו " : "Call ") + decode(h.slice(4)).replace(/[^\d+*-]/g, "");
       else if (/^mailto:/i.test(h)) w = (he ? "מייל אל " : "Email ") + decode(h.slice(7).split("?")[0]);
-      else if (!w) {
+      else {
         const home = toHome(h, c);
         const slug = fromSlug(h, c.pageUrl);
-        w = (home ? (he ? "דף הבית" : "Home page") : "") || pick(ACTIONS, hints(el), he) || own(el, [nearHeading(el), he && !/[\u05d0-\u05ea]/.test(slug) ? "" : slug]);
+        const say = he && !/[\u05d0-\u05ea]/.test(slug) ? "" : slug, social = pick(SITES, h, he);
+        w = (home ? (he ? "דף הבית" : "Home page") : "") || own(el, [social, pick(ICONS, hints(el), he), pick(ACTIONS, hints(el), he), nearHeading(el), say, social && say ? `${social}: ${say}` : ""]);
       }
       return same(open(el), open(el, { set: { "aria-label": w || P("Where the link goes", "לאן הקישור מוביל") } }), true);
     }
