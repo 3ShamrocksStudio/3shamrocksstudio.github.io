@@ -349,3 +349,4 @@ details.full summary{cursor:pointer;min-height:44px;display:flex;align-items:cen
 .ctx details p{margin:4px 0 0;color:var(--ink-2)}
 .ctx .lnk{color:var(--royal);font-weight:600}
 @media (max-width:560px){.ctx .cx{grid-template-columns:1fr;gap:0}.ctx dt{font-size:11px}}
+.ctx .cxf{display:block;margin-top:2px}

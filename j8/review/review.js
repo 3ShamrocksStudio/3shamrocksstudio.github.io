@@ -726,7 +726,7 @@
     var before = !lm ? '' : H.length ? H.map(function (h) { return esc(dShort(h.at) + ': ' + short(h.label, 70) + (h.st === 'sent' ? '' : ' (approved, not sent yet)') + (h.rep ? '. They replied ' + dShort(h.rep) : '. No reply yet')); }).join('<br>') : 'First contact. Nothing was sent to them before.';
     var w = whyOf(a), wl = e.finding_en && w.indexOf(plain(e.finding_en).slice(0, 30)) < 0 ? plain(e.finding_en) : '';
     return '<dl class="ctx" aria-label="About this draft">' + row('Project', esc(projOf(a)) + (e.campaign ? ' \u00b7 ' + esc(plain(e.campaign)) : '')) + row('For', who)
-      + row(lm ? 'Why them' : 'Why', w ? esc(short(w, 140)) : '', w.length > 140 || wl ? esc(w.length > 140 ? w : '') + (wl ? (w.length > 140 ? '<br>' : '') + 'What we found: ' + esc(wl) : '') : '')
+      + row(lm ? 'Why them' : 'Why', w ? (/^Their site: /.test(w) ? 'Their site:<br><bdi dir="auto" class="cxf">' + esc(w.replace(/^Their site: /, '').split(' Fits: ')[0]) + '</bdi>' + (w.indexOf(' Fits: ') > 0 ? '<br>Fits: ' + esc(short(w.split(' Fits: ')[1], 90)) : '') : esc(short(w, 140))) : '', !/^Their site: /.test(w) && (w.length > 140 || wl) ? esc(w.length > 140 ? w : '') + (wl ? (w.length > 140 ? '<br>' : '') + 'What we found: ' + esc(wl) : '') : '')
       + row('Before', before) + row('Step', lm || a.kind === 'template' || a.kind === 'post' ? esc(stepOf(a, H)) : '') + row('After you approve', esc(afterOf(a))) + row('If you leave it', 'Nothing goes out. It waits here.') + '</dl>';
   }
   function ctxBatch(b) {
