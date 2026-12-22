@@ -1,5 +1,5 @@
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
-   J8NIX due alerts and re-planning 0.3.0 (22 Dec 2026, staging only, not wired to any phone or schedule).
+   J8NIX due alerts and re-planning 0.3.1 (22 Dec 2026, staging only, not wired to any phone or schedule).
    Dave Markovich, 22 Dec 11:13: "If actions are time sensitive ... J8NIX must be able to notify user when they
    need to do something so it doesn't fall behind. If fell behind schedule, J8NIX must recalculate, re-evaluate,
    recalibrate and redirect processes in the correct order in the right direction."
@@ -129,7 +129,7 @@
       if (hard(x) && !s.heads && due > today && back(prevWork(due)) === today) { if (free.length) put(free[free.length - 1], x, due === addDays(today, 1) ? 'heads1' : 'heads'); return; }
       if (dm !== null && due > today) { /* a timed step whose time comes before tomorrow's first slot + 2h rings today */
         var firstNext = (SLOTS[wdOf(due)] || [])[0];
-        if (!s.first && back(prevWork(due)) === today && (firstNext === undefined || firstNext > dm - 120) && free.length) put(free[free.length - 1], x, 'first');
+        if (!s.first && !s.heads && back(prevWork(due)) === today && (firstNext === undefined || firstNext > dm - 120) && free.length) put(free[free.length - 1], x, 'first');
         return;
       }
       if (back(due) !== today) return;
@@ -137,25 +137,29 @@
         if (dm === null) { if (free.length) put(free[0], x, 'first'); return; }
         var ok = free.filter(function (m) { return m <= dm - 120; });
         if (ok.length) put(ok[0], x, 'first');
-        else { var tk = tick(t0.mins); if (tk < dm && !quiet(at(today, tk))) put(tk, x, 'first'); } /* no slot early enough: ring at the next quarter hour before its time */
+        else if (t0.mins < dm && !quiet(now)) put(free.length && free[0] <= t0.mins ? free[0] : t0.mins, x, 'first'); /* no slot early enough: ring now, while its time is still ahead */
       } else if (!s.repeat && !s.seen && !moved[x.id]) { /* a moved step gets one new alert, no repeat */
-        var firstM = il(s.first).day === today ? il(s.first).mins : -1e4, gap = t0.wd === 5 ? 180 : 240;
+        var firstM = il(s.first).day === today ? il(s.first).mins : -1e4, gap = t0.wd === 5 ? 120 : 180;
         var r = free.filter(function (m) { return m >= firstM + gap && !(t0.wd === 5 && m >= FRI_END - 15) && (dm === null || m < dm); })[0];
         if (r !== undefined) put(r, x, 'repeat');
       }
     });
     var keys = Object.keys(bySlot).map(Number).sort(function (a, b) { return a - b; });
+    while (keys.length > 1 && keys[1] <= t0.mins) { bySlot[keys[1]] = bySlot[keys[0]].concat(bySlot[keys[1]]); keys.shift(); }
     var allow = Math.max(0, CAP - 1 - (loudToday || 0)); /* never take the day's last free push */
     if (!allow) return [];
     while (keys.length > allow) { var last = keys.pop(); bySlot[keys[keys.length - 1]] = bySlot[keys[keys.length - 1]].concat(bySlot[last]); }
+    function dOf(x) { return moved[x.id] || dueDay(x); }
+    function forWhen(x) { var d = dOf(x), dm2 = moved[x.id] ? null : dueMins(x), hm = dm2 === null ? '' : ' ' + ('0' + Math.floor(dm2 / 60)).slice(-2) + ':' + ('0' + dm2 % 60).slice(-2);
+      return d === today ? 'For you today' + hm + ': ' : 'For you ' + (d === addDays(today, 1) ? 'tomorrow' : fmtW(d)) + hm + ': '; }
     return keys.map(function (m) {
       var it = bySlot[m].sort(function (a, b) { return (unlock[b.x.id] || 0) - (unlock[a.x.id] || 0) || String(a.x.due).localeCompare(String(b.x.due)); });
       var ids = it.map(function (i) { return i.x.id; }), rep = it.every(function (i) { return i.kind === 'repeat'; }), n = it.length;
       var heads = it.filter(function (i) { return /^heads/.test(i.kind); }), h0 = heads[0];
       var title = rep ? 'Still waiting for you: ' + (n === 1 ? label(it[0].x) : n + ' steps')
         : n === 1 && h0 ? (h0.kind === 'heads1' ? 'Tomorrow is the outside deadline: ' : 'Outside deadline ' + fmtW(dueDay(h0.x)) + ': ') + label(h0.x)
-        : n === 1 ? 'For you today: ' + label(it[0].x)
-        : n + ' steps wait for you' + (heads.length ? ', one outside deadline next' : ' today');
+        : n === 1 ? forWhen(it[0].x) + label(it[0].x)
+        : n + ' steps wait for you' + (heads.length ? ', one outside deadline next' : it.every(function (i) { return dOf(i.x) === today; }) ? ' today' : '');
       return {
         at: Math.max(at(today, m), now), test: false, title: title,
         url: LINK + encodeURIComponent(ids[0]), /* the first step opens; the rest sit just below it in Today */
@@ -171,6 +175,6 @@
     for (var k = 1; k <= 3; k++) { p = planAlerts(tasks, at(addDays(d, k), 480), sent, 0)[0]; if (p) return p; }
     return null;
   }
-  var API = { planAlerts: planAlerts, nextAlert: nextAlert, replan: replan, quiet: quiet, quietEnd: quietEnd, at: at, VER: '0.3.0' };
+  var API = { planAlerts: planAlerts, nextAlert: nextAlert, replan: replan, quiet: quiet, quietEnd: quietEnd, at: at, VER: '0.3.1' };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else G.J8DA = API;
 })(typeof self !== 'undefined' ? self : this);

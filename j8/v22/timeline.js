@@ -131,9 +131,9 @@
       var TT = mine.filter(function (m) { return m.id && !m.decision; }).map(function (m) { return { id: m.id, title: m.show, due: m.dueRaw || m.due, owner: 'dave', status: 'open', blocked_by: m.blocked_by || [], extra: m.extra || {} }; });
       (D.team_deps || []).forEach(function (x) { TT.push(x); });
       var rp = DA.replan(TT, now), mv = {}; rp.moves.forEach(function (m) { mv[m.id] = m.to; });
-      mine.forEach(function (m) { if (mv[m.id]) { m.movedFrom = m.due; m.due = mv[m.id]; m.late = m.due < today; } }); TT.forEach(function (x) { if (mv[x.id]) x.due = mv[x.id]; });
+      mine.forEach(function (m) { if (mv[m.id]) { m.movedFrom = m.due; m.due = mv[m.id]; m.late = m.due < today; } }); var TT0 = TT.map(function (x) { return Object.assign({}, x); }); TT.forEach(function (x) { if (mv[x.id]) x.due = mv[x.id]; });
       rpLines = rp.lines;
-      var al = DA.nextAlert(TT, now, D.alerts_sent || {}, D.loud_today || 0), wired = D.alerts_wired === true;
+      var al = DA.nextAlert(TT0, now, D.alerts_sent || {}, D.loud_today || 0), wired = D.alerts_wired === true;
       alLine = !al ? '' : ((function () { var hm = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false }).format(al.at), wd = dayKey(al.at) === today ? '' : new Intl.DateTimeFormat('en-GB', { timeZone: TZ, weekday: 'long' }).format(al.at); if (wired) return al.at <= now + 6e4 ? 'A phone reminder goes now' : 'Next phone reminder: ' + (wd ? wd + ' ' : '') + hm; return 'Phone reminders are not switched on yet. The first would ring ' + (wd ? 'on ' + wd + ' ' : '') + 'at ' + hm; })() + (al.ids.length > 1 ? ', one alert for ' + al.ids.length + ' steps' : ', for ' + (TT.filter(function (x) { return x.id === al.ids[0]; })[0] || {}).title) + (al.ids.length > 1 ? '. It opens your steps in J8NIX.' : '. It opens the step in J8NIX.')); }
     var dueToday = mine.filter(function (m) { return m.due === today; }).length, lateN = mine.filter(function (m) { return m.late; }).length;
     if (mine.length) nowLines.push(mine.length + ' steps wait for you' + (dueToday ? ': ' + dueToday + ' due today' : '') + (lateN ? ', ' + lateN + ' past their date' : '') + (lateN ? '. Today first, then the most urgent of the late ones.' : '. None is past its date.'));
@@ -353,5 +353,5 @@
     return r;
   }
 
-  window.J8TL = { VER: '2.9.2', model: model, fromJ: fromJ, html: html, mount: mount };
+  window.J8TL = { VER: '2.9.3', model: model, fromJ: fromJ, html: html, mount: mount };
 })();
