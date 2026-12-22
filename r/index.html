@@ -27,7 +27,7 @@
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:var(--petrol-deep)}
 .wrap{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
-.top{background:var(--asphalt);color:var(--white);border-bottom:6px solid var(--yellow)}
+.top{background:var(--petrol-deep);color:var(--white);border-bottom:6px solid var(--yellow)}
 .top .wrap{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px}
 .top img{width:36px;height:36px;border-radius:8px}
 .top b{font:900 1.25rem/1 var(--head);letter-spacing:.01em}
@@ -36,10 +36,10 @@ a{color:var(--petrol-deep)}
 .dial{position:relative;width:132px;height:132px}
 .dial svg{width:132px;height:132px}
 .dial b{position:absolute;inset:0;display:grid;place-items:center;font:900 2.6rem/1 var(--head)}
-h1{font:900 clamp(1.5rem,4.6vw,2.15rem)/1.15 var(--head);margin:0 0 8px}
+h1{font:700 clamp(1.5rem,4.6vw,2.15rem)/1.2 var(--sans);margin:0 0 8px}
 .host{font:600 .95rem/1.4 var(--mono);color:var(--ink-2);direction:ltr;unicode-bidi:isolate}
 .sum{margin:6px 0 0;color:var(--ink-2)}
-h2{font:800 1.25rem/1.3 var(--head);margin:30px 0 12px}
+h2{font:700 1.25rem/1.3 var(--sans);margin:30px 0 12px}
 .find{background:var(--white);border-right:6px solid var(--c,var(--crit));border-radius:4px;padding:14px 16px;margin:0 0 12px;box-shadow:0 1px 0 var(--line)}
 .find h3{margin:0 0 4px;font:700 1.05rem/1.35 var(--sans)}
 .find .sv{margin:0 0 6px;font:600 .82rem/1.3 var(--mono);color:var(--muted)}
@@ -47,7 +47,7 @@ h2{font:800 1.25rem/1.3 var(--head);margin:30px 0 12px}
 .more{background:var(--petrol-tint);border-radius:4px;padding:14px 16px;font-weight:700}
 .offers{display:grid;gap:14px;margin:8px 0 0}
 .offer{background:var(--white);border:2px solid var(--ink);border-radius:4px;padding:18px}
-.offer h3{margin:0 0 6px;font:800 1.1rem/1.3 var(--head)}
+.offer h3{margin:0 0 6px;font:700 1.1rem/1.3 var(--sans)}
 .offer p{margin:0 0 12px;color:var(--ink-2)}
 .btn{display:inline-block;background:var(--yellow);color:var(--ink);font:800 1rem/1 var(--head);padding:14px 18px;border-radius:4px;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
 .btn.o{background:transparent;box-shadow:inset 0 0 0 2px var(--ink)}
@@ -66,7 +66,7 @@ footer{margin:40px 0 0;padding:18px 0 28px;border-top:1px solid var(--line);font
   <p class="state" id="state">טוען את התוצאה...</p>
 </main>
 <footer class="wrap">
-  <p>העמוד הזה פרטי: הוא לא מופיע בחיפוש ונשלח רק לבעלי האתר. כדי למחוק אותו, כתבו לי ל־<a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a> ואמחק אותו.</p>
+  <p>העמוד הזה לא מופיע בחיפוש, ושלחתי את הקישור רק לבעלי האתר. מי שיש לו את הקישור יכול לפתוח אותו. כדי למחוק אותו, כתבו לי ל־<a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a> ואמחק אותו.</p>
   <p>&copy; 2026 <a href="https://3shamrocks.com/">3Shamrocks Studio</a> (Dave Markovich). All rights reserved.</p>
 </footer>
 <script src="/js/hits.js?v=h2" defer></script>
@@ -85,6 +85,7 @@ if(!t||!/^[0-9a-f]{24}$/.test(t)){fail('הקישור לא שלם. אפשר לה�
 fetch(RPC,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({p_token:t})})
 .then(function(r){return r.json()}).then(function(j){
   if(!j||j.removed){fail('העמוד הזה הוסר או שאינו קיים.');return;}
+  if(!j.result||typeof j.result.score!=='number'){fail('לא הצלחתי לטעון את התוצאה. נסו שוב בעוד דקה.');return;}
   var d=j.result||{},score=typeof d.score==='number'?d.score:null,C=2*Math.PI*50;
   var col=score==null?'var(--minor)':score>=90?'var(--pass)':score>=70?'var(--serious)':'var(--crit)';
   var dt='';try{dt=new Date(d.scanned_at||j.created_at).toLocaleDateString('he-IL',{day:'numeric',month:'long',year:'numeric'})}catch(x){}
@@ -101,9 +102,9 @@ fetch(RPC,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},bo
     if(rest>0) h+='<p class="more">ועוד '+esc(rest)+' סוגי בעיות מופיעים בדוח המלא.</p>';
   }
   h+='<h2>איך ממשיכים מכאן</h2><div class="offers">';
-  h+='<div class="offer"><h3>הדוח המלא, עם קוד התיקון לכל בעיה</h3><p>כל הבעיות שנמצאו, מה בדיוק לשנות בקוד, וטיוטה של הצהרת נגישות. מריצים שוב את הבדיקה על האתר שלכם ופותחים את הדוח המלא.</p><a class="btn" id="go-full" href="/a11y/?url='+encodeURIComponent(j.url)+'">לבדיקה ולדוח המלא</a></div>';
+  h+='<div class="offer"><h3>הדוח המלא, עם קוד התיקון לכל בעיה</h3><p>כל הבעיות שנמצאו, מה בדיוק לשנות בקוד, וטיוטה של הצהרת נגישות. הדוח המלא בתשלום, והמחיר מופיע לפני הקנייה. מריצים שוב את הבדיקה על האתר שלכם ופותחים אותו.</p><a class="btn" id="go-full" href="/a11y/?url='+encodeURIComponent(j.url)+'">לבדיקה ולדוח המלא</a></div>';
   h+='<div class="offer"><h3>בונים אתרים ללקוחות?</h3><p>מפתח אחד ל־10 אתרים: לכל אתר של לקוח דוח מלא משלו, עם התיקונים וטיוטת הצהרת נגישות.</p><a class="btn o" id="go-studio" href="'+STUDIO10+'" target="_blank" rel="noopener">מפתח ל־10 אתרים<span class="sr-only"> (נפתח בחלון חדש)</span></a></div>';
-  h+='<div class="offer"><h3>מעדיפים שאתקן בשבילכם?</h3><p>אני מתקן את מה שנמצא, במחיר קבוע ומוסכם מראש.</p><a class="btn o" id="go-fix" href="/a11y/fix/">לפרטים על התיקון</a></div>';
+  h+='<div class="offer"><h3>מעדיפים שאתקן בשבילכם?</h3><p>אני מתקן את מה שנמצא בקוד של האתר, בדיקה ידנית והצהרת נגישות, במחיר קבוע שמופיע מראש.</p><a class="btn o" id="go-fix" href="/a11y/fix/">לפרטים על התיקון</a></div>';
   h+='</div><p class="note">בדיקה אוטומטית מוצאת חלק מבעיות הנגישות, לא את כולן. זו התחלה טובה, לא אישור נגישות ולא ייעוץ משפטי.</p>';
   main.innerHTML=h;
   document.title='תוצאת בדיקת נגישות: '+j.host+' · Curb';
