@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '22.4.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '23.0.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -687,6 +687,24 @@
           + '</li>';
       }).join('') + '</ol></section>';
   }
+  function vBoard() {   /* 23.0.0: the board, shared by the new home and the old Progress screen */
+    var A = projAll(), act = A.filter(function (p) { return !p.hidden && (grp(p) === 'active' || grp(p) === 'waiting'); }).sort(function (a, b) { return (need(b) - need(a)) || byOrder(a, b); });
+    var rest = A.filter(function (p) { return !p.hidden && act.indexOf(p) < 0; });
+    var P = act.map(function (p) { return pace(p, moved(p)); }), go = P.filter(function (x) { return x === 'go'; }).length, slow = P.filter(function (x) { return x === 'slow'; }).length, stuck = P.filter(function (x) { return x === 'stuck'; }).length;
+    var h = '';
+    h += '<section class="sec board"><h2>Where every project stands <span class="c">' + act.length + '</span></h2>'
+      + '<p class="sum">' + [go ? go + ' moving' : '', slow ? slow + ' slow' : '', stuck ? stuck + ' stuck' : ''].filter(Boolean).join(', ') + '</p>'
+      + '<div class="bhead" aria-hidden="true"><span>Project</span><span>Stage</span><span>Last move</span><span>Waits on</span><span></span></div>'
+      + (act.length ? '<ul class="blist">' + act.map(boardRow).join('') + '</ul>' : '<p class="calm">No active projects.</p>')
+      + '<p class="bkey">' + [['go', 'Moved in the last 2 days', go], ['slow', 'Quiet 3 to 6 days', slow], ['stuck', 'Quiet a week or more', stuck], ['wait', 'Waiting for an outside answer', P.filter(function (x) { return x === 'wait'; }).length]].filter(function (k) { return k[2]; }).map(function (k) { return '<span class="brow ' + k[0] + '"><i class="pdot"></i>' + k[1] + '</span>'; }).join('') + '</p>';
+    if (rest.length) {
+      var o2 = !!S.more['g:rest'];
+      h += '<button type="button" class="more" data-x="more" data-id="g:rest">' + (o2 ? 'Hide paused and finished' : 'Paused, frozen and finished: ' + rest.length) + '</button>'
+        + (o2 ? '<ul class="list">' + rest.sort(byOrder).map(function (p) { return projRow(p, 'pr'); }).join('') + '</ul>' : '');
+    }
+    h += '</section>';
+    return h;
+  }
   function vProgress() {
     MV = {}; WK.t = 0;
     var A = projAll(), act = A.filter(function (p) { return !p.hidden && (grp(p) === 'active' || grp(p) === 'waiting'); }).sort(function (a, b) { return (need(b) - need(a)) || byOrder(a, b); });
@@ -708,27 +726,91 @@
     /* the one thing to do now (was Today) */
     h += vNext(nextUp());
     h += vDecisions() + vLeads();
-    /* the board */
-    h += '<section class="sec board"><h2>Where every project stands <span class="c">' + act.length + '</span></h2>'
-      + '<p class="sum">' + [go ? go + ' moving' : '', slow ? slow + ' slow' : '', stuck ? stuck + ' stuck' : ''].filter(Boolean).join(', ') + '</p>'
-      + '<div class="bhead" aria-hidden="true"><span>Project</span><span>Stage</span><span>Last move</span><span>Waits on</span><span></span></div>'
-      + (act.length ? '<ul class="blist">' + act.map(boardRow).join('') + '</ul>' : '<p class="calm">No active projects.</p>')
-      + '<p class="bkey">' + [['go', 'Moved in the last 2 days', go], ['slow', 'Quiet 3 to 6 days', slow], ['stuck', 'Quiet a week or more', stuck], ['wait', 'Waiting for an outside answer', P.filter(function (x) { return x === 'wait'; }).length]].filter(function (k) { return k[2]; }).map(function (k) { return '<span class="brow ' + k[0] + '"><i class="pdot"></i>' + k[1] + '</span>'; }).join('') + '</p>';
-    if (rest.length) {
-      var o2 = !!S.more['g:rest'];
-      h += '<button type="button" class="more" data-x="more" data-id="g:rest">' + (o2 ? 'Hide paused and finished' : 'Paused, frozen and finished: ' + rest.length) + '</button>'
-        + (o2 ? '<ul class="list">' + rest.sort(byOrder).map(function (p) { return projRow(p, 'pr'); }).join('') + '</ul>' : '');
-    }
-    h += '</section>';
+    h += vBoard();
     /* helpers, one line (was the Team tab) */
     var R = safe(function () { return J().routines.list(); }, []) || [], on = R.filter(function (r) { return r.enabled; }).length;
     h += '<p class="team1"><a href="#team">Helpers: ' + on + ' of ' + R.length + ' on</a><a href="#talk">Write to the team</a></p>';
     return h;
   }
 
+  /* ---------- 23.0.0 (22 Dec 2026, Dave Markovich: "j8nix home page must be an operational overview as a coherent screen showing what, where,
+     when, which, relevant sections and actionable items"; "Always put J8NIX changes live so I can test them and we refine the system together").
+     The new home, built and put live in working pieces. Source object: a kitchen pass. Now is the one ticket on the pass (the step that unlocks
+     the most: why, how long, by when, one button); Waiting for you is the rail behind it, every step and email batch that waits on him,
+     answered in place. Below them, for now: leads and the project board as they were, without the money line. The old Progress screen
+     stays at #progress. Revert: send 'home' back to vProgress in render(). */
+  var HOMEV = 'Home 1';
+  function batchOf(k) { var m = /\bbatch\s+([a-z0-9][\w-]*\d)/i.exec(String(k.title || '') + ' ' + String(k.action || '')); return m ? m[1] : null; }
+  function whenTxt(ts) {
+    var d0 = day(Date.now()), d1 = day(ts), hm = safe(function () { return new Date(ts).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: TZ }); }, '');
+    if (d1 === d0) return 'today ' + hm;
+    if (d1 === day(Date.now() + 864e5)) return 'tomorrow ' + hm;
+    return safe(function () { return new Date(ts).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: TZ }); }, '') + ' ' + hm;
+  }
+  function waitList() { return memo('waitL', function () {
+    var AL = safe(function () { return J().approvals.list(); }, []) || [];
+    var ready = function (a) { return (!a.status || a.status === 'pending') && a.source !== 'j8nix-app' && a.kind !== 'template' && !(a.extra || {}).no_send; };
+    var byB = {}; AL.forEach(function (a) { if (a.batch && ready(a)) (byB[a.batch] = byB[a.batch] || []).push(a); });
+    var used = {};
+    var L = decisions().filter(function (x) {
+      var ex = x.k.extra || {};
+      if (/^rq-/.test(x.k.id)) return ex.state === 'you' && Date.now() - t(ex.asked_at) < 1.5 * 864e5;   /* a logged request shows only while it asks something of him now */
+      return true;
+    }).map(function (x) {
+      var b = batchOf(x.k), B = b && byB[b], go = NaN;
+      if (B) { used[b] = 1; B.forEach(function (a) { var h = t(a.hold_until); if (!isNaN(h) && h > Date.now() && (isNaN(go) || h < go)) go = h; }); }
+      var mr = Number((x.k.extra || {}).money_rank);
+      return { x: x, b: B ? b : null, n: B ? B.length : 0, go: go, r: [x.late ? 0 : x.today ? 1 : x.old ? 3 : 2, x.k.sev === 'r' ? 0 : 1, isNaN(mr) ? 999 : mr, -(B ? B.length : 0)] };
+    }).sort(function (a, b) { for (var i = 0; i < 4; i++) if (a.r[i] !== b.r[i]) return a.r[i] - b.r[i]; return 0; });
+    var other = (safe(function () { return J().approvals.pending(); }, []) || []).filter(function (a) { return ready(a) && !(a.batch && used[a.batch]) && !openNote(a); }).length;
+    return { L: L, other: other };
+  }); }
+  function wWhy(w) {
+    var k = w.x.k, ex = k.extra || {}, y = clean(k.why || ex.why || '');
+    if (w.n) y = (y ? y + ' ' : '') + w.n + (w.n === 1 ? ' email is' : ' emails are') + ' ready' + (!isNaN(w.go) ? ' and go out ' + whenTxt(w.go) + ' once you approve.' : ' once you approve.');
+    return y;
+  }
+  function wWhen(x) { return x.late ? 'It was due ' + dShort(x.d) : x.today ? 'Due today' : x.old ? 'It was due ' + dShort(x.d) : !isNaN(x.d) ? 'Due ' + dShort(x.d) : ''; }
+  function batchBtn(w, cls) { return '<a class="btn go ' + (cls || '') + '" href="../review/?embed=1&amp;batch=' + encodeURIComponent(w.b) + '" data-x="pop" data-t="' + esc(clean(w.x.k.title)) + '">' + icon('open') + '<span>Open the ' + w.n + (w.n === 1 ? ' email' : ' emails') + '</span></a>'; }
+  function vNow(w) {
+    if (!w) return '<section class="now calm"><h2>Now</h2><p class="nt">Nothing waits on you right now.</p><p class="nm">J8NIX keeps the projects moving. Leads and projects are below.</p></section>';
+    var x = w.x, k = x.k, tg = target(k.link, k.project_id, k.link_text), why = wWhy(w), when = wWhen(x);
+    var meta = [k.minutes ? 'About ' + k.minutes + ' min' : '', when].filter(Boolean);
+    return '<section class="now' + (x.late ? ' late' : '') + '"><h2>Now</h2><p class="nt" dir="auto">' + esc(clean(k.title)) + '</p>'
+      + (why ? '<p class="ny" dir="auto">' + esc(why) + '</p>' : '')
+      + (meta.length ? '<p class="nm">' + esc(meta.join(', ')) + '</p>' : '')
+      + '<div class="det">' + (w.b ? '<div class="acts">' + batchBtn(w, 'pri') + '</div>' : stepBody(k, tg, true)) + notes('t:' + k.id, 'Note to the team about this step') + '</div></section>';
+  }
+  function wRow(w) {
+    if (!w.b) return stepRow(w.x, 'hw');
+    var x = w.x, k = x.k, key = 'hw:' + k.id, op = !!S.open[key];
+    return '<li><button type="button" class="row" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (x.late ? 'late' : 'you') + '"></span><span class="ttl" dir="auto">' + esc(clean(k.title)) + '</span><span class="chip you">' + w.n + (w.n === 1 ? ' email' : ' emails') + '</span>' + chev() + '</button>'
+      + (op ? '<div class="det" dir="auto"><p>' + esc(wWhy(w)) + '</p>' + (wWhen(x) ? '<p class="meta">' + esc(wWhen(x)) + '</p>' : '') + '<div class="acts">' + batchBtn(w, 'pri') + '</div>' + notes('t:' + k.id, 'Note to the team about this step') + '</div>' : '') + '</li>';
+  }
+  function vWait(W, rest) {
+    var n = rest.length + (W.other ? 1 : 0);
+    var h = '<section class="wait"><h2>Waiting for you <span class="c">' + rest.length + '</span></h2>';
+    if (!n) return h + '<p class="calm">Nothing else waits on you.</p></section>';
+    h += '<ul class="list">' + rest.map(wRow).join('');
+    if (W.other) h += '<li><a class="row" href="../review/?embed=1" data-x="pop" data-t="Your approvals"><span class="dot"></span><span class="ttl">Other drafts ready for your OK</span><span class="chip">' + W.other + '</span>' + chev() + '</a></li>';
+    return h + '</ul></section>';
+  }
+  function vHome() {
+    MV = {}; WK.t = 0;
+    var d = safe(function () { return new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: TZ }); }, '');
+    var hr = Number(safe(function () { return new Date().toLocaleTimeString('en-GB', { hour: '2-digit', hour12: false, timeZone: TZ }); }, '12'));
+    var W = waitList(), now = W.L[0] || null, rest = W.L.slice(1);
+    var h = '<div class="hello"><h1>' + (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + ', Dave Markovich</h1><p>' + esc(d) + '</p></div>';
+    h += '<div class="chg"><p><b>New on this home:</b> Now and Waiting for you come first. Leads and projects get their new look next. Tell me what to change.</p>' + notes('t:rq-1222-home', 'What should change on this home?', 'Write what to change') + '</div>';
+    h += '<div class="ops">' + vNow(now) + vWait(W, rest) + '</div>';
+    h += vLeads() + vBoard();
+    h += '<p class="team1"><a href="#progress">Open the old Progress screen</a><a href="#talk">Write to the team</a></p>';
+    return h;
+  }
+
   /* ---------- nav ---------- */
-  var TABS = [['home', 'Progress', 'today'], ['timeline', 'Timeline', 'route'], ['approvals', 'Approve', 'ok'], ['talk', 'Talk', 'talk']];
-  var ROUTES = ['home', 'today', 'projects', 'talk', 'team', 'timeline'];   /* 22.0.0: older screens still open by link */
+  var TABS = [['home', 'Home', 'today'], ['timeline', 'Timeline', 'route'], ['approvals', 'Approve', 'ok'], ['talk', 'Talk', 'talk']];
+  var ROUTES = ['home', 'today', 'projects', 'talk', 'team', 'timeline', 'progress'];   /* 22.0.0: older screens still open by link */
   function nav() {
     var q = S.ready ? queue().mine + (qAsk() ? 1 : 0) : 0;
     var a = function (cls) { return TABS.map(function (x) { var ap = x[0] === 'approvals'; return '<a class="' + cls + '" href="' + (ap ? '../review/?embed=1" data-x="pop" data-t="Your approvals' : '#' + x[0]) + '"' + (S.tab === x[0] ? ' aria-current="page"' : '') + '>' + icon(x[2]) + '<span>' + x[1] + '</span>' + (x[0] === 'approvals' && q ? '<span class="n">' + q + '</span>' : '') + '</a>'; }).join(''); };
@@ -741,7 +823,7 @@
     if (!S.ready) return;
     var a = document.activeElement; if (!force && a && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) return;
     if (!force && [].some.call(pg.querySelectorAll('textarea'), function (x) { return x.value.trim(); })) return;   /* 21.0.3: never wipe unsent words */
-    MEMO = {}; var h; try { h = S.tab === 'projects' ? vProjects() : S.tab === 'talk' ? vTalk() : S.tab === 'team' ? vTeam() : S.tab === 'today' ? vToday() : S.tab === 'timeline' ? vTimeline() : vProgress(); } finally { MEMO = null; }
+    MEMO = {}; var h; try { h = S.tab === 'projects' ? vProjects() : S.tab === 'talk' ? vTalk() : S.tab === 'team' ? vTeam() : S.tab === 'today' ? vToday() : S.tab === 'timeline' ? vTimeline() : S.tab === 'progress' ? vProgress() : vHome(); } finally { MEMO = null; }
     h = keyFit(h); nav(); if (h !== last || force) { last = h; pg.innerHTML = h; restore(); if (S.tab === 'timeline') tlMount(true); } else if (S.tab === 'timeline') tlMount(false);
   }
   /* 22.4.0 (22 Dec 2026, Dave Markovich in J8NIX: "Put it live"): the timeline screen (timeline.js 2.9.x, J8TL) on live J8NIX data.

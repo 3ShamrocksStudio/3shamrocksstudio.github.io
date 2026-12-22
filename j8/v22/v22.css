@@ -398,3 +398,28 @@ a{color:var(--ink)}
 /* 22.4.0 timeline screen */
 .tlnew{margin:4px 0 8px;font-weight:700;color:var(--ink-2)}
 #tlroot{margin-top:12px}
+
+/* 23.0.0 (22 Dec 2026): the new home, piece 1. A kitchen pass: Now is the ticket on the pass, Waiting for you is the rail.
+   Warm tones from the timeline (palette A): hot #E4532B marks your move now, warm soft #FFF6DC marks what changed. Every text colour passes 4.5:1. */
+.chg{background:#FFF6DC;border-inline-start:4px solid #9A6F00;border-radius:var(--r);padding:10px 14px;margin:0 0 18px;font-size:15px;color:var(--ink-2)}
+.chg p{margin:0 0 4px}
+.chg b{color:#5C3F00;font-weight:700}
+.chg .note{margin-top:6px}
+.ops{display:grid;gap:18px;margin:0 0 26px}
+.ops h2{margin:0 0 10px;font:800 21px/1.2 "Heebo",sans-serif;color:var(--ink);display:flex;align-items:center;gap:8px;letter-spacing:-.01em}
+.ops h2 .c{font-weight:700;font-size:15px;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:#B23A0E;color:#fff;display:inline-grid;place-items:center}
+.now{background:var(--card);border:1px solid var(--line);border-inline-start:6px solid #E4532B;border-radius:var(--r);padding:16px 18px 14px}
+.now.late{border-inline-start-color:var(--red)}
+.now.calm{border-inline-start-color:var(--sky)}
+.now .nt{margin:0 0 6px;font:700 21px/1.3 "Heebo",sans-serif;color:var(--ink);overflow-wrap:anywhere}
+.now .ny{margin:0 0 6px;font-size:16px;line-height:1.5;color:var(--ink-2)}
+.now .nm{margin:0;font-size:15px;font-weight:600;color:#B23A0E}
+.now.late .nm{color:var(--red)}
+.now.calm .nm{color:var(--ink-3);font-weight:400}
+.now .det{padding:10px 0 0}
+.wait .list .row .chip.you{background:#B23A0E}
+@media (min-width:960px){
+  .ops{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start;gap:24px}
+  .now .nt{font-size:24px}
+}
+.chg .ntog{margin-top:0;min-height:36px}
