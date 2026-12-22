@@ -386,3 +386,29 @@ a.lnk.leave{font-weight:600}
 /* 1.31.1: a failed save is never mistaken for a saved one */
 .rcpt.nsav{border-left:6px solid #C2410C}
 .rcpt.nsav h1{color:#9A3412}
+
+/* 1.31.3: Approve all for non-email cards sits on top across both columns */
+.allb{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.allb .allh{margin:0 0 6px;font-weight:600}
+.allb .alll{margin:0 0 10px;padding-left:20px}
+.allb .alll li{margin:4px 0}
+.allb .alll span{display:block;color:var(--ink-2);font-size:14px}
+@media (min-width:960px){
+  .item:has(> .allb){grid-template-rows:auto auto auto 1fr}
+  .item > .allb{grid-column:1 / -1}
+  .item:has(> .allb) .view{grid-row:2 / 5}
+}
+
+/* 1.32.0: every business on its own line, no inner scroll */
+.ctx .cxs.cxall{max-height:none;overflow:visible}
+.ctx .cxall .cxw{grid-template-columns:1fr}
+.ctx .cxall .cxw .cxp{-webkit-line-clamp:unset;display:block}
+.ctx .cxall .cxn{justify-content:flex-start;gap:12px;flex-wrap:wrap}
+.ctx .cxm .lnk{font-size:12px;font-weight:600}
+
+/* 1.33.0: Change this one */
+.ctx .onef{margin:8px 0 4px 26px;display:flex;flex-direction:column;gap:6px}
+.ctx .onef label{font-size:13px;color:var(--ink-2)}
+.ctx .onef textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line-2);border-radius:var(--r)}
+.ctx .onef .bnr{display:flex;gap:8px}
+.ctx .onesent{margin-left:26px;color:var(--ink-2)}

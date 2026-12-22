@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
+<title>J8NIX update check (staging)</title>
+<link rel="stylesheet" href="v22.css?v=23.0.3">
+</head><body style="padding:24px;font:16px Heebo,sans-serif">
+<h1>Update check</h1>
+<p id="st">Running…</p>
+<textarea id="tx" rows="2" style="width:100%"></textarea>
+<script>
+/* Staging test for ../update.js: pretend this open page is an old version by changing one ?v= number before update.js reads it.
+   ?typing=1 puts words in the box first, so the Update bar should show instead of a reload. */
+(function(){var l=document.querySelector('link[href^="v22.css"]');l.setAttribute('href','v22.css?v=22.0.0');
+if(/typing=1/.test(location.search))document.getElementById('tx').value='half-written note';
+var n=0;try{n=+sessionStorage.getItem('j8test:loads')||0;}catch(e){}n++;try{sessionStorage.setItem('j8test:loads',n);}catch(e){}
+document.getElementById('st').textContent='Loads this session: '+n+'. Address: '+location.search;})();
+</script>
+<script src="../update.js?v=1.0.0" defer></script>
+<p>© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</p>
+</body></html>

@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>J8NIX phone test</title>
+<style>body{margin:0;padding:16px;background:#E8EBF3;font:14px system-ui}.row{display:flex;gap:24px;align-items:flex-start}figure{margin:0}iframe{width:390px;height:844px;border:1px solid #9AA3BD;border-radius:28px;background:#fff}figcaption{margin:6px 0 0;text-align:center}</style></head>
+<body><div class="row" id="r"></div>
+<script>
+/* Internal test page: shows the review page at an Android phone width (390 x 844). It only displays; it approves nothing. */
+var u = new URLSearchParams(location.search), L = (u.get('l') || 'batch=first-1222').split('|').slice(0, 3), r = document.getElementById('r');
+L.forEach(function (q) { if (!/^(batch|id)=[\w.-]+$/.test(q)) return; var f = document.createElement('figure'), i = document.createElement('iframe'), c = document.createElement('figcaption');
+  i.src = './?' + q + '&v=' + Date.now(); c.textContent = q + ' (390 px)'; f.appendChild(i); f.appendChild(c); r.appendChild(f); });
+</script></body></html>

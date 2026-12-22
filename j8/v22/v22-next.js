@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '23.0.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '23.1.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -88,7 +88,7 @@
   function memo(k, f) { if (!MEMO) return f(); return k in MEMO ? MEMO[k] : (MEMO[k] = f()); }
   function queue() { return memo('queue', queue0); }
   function queue0() {
-    var L = (safe(function () { return J().approvals.pending(); }, []) || []).filter(function (a) { return a.kind !== 'template'; });
+    var L = (safe(function () { return J().approvals.pending(); }, []) || []).filter(function (a) { return a.kind !== 'template' && !(a.extra || {}).no_send; });   /* 23.0.1: a draft marked do-not-send can't go, so it doesn't wait on him */
     var team = L.filter(openNote).length; return { mine: L.length - team, team: team };
   }
 
@@ -610,7 +610,7 @@
   var DST = { reply: 'Answered', demo_booked: 'Meeting set', demo_done: 'Met', proposal: 'Offer sent', procurement: 'Deciding', paid: 'Paid' };
   function decisions() {   /* 22.2.1: the open question (qAsk) is kept out of steps(); put it back here so every decision shows */
     var L = steps().slice(), qa = qAsk();
-    if (qa) { var dq = t(qa.due); L.push({ k: qa, d: dq, late: false, old: false, today: !isNaN(dq) && day(dq) === day(Date.now()), w: 0 }); }
+    if (qa) { var dq = t(qa.due), eod = t(day(Date.now())), lt = !isNaN(dq) && dq < eod - 864e5 + 1, od = lt && dq < eod - 7 * 864e5; L.push({ k: qa, d: dq, late: lt && !od, old: od, today: !isNaN(dq) && day(dq) === day(Date.now()), w: 0 }); }
     return L.sort(function (a, b) {
       var ra = Number((a.k.extra || {}).money_rank), rb = Number((b.k.extra || {}).money_rank);
       ra = isNaN(ra) ? 999 : ra; rb = isNaN(rb) ? 999 : rb; return ra - rb || (isNaN(a.d) ? 1 : isNaN(b.d) ? -1 : a.d - b.d);
@@ -624,25 +624,66 @@
       + '<ul class="list">' + L.map(function (x) { return stepRow(x, 'dc'); }).join('') + '</ul></section>';
   }
   function leadWho(d) { var b = d.brief || {}, x = d.extra || {}; return clean(x.name || [b.who, b.org].filter(Boolean).join(', ') || 'Lead'); }
+function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving */
+    var key = 'ld:' + d.id, op = !!S.open[key], x = d.extra || {}, due = t(d.next_due_at), late = !isNaN(due) && due < Date.now() - 36e5;
+    var w = x.waits === 'you' ? ['you', 'You'] : x.waits === 'team' ? ['team', 'Team'] : ['out', 'Their answer'];
+    var lk = x.link ? target(x.link, d.product, '') : null;
+    return '<li><button type="button" class="row" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (late ? 'late' : w[0] === 'you' ? 'you' : '') + '"></span><span class="ttl" dir="auto">' + esc(leadWho(d)) + '</span>'
+      + '<span class="chip ' + (w[0] === 'you' ? 'you' : 'off') + '">' + esc(w[1]) + (isNaN(due) ? '' : ', ' + esc(dShort(due))) + '</span>' + chev() + '</button>'
+      + (op ? '<div class="det" dir="auto"><p><b>Where it stands:</b> ' + esc(DST[d.stage] || d.stage) + '.</p>'
+        + (d.next_step ? '<p><b>Next:</b> ' + esc(clean(d.next_step)) + '</p>' : '')
+        + (x.why ? '<p><b>Why it matters:</b> ' + esc(clean(x.why)) + '</p>' : '')
+        + (lk ? '<div class="acts">' + openBtn(lk, leadWho(d), w[0] === 'you' ? 'pri' : '') + '</div>' : '') + '</div>' : '') + '</li>';
+  }
+
+  /* ---------- 23.1.0 (22 Dec 2026, home piece 2): Leads moving. Every stage a lead passes, with its live count; tap a stage to see who is in it.
+     Leads that answered and wait on him come first. No money anywhere. Stages and their sources:
+     checked, held back = email drafts with extra.no_send (checked against the business's site, waiting for their send day or his tick);
+     waiting for your OK = email drafts ready to approve; sent this week = drafts sent in the last 7 days; answered, offer out, clients = j8_deals by stage. */
+  var LST = [['chk', 'Checked, held back'], ['ok', 'Waiting for your OK'], ['sent', 'Sent this week'], ['ans', 'Answered'], ['off', 'Offer out'], ['cli', 'Clients']];
+  function leadsData() { return memo('leadsD', function () {
+    var AL = safe(function () { return J().approvals.list(); }, []) || [];
+    var em = AL.filter(function (a) { return (!a.status || a.status === 'pending') && a.kind === 'email' && a.source !== 'j8nix-app'; });
+    var D = (safe(function () { return J().deals.list(); }, []) || []).filter(function (d) { return !(d.extra || {}).hide; });
+    var by = function (L) { return D.filter(function (d) { return L.indexOf(d.stage) >= 0; }); };
+    var f = flow(null);
+    return {
+      chk: em.filter(function (a) { return (a.extra || {}).no_send; }).length,
+      ok: em.filter(function (a) { return !(a.extra || {}).no_send && !openNote(a); }).length,
+      sent: f ? f.sent : null, f: f,
+      ans: by(['reply', 'demo_booked', 'demo_done']), off: by(['proposal', 'procurement']), cli: by(['paid']),
+      you: D.filter(function (d) { return d.stage !== 'lost' && d.stage !== 'paid' && (d.extra || {}).waits === 'you'; })
+    };
+  }); }
+  function vPipe() {
+    var L = leadsData(), n = function (k) { var v = L[k]; return v == null ? null : typeof v === 'number' ? v : v.length; };
+    var you = L.you.slice().sort(function (a, b) { var r = function (d) { return d.stage === 'reply' ? 0 : 1; }; return r(a) - r(b) || (t(a.next_due_at) || 0) - (t(b.next_due_at) || 0); });
+    var h = '<section class="sec pipe"><h2>Leads moving</h2>';
+    h += '<p class="sum">' + (you.length ? you.length + (you.length === 1 ? ' lead waits' : ' leads wait') + ' on you, answers first.' : 'No lead waits on you.') + ' Tap a stage to see who is in it.</p>';
+    h += '<ol class="stages">' + LST.map(function (x) {
+      var v = n(x[0]), op = !!S.open['lst:' + x[0]];
+      return '<li><button type="button" class="stg2' + (op ? ' on' : '') + (x[0] === 'ans' && L.ans.some(function (d) { return (d.extra || {}).waits === 'you'; }) ? ' hot' : '') + '" data-x="open" data-id="lst:' + x[0] + '" aria-expanded="' + op + '"><b>' + (v == null ? '?' : v) + '</b><span>' + x[1] + '</span></button></li>';
+    }).join('') + '</ol>';
+    LST.forEach(function (x) {
+      if (!S.open['lst:' + x[0]]) return;
+      var k = x[0], body;
+      if (k === 'ok') body = '<p class="calm">' + L.ok + ' emails are ready for your OK. <a class="lnk" href="../review/?embed=1" data-x="pop" data-t="Your approvals">Open them</a></p>';
+      else if (k === 'chk') body = '<p class="calm">' + L.chk + ' emails are checked and held back: each waits for its send day or for your tick on the people you know.</p>';
+      else if (k === 'sent') body = '<p class="calm">' + (L.f ? L.f.sent + ' sent in the last 7 days, ' + flowTxt(L.f) + '.' : 'Not available right now.') + '</p>';
+      else body = L[k].length ? '<ul class="list">' + L[k].map(leadRow).join('') + '</ul>' : '<p class="calm">Nobody here yet.</p>';
+      h += '<div class="stlist"><h3>' + x[1] + '</h3>' + body + '</div>';
+    });
+    if (you.length) h += '<ul class="list wyou">' + you.map(leadRow).join('') + '</ul>';
+    return h + '</section>';
+  }
   function vLeads() {
     var D = (safe(function () { return J().deals.list(); }, []) || []).filter(function (d) { return d.stage !== 'lost' && d.stage !== 'paid' && !(d.extra || {}).hide; });
     if (!D.length) return '';
     D.sort(function (a, b) { var x = t(a.next_due_at), y = t(b.next_due_at); return (isNaN(x) ? 1 : isNaN(y) ? -1 : x - y); });
     var you = D.filter(function (d) { return (d.extra || {}).waits === 'you'; }).length;
-    function row(d) {
-      var key = 'ld:' + d.id, op = !!S.open[key], x = d.extra || {}, due = t(d.next_due_at), late = !isNaN(due) && due < Date.now() - 36e5;
-      var w = x.waits === 'you' ? ['you', 'You'] : x.waits === 'team' ? ['team', 'Team'] : ['out', 'Their answer'];
-      var lk = x.link ? target(x.link, d.product, '') : null;
-      return '<li><button type="button" class="row" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (late ? 'late' : w[0] === 'you' ? 'you' : '') + '"></span><span class="ttl" dir="auto">' + esc(leadWho(d)) + '</span>'
-        + '<span class="chip ' + (w[0] === 'you' ? 'you' : 'off') + '">' + esc(w[1]) + (isNaN(due) ? '' : ', ' + esc(dShort(due))) + '</span>' + chev() + '</button>'
-        + (op ? '<div class="det" dir="auto"><p><b>Where it stands:</b> ' + esc(DST[d.stage] || d.stage) + (x.value ? '. Worth ' + esc(x.value) : '') + '.</p>'
-          + (d.next_step ? '<p><b>Next:</b> ' + esc(clean(d.next_step)) + '</p>' : '')
-          + (x.why ? '<p><b>Why it matters:</b> ' + esc(clean(x.why)) + '</p>' : '')
-          + (lk ? '<div class="acts">' + openBtn(lk, leadWho(d), w[0] === 'you' ? 'pri' : '') + '</div>' : '') + '</div>' : '') + '</li>';
-    }
     return '<section class="sec"><h2>Leads <span class="c">' + D.length + '</span></h2>'
       + '<p class="sum">' + (you ? you + ' wait on you. ' : 'None waits on you. ') + 'Soonest step first.</p>'
-      + '<ul class="list">' + D.map(row).join('') + '</ul></section>';
+      + '<ul class="list">' + D.map(leadRow).join('') + '</ul></section>';
   }
   /* 22.3.0 (20 Dec 2026, Dave Markovich: "in j8nix also provide all necessary links and steps to follow, for best, quickest, easiest and fastest processes"):
      "Today, in order" on top of Progress. The list lives in j8_day.plan.order for today, so the team updates it without a new build:
@@ -740,7 +781,14 @@
      answered in place. Below them, for now: leads and the project board as they were, without the money line. The old Progress screen
      stays at #progress. Revert: send 'home' back to vProgress in render(). */
   var HOMEV = 'Home 1';
-  function batchOf(k) { var m = /\bbatch\s+([a-z0-9][\w-]*\d)/i.exec(String(k.title || '') + ' ' + String(k.action || '')); return m ? m[1] : null; }
+  function batchOf(k, has) {   /* the batch the step's own words name first (extra.batch can be an older batch), and only one with drafts ready */
+    var L = [], re = /\bbatch\s+([a-z0-9]+(?:-[a-z0-9]+)+)\b/ig, m, txt = String(k.title || '') + ' ' + String(k.action || '');
+    while ((m = re.exec(txt))) if (/\d/.test(m[1])) L.push(m[1]);
+    if ((k.extra || {}).batch) L.push(String(k.extra.batch));
+    for (var i = 0; i < L.length; i++) if (!has || has[L[i]]) return L[i];
+    return null;
+  }
+  function tShow(k) { return clean(String(k.title || '').replace(/\s*\((?:batch|group)\s+[\w-]+\)/ig, '').replace(/\s+(?:batch|group)\s+[a-z0-9]+(?:-[a-z0-9]+)+\b/ig, '')); }   /* no internal ids on screen */
   function whenTxt(ts) {
     var d0 = day(Date.now()), d1 = day(ts), hm = safe(function () { return new Date(ts).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: TZ }); }, '');
     if (d1 === d0) return 'today ' + hm;
@@ -749,20 +797,26 @@
   }
   function waitList() { return memo('waitL', function () {
     var AL = safe(function () { return J().approvals.list(); }, []) || [];
-    var ready = function (a) { return (!a.status || a.status === 'pending') && a.source !== 'j8nix-app' && a.kind !== 'template' && !(a.extra || {}).no_send; };
+    var ready = function (a) { return (!a.status || a.status === 'pending') && a.source !== 'j8nix-app' && a.kind !== 'template' && !(a.extra || {}).no_send && !openNote(a); };
     var byB = {}; AL.forEach(function (a) { if (a.batch && ready(a)) (byB[a.batch] = byB[a.batch] || []).push(a); });
     var used = {};
+    var seenB = {}, linked = {};
     var L = decisions().filter(function (x) {
       var ex = x.k.extra || {};
       if (/^rq-/.test(x.k.id)) return ex.state === 'you' && Date.now() - t(ex.asked_at) < 1.5 * 864e5;   /* a logged request shows only while it asks something of him now */
       return true;
+    }).filter(function (x) {
+      var id = (/[?&]id=([^&#\s]+)/.exec(String(x.k.link || '')) || [])[1], ex = x.k.extra || {};
+      if (id) linked[decodeURIComponent(id)] = 1; if (ex.approval_id) linked[ex.approval_id] = 1;
+      var b = batchOf(x.k, byB); if (b) { if (seenB[b]) return false; seenB[b] = 1; }   /* one row per batch */
+      return true;
     }).map(function (x) {
-      var b = batchOf(x.k), B = b && byB[b], go = NaN;
+      var b = batchOf(x.k, byB), B = b && byB[b], go = NaN;
       if (B) { used[b] = 1; B.forEach(function (a) { var h = t(a.hold_until); if (!isNaN(h) && h > Date.now() && (isNaN(go) || h < go)) go = h; }); }
       var mr = Number((x.k.extra || {}).money_rank);
       return { x: x, b: B ? b : null, n: B ? B.length : 0, go: go, r: [x.late ? 0 : x.today ? 1 : x.old ? 3 : 2, x.k.sev === 'r' ? 0 : 1, isNaN(mr) ? 999 : mr, -(B ? B.length : 0)] };
     }).sort(function (a, b) { for (var i = 0; i < 4; i++) if (a.r[i] !== b.r[i]) return a.r[i] - b.r[i]; return 0; });
-    var other = (safe(function () { return J().approvals.pending(); }, []) || []).filter(function (a) { return ready(a) && !(a.batch && used[a.batch]) && !openNote(a); }).length;
+    var other = (safe(function () { return J().approvals.pending(); }, []) || []).filter(function (a) { return ready(a) && !(a.batch && used[a.batch]) && !linked[a.id]; }).length;
     return { L: L, other: other };
   }); }
   function wWhy(w) {
@@ -771,12 +825,13 @@
     return y;
   }
   function wWhen(x) { return x.late ? 'It was due ' + dShort(x.d) : x.today ? 'Due today' : x.old ? 'It was due ' + dShort(x.d) : !isNaN(x.d) ? 'Due ' + dShort(x.d) : ''; }
-  function batchBtn(w, cls) { return '<a class="btn go ' + (cls || '') + '" href="../review/?embed=1&amp;batch=' + encodeURIComponent(w.b) + '" data-x="pop" data-t="' + esc(clean(w.x.k.title)) + '">' + icon('open') + '<span>Open the ' + w.n + (w.n === 1 ? ' email' : ' emails') + '</span></a>'; }
-  function vNow(w) {
+  function batchBtn(w, cls) { return '<a class="btn go ' + (cls || '') + '" href="../review/?embed=1&amp;batch=' + encodeURIComponent(w.b) + '" data-x="pop" data-t="' + esc(tShow(w.x.k)) + '">' + icon('open') + '<span>Open the ' + w.n + (w.n === 1 ? ' email' : ' emails') + '</span></a>'; }
+  function vNow(w, other) {
+    if (!w && other) return '<section class="now"><h2>Now</h2><p class="nt">' + other + (other === 1 ? ' draft waits' : ' drafts wait') + ' for your OK</p><p class="nm">One at a time, most urgent first.</p><div class="det"><div class="acts"><a class="btn go pri" href="../review/?embed=1" data-x="pop" data-t="Your approvals">' + icon('open') + '<span>Open the drafts</span></a></div></div></section>';
     if (!w) return '<section class="now calm"><h2>Now</h2><p class="nt">Nothing waits on you right now.</p><p class="nm">J8NIX keeps the projects moving. Leads and projects are below.</p></section>';
     var x = w.x, k = x.k, tg = target(k.link, k.project_id, k.link_text), why = wWhy(w), when = wWhen(x);
     var meta = [k.minutes ? 'About ' + k.minutes + ' min' : '', when].filter(Boolean);
-    return '<section class="now' + (x.late ? ' late' : '') + '"><h2>Now</h2><p class="nt" dir="auto">' + esc(clean(k.title)) + '</p>'
+    return '<section class="now' + (x.late ? ' late' : '') + '"><h2>Now</h2><p class="nt" dir="auto">' + esc(tShow(k)) + '</p>'
       + (why ? '<p class="ny" dir="auto">' + esc(why) + '</p>' : '')
       + (meta.length ? '<p class="nm">' + esc(meta.join(', ')) + '</p>' : '')
       + '<div class="det">' + (w.b ? '<div class="acts">' + batchBtn(w, 'pri') + '</div>' : stepBody(k, tg, true)) + notes('t:' + k.id, 'Note to the team about this step') + '</div></section>';
@@ -784,26 +839,29 @@
   function wRow(w) {
     if (!w.b) return stepRow(w.x, 'hw');
     var x = w.x, k = x.k, key = 'hw:' + k.id, op = !!S.open[key];
-    return '<li><button type="button" class="row" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (x.late ? 'late' : 'you') + '"></span><span class="ttl" dir="auto">' + esc(clean(k.title)) + '</span><span class="chip you">' + w.n + (w.n === 1 ? ' email' : ' emails') + '</span>' + chev() + '</button>'
+    return '<li><button type="button" class="row" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (x.late ? 'late' : 'you') + '"></span><span class="ttl" dir="auto">' + esc(tShow(k)) + '</span><span class="chip you">' + w.n + (w.n === 1 ? ' email' : ' emails') + '</span>' + chev() + '</button>'
       + (op ? '<div class="det" dir="auto"><p>' + esc(wWhy(w)) + '</p>' + (wWhen(x) ? '<p class="meta">' + esc(wWhen(x)) + '</p>' : '') + '<div class="acts">' + batchBtn(w, 'pri') + '</div>' + notes('t:' + k.id, 'Note to the team about this step') + '</div>' : '') + '</li>';
   }
-  function vWait(W, rest) {
-    var n = rest.length + (W.other ? 1 : 0);
-    var h = '<section class="wait"><h2>Waiting for you <span class="c">' + rest.length + '</span></h2>';
+  function vWait(W, rest, dr) {   /* dr: the other drafts already sit in Now */
+    var o = dr ? 0 : W.other, n = rest.length + (o ? 1 : 0), all = !!S.more['hw:all'], CAP = 5;
+    var h = '<section class="wait"><h2>Waiting for you <span class="c">' + n + '</span></h2>';
     if (!n) return h + '<p class="calm">Nothing else waits on you.</p></section>';
-    h += '<ul class="list">' + rest.map(wRow).join('');
-    if (W.other) h += '<li><a class="row" href="../review/?embed=1" data-x="pop" data-t="Your approvals"><span class="dot"></span><span class="ttl">Other drafts ready for your OK</span><span class="chip">' + W.other + '</span>' + chev() + '</a></li>';
-    return h + '</ul></section>';
+    var R = all ? rest : rest.slice(0, CAP);
+    h += '<ul class="list">' + R.map(wRow).join('');
+    if (o && (all || rest.length < CAP)) h += '<li><a class="row" href="../review/?embed=1" data-x="pop" data-t="Your approvals"><span class="dot you"></span><span class="ttl">Other drafts ready for your OK</span><span class="chip you">' + o + '</span>' + chev() + '</a></li>';
+    h += '</ul>';
+    if (n > CAP) h += '<button type="button" class="more" data-x="more" data-id="hw:all">' + (all ? 'Show fewer' : 'Show all ' + n) + '</button>';
+    return h + '</section>';
   }
   function vHome() {
     MV = {}; WK.t = 0;
     var d = safe(function () { return new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: TZ }); }, '');
     var hr = Number(safe(function () { return new Date().toLocaleTimeString('en-GB', { hour: '2-digit', hour12: false, timeZone: TZ }); }, '12'));
-    var W = waitList(), now = W.L[0] || null, rest = W.L.slice(1);
+    var W = waitList(), now = W.L[0] || null, rest = W.L.slice(1), dr = !now && W.other;
     var h = '<div class="hello"><h1>' + (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + ', Dave Markovich</h1><p>' + esc(d) + '</p></div>';
-    h += '<div class="chg"><p><b>New on this home:</b> Now and Waiting for you come first. Leads and projects get their new look next. Tell me what to change.</p>' + notes('t:rq-1222-home', 'What should change on this home?', 'Write what to change') + '</div>';
-    h += '<div class="ops">' + vNow(now) + vWait(W, rest) + '</div>';
-    h += vLeads() + vBoard();
+    h += '<div class="chg"><p><b>New:</b> Leads moving shows every stage with its count. Projects come next.</p>' + notes('t:rq-1222-home', 'What should change on this home?', 'Tell me what to change') + '</div>';
+    h += '<div class="ops">' + vNow(now, W.other) + vWait(W, rest, dr) + '</div>';
+    h += vPipe() + vBoard();
     h += '<p class="team1"><a href="#progress">Open the old Progress screen</a><a href="#talk">Write to the team</a></p>';
     return h;
   }
