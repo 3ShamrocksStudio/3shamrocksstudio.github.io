@@ -981,7 +981,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
   function vNow(w, other) {
     if (!w && other) return '<section class="now"><h2>Now</h2><p class="nt">' + other + (other === 1 ? ' draft waits' : ' drafts wait') + ' for your OK</p><p class="nm">One at a time, most urgent first.</p><div class="det"><div class="acts"><a class="btn go pri" href="../review/?embed=1" data-x="pop" data-t="Your approvals">' + icon('open') + '<span>Open the drafts</span></a></div></div></section>';
     if (!w) return '<section class="now calm"><h2>Now</h2><p class="nt">Nothing waits on you right now.</p><p class="nm">J8NIX keeps the projects moving. Leads and projects are below.</p></section>';
-    var x = w.x, k = x.k, tg = target(k.link, k.project_id, k.link_text), why = wWhy(w), when = wWhen(x);
+    var x = w.x, k = x.k, tg = target(k.link, k.project_id, k.link_text), why = w.b ? you2(clean(k.why || (k.extra || {}).why || '')) : wWhy(w), when = wWhen(x);   /* 23.3.4: the count and send time sit in their own lines */
     var meta = [k.minutes ? 'About ' + k.minutes + ' min' : '', when, w.b && !isNaN(w.go) ? 'Goes out ' + whenTxt(w.go) + ' after your OK' : ''].filter(Boolean);
     var tot = queue0().mine, share = w.b && tot > w.n ? '<p class="nshare">' + w.n + ' of the ' + tot + ' drafts waiting for your OK. The rest are in Waiting for you and on Approve.</p>' : '';
     return '<section class="now' + (x.late ? ' late' : '') + '"><h2>Now</h2><p class="nt" dir="auto">' + esc(tShow(k)) + '</p>'
