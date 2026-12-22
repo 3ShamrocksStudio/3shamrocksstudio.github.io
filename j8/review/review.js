@@ -1,5 +1,5 @@
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
-   J8NIX review 1.25.8 (22 Dec 2026: no box loses what you type: the page never redraws while any box has focus or unsent words, every draft is kept on the device until sent, no silent cut at 400 characters). 1.25.7 (18 Dec 2026: after Approve all ready, held cards say their send day). 1.25.6 (18 Dec 2026: drafts the gate held, failed or killed stay out of every batch, so the only bulk Approve covers gate-passed drafts). 1.25.5 (18 Dec 2026: Approve all ready holds only drafts the independent gate passed, never the ones it held for Dave; the team's questions show again). 1.25.4 (18 Dec 2026: the live page now reads each draft's extra fields, which the data layer lays flat, so the Approve all ready box and the batches show for real). 1.25.3 (18 Dec 2026: a draft row's own batch column no longer passes for a batch item (items use isB), which
+   J8NIX review 1.26.0 (22 Dec 2026, Dave Markovich: "Approve the wording link for j8nix = you are fucking with me": a link with ?batch= or ?id= opens exactly those cards at once, with no team question and no other batch in front; a template card shows its full wording with Approve and Comment; one batch of one wording shows the wording once, lists who gets it and approves that batch only (and its wording card); "ready" counts only cards that can really go (pending, not on hold, not marked do-not-send, someone you know or opted out); "Done here" shows only after a real answer, and a card the page cannot show says so). 1.25.8 (22 Dec 2026: no box loses what you type: the page never redraws while any box has focus or unsent words, every draft is kept on the device until sent, no silent cut at 400 characters). 1.25.7 (18 Dec 2026: after Approve all ready, held cards say their send day). 1.25.6 (18 Dec 2026: drafts the gate held, failed or killed stay out of every batch, so the only bulk Approve covers gate-passed drafts). 1.25.5 (18 Dec 2026: Approve all ready holds only drafts the independent gate passed, never the ones it held for Dave; the team's questions show again). 1.25.4 (18 Dec 2026: the live page now reads each draft's extra fields, which the data layer lays flat, so the Approve all ready box and the batches show for real). 1.25.3 (18 Dec 2026: a draft row's own batch column no longer passes for a batch item (items use isB), which
    stopped the page on rows like push-1218; the ready box links to its shared wording when it also waits below as one batch).
    1.25.1 (18 Dec 2026, Dave Markovich: "Approve it yourself... Lead real results and progression today": one
    "Approve all ready" box on top lists every first email that passed the wording check, the last-sent check and an independent
@@ -40,7 +40,7 @@
   try { var d0 = JSON.parse(localStorage.getItem(DK) || '{}'); if (d0 && typeof d0 === 'object') drafts = d0; } catch (e0) { }
   function saveDrafts() { try { var o = {}; Object.keys(drafts).forEach(function (k) { if (k !== 'undefined' && drafts[k] && String(drafts[k]).trim()) o[k] = drafts[k]; }); localStorage.setItem(DK, JSON.stringify(o)); } catch (e1) { } }   /* 1.2.0: drafts = your unsent words per item; receipt = the note you just sent */
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var Q = new URLSearchParams(location.search), ONE = Q.get('id'), PROJ = Q.get('p'), EMBED = Q.get('embed') === '1' && window.parent !== window;
+  var Q = new URLSearchParams(location.search), ONE = Q.get('id'), PROJ = Q.get('p'), BATCH = Q.get('batch'), EMBED = Q.get('embed') === '1' && window.parent !== window;
   if (EMBED) document.documentElement.classList.add('embedded');   /* 1.10.0: the popup bar already shows J8NIX */
   function closeMe() { try { window.parent.postMessage({ j8: 'close' }, location.origin); } catch (e) { } }
   var PRODUCT = { 'p-command': 'SH✡MER Command', 'p-services': '3Shamrocks services', 'p-general': '3Shamrocks Studio' };
@@ -177,8 +177,17 @@
   }
   function all() {   /* 1.3.0: ?id = that one draft; ?p = that project's drafts */
     var L0 = J8.approvals.pending(), seen0 = {}; L0.forEach(function (a) { seen0[a.id] = 1; });
-    var H0 = (J8.approvals.held ? J8.approvals.held() : []).filter(function (a) { return !seen0[a.id] && (a.id === ONE || soon(a) || (tg(a) && ((typeof bout === 'object' && bout && bout[a.id]) || (typeof b1keep !== 'undefined' && (a.id === b1keep || (bkeep && bkeep[a.id]))) || (typeof brc === 'object' && brc && brc.failed.some(function (x) { return x.id === a.id; })) || openNote(a)))); });   /* a held email you took out of a batch still waits in your list; 1.24.0: a draft linked by ?id, or one that goes out within a day, shows now with its send time */
-    return L0.concat(H0).filter(function (a) { return a.kind !== 'template' && (!ONE || a.id === ONE) && (!PROJ || a.product === PROJ); });
+    var H0 = (J8.approvals.held ? J8.approvals.held() : []).filter(function (a) { return !seen0[a.id] && (a.id === ONE || inB(a) || soon(a) || (tg(a) && ((typeof bout === 'object' && bout && bout[a.id]) || (typeof b1keep !== 'undefined' && (a.id === b1keep || (bkeep && bkeep[a.id]))) || (typeof brc === 'object' && brc && brc.failed.some(function (x) { return x.id === a.id; })) || openNote(a)))); });   /* a held email you took out of a batch still waits in your list; 1.24.0: a draft linked by ?id, or one that goes out within a day, shows now with its send time */
+    var L1 = L0.concat(H0).filter(function (a) { return !blk(a) && (a.kind !== 'template' || a.id === ONE) && (!ONE || a.id === ONE) && (!BATCH || inB(a)) && (!PROJ || a.product === PROJ); });
+    if (BATCH && !L1.length) L1 = L0.filter(function (a) { return a.kind === 'template' && inB(a) && !blk(a); });   /* 1.26.0: a batch link to a wording with no emails left shows the wording itself */
+    return L1;
+  }
+  function bClosed() {   /* 1.26.0: a batch link with nothing left to approve: say what happened to its cards */
+    var AP = J8.raw('approvals') || {}, L = Object.keys(AP).map(function (k) { return Object.assign({ id: k }, AP[k]); }).filter(inB);
+    if (!L.length) return { h: 'Nothing in this batch', p: 'No drafts carry this batch name, so nothing will go out from this link.', gone: true };
+    var n = function (f) { return L.filter(f).length; }, sent = n(function (a) { return /^(sent|queued)$/.test(a.status || ''); }), ok = n(function (a) { return /^(approved|edited)$/.test(a.status || ''); }), hold = n(function (a) { return (!a.status || a.status === 'pending') && blk(a); }), stop = n(function (a) { return a.status === 'killed'; });
+    var P = [ok && ok + ' approved', sent && sent + ' sent or in the send line', hold && hold + ' on hold (do not send)', stop && stop + ' stopped'].filter(Boolean).join(', ');
+    return { h: ok || sent ? 'Already approved' : 'Nothing waits here', p: (P ? 'Of the ' + L.length + ' in this batch: ' + P + '. ' : '') + 'Nothing here waits for you.', gone: true };
   }
   function closed() {   /* the draft a link points at is no longer waiting for you: say what happened to it */
     var AP = J8.raw('approvals') || {}, a = AP[ONE];
@@ -189,7 +198,11 @@
       return { h: 'This draft is not here any more', p: 'It was taken out of J8NIX, so nothing will go out from this link.', gone: true, hint: 'For example: what happened to this draft?' };
     }
     var st = a.status || 'pending', H = { sent: 'Already sent', approved: 'Already approved', edited: 'Already approved', queued: 'Already in the send line', killed: 'Stopped' }[st];
-    if (!H) return null;
+    if (!H) {   /* 1.26.0: still pending, yet not on this page: say why */
+      if (blk(a)) return { h: 'On hold', what: title(a), p: 'This one will not go out: it is marked do not send. Nothing waits for you here.', gone: true };
+      if (openNote(a)) return null;
+      return null;
+    }
     var at = t(a.sent_at || a.decided_at), dt = at ? new Date(at) : null, today = dt && dt.toDateString() === new Date().toDateString();
     var on = dt ? (today ? ' today' : ' on ' + dt.toLocaleString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Asia/Jerusalem' })) + ' at ' + hm(at) : '';
     var nm = a.kind === 'application' && a.to ? pname(a) : '', what = nm ? '' : a.kind === 'email' && a.subject ? plain(a.subject) : title(a);
@@ -220,7 +233,7 @@
   function team() {
     var box = document.getElementById('team'), L = withTeam(), open = box.classList.contains('open');
     if (box.querySelector('textarea') && [].some.call(box.querySelectorAll('textarea'), function (x) { return x.value.trim() || document.activeElement === x; })) return;
-    box.hidden = !ready || !L.length || !!stage.querySelector('.qfirst') || !!(ONE && !items.length && L.some(function (a) { return a.id === ONE; })); if (box.hidden) { box.innerHTML = ''; return; }
+    box.hidden = !ready || !L.length || !!BATCH || !!stage.querySelector('.qfirst') || !!(ONE && !items.length && L.some(function (a) { return a.id === ONE; })); if (box.hidden) { box.innerHTML = ''; return; }
     var TW = L.every(function (a) { var m0 = noteOf(a); return mailOf(a) || (m0 && / emails /.test(m0.text.slice(0, 40))); }) ? 'emails' : 'drafts';
     var TN = L.reduce(function (t, a) { var m0 = noteOf(a), x0 = m0 && NOTE_ALL.test(m0.text) && /^Note on all (\d+)/.exec(m0.text); return t + (x0 ? +x0[1] : 1); }, 0);
     box.innerHTML = '<button type="button" aria-expanded="' + open + '">' + TN + ' ' + (TN === 1 ? TW.slice(0, -1) + ' is' : TW + ' are') + ' being redone after your note' + (L.length === 1 ? '' : 's') + '. ' + (TN === 1 ? 'It comes' : 'They come') + ' back here.</button><ul>'
@@ -293,11 +306,12 @@
     if (receipt) { showReceipt(); return; }
     if (brc) { renderBrc(); return; }
     if (!left()) {
-      var c = ONE && !items.length ? closed() : null, wt = !c && ONE && !last && withTeam().filter(function (a) { return a.id === ONE; })[0];
+      var c = ONE && !items.length ? closed() : BATCH && !items.length ? bClosed() : null, wt = !c && ONE && !last && withTeam().filter(function (a) { return a.id === ONE; })[0];
       if (wt) { var wn0 = openNote(wt), wr = lastLine(wn0.reply); var by = /\bby (\d{1,2} [A-Z][a-z]{2})\b/.exec(wr || ''); c = { h: 'With the team', p: subj(wt) + ' is with the team after your note. ' + (by ? 'It comes back to you by ' + by[1] + '.' : 'It comes back here for your OK.'), a: wt, full: wn0.text ? 'You wrote at ' + hm(wn0.at) + ': ' + plain(wn0.text) + (wr ? '\nTeam: ' + plain(wr) : '') : '', fullT: wr ? 'Read your note and the team\u2019s answer' : 'Read your note' }; }
-      var h = c ? c.h : last && done[last.a.id] === 'ok' ? 'Approved' : ONE || PROJ ? 'Done here' : 'All clear', p = c ? c.p : last && done[last.a.id] === 'ok' ? pname(last.a) + ' was approved at ' + hm(last.at) + (last.lnk || '') + '. ' + last.to + '.' : ONE ? 'Your answer is saved. J8 takes it from here.' : 'Nothing waits for you. The team takes it from here.';
+      if (!c && (ONE || BATCH) && !last) c = { h: 'This can\u2019t show here', p: 'It still waits in J8NIX, but this page can\u2019t show it. Nothing went out and nothing was saved.', gone: true };   /* 1.26.0: never "Done here" without an answer */
+      var h = c ? c.h : last && done[last.a.id] === 'ok' ? 'Approved' : ONE || PROJ || BATCH ? 'Done here' : 'All clear', p = c ? c.p : last && done[last.a.id] === 'ok' ? pname(last.a) + ' was approved at ' + hm(last.at) + (last.lnk || '') + '. ' + last.to + '.' : ONE ? 'Your answer is saved. J8 takes it from here.' : 'Nothing waits for you. The team takes it from here.';
       var nb = (c && (c.a || ONE)) || (ONE && last), undoL = !c && last && done[last.a.id] === 'ok' && !last.sent;
-      var more = (ONE || PROJ) && J8.approvals.pending().filter(function (a) { return a.kind !== 'template' && !openNote(a); }).length;
+      var more = (ONE || PROJ || BATCH) && J8.approvals.pending().filter(function (a) { return a.kind !== 'template' && !openNote(a); }).length;
       stage.innerHTML = '<div class="end"><h1>' + esc(h) + '</h1>' + (c && c.what ? '<p class="what" dir="auto"><bdi>' + esc(c.what) + '</bdi></p>' : '') + '<p>' + esc(p).replace(/&quot;([^&]{1,200}?)&quot;|"([^"]{1,200}?)"/, function (m0, x, y) { return '"<bdi>' + (x || y) + '</bdi>"'; }) + '</p>'
         + (!c && last && done[last.a.id] === 'ok' ? bulkBox(last.a) : c && c.a && /^(approved|edited)$/.test(c.a.status || '') ? bulkBox(Object.assign({ id: ONE }, c.a)) : '')
         + (c && c.full ? '<details class="full"><summary>' + esc(c.fullT || 'Read the team\u2019s full answer') + '</summary><p dir="auto">' + esc(c.full) + '</p></details>' : '')
@@ -309,22 +323,22 @@
       var cb = stage.querySelector('.end .btn'); if (cb && !nb) cb.focus();
       return;
     }
-    if (!ONE && !qSkip && !qSaved && qTask()) { renderQ(); return; }
+    if (!ONE && !BATCH && !qSkip && !qSaved && qTask()) { renderQ(); return; }
     if (done[items[i].id]) i = next(1);
     var a = items[i];
     if (a.isB) { renderBatch(a, dir); return; }
     var el = document.createElement('article');
     el.className = 'item' + (dir ? (dir > 0 ? ' in-r' : ' in-l') : '');
     el.setAttribute('aria-label', productName(a)); el.dataset.id = a.id;
-    var qb = !ONE ? qBox() : '';
-    el.innerHTML = (qSaved && !last ? qb : '') + (last && done[last.a.id] === 'ok' ? '<p class="lastok" role="status"><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Approved at ' + esc(hm(last.at)) + ': <b dir="auto">' + esc(pname(last.a)) + '</b>. ' + esc(last.to + (last.lnk || '')) + '.</span>' + (byHand(last.a) ? '<button type="button" class="undo" data-a="copy">Copy post</button>' + (/linkedin/i.test(where(last.a) || last.a.channel || '') ? '<a class="undo" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">Open LinkedIn</a>' : '') : '') + '<button type="button" class="undo" data-a="undo">Undo</button></p>' : '') + view(a) + (a.extra && a.extra.model && grp(a).length ? '<p class="selfp">This is the model for ' + grp(a).length + ' more drafts written the same way. After you approve it, one tap approves them all. Nothing goes out until you say Run it again.</p>' : '') + why(a)
+    var qb = !ONE && !BATCH ? qBox() : '';
+    el.innerHTML = (qSaved && !last ? qb : '') + (last && done[last.a.id] === 'ok' ? '<p class="lastok" role="status"><svg aria-hidden="true"><use href="#i-ok"/></svg><span>Approved at ' + esc(hm(last.at)) + ': <b dir="auto">' + esc(pname(last.a)) + '</b>. ' + esc(last.to + (last.lnk || '')) + '.</span>' + (byHand(last.a) ? '<button type="button" class="undo" data-a="copy">Copy post</button>' + (/linkedin/i.test(where(last.a) || last.a.channel || '') ? '<a class="undo" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">Open LinkedIn</a>' : '') : '') + '<button type="button" class="undo" data-a="undo">Undo</button></p>' : '') + view(a) + (a.extra && a.extra.model && grp(a).length ? '<p class="selfp">This is the model for ' + grp(a).length + ' more drafts written the same way. After you approve it, one tap approves them all. Nothing goes out until you say Run it again.</p>' : '') + (a.kind === 'template' && tg(a) && grpAll(tg(a)).length ? '<p class="selfp">' + grpAll(tg(a)).length + ' emails use this wording. <a class="lnk" href="./?batch=' + encodeURIComponent(tg(a)) + (EMBED ? '&embed=1' : '') + '">Open them all</a></p>' : '') + why(a)
       + (hangs(a) ? '<div class="acts hold"><p>This draft talks about the beta. Answer this first, then Approve shows here:</p>' + qBox() + (items.filter(function (z) { return !done[z.id]; }).length > 1 ? '<button type="button" class="btn ghost" data-a="later">Skip this draft for now</button>' : '') : LNK ? '<div class="acts lnkfix"><button class="btn ok" data-a="mvlink"><svg aria-hidden="true"><use href="#i-chg"/></svg>Send back to move the link</button><button class="btn ghost" data-a="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Approve with the link in the text</button>' : '<div class="acts"><button class="btn ok" data-a="ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Approve</button>')
       + '<button class="btn chg" data-a="chg"><svg aria-hidden="true"><use href="#i-chg"/></svg>Comment or change</button></div>'
 
       + '<form class="ask" autocomplete="off"><input name="t" placeholder="What should change?" aria-label="What should change?">'
       + '<button type="button" class="ico mic" data-a="mic" aria-label="Say it"><svg aria-hidden="true"><use href="#i-mic"/></svg></button>'
       + '<button type="submit" class="ico send" aria-label="Send change"><svg aria-hidden="true"><use href="#i-send"/></svg></button></form>'
-      + (!ONE && qSkip && !qSaved && qTask() && !(items[i] && hangs(items[i])) ? '<p class="selfh">The team\u2019s question still waits for you. <button type="button" class="lnk" data-a="qback">Answer it now</button></p>' : '');
+      + (!ONE && !BATCH && qSkip && !qSaved && qTask() && !(items[i] && hangs(items[i])) ? '<p class="selfh">The team\u2019s question still waits for you. <button type="button" class="lnk" data-a="qback">Answer it now</button></p>' : '');
     stage.replaceChildren(el);
     if (drafts[a.id]) { el.classList.add('asking'); el.querySelector('.ask input').value = drafts[a.id]; }
     wireFrame(el);
@@ -332,7 +346,7 @@
   }
   var qSkip = false, LNK = false;
   function hangs(a) {   /* 1.12.0: the open question is about the beta, and this draft speaks about the beta */
-    var k = !ONE && !qSaved && qTask(); if (!k || !/\bbeta\b/i.test(k.title || '')) return false;
+    var k = !ONE && !BATCH && !qSaved && qTask(); if (!k || !/\bbeta\b/i.test(k.title || '')) return false;
     return /\bbeta\b|closed test|\u05d1\u05d8\u05d0|\u05d1\u05d3\u05d9\u05e7\u05d4 \u05e1\u05d2\u05d5\u05e8\u05d4/i.test(String(text(a) || ''));
   }
   function renderQ() {   /* 1.11.0: the team's question gets its own screen, before the drafts it changes */
@@ -400,7 +414,7 @@
       /* 1.25.5: only drafts the independent gate passed (gate_review PASS); a draft it held for Dave, killed or never checked stays out of the box */
       return (!x.status || x.status === 'pending') && x.kind !== 'template' && x.source !== 'j8nix-app' && g && g.pass === true && g.price !== true && g.held !== true
         && r && String(r.verdict).toUpperCase() === 'PASS' && r.held !== true
-        && !done[x.id] && !openNote(x) && !PRICE.test(text(x)) && !!mailOf(x) && (!PROJ || x.product === PROJ);
+        && !blk(x) && !heldNow(x) && !done[x.id] && !openNote(x) && !PRICE.test(text(x)) && !!mailOf(x) && (!PROJ || x.product === PROJ);
     }).sort(function (a, b) { return (Number(a.rank) || 9) - (Number(b.rank) || 9); });
   }
   function isoMs(v) {   /* "2026-12-20 04:00:00+00" in Safari too: T for the space, +00 to +00:00 */
@@ -416,7 +430,7 @@
   function rName(x) { return String(x.to || (x.extra && x.extra.company) || x.label || x.id); }
   function paintReady(force) {
     if (!rdy) return;
-    if (!ready || signedOut || ONE) { rdy.hidden = true; rKey = ''; return; }
+    if (!ready || signedOut || ONE || BATCH) { rdy.hidden = true; rKey = ''; return; }
     var L = rAll ? [] : readyList(), k = rAll ? 'r:' + rAll.run + ':' + rAll.ok + ':' + rAll.fail : rNote + L.map(function (x) { return x.id; }).join(',');
     if (!force && k === rKey) return; rKey = k;
     if (rAll) {
@@ -461,9 +475,14 @@
      three real notes, and the full list; one change to the shared text goes into every note that has it; one tap approves them
      all (held ones keep their own send day); skip any single note; one note goes to the team for all of them; Undo all. */
   var b1keep = null, bkeep = {};   /* failed saves you moved on from: they stay in your list */   /* the one email whose save failed: it stays a batch of 1 until you act on it */
-  var bap = {}, bskip = {}, bout = {}, BE = {}, bopen = false, bnote = false, brc = null, bread = {}, bfor = null;
+  var bap = {}, bskip = {}, bout = {}, BE = {}, bopen = false, bnote = false, brc = null, bread = BATCH ? { _open: true } : {}, bfor = null;
   var NOTE_ALL = /^Note on all \d+ /;
   function tg(a) { return a && a.extra && a.extra.template_group; }
+  /* 1.26.0: a card that must not go out (do-not-send, someone Dave knows, an opt-out) is never in a list, a batch or a ready count */
+  function blk(a) { var e = (a && a.extra) || {}; return e.no_send === true || e.no_send === 'true' || !!e.known_personally || !!e.opt_out || !!e.do_not_contact || !!(a && (a.no_send === true || a.no_send === 'true')); }
+  function tplOf(g) { return J8.approvals.list().filter(function (x) { return x.kind === 'template' && (!x.status || x.status === 'pending') && (tg(x) === g || inB(x)); }); }
+  function inB(a) { var e = (a && a.extra) || {}; return !!BATCH && (a.batch === BATCH || e.batch === BATCH || tg(a) === BATCH || a.id === BATCH); }
+  function heldNow(a) { var h = Date.parse(String((a && a.hold_until) || '').replace(/^(\d{4}-\d\d-\d\d) /, '$1T').replace(/([+-]\d\d)$/, '$1:00')); return !isNaN(h) && h > Date.now(); }
   /* 1.25.6: a draft the independent gate held for Dave, failed or killed never joins a batch, so no bulk button covers it; it waits on its own card */
   function gateOut(a) { var r = a && a.extra && a.extra.gate_review; return !!r && (r.held === true || String(r.verdict).toUpperCase() !== 'PASS'); }
   function be(g) { return BE[g] = BE[g] || {}; }   /* your changes to the shared text, per batch: { old paragraph: new text } */
@@ -471,7 +490,7 @@
   function memo(k, f) { if (!gm) { gm = {}; Promise.resolve().then(function () { gm = null; }); } return Object.prototype.hasOwnProperty.call(gm, k) ? gm[k] : (gm[k] = f()); }
   function grpAll(g) { return memo('g:' + g, function () { return grpAll0(g); }); }
   function grpAll0(g) {   /* every draft of this template that waits for you, held ones included */
-    return J8.approvals.list().filter(function (x) { return (!x.status || x.status === 'pending') && x.source !== 'j8nix-app' && x.kind !== 'template' && tg(x) === g && (!PROJ || x.product === PROJ); });
+    return J8.approvals.list().filter(function (x) { return (!x.status || x.status === 'pending') && x.source !== 'j8nix-app' && x.kind !== 'template' && tg(x) === g && !blk(x) && (!BATCH || inB(x)) && (!PROJ || x.product === PROJ); });
   }
   function batchNoteOf(a) { return notes(a).filter(function (m) { return m.status !== 'done' && NOTE_ALL.test(m.text); }).pop() || null; }
   function redoneN(g, m) { return grpAll(g).filter(function (x) { var rv = t(x.revised_at); return rv && rv > m.at; }).length; }
@@ -662,7 +681,7 @@
     var L0 = b.members.slice().sort(function (x, y) { return (!!bchg[y.id] - !!bchg[x.id]) || (!!S.own[y.id] - !!S.own[x.id]) || (S.odd.indexOf(y) >= 0) - (S.odd.indexOf(x) >= 0); });
     el.innerHTML = '<div class="why">' + (bk ? '<p class="bback" role="status">Back from the team after your note at ' + esc(hm(bk.at)) + ': ' + esc(short(plain(bk.text).split('\n')[0], 120)) + (ed ? ' Your change to the shared text is still set.' : inNew ? ' Your change is in the new text.' : Object.keys(be(b.g)).some(function (k) { return be(b.g)[k] !== k; }) ? ' The team rewrote the line you changed, so check the new text.' : '') + '</p>' : '') + '<p tabindex="-1">' + (n === 1 ? '1 ' + esc(b.noun.slice(0, -1)) + ' still needs your OK.' + (ed ? ' It has your change.' : '') + (bchg[b.members[0].id] ? ' It changed while you looked. Read it again.' : '') : n + ' ' + esc(b.noun) + ', written the same way. ' + (chN ? (chN === 1 ? '1 email changed while you looked. Read it in the list below, then approve.' : chN + ' emails changed while you looked. Read them in the list below, then approve.') : ownN ? (ownN === 1 ? '1 has a line of its own. Read it in the list below, then approve.' : ownN + ' have a line of their own. Read them in the list below, then approve.') : 'Approve them all?')) + '</p>'
       + (n === 1 ? '' : '<p class="bsub">Each one goes to a different business. The hello line and what I noticed on their site are written for each one. Change the shared text once and it changes everywhere it appears.</p>')
-      + '<details class="whyd"><summary>' + (n === 1 ? 'Why this ' + esc(b.noun.slice(0, -1)) : 'Why these ' + esc(b.noun)) + '</summary><p>For ' + esc(pn.join(' and ')) + '. ' + (held ? (n === 1 ? 'It has a send day set. It waits until you say Run it again.' : held === 1 ? '1 has a send day set. Like the rest, it waits until you say Run it again.' : held + ' have a send day set. Like the rest, they wait until you say Run it again.') : esc(b.extra.after_bulk || 'Nothing goes out until you say Run it again.')) + '</p></details></div>'
+      + '<details class="whyd"><summary>' + (n === 1 ? 'Why this ' + esc(b.noun.slice(0, -1)) : 'Why these ' + esc(b.noun)) + '</summary><p>For ' + esc(pn.join(' and ')) + '. ' + (held ? (n === 1 ? 'It has a send day set. It waits until you say Run it again.' : held === 1 ? '1 has a send day set. Like the rest, it waits until you say Run it again.' : held + ' have a send day set. Like the rest, they wait until you say Run it again.') : esc(b.extra.after_bulk || 'Nothing goes out until you say Run it again.')) + (BATCH && tplOf(b.g).length ? ' Approving them approves the shared wording card too.' : '') + '</p></details></div>'
       + (n === 1 ? (ed ? bt1(b) : '') : '<section class="bt"><div class="bh"><h2>The shared text</h2><button type="button" class="btn chg bsm" data-a="bedit" aria-expanded="' + bopen + '">' + (bopen ? 'Done changing' : 'Change the shared text') + '</button></div>'
       + (bopen ? '<p class="bhint">Edit any shared line. Your change goes into every email that has that line. Clear a box to take that line out.</p><p class="bhint">Hebrew changes with who reads it, so some lines have a version for a team, for a man and for a woman. Change each one you want changed.</p><div class="beds">' + edh + '</div><p><button type="button" class="btn chg bsm" data-a="bedit">Done changing</button></p>' : '<div class="tpl">' + tpl + '</div>')
       + '</section>')
@@ -699,7 +718,8 @@
     function one(a) { return saveOne(brc, a); }
     function step() { var part = L.slice(k0, k0 + 8); k0 += 8; if (!part.length) return Promise.resolve();
       return Promise.all(part.map(one)).then(function () { var p = stage.querySelector('.brc .bprog'); if (p) p.textContent = 'Approving ' + brc.ok + ' of ' + brc.n + '…'; return step(); }); }
-    step().then(function () { brc.run = false; brc.at = Date.now(); if (!brc.fail) BE[b.g] = {}; else delete done[b.id]; bopen = false; bskip = {}; reList(); renderBrc(); try { window.parent.postMessage({ j8: 'decided', id: b.id }, location.origin); } catch (e2) { } });
+    var tpl = BATCH ? tplOf(b.g) : [];
+    step().then(function () { return tpl.length && brc.ok ? Promise.all(tpl.map(function (x) { return J8.approvals.approve(x.id).then(function () { brc.tpl = (brc.tpl || 0) + 1; }, function () { }); })) : null; }).then(function () { brc.run = false; brc.at = Date.now(); if (!brc.fail) BE[b.g] = {}; else delete done[b.id]; bopen = false; bskip = {}; reList(); renderBrc(); if (brc.tpl) show('The shared wording is approved too'); try { window.parent.postMessage({ j8: 'decided', id: b.id }, location.origin); } catch (e2) { } });
   }
   function saveOne(r, a) {
     var c = r.chg[a.id];
