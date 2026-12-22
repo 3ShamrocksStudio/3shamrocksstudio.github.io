@@ -99,7 +99,7 @@
     var lineNow = line(t(today));
     /* what to do now: today's first step in J8NIX if the team set one, else what the plan says blocks the next goal */
     var ord = D.today && D.today.length ? D.today[0] : null, nxP = nextIdx >= 0 && stops[nextIdx].plan;
-    var doNow = ord ? { label: 'Do now', text: cut(clean(ord.t || ord.title || ''), 110) } : nxP && nxP.bottleneck ? { label: 'Blocking the next goal', text: cut(first(clean(nxP.bottleneck)), 110) } : null;
+    var doNow = ord ? { label: 'Do now', text: cut(clean(ord.t || ord.title || ''), 110) } : nxP && nxP.bottleneck ? { label: 'For the next goal', text: cut(first(clean(nxP.bottleneck)), 110) } : null;
     var nowStop = { ts: t(today), kind: 'now', w: ils(have) + ' collected', pop: { tag: 'Now', title: 'Today: ' + ils(have) + ' collected', lines: [
       GOAL ? ils(have) + ' of ' + ils(GOAL) + ' (' + (have / GOAL * 100).toFixed(1) + '%).' : '',
       lineNow != null ? 'The plan line says about ' + ils(lineNow) + ' by today, so ' + (have >= lineNow ? 'you are on it.' : ils(lineNow - have) + ' behind it.') : '',
@@ -146,7 +146,7 @@
       });
       pins.push({ kind: p.milestone ? (late ? 'late' : 'flag') : 'unset', flag: true, label: p.milestone ? (isNaN(mt) ? 'No date' : dShort(mt, now)) : 'Not set',
         pop: { tag: p.milestone ? (late ? 'Late' : isToday ? 'Today' : 'Target') : 'Not set', title: p.milestone || 'No milestone set', lines: p.milestone ? [isNaN(mt) ? 'No date set.' : (late ? 'The date was ' + dShort(mt, now) + ', and it has passed.' : isToday ? 'Due today.' : 'Due ' + dShort(mt, now) + ', in ' + Math.ceil((mt - t(today)) / DAY) + ' days.'), p.milestone_by ? 'Set by ' + (p.milestone_by === 'plan' ? 'the plan' : p.milestone_by) + '.' : ''] : ['This project has no milestone in J8NIX yet.'], src: 'Project milestone in J8NIX' } });
-      return { id: p.id, name: p.name, waiting: p.status === 'waiting', stage: i >= 0 ? ST[i] : null, of: (i + 1) + ' of ' + ST.length, phrase: phraseOf(p.now), pins: pins, done: W.ndone || 0, all: W.nall || 0 };
+      return { id: p.id, name: p.name, waiting: p.status === 'waiting', stage: i >= 0 ? ST[i] : null, of: (i + 1) + ' of ' + ST.length, phrase: p.status === 'waiting' && p.next ? 'Waiting for: ' + cut(first(p.next), 100) : phraseOf(p.now), pins: pins, done: W.ndone || 0, all: W.nall || 0 };
     });
 
     var fm = (money.payments || []).map(function (x) { return t(x.date); }).filter(function (x) { return !isNaN(x); }).sort()[0];
@@ -217,5 +217,5 @@
     return r;
   }
 
-  window.J8TL = { VER: '1.1.0', model: model, fromJ: fromJ, html: html, mount: mount };
+  window.J8TL = { VER: '1.1.2', model: model, fromJ: fromJ, html: html, mount: mount };
 })();
