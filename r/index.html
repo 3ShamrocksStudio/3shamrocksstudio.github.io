@@ -53,6 +53,10 @@ h2{font:900 1.3rem/1.3 var(--head);margin:30px 0 12px}
 .btn.o{background:transparent;box-shadow:inset 0 0 0 2px var(--ink)}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--petrol);outline-offset:3px}
 .note{font-size:.92rem;color:var(--muted);margin:22px 0 0}
+.again{background:var(--petrol-tint);border-radius:4px;padding:18px;margin:22px 0 0}
+.again h2{margin:0 0 6px}
+.again p{margin:0 0 12px}
+.again .res{font-weight:700;margin:12px 0 0}
 .state{padding:48px 0;font-size:1.1rem}
 footer{margin:40px 0 0;padding:18px 0 28px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -75,6 +79,7 @@ footer{margin:40px 0 0;padding:18px 0 28px;border-top:1px solid var(--line);font
 "use strict";
 var RPC='https://otkvebgrdiayjnqrytrn.supabase.co/rest/v1/rpc/get_result_page',K='sb_publishable_ZSMgkwuVwKwqrMgEIlG4Nw_-CmQ_Yct';
 var STUDIO10='https://markodave.gumroad.com/l/curb-studio-10';
+var SCAN='https://otkvebgrdiayjnqrytrn.supabase.co/functions/v1/a11y-scan';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ev(e){try{if(window.s3hit)window.s3hit(e)}catch(x){}}
@@ -108,12 +113,27 @@ fetch(RPC,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},bo
   h+='<div class="offer"><h3>הדוח המלא, עם קוד התיקון לכל בעיה</h3><p>כל הבעיות שנמצאו, מה בדיוק לשנות בקוד, וטיוטה של הצהרת נגישות. הדוח המלא בתשלום, והמחיר מופיע לפני הקנייה. מריצים שוב את הבדיקה על האתר שלכם ופותחים אותו.</p><a class="btn" id="go-full" href="/a11y/?url='+encodeURIComponent(j.url)+'">לבדיקה ולדוח המלא</a></div>';
   h+='<div class="offer"><h3>בונים אתרים ללקוחות?</h3><p>מפתח אחד ל־10 אתרים: לכל אתר של לקוח דוח מלא משלו, עם התיקונים וטיוטת הצהרת נגישות.</p><a class="btn o" id="go-studio" href="'+STUDIO10+'" target="_blank" rel="noopener">מפתח ל־10 אתרים<span class="sr-only"> (נפתח בחלון חדש)</span></a></div>';
   h+='<div class="offer"><h3>מעדיפים שאתקן בשבילכם?</h3><p>אני מתקן את מה שנמצא בקוד של האתר, בדיקה ידנית והצהרת נגישות, במחיר קבוע שמופיע מראש.</p><a class="btn o" id="go-fix" href="/a11y/fix/">לפרטים על התיקון</a></div>';
-  h+='</div><p class="note">בדיקה אוטומטית מוצאת חלק מבעיות הנגישות, לא את כולן. זו התחלה טובה, לא אישור נגישות ולא ייעוץ משפטי.</p>';
+  h+='</div><section class="again" aria-labelledby="h-again"><h2 id="h-again">תיקנתם משהו? בדקו שוב</h2><p>הבדיקה החוזרת חינם ומראה את הציון החדש ליד הציון של היום.</p><button class="btn" type="button" id="again">לבדיקה חוזרת</button><p class="res" id="again-res" aria-live="polite"></p></section>';
+  h+='<p class="note">בדיקה אוטומטית מוצאת חלק מבעיות הנגישות, לא את כולן. זו התחלה טובה, לא אישור נגישות ולא ייעוץ משפטי.</p>';
   main.innerHTML=h;
   document.title='תוצאת בדיקת נגישות: '+j.host+' · Curb';
   $('go-full').addEventListener('click',function(){ev('cta_click')});
   $('go-studio').addEventListener('click',function(){ev('buy_click')});
   $('go-fix').addEventListener('click',function(){ev('fix_click')});
+  var before=score,beforeN=wc.length+(d.hidden_findings||0);
+  $('again').addEventListener('click',function(){
+    var b=this,out=$('again-res');b.disabled=true;out.textContent='בודק את עמוד הבית שוב, זה לוקח עד דקה...';ev('scan');
+    fetch(SCAN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:j.url,lang:'he'})})
+    .then(function(r){return r.json().then(function(x){return {st:r.status,x:x}})}).then(function(o){
+      b.disabled=false;var x=o.x||{};
+      if(o.st===429){out.textContent='הגעתם למספר הבדיקות להיום מהרשת הזו. נסו שוב מחר.';return;}
+      if(!x.ok||typeof x.score!=='number'){out.textContent='לא הצלחתי לבדוק את האתר עכשיו. נסו שוב בעוד כמה דקות.';return;}
+      ev('scan_ok');
+      var n=(x.findings||[]).filter(function(f){return f.kind==='wcag'&&!SHAKY[f.id]}).length+(x.hidden_findings||0);
+      var diff=x.score-before;
+      out.textContent='הציון עכשיו: '+x.score+' (היה '+before+'). '+(diff>0?'עלה ב־'+diff+' נקודות. ':diff<0?'ירד ב־'+(-diff)+' נקודות. ':'לא השתנה. ')+'סוגי בעיות: '+n+' (היו '+beforeN+').';
+    }).catch(function(){b.disabled=false;out.textContent='לא הצלחתי לבדוק את האתר עכשיו. נסו שוב בעוד כמה דקות.';});
+  });
 }).catch(function(){fail('לא הצלחתי לטעון את התוצאה. נסו שוב בעוד דקה.');});
 })();
 </script>
