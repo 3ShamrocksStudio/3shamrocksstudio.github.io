@@ -50,7 +50,7 @@
     'p-expert': { text: 'Keep or stop decided from the research', at: '2026-12-31' },
     'p-posters': { text: 'First venue agrees to show the posters', at: '2027-01-31' }
   };
-  var EXTRA_MS = [{ pid: 'p-shomer', text: 'Day-14 launch post out', at: '2027-01-05' }, { pid: 'p-services', text: '16 new clinic notes sent', at: '2026-12-23' }, { pid: 'p-command', text: '5 councils using SH✡MER Command', at: '2027-12-15' }];
+  var EXTRA_MS = [{ pid: 'p-shomer', text: 'Day-14 launch post out', at: '2027-01-05' }, { pid: 'p-services', text: '18 new clinic notes sent', at: '2026-12-23' }, { pid: 'p-command', text: '5 councils using SH✡MER Command', at: '2027-12-15' }];
   var MULTI = { 'p-services': 1, 'p-a11y': 1 };   /* their cards also sit under other names, so review opens in full */
   var MONEY = /[₪$€]\s?\d|\d[\d,.]*\s?(₪|\$|€|k\b)|\+ VAT|\bper month\b|\/month\b/i;
   function noMoney(s) {   /* no prices on this page: drop every sentence or part that names an amount */
@@ -123,7 +123,7 @@
     /* the mission line */
     var stops = [];
     if (!isNaN(started)) stops.push({ kind: 'done', ts: started, top: dShort(started, now), w: 'J8NIX log started', pop: { tag: 'Done', title: 'The J8NIX log started', lines: [dShort(started, now) + ': the first step logged in J8NIX, for ' + startedBy + '.'], src: 'J8NIX steps and cards' } });
-    if (doneAll) stops.push({ kind: 'done', ts: recent.length ? recent[0].ts : now - DAY, top: recent.length ? 'to ' + dShort(recent[0].ts, now) : '', w: doneAll + ' steps done', pop: { tag: 'Done', title: doneAll + ' steps done so far', lines: ['Across every project, studio-wide steps included. The latest ones:'].concat(recent.map(function (r) { return dShort(r.ts, now) + ', ' + r.p + ': ' + r.title; })), src: 'J8NIX steps marked done' } });
+    if (doneAll) stops.push({ kind: 'done', ts: recent.length ? recent[0].ts : now - DAY, top: '', w: doneAll + ' steps ticked done', pop: { tag: 'Done', title: doneAll + ' steps ticked done so far', lines: ['Counted from J8NIX ticks, studio-wide steps included. Work finished after the newest tick shows on its route until someone ticks it. The newest ticks:'].concat(recent.map(function (r) { return dShort(r.ts, now) + ', ' + r.p + ': ' + r.title; })), src: 'J8NIX steps marked done' } });
     var nowLines = [];
     if (due.length) nowLines.push('Due today: ' + msLines(due).join('; ') + '.');
     if (late.length) nowLines.push('Past its date: ' + msLines(late).join('; ') + '.');
@@ -344,5 +344,5 @@
     return r;
   }
 
-  window.J8TL = { VER: '2.8.2', model: model, fromJ: fromJ, html: html, mount: mount };
+  window.J8TL = { VER: '2.8.3', model: model, fromJ: fromJ, html: html, mount: mount };
 })();
