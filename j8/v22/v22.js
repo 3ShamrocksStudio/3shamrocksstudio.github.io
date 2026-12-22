@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '23.4.2', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '23.4.3', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -127,7 +127,7 @@
       .replace(/\(\s*(?:https?:\/\/|www\.)[^\s)]+\s*\)/g, '').replace(/(?:https?:\/\/|www\.)[^\s),]+/g, 'the link').replace(/\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+){1,}\b/g, 'the key').replace(/\b(?:run|id|#)\s*\d{6,}\b/gi, '').replace(/\b\d{8,}\b/g, '')   /* 23.3.3: no links, keys or run ids on screen */
       .replace(/\s+\((\d)\)\s+/g, '\n$1. ').replace(/(?:^|\s)(\d)\)\s+(?=[A-Z])/g, '\n$1. ').split('\n');
     if (tg && tg.id) L = L.filter(function (l) { return !/open the link:?\s*j8nix opens on approve/i.test(l) && !/^\s*(\d+[.)]\s*)?find\b/i.test(l); });
-    var n = 0; return L.map(function (l) { return /^\s*\d+[.)]\s+/.test(l) ? (++n) + '. ' + l.replace(/^\s*\d+[.)]\s+/, '') : l; }).join('\n').trim();
+    var n = 0; return L.map(function (l) { return /^\s*\d+[.)]\s+/.test(l) ? (++n) + '. ' + l.replace(/^\s*\d+[.)]\s+/, '') : l; }).join('\n').replace(/[ \t]+([,.;:])/g, '$1').replace(/\(\s*\)/g, '').trim();
   }
   function openPop(href, title, full) {
     closePop(true);
@@ -769,6 +769,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
   var HOT = {};   /* 23.4.0: only the 2 projects furthest behind show red; the others behind show amber */
   function nextStep(p) {   /* the next real step: yours first, then the team's oldest open one; the project's own line when none */
     var L = memo('tasksL', function () { return safe(function () { return J().tasks.list(); }, []) || []; }).filter(function (k) { return k.project_id === p.id && k.status !== 'done' && k.status !== 'dropped'; });
+    var ls = lateStep(p); if (ls) return tShow(ls).replace(/\?\s*$/, '');   /* 23.4.3: the late badge and the Next line name the same step */
     var td = function (k) { var d = t(k.due); return isNaN(d) ? 9e15 : d; };
     L.sort(function (a, b) { return (/^dave$/i.test(b.owner || '') ? 1 : 0) - (/^dave$/i.test(a.owner || '') ? 1 : 0) || td(a) - td(b); });
     return L[0] ? tShow(L[0]).replace(/\?\s*$/, '') : (nothing(p.next) ? '' : first(p.next));
@@ -836,7 +837,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var AN = {}; R.forEach(function (r) { if (r.arm) AN[r.arm] = nm(r); });   /* a helper's plain name, never the team's internal label */
     var failed = RU.filter(function (x) { var tt = t(x.ended || x.started); return x.status === 'failed' && now - tt < DAY; });
     var h = '<section class="sec doing"><h2>J8NIX is doing</h2>';
-    if (bad.length || failed.length) h += '<p class="dwarn">' + esc((bad.length ? (bad.length === 1 ? 'One helper missed a run (' : bad.length + ' helpers missed a run (') + bad.map(nm).slice(0, 3).join(', ') + ')' : '') + (bad.length && failed.length ? '. ' : '') + (failed.length ? failed.length + (failed.length === 1 ? ' run failed today' : ' runs failed today') : '') + '. The team is checking.') + '</p>';
+    if (bad.length || failed.length) h += '<p class="dwarn">' + esc((bad.length ? (bad.length === 1 ? 'One helper did not run on time (' : bad.length + ' helpers did not run on time (') + bad.map(nm).slice(0, 3).join(', ') + ')' : '') + (bad.length && failed.length ? '. ' : '') + (failed.length ? failed.length + (failed.length === 1 ? ' run failed today' : ' runs failed today') : '') + '. The team is checking.') + '</p>';
     h += '<h3>Next runs</h3>' + (nx.length ? '<ul class="dl">' + nx.map(function (x) { return '<li><b>' + esc(whenCap(x.at)) + '</b><span>' + esc(nm(x.r)) + '</span></li>'; }).join('') + '</ul>' : '<p class="calm">No helper runs on a schedule right now.</p>');
     h += '<h3>Done in the last 24 hours</h3>' + (done.length ? '<ul class="dl">' + done.map(function (x) { return '<li><b>' + esc(whenCap(t(x.ended || x.started)).replace(/^Today /, '')) + '</b><span><em>' + esc(AN[x.arm] || clean0(x.arm || 'A helper')) + ':</em> ' + esc(plainRun(x.arm || '', x.summary)) + '</span></li>'; }).join('') + '</ul>' : '<p class="calm">No helper run logged in the last 24 hours.</p>');
     return h + notes('t:rq-1222-home@J8NIX-is-doing', 'What should change in J8NIX is doing?', 'Tell me what to change') + '</section>';
@@ -857,8 +858,8 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     items.sort(function (a, b) { return a.d.localeCompare(b.d) || (b.you || 0) - (a.you || 0); });
     var lab = function (d) { var tm = ilp(now + DAY).day; return d <= td ? 'Today' : d === tm ? 'Tomorrow' : safe(function () { return new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }).format(Date.parse(d + 'T12:00:00Z')); }, d); };
     var all = !!S.more['soon:all'], L = all ? items : items.slice(0, 6), h = '<section class="sec soon"><h2>Today and next</h2>';
-    if (rp.lines.length) h += '<div class="replan"><b>Re-planned:</b> ' + esc(rp.lines.join(' ')) + '</div>';
-    h += '<p class="stoday"><b>Today:</b> ' + (todayN ? todayN + (todayN === 1 ? ' thing is' : ' things are') + ' due or late, marked in Waiting for you above.' : 'nothing of yours is due.') + '</p>';
+    if (rp.lines.length && rp.moves.some(function (m) { return m.to > td; })) h += '<div class="replan"><b>Re-planned:</b> ' + esc(rp.lines.join(' ')) + '</div>';
+    h += '<p class="stoday"><b>Today:</b> ' + (todayN ? 'what is due or late is marked in Waiting for you above.' : 'nothing of yours is due.') + '</p>';
     if (!items.length) return h + '<p class="calm">Nothing dated for the next 7 days.</p>' + notes('t:rq-1222-home@Today-and-next', 'What should change in Today and next?', 'Tell me what to change') + '</section>';
     var cur = '';
     h += '<ul class="dl soonl">' + L.map(function (x) { var g = lab(x.d), hd = g !== cur ? (cur = g, '<li class="dh">' + esc(g) + '</li>') : ''; return hd + '<li><b class="tg' + (x.you ? ' you' : '') + '">' + esc(x.tag) + '</b><span dir="auto">' + esc(cut(x.w, 100)) + '</span></li>'; }).join('') + '</ul>';
