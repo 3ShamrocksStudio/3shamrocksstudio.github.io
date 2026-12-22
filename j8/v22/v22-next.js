@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '23.3.3', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '23.3.4', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -233,7 +233,7 @@
     return '<button type="button" class="ntog" data-x="open" data-id="n:' + esc(key) + '" aria-expanded="' + op + '">' + chev() + (lb || (n ? 'Write to the team \u00b7 ' + n + (n === 1 ? ' earlier note' : ' earlier notes') : 'Write to the team')) + '</button>' + (op ? note(key, ph) : '');
   }
   function mine(key, max) {   /* 21.0.3: your notes on this step (t:ID) or project (p:ID), oldest first */
-    var id = key.slice(2), L = safe(function () { return J().inbox.list(); }, []) || [];
+    var id = key.slice(2).replace(/@.*$/, ''), L = safe(function () { return J().inbox.list(); }, []) || [];   /* 23.3.4: t:ID@part is the same step, asked from one part of a screen */
     if (key[0] === 'r') { var r = (safe(function () { return J().routines.list(); }, []) || []).filter(function (x) { return x.id === id; })[0], pre = r ? clean(r.name || r.arm) + ': ' : '\u0000';
       return L.filter(function (m) { return m.author && String(m.text || '').indexOf(pre) === 0; }).slice(0, max || 3).reverse(); }
     return L.filter(function (m) { return m.author && (key[0] === 't' ? m.task_id === id : m.p === id && !m.task_id && !m.approval_id); }).slice(0, max || 3).reverse();
@@ -552,7 +552,7 @@
      due-date check rewrites them every morning, which is not progress. */
     var best = { ts: NaN, what: '', label: '' };
     function take(ts, what, label) { if (!isNaN(ts) && ts <= Date.now() + 6e4 && (isNaN(best.ts) || ts > best.ts)) best = { ts: ts, what: what, label: label || '' }; }
-    memo('tasksL', function () { return safe(function () { return J().tasks.list(); }, []) || []; }).forEach(function (k) { if (k.project_id === p.id && k.status === 'done') take(t(k.done_at), 'step done', tShow(k)); });
+    memo('tasksL', function () { return safe(function () { return J().tasks.list(); }, []) || []; }).forEach(function (k) { if (k.project_id === p.id && k.status === 'done') take(t(k.done_at), 'step done', /\?\s*$/.test(tShow(k)) ? 'Decided: ' + tShow(k).replace(/\?\s*$/, '') : tShow(k)); });
     memo('apL', function () { return safe(function () { return J().approvals.list(); }, []) || []; }).forEach(function (a) { if (a.product === p.id && a.status === 'sent') take(t(a.sent_at), 'message sent', a.kind === 'post' ? 'Post published' : a.kind === 'application' ? 'Job form sent' : 'Email sent'); });
     memo('runsL', function () { return safe(function () { return J().runs.list(); }, []) || []; }).forEach(function (r) { if (r.moved && (r.project === p.id || (r.projects || []).indexOf(p.id) >= 0)) take(t(r.ended || r.started), 'team moved it', r.name ? 'Team run: ' + clean(r.name) : 'Team moved it'); });
     return best;
@@ -647,7 +647,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
      Leads that answered and wait on him come first. No money anywhere. Stages and their sources:
      checked, held back = email drafts with extra.no_send (checked against the business's site, waiting for their send day or his tick);
      waiting for your OK = email drafts ready to approve; sent this week = drafts sent in the last 7 days; answered, offer out, clients = j8_deals by stage. */
-  var LST = [['chk', 'Checked, held back'], ['ok', 'Drafts for your OK'], ['sent', 'Sent this week'], ['ans', 'Answered'], ['off', 'Offer out'], ['cli', 'Clients']];
+  var LST = [['chk', 'Found, not sent yet'], ['ok', 'Drafts for your OK'], ['sent', 'Sent this week'], ['ans', 'Answered'], ['off', 'Offer out'], ['cli', 'Clients']];
   function leadsData() { return memo('leadsD', function () {
     var AL = safe(function () { return J().approvals.list(); }, []) || [];
     var em = AL.filter(function (a) { return (!a.status || a.status === 'pending') && a.kind === 'email' && a.source !== 'j8nix-app'; });
@@ -675,14 +675,14 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
       if (!S.open['lst:' + x[0]]) return;
       var k = x[0], body;
       if (k === 'ok') body = '<p class="calm">' + L.ok + ' drafts are ready for your OK. <a class="lnk" href="../review/?embed=1" data-x="pop" data-t="Your approvals">Open them</a></p>';
-      else if (k === 'chk') body = '<p class="calm">' + L.chk + ' emails are checked and held back: each waits for its send day or for your tick on the people you know.</p>';
+      else if (k === 'chk') body = '<p class="calm">' + L.chk + ' emails to new leads are written and checked, and wait for their send day.</p>';
       else if (k === 'sent') body = '<p class="calm">' + (L.sent == null ? 'Not available right now.' : L.sent + ' emails went out in the last 7 days.' + (L.f ? ' Answers to everything sent: ' + flowTxt(L.f) + '.' : '')) + '</p>';
       else body = L[k].length ? '<ul class="list">' + L[k].map(leadRow).join('') + '</ul>' : '<p class="calm">Nobody here yet.</p>';
       h += '<div class="stlist"><h3>' + x[1] + '</h3>' + body + '</div>';
     });
     var anyOpen = LST.some(function (x) { return S.open['lst:' + x[0]]; });
     if (you.length && !anyOpen) h += '<h3 class="wyh">Waiting on you</h3><ul class="list wyou">' + you.map(leadRow).join('') + '</ul>';
-    return h + '</section>';
+    return h + notes('t:rq-1222-home@Leads-moving', 'What should change in Leads moving?', 'Tell me what to change') + '</section>';
   }
   function vLeads() {
     var D = (safe(function () { return J().deals.list(); }, []) || []).filter(function (d) { return d.stage !== 'lost' && d.stage !== 'paid' && !(d.extra || {}).hide; });
@@ -770,7 +770,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
       + '<span class="ps">' + (g ? esc(g.ST[g.i]) + ' <small>' + (g.i + 1) + ' of ' + g.N + '</small>' : 'Stage not set') + '</span>'
       + '<span class="pd" dir="auto" title="' + esc(last) + '">' + esc(cut(last, 90)) + '</span>'
       + '<span class="pt ' + ot.c + '" title="' + esc(ot.why) + '">' + esc(ot.w) + '</span>' + chev() + '</button>'
-      + (op ? '<div class="pwhy"><b>' + esc(ot.w) + ':</b> ' + esc(ot.why) + '</div>' + homeDet(p, mv, g) : '') + '</li>';
+      + (op ? '<div class="pwhy"><b>' + esc(ot.w) + ':</b> ' + esc(you2(ot.why)) + '</div>' + homeDet(p, mv, g) : '') + '</li>';
   }
 
   /* 23.2.0: phone reminders reach only devices that turned them on; this line shows on a device that has not */
@@ -824,7 +824,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     if (bad.length || failed.length) h += '<p class="dwarn">' + esc((bad.length ? (bad.length === 1 ? 'A helper missed a run: ' : bad.length + ' helpers missed a run: ') + bad.map(function (r) { return clean(r.name || r.arm); }).slice(0, 3).join(', ') : '') + (bad.length && failed.length ? '. ' : '') + (failed.length ? failed.length + (failed.length === 1 ? ' run failed today' : ' runs failed today') : '') + '. The team checks it.') + '</p>';
     h += '<h3>Next runs</h3>' + (nx.length ? '<ul class="dl">' + nx.map(function (x) { return '<li><b>' + esc(whenCap(x.at)) + '</b><span>' + esc(nm(x.r)) + '</span></li>'; }).join('') + '</ul>' : '<p class="calm">No helper runs on a schedule right now.</p>');
     h += '<h3>Done in the last 24 hours</h3>' + (done.length ? '<ul class="dl">' + done.map(function (x) { return '<li><b>' + esc(whenCap(t(x.ended || x.started)).replace(/^Today /, '')) + '</b><span><em>' + esc(AN[x.arm] || clean0(x.arm || 'A helper')) + ':</em> ' + esc(plainRun(x.arm || '', x.summary)) + '</span></li>'; }).join('') + '</ul>' : '<p class="calm">No helper run logged in the last 24 hours.</p>');
-    return h + notes('t:rq-1222-home', 'What should change in J8NIX is doing?', 'Tell me what to change') + '</section>';
+    return h + notes('t:rq-1222-home@J8NIX-is-doing', 'What should change in J8NIX is doing?', 'Tell me what to change') + '</section>';
   }
   function vSoon() {
     var now = Date.now(), td = ilp(now).day, end = ilp(now + 7 * DAY).day, items = [];
@@ -843,14 +843,15 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var all = !!S.more['soon:all'], L = all ? items : items.slice(0, 6), h = '<section class="sec soon"><h2>Today and next</h2>';
     if (rp.lines.length) h += '<div class="replan"><b>Re-planned:</b> ' + esc(rp.lines.join(' ')) + '</div>';
     h += '<p class="stoday"><b>Today:</b> ' + (todayN ? todayN + (todayN === 1 ? ' of your steps is' : ' of your steps are') + ' due, all in Waiting for you above.' : 'none of your steps is due.') + '</p>';
-    if (!items.length) return h + '<p class="calm">Nothing dated for the next 7 days.</p>' + notes('t:rq-1222-home', 'What should change in Today and next?', 'Tell me what to change') + '</section>';
+    if (!items.length) return h + '<p class="calm">Nothing dated for the next 7 days.</p>' + notes('t:rq-1222-home@Today-and-next', 'What should change in Today and next?', 'Tell me what to change') + '</section>';
     var cur = '';
     h += '<ul class="dl soonl">' + L.map(function (x) { var g = lab(x.d), hd = g !== cur ? (cur = g, '<li class="dh">' + esc(g) + '</li>') : ''; return hd + '<li><b class="tg' + (x.you ? ' you' : '') + '">' + esc(x.tag) + '</b><span dir="auto">' + esc(cut(x.w, 100)) + '</span></li>'; }).join('') + '</ul>';
     if (items.length > 6) h += '<button type="button" class="more" data-x="more" data-id="soon:all">' + (all ? 'Show fewer' : 'Show all ' + items.length) + '</button>';
-    return h + notes('t:rq-1222-home', 'What should change in Today and next?', 'Tell me what to change') + '</section>';
+    return h + notes('t:rq-1222-home@Today-and-next', 'What should change in Today and next?', 'Tell me what to change') + '</section>';
   }
+  function plainP(x) { return you2(String(x || '').replace(/\b[vV]\d{2,4}\b|\b\d+\.\d+\.\d+\b/g, '').replace(/\.{2,}[\d.]*/g, '.').replace(/\s+([,.;])/g, '$1').replace(/\(\s*\)/g, '').replace(/\s{2,}/g, ' ').trim()); }
   function homeDet(p, mv, g) {   /* 23.3.3: the opened project on the home, in plain lines */
-    var wk = work(p), nw = nothing(p.now) ? '' : noStamp(p.now), nx = nothing(p.next) ? '' : p.next;
+    var wk = work(p), nw = nothing(p.now) ? '' : plainP(noStamp(p.now)), nx = nothing(p.next) ? '' : plainP(p.next);
     return '<div class="drill"><div class="facts">'
       + '<div><span>Stage</span><b>' + (g ? (g.i + 1) + ' of ' + g.N + ', ' + esc(g.ST[g.i]) : 'Not set') + '</b>' + (g && g.i < g.N - 1 ? '<small>Next: ' + esc(g.ST[g.i + 1]) + '</small>' : '') + '</div>'
       + '<div><span>Steps done</span><b>' + (wk.all ? wk.done + ' of ' + wk.all : 'None listed') + '</b>' + (wk.all ? '<em class="mini"><i style="width:' + Math.round(wk.done / wk.all * 100) + '%"></i></em>' : '') + '</div>'
@@ -876,7 +877,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
       h += '<button type="button" class="more" data-x="more" data-id="g:rest">' + (o2 ? 'Hide paused and finished' : 'Paused, frozen and finished: ' + rest.length) + '</button>'
         + (o2 ? '<ul class="list">' + rest.sort(byOrder).map(function (p) { return projRow(p, 'pr'); }).join('') + '</ul>' : '');
     }
-    return h + '</section>';
+    return h + notes('t:rq-1222-home@Projects', 'What should change in Projects?', 'Tell me what to change') + '</section>';
   }
   function vBoard() {   /* 23.0.0: the board, shared by the new home and the old Progress screen */
     var A = projAll(), act = A.filter(function (p) { return !p.hidden && (grp(p) === 'active' || grp(p) === 'waiting'); }).sort(function (a, b) { return (need(b) - need(a)) || byOrder(a, b); });
@@ -938,7 +939,8 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     for (var i = 0; i < L.length; i++) if (!has || has[L[i]]) return L[i];
     return null;
   }
-  function tShow(k) { return clean(String(k.title || '').replace(/\s*\((?:batch|group)\s+[\w-]+\)/ig, '').replace(/\s+(?:batch|group)\s+[a-z0-9]+(?:-[a-z0-9]+)+\b/ig, '')); }   /* no internal ids on screen */
+  function you2(x) { return String(x || '').replace(/\bDave Markovich's\b|\bDave's\b/g, 'your').replace(/\b(?:to|for|by|from|with|without|ask|asks|tell|tells) Dave Markovich\b/g, function (m0) { return m0.replace(/Dave Markovich/, 'you'); }).replace(/\b(to|for|by|from|with|without|ask|asks|tell|tells|ping|pings) Dave\b/g, '$1 you').replace(/^Dave\b/, 'You'); }   /* 23.3.4: he reads it, so "you" */
+  function tShow(k) { return you2(clean(String(k.title || '').replace(/\s*\((?:batch|group)\s+[\w-]+\)/ig, '').replace(/\s+(?:batch|group)\s+[a-z0-9]+(?:-[a-z0-9]+)+\b/ig, ''))); }   /* no internal ids on screen */
   function whenTxt(ts) {
     var d0 = day(Date.now()), d1 = day(ts), hm = safe(function () { return new Date(ts).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: TZ }); }, '');
     if (d1 === d0) return 'today ' + hm;
@@ -980,10 +982,11 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     if (!w && other) return '<section class="now"><h2>Now</h2><p class="nt">' + other + (other === 1 ? ' draft waits' : ' drafts wait') + ' for your OK</p><p class="nm">One at a time, most urgent first.</p><div class="det"><div class="acts"><a class="btn go pri" href="../review/?embed=1" data-x="pop" data-t="Your approvals">' + icon('open') + '<span>Open the drafts</span></a></div></div></section>';
     if (!w) return '<section class="now calm"><h2>Now</h2><p class="nt">Nothing waits on you right now.</p><p class="nm">J8NIX keeps the projects moving. Leads and projects are below.</p></section>';
     var x = w.x, k = x.k, tg = target(k.link, k.project_id, k.link_text), why = wWhy(w), when = wWhen(x);
-    var meta = [k.minutes ? 'About ' + k.minutes + ' min' : '', when].filter(Boolean);
+    var meta = [k.minutes ? 'About ' + k.minutes + ' min' : '', when, w.b && !isNaN(w.go) ? 'Goes out ' + whenTxt(w.go) + ' after your OK' : ''].filter(Boolean);
+    var tot = queue0().mine, share = w.b && tot > w.n ? '<p class="nshare">' + w.n + ' of the ' + tot + ' drafts waiting for your OK. The rest are in Waiting for you and on Approve.</p>' : '';
     return '<section class="now' + (x.late ? ' late' : '') + '"><h2>Now</h2><p class="nt" dir="auto">' + esc(tShow(k)) + '</p>'
       + (why ? '<p class="ny" dir="auto">' + esc(why) + '</p>' : '')
-      + (meta.length ? '<p class="nm">' + esc(meta.join(', ')) + '</p>' : '')
+      + (meta.length ? '<p class="nm">' + esc(meta.join('. ')) + '</p>' : '') + share
       + '<div class="det">' + (w.b ? '<div class="acts">' + batchBtn(w, 'pri') + '</div>' : stepBody(k, tg, true)) + notes('t:' + k.id, 'Note to the team about this step') + '</div></section>';
   }
   function wRow(w) {
@@ -1001,7 +1004,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     if (o && (all || rest.length < CAP)) h += '<li><a class="row" href="../review/?embed=1" data-x="pop" data-t="Your approvals"><span class="dot you"></span><span class="ttl">Other drafts ready for your OK</span><span class="chip you">' + o + '</span>' + chev() + '</a></li>';
     h += '</ul>';
     if (n > CAP) h += '<button type="button" class="more" data-x="more" data-id="hw:all">' + (all ? 'Show fewer' : 'Show all ' + n) + '</button>';
-    return h + '</section>';
+    return h + notes('t:rq-1222-home@Waiting-for-you', 'What should change in Waiting for you?', 'Tell me what to change') + '</section>';
   }
   function vHome() {
     MV = {}; WK.t = 0;
@@ -1123,7 +1126,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var k = f.getAttribute('data-k') || '', proj, task = null;
     if (f.id === 'ask') proj = f.elements.p.value;
     else if (k.indexOf('p:') === 0) proj = k.slice(2);
-    else if (k.indexOf('t:') === 0) { task = k.slice(2); var tk = safe(function () { return J().tasks.get(task); }, null); proj = (tk && tk.project_id) || 'p-general'; }
+    else if (k.indexOf('t:') === 0) { task = k.slice(2).replace(/@.*$/, ''); var at = (/@(.+)$/.exec(k) || [])[1]; if (at) txt = 'Home, ' + at.replace(/-/g, ' ') + ': ' + txt; var tk = safe(function () { return J().tasks.get(task); }, null); proj = (tk && tk.project_id) || 'p-general'; }
     else if (k.indexOf('r:') === 0) { proj = 'p-general'; var rr = (safe(function () { return J().routines.list(); }, []) || []).filter(function (x) { return x.id === k.slice(2); })[0]; if (rr) txt = clean(rr.name || rr.arm) + ': ' + txt; }
     J().inbox.send(proj, txt, task).then(function () { f.elements.t.value = ''; delete S.typed[f.id === 'ask' ? 'ask' : k]; saveTyped(); btn.disabled = false; render(true); toast('Saved at ' + hhmm(Date.now()) + '. Sent to the ' + (proj === 'p-general' ? 'whole team' : projName(proj) + ' team') + '. The team usually answers within the hour.', null, false, 9000); },
       function () { btn.disabled = false; toast('Not sent. Your words are still in the box. Try again.', null, true); });

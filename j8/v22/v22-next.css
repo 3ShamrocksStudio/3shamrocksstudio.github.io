@@ -524,3 +524,15 @@ a{color:var(--ink)}
   .now .ny{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px}
   .chg{padding:8px 12px}
 }
+/* 23.3.4 (22 Dec 2026, second review): warmer page, heavier headlines, calmer selected tile, tidy spacing */
+:root{--page:#FBF6F0}
+.hello h1{font-weight:900;font-size:30px;letter-spacing:-.015em}
+@media (min-width:960px){.hello h1{font-size:34px}}
+.ops h2,.pipe>h2,.projs>h2,.doing>h2,.soon>h2{font-weight:900}
+.stg2{border-top-color:#FFB347}
+.stg2.on{border-color:#E4532B;box-shadow:none;background:#FFF4EE}
+.stg2.on b{color:#B23A0E}
+.det .ntog+.ntog,.det .steps+.ntog{display:flex;margin-top:4px}
+.pl2 .pwhy,.pl2 .drill{padding-inline-start:62px;padding-inline-end:16px}
+.pl2 .pwhy{padding-top:2px}
+.nshare{margin:2px 0 8px;font-size:13px;color:var(--ink-3)}
