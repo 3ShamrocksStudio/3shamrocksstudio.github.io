@@ -797,7 +797,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
       for (var j = 0; j < M.length; j++) { var at = hr + M[j] * 6e4; if (at > now) return at; } }
     return null;
   }
-  function whenTxt(ms) {
+  function whenCap(ms) {   /* Today 23:07, Tomorrow 08:17, Wed 09:41 */
     var q = ilp(ms), td = ilp(Date.now()).day, tm = ilp(Date.now() + DAY).day, hm = String(q.h).padStart(2, '0') + ':' + String(q.m).padStart(2, '0');
     return (q.day === td ? 'Today ' : q.day === tm ? 'Tomorrow ' : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][q.wd] + ' ') + hm;
   }
@@ -812,8 +812,8 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var failed = RU.filter(function (x) { var tt = t(x.ended || x.started); return x.status === 'failed' && now - tt < DAY; });
     var h = '<section class="sec doing"><h2>J8NIX is doing</h2>';
     if (bad.length || failed.length) h += '<p class="dwarn">' + esc((bad.length ? (bad.length === 1 ? 'A helper missed a run: ' : bad.length + ' helpers missed a run: ') + bad.map(function (r) { return clean(r.name || r.arm); }).slice(0, 3).join(', ') : '') + (bad.length && failed.length ? '. ' : '') + (failed.length ? failed.length + (failed.length === 1 ? ' run failed today' : ' runs failed today') : '') + '. The team checks it.') + '</p>';
-    h += '<h3>Next runs</h3>' + (nx.length ? '<ul class="dl">' + nx.map(function (x) { return '<li><b>' + esc(whenTxt(x.at)) + '</b><span>' + esc(nm(x.r)) + '</span></li>'; }).join('') + '</ul>' : '<p class="calm">No helper runs on a schedule right now.</p>');
-    h += '<h3>Done in the last 24 hours</h3>' + (done.length ? '<ul class="dl">' + done.map(function (x) { return '<li><b>' + esc(whenTxt(t(x.ended || x.started)).replace(/^Today /, '')) + '</b><span><em>' + esc(clean(x.arm || 'Helper')) + ':</em> ' + esc(cut(runTxt(x.summary), 110)) + '</span></li>'; }).join('') + '</ul>' : '<p class="calm">No helper run logged in the last 24 hours.</p>');
+    h += '<h3>Next runs</h3>' + (nx.length ? '<ul class="dl">' + nx.map(function (x) { return '<li><b>' + esc(whenCap(x.at)) + '</b><span>' + esc(nm(x.r)) + '</span></li>'; }).join('') + '</ul>' : '<p class="calm">No helper runs on a schedule right now.</p>');
+    h += '<h3>Done in the last 24 hours</h3>' + (done.length ? '<ul class="dl">' + done.map(function (x) { return '<li><b>' + esc(whenCap(t(x.ended || x.started)).replace(/^Today /, '')) + '</b><span><em>' + esc(AN[x.arm] || clean0(x.arm || 'A helper')) + ':</em> ' + esc(cut(runTxt(x.summary), 110)) + '</span></li>'; }).join('') + '</ul>' : '<p class="calm">No helper run logged in the last 24 hours.</p>');
     return h + '</section>';
   }
   function vSoon() {
