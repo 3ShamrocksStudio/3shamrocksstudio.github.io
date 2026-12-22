@@ -73,15 +73,16 @@ html[data-pal="c"] .tl .k-now,html[data-pal="c"] .tl .k-today{background:linear-
 
 /* where we want to be */
 .hz{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.hzb{width:100%;display:grid;grid-template-columns:1fr auto;grid-template-areas:"hl b" "hd hs";gap:2px 12px;align-items:baseline;text-align:left;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:var(--r);padding:11px 14px;cursor:pointer;color:var(--ink);transition:transform .15s var(--std),box-shadow .15s var(--std)}
+.hzb{width:100%;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"hl hd" "b b" "hs hs";gap:3px 10px;align-items:baseline;text-align:left;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:var(--r);padding:11px 14px;cursor:pointer;color:var(--ink);transition:transform .15s var(--std),box-shadow .15s var(--std)}
 .hzb:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(6,8,51,.08)}
 .hz li:first-child .hzb{border-left-color:var(--hot);background:var(--hot-soft)}
 .hzb.h-none{border-left:4px dashed var(--line-2)}
 .hzb.h-proposed{border-left:4px dashed var(--warm-ink)}
 .hl{grid-area:hl;font:800 15px/1.2 "Heebo",sans-serif;color:var(--ink)}
 .hd{grid-area:hd;font-size:13px;color:var(--ink-3)}
-.hzb b{grid-area:b;font:800 16px/1.25 "Heebo",sans-serif;color:var(--ink);text-align:right}
-.hs{grid-area:hs;font-size:13px;color:var(--ink-3);text-align:right}
+.hzb b{grid-area:b;margin-top:4px;font:800 16px/1.25 "Heebo",sans-serif;color:var(--ink);text-align:left}
+.hs{grid-area:hs;font-size:13px;color:var(--ink-3);text-align:left}
+.hs:empty{display:none}
 .hz li:first-child .hzb .hd,.hz li:first-child .hzb .hs{color:var(--ink-2)}
 .h-none b{color:var(--ink-2);font-weight:700}
 
