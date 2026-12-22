@@ -290,13 +290,13 @@ function render(j,key){
   h+=tick("about","הטקסט והשאלות מפורסמים באתר")+"</div>";
 
   var ldo={};try{ldo=JSON.parse(ld);}catch(e){}
-  var desc=String(ldo.description||"").trim(),ttl=[j.business,j.category+" ב"+j.city].join(" | "),gbp=cutAt(p.about,750),fb=cutAt(desc||p.about,250);
+  var desc=String(ldo.description||"").trim(),ttl=[j.business,j.category+" ב"+(/^[\u05d0-\u05ea]/.test(j.city)?"":"-")+j.city].join(" | "),gbp=cutAt(p.about,750),fb=cutAt(desc||p.about,250);
   var meta="<title>"+esc(ttl)+"</title>\n"+(desc?'<meta name="description" content="'+esc(cutAt(desc,155))+'">':"");
   h+='<div class="sec"><h2>טקסט מוכן לכל מקום</h2><p>אותו עסק, באורך שמתאים לכל מקום. קראו לפני שמדביקים.</p>';
   h+='<h3>כותרת ותיאור לדף הבית</h3><p class="small">זה מה שרואים בתוצאות החיפוש. ב-Wix וב-WordPress ממלאים את זה בהגדרות ה-SEO של הדף.</p><div class="text"><span class="small muted">כותרת</span>\n<span id="mt">'+esc(ttl)+'</span>'+(desc?'\n\n<span class="small muted">תיאור</span>\n<span id="md">'+esc(cutAt(desc,155))+'</span>':"")+'</div><div class="row">'+copyBtn("mt","העתיקו את הכותרת")+(desc?copyBtn("md","העתיקו את התיאור"):"")+"</div>"+tick("meta","הכותרת והתיאור מעודכנים");
   h+='<h3>תיאור לפרופיל העסק בגוגל</h3><p class="small">עד 750 תווים. כאן יש '+gbp.length+'.</p><div class="text" id="gbp">'+esc(gbp)+'</div><div class="row">'+copyBtn("gbp")+"</div>"+tick("gbp","התיאור בגוגל מעודכן");
   h+='<h3>תיאור קצר לפייסבוק ולאינדקסים</h3><div class="text" id="fb">'+esc(fb)+'</div><div class="row">'+copyBtn("fb")+"</div>";
-  var ask="היי, תודה שבחרתם ב"+j.business+". נשמח לביקורת קצרה וכנה בגוגל: איזה שירות קיבלתם, ואיך היה. זה עוזר לאנשים אחרים ב"+j.city+" להחליט. הקישור: [הדביקו כאן את הקישור לביקורות שלכם]";
+  var ask="היי, תודה שבחרתם ב"+(/^[\u05d0-\u05ea]/.test(j.business)?"":"-")+j.business+". נשמח לביקורת קצרה וכנה בגוגל: איזה שירות קיבלתם, ואיך היה. זה עוזר לאנשים אחרים ב"+(/^[\u05d0-\u05ea]/.test(j.city)?"":"-")+j.city+" להחליט. הקישור: [הדביקו כאן את הקישור לביקורות שלכם]";
   h+='<h3>בקשת ביקורת מלקוחות</h3><p class="small">שלחו לכל הלקוחות, לא רק למרוצים. ככה גוגל מבקשת, וככה הביקורות אמינות. את הקישור מעתיקים מפרופיל העסק בגוגל, בכפתור לבקשת ביקורות.</p><div class="text" id="ask">'+esc(ask)+'</div><div class="row">'+copyBtn("ask")+"</div>"+tick("ask","ביקשתי ביקורות מהלקוחות האחרונים")+"</div>";
 
   var n=p.nap||{};

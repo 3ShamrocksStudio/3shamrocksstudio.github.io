@@ -303,7 +303,7 @@ function gatePage(html: string): { doc: any } | { error: string } {
   if (!doc) return { error: "parse_failed" };
   const pageTitle = (doc.querySelector("title")?.textContent || "").trim();
   if (
-    /^(just a moment|attention required|access denied|forbidden|403|captcha|are you a robot|security check|one moment)/i.test(pageTitle) ||
+    /^(error: the request could not be satisfied|just a moment|attention required|access denied|forbidden|403|captcha|are you a robot|security check|one moment)/i.test(pageTitle) ||
     /cf-challenge|challenge-platform\/h\/|_incapsula_resource|px-captcha/i.test(html.slice(0, 20000))
   ) return { error: "blocked_by_site" };
   // visible body text (no script/style); tiny pages like example.com are fine, empty shells are not
@@ -322,11 +322,18 @@ function gatePage(html: string): { doc: any } | { error: string } {
     return { error: "js_or_blocked" }; // bot-challenge stub, error stub or JS-only shell
   }
   if (textLen < 300 && challenge) return { error: "js_or_blocked" };
-  // a short refusal served as if it were the page: a score for it would be a score for the wrong page
-  if (textLen < 600 && /(request|access|ip( address)?|you)\b.{0,40}\b(blocked|denied|forbidden)|unusual (traffic|activity)|not a robot|incident id|(ray|reference|support) (id|#)/i.test(bodyText)) return { error: "blocked_by_site" };
-  if (!pageTitle && textLen < 400 && doc.querySelectorAll("body *").length < 15) return { error: "js_or_blocked" };
+  // a short refusal served as if it were the page: a score for it would be a score for the wrong page.
+  // Only the page's own headline counts, and only when nothing on the page belongs to a real site.
+  const bare = !doc.querySelector("nav, form, main, footer, a[href^='tel:'], a[href^='mailto:'], h2, ul") && doc.querySelectorAll("body *").length < 25;
+  if (bare && textLen < 600) {
+    const lead = ((doc.querySelector("h1")?.textContent || "") + " " + bodyText.replace(/\s+/g, " ").trim().slice(0, 90)).trim();
+    if (REFUSED.test(lead)) return { error: "blocked_by_site" };
+    if (!pageTitle && textLen < 200 && !doc.querySelector("h1, img, a[href]")) return { error: "js_or_blocked" };
+  }
   return { doc };
 }
+
+const REFUSED = /^(sorry,? )?(access (to this (page|site) )?(has been |is |was )?(denied|blocked|forbidden)|((your|the|this) )?request (has been |was |is |could not be )?(blocked|denied|rejected|satisfied)|(you|your ip( address)?) (have been|has been|are|is) (blocked|banned)|(error )?403\b|forbidden( you\b|$)|verify(ing)? (that )?you are (a )?human|checking your browser|unusual (traffic|activity))/i;
 
 // ---------- monitor (subscription): history + weekly re-check ----------
 // Stored per (key_hash, domain): date, score, counts, per-check counts, engine version. Nothing else.

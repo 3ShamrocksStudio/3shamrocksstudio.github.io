@@ -33,7 +33,7 @@ export interface Finding {
   severity: Severity;
   kind: "wcag" | "advisory" | "legal";
   count: number;
-  examples: { selector: string; snippet: string; before?: string; after?: string; check?: boolean }[];
+  examples: { selector: string; snippet: string; before?: string; after?: string; check?: boolean; part?: boolean; note?: string }[];
   title: string;
   why: string;
   fix?: string;
@@ -843,6 +843,12 @@ function pxSize(v: string | undefined): number | null {
 }
 
 // ---------- main ----------
+/** headings of the same level that follow in the same part, before a higher one */
+function sameRun(heads: { lvl: number }[], i: number): number {
+  let n = 0;
+  for (let k = i + 1; k < heads.length && heads[k].lvl >= heads[i].lvl; k++) if (heads[k].lvl === heads[i].lvl) n++;
+  return n;
+}
 export interface EngineResult {
   findings: Finding[];
   passed: string[];
@@ -1097,7 +1103,7 @@ export function runChecks(doc: any, rawHtml: string, pageUrl: string, lang: "he"
     const noH1 = !heads.some((h) => h.lvl === 1); // then the first heading is the one to make h1, and the next one follows it
     for (const [i, h] of heads.entries()) {
       if (!accName(ctx, h.el).name) hit("empty-heading", h.el);
-      if (prev && h.lvl > prev + 1) hit("heading-order", h.el, { level: noH1 && i === 1 ? 2 : prev + 1 });
+      if (prev && h.lvl > prev + 1) hit("heading-order", h.el, { level: noH1 && i === 1 ? 2 : prev + 1, run: own ? sameRun(heads, i) : 0 });
       prev = h.lvl;
     }
   }
@@ -1352,7 +1358,7 @@ export function runChecks(doc: any, rawHtml: string, pageUrl: string, lang: "he"
   const overlays = OVERLAYS.filter((o) => o.re.test(blob)).map((o) => o.name);
 
   // build findings
-  const fixCtx = { doc, pageUrl, hebrew: hebrewRatio > 0.5 && heb > 40, title };
+  const fixCtx = { doc, pageUrl, hebrew: hebrewRatio > 0.5 && heb > 40, title, ids: new Set<string>(byId.keys()), given: new Map() };
   const findings: Finding[] = [];
   const deductions: { id: string; points: number }[] = [];
   for (const def of CHECKS) {
