@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '23.3.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '23.3.2', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -797,22 +797,23 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
       for (var j = 0; j < M.length; j++) { var at = hr + M[j] * 6e4; if (at > now) return at; } }
     return null;
   }
-  function whenTxt(ms) {
+  function whenCap(ms) {   /* Today 23:07, Tomorrow 08:17, Wed 09:41 */
     var q = ilp(ms), td = ilp(Date.now()).day, tm = ilp(Date.now() + DAY).day, hm = String(q.h).padStart(2, '0') + ':' + String(q.m).padStart(2, '0');
     return (q.day === td ? 'Today ' : q.day === tm ? 'Tomorrow ' : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][q.wd] + ' ') + hm;
   }
-  function runTxt(x) { return clean(String(x || '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?/gu, '').replace(/\s*\u00B7\s*/g, ', ').replace(/\s+/g, ' ')).replace(/^[,\s]+/, ''); }
+  function runTxt(x) { return clean(String(x || '').replace(/[\u{1F300}-\u{1FAFF}]\uFE0F?/gu, '').replace(/\s*\u00B7\s*/g, ', ').replace(/\s+/g, ' ')).replace(/^[,\s]+/, ''); }
   function vDoing() {
     var now = Date.now(), R = safe(function () { return J().routines.list(); }, []) || [], RU = safe(function () { return J().runs.list(); }, []) || [];
     var nm = function (r) { return safe(function () { return rname(r); }, '') || clean(r.name || r.arm || 'A helper'); };
     var nx = R.filter(function (r) { return r.enabled && (r.extra || {}).cron; }).map(function (r) { return { r: r, at: nextFire(r.extra.cron, now) }; }).filter(function (x) { return x.at; }).sort(function (a, b) { return a.at - b.at; }).slice(0, 3);
     var seen = {}, done = RU.filter(function (x) { var tt = t(x.ended || x.started); if (isNaN(tt) || now - tt > DAY || seen[x.arm]) return false; seen[x.arm] = 1; return true; }).slice(0, 4);
     var bad = R.filter(function (r) { return r.enabled && Array.isArray((r.extra || {}).missed) && r.extra.missed.length; });
+    var AN = {}; R.forEach(function (r) { if (r.arm) AN[r.arm] = nm(r); });   /* a helper's plain name, never the team's internal label */
     var failed = RU.filter(function (x) { var tt = t(x.ended || x.started); return x.status === 'failed' && now - tt < DAY; });
     var h = '<section class="sec doing"><h2>J8NIX is doing</h2>';
-    if (bad.length || failed.length) h += '<p class="dwarn">' + esc((bad.length ? bad.map(nm).slice(0, 2).join(' and ') + (bad.length === 1 ? ' missed its run' : ' missed their runs') : '') + (bad.length && failed.length ? '. ' : '') + (failed.length ? failed.length + (failed.length === 1 ? ' run failed today' : ' runs failed today') : '') + '. The team checks it.') + '</p>';
-    h += '<h3>Next runs</h3>' + (nx.length ? '<ul class="dl">' + nx.map(function (x) { return '<li><b>' + esc(whenTxt(x.at)) + '</b><span>' + esc(nm(x.r)) + '</span></li>'; }).join('') + '</ul>' : '<p class="calm">No helper runs on a schedule right now.</p>');
-    h += '<h3>Done in the last 24 hours</h3>' + (done.length ? '<ul class="dl">' + done.map(function (x) { return '<li><b>' + esc(whenTxt(t(x.ended || x.started)).replace(/^Today /, '')) + '</b><span><em>' + esc(clean(x.arm || 'Helper')) + ':</em> ' + esc(cut(runTxt(x.summary), 110)) + '</span></li>'; }).join('') + '</ul>' : '<p class="calm">No helper run logged in the last 24 hours.</p>');
+    if (bad.length || failed.length) h += '<p class="dwarn">' + esc((bad.length ? (bad.length === 1 ? 'A helper missed a run: ' : bad.length + ' helpers missed a run: ') + bad.map(function (r) { return clean(r.name || r.arm); }).slice(0, 3).join(', ') : '') + (bad.length && failed.length ? '. ' : '') + (failed.length ? failed.length + (failed.length === 1 ? ' run failed today' : ' runs failed today') : '') + '. The team checks it.') + '</p>';
+    h += '<h3>Next runs</h3>' + (nx.length ? '<ul class="dl">' + nx.map(function (x) { return '<li><b>' + esc(whenCap(x.at)) + '</b><span>' + esc(nm(x.r)) + '</span></li>'; }).join('') + '</ul>' : '<p class="calm">No helper runs on a schedule right now.</p>');
+    h += '<h3>Done in the last 24 hours</h3>' + (done.length ? '<ul class="dl">' + done.map(function (x) { return '<li><b>' + esc(whenCap(t(x.ended || x.started)).replace(/^Today /, '')) + '</b><span><em>' + esc(AN[x.arm] || clean0(x.arm || 'A helper')) + ':</em> ' + esc(cut(runTxt(x.summary), 110)) + '</span></li>'; }).join('') + '</ul>' : '<p class="calm">No helper run logged in the last 24 hours.</p>');
     return h + '</section>';
   }
   function vSoon() {
@@ -823,13 +824,15 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var rp = { moves: [], lines: [] }, DA = window.J8DA;
     if (DA) rp = safe(function () { return DA.replan(mine.map(function (k) { return { id: k.id, title: tShow(k), due: k.due, owner: 'dave', status: 'open', blocked_by: k.blocked_by || [], extra: k.extra || {} }; }), now); }, rp) || rp;
     var mv = {}; rp.moves.forEach(function (m) { mv[m.id] = m; });
-    mine.forEach(function (k) { var d = mv[k.id] ? mv[k.id].to : String(k.due).slice(0, 10); if (d <= end) items.push({ d: d, w: tShow(k), tag: mv[k.id] ? 'Moved from ' + dShort(t(mv[k.id].from + 'T12:00:00Z')) : 'Your step', you: 1 }); });
-    (safe(function () { return J().deals.list(); }, []) || []).forEach(function (dl) { var x = dl.extra || {}; if (dl.stage === 'lost' || dl.stage === 'paid' || x.hide || x.waits !== 'you') return; var due = t(dl.next_due_at); if (isNaN(due)) return; var d = ilp(due).day; if (d <= end) items.push({ d: d < td ? td : d, w: leadWho(dl) + ': ' + cut(clean(dl.next_step || 'next step'), 70), tag: 'Lead', you: 1 }); });
-    projAll().forEach(function (p) { if (p.hidden || !p.milestone || !p.milestone_at) return; var d = String(p.milestone_at).slice(0, 10); if (d >= td && d <= end) items.push({ d: d, w: short(p.name) + ': ' + cut(clean(p.milestone), 70), tag: 'Milestone' }); });
+    var todayN = 0;
+    mine.forEach(function (k) { var d = mv[k.id] ? mv[k.id].to : String(k.due).slice(0, 10); if (d <= td) { todayN++; return; } if (d <= end) items.push({ d: d, w: tShow(k), tag: mv[k.id] ? 'Moved from ' + dShort(t(mv[k.id].from + 'T12:00:00Z')) : 'Your step', you: 1 }); });
+    (safe(function () { return J().deals.list(); }, []) || []).forEach(function (dl) { var x = dl.extra || {}; if (dl.stage === 'lost' || dl.stage === 'paid' || x.hide || x.waits !== 'you') return; var due = t(dl.next_due_at); if (isNaN(due)) return; var d = ilp(due).day; if (d <= td) return; if (d <= end) items.push({ d: d, w: leadWho(dl) + ': ' + cut(clean(dl.next_step || 'next step'), 70), tag: 'Lead', you: 1 }); });
+    projAll().forEach(function (p) { if (p.hidden || !p.milestone || !p.milestone_at) return; var d = String(p.milestone_at).slice(0, 10); if (d > td && d <= end) items.push({ d: d, w: short(p.name) + ': ' + cut(clean(p.milestone), 70), tag: 'Milestone' }); });
     items.sort(function (a, b) { return a.d.localeCompare(b.d) || (b.you || 0) - (a.you || 0); });
     var lab = function (d) { var tm = ilp(now + DAY).day; return d <= td ? 'Today' : d === tm ? 'Tomorrow' : safe(function () { return new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }).format(Date.parse(d + 'T12:00:00Z')); }, d); };
     var all = !!S.more['soon:all'], L = all ? items : items.slice(0, 6), h = '<section class="sec soon"><h2>Today and next</h2>';
     if (rp.lines.length) h += '<div class="replan"><b>Re-planned:</b> ' + esc(rp.lines.join(' ')) + '</div>';
+    h += '<p class="stoday"><b>Today:</b> ' + (todayN ? todayN + (todayN === 1 ? ' of your steps is' : ' of your steps are') + ' due, all in Waiting for you above.' : 'none of your steps is due.') + '</p>';
     if (!items.length) return h + '<p class="calm">Nothing dated for the next 7 days.</p></section>';
     var cur = '';
     h += '<ul class="dl soonl">' + L.map(function (x) { var g = lab(x.d), hd = g !== cur ? (cur = g, '<li class="dh">' + esc(g) + '</li>') : ''; return hd + '<li><b class="tg' + (x.you ? ' you' : '') + '">' + esc(x.tag) + '</b><span dir="auto">' + esc(cut(x.w, 100)) + '</span></li>'; }).join('') + '</ul>';
