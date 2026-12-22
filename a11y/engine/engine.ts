@@ -1287,8 +1287,10 @@ export function runChecks(doc: any, rawHtml: string, pageUrl: string, lang: "he"
   for (const pass of [1, 2])
   for (const a of all) {
     if (statement.found) break;
-    if (tag(a) !== "a") continue;
+    const btn = tag(a) === "button" || attr(a, "role") === "button";
+    if (tag(a) !== "a" && !btn) continue;
     const h = (attr(a, "href") || "").trim();
+    if (!near && (STMT.test(accName(ctx, a).name) || STMT.test(h) || /negishut|nagishut|%d7%a0%d7%92%d7%99%d7%a9%d7%95%d7%aa/i.test(h))) near = true;
     if (!h || h.startsWith("#") || /^javascript:/i.test(h)) continue;
     const n = norm(accName(ctx, a).name);
     let sameSite = true;
@@ -1299,7 +1301,6 @@ export function runChecks(doc: any, rawHtml: string, pageUrl: string, lang: "he"
       sameSite = lh === ph || root(lh) === root(ph) || lh.endsWith("." + ph) || ph.endsWith("." + lh);
     } catch { /* relative or odd href: treat as same site */ }
     const explicit = /הצהרת\s*(ה)?נגישות|accessibility statement|erklärung zur barrierefreiheit|déclaration d.accessibilité|declaración de accesibilidad|dichiarazione di accessibilità|toegankelijkheidsverklaring/i.test(n);
-    if (!explicit && /נגישות|accessibility|negishut|nagishut|%d7%a0%d7%92%d7%99%d7%a9%d7%95%d7%aa/i.test(n + " " + h)) near = true;
     if ((pass === 1 && explicit) || (pass === 2 && sameSite && (STMT_TEXT.test(n) || STMT_PATH.test(h)))) {
       statement = { found: true, href: h.slice(0, 200), text: n.slice(0, 80) };
       break;
