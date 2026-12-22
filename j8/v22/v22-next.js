@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '23.0.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '23.0.2', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -740,7 +740,13 @@
      answered in place. Below them, for now: leads and the project board as they were, without the money line. The old Progress screen
      stays at #progress. Revert: send 'home' back to vProgress in render(). */
   var HOMEV = 'Home 1';
-  function batchOf(k) { var x = k.extra || {}; if (x.batch) return String(x.batch); var m = /\bbatch\s+([a-z0-9]+(?:-[a-z0-9]+)+)\b/i.exec(String(k.title || '') + ' ' + String(k.action || '')); return m && /\d/.test(m[1]) ? m[1] : null; }
+  function batchOf(k, has) {   /* the batch the step's own words name first (extra.batch can be an older batch), and only one with drafts ready */
+    var L = [], re = /\bbatch\s+([a-z0-9]+(?:-[a-z0-9]+)+)\b/ig, m, txt = String(k.title || '') + ' ' + String(k.action || '');
+    while ((m = re.exec(txt))) if (/\d/.test(m[1])) L.push(m[1]);
+    if ((k.extra || {}).batch) L.push(String(k.extra.batch));
+    for (var i = 0; i < L.length; i++) if (!has || has[L[i]]) return L[i];
+    return null;
+  }
   function tShow(k) { return clean(String(k.title || '').replace(/\s*\((?:batch|group)\s+[\w-]+\)/ig, '').replace(/\s+(?:batch|group)\s+[a-z0-9]+(?:-[a-z0-9]+)+\b/ig, '')); }   /* no internal ids on screen */
   function whenTxt(ts) {
     var d0 = day(Date.now()), d1 = day(ts), hm = safe(function () { return new Date(ts).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: TZ }); }, '');
@@ -761,10 +767,10 @@
     }).filter(function (x) {
       var id = (/[?&]id=([^&#\s]+)/.exec(String(x.k.link || '')) || [])[1], ex = x.k.extra || {};
       if (id) linked[decodeURIComponent(id)] = 1; if (ex.approval_id) linked[ex.approval_id] = 1;
-      var b = batchOf(x.k); if (b && byB[b]) { if (seenB[b]) return false; seenB[b] = 1; }   /* one row per batch */
+      var b = batchOf(x.k, byB); if (b) { if (seenB[b]) return false; seenB[b] = 1; }   /* one row per batch */
       return true;
     }).map(function (x) {
-      var b = batchOf(x.k), B = b && byB[b], go = NaN;
+      var b = batchOf(x.k, byB), B = b && byB[b], go = NaN;
       if (B) { used[b] = 1; B.forEach(function (a) { var h = t(a.hold_until); if (!isNaN(h) && h > Date.now() && (isNaN(go) || h < go)) go = h; }); }
       var mr = Number((x.k.extra || {}).money_rank);
       return { x: x, b: B ? b : null, n: B ? B.length : 0, go: go, r: [x.late ? 0 : x.today ? 1 : x.old ? 3 : 2, x.k.sev === 'r' ? 0 : 1, isNaN(mr) ? 999 : mr, -(B ? B.length : 0)] };
