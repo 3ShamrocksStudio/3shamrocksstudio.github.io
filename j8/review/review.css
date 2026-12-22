@@ -350,3 +350,7 @@ details.full summary{cursor:pointer;min-height:44px;display:flex;align-items:cen
 .ctx .lnk{color:var(--royal);font-weight:600}
 @media (max-width:560px){.ctx .cx{grid-template-columns:1fr;gap:0}.ctx dt{font-size:11px}}
 .ctx .cxf{display:block;margin-top:2px}
+.ctx .cxl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 16px}
+.ctx .cxl li{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-bottom:1px solid var(--line);line-height:1.35}
+.ctx .cxl li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctx .cxl li a{flex:none;font-size:13px}
