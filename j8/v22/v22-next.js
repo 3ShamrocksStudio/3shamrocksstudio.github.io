@@ -595,7 +595,8 @@
     {
       var wk = work(p), f = flow(p.id), full;
       S.open['pgx:' + p.id] = true; full = projRow(p, 'pgx'); delete S.open['pgx:' + p.id];
-      var inner = (/<div class="det"[\s\S]*<\/div><\/li>$/.exec(full) || [''])[0].replace(/<\/li>$/, '').replace(stageLine(p), '');
+      var inner = (/<div class="det"[\s\S]*<\/div><\/li>$/.exec(full) || [''])[0].replace(/<\/li>$/, '').replace(stageLine(p), '')
+      inner = inner.replace(/\s*\((?:batch|group)\s+[a-z0-9]+(?:-[a-z0-9]+)+\)/gi, '').replace(/\b(batch|group)\s+[a-z0-9]*\d[a-z0-9]*(?:-[a-z0-9]+)+\b/gi, '$1');   /* 23.2.0: no internal ids on screen */
       det = '<div class="drill">'
         + '<div class="facts">'
         + '<div><span>Stage</span><b>' + (g ? (g.i + 1) + ' of ' + g.N + ', ' + esc(g.ST[g.i]) : 'Not set') + '</b>' + (g && g.i < g.N - 1 ? '<small>Next: ' + esc(g.ST[g.i + 1]) + '</small>' : '') + '</div>'
@@ -763,7 +764,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     return '<li class="pl2 ' + ot.c + (op ? ' open' : '') + '"><button type="button" class="pline" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '">'
       + logoHtml(p)
       + '<span class="pn"><span class="nm" dir="auto">' + esc(short(p.name)) + (w.c === 'you' ? ' <em class="yb">You' + (w.n ? ' ' + w.n : '') + '</em>' : '') + '</span>'
-      + '<span class="nx" dir="auto">' + (nx ? 'Next: ' + esc(cut(nx, 90)) : 'Next step not set') + '</span></span>'
+      + '<span class="pnx" dir="auto">' + (nx ? 'Next: ' + esc(cut(nx, 90)) : 'Next step not set') + '</span></span>'
       + '<span class="ps">' + (g ? esc(g.ST[g.i]) + ' <small>' + (g.i + 1) + ' of ' + g.N + '</small>' : 'Stage not set') + '</span>'
       + '<span class="pd" dir="auto">' + esc(cut(last, 64)) + '</span>'
       + '<span class="pt ' + ot.c + '" title="' + esc(ot.why) + '">' + esc(ot.w) + '</span>' + chev() + '</button>'

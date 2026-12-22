@@ -434,7 +434,7 @@ a{color:var(--ink)}
 .chg .note,.chg .mine{flex-basis:100%}
 
 /* 23.1.0 (22 Dec 2026): Leads moving. Six stages in a row, each a count; tap one to see who is in it. Hot marks a stage that waits on you. */
-.pipe>h2{font:800 21px/1.2 "Heebo",sans-serif;color:var(--ink);letter-spacing:-.01em}
+.pipe>h2,.projs>h2{font:800 21px/1.2 "Heebo",sans-serif;color:var(--ink);letter-spacing:-.01em}
 .stages{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;counter-reset:st}
 .stg2{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:76px;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);position:relative}
 .stg2 b{font:800 26px/1.05 "Heebo",sans-serif;color:var(--ink)}
@@ -467,7 +467,7 @@ a{color:var(--ink)}
 .pn{grid-area:pn;min-width:0;display:flex;flex-direction:column;gap:2px}
 .pn .nm{font:700 15px/1.3 "Heebo",sans-serif;color:var(--ink)}
 .pn .yb{font-style:normal;font:700 11px/1 "Heebo",sans-serif;color:#B23A0E;background:#FFE6DA;border-radius:999px;padding:3px 7px;margin-inline-start:6px;vertical-align:2px}
-.pn .nx{font-size:13px;line-height:1.35;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pn .pnx{font-size:13px;line-height:1.35;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ps{grid-area:ps;font-size:13px;color:var(--ink-2)}
 .ps small{color:var(--ink-3);font-size:12px}
 .pd{grid-area:pd;font-size:13px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
