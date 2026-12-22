@@ -11,6 +11,17 @@
   /* PASTE MORNING LINKS HERE ↓ pilot = one-time · s_m/m_m/l_m = monthly "הוראת קבע" links · s_y/m_y/l_y = annual prepay — then set mode: 'link' */
   var PAY = { mode: 'placeholder', links: { pilot: '', s_m: '', m_m: '', l_m: '', s_y: '', m_y: '', l_y: '' }, endpoint: '' };
 
+  /* ═══ 1b. REQUESTS: demo requests and orders are saved in the studio's own database, and a card opens in J8NIX.
+     If the save fails for any reason the caller gets false and falls back to email, so no buyer is lost. */
+  var REQ = { url: 'https://otkvebgrdiayjnqrytrn.supabase.co/rest/v1/rpc/command_intake_submit', key: 'sb_publishable_ZSMgkwuVwKwqrMgEIlG4Nw_-CmQ_Yct' };
+  function sendRequest(d) {
+    if (!REQ.url || !W.fetch) return Promise.resolve(false);
+    var ctl = W.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ctl) ctl.abort(); }, 9000);
+    return fetch(REQ.url, { method: 'POST', signal: ctl ? ctl.signal : undefined, headers: { 'Content-Type': 'application/json', apikey: REQ.key },
+      body: JSON.stringify({ p_kind: d.kind, p_name: d.name, p_org: d.org, p_role: d.role || '', p_email: d.email, p_phone: d.phone || '', p_notes: d.notes || '', p_updates: !!d.updates, p_hp: d.hp || '' }) })
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { clearTimeout(t); return !!(j && j.ok); }, function () { clearTimeout(t); return false; });
+  }
+
   /* ═══ 2. ANALYTICS — empty = off. ga4: existing SH✡MER GA4 id (G-…) · clarity: Microsoft Clarity project id ═══ */
   var ANALYTICS = { ga4: '', clarity: '' };
 
@@ -133,7 +144,7 @@
   }
 
   W.SC = { PAY: PAY, PLANS: PLANS, COUNCIL: COUNCIL, PILOT_CREDIT: PILOT_CREDIT, monthly: monthly, saving: saving, VAT: VAT, CONTACT: CONTACT, ils: ils, withVat: withVat,
-    councilPrice: councilPrice, track: track, variant: variant, startPayment: startPayment, toast: toast,
+    councilPrice: councilPrice, track: track, variant: variant, startPayment: startPayment, sendRequest: sendRequest, toast: toast,
     copy: copy, mailto: mailto, sget: sget, sset: sset, _buffer: buffer };
 
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', applyAB); else applyAB();

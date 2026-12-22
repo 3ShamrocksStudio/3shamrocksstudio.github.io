@@ -9,9 +9,9 @@
 <title>SH✡MER Command · הזמנה</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@300..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alef:wght@700&family=Frank+Ruhl+Libre:wght@700&family=Heebo:wght@300..900&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="../../assets/shomer-pilot/favicon.png">
-<link rel="stylesheet" href="../assets/sc.css">
+<link rel="stylesheet" href="../assets/sc.css?v=1222">
 <style>
 .cbar{background:var(--n1);color:var(--tx0);border-bottom:1px solid rgba(245,200,64,.25)}
 .cbar .topbar{height:68px}
@@ -178,7 +178,7 @@
     <div class="main">
       <a class="back" href="../#plans">→ חזרה לתוכניות</a>
       <h1 id="h1">הזמנת <span class="sh">SH<i>✡</i>MER Command</span></h1>
-      <p class="sub" id="sub">שלוש דקות, ואתם בפנים.</p>
+      <p class="sub" id="sub">שלוש דקות, וההזמנה אצלנו.</p>
 
       <ol class="stepper" id="stepper" aria-label="שלבי ההזמנה">
         <li data-s="1"><span class="n">1</span><span class="lbl">תוכנית</span></li>
@@ -197,7 +197,7 @@
 
       <!-- STEP 2 · details (purchase) -->
       <section class="panel" id="s2" hidden aria-labelledby="s2-t">
-        <h2 id="s2-t">פרטים לחשבונית ולגישה ללוח<small>הפרטים נשארים בדפדפן שלכם עד שתבחרו לשלוח אותם.</small></h2>
+        <h2 id="s2-t">פרטים לחשבונית ולגישה ללוח<small>הפרטים נשלחים רק כשתשלחו את ההזמנה בשלב הבא.</small></h2>
         <form id="f2" novalidate>
           <div class="grid2">
             <div class="field"><label for="org">שם הקהילה / היישוב <span class="req">*</span></label><input class="input" id="org" name="org" required autocomplete="organization"></div>
@@ -224,6 +224,7 @@
           <label class="check"><input type="checkbox" id="c-100"><span>ידוע לי ש־<span class="sh">SH<i>✡</i>MER</span> הוא כלי קהילתי ואינו מחליף את <bdi class="nw">100 · 101 · 102</bdi>.</span></label>
         </div>
         <div class="paybox"><span id="pay-l">תשלום מאובטח דרך Morning (חשבונית ירוקה):</span><span class="methods"><span>Visa / Mastercard</span><span data-once>Bit</span><span data-once>Apple Pay</span><span data-once>Google Pay</span></span></div>
+        <p id="pay-next" hidden style="margin-top:18px;font-size:16px;color:var(--ink2)">אחרי השליחה תקבלו במייל הצעת מחיר מסודרת וקישור לתשלום מאובטח. לא משלמים בעמוד הזה.</p>
         <p class="err" id="e3" role="alert"></p>
         <div class="nav2"><button type="button" class="btn-ghost" data-back="2">→ חזרה</button><span class="sp"></span><button type="button" class="btn" id="pay">לתשלום מאובטח</button></div>
         <p style="margin-top:16px;font-size:15px;color:var(--ink3)">מעדיפים העברה בנקאית או הזמנת רכש? <button type="button" class="altpay" id="alt">לסיכום הזמנה להדפסה</button></p>
@@ -232,9 +233,8 @@
       <!-- placeholder state: no payment account connected yet -->
       <section class="state" id="soon" hidden aria-live="polite">
         <svg class="ico" viewBox="0 0 52 52" aria-hidden="true" style="color:var(--ink);--duo:var(--g3);--hexf:rgba(224,168,40,.14);--hexs:rgba(224,168,40,.55);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><use href="#hex"/><use href="#i-alert" x="10" y="10" width="32" height="32"/></svg>
-        <span class="stage-flag">בקרוב</span>
-        <h2>התשלום יופעל בקרוב — בינתיים שלחו את ההזמנה במייל ונחזור תוך יום</h2>
-        <p>התשלום המקוון עוד לא מחובר. שום פרט תשלום לא נאסף, ושום דבר לא נשלח מהעמוד הזה. שלחו לנו את ההזמנה מתיבת המייל שלכם, ודייב יחזור אליכם תוך יום עסקים עם קישור לתשלום וחשבונית.</p>
+        <h2 id="soon-h">שלחו את ההזמנה במייל</h2>
+        <p id="soon-p">ההזמנה עוד לא נשלחה, ולא נאסף שום פרט תשלום. שלחו אותה מתיבת המייל שלכם, ודייב יחזור אליכם בתוך יום עסקים עם הצעת מחיר מסודרת וקישור לתשלום מאובטח.</p>
         <div class="acts">
           <a class="btn" id="soon-mail" href="#" data-track="lead_order_email">שליחת ההזמנה במייל</a>
           <button type="button" class="btn-ghost" id="soon-copy">העתקת סיכום ההזמנה</button>
@@ -293,7 +293,7 @@
   </div>
 </footer>
 
-<script src="../assets/sc.js"></script>
+<script src="../assets/sc.js?v=1222"></script>
 <script>
 (function(){
   'use strict';
@@ -329,6 +329,8 @@
     }).join('');
   }
   function payBox(){ var m=lic()&&period==='month';
+    var key=plan==='pilot'?'pilot':plan+(m?'_m':'_y'), live=(SC.PAY.mode==='link'&&SC.PAY.links[key]&&!credit())||SC.PAY.mode==='api';
+    $('pay').textContent=live?'לתשלום מאובטח':'שליחת ההזמנה'; document.querySelector('.paybox').hidden=!live; $('pay-next').hidden=!!live;
     $('pay-l').textContent=m?'הוראת קבע חודשית מאובטחת דרך Morning (חשבונית ירוקה):':'תשלום מאובטח דרך Morning (חשבונית ירוקה):';
     document.querySelectorAll('[data-once]').forEach(function(x){ x.hidden=m; }); }
 
@@ -370,7 +372,7 @@
     var council=(n==='q');
     $('stepper').hidden=council;
     $('h1').innerHTML=council?'הצעת מחיר · <span class="sh">SH<i>✡</i>MER Command</span>':'הזמנת <span class="sh">SH<i>✡</i>MER Command</span>';
-    $('sub').textContent=council?'דקה אחת, והצעה מסודרת להדפסה בידיים שלכם.':'שלוש דקות, ואתם בפנים.';
+    $('sub').textContent=council?'דקה אחת, והצעה מסודרת להדפסה בידיים שלכם.':'שלוש דקות, וההזמנה אצלנו.';
     if(council){ plan='council'; $('sq').hidden=false; summary(); SC.track('checkout_step',{n:'quote'}); return; }
     step=n; $('s'+n).hidden=false; stepper(n); $('credit-row').hidden=(plan==='pilot'); summary();
     if(n===3) $('s3-sub').textContent=pname()+' · '+$('org').value.trim();
@@ -419,16 +421,21 @@
   $('pay').addEventListener('click',function(){
     var ok=$('c-terms').checked&&$('c-100').checked;
     $('e3').textContent=ok?'':'נא לאשר את שתי ההצהרות כדי להמשיך'; if(!ok) return;
-    var o=order(), btn=$('pay'); btn.setAttribute('aria-disabled','true');
+    var o=order(), btn=$('pay'); if(btn.disabled) return; btn.disabled=true; btn.setAttribute('aria-disabled','true');
+    function free(){ btn.disabled=false; btn.removeAttribute('aria-disabled'); }
     SC.startPayment(o).then(function(r){
-      btn.removeAttribute('aria-disabled');
-      if(r!=='placeholder') return;
+      if(r!=='placeholder'){ free(); return; }
+      return SC.sendRequest({kind:o.plan==='pilot'?'pilot':'licence',name:o.contact,org:o.org,role:o.role,email:o.email,phone:o.phone,
+        notes:o.plan_name+' · '+ils(o.total)+' כולל מע"מ · משלם: '+o.payer+(o.tax_id?' ('+o.tax_id+')':'')+' · תושבים: '+o.residents+(o.credit?' · קיזוז פיילוט '+ils(o.credit):'')}).then(function(saved){ free();
+      if(saved){ $('soon-h').textContent='ההזמנה התקבלה'; $('soon-p').textContent='דייב יחזור אליכם בתוך יום עסקים עם הצעת מחיר מסודרת וקישור לתשלום מאובטח. לא נאסף שום פרט תשלום.'; $('soon-mail').hidden=true; }
+      SC.track('order_request',{plan:o.plan,saved:saved});
       hideAll(); $('soon').hidden=false; stepper(3);
       $('soon-mail').href=SC.mailto('הזמנת SH✡MER Command · '+o.org, orderText(o)+'\nנשמח לקישור לתשלום.\n');
       $('soon-copy').onclick=function(){ SC.copy(orderText(o)); };
       $('soon-preview').href='../welcome/?preview=1&plan='+encodeURIComponent(o.plan)+'&org='+encodeURIComponent(o.org);
       $('soon').scrollIntoView({block:'start',behavior:'smooth'});
-    }).catch(function(){ btn.removeAttribute('aria-disabled'); $('e3').textContent='לא הצלחנו לפתוח את עמוד התשלום. נסו שוב, או כתבו ל־'+SC.CONTACT; });
+      });
+    }).catch(function(){ free(); $('e3').textContent='לא הצלחנו לפתוח את עמוד התשלום. נסו שוב, או כתבו ל־'+SC.CONTACT; });
   });
 
   /* ── printable documents ── */
