@@ -2,27 +2,21 @@
    J8NIX Timeline 2.0.0 (22 Dec 2026, staging). Trail Map on the J8NIX mission board (3SDS 6.1). Heebo 800 for headings.
    Colour logic, one meaning each: temperature is distance from today. Done and settled = cool. Today and your move = the hottest warm.
    The next milestones = a lighter warm. Far goals = deep violet. Late = red. Dashed = not reached yet; dashed warm = proposed.
-   Three colour options for Dave to choose from (A is my pick); each keeps J8NIX royal and the light page, and adds warm tones.
+   Two colour options for Dave to choose from (A is my pick; research notes in timeline-palette.md); each keeps J8NIX royal and the light page, and adds warm tones.
    Every text colour below passes 4.5:1 on its background. Phone first: the mission line runs down; from 900 px it runs across. */
 .tl{
   --cool:#2AB9FF;--cool-ink:#0B2A6B;--cool-soft:#E3F5FF;
-  --hot:#EE5A24;--hot-ink:#B23A0E;--hot-soft:#FFE6DA;
-  --warm:#F5C84B;--warm-ink:#8A6200;--warm-mark:#5C3F00;--warm-soft:#FFF6DC;
+  --hot:#E4532B;--hot-ink:#B23A0E;--hot-soft:#FFE6DA;
+  --warm:#F5C84B;--warm-ink:#8A6200;--warm-mark:#5C3F00;--warm-soft:#FFF6DC;--warm-line:#B8860B;
   --far:#5A2FC2;--dest:#2E2373;--late:#C8283A;
   --tl-page:var(--page);
   max-width:1180px;margin:0 auto;padding:20px 16px 48px}
 html[data-pal="b"] .tl{
-  --cool:#2FB7C9;--cool-ink:#063A40;--cool-soft:#E2F6F8;
-  --hot:#F29100;--hot-ink:#8F4E00;--hot-soft:#FFF0D6;
-  --warm:#9B59F7;--warm-ink:#5A2FC2;--warm-mark:#fff;--warm-soft:#F1EAFE;
-  --far:#2A44C6;--dest:#2E2373}
-html[data-pal="c"] .tl{
-  --cool:#00C2A8;--cool-ink:#00332D;--cool-soft:#DDF7F3;
-  --hot:#FF6A3D;--hot-ink:#A8431D;--hot-soft:#FFE9E0;
-  --warm:#2A44C6;--warm-ink:#2A44C6;--warm-mark:#fff;--warm-soft:#E8ECFB;
-  --far:#9B59F7;--dest:#2E2373;--tl-page:#F1EFFA}
-html[data-pal="c"] body{background:#F1EFFA}
-html[data-pal="c"] .tl .k-now,html[data-pal="c"] .tl .k-today{background:linear-gradient(135deg,#F5C84B,#FF6A3D 60%);border-color:#FF6A3D}
+  --cool:#1FA7B8;--cool-ink:#052F35;--cool-soft:#E0F4F6;
+  --hot:#F2A20C;--hot-ink:#8A4B00;--hot-soft:#FFF1D6;
+  --warm:#FF9E6B;--warm-ink:#A2461A;--warm-mark:#4A1A00;--warm-soft:#FFEEE4;--warm-line:#D9743F;
+  --far:#7B2D8E;--dest:#3A1450}
+html[data-pal="b"] .tl .k-now,html[data-pal="b"] .tl .k-today{color:#3D2200}
 
 .tl-head{margin:4px 0 18px}
 .tl-head h1{margin:0;font:800 clamp(28px,3.8vw,42px)/1.06 "Heebo",sans-serif;letter-spacing:-.02em;color:var(--ink)}
@@ -52,9 +46,9 @@ html[data-pal="c"] .tl .k-now,html[data-pal="c"] .tl .k-today{background:linear-
 .stop{position:relative;padding:2px 0 20px 46px;min-height:46px}
 .stop>.pin{position:absolute;left:4px;top:2px}
 .stop>.k-now,.stop>.k-dest{left:0;top:0}
-.stop::before{content:"";position:absolute;left:14px;top:16px;bottom:-4px;border-left:3px dashed var(--warm)}
+.stop::before{content:"";position:absolute;left:14px;top:16px;bottom:-4px;border-left:3px dashed var(--warm-line)}
 .stop.s-done::before{border-left:3px solid var(--cool)}
-.stop.s-now::before{border-left:3px solid;border-image:linear-gradient(var(--hot),var(--warm)) 1}
+.stop.s-now::before{border-left:3px solid;border-image:linear-gradient(var(--hot),var(--warm-line)) 1}
 .stop.s-far::before{border-left-color:var(--far)}
 .stop:last-child::before{display:none}
 .sd{display:block;font:600 13px/1.3 "Heebo",sans-serif;color:var(--ink-3)}
@@ -158,9 +152,9 @@ html[data-pal="c"] .tl .k-now,html[data-pal="c"] .tl .k-today{background:linear-
   .stop{padding:0 6px;min-height:0;display:flex;flex-direction:column;align-items:center;text-align:center}
   .stop>.pin,.stop>.k-now,.stop>.k-dest{position:relative;left:auto;top:auto;margin:4px 0 10px}
   .stop>.k-now,.stop>.k-dest{margin:0 0 6px}
-  .stop::before{left:50%;right:-50%;top:14px;bottom:auto;border-left:0;border-top:3px dashed var(--warm)}
+  .stop::before{left:50%;right:-50%;top:14px;bottom:auto;border-left:0;border-top:3px dashed var(--warm-line)}
   .stop.s-done::before{border-left:0;border-top:3px solid var(--cool)}
-  .stop.s-now::before{border-left:0;border-top:3px solid;border-image:linear-gradient(90deg,var(--hot),var(--warm)) 1}
+  .stop.s-now::before{border-left:0;border-top:3px solid;border-image:linear-gradient(90deg,var(--hot),var(--warm-line)) 1}
   .stop.s-far::before{border-top-color:var(--far)}
   .sw{font-size:15px}
   .pr{grid-template-columns:minmax(240px,330px) 1fr;align-items:center;gap:24px}

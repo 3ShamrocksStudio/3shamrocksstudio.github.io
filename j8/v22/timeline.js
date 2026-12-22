@@ -1,5 +1,5 @@
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
-   J8NIX Timeline 2.0.0 (22 Dec 2026, staging, not linked from the live J8NIX yet).
+   J8NIX Timeline 2.1.0 (22 Dec 2026, staging, not linked from the live J8NIX yet).
    Goal line: J8NIX for Dave Markovich. J8NIX is about finishing work: in a few seconds he sees when everything started, what is done,
    where each product, tool and process stands today, what to do now, what comes next, and which milestones should be done today,
    tomorrow, in 1 week and in 1, 2, 6 and 12 months. The $16M destination stays as the far flag. No money totals on this screen.
@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   var TZ = 'Asia/Jerusalem', DAY = 864e5;
-  var DST = ['Idea', 'Building', 'Ready to test', 'Testing with users', 'Selling', 'Paying customers'];
+  var DST = ['Concept', 'Build', 'Staged', 'Validate', 'Monetize', 'Paying'];   /* J8NIX's own stage names (J8.projects.STAGES) */
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function t(x) { if (!x) return NaN; var s = String(x); if (/^\d{4}-\d{2}-\d{2}$/.test(s)) s += 'T12:00:00+02:00'; return Date.parse(s); }
@@ -38,7 +38,7 @@
   function msLabel(txt) {   /* a milestone, worded as the work it stands for */
     txt = String(txt || ''); var m = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(txt);
     if (m && /[₪$€]|\d+k\b/i.test(m[1])) return cap(m[2]);
-    return cap(m ? m[1] : txt);
+    return cap(txt);
   }
   function stageOf(p) {
     var names = Array.isArray(p.stages) && p.stages.length ? p.stages : DST, n = names.length, s = Number(p.stage);
@@ -63,9 +63,11 @@
       if (!isNaN(s) && (isNaN(started) || s < started)) { started = s; startedBy = short(p.name); }
       doneAll += Number(x.ndone) || 0;
       (x.recent || []).forEach(function (r) { recent.push({ p: short(p.name), title: r[0], ts: t(r[1]) }); });
-      if (p.status === 'active' || p.status === 'waiting') (x.open || []).forEach(function (o) { if (/^dave$/i.test(o[2] || '') && (!o[1] || o[1] <= today)) mine.push({ p: short(p.name), title: o[0], due: o[1] }); });
     });
     recent.sort(function (a, b) { return b.ts - a.ts; }); recent = recent.slice(0, 5);
+    var nameOf = {}; all.forEach(function (p) { nameOf[p.id] = short(p.name); });
+    (D.mine || []).forEach(function (m) { if (m[2] && m[2] <= today) mine.push({ p: nameOf[m[0]] || 'Studio', title: m[1], due: m[2] }); });
+    mine.sort(function (a, b) { return String(b.due).localeCompare(String(a.due)); });
 
     /* milestones of everything that is moving or waiting */
     var MS = [];
@@ -81,13 +83,15 @@
 
     /* the mission line */
     var stops = [];
-    if (!isNaN(started)) stops.push({ kind: 'done', ts: started, top: dShort(started, now), w: 'Started', pop: { tag: 'Done', title: 'The first project started', lines: [dShort(started, now) + ': ' + startedBy + '.', 'Every product, tool and process on this page started from here.'], src: 'J8NIX steps and cards' } });
+    if (!isNaN(started)) stops.push({ kind: 'done', ts: started, top: dShort(started, now), w: 'Started', pop: { tag: 'Done', title: 'The first project started', lines: [dShort(started, now) + ': the first step logged in J8NIX, for ' + startedBy + '.'], src: 'J8NIX steps and cards' } });
     if (doneAll) stops.push({ kind: 'done', ts: recent.length ? recent[0].ts : now - DAY, top: recent.length ? 'to ' + dShort(recent[0].ts, now) : '', w: doneAll + ' steps done', pop: { tag: 'Done', title: doneAll + ' steps done so far', lines: ['The latest ones:'].concat(recent.map(function (r) { return dShort(r.ts, now) + ', ' + r.p + ': ' + r.title; })), src: 'J8NIX steps marked done' } });
     var nowLines = [];
     if (due.length) nowLines.push('Due today: ' + msLines(due).join('; ') + '.');
     if (late.length) nowLines.push('Past its date: ' + msLines(late).join('; ') + '.');
-    if (mine.length) nowLines.push('Your steps for today:'), mine.forEach(function (m) { nowLines.push(m.p + ': ' + m.title + (m.due && m.due < today ? ' (was due ' + dShort(t(m.due), now) + ')' : '')); });
-    if (D.okwait_all) nowLines.push(D.okwait_all + ' cards wait for your OK in J8NIX review: approve, change or skip each one.');
+    var dueNow = mine.filter(function (m) { return m.due === today; }), older = mine.filter(function (m) { return m.due < today; });
+    if (dueNow.length) { nowLines.push('Your steps due today:'); dueNow.forEach(function (m) { nowLines.push(m.p + ': ' + m.title); }); }
+    if (older.length) { nowLines.push(older.length + ' more of your steps from earlier days are still open. The latest:'); older.slice(0, 3).forEach(function (m) { nowLines.push(m.p + ': ' + m.title + ' (' + dShort(t(m.due), now) + ')'); }); }
+    if (D.okwait_all) nowLines.push(D.okwait_all + ' cards are ready for you in J8NIX review: approve, change or skip each one.');
     stops.push({ kind: 'now', ts: now, top: 'Today', w: due.length ? due[0].name + ': ' + due[0].label : live.length + ' projects moving', here: true,
       doNow: mine.length ? { label: 'Do now', text: mine.length + (mine.length === 1 ? ' step waits' : ' steps wait') + ' for you' } : null,
       pop: { tag: 'Now', title: 'Where we are today', lines: nowLines.length ? nowLines : ['Nothing is due today.'], src: 'J8NIX projects, steps and cards', link: D.okwait_all ? { href: '/j8/review/', text: 'Open J8NIX review' } : null } });
@@ -115,7 +119,7 @@
       var o = { label: h[0], date: dShort(end, now), kind: items.length ? (real.length ? 'set' : 'proposed') : 'none' };
       if (lead) { o.big = lead.name + ': ' + lead.label; o.sub = items.length > 1 ? '+' + (items.length - 1) + ' more' : lead.proposed ? 'proposed' : (lead.key < today ? 'past its date' : ''); }
       else if (nextUp) { o.big = 'Nothing due'; o.sub = 'Next: ' + nextUp.name + ', ' + dShort(nextUp.ts, now); }
-      else { var far = (D.plans || []).filter(function (pl) { return t(pl.deadline) > end; })[0]; o.big = 'No milestone set yet'; o.sub = far ? 'Next set: ' + String(far.goal).split(':')[0] + ', ' + mShort(t(far.deadline)) : ''; }
+      else { var far = (D.plans || []).filter(function (pl) { return t(pl.deadline) > end; })[0]; o.big = 'No milestone set yet'; o.sub = far ? 'Next: ' + cut(String(far.goal).replace(/^M\d:\s*/, '').replace(/\s+or\s.*$/, ''), 40) + ', ' + mShort(t(far.deadline)) : ''; }
       o.pop = { tag: h[0], title: items.length ? 'Should be done by ' + dShort(end, now) : 'Nothing due by ' + dShort(end, now), lines: items.length ? msLines(items) : [o.sub ? cap(o.sub) + '.' : 'No milestone is set for this time.'], src: 'J8NIX project milestones' };
       return o;
     });
@@ -125,13 +129,13 @@
       var x = w(p.id), st = stageOf(p), waiting = p.status === 'waiting', pins = [], GAP = { kind: 'gap' }, s0 = t(x.started), mts = t(p.milestone_at), pr = PR[p.id];
       pins.push(isNaN(s0) ? GAP : { kind: 'done', label: dShort(s0, now), aria: 'Started ' + dShort(s0, now), pop: { tag: 'Done', title: short(p.name) + ' started', lines: ['First step on ' + dShort(s0, now) + '.'], src: 'J8NIX steps and cards' } });
       pins.push(!x.ndone ? GAP : { kind: 'done', label: x.ndone + ' done', aria: x.ndone + ' steps done', pop: { tag: 'Done', title: x.ndone + ' steps done', lines: (x.recent || []).map(function (r) { return dShort(t(r[1]), now) + ': ' + r[0]; }), src: 'J8NIX steps marked done' } });
-      pins.push({ kind: waiting ? 'wait' : 'now', label: waiting ? 'Waiting' : 'Now', aria: 'Now: ' + st.label, pop: { tag: waiting ? 'Waiting' : 'Now', title: st.set ? st.label : short(p.name) + ' today', lines: [p.now, x.nopen ? x.nopen + ' open steps. Due first:' : ''].concat((x.open || []).map(function (o) { return o[0] + (o[1] ? ' (' + dShort(t(o[1]), now) + ')' : ''); })), src: 'J8NIX project page and steps', link: x.okwait ? { href: '/j8/review/', text: x.okwait + ' cards wait for your OK' } : null } });
+      pins.push({ kind: waiting ? 'wait' : 'now', label: waiting ? 'Waiting' : 'Now', aria: 'Now: ' + st.label, pop: { tag: waiting ? 'Waiting' : 'Now', title: st.set ? st.label : short(p.name) + ' today', lines: [p.now, x.nopen ? x.nopen + ' open steps. Due first:' : ''].concat((x.open || []).map(function (o) { return o[0] + (o[1] ? ' (' + dShort(t(o[1]), now) + ')' : ''); })), src: 'J8NIX project page and steps', link: x.okwait ? { href: '/j8/review/', text: x.okwait + ' cards to review in J8NIX' } : null } });
       pins.push(!p.next ? GAP : { kind: 'next', label: st.next || 'Next', aria: 'Next: ' + first(p.next), pop: { tag: 'Next', title: st.next ? 'Next stage: ' + st.next : 'What comes next', lines: [p.next], src: 'J8NIX project page' } });
       if (p.milestone && !isNaN(mts)) { var mk = dayKey(mts), k = mk < today ? 'late' : mk === today ? 'today' : 'flag';
-        pins.push({ kind: k, label: k === 'today' ? 'Today' : dShort(mts, now), aria: 'Milestone: ' + msLabel(p.milestone), pop: { tag: k === 'late' ? 'Past its date' : 'Milestone', title: msLabel(p.milestone), lines: [p.milestone + (msLabel(p.milestone) !== cap(p.milestone) ? '' : ''), (k === 'today' ? 'Due today, ' : k === 'late' ? 'Was due ' : 'Due ') + dShort(mts, now) + '.'], src: 'J8NIX project milestone' } }); }
+        pins.push({ kind: k, label: k === 'today' ? 'Today' : dShort(mts, now), aria: 'Milestone: ' + msLabel(p.milestone), pop: { tag: k === 'late' ? 'Past its date' : 'Milestone', title: msLabel(p.milestone), lines: [(k === 'today' ? 'Due today, ' : k === 'late' ? 'Was due ' : 'Due ') + dShort(mts, now) + '.'], src: 'J8NIX project milestone' } }); }
       else if (pr) pins.push({ kind: 'proposed', label: dShort(t(pr.at), now), aria: 'Proposed milestone: ' + pr.text, pop: { tag: 'Proposed', title: pr.text, lines: ['By ' + dShort(t(pr.at), now) + '.', 'I propose this because J8NIX has no milestone for ' + short(p.name) + ' yet. It is not approved.'], src: 'my proposal' } });
       else pins.push({ kind: 'unset', label: 'Not set', aria: 'No milestone set', pop: { tag: 'Not set', title: 'No milestone set', lines: [waiting ? 'It waits on: ' + first(p.next) : 'J8NIX has no milestone for this project yet.'], src: 'J8NIX project page' } });
-      var phrase = waiting ? 'Waiting for ' + first(p.next).replace(/^(\w)/, function (c) { return /^(Your|Their)\b/.test(first(p.next)) ? c.toLowerCase() : c.toLowerCase(); }) : phraseOf(p.now);
+      var phrase = waiting ? 'Waiting for ' + first(p.next).replace(/^\w/, function (c) { return c.toLowerCase(); }) : phraseOf(p.now);
       return { id: p.id, name: p.name, short: short(p.name), waiting: waiting, stage: st, phrase: phrase, pins: pins, okwait: x.okwait || 0, nopen: x.nopen || 0 };
     });
     var fz = frozen.map(function (p) { var m = /(Parked|Back on)\s+(\d{1,2}\s\w{3})/.exec(p.now || ''); return { name: short(p.name), when: m ? m[2] : '', pop: { tag: 'Frozen', title: p.name, lines: [p.now, p.next && !/^None/.test(p.next) ? 'To bring it back: ' + p.next : ''], src: 'J8NIX project page' } }; });
@@ -146,16 +150,18 @@
     var api = typeof J === 'function' ? J() : J, s = function (f, d) { try { var v = f(); return v == null ? d : v; } catch (e) { return d; } };
     var P = s(function () { return api.projects.list(); }, []), T = s(function () { return api.tasks.list(); }, []), A = s(function () { return api.approvals.list(); }, []);
     var work = {}, today = dayKey(Date.now()), proposed = {};
-    P.forEach(function (p) { work[p.id] = { started: null, nall: 0, ndone: 0, recent: [], open: [], nopen: 0, okwait: 0 }; if (p.extra && p.extra.milestone_proposed) proposed[p.id] = p.extra.milestone_proposed; });
+    P.forEach(function (p) { work[p.id] = { started: null, nall: 0, ndone: 0, recent: [], open: [], nopen: 0, okwait: 0 }; var mp = p.milestone_proposed || (p.extra && p.extra.milestone_proposed); if (mp) proposed[p.id] = mp; });
     T.forEach(function (x) { var w = work[x.project_id]; if (!w) return; w.nall++; if (x.created_at && (!w.started || x.created_at < w.started)) w.started = x.created_at;
       if (x.status === 'done') { w.ndone++; if (x.done_at) w.recent.push([x.title, String(x.done_at).slice(0, 10)]); }
       else if (!/^(cancelled|killed|dropped)$/.test(x.status || '')) { w.nopen++; w.open.push([x.title, x.due || null, x.owner || '']); } });
-    var okAll = 0;
-    A.forEach(function (a) { if (a.status === 'pending') { okAll++; if (work[a.product]) work[a.product].okwait++; } var w = work[a.product], c = a.created; if (!w || !c || !/^\d{4}/.test(c)) return; var iso = new Date(Date.parse(c)).toISOString(); if (!w.started || iso < w.started) w.started = iso; });
+    var okAll = 0, ALIAS = { services: 'p-services', 'site-fix': 'p-services', a11y: 'p-a11y' }, mine = [];
+    T.forEach(function (x) { if (/^dave$/i.test(x.owner || '') && x.status !== 'done' && !/^(cancelled|killed|dropped)$/.test(x.status || '')) mine.push([x.project_id || null, x.title, x.due || null]); });
+    A.forEach(function (a) { var held = Date.parse(a.hold_until || '') > Date.now(), pid = work[a.product] ? a.product : ALIAS[a.product];
+      if (a.status === 'pending' && !held) { okAll++; if (work[pid]) work[pid].okwait++; } var w = work[a.product], c = a.created; if (!w || !c || !/^\d{4}/.test(c)) return; var iso = new Date(Date.parse(c)).toISOString(); if (!w.started || iso < w.started) w.started = iso; });
     Object.keys(work).forEach(function (k) { var w = work[k]; w.recent.sort(function (a, b) { return String(b[1]).localeCompare(String(a[1])); }); w.recent = w.recent.slice(0, 3);
       w.open.sort(function (a, b) { return (/^dave$/i.test(b[2]) - /^dave$/i.test(a[2])) || String(a[1] || '9').localeCompare(String(b[1] || '9')); }); w.open = w.open.slice(0, 3); });
     var plans = s(function () { return api.plans.list(); }, []).filter(function (p) { return /^M[35]:/.test(p.goal || ''); });
-    return { projects: P.map(function (p) { return { id: p.id, name: p.name, status: p.status, stage: p.stage, order: p.order, now: p.now, next: p.next, milestone: p.milestone, milestone_at: p.milestone_at, stages: p.extra && p.extra.stages }; }), work: work, proposed: proposed, plans: plans.map(function (p) { return { id: p.id, goal: p.goal, deadline: p.deadline, chosen_at: p.chosen_at }; }), okwait_all: okAll };
+    return { projects: P.map(function (p) { return { id: p.id, name: p.name, status: p.status, stage: p.stage, order: p.order, now: p.now, next: p.next, milestone: p.milestone, milestone_at: p.milestone_at, stages: p.stages || (p.extra && p.extra.stages) }; }), work: work, proposed: proposed, mine: mine, plans: plans.map(function (p) { return { id: p.id, goal: p.goal, deadline: p.deadline, chosen_at: p.chosen_at }; }), okwait_all: okAll };
   }
 
   /* ---------- render ---------- */
@@ -184,7 +190,7 @@
     M.lanes.forEach(function (p) {
       var np = p.pins.length, ni = p.pins.findIndex(function (x) { return x.kind === 'now' || x.kind === 'wait'; });
       o += '<li class="pr' + (p.waiting ? ' wait' : '') + '"><div class="pn"><b>' + esc(p.short) + '</b><em>' + esc((p.waiting ? 'Waiting. ' : '') + p.stage.label) + '</em><span>' + esc(p.phrase) + '</span>'
-        + (p.okwait ? '<a class="okc" href="/j8/review/">' + p.okwait + ' wait for your OK</a>' : '') + '</div><ol class="tlmini" style="--n:' + np + '">';
+        + (p.okwait ? '<a class="okc" href="/j8/review/">' + p.okwait + ' cards to review</a>' : '') + '</div><ol class="tlmini" style="--n:' + np + '">';
       p.pins.forEach(function (x) { if (x.kind === 'gap') { o += '<li class="mp mk-gap" aria-hidden="true"></li>'; return; } var id = add(x.pop); o += '<li class="mp mk-' + x.kind + '">' + pinHtml(x.kind, id, x.aria) + '<span class="ml">' + esc(x.label) + '</span></li>'; });
       o += '</ol></li>';
     });
@@ -199,7 +205,8 @@
   function mount(root, M) {
     var r = html(M); root.innerHTML = r.html;
     var dlg = root.querySelector('#tl-pop');
-    root.addEventListener('click', function (e) {
+    if (root._tlClick) root.removeEventListener('click', root._tlClick);
+    root._tlClick = function (e) {
       var b = e.target.closest('[data-tl]'); if (!b) { if (e.target === dlg) dlg.close(); return; }
       var p = r.pops[Number(b.getAttribute('data-tl'))]; if (!p) return;
       var tag = dlg.querySelector('.tag'); tag.textContent = p.tag; tag.className = 'tag t-' + String(p.tag).toLowerCase().replace(/[^a-z]+/g, '-');
@@ -208,9 +215,10 @@
       dlg.querySelector('.pl2').innerHTML = p.link ? '<a href="' + esc(p.link.href) + '">' + esc(p.link.text) + '</a>' : '';
       dlg.querySelector('.ps').textContent = p.src ? 'Source: ' + p.src : '';
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
-    });
+    };
+    root.addEventListener('click', root._tlClick);
     return r;
   }
 
-  window.J8TL = { VER: '2.0.1', model: model, fromJ: fromJ, html: html, mount: mount };
+  window.J8TL = { VER: '2.1.0', model: model, fromJ: fromJ, html: html, mount: mount };
 })();
