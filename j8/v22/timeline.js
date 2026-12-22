@@ -24,7 +24,7 @@
   function ils(n) { return '₪' + Math.round(n).toLocaleString('en-US'); }
   function k(n, cur) { cur = cur || '₪'; if (n >= 1e6) return cur + (n / 1e6).toFixed(n % 1e6 ? 1 : 0).replace(/\.0$/, '') + 'M'; if (n >= 1e3) return cur + (n / 1e3).toFixed(n % 1e3 >= 100 ? 1 : 0).replace(/\.0$/, '') + 'k'; return cur + Math.round(n); }
   function addMonths(ms, m) { var d = new Date(ms); d.setMonth(d.getMonth() + m); return d.getTime(); }
-  function first(s) { s = String(s || '').trim(); var m = /^(.+?[.!?])(\s|$)/.exec(s); return m ? m[1] : s; }
+  function first(s) { s = String(s || '').trim(); var m = /^(.+?(?<!\bincl|\be\.g|\betc|\bvs)[.!?])(?=\s+[A-Z0-9\u20aa\u0590-\u05ff]|$)/.exec(s); s = m ? m[1] : s; return /^[a-z][a-z]/.test(s) ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
   function clean(s) { return String(s || '').replace(/\s*\((card|task|id)\s[^)]*\)/gi, '').trim(); }   /* internal card ids stay out of what Dave reads */
   function byWho(b) { b = String(b || ''); if (/J8NIX app/i.test(b)) return 'you, in the J8NIX app'; b = b.replace(/^Dave\b/, 'you'); return b.replace(/\s*\(.*\)$/, '').split('\u00b7')[0].trim() || 'you'; }
   function cut(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s; }
