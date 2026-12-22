@@ -1,5 +1,5 @@
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
-   J8NIX Timeline 2.7.0 (22 Dec 2026, staging). Trail Map on the J8NIX mission board (3SDS 6.1). Heebo 800 for headings.
+   J8NIX Timeline 2.8.0 (22 Dec 2026, staging). Trail Map on the J8NIX mission board (3SDS 6.1). Heebo 800 for headings.
    Colour logic, one meaning each: temperature is distance from today. Done and settled = cool. Today and your move = the hottest warm.
    The next milestones = a lighter warm. Far goals = deep violet. Late = red. Dashed = not reached yet; dashed warm = proposed.
    Two colour options for Dave to choose from (A is my pick; research notes in timeline-palette.md); each keeps J8NIX royal and the light page, and adds warm tones.
@@ -233,3 +233,7 @@ html[data-pal="b"] body{background:linear-gradient(180deg,#FFF6E6 0,#F2F5FC 560p
 .tl-proj .tlkey{margin:-6px 0 10px}
 .tl .tlkey .pin{width:14px;height:14px;border-width:2px;box-shadow:none}
 @media (min-width:900px){.stop .dn{max-width:none;white-space:normal;font-size:12px}}
+.tl .k-jnow{background:var(--hot-soft);border:3px solid var(--warm-ink);color:var(--warm-ink)}
+.tl .tlkey .k-nextst{background:var(--card);border-color:var(--royal)}
+.tl .tlkey .pin svg{width:10px;height:10px}
+@media (min-width:900px){.route{grid-template-columns:repeat(var(--b),minmax(0,1fr)) minmax(0,1.9fr) repeat(var(--a),minmax(0,1fr))}.stop .dn{font-size:13px}}
