@@ -398,3 +398,10 @@ a.lnk.leave{font-weight:600}
   .item > .allb{grid-column:1 / -1}
   .item:has(> .allb) .view{grid-row:2 / 5}
 }
+
+/* 1.32.0: every business on its own line, no inner scroll */
+.ctx .cxs.cxall{max-height:none;overflow:visible}
+.ctx .cxall .cxw{grid-template-columns:1fr}
+.ctx .cxall .cxw .cxp{-webkit-line-clamp:unset;display:block}
+.ctx .cxall .cxn{justify-content:flex-start;gap:12px;flex-wrap:wrap}
+.ctx .cxm .lnk{font-size:12px;font-weight:600}
