@@ -93,7 +93,7 @@ Return JSON:
    Only real names. Never include tips, questions, selection criteria, headings, categories or descriptions (e.g. "האם יש להם התמחות דיגיטלית?", "זמינות ושירות", "משרדי בוטיק לעצמאים"). If an answer gives no names, return an empty list.
    Hebrew abbreviations inside a name (ד"ר, רו"ח, עו"ד, בע"מ) must be written with the gershayim character ״ (U+05F4), e.g. ד״ר, never with a straight double quote, so the name stays whole.
 2. knows: in answer D, "yes" if it describes this specific business with concrete details, "partial" if only vague or generic statements or heavy hedging, "no" if it says it does not know it or talks about something else.
-3. knowledge_summary: one or two short, plain Hebrew sentences saying what answer D claims about the business. If it claims nothing, say that. No dashes.
+3. knowledge_summary: one or two short, plain Hebrew sentences saying what answer D claims about the business. If it claims nothing, say that. Call it "ה-AI", never by its letter. No dashes.
 4. ai_facts: concrete facts answer D states about this business. Empty when not stated.
 5. site_facts: the same facts as stated in text E, copied from E. Empty when E is silent.
 6. differences: only where answer D states a fact about this business and text E clearly states a different fact for the same field (city/address, services/type of business, phone, name). ai_claim is a short exact quote from D, site_text a short exact quote from E. If D says it does not know the business, return an empty list. Never guess.`;
@@ -121,6 +121,8 @@ function strictMention(answer: string, business: string, extra: string[]): boole
   return sig.filter((t) => words.has(t)).length >= Math.max(1, Math.ceil(sig.length * 0.6));
 }
 const str = (v: any, n = 200) => (typeof v === "string" ? noDash(v.trim()).slice(0, n) : "");
+// the four answers have letters only inside the prompt: a reader never sees "answer D"
+const noLetter = (s: string) => s.replace(/([\u05d0-\u05ea]?)תשובה\s*["'״׳]?[A-D]["'״׳]?(?![A-Za-z])/g, (_m, p) => p ? p + "תשובה" : "התשובה").replace(/\banswer [A-D]\b/gi, "the answer");
 const strList = (v: any, n = 15) => (Array.isArray(v) ? v.map((x) => str(x, 80)).filter(Boolean).slice(0, n) : []);
 
 function siteText(html: string) {
@@ -181,7 +183,7 @@ async function runGuestList(business: string, city: string, field: string, site:
       .filter((d: any) => d.ai_claim && d.site_text && quoted(d.ai_claim, ak) && quoted(d.site_text, text))
       .slice(0, 6);
   }
-  const ai = aiChecks({ business, city, field, phrasings, knowQ: qk, knowAnswer: ak, knows, knowledgeSummary: an ? str(an.knowledge_summary, 400) : "", siteRead: !!text, differences });
+  const ai = aiChecks({ business, city, field, phrasings, knowQ: qk, knowAnswer: ak, knows, knowledgeSummary: an ? noLetter(str(an.knowledge_summary, 400)) : "", siteRead: !!text, differences });
   const sc = siteChecks({ business, city, field, finalUrl: home.url, status: home.status, html: home.text, headers: home.headers, robots, fetchError: home.error });
   const checks = ordered([...ai, ...sc]);
   const total = score(checks);
@@ -204,7 +206,7 @@ async function runGuestList(business: string, city: string, field: string, site:
   const v1 = {
     v: 1, checked_at: new Date().toISOString(), model, method: METHOD_V,
     question_rec: p0.q, answer_rec: p0.answer, rec_names: p0.names.slice(0, 15), rec_position: p0.position, rec_mentioned: p0.mentioned,
-    question_know: qk, answer_know: ak, knows, knowledge_summary: an ? str(an.knowledge_summary, 400) : "",
+    question_know: qk, answer_know: ak, knows, knowledge_summary: an ? noLetter(str(an.knowledge_summary, 400)) : "",
     ai_facts: ff(an?.ai_facts, false), site: { given: true, ok: !!text, url: home.url, error: home.error || (homeOk ? null : `http_${home.status}`), has_jsonld: /application\/ld\+json/i.test(home.text || "") },
     site_facts, differences, score: total, parts: null, reasons: [],
     // what the paid pack and the next re-run compare against
