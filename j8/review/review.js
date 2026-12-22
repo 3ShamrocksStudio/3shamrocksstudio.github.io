@@ -114,7 +114,7 @@
     var pg = /\bas\s+([^@(]+?)\s+(?:\(([^)]*)\)\s*)?page\b/i.exec(a.channel || ''), ig = /as\s+(@[\w.]+)/i.exec(a.channel || '');
     var author = pg ? (pg[2] || pg[1]) : ig ? ig[1] : 'Dave Markovich', ini = pg || ig ? author.replace(/^@/, '').slice(0, 2).toUpperCase() : 'DM';
     if (kind === 'post') head = '<div class="who"><span class="av">' + esc(ini) + '</span><div><b>' + esc(author) + '</b><span>' + esc(where(a) || 'Post') + '</span></div></div>';
-    else if (a.to) head = '<div class="who"><span class="av">' + esc(String(a.to).trim().charAt(0).toUpperCase() || '@') + '</span><div><b>To ' + esc(a.to) + '</b><span>' + esc(where(a) || a.channel || '') + (heldOf(a) ? '. Goes out ' + esc(heldOf(a).replace(/^send day /, '')) + ' at ' + esc(new Date(Date.parse(a.hold_until)).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Jerusalem' })) + ', after you approve' : '') + '</span></div></div>';
+    else if (a.to) head = '<div class="who"><span class="av">' + esc(String(a.to).trim().charAt(0).toUpperCase() || '@') + '</span><div><b>To ' + esc(a.to) + '</b><span>' + esc(where(a) || a.channel || '') + (heldOf(a) && !/goes out/i.test(where(a) || '') ? '. Goes out ' + esc(heldOf(a).replace(/^send day /, '')) + ' at ' + esc(new Date(Date.parse(a.hold_until)).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Jerusalem' })) + ', after you approve' : '') + '</span></div></div>';
     else head = '<div class="who"><span class="av">J8</span><div><b>' + esc(productName(a)) + '</b><span>' + esc(where(a) || a.link || '') + '</span></div></div>';
     var subj = a.subject ? '<h3 class="subj" dir="' + dirOf(a.subject) + '">' + esc(a.subject) + '</h3>' : '';
     return '<div class="view text">' + head + subj + '<div class="body" dir="' + dirOf(body) + '">' + esc(body || 'No text. See the images and links.') + '</div>' + shots + (links ? '<div>' + links + '</div>' : '') + '</div>';
@@ -729,21 +729,29 @@
       + row(lm ? 'Why them' : 'Why', w ? (/^Their site: /.test(w) ? 'Their site:<br><bdi dir="auto" class="cxf">' + esc(w.replace(/^Their site: /, '').split(' Fits: ')[0]) + '</bdi>' + (w.indexOf(' Fits: ') > 0 ? '<br>Fits: ' + esc(short(w.split(' Fits: ')[1], 90)) : '') : esc(short(w, 140))) : '', !/^Their site: /.test(w) && (w.length > 140 || wl) ? esc(w.length > 140 ? w : '') + (wl ? (w.length > 140 ? '<br>' : '') + 'What we found: ' + esc(wl) : '') : '')
       + row('Before', before) + row('Step', lm || a.kind === 'template' || a.kind === 'post' ? esc(stepOf(a, H)) : '') + row('After you approve', esc(afterOf(a))) + row('If you leave it', 'Nothing goes out. It waits here.') + '</dl>';
   }
+  function findShort(a) { var e = exOf(a); if (e.finding_en) return plain(String(e.finding_en)); var m = /שמתי לב (?:ש)?([^\n]{6,200}?)[.?!]/.exec(String(text(a) || '')); return m ? m[1].trim() : ''; }
+  function sentToday() { var day = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jerusalem' }), n = 0, seen = {};
+    var raw = J8.raw('approvals') || {}; Object.keys(raw).forEach(function (k) { var x = raw[k]; if (!x || seen[k] || !/^(sent)$/.test(x.status || '') || !x.sent_at) return; seen[k] = 1;
+      var d = new Date(isoMs(x.sent_at)); if (!isNaN(d) && d.toLocaleDateString('en-CA', { timeZone: 'Asia/Jerusalem' }) === day && (x.kind === 'email' || mailOf(Object.assign({ id: k }, x)))) n++; }); return n; }
   function ctxBatch(b) {
-    var M = b.members || [], n = M.length, cats = {}, cities = {}, firsts = 0, fus = 0, sites = 0;
-    M.forEach(function (a) { var e = exOf(a), c = catOf(e); if (c) cats[c] = (cats[c] || 0) + 1; if (e.city) cities[plain(e.city)] = (cities[plain(e.city)] || 0) + 1; if (siteOf(a)) sites++; if (histOf(a).length) fus++; else firsts++; });
-    var top = function (o) { return Object.keys(o).sort(function (x, y) { return o[y] - o[x]; }).slice(0, 3).map(function (k) { return '<bdi>' + esc(k) + '</bdi>' + (o[k] > 1 ? ' (' + o[k] + ')' : ''); }).join(', '); };
-    var a0 = b.anchor || M[0] || {}, pn = [], cps = [];
-    M.forEach(function (a) { var p = projOf(a); if (pn.indexOf(p) < 0) pn.push(p); var cp = exOf(a).campaign; if (cp && cps.indexOf(cp) < 0) cps.push(cp); });
-    var e0 = exOf(a0), w = plain(String(e0.why || e0.offer_fit || e0.service || '')), held = M.filter(function (a) { var h = isoMs(a.hold_until); return !isNaN(h) && h > Date.now(); }), hmin = held.length ? Math.min.apply(null, held.map(function (a) { return isoMs(a.hold_until); })) : NaN;
-    var after = !isNaN(hmin) ? 'They go out from dave@3shamrocks.com at your Mac\u2019s morning run (9:11) on ' + new Date(hmin).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Asia/Jerusalem' }) + ', up to your 30 a day.' : SENDS.replace(/^After you approve, /, '').replace(/^./, function (c) { return c.toUpperCase(); });
+    var M = b.members || [], n = M.length, firsts = 0, fus = 0, fnd = 0;
+    M.forEach(function (a) { if (histOf(a).length) fus++; else firsts++; if (findShort(a)) fnd++; });
+    var pn = [], cps = []; M.forEach(function (a) { var p = projOf(a); if (pn.indexOf(p) < 0) pn.push(p); var cp = exOf(a).campaign; if (cp && cps.indexOf(cp) < 0) cps.push(cp); });
+    var held = M.filter(function (a) { var h = isoMs(a.hold_until); return !isNaN(h) && h > Date.now(); }), hmin = held.length ? Math.min.apply(null, held.map(function (a) { return isoMs(a.hold_until); })) : NaN;
+    var day = !isNaN(hmin) ? new Date(hmin).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short', timeZone: 'Asia/Jerusalem' }) : 'the next morning';
+    var st = sentToday(), cap = 30, perDay = Math.min(n, cap);
+    var when = 'From dave@3shamrocks.com at your Mac\u2019s 9:11 run on ' + esc(day) + ', ' + 'up to your ' + cap + ' a day, shared with any other approved emails' + '. Today ' + st + ' of ' + cap + ' have gone out.';
+    var ck = M.filter(function (a) { return !!exOf(a).known_contact_check; }).length;
+    var known = ck === n ? 'No trace of them in your mail or past clients. Untick anyone you know.' : ck ? ck + ' of ' + n + ' checked: no trace in your mail or past clients. ' + (n - ck) + ' not checked yet.' : 'Not checked yet against your mail and past clients.';
+    var what = n + ' ' + (firsts === n ? 'first emails' : 'emails') + (fnd * 2 > n ? ', each one names a real problem we found on their own site' : ', written the same way');
+    var who = '<ul class="cxl cxw">' + M.map(function (a) { var s0 = siteOf(a), nm = bizOf(a) || mailOf(a), f = findShort(a), pic = exOf(a).finding_picture;
+      return '<li><div class="cxn"><span dir="auto">' + esc(nm) + '</span>' + (s0 ? '<a class="lnk" dir="ltr" href="' + esc(s0) + '" data-a="win">' + esc(hostOf(s0)) + '</a>' : '') + '</div>'
+        + (f ? '<div class="cxp" dir="auto">' + esc(short(f, 110)) + '</div>' : '') + (/^https:\/\//.test(String(pic || '')) ? '<a class="lnk" href="' + esc(pic) + '" data-a="win">See it on their site</a>' : '') + '</li>'; }).join('') + '</ul>';
     return '<dl class="ctx" aria-label="About these emails">' + row('Project', esc(pn.join(', ')) + (cps.length ? ' \u00b7 ' + esc(cps.map(plain).join(', ')) : ''))
-      + row('For', n + ' businesses' + (top(cats) ? ': ' + top(cats) : '') + (top(cities) ? '. In ' + top(cities) : '') + (sites ? '. ' + sites + ' with their site linked in the list' : ''))
-      + row('Who', '<ul class="cxl">' + M.map(function (a) { var st = siteOf(a), nm = bizOf(a) || mailOf(a); return '<li><span dir="auto">' + esc(nm) + '</span>' + (st ? '<a class="lnk" dir="ltr" href="' + esc(st) + '" data-a="win">' + esc(hostOf(st)) + '</a>' : '') + '</li>'; }).join('') + '</ul>')
-      + row('People you know', (function () { var ck = M.filter(function (a) { return !!exOf(a).known_contact_check; }).length; return ck === n ? 'All ' + n + ' were checked against your mail, past clients and people notes. None of them is someone you know.' : ck ? ck + ' of ' + n + ' were checked against people you know; ' + (n - ck) + ' were not.' : 'Not checked against people you know.'; })())
-      + row('Why them', (M.filter(function (a) { return !!exOf(a).finding_en || /שמתי לב|I noticed/.test(String(text(a) || '')); }).length * 2 > n ? 'Each one has a real problem we found on their own site, named in their email (see the list below).' : '') + (w && M.every(function (a) { var x = exOf(a); return plain(String(x.why || x.offer_fit || x.service || '')) === w; }) ? ' Fits: ' + esc(short(w, 120)) : ''))
-      + row('Before', firsts === n ? 'First contact for all ' + n + '.' : fus + ' heard from you before, ' + firsts + ' are first contact. Each one shows its history in the list.')
-      + row('After you approve', esc(after)) + row('If you leave them', 'Nothing goes out. They wait here.') + '</dl>';
+      + row('What', esc(what)) + row('When', when) + row('If you leave them', 'Nothing goes out. They wait here.')
+      + row('Before', firsts === n ? 'First contact for all ' + n + '.' : fus + ' heard from you before, ' + firsts + ' are first contact.')
+      + row('People you know', esc(known))
+      + row('Who and why', who) + '</dl>';
   }
   function renderBatch(b, dir) {
     if (bfor !== b.g) { bfor = b.g; bopen = false; bnote = false; bchg = {}; }
