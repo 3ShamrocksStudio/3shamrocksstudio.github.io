@@ -769,7 +769,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
       + '<span class="pt ' + ot.c + '" title="' + esc(ot.why) + '">' + esc(ot.w) + '</span>' + chev() + '</button>'
       + (op ? '<div class="pwhy"><b>' + esc(ot.w) + ':</b> ' + esc(ot.why) + '</div>' + boardDet(p, mv, g) : '') + '</li>';
   }
-  function vProjects() {
+  function vProjHome() {
     var A = projAll(), act = A.filter(function (p) { return !p.hidden && (grp(p) === 'active' || grp(p) === 'waiting'); });
     var rk = function (p) { var o = onTime(p, moved(p)); return (waits(p).c === 'you' ? 0 : 4) + (o.c === 'bad' ? 0 : o.c === 'slow' ? 1 : o.c === 'out' ? 3 : 2); };
     act.sort(function (a, b) { return rk(a) - rk(b) || byOrder(a, b); });
@@ -921,7 +921,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var h = '<div class="hello"><h1>' + (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + ', Dave Markovich</h1><p>' + esc(d) + '</p></div>';
     h += '<div class="chg"><p><b>New:</b> Projects show each one's next step and whether it is on time or behind, with the reason.</p>' + notes('t:rq-1222-home', 'What should change on this home?', 'Tell me what to change') + '</div>';
     h += '<div class="ops">' + vNow(now, W.other) + vWait(W, rest, dr) + '</div>';
-    h += vPipe() + vProjects();
+    h += vPipe() + vProjHome();
     h += '<p class="team1"><a href="#progress">Open the old Progress screen</a><a href="#talk">Write to the team</a></p>';
     return h;
   }
