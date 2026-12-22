@@ -1278,6 +1278,11 @@ export function runChecks(doc: any, rawHtml: string, pageUrl: string, lang: "he"
   // accessibility statement
   const STMT = /הצהרת\s*נגישות|נגישות|accessibility|barrierefrei|accessibilit[ée]|accesibilidad|accessibilità|toegankelijk|tillgänglighet|dostępność/i;
   let statement: EngineResult["statement"] = { found: false };
+  // the names businesses really give the page, as a whole link text or a whole step of the address
+  const STMT_TEXT = /^\s*((מדיניות|תקנון|הצהרה על|הצהרת|הסדרי|דף|עמוד|מידע על)\s+)?ה?נגישות(\s+(האתר|באתר|ה?אתר|לאתר))?\s*$|^\s*((web\s*site|website|web|site)\s+)?accessibility(\s+(statement|policy|information|info|notice))?\s*$/i;
+  const NEG = "(?:נגישות|%d7%a0%d7%92%d7%99%d7%a9%d7%95%d7%aa)", PRE = "(?:הצהרת|%d7%94%d7%a6%d7%94%d7%a8%d7%aa|מדיניות|%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa|תקנון|%d7%aa%d7%a7%d7%a0%d7%95%d7%9f|הסדרי|%d7%94%d7%a1%d7%93%d7%a8%d7%99)";
+  const STMT_PATH = new RegExp("(^|\\/)((web-?)?accessibility([-_](statement|policy|info|information|notice))?|(hatzharat|hazharat)[-_]?(ne|na)gishut|negishut|nagishut|negishot|(?:" + PRE + "(?:[-_ ]|%20))?" + NEG + "|barrierefreiheit)(\\.\\w+)?\\/?([?#]|$)", "i");
+  let near = false; // a link that speaks of accessibility without clearly being the statement: say "check", never "missing"
   // pass 1: an explicit statement phrase wins; pass 2: loose same-site match
   for (const pass of [1, 2])
   for (const a of all) {
@@ -1294,7 +1299,8 @@ export function runChecks(doc: any, rawHtml: string, pageUrl: string, lang: "he"
       sameSite = lh === ph || root(lh) === root(ph) || lh.endsWith("." + ph) || ph.endsWith("." + lh);
     } catch { /* relative or odd href: treat as same site */ }
     const explicit = /הצהרת\s*(ה)?נגישות|accessibility statement|erklärung zur barrierefreiheit|déclaration d.accessibilité|declaración de accesibilidad|dichiarazione di accessibilità|toegankelijkheidsverklaring/i.test(n);
-    if ((pass === 1 && explicit) || (pass === 2 && sameSite && (/^\s*(נגישות|הסדרי נגישות|accessibility)\s*$/i.test(n) || /(^|\/)(accessibility(-statement)?|accessibility-policy|negishut|nagishut|negishot|%d7%a0%d7%92%d7%99%d7%a9%d7%95%d7%aa|נגישות|barrierefreiheit)(\.\w+)?\/?([?#]|$)/i.test(h)))) {
+    if (!explicit && /נגישות|accessibility|negishut|nagishut|%d7%a0%d7%92%d7%99%d7%a9%d7%95%d7%aa/i.test(n + " " + h)) near = true;
+    if ((pass === 1 && explicit) || (pass === 2 && sameSite && (STMT_TEXT.test(n) || STMT_PATH.test(h)))) {
       statement = { found: true, href: h.slice(0, 200), text: n.slice(0, 80) };
       break;
     }
@@ -1315,7 +1321,7 @@ export function runChecks(doc: any, rawHtml: string, pageUrl: string, lang: "he"
   app("a11y-statement");
   // accessibility UI in the static HTML (e.g. a widget button) hints the statement may be injected by JS
   const a11yUi = !statement.found && all.some((e) => /נגיש|accessib/i.test([attr(e, "id"), attr(e, "class"), attr(e, "title"), attr(e, "aria-label")].join(" ")));
-  if (!statement.found && (jsHeavy || a11yUi)) {
+  if (!statement.found && (jsHeavy || a11yUi || near)) {
     statement.unverified = true;
     applicable.delete("a11y-statement");
     app("a11y-statement-unverified");
