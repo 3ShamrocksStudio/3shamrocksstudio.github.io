@@ -536,3 +536,11 @@ a{color:var(--ink)}
 .pl2 .pwhy,.pl2 .drill{padding-inline-start:62px;padding-inline-end:16px}
 .pl2 .pwhy{padding-top:2px}
 .nshare{margin:2px 0 8px;font-size:13px;color:var(--ink-3)}
+/* 23.3.5 (22 Dec 2026, third review): phone shows 3 rows until Show all, texts wrap to 2 lines, the chosen stage tile has its own look */
+@media (max-width:640px){
+  .cap3>li:nth-child(n+4){display:none}
+  .now .ny{-webkit-line-clamp:3}
+  .pn .pnx{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+}
+.stg2.on,.stg2.hot.on{border-color:var(--royal);border-top-color:var(--royal);background:var(--royal-2)}
+.stg2.on b,.stg2.hot.on b{color:var(--royal)}
