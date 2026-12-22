@@ -19,9 +19,10 @@ html[data-pal="b"] .tl{
 html[data-pal="c"] .tl{
   --cool:#00C2A8;--cool-ink:#00332D;--cool-soft:#DDF7F3;
   --hot:#FF6A3D;--hot-ink:#A8431D;--hot-soft:#FFE9E0;
-  --warm:#FF8A5B;--warm-ink:#A8431D;--warm-mark:#3A1600;--warm-soft:#FFF0E8;
+  --warm:#2A44C6;--warm-ink:#2A44C6;--warm-mark:#fff;--warm-soft:#E8ECFB;
   --far:#9B59F7;--dest:#2E2373;--tl-page:#F1EFFA}
 html[data-pal="c"] body{background:#F1EFFA}
+html[data-pal="c"] .tl .k-now,html[data-pal="c"] .tl .k-today{background:linear-gradient(135deg,#F5C84B,#FF6A3D 60%);border-color:#FF6A3D}
 
 .tl-head{margin:4px 0 18px}
 .tl-head h1{margin:0;font:800 clamp(28px,3.8vw,42px)/1.06 "Heebo",sans-serif;letter-spacing:-.02em;color:var(--ink)}

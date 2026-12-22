@@ -10,7 +10,7 @@
      The data is a locked snapshot read from J8NIX on 22 Dec 2026 at 09:00 Israel time; it opens only with the key after #k= in the address,
      and the page cannot write anything. The live version reads the same tables through window.J8 (J8TL.fromJ). -->
 <link rel="stylesheet" href="v22.css?v=22.3.0">
-<link rel="stylesheet" href="timeline.css?v=2.0.1">
+<link rel="stylesheet" href="timeline.css?v=2.0.2">
 <style>.bar .pal{margin-left:auto;margin-right:14px;font:700 13px "Heebo",sans-serif;color:var(--ink-2)}</style>
 </head>
 <body>
@@ -24,7 +24,7 @@
 <footer class="tl-foot">© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</footer>
 <script src="timeline.js?v=2.0.1"></script>
 <script>
-(function(){var m=/[?&]p=([abc])/.exec(location.search),p=m?m[1]:'a',N={a:'Colour option A: Ember (my pick)',b:'Colour option B: Saffron and violet',c:'Colour option C: Dusk'};document.documentElement.setAttribute('data-pal',p);document.getElementById('pal').textContent=N[p];})();
+(function(){var m=/[?&]p=([abc])/.exec(location.search),p=m?m[1]:'a',N={a:'Colour option A: Ember (my pick)',b:'Colour option B: Saffron and violet',c:'Colour option C: Dusk (warm only on today)'};document.documentElement.setAttribute('data-pal',p);document.getElementById('pal').textContent=N[p];})();
 (async function () {
   var el = document.getElementById('tl');
   try {
