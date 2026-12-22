@@ -3,7 +3,7 @@
    Colour logic, one meaning each: temperature is distance from today. Done and settled = cool. Today and your move = the hottest warm.
    The next milestones = a lighter warm. Far goals = deep violet. Late = red. Dashed = not reached yet; dashed warm = proposed.
    Two colour options for Dave to choose from (A is my pick; research notes in timeline-palette.md); each keeps J8NIX royal and the light page, and adds warm tones.
-   Every text colour below passes 4.5:1 on its background; every line and pin edge passes 3:1 on the white card. Phone first: the mission line runs down; from 900 px it runs across. */
+   Every text colour below passes 4.5:1 on its background; every line and pin edge passes 3:1 on the white card (the not-yet line #8C93AD is 3.0:1). Phone first: the mission line runs down; from 900 px it runs across. */
 .tl{
   --cool:#2AB9FF;--cool-ink:#0B2A6B;--cool-soft:#E3F5FF;--cool-line:#1A8FCB;
   --hot:#E4532B;--hot-ink:#B23A0E;--hot-soft:#FFE6DA;--hot-line:#E4532B;
@@ -24,8 +24,21 @@ html[data-pal="b"] .tl .k-now,html[data-pal="b"] .tl .k-today{color:#3D2200}
 .tl-head h1::after{content:"";display:block;width:140px;height:6px;margin-top:12px;border-radius:3px;background:linear-gradient(90deg,var(--cool) 0 33%,var(--hot) 33% 66%,var(--warm) 66%)}
 .tl-head p{margin:12px 0 0;font-size:17px;color:var(--ink-2)}
 .tl section{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--warm);border-radius:var(--r);padding:20px 18px;margin:0 0 16px}
-.tl section.tl-main{border-top-color:var(--hot);background:linear-gradient(180deg,var(--hot-soft) 0,#fff 150px)}
-.tl section.tl-hz,.tl section.tl-proj{background:linear-gradient(180deg,var(--warm-soft) 0,#fff 130px)}
+.tl{--line-2:#8C93AD}
+.tl section.tl-main{border-top-color:var(--hot);background:linear-gradient(180deg,var(--hot-soft) 0,#FFF9F5 220px,#FFFCFA 100%)}
+.tl section.tl-hz,.tl section.tl-proj{background:linear-gradient(180deg,var(--warm-soft) 0,#FFFDF6 240px,#FFFDF8 100%)}
+.prs>.pr:nth-child(even):not(.frz){background:linear-gradient(90deg,rgba(255,230,218,.45),rgba(255,246,220,0) 70%);margin:0 -18px;padding-left:18px;padding-right:18px}
+.dn{display:block;margin-top:6px;padding:0;border:0;background:none;cursor:pointer;font:400 13px/1.35 "Heebo",sans-serif;color:var(--ink-2);text-align:inherit;text-decoration:underline;text-decoration-color:var(--hot);text-underline-offset:3px}
+.dn b{color:var(--hot-ink)}
+.fzd summary{cursor:pointer;font:700 15px/1.5 "Heebo",sans-serif;color:var(--ink-2);padding:6px 0}
+.fzd[open] summary{margin-bottom:8px}
+.tl-pop .xt{position:sticky;top:0;float:right;margin:-6px -6px 0 8px;width:36px;height:36px;border:1px solid var(--line-2);border-radius:50%;background:var(--card);font:700 20px/1 "Heebo",sans-serif;color:var(--ink);cursor:pointer;z-index:2}
+.moreb{margin:6px 0 10px;padding:8px 12px;border:1px solid var(--hot-line);border-radius:var(--r);background:var(--hot-soft);font:700 14px "Heebo",sans-serif;color:var(--hot-ink);cursor:pointer}
+.acts a.pri{display:inline-block;padding:6px 10px;border:1px solid var(--hot-ink);border-radius:var(--r);background:var(--hot-ink);font:700 13px "Heebo",sans-serif;color:#fff;text-decoration:none}
+.acts button:disabled{opacity:.5;cursor:default}
+.st.k-passed span{color:var(--late)}
+.st.k-req{border-left-color:var(--far)}
+.sr:focus{outline:2px solid var(--hot);outline-offset:2px}
 .tl section.tl-frz{border-top-color:var(--line-2)}
 .tl h2{display:flex;align-items:center;gap:10px;margin:0 0 18px;font:900 21px/1.25 "Heebo",sans-serif;letter-spacing:-.01em;color:var(--ink)}
 .tl h2::before{content:"";width:6px;height:20px;border-radius:3px;background:var(--hot)}
