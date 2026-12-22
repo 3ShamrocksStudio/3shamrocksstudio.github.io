@@ -641,10 +641,12 @@ Deno.serve(async (req) => {
     if (!b.ok) return err("license_other_domain", 403, { bound_domain: b.bound });
   }
 
-  // the free check shows one fix whole, on the visitor's own code: the most severe issue that has one
-  const gift = paid ? -1 : r.findings.slice(0, FREE_TOP).findIndex((f) => f.kind === "wcag" && f.examples.some((x) => x.after));
+  // the free fix: the most severe issue whose fix is complete as it stands, without blanks to fill in
+  const whole = (x: any) => x.after && !x.part && !/\[[^\]]+\]/.test(x.after.replace(x.before || "", ""));
+  const top = r.findings.slice(0, FREE_TOP), best = top.findIndex((f) => f.kind === "wcag" && f.examples.some(whole));
+  const gift = paid ? -1 : best >= 0 ? best : top.findIndex((f) => f.kind === "wcag" && f.examples.some((x) => x.after));
   const findings = paid ? r.findings : r.findings.slice(0, FREE_TOP).map(({ fix: _f, code: _c, examples, ...rest }, i) => {
-    const g = i === gift ? examples.findIndex((x) => x.after) : -1;
+    const g = i !== gift ? -1 : best >= 0 ? examples.findIndex(whole) : examples.findIndex((x) => x.after);
     return { ...rest, examples: examples.map((x, k) => k === g ? x : { selector: x.selector, snippet: x.snippet }), ...(i === gift ? { gift: true } : {}) };
   });
   const counts = { critical: 0, serious: 0, moderate: 0, minor: 0 } as Record<string, number>;

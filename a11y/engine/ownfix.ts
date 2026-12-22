@@ -160,6 +160,15 @@ function nearHeading(el: any): string {
   }
   return "";
 }
+/** a link to the site's own first page */
+function toHome(h: string, c: FixCtx): boolean {
+  try {
+    const u = new URL(h, c.pageUrl), host = (x: string) => new URL(x, c.pageUrl).hostname.replace(/^www\./, "");
+    return !!h && host(h) === host(c.pageUrl) && /^\/?$/.test(u.pathname) && !u.hash;
+  } catch {
+    return false;
+  }
+}
 const decode = (x: string) => {
   try {
     return decodeURIComponent(x);
@@ -355,7 +364,7 @@ function make(id: string, el: any, c: FixCtx, meta: Meta): OwnFix | null {
       // on a Hebrew page an English file name is not a description a visitor can use
       const fits = (s: string) => he && !/[\u05d0-\u05ea]/.test(s) ? "" : s;
       const w = norm(attr(el, "title")) || (link ? norm(attr(link, "title")) || norm(attr(link, "aria-label")) || pick(SITES, attr(link, "href"), he) : "") || (cap ? cut(cap, 90) : "") ||
-        (/logo/i.test(file + " " + hints(el)) && siteName(c) || "") || (link ? nearHeading(link) : "") || fits(nameFromFile(file)) || (link ? fits(fromSlug(attr(link, "href"), c.pageUrl)) : "");
+        (/logo/i.test(file + " " + hints(el)) && siteName(c) || "") || (link && toHome(attr(link, "href"), c) ? siteName(c) || (he ? "דף הבית" : "Home page") : "") || (link ? nearHeading(link) : "") || fits(nameFromFile(file)) || (link ? fits(fromSlug(attr(link, "href"), c.pageUrl)) : "");
       const blank = link ? P("Where the link goes", "לאן הקישור מוביל") : P("What the picture shows", "מה רואים בתמונה");
       return same(open(el), open(el, { set: { alt: w || blank } }), true);
     }
@@ -405,14 +414,7 @@ function make(id: string, el: any, c: FixCtx, meta: Meta): OwnFix | null {
       if (/^tel:/i.test(h)) w = (he ? "חייגו " : "Call ") + decode(h.slice(4)).replace(/[^\d+*-]/g, "");
       else if (/^mailto:/i.test(h)) w = (he ? "מייל אל " : "Email ") + decode(h.slice(7).split("?")[0]);
       else if (!w) {
-        const home = (() => {
-          try {
-            const u = new URL(h, c.pageUrl);
-            return u.origin === new URL(c.pageUrl).origin && /^\/?$/.test(u.pathname) && !u.hash;
-          } catch {
-            return false;
-          }
-        })();
+        const home = toHome(h, c);
         const slug = fromSlug(h, c.pageUrl);
         w = (home ? (he ? "דף הבית" : "Home page") : "") || pick(ACTIONS, hints(el), he) || nearHeading(el) || (he && !/[\u05d0-\u05ea]/.test(slug) ? "" : slug);
       }
