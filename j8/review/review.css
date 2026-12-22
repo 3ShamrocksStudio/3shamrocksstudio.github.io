@@ -386,3 +386,15 @@ a.lnk.leave{font-weight:600}
 /* 1.31.1: a failed save is never mistaken for a saved one */
 .rcpt.nsav{border-left:6px solid #C2410C}
 .rcpt.nsav h1{color:#9A3412}
+
+/* 1.31.3: Approve all for non-email cards sits on top across both columns */
+.allb{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.allb .allh{margin:0 0 6px;font-weight:600}
+.allb .alll{margin:0 0 10px;padding-left:20px}
+.allb .alll li{margin:4px 0}
+.allb .alll span{display:block;color:var(--ink-2);font-size:14px}
+@media (min-width:960px){
+  .item:has(> .allb){grid-template-rows:auto auto auto 1fr}
+  .item > .allb{grid-column:1 / -1}
+  .item:has(> .allb) .view{grid-row:2 / 5}
+}
