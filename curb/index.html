@@ -394,7 +394,7 @@ section.blk{padding-block:84px}
           <div><dt>Page</dt><dd>Homepage</dd></div>
           <div><dt>Checks applied</dt><dd id="r-checks">31</dd></div>
         </dl>
-        <div class="sh-acts"><button class="btn o sm" type="button" id="share" hidden>Copy link to this report</button><button class="btn o sm" type="button" id="pdf">Save as PDF</button><span class="share-msg" id="share-msg" aria-live="polite"></span></div>
+        <div class="sh-acts"><button class="btn o sm" type="button" id="share" hidden>Send this to whoever fixes your site</button><button class="btn o sm" type="button" id="pdf">Save as PDF</button><span class="share-msg" id="share-msg" aria-live="polite"></span></div>
       </header>
 
       <div class="cells">
@@ -678,7 +678,7 @@ section.blk{padding-block:84px}
   $('pdf').addEventListener('click',function(){ev('pdf');window.print();});
   $('share').addEventListener('click',function(){var u=location.href,m=$('share-msg');ev('share');
     function ok(){m.textContent='Link copied. Anyone with it sees a fresh scan of this site.';}
-    if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:'Accessibility report from Curb',url:u}).catch(function(){});return;}
+    if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:'Accessibility report from Curb',text:'Here is what Curb found on our site. Can you take a look?',url:u}).catch(function(){});return;}
     if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){m.textContent=u;});else m.textContent=u;});
   render(SAMPLE,true);
   var q=null;try{q=new URLSearchParams(location.search).get('url')}catch(x){}
