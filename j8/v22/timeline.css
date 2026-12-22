@@ -237,3 +237,4 @@ html[data-pal="b"] body{background:linear-gradient(180deg,#FFF6E6 0,#F2F5FC 560p
 .tl .tlkey .k-nextst{background:var(--card);border-color:var(--royal)}
 .tl .tlkey .pin svg{width:10px;height:10px}
 @media (min-width:900px){.route{grid-template-columns:repeat(var(--b),minmax(0,1fr)) minmax(0,1.9fr) repeat(var(--a),minmax(0,1fr))}.stop .dn{font-size:13px}}
+@media (min-width:900px){.route .stop:has(+ .s-now)::before{right:-95%}.route .s-now::before{right:-26%}.route .s-now .dn{max-width:none}}
