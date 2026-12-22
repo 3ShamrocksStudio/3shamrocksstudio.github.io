@@ -5,8 +5,8 @@
 // and POST /a11y-scan/cron (pg_cron, token in Vault) re-checks each active monitor site weekly.
 // deno-lint-ignore-file no-explicit-any
 import { DOMParser } from "jsr:@b-fuze/deno-dom@0.1.56";
-import { sitePages } from "https://raw.githubusercontent.com/3ShamrocksStudio/3shamrocksstudio.github.io/ec6efd2f03e823f37464349d7dde210ed5e66472/a11y/engine/ownfix.ts";
-import { ADVISORY, CHECK_BY_ID, ENGINE_VERSION, LEGAL, runChecks, statementTemplates, WEIGHTS } from "https://raw.githubusercontent.com/3ShamrocksStudio/3shamrocksstudio.github.io/ec6efd2f03e823f37464349d7dde210ed5e66472/a11y/engine/engine.ts";
+import { sitePages } from "https://raw.githubusercontent.com/3ShamrocksStudio/3shamrocksstudio.github.io/0e7a3ed95ff14b61d09221ccb885f39fbf75a468/a11y/engine/ownfix.ts";
+import { ADVISORY, CHECK_BY_ID, ENGINE_VERSION, LEGAL, runChecks, statementTemplates, WEIGHTS } from "https://raw.githubusercontent.com/3ShamrocksStudio/3shamrocksstudio.github.io/0e7a3ed95ff14b61d09221ccb885f39fbf75a468/a11y/engine/engine.ts";
 declare const EdgeRuntime: { waitUntil(p: Promise<unknown>): void } | undefined;
 
 const SB_URL = Deno.env.get("SUPABASE_URL") || "";
