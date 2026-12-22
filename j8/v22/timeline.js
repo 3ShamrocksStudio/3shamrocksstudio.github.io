@@ -156,7 +156,7 @@
       var x = x0, st = stageOf(p), waiting = p.status === 'waiting', pins = [], GAP = { kind: 'gap' }, s0 = t(x.started), mts = t(p.milestone_at), pr = PR[p.id];
       pins.push(isNaN(s0) ? GAP : { kind: 'done', label: dShort(s0, now), aria: 'Started ' + dShort(s0, now), pop: { tag: 'Done', title: short(p.name) + ' started', lines: ['First step on ' + dShort(s0, now) + '.'], src: 'J8NIX steps and cards' } });
       pins.push(!x.ndone ? GAP : { kind: 'done', label: x.ndone + ' done', aria: x.ndone + (x.ndone === 1 ? ' step done' : ' steps done'), pop: { tag: 'Done', title: x.ndone + (x.ndone === 1 ? ' step done' : ' steps done'), lines: (x.recent || []).map(function (r) { return dShort(t(r[1]), now) + ': ' + r[0]; }), src: 'J8NIX steps marked done' } });
-      var projPop = { tag: waiting ? 'Waiting' : 'Now', title: short(p.name) + ', ' + (st.set ? st.label.charAt(0).toLowerCase() + st.label.slice(1) : 'stage not set'), lines: [you(noMoney(dated(p.now)))], steps: steps, more: x.nopen > steps.length ? x.nopen + ' open steps in all.' : '', src: 'J8NIX project page and steps', link: x.okwait ? { href: '/j8/review/', text: x.okwait + ' cards to review in J8NIX' } : null };
+      var projPop = { tag: waiting ? 'Waiting' : 'Now', title: short(p.name) + ', ' + (st.set ? st.label.charAt(0).toLowerCase() + st.label.slice(1) : 'stage not set'), lines: [you(noMoney(dated(p.now)))], steps: steps, more: x.nopen > steps.length ? x.nopen + ' open steps in all.' : '', src: 'J8NIX project page and steps', link: x.okwait ? { href: '/j8/review/?p=' + encodeURIComponent(p.id), text: x.okwait + ' cards to review in J8NIX' } : null };
       var yoursNow = myS.some(function (q) { return !q.late && q.kind !== 'passed'; });
       pins.push({ kind: waiting ? 'wait' : yoursNow ? 'now' : 'jnow', label: waiting ? 'Waiting' : yoursNow ? 'Your move' : 'J8NIX on it', aria: 'Now: ' + st.label, pop: projPop });
       pins.push(!p.next ? GAP : { kind: 'next', label: st.next || 'Next', aria: 'Next: ' + first(p.next), pop: { tag: 'Next', title: st.next ? 'Next stage: ' + st.next : 'What comes next', lines: [you(noMoney(p.next))], src: 'J8NIX project page' } });
@@ -322,5 +322,5 @@
     return r;
   }
 
-  window.J8TL = { VER: '2.5.0', model: model, fromJ: fromJ, html: html, mount: mount };
+  window.J8TL = { VER: '2.5.1', model: model, fromJ: fromJ, html: html, mount: mount };
 })();
