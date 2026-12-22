@@ -360,3 +360,8 @@ details.full summary{cursor:pointer;min-height:44px;display:flex;align-items:cen
 .ctx .cxn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ctx .cxp{color:var(--ink-2);font-size:13px;margin-top:2px}
 .ctx + .why .whyd{display:none}
+.ctx .cxs{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:var(--r);padding:4px 10px;background:#FAFBFE}
+.ctx .cxk{display:flex;align-items:center;gap:8px;min-width:0;cursor:pointer}
+.ctx .cxk input{width:18px;height:18px;flex:none;accent-color:var(--royal)}
+.ctx .cxw li.off{opacity:.45}
+.ctx .cxh{margin:6px 0 0;font-size:12px;color:var(--ink-3)}
