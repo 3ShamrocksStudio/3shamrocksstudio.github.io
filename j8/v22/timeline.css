@@ -1,0 +1,122 @@
+/* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
+   J8NIX Timeline 1.0.0 (22 Dec 2026, staging). Trail Map on the J8NIX mission board (3SDS 6.1). J8NIX colours, one meaning each, as in the live
+   Progress home: Sky = done and progress, Royal = now and your next move, Indigo = targets and milestone flags, Red = late. Dashed = not reached yet.
+   Heebo 800 for headings. Phone first: the route runs down the page; from 900 px it runs across. */
+.tl{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+.tl-head{margin:4px 0 18px}
+.tl-head h1{margin:0;font:800 clamp(27px,3.6vw,40px)/1.08 "Heebo",sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.tl-head p{margin:8px 0 0;font-size:17px;color:var(--ink-2)}
+.tl section{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px;margin:0 0 16px}
+.tl h2{margin:0 0 18px;font:800 19px/1.25 "Heebo",sans-serif;color:var(--ink)}
+
+/* pins */
+.tl .pin{position:relative;z-index:1;width:22px;height:22px;flex:none;border-radius:50%;border:3px solid var(--indigo);background:var(--card);padding:0;display:grid;place-items:center;cursor:pointer;transition:transform .15s var(--std)}
+.tl button.pin::after{content:"";position:absolute;inset:-11px}
+.tl button.pin:hover{transform:scale(1.15)}
+.tl .pin svg{width:14px;height:14px}
+.tl .k-done{background:var(--sky);border-color:var(--sky)}
+.tl .k-now{width:30px;height:30px;background:var(--royal);border-color:var(--royal);box-shadow:0 0 0 6px var(--royal-2)}
+.tl .k-next{border-color:var(--royal);background:var(--royal-2)}
+.tl .k-plan{border-color:var(--indigo)}
+.tl .k-flag{background:var(--indigo);border-color:var(--indigo)}
+.tl .k-late{background:var(--red);border-color:var(--red)}
+.tl .k-proposed{border:3px dashed var(--ink-3)}
+.tl .k-unset{border:2px dashed var(--ink-3);background:var(--page)}
+
+/* the main route: down the page on a phone */
+.route{list-style:none;margin:0;padding:0}
+.stop{position:relative;padding:2px 0 20px 44px;min-height:46px}
+.stop>.pin{position:absolute;left:4px;top:2px}
+.stop>.k-now{left:0;top:0}
+.stop::before{content:"";position:absolute;left:14px;top:16px;bottom:-4px;border-left:3px dashed var(--line-2)}
+.stop.s-done::before{border-left-style:solid;border-color:var(--sky)}
+.stop:last-child::before{display:none}
+.sd{display:block;font:600 13px/1.3 "Heebo",sans-serif;color:var(--ink-3)}
+.sd b{color:var(--indigo);font-weight:800;margin-left:4px}
+.sw{display:block;font:700 16px/1.3 "Heebo",sans-serif;color:var(--ink)}
+.s-now .sw{color:var(--royal);font-weight:800}
+.here{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:var(--r);background:var(--royal);color:#fff;font:700 12px/1.5 "Heebo",sans-serif}
+.s-proposed .sw,.s-proposed .sd{color:var(--ink-3)}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.key .pin{width:14px;height:14px;border-width:2px;box-shadow:none;cursor:default}
+.key .k-proposed{border-width:2px}
+
+/* where we want to be */
+.hz{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hzb{width:100%;display:grid;grid-template-columns:1fr auto;grid-template-areas:"hl b" "hd hs";gap:2px 12px;align-items:baseline;text-align:left;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sky);border-radius:var(--r);padding:11px 14px;cursor:pointer;transition:transform .15s var(--std),box-shadow .15s var(--std)}
+.hzb:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(6,8,51,.08)}
+.hz li:first-child .hzb{border-left-color:var(--royal);background:var(--royal-2)}
+.hzb.h-plan{border-left-color:var(--indigo)}
+.hzb.h-proposed,.hzb.h-unset{border-left:4px dashed var(--line-2)}
+.hl{grid-area:hl;font:800 15px/1.2 "Heebo",sans-serif;color:var(--ink)}
+.hd{grid-area:hd;font-size:13px;color:var(--ink-3)}
+.hzb b{grid-area:b;font:800 17px/1.2 "Heebo",sans-serif;color:var(--ink);text-align:right}
+.hs{grid-area:hs;font-size:13px;color:var(--ink-3);text-align:right}
+.h-unset b,.h-proposed b{color:var(--ink-2)}
+.fine{margin:12px 0 0;font-size:13px;color:var(--ink-3)}
+
+/* every project */
+.prs{list-style:none;margin:0;padding:0}
+.pr{display:grid;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.pr:first-child{border-top:0;padding-top:0}
+.pn b{display:block;font:700 16px/1.3 "Heebo",sans-serif}
+.pn em{display:block;font:600 14px/1.35 "Heebo",sans-serif;font-style:normal;color:var(--royal)}
+.pr.wait .pn em{color:var(--indigo)}
+.pn span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.4;color:var(--ink-2)}
+.mini{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.mp{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0}
+.mp::before{content:"";position:absolute;left:50%;right:-50%;top:10px;border-top:2px dashed var(--line-2)}
+.mp.mk-done::before{border-top:2px solid var(--sky)}
+.mp:last-child::before{display:none}
+.mini .pin{width:20px;height:20px;border-width:2px;margin-top:1px}
+.mini .k-now{width:22px;height:22px;margin-top:0;box-shadow:0 0 0 4px var(--royal-2)}
+.mini .pin svg{width:12px;height:12px}
+.ml{margin-top:5px;max-width:100%;font-size:12px;line-height:1.2;color:var(--ink-3);white-space:nowrap}
+.m-flag .ml{color:var(--indigo);font-weight:700}
+.mk-late .ml{color:var(--red)}
+
+/* the pop-up */
+.tl-pop{border:0;border-radius:10px;padding:0;width:calc(100% - 32px);max-width:440px;color:var(--ink);background:var(--card);box-shadow:0 18px 50px rgba(6,8,51,.28)}
+.tl-pop::backdrop{background:rgba(6,8,51,.38)}
+.tl-pop form{padding:20px 20px 18px}
+.tl-pop .pt{margin:0 0 8px}
+.tag{display:inline-block;padding:3px 9px;border-radius:var(--r);font:700 12px/1.5 "Heebo",sans-serif;background:var(--indigo-2);color:var(--indigo)}
+.t-done,.t-started,.t-projection{background:var(--sky-2);color:var(--ink)}
+.t-now,.t-next,.t-today{background:var(--royal-2);color:var(--royal)}
+.t-late{background:var(--red-2);color:var(--red)}
+.t-proposed,.t-not-set,.t-later{background:var(--page);color:var(--ink-2)}
+.tl-pop h3{margin:0 0 8px;font:800 21px/1.25 "Heebo",sans-serif}
+.tl-pop .pl p{margin:0 0 8px;font-size:16px;line-height:1.45;color:var(--ink-2)}
+.tl-pop .ps{margin:10px 0 16px;font-size:13px;color:var(--ink-3)}
+.tl-pop .x{width:100%;padding:12px;border:0;border-radius:var(--r);background:var(--royal);color:#fff;font:700 16px "Heebo",sans-serif;cursor:pointer}
+.tl-foot{max-width:1180px;margin:0 auto;padding:0 16px 32px;font-size:13px;color:var(--ink-3)}
+
+@media (max-width:599px){
+  .tl-pop{margin:auto 0 0;width:100%;max-width:none;border-radius:14px 14px 0 0}
+}
+@media (min-width:760px){
+  .tl section{padding:24px 26px}
+  .hz{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .hzb{grid-template-columns:1fr;grid-template-areas:"hl" "hd" "b" "hs";border-left-width:1px;border-top:4px solid var(--sky);align-content:start;height:100%}
+  .hzb b,.hs{text-align:left}
+  .hzb b{margin-top:8px}
+  .hz li:first-child .hzb{border-left-color:var(--line);border-top-color:var(--royal)}
+  .hzb.h-plan{border-left-color:var(--line);border-top-color:var(--indigo)}
+  .hzb.h-proposed,.hzb.h-unset{border-left:1px solid var(--line);border-top:4px dashed var(--line-2)}
+}
+@media (min-width:900px){
+  .route{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+  .stop{padding:0 6px;min-height:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .stop>.pin,.stop>.k-now{position:relative;left:auto;top:auto;margin:4px 0 10px}
+  .stop>.k-now{margin:0 0 6px}
+  .stop::before{left:50%;right:-50%;top:14px;bottom:auto;border-left:0;border-top:3px dashed var(--line-2)}
+  .stop.s-done::before{border-left:0;border-top:3px solid var(--sky)}
+  .sw{font-size:15px}
+  .pr{grid-template-columns:minmax(240px,320px) 1fr;align-items:center;gap:24px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .route .stop{animation:tlIn .45s var(--std) both}
+  @keyframes tlIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){.tl *{transition:none!important;animation:none!important}}

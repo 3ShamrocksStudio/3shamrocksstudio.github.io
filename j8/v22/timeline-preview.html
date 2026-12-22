@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>J8NIX timeline preview</title>
+<!-- © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved. J8NIX Timeline 1.0.0 preview (22 Dec 2026, staging).
+     The data is a locked snapshot read from J8NIX on 22 Dec 2026 at 09:00 Israel time; it opens only with the key after #k= in the address,
+     and the page cannot write anything. The live version reads the same tables through window.J8 (J8TL.fromJ). -->
+<link rel="stylesheet" href="v22.css?v=22.3.0">
+<link rel="stylesheet" href="timeline.css?v=1.0.0">
+</head>
+<body>
+<header class="bar">
+  <div class="in">
+    <a class="brand" href="./" aria-label="J8NIX"><img src="../brand/j8nix-wordmark-2026-11-17.svg" alt="J8NIX" width="92" height="32"></a>
+    <span class="live" role="status">Data read 22 Dec, 09:00</span>
+  </div>
+</header>
+<main id="tl" tabindex="-1"><p class="tl" style="padding-top:40px">Opening the timeline…</p></main>
+<footer class="tl-foot">© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</footer>
+<script src="timeline.js?v=1.0.0"></script>
+<script>
+(async function () {
+  var el = document.getElementById('tl');
+  try {
+    var k = /[#&]k=([\w-]+)/.exec(location.hash); if (!k) throw new Error('This preview opens only with its key.');
+    var b = k[1].replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '=';
+    var keyBytes = Uint8Array.from(atob(b), function (c) { return c.charCodeAt(0); });
+    var buf = new Uint8Array(await (await fetch('tl-snap.bin?v=' + Date.now())).arrayBuffer());
+    var key = await crypto.subtle.importKey('raw', keyBytes, 'AES-GCM', false, ['decrypt']);
+    var u = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, key, buf.slice(12)));
+    var D = JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+    window.J8TL.mount(el, window.J8TL.model(D, Date.now()));
+  } catch (e) { el.innerHTML = '<p class="tl">' + String(e.message || e).replace(/</g, '&lt;') + '</p>'; }
+})();
+</script>
+</body>
+</html>
