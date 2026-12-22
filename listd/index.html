@@ -655,7 +655,7 @@ function validate(v){
   if(!v.website||!/^(https?:\/\/)?[^\s\/]+\.[^\s\/]{2,}(\/\S*)?$/i.test(v.website))bad=bad||"website",showErr("website",FIELDS.website);
   return bad;
 }
-var MSG={not_ready:"הבדיקה נפתחת בקרוב. אפשר לחזור לכאן בעוד כמה ימים.",rate_limited:"הגעתם ל-3 בדיקות היום. אפשר לבדוק שוב מחר.",busy:"היום כבר רצו הרבה בדיקות. נסו שוב מחר.",ai_unavailable:"ה-AI לא ענה הפעם. נסו שוב בעוד דקה.",origin:"הבדיקה עובדת רק מהדף הזה.",server_error:"משהו נשבר אצלי. נסו שוב בעוד דקה.",network:"אין חיבור לשרת. בדקו את האינטרנט ונסו שוב."};
+var MSG={not_ready:"הבדיקה נפתחת בקרוב. אפשר לחזור לכאן בעוד כמה ימים.",rate_limited:"הגעתם למגבלת הבדיקות להיום. אפשר לבדוק שוב מחר.",busy:"היום כבר רצו הרבה בדיקות. נסו שוב מחר.",ai_unavailable:"ה-AI לא ענה הפעם. נסו שוב בעוד דקה.",origin:"הבדיקה עובדת רק מהדף הזה.",server_error:"משהו נשבר אצלי. נסו שוב בעוד דקה.",network:"אין חיבור לשרת. בדקו את האינטרנט ונסו שוב."};
 
 var timer=null,QUIET=false;
 $("f").addEventListener("submit",function(e){

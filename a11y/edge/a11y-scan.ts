@@ -5,7 +5,7 @@
 // and POST /a11y-scan/cron (pg_cron, token in Vault) re-checks each active monitor site weekly.
 // deno-lint-ignore-file no-explicit-any
 import { DOMParser } from "jsr:@b-fuze/deno-dom@0.1.56";
-import { ADVISORY, CHECK_BY_ID, ENGINE_VERSION, LEGAL, runChecks, statementTemplates, WEIGHTS } from "https://raw.githubusercontent.com/3ShamrocksStudio/3shamrocksstudio.github.io/47fe11b0a13b7d48dcccfd3b458d1cae9556eb6b/a11y/engine/engine.ts";
+import { ADVISORY, CHECK_BY_ID, ENGINE_VERSION, LEGAL, runChecks, statementTemplates, WEIGHTS } from "https://raw.githubusercontent.com/3ShamrocksStudio/3shamrocksstudio.github.io/b5b3815f648398ccf212ce3e4645dc47c6e8d711/a11y/engine/engine.ts";
 declare const EdgeRuntime: { waitUntil(p: Promise<unknown>): void } | undefined;
 
 const SB_URL = Deno.env.get("SUPABASE_URL") || "";
@@ -607,6 +607,15 @@ Deno.serve(async (req) => {
   if (paid) {
     // a page the check can't really read gives no report, so it must not use up a key, a credit or a daily check
     if (r.score === null) return err("js_or_blocked", 422);
+    // the address opened somewhere else: brand.com to brand.co.il is plainly the same name; anything else (a host's
+    // "suspended" page, a sold domain) is never tied to the key unless the buyer types that address themselves
+    const host = baseHost(finalUrl.hostname), typed = baseHost(target.hostname);
+    const mine = tier === "credits" ? (await creditSites(keyHash)).includes(host) : (await boundDomain(keyHash)) === host;
+    if (!mine) {
+      const cur = tier === "credits" ? null : await boundDomain(keyHash);
+      if (cur) return err("license_other_domain", 403, { bound_domain: cur });
+      if (host !== typed && host.split(".")[0] !== typed.split(".")[0]) return err("moved_site", 409, { moved_to: host });
+    }
     const cap = tier === "credits" ? CREDIT_PER_KEY_DAY : PAID_PER_KEY_DAY;
     const used = await hitCounter("lic:" + keyHash, day.toISOString());
     if (used > cap) return err("license_daily_cap", 429, { cap });

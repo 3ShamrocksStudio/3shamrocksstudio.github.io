@@ -376,7 +376,7 @@ var S={he:{
   stDone:"הסתיים",stFail:"לא הצליח הפעם",
   time:function(s){return "עברו "+s+" שניות. בדרך כלל עד דקה.";},
   e:{business:"כתבו את שם העסק (2 עד 80 תווים).",city:"כתבו את העיר (2 עד 40 תווים).",category:"כתבו את התחום ברבים, למשל רופאי שיניים.",website:"כתבו את כתובת האתר, בצורה כמו example.co.il.",blocked:"את הכתובת הזו אי אפשר לבדוק. בודקים רק אתרים ציבוריים.",dns_failed:"לא מצאתי אתר בכתובת הזו. בדקו את האיות ונסו שוב."},
-  lmsg:{not_ready:"בדיקת ה-AI נפתחת בקרוב.",rate_limited:"הגעתם ל-3 בדיקות AI היום. אפשר לבדוק שוב מחר.",busy:"היום כבר רצו הרבה בדיקות AI. נסו שוב מחר.",ai_unavailable:"ה-AI לא ענה הפעם. נסו שוב בעוד דקה.",origin:"הבדיקה עובדת רק מהדף הזה.",server_error:"משהו נשבר אצלי בבדיקת ה-AI. נסו שוב בעוד דקה.",network:"אין חיבור לשרת. בדקו את האינטרנט ונסו שוב."},
+  lmsg:{not_ready:"בדיקת ה-AI נפתחת בקרוב.",rate_limited:"הגעתם למגבלת בדיקות ה-AI להיום. אפשר לבדוק שוב מחר.",busy:"היום כבר רצו הרבה בדיקות AI. נסו שוב מחר.",ai_unavailable:"ה-AI לא ענה הפעם. נסו שוב בעוד דקה.",origin:"הבדיקה עובדת רק מהדף הזה.",server_error:"משהו נשבר אצלי בבדיקת ה-AI. נסו שוב בעוד דקה.",network:"אין חיבור לשרת. בדקו את האינטרנט ונסו שוב."},
   cmsg:{rate_limited:"הגעתם למכסת בדיקות הנגישות לשעה. נסו שוב בעוד שעה.",blocked_by_site:"האתר חוסם בדיקות אוטומטיות.",js_or_blocked:"האתר נטען רק עם JavaScript או חוסם בדיקות אוטומטיות, אז לא הייתה לי גישה לקוד שלו.",timeout:"האתר לא ענה בתוך 10 שניות.",fetch_failed:"לא הצלחתי להתחבר לאתר.",http_error:"האתר החזיר שגיאה.",not_html:"הכתובת הזו היא לא דף אינטרנט.",too_large:"הדף גדול מ-3MB.",empty_page:"הדף ריק.",dns_failed:"לא מצאתי אתר בכתובת הזו.",network:"אין חיבור לשרת.",generic:"בדיקת הנגישות לא הצליחה הפעם."},
   bothFail:"שתי הבדיקות לא הצליחו הפעם. ",
   hBiz:"העסק",hSite:"האתר",hAt:"נבדק",
@@ -411,8 +411,8 @@ var S={he:{
   stmtY:"מצאתי בדף קישור להצהרת נגישות.",stmtN:"לא מצאתי בדף קישור להצהרת נגישות.",stmtU:"לא ראיתי הצהרת נגישות בקוד הדף. אולי היא נטענת אחר כך, אז בדקו בעין.",
   ovl:function(l){return "זוהה תוסף נגישות ("+l+"). תוסף לא מתקן את הקוד, והבעיות כאן נמצאו בקוד עצמו.";},
   times:function(n){return n===1?"מופע אחד בקוד העמוד":n+" מופעים בקוד העמוד";},
-  cLocked:"הקוד לתיקון: בדוח המלא של Curb.",
-  cHidden:function(n){return "ועוד "+n+" סוגי בעיות בדוח המלא של Curb, עם הקוד לתיקון כל אחת.";},
+  cLocked:"איך מתקנים, עם קוד לדוגמה: בדוח המלא של Curb.",
+  cHidden:function(n){return "ועוד "+n+" סוגי בעיות בדוח המלא של Curb, עם הסבר איך מתקנים וקוד לדוגמה.";},
   cNone:"הבדיקות האוטומטיות לא מצאו בעיות בדף הזה. זה סימן טוב, לא אישור.",
   cLaw:'בישראל, עסק שנותן שירות לציבור חייב, ברוב המקרים, שהאתר שלו יעמוד בת״י 5568 ברמה AA ושיפרסם הצהרת נגישות. <a href="'+LAW+'">מי חייב ומי פטור</a>.',
   leadH:"הדוח המלא של Listd",
@@ -473,7 +473,7 @@ var S={he:{
   stDone:"Done",stFail:"Didn't work this time",
   time:function(s){return s+" seconds so far. Usually under a minute.";},
   e:{business:"Write the business name (2 to 80 characters).",city:"Write the city (2 to 40 characters).",category:"Write your field in plural, e.g. רופאי שיניים (dentists).",website:"Write the website address, like example.co.il.",blocked:"This address can't be checked. Only public websites can.",dns_failed:"I couldn't find a site at this address. Check the spelling and try again."},
-  lmsg:{not_ready:"The AI check opens soon.",rate_limited:"You've used today's 3 AI checks. Try again tomorrow.",busy:"Lots of AI checks ran today. Try again tomorrow.",ai_unavailable:"The AI didn't answer this time. Try again in a minute.",origin:"The check only works from this page.",server_error:"Something broke on my side in the AI check. Try again in a minute.",network:"No connection to the server. Check your internet and try again."},
+  lmsg:{not_ready:"The AI check opens soon.",rate_limited:"You've reached today's limit of AI checks. Try again tomorrow.",busy:"Lots of AI checks ran today. Try again tomorrow.",ai_unavailable:"The AI didn't answer this time. Try again in a minute.",origin:"The check only works from this page.",server_error:"Something broke on my side in the AI check. Try again in a minute.",network:"No connection to the server. Check your internet and try again."},
   cmsg:{rate_limited:"You've used this hour's accessibility scans. Try again in an hour.",blocked_by_site:"This site blocks automated checks.",js_or_blocked:"The site only loads with JavaScript or blocks automated checks, so I couldn't read its code.",timeout:"The site didn't respond within 10 seconds.",fetch_failed:"I couldn't connect to the site.",http_error:"The site returned an error.",not_html:"That address isn't a web page.",too_large:"The page is larger than 3MB.",empty_page:"The page was empty.",dns_failed:"I couldn't find that site.",network:"No connection to the server.",generic:"The accessibility check didn't work this time."},
   bothFail:"Neither check worked this time. ",
   hBiz:"Business",hSite:"Website",hAt:"Checked",
@@ -508,8 +508,8 @@ var S={he:{
   stmtY:"I found a link to an accessibility statement.",stmtN:"I found no link to an accessibility statement.",stmtU:"I saw no accessibility statement in the page code. It may load later, so check by eye.",
   ovl:function(l){return "Overlay widget detected ("+l+"). A widget doesn't fix the code, and these issues were found in the code itself.";},
   times:function(n){return n===1?"1 place in the page code":n+" places in the page code";},
-  cLocked:"The code fix: in the full Curb report.",
-  cHidden:function(n){return n+" more issue types are in the full Curb report, with the code fix for each.";},
+  cLocked:"How to fix it, with sample code: in the full Curb report.",
+  cHidden:function(n){return n+" more issue types are in the full Curb report, with how to fix each one and sample code.";},
   cNone:"The automated checks found no issues on this page. A good sign, not a certificate.",
   cLaw:'In Israel, a business that serves the public must, in most cases, have a site that meets IS 5568 at level AA and publish an accessibility statement. <a href="/a11y/website-accessibility-law-israel-en.html">Who must comply and who is exempt</a>.',
   leadH:"The full Listd report",
@@ -619,7 +619,7 @@ $("f").addEventListener("submit",function(e){
     // a field the AI check refused: show it on the form, no half result
     if(!L.ok&&(L.reason==="invalid"&&L.field&&FIELDS.indexOf(L.field)>=0||L.reason==="blocked"||L.reason==="dns_failed")&&!C.ok){
       var k=L.reason==="invalid"?L.field:"website";showErr(k,L.reason==="invalid"?T("e")[k]:T("e")[L.reason]);$(k).focus();ev("check_fail");return;}
-    if(!L.ok&&!C.ok){$("fail").textContent=T("bothFail")+lErr(L)+" "+cErr(C);$("fail").hidden=false;ev("check_fail");return;}
+    if(!L.ok&&!C.ok){$("opt-curb").hidden=true;$("fail").textContent=T("bothFail")+lErr(L)+" "+cErr(C);$("fail").hidden=false;ev("check_fail");return;}
     STATE.l=L;STATE.c=C;STATE.secs=Math.round((Date.now()-t0)/1000);
     if(L.ok&&L.token){store.set("sl_last_token",L.token);}
     ev("check_done");
