@@ -31,6 +31,14 @@
 .prose .cols{margin-top:18px}
 .steps>li{margin:14px 0}
 .steps strong{display:block}
+.ask{display:grid;gap:16px;margin-top:18px}
+.ask label,.ask legend{display:block;font-weight:700;margin-bottom:6px}
+.ask input,.ask select,.ask textarea{width:100%;min-height:48px;border:1px solid var(--ink-3);border-radius:10px;padding:10px 14px;font:inherit;color:var(--ink);background:var(--bg)}
+.ask textarea{min-height:96px;resize:vertical}
+.ask .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.ask .btn{border:0;cursor:pointer;font:inherit;font-weight:700}
+.ask .btn.ghost{border:1px solid var(--ink-3)}
+.ask-msg{min-height:1.6em;margin:0}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service","name":"נגיש בשבוע","serviceType":"הנגשת אתר אינטרנט לפי ת״י 5568","inLanguage":"he","url":"https://3shamrocks.com/a11y/fix/","areaServed":"IL","provider":{"@type":"Organization","name":"3Shamrocks Studio","url":"https://3shamrocks.com/","email":"dave@3shamrocks.com"},"offers":[{"@type":"Offer","name":"נגיש בשבוע","price":"3900","priceCurrency":"ILS","priceSpecification":{"@type":"PriceSpecification","price":"3900","priceCurrency":"ILS","valueAddedTaxIncluded":false}},{"@type":"Offer","name":"מעקב נגישות","price":"190","priceCurrency":"ILS","priceSpecification":{"@type":"UnitPriceSpecification","price":"190","priceCurrency":"ILS","unitCode":"MON","valueAddedTaxIncluded":false}}]}
@@ -61,6 +69,7 @@
       <p class="lede">אני בודק את האתר שלכם, מתקן את הבעיות בקוד עצמו, ומשאיר לכם הצהרת נגישות ודוח עם תאריך.</p>
       <div class="actions">
         <a class="btn" href="/a11y/?lang=he">בדיקה חינם עכשיו</a>
+        <a class="btn ghost" href="#contact">ספרו לי על האתר</a>
         <a class="btn ghost" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ082tbTMiwsAj5xoI3Y_H-md2nrQuqJFtpCaqk_5RIBLkznaqUv_up2mvCzU0ah2wFCivR1Beo1" target="_blank" rel="noopener">קבעו שיחה של 30 דקות<span class="sr-only"> (נפתח בחלון חדש)</span></a>
       </div>
       <p class="hint">לעסקים שהאתר שלהם צריך לעמוד בת״י 5568.</p>
@@ -160,10 +169,23 @@
 
   <section class="block" id="contact" aria-labelledby="contact-title">
     <div class="wrap"><div class="prose">
-      <h2 id="contact-title">בואו נדבר</h2>
+      <h2 id="contact-title">רוצים שאתקן? ספרו לי על האתר</h2>
+      <p>ארבע שורות, ואני חוזר אליכם עם תשובה: אם המחיר הקבוע מתאים לאתר שלכם, ומתי אפשר להתחיל. לא משלמים כלום עכשיו.</p>
+      <form class="ask" id="ask" novalidate>
+        <div><label for="q-site">כתובת האתר</label><input id="q-site" type="text" inputmode="url" dir="ltr" autocomplete="url" spellcheck="false" placeholder="example.co.il" required aria-describedby="ask-msg"></div>
+        <div class="two">
+          <div><label for="q-on">על מה האתר בנוי</label><select id="q-on"><option>לא יודעים</option><option>WordPress</option><option>Wix</option><option>Shopify</option><option>משהו אחר</option></select></div>
+          <div><label for="q-pages">כמה עמודים יש, בערך</label><select id="q-pages"><option>עד 5</option><option>6 עד 20</option><option>יותר מ-20</option><option>לא יודעים</option></select></div>
+        </div>
+        <div><label for="q-why">מה דחוף לכם (לא חובה)</label><textarea id="q-why" maxlength="600"></textarea></div>
+        <div class="actions"><button class="btn" type="submit">פתיחת מייל מוכן</button><button class="btn ghost" type="button" id="q-copy">העתקת הטקסט</button></div>
+        <p class="ask-msg" id="ask-msg" role="status" aria-live="polite"></p>
+        <p class="hint">הכפתור פותח מייל אליי בתוכנת המייל שלכם, עם מה שמילאתם. שום דבר לא נשלח ולא נשמר עד שאתם שולחים. בדרך כלל אני עונה תוך 2 ימי עבודה.</p>
+      </form>
+      <h3 style="margin-top:28px">מעדיפים לדבר?</h3>
       <p>חצי שעה של שיחה, ואתם יודעים איפה האתר שלכם עומד ומה צריך לתקן.</p>
       <div class="actions">
-        <a class="btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ082tbTMiwsAj5xoI3Y_H-md2nrQuqJFtpCaqk_5RIBLkznaqUv_up2mvCzU0ah2wFCivR1Beo1" target="_blank" rel="noopener">קבעו שיחה של 30 דקות<span class="sr-only"> (נפתח בחלון חדש)</span></a>
+        <a class="btn ghost" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ082tbTMiwsAj5xoI3Y_H-md2nrQuqJFtpCaqk_5RIBLkznaqUv_up2mvCzU0ah2wFCivR1Beo1" target="_blank" rel="noopener">קבעו שיחה של 30 דקות<span class="sr-only"> (נפתח בחלון חדש)</span></a>
         <a class="btn ghost" href="mailto:dave@3shamrocks.com?subject=%D7%A0%D7%92%D7%99%D7%A9%20%D7%91%D7%A9%D7%91%D7%95%D7%A2">כתבו לי: <span dir="ltr">dave@3shamrocks.com</span></a>
       </div>
       <p class="byline">דייב מרקוביץ׳, 3Shamrocks Studio</p>
@@ -177,6 +199,23 @@
     <p><a href="/a11y/?lang=he">בדיקת נגישות לאתר</a> · <a href="../accessibility-statement.html">הצהרת נגישות</a></p>
   </div>
 </footer>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i);},m=$("ask-msg"),q="";
+  try{q=new URLSearchParams(location.search).get("site")||"";}catch(e){}
+  if(/^[^\s<>"]{4,200}$/.test(q)&&q.indexOf(".")>0) $("q-site").value=q;
+  function ok(){var v=$("q-site").value.trim();$("q-site").removeAttribute("aria-invalid");
+    if(!/^(https?:\/\/)?[^\s\/]+\.[^\s\/]{2,}/i.test(v)){m.textContent="כתבו קודם את כתובת האתר, למשל example.co.il";$("q-site").setAttribute("aria-invalid","true");$("q-site").focus();return "";}
+    return v;}
+  function text(v){var w=$("q-why").value.trim();return "היי דייב,\n\nאנחנו מתעניינים בנגיש בשבוע.\n\nהאתר: "+v+"\nבנוי על: "+$("q-on").value+"\nעמודים: "+$("q-pages").value+(w?"\nמה דחוף: "+w:"")+"\n\nשם וטלפון לחזרה: \n";}
+  $("ask").addEventListener("submit",function(e){e.preventDefault();var v=ok();if(!v)return;
+    m.textContent="המייל אמור להיפתח עכשיו. לא נפתח? העתיקו את הטקסט ושלחו ל-dave@3shamrocks.com";
+    location.href="mailto:dave@3shamrocks.com?subject="+encodeURIComponent("נגיש בשבוע: "+v)+"&body="+encodeURIComponent(text(v).replace(/\n/g,"\r\n"));});
+  $("q-copy").addEventListener("click",function(){var v=ok();if(!v)return;var t=text(v);
+    var no=function(){m.textContent="לא הצלחתי להעתיק. כתבו לי ל-dave@3shamrocks.com";};
+    if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){m.textContent="הועתק. שלחו ל-dave@3shamrocks.com";},no);else no();});
+})();
+</script>
 <script src="/js/hits.js?v=h2" defer></script>
 </body>
 </html>

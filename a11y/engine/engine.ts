@@ -1,6 +1,7 @@
 // 3Shamrocks a11y engine: deterministic static-HTML checks based on WCAG 2.x A/AA (the basis of IS 5568).
 // Pure: takes a parsed Document (deno-dom) and returns findings. No network.
 // deno-lint-ignore-file no-explicit-any
+import { type Meta, ownFix } from "./ownfix.ts";
 
 export const ENGINE_VERSION = "1.4.0";
 
@@ -32,7 +33,7 @@ export interface Finding {
   severity: Severity;
   kind: "wcag" | "advisory" | "legal";
   count: number;
-  examples: { selector: string; snippet: string }[];
+  examples: { selector: string; snippet: string; before?: string; after?: string; check?: boolean }[];
   title: string;
   why: string;
   fix?: string;
@@ -853,7 +854,8 @@ export interface EngineResult {
   deductions: { id: string; points: number }[];
 }
 
-export function runChecks(doc: any, rawHtml: string, pageUrl: string, lang: "he" | "en"): EngineResult {
+/** own: the paid report. Up to that many places per issue, each with the fix written on the page's own code. */
+export function runChecks(doc: any, rawHtml: string, pageUrl: string, lang: "he" | "en", own = 0): EngineResult {
   const all: any[] = Array.from(doc.querySelectorAll("*"));
   const byId = new Map<string, any[]>();
   const labelsFor = new Map<string, any[]>();
@@ -872,8 +874,13 @@ export function runChecks(doc: any, rawHtml: string, pageUrl: string, lang: "he"
   const ctx: Ctx = { doc, byId, labelsFor };
   const hits: Record<string, any[]> = {};
   const applicable = new Set<string>();
-  const hit = (id: string, el: any) => {
+  const metas = new Map<string, Map<any, Meta>>(); // what the check knew when it stopped at an element
+  const hit = (id: string, el: any, meta?: Meta) => {
     (hits[id] ||= []).push(el);
+    if (own && meta) {
+      if (!metas.has(id)) metas.set(id, new Map());
+      if (!metas.get(id)!.has(el)) metas.get(id)!.set(el, meta);
+    }
   };
   const app = (id: string) => applicable.add(id);
   const vis = all.filter((el) => !notRendered(el));
@@ -1087,9 +1094,10 @@ export function runChecks(doc: any, rawHtml: string, pageUrl: string, lang: "he"
     app("empty-heading");
     app("heading-order");
     let prev = 0;
-    for (const h of heads) {
+    const noH1 = !heads.some((h) => h.lvl === 1); // then the first heading is the one to make h1, and the next one follows it
+    for (const [i, h] of heads.entries()) {
       if (!accName(ctx, h.el).name) hit("empty-heading", h.el);
-      if (prev && h.lvl > prev + 1) hit("heading-order", h.el);
+      if (prev && h.lvl > prev + 1) hit("heading-order", h.el, { level: noH1 && i === 1 ? 2 : prev + 1 });
       prev = h.lvl;
     }
   }
@@ -1158,7 +1166,7 @@ export function runChecks(doc: any, rawHtml: string, pageUrl: string, lang: "he"
       if (!n.startsWith("aria-")) continue;
       app("aria-attr-invalid");
       if (!ARIA_ATTRS.has(n.toLowerCase())) {
-        hit("aria-attr-invalid", el);
+        hit("aria-attr-invalid", el, { bad: (el.getAttributeNames?.() || []).filter((x: string) => x.startsWith("aria-") && !ARIA_ATTRS.has(x.toLowerCase())) });
         break;
       }
     }
@@ -1261,7 +1269,7 @@ export function runChecks(doc: any, rawHtml: string, pageUrl: string, lang: "he"
     const px = pxSize(st["font-size"]) || 16;
     const bold = /bold|[6-9]00/.test(st["font-weight"] || "") || ["b", "strong", "h1", "h2", "h3"].includes(tag(el));
     const large = px >= 24 || (bold && px >= 18.66);
-    if (contrast(f, b) < (large ? 3 : 4.5)) hit("color-contrast", el);
+    if (contrast(f, b) < (large ? 3 : 4.5)) hit("color-contrast", el, { fg: f as [number, number, number], bg: b as [number, number, number], need: large ? 3 : 4.5 });
   }
   // focus outline removal in inline <style>
   {
@@ -1344,6 +1352,7 @@ export function runChecks(doc: any, rawHtml: string, pageUrl: string, lang: "he"
   const overlays = OVERLAYS.filter((o) => o.re.test(blob)).map((o) => o.name);
 
   // build findings
+  const fixCtx = { doc, pageUrl, hebrew: hebrewRatio > 0.5 && heb > 40, title };
   const findings: Finding[] = [];
   const deductions: { id: string; points: number }[] = [];
   for (const def of CHECKS) {
@@ -1358,7 +1367,7 @@ export function runChecks(doc: any, rawHtml: string, pageUrl: string, lang: "he"
       severity: def.sev,
       kind,
       count: uniq.length,
-      examples: uniq.slice(0, 3).map((e) => ({ selector: cssPath(e), snippet: startTag(e) })),
+      examples: uniq.slice(0, own || 3).map((e) => ({ selector: cssPath(e), snippet: startTag(e), ...(own ? ownFix(def.id, e, fixCtx, metas.get(def.id)?.get(e)) || {} : {}) })),
       title: def.title[lang],
       why: def.why[lang],
       fix: def.fix[lang],
@@ -1411,14 +1420,14 @@ export function statementTemplates(r: EngineResult, url: string, scanDate: strin
   const lim = r.findings.filter((f) => f.kind === "wcag");
   const ul = (items: string[]) => "<ul>" + items.map((x) => "<li>" + escH(x) + "</li>").join("") + "</ul>";
   const u = escH(url), d = escH(scanDate);
-  const he = '<article class="stmt" lang="he" dir="rtl"><h3>הצהרת נגישות — {{BIZ}}</h3><p><strong>עדכון אחרון:</strong> {{DATE}}</p>' +
+  const he = '<article class="stmt" lang="he" dir="rtl"><h3>הצהרת נגישות: {{BIZ}}</h3><p><strong>עדכון אחרון:</strong> {{DATE}}</p>' +
     '<p>{{BIZ}} רואה חשיבות בשירות שוויוני ונגיש לכל הלקוחות, כולל אנשים עם מוגבלות, ופועלת להנגיש את האתר <bdi dir="ltr">' + u + "</bdi>.</p>" +
     "<h4>רמת הנגישות באתר</h4><p>אנחנו פועלים להתאים את האתר לדרישות תקן ישראלי 5568, המבוסס על הנחיות WCAG ברמה AA. ההנגשה היא תהליך מתמשך, וייתכן שחלקים באתר עדיין אינם נגישים במלואם.</p>" +
     "<h4>מה נבדק</h4><p>ב-" + d + ' נבדק העמוד <bdi dir="ltr">' + u + "</bdi> בבדיקה אוטומטית (" + checksRun + " בדיקות). בדיקה אוטומטית מזהה רק חלק מבעיות הנגישות. [מומלץ להשלים בדיקה ידנית, כולל מקלדת וקורא מסך, ולציין כאן מתי בוצעה.]</p>" +
     (okIds.length ? "<h4>מה נמצא תקין בבדיקה האוטומטית</h4><p>בבדיקה האוטומטית לא נמצאו בעיות בנושאים הבאים:</p>" + ul(okIds.map((id) => OK_LINES[id].he)) : "<h4>התאמות שבוצעו באתר</h4><p>[פרטו כאן מה הונגש באתר.]</p>") +
     (lim.length ? "<h4>מגבלות ידועות</h4><p>החלקים הבאים עדיין אינם נגישים במלואם, ואנחנו עובדים על תיקונם:</p>" + ul(lim.map((f) => CHECK_BY_ID[f.id].title.he)) : "") +
     "<h4>פניות בנושא נגישות</h4><p>נתקלתם בבעיה? נשמח לשמוע ולעזור.</p><ul><li>אחראי/ת נגישות: {{WHO}}</li><li>טלפון: {{PHONE}}</li><li>דוא״ל: {{EMAIL}}</li></ul><p>[ציינו תוך כמה ימים תינתן תשובה.]</p></article>";
-  const en = '<article class="stmt" lang="en" dir="ltr"><h3>Accessibility statement — {{BIZ}}</h3><p><strong>Last updated:</strong> {{DATE}}</p>' +
+  const en = '<article class="stmt" lang="en" dir="ltr"><h3>Accessibility statement: {{BIZ}}</h3><p><strong>Last updated:</strong> {{DATE}}</p>' +
     "<p>{{BIZ}} is committed to giving everyone, including people with disabilities, equal access to " + u + ".</p>" +
     "<h4>Accessibility level</h4><p>We are working to meet WCAG level AA (the basis of Israeli Standard 5568). Accessibility is ongoing work, and some parts of the site may not yet be fully accessible.</p>" +
     "<h4>What was checked</h4><p>On " + d + " the page " + u + " was checked with an automated test (" + checksRun + " checks). Automated checks find only part of accessibility issues. [We recommend a manual review, including keyboard and screen reader, and stating here when it was done.]</p>" +

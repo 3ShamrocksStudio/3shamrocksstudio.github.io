@@ -80,6 +80,16 @@ ol.steps li{margin-bottom:8px}
 .dirs{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
 .dirs li{border-bottom:1px solid var(--line);padding:12px 14px}
 .dirs a{font-weight:600}
+.tick{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:8px 0;min-height:44px}
+.tick input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--ink)}
+.tick span{min-width:0}
+.tick:has(input:checked) strong{text-decoration:line-through;text-decoration-thickness:2px}
+.dirs .tick{padding:0}
+.prog{background:var(--hi);padding:18px 20px;margin:16px 0 28px}
+.prog b{display:block;font-size:19px}
+.prog>span{display:block;height:12px;background:var(--paper);margin:8px 0 10px;box-shadow:inset 0 0 0 2px var(--ink)}
+.prog i{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
 .fixes{padding:0 22px 0 0}
 .fixes li{margin-bottom:14px}
 .fixes strong{display:block}
@@ -234,9 +244,22 @@ document.addEventListener("click",function(e){
   if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){});
 });
 
+/* what is already done, kept in this browser only */
+var did={};
+function loadDid(){try{did=JSON.parse(store.get("sl_done_"+token)||"{}")||{};}catch(e){did={};}}
+function tick(id,label,extra){return '<label class="tick"><input type="checkbox" data-did="'+esc(id)+'"'+(did[id]?" checked":"")+'><span><strong>'+label+"</strong>"+(extra||"")+"</span></label>";}
+function progress(){var all=document.querySelectorAll("#pack [data-did]"),n=[].filter.call(all,function(x){return x.checked;}).length,el=$("prog");if(!el||!all.length)return;
+  el.querySelector("b").textContent=n===all.length?"הכול מסומן. כל הכבוד!":"סימנתם "+n+" מתוך "+all.length+" משימות";el.querySelector("i").style.width=Math.round(n/all.length*100)+"%";}
+document.addEventListener("change",function(e){var k=e.target.getAttribute&&e.target.getAttribute("data-did");if(!k)return;if(e.target.checked)did[k]=1;else delete did[k];store.set("sl_done_"+token,JSON.stringify(did));progress();});
+/* a stable short name for a fix, so a refreshed pack keeps the ticks of the ones that stayed */
+function sid(t){var h=5381;t=String(t);for(var i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))>>>0;return "f"+h.toString(36);}
+function cutAt(t,n){t=String(t||"").trim();if(t.length<=n)return t;var c=t.slice(0,n),k=Math.max(c.lastIndexOf(". "),c.lastIndexOf("."));return k>n*0.5?c.slice(0,k+1):c.slice(0,c.lastIndexOf(" "));}
+function saveFile(name,text){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+text.replace(/\r?\n/g,"\r\n")],{type:"text/plain;charset=utf-8"}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);}
+
 function render(j,key){
-  var p=j.pack||{},h="";
+  var p=j.pack||{},h="";loadDid();
   h+='<p class="small muted">'+(j.plan==="watch"?"מעקב חודשי. החבילה עודכנה ב-"+esc(fmt(j.pack_at))+" ותתעדכן שוב אחרי "+esc(fmt(j.next_refresh))+".":"חבילת תיקון. נוצרה ב-"+esc(fmt(j.pack_at))+" לפי הבדיקה מ-"+esc(fmt(p.based_on))+".")+" שמרו את המפתח כדי לחזור לכאן.</p>";
+  h+='<div class="prog" id="prog"><b role="status"></b><span aria-hidden="true"><i></i></span><p class="small">כל דבר שעשיתם, סמנו. הסימונים נשמרים בדפדפן הזה, ואפשר להמשיך מחר.</p><button class="btn ghost" type="button" id="file">הורידו הכול בקובץ אחד</button><p class="small" style="margin:8px 0 0">קובץ טקסט למי שבנה את האתר: הקוד, הטקסטים ורשימת התיקונים.</p></div>';
 
   if(j.plan==="watch"){
     h+='<div class="card"><h2>בדיקה חוזרת</h2><p class="small">מריצים שוב את אותה בדיקה ורואים מה השתפר ומה עוד נשאר. עד 5 פעמים ביום.</p><button class="btn" type="button" id="rerun">הריצו את הבדיקה שוב</button><div id="rerun-out"></div><p class="small" style="margin:14px 0 6px">האתר משתנה, וגם ה-AI. תזכורת פעם בחודש ביומן שלכם תחזיר אתכם לכאן. אני לא שולח מיילים.</p><button class="btn ghost" type="button" id="remind">תזכורת כל חודש</button><p class="small" id="remind-msg" role="status" aria-live="polite" style="margin:8px 0 0"></p></div>';
@@ -253,7 +276,7 @@ function render(j,key){
   h+="<li><strong>Wix:</strong> בעורך, פתחו את הגדרות דף הבית, ואז SEO, ואז Advanced SEO, ואז Structured Data Markup. הוסיפו סימון חדש והדביקו את הקוד בלי התגית.</li>";
   h+="<li><strong>WordPress:</strong> התקינו תוסף שמוסיף קוד לראש הדף, למשל WPCode. צרו קטע חדש מסוג HTML במיקום Site Wide Header, והדביקו את הקוד עם התגית.</li>";
   h+="<li><strong>אתר אחר:</strong> הדביקו את הקוד עם התגית בתוך ה-head של דף הבית, או בקשו ממי שבנה את האתר.</li>";
-  h+='<li><strong>בדיקה:</strong> הכניסו את כתובת האתר ב-<a href="https://validator.schema.org/" target="_blank" rel="noopener">Schema Markup Validator<span class="sr-only"> (נפתח בחלון חדש)</span></a> וודאו שאין שגיאות.</li></ol></div>';
+  h+='<li><strong>בדיקה:</strong> הכניסו את כתובת האתר ב-<a href="https://validator.schema.org/" target="_blank" rel="noopener">Schema Markup Validator<span class="sr-only"> (נפתח בחלון חדש)</span></a> וודאו שאין שגיאות.</li></ol>'+tick("ld","הקוד נמצא באתר ועבר את הבדיקה")+"</div>";
 
   h+='<div class="sec"><h2><span class="sec-n">2</span>טקסט אודות ושאלות נפוצות</h2>';
   h+="<p>שימו את הטקסט בדף שפתוח לכולם, בלי התחברות ובלי חלון קופץ. קראו ותקנו כל פרט לפני שמפרסמים.</p>";
@@ -261,21 +284,44 @@ function render(j,key){
   var faqTxt=(p.faq||[]).map(function(f){return f.q+"\n"+f.a;}).join("\n\n");
   h+='<h3>שאלות נפוצות</h3><dl class="faq">';
   (p.faq||[]).forEach(function(f){h+="<dt>"+esc(f.q)+"</dt><dd>"+esc(f.a)+"</dd>";});
-  h+='</dl><span id="faq" hidden data-raw="'+esc(faqTxt)+'"></span><div class="row" style="margin-top:10px">'+copyBtn("faq","העתיקו את כל השאלות")+"</div></div>";
+  var faqLd=(p.faq||[]).length?'<script type="application/ld+json">\n'+JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:p.faq.map(function(f){return {"@type":"Question",name:f.q,acceptedAnswer:{"@type":"Answer",text:f.a}};})},null,2).replace(/</g,"\\u003c")+"\n<\/script>":"";
+  h+='</dl><span id="faq" hidden data-raw="'+esc(faqTxt)+'"></span><span id="faqld" hidden data-raw="'+esc(faqLd)+'"></span><div class="row" style="margin-top:10px">'+copyBtn("faq","העתיקו את כל השאלות")+(faqLd?copyBtn("faqld","העתיקו כקוד לדף השאלות"):"")+"</div>";
+  if(faqLd)h+='<p class="small" style="margin-top:8px">הקוד מתאים רק לדף שבו השאלות והתשובות עצמן מופיעות. שיניתם תשובה? שנו אותה גם בקוד.</p>';
+  h+=tick("about","הטקסט והשאלות מפורסמים באתר")+"</div>";
+
+  var ldo={};try{ldo=JSON.parse(ld);}catch(e){}
+  var desc=String(ldo.description||"").trim(),ttl=[j.business,j.category+" ב"+j.city].join(" | "),gbp=cutAt(p.about,750),fb=cutAt(desc||p.about,250);
+  var meta="<title>"+esc(ttl)+"</title>\n"+(desc?'<meta name="description" content="'+esc(cutAt(desc,155))+'">':"");
+  h+='<div class="sec"><h2>טקסט מוכן לכל מקום</h2><p>אותו עסק, באורך שמתאים לכל מקום. קראו לפני שמדביקים.</p>';
+  h+='<h3>כותרת ותיאור לדף הבית</h3><p class="small">זה מה שרואים בתוצאות החיפוש. ב-Wix וב-WordPress ממלאים את זה בהגדרות ה-SEO של הדף.</p><div class="text"><span class="small muted">כותרת</span>\n<span id="mt">'+esc(ttl)+'</span>'+(desc?'\n\n<span class="small muted">תיאור</span>\n<span id="md">'+esc(cutAt(desc,155))+'</span>':"")+'</div><div class="row">'+copyBtn("mt","העתיקו את הכותרת")+(desc?copyBtn("md","העתיקו את התיאור"):"")+"</div>"+tick("meta","הכותרת והתיאור מעודכנים");
+  h+='<h3>תיאור לפרופיל העסק בגוגל</h3><p class="small">עד 750 תווים. כאן יש '+gbp.length+'.</p><div class="text" id="gbp">'+esc(gbp)+'</div><div class="row">'+copyBtn("gbp")+"</div>"+tick("gbp","התיאור בגוגל מעודכן");
+  h+='<h3>תיאור קצר לפייסבוק ולאינדקסים</h3><div class="text" id="fb">'+esc(fb)+'</div><div class="row">'+copyBtn("fb")+"</div>";
+  var ask="היי, תודה שבחרתם ב"+j.business+". נשמח לביקורת קצרה וכנה בגוגל: איזה שירות קיבלתם, ואיך היה. זה עוזר לאנשים אחרים ב"+j.city+" להחליט. הקישור: [הדביקו כאן את הקישור לביקורות שלכם]";
+  h+='<h3>בקשת ביקורת מלקוחות</h3><p class="small">שלחו לכל הלקוחות, לא רק למרוצים. ככה גוגל מבקשת, וככה הביקורות אמינות. את הקישור מעתיקים מפרופיל העסק בגוגל, בכפתור לבקשת ביקורות.</p><div class="text" id="ask">'+esc(ask)+'</div><div class="row">'+copyBtn("ask")+"</div>"+tick("ask","ביקשתי ביקורות מהלקוחות האחרונים")+"</div>";
 
   var n=p.nap||{};
   h+='<div class="sec"><h2><span class="sec-n">3</span>שם, כתובת וטלפון: אותו דבר בכל מקום</h2>';
   h+="<p>מודלי AI לומדים מהרבה מקורות. כשהפרטים זהים בכולם, קל להם לזהות אתכם נכון. אלה הפרטים מהבדיקה שלכם:</p>";
   h+='<dl class="nap"><dt>שם</dt><dd>'+esc(n.name)+"</dd><dt>עיר</dt><dd>"+esc(n.city)+"</dd><dt>כתובת</dt><dd>"+esc(n.address||"לא מצאתי באתר")+"</dd><dt>טלפון</dt><dd dir=\"ltr\" style=\"text-align:right\">"+esc(n.phone||"לא מצאתי באתר")+"</dd>"+(n.website?'<dt>אתר</dt><dd dir="ltr" style="text-align:right">'+esc(n.website)+"</dd>":"")+"</dl>";
-  h+="<p>עברו על כל מקום ובדקו שהפרטים זהים לגמרי:</p><ul class=\"dirs\">";
-  (n.directories||[]).forEach(function(d){h+='<li><a href="'+esc(d.url)+'" target="_blank" rel="noopener">'+esc(d.name)+'<span class="sr-only"> (נפתח בחלון חדש)</span></a><div class="small muted">'+esc(d.why)+"</div></li>";});
+  var napTxt=[n.name,[n.address,n.city].filter(Boolean).join(", "),n.phone,n.website].filter(Boolean).join("\n");
+  h+='<span id="nap" hidden data-raw="'+esc(napTxt)+'"></span><div class="row" style="margin-bottom:14px">'+copyBtn("nap","העתיקו את הפרטים")+"</div>";
+  h+="<p>עברו על כל מקום, בדקו שהפרטים זהים לגמרי, וסמנו:</p><ul class=\"dirs\">";
+  (n.directories||[]).forEach(function(d){h+="<li>"+tick("d:"+d.url,esc(d.name))+'<div class="small muted">'+esc(d.why)+' <a href="'+esc(d.url)+'" target="_blank" rel="noopener">לפתוח<span class="sr-only"> את '+esc(d.name)+" (נפתח בחלון חדש)</span></a></div></li>";});
   h+="</ul></div>";
 
   h+='<div class="sec"><h2><span class="sec-n">4</span>מה לתקן, מהחשוב ביותר</h2><p>לפי הבדיקה שלכם:</p><ol class="fixes">';
-  (p.fixes||[]).forEach(function(f){h+="<li><strong>"+esc(f.title)+"</strong><span style=\"white-space:pre-wrap\">"+esc(plain(f.detail))+"</span></li>";});
+  (p.fixes||[]).forEach(function(f){h+="<li>"+tick(sid(f.title),esc(f.title))+"<span style=\"white-space:pre-wrap\">"+esc(plain(f.detail))+"</span></li>";});
   h+="</ol></div>";
 
   var box=$("pack");box.innerHTML=h;box.hidden=false;$("key-form").hidden=true;
+  progress();
+  $("file").addEventListener("click",function(){
+    var line="\n\n----------------------------------------\n\n";
+    saveFile("listd-"+String(token).slice(0,6)+".txt",["חבילת התיקון של "+j.business+", "+j.city+"\nהוכנה ב-Listd, 3shamrocks.com/listd, ב-"+fmt(j.pack_at)+". שאלות: dave@3shamrocks.com\nקראו ותקנו כל פרט לפני שמפרסמים.",
+      "מה לתקן, מהחשוב ביותר\n\n"+(p.fixes||[]).map(function(f,i){return (i+1)+". "+f.title+"\n"+plain(f.detail);}).join("\n\n"),
+      "קוד נתונים מובנים, לתוך ה-head של דף הבית\n\n"+tagged,"כותרת ותיאור לדף הבית\n\n"+meta,"אודות\n\n"+(p.about||""),"שאלות נפוצות\n\n"+faqTxt,faqLd?"קוד לדף השאלות\n\n"+faqLd:"",
+      "תיאור לפרופיל העסק בגוגל\n\n"+gbp,"תיאור קצר לפייסבוק ולאינדקסים\n\n"+fb,"שם, כתובת וטלפון, אותו דבר בכל מקום\n\n"+napTxt+"\n\n"+(n.directories||[]).map(function(d){return d.name+": "+d.url;}).join("\n"),"בקשת ביקורת מלקוחות\n\n"+ask,
+      "© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved."].filter(Boolean).join(line));});
   $("done-msg").textContent="החבילה פתוחה.";$("paid").hidden=false;
   box.focus();
   var rm=$("remind");if(rm)rm.addEventListener("click",function(){if(!window.s3cal)return;

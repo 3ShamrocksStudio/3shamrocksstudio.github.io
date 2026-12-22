@@ -5,16 +5,19 @@
 // and POST /a11y-scan/cron (pg_cron, token in Vault) re-checks each active monitor site weekly.
 // deno-lint-ignore-file no-explicit-any
 import { DOMParser } from "jsr:@b-fuze/deno-dom@0.1.56";
-import { ADVISORY, CHECK_BY_ID, ENGINE_VERSION, LEGAL, runChecks, statementTemplates, WEIGHTS } from "https://raw.githubusercontent.com/3ShamrocksStudio/3shamrocksstudio.github.io/b5b3815f648398ccf212ce3e4645dc47c6e8d711/a11y/engine/engine.ts";
+import { sitePages } from "https://raw.githubusercontent.com/3ShamrocksStudio/3shamrocksstudio.github.io/PIN/a11y/engine/ownfix.ts";
+import { ADVISORY, CHECK_BY_ID, ENGINE_VERSION, LEGAL, runChecks, statementTemplates, WEIGHTS } from "https://raw.githubusercontent.com/3ShamrocksStudio/3shamrocksstudio.github.io/PIN/a11y/engine/engine.ts";
 declare const EdgeRuntime: { waitUntil(p: Promise<unknown>): void } | undefined;
 
 const SB_URL = Deno.env.get("SUPABASE_URL") || "";
 const SB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
 const FREE_PER_HOUR = 10;
-const PAID_PER_HOUR_IP = 40;
-const PAID_PER_KEY_DAY = 10;
-const CREDIT_PER_KEY_DAY = 60; // studio credit packs: many client sites a day
+const PAID_PER_HOUR_IP = 90;
+const PAID_PER_KEY_DAY = 60; // 10 full checks a day, each of up to 6 pages of the same site
+const CREDIT_PER_KEY_DAY = 180; // studio credit packs: many client sites a day
 const FREE_TOP = 5;
+const OWN_MAX = 40; // places per issue in the paid report, each with its own fix
+const SITE_PAGES = 12; // other pages of the site offered to a buyer
 const MON_HISTORY = 30; // rows returned to the buyer
 const MON_BATCH = 5; // monitor sites re-checked per hourly cron run
 const DAY_MS = 86_400_000;
@@ -319,6 +322,9 @@ function gatePage(html: string): { doc: any } | { error: string } {
     return { error: "js_or_blocked" }; // bot-challenge stub, error stub or JS-only shell
   }
   if (textLen < 300 && challenge) return { error: "js_or_blocked" };
+  // a short refusal served as if it were the page: a score for it would be a score for the wrong page
+  if (textLen < 600 && /(request|access|ip( address)?|you)\b.{0,40}\b(blocked|denied|forbidden)|unusual (traffic|activity)|not a robot|incident id|(ray|reference|support) (id|#)/i.test(bodyText)) return { error: "blocked_by_site" };
+  if (!pageTitle && textLen < 400 && doc.querySelectorAll("body *").length < 15) return { error: "js_or_blocked" };
   return { doc };
 }
 
@@ -602,7 +608,7 @@ Deno.serve(async (req) => {
   if ("error" in gate) return err(gate.error, 422);
   const doc = gate.doc;
   const t0 = Date.now();
-  const r = runChecks(doc, page.html, page.finalUrl, lang);
+  const r = runChecks(doc, page.html, page.finalUrl, lang, paid ? OWN_MAX : 3);
   const ms = Date.now() - t0;
   if (paid) {
     // a page the check can't really read gives no report, so it must not use up a key, a credit or a daily check
@@ -629,7 +635,12 @@ Deno.serve(async (req) => {
     if (!b.ok) return err("license_other_domain", 403, { bound_domain: b.bound });
   }
 
-  const findings = paid ? r.findings : r.findings.slice(0, FREE_TOP).map(({ fix: _f, code: _c, ...rest }) => rest);
+  // the free check shows one fix whole, on the visitor's own code: the most severe issue that has one
+  const gift = paid ? -1 : r.findings.slice(0, FREE_TOP).findIndex((f) => f.kind === "wcag" && f.examples.some((x) => x.after));
+  const findings = paid ? r.findings : r.findings.slice(0, FREE_TOP).map(({ fix: _f, code: _c, examples, ...rest }, i) => {
+    const g = i === gift ? examples.findIndex((x) => x.after) : -1;
+    return { ...rest, examples: examples.map((x, k) => k === g ? x : { selector: x.selector, snippet: x.snippet }), ...(i === gift ? { gift: true } : {}) };
+  });
   const counts = { critical: 0, serious: 0, moderate: 0, minor: 0 } as Record<string, number>;
   let advisory = 0, legal = 0;
   for (const f of r.findings) {
@@ -680,7 +691,7 @@ Deno.serve(async (req) => {
     failed_count: r.findings.length,
     na_count: r.notApplicable.length,
     checks_run: checksRun,
-    ...(paid ? { passed: r.passed, not_applicable: r.notApplicable, statement_draft: statementTemplates(r, page.finalUrl, scannedAt.slice(0, 10), checksRun) } : {}),
+    ...(paid ? { site_pages: sitePages(doc, page.finalUrl, SITE_PAGES), passed: r.passed, not_applicable: r.notApplicable, statement_draft: statementTemplates(r, page.finalUrl, scannedAt.slice(0, 10), checksRun) } : {}),
     deductions: paid ? r.deductions : (() => {
       const shown = new Set(findings.map((f) => f.id));
       const vis = r.deductions.filter((d) => shown.has(d.id));
