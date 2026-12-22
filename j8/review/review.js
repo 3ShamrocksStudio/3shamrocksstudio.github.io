@@ -73,7 +73,7 @@
     var t = d.toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem' });
     return (d < new Date() ? 'Was planned for ' : 'Goes out ') + t;
   }
-  function where(a) { var c0 = String(a.channel || ''), pdf = /upload the pdf/i.test(c0); return plain(c0.replace(/\s*\((Dave posts it|[^)]*upload[^)]*)\)\s*/ig, ' ').replace(/\bDave['\u2019]s personal profile\b/i, 'your profile').replace(/\bDave['\u2019]s profile\b/i, 'your profile')).replace(/\s+,/g, ',').trim() + (pdf ? ', with a PDF' : ''); }
+  function where(a) { var c0 = String(a.channel || '').replace(/\s*\(today[\u2019']?s \d+ (?:are|is) used\)/ig, ''), pdf = /upload the pdf/i.test(c0); return plain(c0.replace(/\s*\((Dave posts it|[^)]*upload[^)]*)\)\s*/ig, ' ').replace(/\bDave['\u2019]s personal profile\b/i, 'your profile').replace(/\bDave['\u2019]s profile\b/i, 'your profile')).replace(/\s+,/g, ',').trim() + (pdf ? ', with a PDF' : ''); }
   function byHand(a) { return /dave posts it|upload the pdf|send by hand/i.test((a.channel || '') + ' ' + (a.label || '')); }
   function dirOf(t) { return /[֐-׿]/.test(String(t || '').slice(0, 200)) ? 'rtl' : 'ltr'; }
   function text(a) { return J8.approvals.textOf(a); }
@@ -714,7 +714,7 @@
     if (a.kind === 'template') return 'The wording is saved as approved. Nothing goes to anyone from this card.';
     if (a.kind === 'post') { var wn1 = when(a.scheduled_for || e.scheduled_for); return byHand(a) ? 'The text is ready for you to copy and post yourself.' : 'It is posted ' + (wn1 && /^Goes out /.test(wn1) ? wn1.replace(/^Goes out /, '') : 'at its planned time') + '. Where: ' + first(where(a) || 'social') .replace(/[.,;\s]+$/, '') + '.'; }
     if (e.send_kind === 'contact_form') return 'The team fills in the contact form on their site with this text.';
-    if (leadMail(a)) return (!isNaN(h) && h > Date.now() ? 'It goes out from dave@3shamrocks.com at your Mac\u2019s morning run (9:11) on ' + new Date(h).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Asia/Jerusalem' }) + '.' : SENDS.replace(/^After you approve, they go/, 'It goes').replace('your 30', 'your 30'));
+    if (leadMail(a)) return (!isNaN(h) && h > Date.now() ? 'It goes out from dave@3shamrocks.com at your Mac\u2019s morning run (9:11) on ' + new Date(h).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Asia/Jerusalem' }) + ', up to your 30 a day. Today ' + sentToday() + ' of 30 have gone out.' : SENDS.replace(/^After you approve, they go/, 'It goes').replace('your 30', 'your 30'));
     return 'Your OK is saved and the team carries on from it. Nothing is sent to anyone from this card.'; }
   function whyOf(a) { var e = exOf(a), fit = e.offer_fit || e.service, fm = !e.finding_en && leadMail(a) && /שמתי לב (?:ש)?[^\n]{10,220}?[.?!]/.exec(String(text(a) || '')), fd = e.finding_en || (fm ? fm[0] : ''), w = e.why || (fd ? 'Their site: ' + fd + (fit ? ' Fits: ' + fit + '.' : '') : fit ? 'Fits: ' + fit : '') || e.hold_reason || '';
     return plain(String(w || '')).split('\n')[0]; }
@@ -726,7 +726,7 @@
     var before = !lm ? '' : H.length ? H.map(function (h) { return esc(dShort(h.at) + ': ' + short(h.label, 70) + (h.st === 'sent' ? '' : ' (approved, not sent yet)') + (h.rep ? '. They replied ' + dShort(h.rep) : '. No reply yet')); }).join('<br>') : 'First contact. Nothing was sent to them before.';
     var w = whyOf(a), wl = e.finding_en && w.indexOf(plain(e.finding_en).slice(0, 30)) < 0 ? plain(e.finding_en) : '';
     return '<dl class="ctx" aria-label="About this draft">' + row('Project', esc(projOf(a)) + (e.campaign ? ' \u00b7 ' + esc(plain(e.campaign)) : '')) + row('For', who)
-      + row(lm ? 'Why them' : 'Why', w ? (/^Their site: /.test(w) ? 'Their site:<br><bdi dir="auto" class="cxf">' + esc(w.replace(/^Their site: /, '').split(' Fits: ')[0]) + '</bdi>' + (w.indexOf(' Fits: ') > 0 ? '<br>Fits: ' + esc(short(w.split(' Fits: ')[1], 90)) : '') : esc(short(w, 140))) : '', !/^Their site: /.test(w) && (w.length > 140 || wl) ? esc(w.length > 140 ? w : '') + (wl ? (w.length > 140 ? '<br>' : '') + 'What we found: ' + esc(wl) : '') : '')
+      + row(lm ? 'Why them' : 'Why', w ? (/^Their site: /.test(w) ? 'Their site:<br><bdi dir="auto" class="cxf">' + esc(w.replace(/^Their site: /, '').split(' Fits: ')[0]) + '</bdi>' + (w.indexOf(' Fits: ') > 0 ? 'Fits: ' + esc(short(w.split(' Fits: ')[1], 90)) : '') : esc(short(w, 140))) : '', !/^Their site: /.test(w) && (w.length > 140 || wl) ? esc(w.length > 140 ? w : '') + (wl ? (w.length > 140 ? '<br>' : '') + 'What we found: ' + esc(wl) : '') : '')
       + row('Before', before) + row('Step', lm || a.kind === 'template' || a.kind === 'post' ? esc(stepOf(a, H)) : '') + row('After you approve', esc(afterOf(a))) + row('If you leave it', 'Nothing goes out. It waits here.') + '</dl>';
   }
   function findShort(a) { var e = exOf(a); if (e.finding_en) return plain(String(e.finding_en)); var m = /שמתי לב (?:ש)?([^\n]{6,200}?)[.?!]/.exec(String(text(a) || '')); return m ? m[1].trim() : ''; }

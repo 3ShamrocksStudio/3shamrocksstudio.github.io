@@ -359,3 +359,4 @@ details.full summary{cursor:pointer;min-height:44px;display:flex;align-items:cen
 .ctx .cxn{display:flex;justify-content:space-between;gap:8px;font-weight:600}
 .ctx .cxn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ctx .cxp{color:var(--ink-2);font-size:13px;margin-top:2px}
+.ctx + .why .whyd{display:none}
