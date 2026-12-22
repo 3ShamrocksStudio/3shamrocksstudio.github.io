@@ -3,17 +3,17 @@
    Colour logic, one meaning each: temperature is distance from today. Done and settled = cool. Today and your move = the hottest warm.
    The next milestones = a lighter warm. Far goals = deep violet. Late = red. Dashed = not reached yet; dashed warm = proposed.
    Two colour options for Dave to choose from (A is my pick; research notes in timeline-palette.md); each keeps J8NIX royal and the light page, and adds warm tones.
-   Every text colour below passes 4.5:1 on its background. Phone first: the mission line runs down; from 900 px it runs across. */
+   Every text colour below passes 4.5:1 on its background; every line and pin edge passes 3:1 on the white card. Phone first: the mission line runs down; from 900 px it runs across. */
 .tl{
-  --cool:#2AB9FF;--cool-ink:#0B2A6B;--cool-soft:#E3F5FF;
-  --hot:#E4532B;--hot-ink:#B23A0E;--hot-soft:#FFE6DA;
+  --cool:#2AB9FF;--cool-ink:#0B2A6B;--cool-soft:#E3F5FF;--cool-line:#1A8FCB;
+  --hot:#E4532B;--hot-ink:#B23A0E;--hot-soft:#FFE6DA;--hot-line:#E4532B;
   --warm:#F5C84B;--warm-ink:#8A6200;--warm-mark:#5C3F00;--warm-soft:#FFF6DC;--warm-line:#B8860B;
   --far:#5A2FC2;--dest:#2E2373;--late:#C8283A;
   --tl-page:var(--page);
   max-width:1180px;margin:0 auto;padding:20px 16px 48px}
 html[data-pal="b"] .tl{
-  --cool:#1FA7B8;--cool-ink:#052F35;--cool-soft:#E0F4F6;
-  --hot:#F2A20C;--hot-ink:#8A4B00;--hot-soft:#FFF1D6;
+  --cool:#1FA7B8;--cool-ink:#052F35;--cool-soft:#E0F4F6;--cool-line:#178A99;
+  --hot:#F2A20C;--hot-ink:#8A4B00;--hot-soft:#FFF1D6;--hot-line:#D07A00;
   --warm:#FF9E6B;--warm-ink:#A2461A;--warm-mark:#4A1A00;--warm-soft:#FFEEE4;--warm-line:#D9743F;
   --far:#7B2D8E;--dest:#3A1450}
 html[data-pal="b"] .tl .k-now,html[data-pal="b"] .tl .k-today{color:#3D2200}
@@ -30,9 +30,9 @@ html[data-pal="b"] .tl .k-now,html[data-pal="b"] .tl .k-today{color:#3D2200}
 .tl button.pin::after{content:"";position:absolute;inset:-11px}
 .tl button.pin:hover{transform:scale(1.15)}
 .tl .pin svg{width:14px;height:14px}
-.tl .k-done{background:var(--cool);border-color:var(--cool);color:var(--cool-ink)}
-.tl .k-now,.tl .k-today{width:30px;height:30px;background:var(--hot);border-color:var(--hot);box-shadow:0 0 0 6px var(--hot-soft);color:#fff}
-.tl .k-flag,.tl .k-next{background:var(--warm);border-color:var(--warm);color:var(--warm-mark)}
+.tl .k-done{background:var(--cool);border-color:var(--cool-line);color:var(--cool-ink)}
+.tl .k-now,.tl .k-today{width:30px;height:30px;background:var(--hot);border-color:var(--hot-line);box-shadow:0 0 0 6px var(--hot-soft);color:#fff}
+.tl .k-flag,.tl .k-next{background:var(--warm);border-color:var(--warm-line);color:var(--warm-mark)}
 .tl .k-proposed{border:3px dashed var(--warm-ink);background:var(--warm-soft);color:var(--warm-ink)}
 .tl .k-far{background:var(--far);border-color:var(--far)}
 .tl .k-dest{width:30px;height:30px;background:var(--dest);border-color:var(--warm);box-shadow:0 0 0 4px var(--warm-soft)}
@@ -47,8 +47,8 @@ html[data-pal="b"] .tl .k-now,html[data-pal="b"] .tl .k-today{color:#3D2200}
 .stop>.pin{position:absolute;left:4px;top:2px}
 .stop>.k-now,.stop>.k-dest{left:0;top:0}
 .stop::before{content:"";position:absolute;left:14px;top:16px;bottom:-4px;border-left:3px dashed var(--warm-line)}
-.stop.s-done::before{border-left:3px solid var(--cool)}
-.stop.s-now::before{border-left:3px solid;border-image:linear-gradient(var(--hot),var(--warm-line)) 1}
+.stop.s-done::before{border-left:3px solid var(--cool-line)}
+.stop.s-now::before{border-left:3px solid;border-image:linear-gradient(var(--hot-line),var(--warm-line)) 1}
 .stop.s-far::before{border-left-color:var(--far)}
 .stop:last-child::before{display:none}
 .sd{display:block;font:600 13px/1.3 "Heebo",sans-serif;color:var(--ink-3)}
@@ -93,8 +93,8 @@ html[data-pal="b"] .tl .k-now,html[data-pal="b"] .tl .k-today{color:#3D2200}
 .tlmini{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
 .mp{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0}
 .mp::before{content:"";position:absolute;left:50%;right:-50%;top:10px;border-top:2px dashed var(--line-2)}
-.mp.mk-done::before{border-top:2px solid var(--cool)}
-.mp.mk-now::before,.mp.mk-wait::before{border-top:2px dashed var(--hot)}
+.mp.mk-done::before{border-top:2px solid var(--cool-line)}
+.mp.mk-now::before,.mp.mk-wait::before{border-top:2px dashed var(--hot-line)}
 .mp:last-child::before{display:none}
 .tlmini button.pin::after{inset:-6px}
 .tlmini .pin{width:20px;height:20px;border-width:2px;margin-top:1px}
@@ -153,8 +153,8 @@ html[data-pal="b"] .tl .k-now,html[data-pal="b"] .tl .k-today{color:#3D2200}
   .stop>.pin,.stop>.k-now,.stop>.k-dest{position:relative;left:auto;top:auto;margin:4px 0 10px}
   .stop>.k-now,.stop>.k-dest{margin:0 0 6px}
   .stop::before{left:50%;right:-50%;top:14px;bottom:auto;border-left:0;border-top:3px dashed var(--warm-line)}
-  .stop.s-done::before{border-left:0;border-top:3px solid var(--cool)}
-  .stop.s-now::before{border-left:0;border-top:3px solid;border-image:linear-gradient(90deg,var(--hot),var(--warm-line)) 1}
+  .stop.s-done::before{border-left:0;border-top:3px solid var(--cool-line)}
+  .stop.s-now::before{border-left:0;border-top:3px solid;border-image:linear-gradient(90deg,var(--hot-line),var(--warm-line)) 1}
   .stop.s-far::before{border-top-color:var(--far)}
   .sw{font-size:15px}
   .pr{grid-template-columns:minmax(240px,330px) 1fr;align-items:center;gap:24px}
