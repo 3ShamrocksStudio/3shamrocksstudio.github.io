@@ -146,7 +146,7 @@
       });
       pins.push({ kind: p.milestone ? (late ? 'late' : 'flag') : 'unset', flag: true, label: p.milestone ? (isNaN(mt) ? 'No date' : dShort(mt, now)) : 'Not set',
         pop: { tag: p.milestone ? (late ? 'Late' : isToday ? 'Today' : 'Target') : 'Not set', title: p.milestone || 'No milestone set', lines: p.milestone ? [isNaN(mt) ? 'No date set.' : (late ? 'The date was ' + dShort(mt, now) + ', and it has passed.' : isToday ? 'Due today.' : 'Due ' + dShort(mt, now) + ', in ' + Math.ceil((mt - t(today)) / DAY) + ' days.'), p.milestone_by ? 'Set by ' + (p.milestone_by === 'plan' ? 'the plan' : p.milestone_by) + '.' : ''] : ['This project has no milestone in J8NIX yet.'], src: 'Project milestone in J8NIX' } });
-      return { id: p.id, name: p.name, waiting: p.status === 'waiting', stage: i >= 0 ? ST[i] : null, of: (i + 1) + ' of ' + ST.length, phrase: p.status === 'waiting' && p.next ? 'Waiting for: ' + cut(first(p.next), 100) : phraseOf(p.now), pins: pins, done: W.ndone || 0, all: W.nall || 0 };
+      return { id: p.id, name: p.name, waiting: p.status === 'waiting', stage: i >= 0 ? ST[i] : null, of: (i + 1) + ' of ' + ST.length, phrase: p.status === 'waiting' && p.next ? 'Waiting for ' + cut(first(p.next).replace(/^([A-Z])(?=[a-z])/, function (c) { return c.toLowerCase(); }), 100) : phraseOf(p.now), pins: pins, done: W.ndone || 0, all: W.nall || 0 };
     });
 
     var fm = (money.payments || []).map(function (x) { return t(x.date); }).filter(function (x) { return !isNaN(x); }).sort()[0];
