@@ -1,7 +1,7 @@
 // listd-site: "the door check" for a business website (Listd, 3Shamrocks Studio).
 // Deployed as listd-site, verify_jwt=false, with shared.ts and site-he.ts next to it.
 // It validates input, blocks private/internal targets (SSRF), limits origins (CORS) and rate-limits per
-// hashed IP (3/day) and globally (150/day) in public.mamlitz_hits. Results go to public.listd_sites (90 days).
+// hashed IP (3/day) and globally (75/day, shared with the other free AI checks) in public.mamlitz_hits. Results go to public.listd_sites (90 days).
 //
 // POST { url } -> five meters, each { status: ok | failed | not_ready, ... }:
 //   speed   Google PageSpeed Insights v5 (mobile): category scores as given + top 3 failing audits.
@@ -17,7 +17,7 @@ import { AUDIT_HE, METRIC_HE } from "./site-he.ts";
 import { CHECK_BY_ID } from "https://raw.githubusercontent.com/3ShamrocksStudio/3shamrocksstudio.github.io/bda88d75475a9fe68af5afd60ac2dab49a6e19b5/a11y/engine/engine.ts";
 
 const PER_IP_DAY = 3;
-const GLOBAL_DAY = 150;
+const GLOBAL_DAY = 75; // one counter for every free AI check, see guestlist.ts
 const BUDGET_MS = 62_000;
 const TEXT_CHARS = 8000;
 const PSI = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed";
@@ -505,7 +505,7 @@ Deno.serve(async (req) => {
     const ip = clientIp(req);
     const ipHash = await sha256(`${cfg.ip_salt || ""}:${ip}`);
     if (await hit(`site:ip:${ipHash}`) > PER_IP_DAY) return R.json({ ok: false, reason: "rate_limited" }, 429);
-    if (await hit("site:global") > GLOBAL_DAY) return R.json({ ok: false, reason: "busy" }, 429);
+    if (await hit("gl:global") > GLOBAL_DAY) return R.json({ ok: false, reason: "busy" }, 429);
 
     const t0 = Date.now(), deadline = t0 + BUDGET_MS;
     const url = target.href;

@@ -758,10 +758,11 @@ function render(fresh){
   var oc=$("opt-curb");if(oc)oc.hidden=!!(STATE.c&&(!C.ok||C.score==null||!(wcagN(C)+(C.legal_count||0))));
   // the AI pack is only for a check that found something to fix; prices come after the result, never before it
   $("opt-listd").hidden=!(L.ok&&(L.checks||[]).some(function(c){return c.status==="must"||c.status==="should";}));
-  $("opt-fix").hidden=!!oc.hidden&&!!(C.ok&&C.score!=null);
+  $("opt-fix").hidden=oc.hidden;
+  document.querySelector(".more-opts").hidden=$("opt-listd").hidden&&oc.hidden;
   $("offer").hidden=$("opt-listd").hidden&&$("opt-fix").hidden&&oc.hidden;
   var box=$("result");box.innerHTML=h;box.hidden=false;
-  if(L.ok&&L.token){
+  if(L.ok&&L.token&&!$("opt-listd").hidden){
     $("mylink-in").value=location.origin+"/listd/pack/#t="+L.token;$("mylink").hidden=false;
   }
   wireLead();

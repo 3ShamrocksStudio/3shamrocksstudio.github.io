@@ -135,6 +135,8 @@ footer bdi{white-space:nowrap}
     <span class="sr-only" id="done-msg"></span>
   </div>
 
+  <div id="pack" hidden tabindex="-1"></div>
+
   <div id="help" class="sec">
     <h2>משהו לא נפתח?</h2>
     <dl class="faq">
@@ -144,8 +146,6 @@ footer bdi{white-space:nowrap}
       <dt>עדיין תקועים?</dt><dd>כתבו לי ל-<a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a> עם שם העסק, ואני אסדר את זה. בדרך כלל אני עונה תוך 2 ימי עבודה.</dd>
     </dl>
   </div>
-
-  <div id="pack" hidden tabindex="-1"></div>
 </main>
 
 <footer>
@@ -275,11 +275,11 @@ function render(j,key){
   (p.fixes||[]).forEach(function(f){h+="<li><strong>"+esc(f.title)+"</strong><span style=\"white-space:pre-wrap\">"+esc(plain(f.detail))+"</span></li>";});
   h+="</ol></div>";
 
-  var box=$("pack");box.innerHTML=h;box.hidden=false;$("help").hidden=true;$("key-form").hidden=true;
+  var box=$("pack");box.innerHTML=h;box.hidden=false;$("key-form").hidden=true;
   $("done-msg").textContent="החבילה פתוחה.";$("paid").hidden=false;
   box.focus();
   var rm=$("remind");if(rm)rm.addEventListener("click",function(){if(!window.s3cal)return;
-    window.s3cal.save({title:"להריץ שוב את הבדיקה של Listd: "+j.business,text:"מה השתפר ומה ירד מאז החודש שעבר. זה הקישור האישי שלכם.",url:location.origin+location.pathname+"#t="+token,monthly:true,file:"listd-reminder"});$("remind-msg").textContent="פתחו את הקובץ כדי להוסיף ליומן.";});
+    window.s3cal.save({title:"להריץ שוב את הבדיקה של Listd: "+j.business,text:"מה השתפר ומה ירד. זה הקישור האישי שלכם.",url:location.origin+location.pathname+"#t="+token,monthly:true,file:"listd-reminder"});$("remind-msg").textContent="פתחו את הקובץ כדי להוסיף ליומן.";});
   var rr=$("rerun");if(rr)rr.addEventListener("click",function(){rerun(key);});
 }
 

@@ -25,7 +25,8 @@ async function giveBack(bucket: string): Promise<void> {
 }
 
 const PER_IP_DAY = 3;
-// The AI plan allows about 100 of these checks a day. Free visitors stop at 75, so a paying customer always gets a turn.
+// The AI plan allows about 100 of these checks a day. All free checks (this one, the website check, the first version)
+// share one counter and stop at 75, so a paying customer always gets a turn.
 const FREE_DAY = 75;
 const PAID_DAY = 25;
 const TRIES_PER_IP_DAY = 8; // failed runs give the check back, but still count here
@@ -287,15 +288,23 @@ Deno.serve(async (req) => {
       const bad = await checkTarget(val.v.site);
       if (bad) return R.json({ ok: false, reason: bad === "dns_failed" ? "dns_failed" : "blocked" }, 400);
       if (await hit(`rerun:${kh}`) > RERUN_PER_KEY_DAY) return R.json({ ok: false, reason: "rate_limited" }, 429);
-      if (await hit("gl:paid") > PAID_DAY) return R.json({ ok: false, reason: "busy" }, 429);
+      if (await hit("gl:paid") > PAID_DAY) {
+        await giveBack(`rerun:${kh}`);
+        return R.json({ ok: false, reason: "busy" }, 429);
+      }
       let out: any;
       try {
         out = await runGuestList(row.business, row.city, row.category, val.v.site);
       } catch (e) {
         console.error("rerun failed", (e as Error).message);
+        await giveBack(`rerun:${kh}`);
+        await giveBack("gl:paid");
         return R.json({ ok: false, reason: "ai_unavailable" }, 502);
       }
-      if (out.blocked) return R.json({ ok: false, reason: out.blocked === "dns_failed" ? "dns_failed" : "blocked" }, 400);
+      if (out.blocked) {
+        await giveBack(`rerun:${kh}`);
+        return R.json({ ok: false, reason: out.blocked === "dns_failed" ? "dns_failed" : "blocked" }, 400);
+      }
       // compare only against a result of the same method; an older method's score would show a change that never happened
       const old = row.result || {}, same = old.method === METHOD_V && typeof old.score === "number";
       const rank: Record<string, number> = { must: 0, should: 1, pass: 2 };

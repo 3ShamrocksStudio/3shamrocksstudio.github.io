@@ -1,6 +1,6 @@
 // mamlitz-check: "does AI recommend you?" check for Israeli small businesses (3Shamrocks Studio).
 // Deployed with verify_jwt=false: it validates input, limits origins (CORS), and rate-limits
-// per hashed IP (5/day) and globally (300/day) in public.mamlitz_hits.
+// per hashed IP (5/day) and globally (75/day, shared with the other free AI checks) in public.mamlitz_hits.
 // GET  -> { ok, ready, pack_url, watch_url }  (page config)
 // POST { business, city, category, website? }            -> new check
 // POST { action:'rerun', token, license_key }             -> re-run for a monthly-watch subscriber
@@ -10,7 +10,8 @@ import { bindLicense, clean, cleanLicense, clientIp, config, gemini, geminiKey, 
 import { mentionedIn, nameMatches } from "./match.ts";
 
 const PER_IP_DAY = 5;
-const GLOBAL_DAY = 300;
+const GLOBAL_DAY = 75; // one counter for every free AI check, see guestlist.ts
+const PAID_DAY = 25;
 const RERUN_PER_KEY_DAY = 5;
 const SITE_CHARS = 8000;
 const ANSWER_CHARS = 2500;
@@ -393,7 +394,7 @@ Deno.serve(async (req) => {
       const bind = await bindLicense(row, kh);
       if (bind) return R.json({ ok: false, reason: bind }, 403);
       if (await hit(`rerun:${kh}`) > RERUN_PER_KEY_DAY) return R.json({ ok: false, reason: "rate_limited" }, 429);
-      if (await hit("global") > GLOBAL_DAY) return R.json({ ok: false, reason: "busy" }, 429);
+      if (await hit("gl:paid") > PAID_DAY) return R.json({ ok: false, reason: "busy" }, 429);
       let result;
       try {
         result = await runCheck(row.business, row.city, row.category, row.website);
@@ -412,7 +413,7 @@ Deno.serve(async (req) => {
     const cfg = await config();
     const ipHash = await sha256(`${cfg.ip_salt || ""}:${clientIp(req)}`);
     if (await hit(`ip:${ipHash}`) > PER_IP_DAY) return R.json({ ok: false, reason: "rate_limited" }, 429);
-    if (await hit("global") > GLOBAL_DAY) return R.json({ ok: false, reason: "busy" }, 429);
+    if (await hit("gl:global") > GLOBAL_DAY) return R.json({ ok: false, reason: "busy" }, 429);
     const { business, city, category, website } = val.v;
     let result;
     try {

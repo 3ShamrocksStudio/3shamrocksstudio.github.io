@@ -554,7 +554,7 @@ section.blk{padding-block:84px}
       <div><dt>I can't find my key, or it won't open</dt><dd>Search your inbox for "Gumroad", spam too. Not there? <a href="https://gumroad.com/license-key-lookup" target="_blank" rel="noopener">Look it up on Gumroad</a> with the email you paid with. Paste it exactly as written, with the same site you bought it for. Still stuck? Email <a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a> with your site's address, and I'll sort it out.</dd></div>
       <div><dt>How do I stop the weekly watch?</dt><dd>Open the Gumroad receipt and choose "subscription settings". It keeps working until the end of the month you paid for.</dd></div>
       <div><dt>What if it isn't what I needed?</dt><dd>Email me within 14 days of buying the report or the weekly watch and you get a full refund.</dd></div>
-      <div><dt>What do you store?</dt><dd>The site's host name and score. For rate limiting, a salted one-way hash of your IP for about 3 days. For buyers, a hash of the license key and the site it's tied to. No names, and your email only if you leave it for the report: kept with the site and score for up to a year, only to email you about your site's accessibility. Visits and button clicks are counted without cookies, IP or any ID: only the page, the name of the site you came from, phone or computer, and language.</dd></div>
+      <div><dt>What do you store?</dt><dd>The site's host name and score. For rate limiting, a salted one-way hash of your IP for about 3 days. For buyers, a hash of the license key and the site it's tied to. The key itself stays in your browser, so you don't have to paste it again. No names, and your email only if you leave it for the report: kept with the site and score for up to a year, only to email you about your site's accessibility. Visits and button clicks are counted without cookies, IP or any ID: only the page, the name of the site you came from, phone or computer, and language.</dd></div>
     </dl>
     <p class="after">Guides I wrote for founders: <a href="/curb/european-accessibility-act/">the European Accessibility Act for online stores</a>, <a href="/curb/ada-website-lawsuits/">ADA website lawsuits</a> and <a href="/curb/free-accessibility-check/">what a free scan finds and misses</a>.</p>
   </div>
@@ -702,7 +702,7 @@ section.blk{padding-block:84px}
     $('stm-out').innerHTML=fill(draft.en,false)+fill(draft.he,true);$('stm-copy').hidden=false;$('stm-out').focus();});
   $('stm-copy').addEventListener('click',function(){var t=[].map.call($('stm-out').querySelectorAll('article'),function(a){return a.outerHTML.replace(/ class="stmt"/,'');}).join('\n\n');
     if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$('stm-msg').textContent='Copied.';},function(){$('stm-msg').textContent='Select the draft and copy it by hand.';});});
-  var real=false;
+  var real=false,turn=0;
   // the key stays in this browser only, shared with the Hebrew check on /a11y/
   function hostOf(u){try{return new URL(/^https?:\/\//i.test(u)?u:'https://'+u).hostname.replace(/^www\./,'');}catch(e){return u;}}
   function mem(u,v){try{var k='a11y-lic:'+hostOf(u);if(v===undefined)return localStorage.getItem(k)||'';if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}return '';}
@@ -713,27 +713,30 @@ section.blk{padding-block:84px}
     if(license)$('lic-msg').textContent='Checking your key and running the full check…';
     var saved=license?'':mem(url),body={url:url,lang:'en'}; if(license||saved) body.license=license||saved;
     if(!license) ev('scan');
-    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){
-      $('go').disabled=false;$('lic-go').disabled=false;
-      // a remembered key that stopped working never blocks the free check
-      if(!j.ok&&saved&&/^license_/.test(j.error||'')){if(/^license_(invalid|revoked|other_domain)$/.test(j.error))mem(url,null);var why=ERR[j.error]||'';fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url,lang:'en'})}).then(function(r){return r.json()}).then(function(f){done(f);if(f.ok)$('lic-msg').textContent=why+(j.error==='license_other_domain'?(j.bound_domain||''):'')+' Below is the free check.';}).catch(function(){done({ok:false,error:'network'});});return;}
-      done(j);
-    }).catch(function(){ done({ok:false,error:'network'}); });
+    var my=++turn,send=function(b){return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()}).catch(function(){return {ok:false,error:'network'};});};
+    send(body).then(function(j){
+      // a remembered key that can't open the report never blocks the free check
+      if(j.ok||!saved||!/^(license_|payment_failed|js_or_blocked$|moved_site$)/.test(j.error||''))return done(j);
+      if(/^license_(invalid|revoked)$/.test(j.error))mem(url,null);
+      var why=(ERR[j.error]||'')+(j.error==='license_other_domain'?j.bound_domain||'':j.error==='moved_site'?j.moved_to||'':'');
+      return send({url:url,lang:'en'}).then(function(f){done(f);if(f.ok&&my===turn)$('lic-msg').textContent=why+(/[.!?]$/.test(why)?'':'.')+' This is the free check.';});
+    });
     function done(j){
+      if(my!==turn)return;
       $('go').disabled=false;$('lic-go').disabled=false;
       if(!j.ok){ev('scan_fail');var m=ERR[j.error]||ERR.generic;if(j.error==='license_other_domain'&&j.bound_domain)m+=j.bound_domain;if(j.error==='moved_site'&&j.moved_to)m+=j.moved_to;if(j.error==='http_error'&&j.status)m+=' ('+j.status+')';
         if(license){s.textContent='';if(/^(blocked_by_site|js_or_blocked|empty_page|timeout|fetch_failed|http_error)$/.test(j.error))m+=' This try did not use up your key. Need this site checked? Email dave@3shamrocks.com and I will sort it out with you.';$('lic-msg').textContent=m;s.textContent='';}else{s.className='status bad';s.textContent=m;if(hold)$('rep-label').textContent=m;}return;}
-      real=true;$('lic-u').value=j.url||url; s.textContent=''; if(license)mem(j.url||url,license); $('lic-msg').textContent=j.paid?'Full report unlocked.':'';
+      real=true;$('lic-u').value=j.url||url; s.textContent=''; if(license){mem(url,license);mem(j.url||url,license);} $('lic-msg').textContent=j.paid?'Full report unlocked.':'';
       ev(license?'unlock_ok':'scan_ok');
       try{history.replaceState(null,'','?url='+encodeURIComponent((j.url||url).replace(/^https:\/\//i,'').replace(/\/$/,''))+'#report')}catch(x){}
-      $('share').hidden=false;cal={host:hostOf(j.url||url),monthly:!!(j.paid&&j.monitor)};
+      $('share').hidden=false;cal={host:hostOf(j.url||url),page:String((j.paid&&j.monitor&&j.monitor.watched_url)||j.url||url).replace(/^https:\/\//i,'').replace(/\/$/,''),monthly:!!(j.paid&&j.monitor)};
       $('remind').hidden=false;$('remind').textContent=cal.monthly?'Remind me every month':'Remind me in a month';
       render(j,false); document.getElementById('report').scrollIntoView({behavior:still?'auto':'smooth'});
     }
   }
   var cal=null;
   $('remind').addEventListener('click',function(){if(!cal||!window.s3cal)return;
-    window.s3cal.save({title:'Check '+cal.host+' again with Curb',text:cal.monthly?'See what got fixed and what is new since last month.':'Sites change. A free scan takes about 20 seconds.',url:'https://3shamrocks.com/curb/?url='+encodeURIComponent(cal.host),monthly:cal.monthly,file:'curb-reminder'});
+    window.s3cal.save({title:'Check '+cal.host+' again with Curb',text:cal.monthly?'See what got fixed and what is new.':'Sites change. A free scan takes about 20 seconds.',url:'https://3shamrocks.com/curb/?url='+encodeURIComponent(cal.page),monthly:cal.monthly,file:'curb-reminder'});
     $('share-msg').textContent='Open the file to add it to your calendar. No email from me.';});
   $('scanform').addEventListener('submit',function(e){e.preventDefault();var v=$('u').value.trim();if(!v){$('status').className='status bad';$('status').textContent='Paste a website address first, like example.com';$('u').focus();return;}scan(v,'');});
   $('licform').addEventListener('submit',function(e){e.preventDefault();var k=$('lic').value.trim();var u=$('lic-u').value.trim();if(!u){$('lic-msg').textContent='Type the site this key is for, like example.com';$('lic-u').focus();return;}if(!k){$('lic-msg').textContent='Paste the key from your Gumroad email.';$('lic').focus();return;}scan(u,k);});
