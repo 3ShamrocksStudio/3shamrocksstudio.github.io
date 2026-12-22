@@ -593,7 +593,7 @@ section.blk{padding-block:84px}
     $('g-img').setAttribute('aria-label','Score '+d.score+' out of 100, '+v[0]);
     /* 2. severity bars, scaled to the largest count */
     var c=d.counts||{},parts=SEV.map(function(s){return {l:s[1],v:c[s[0]]||0,col:css(s[2])}}),types=parts.reduce(function(a,p){return a+p.v},0),mx=Math.max.apply(null,parts.map(function(p){return p.v}));
-    $('sev-unit').textContent=types?'Types of issue found: '+types:'No WCAG failures found';
+    $('sev-unit').textContent=types?'Types of issue found: '+types:(d.legal_count?'No WCAG failures found. 1 legal item to check below':'No WCAG failures found');
     $('sev').innerHTML=parts.map(function(p){return '<div class="sev-row"><span>'+p.l+'</span><span class="sev-track" aria-hidden="true"><span class="sev-fill" style="background:'+p.col+'" data-w="'+(mx?p.v/mx*100:0)+'"></span></span><span class="n">'+p.v+'</span></div>'}).join('');
     /* the engine counts advisory checks inside failed_count; show them apart so the numbers agree */
     var pa=d.passed_count||0,fl=d.failed_count||0,ad=Math.min(fl,d.advisory_count||0),fa=fl-ad,na=d.na_count||0,tot=pa+fl+na;
