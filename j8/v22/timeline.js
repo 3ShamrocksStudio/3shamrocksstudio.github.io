@@ -164,19 +164,19 @@
       var id = add(s.pop), kd = s.kind === 'now' ? 'now' : s.next ? 'next' : s.m && s.kind === 'plan' ? 'flag' : s.kind;
       o += '<li class="stop s-' + kd + '">' + pinHtml(kd, id, s.pop.title + ', ' + dShort(s.ts, M.now) + ', ' + s.pop.tag) + '<span class="sd">' + esc(s.kind === 'now' ? 'Today' : dShort(s.ts, M.now)) + (s.m ? ' <b>' + esc(s.m) + '</b>' : '') + '</span><span class="sw">' + esc(s.w) + '</span>' + (s.kind === 'now' ? '<span class="here">You are here</span>' : '') + '</li>';
     });
-    o += '</ol><p class="key" aria-hidden="true"><span><i class="pin k-done"></i>Done</span><span><i class="pin k-now"></i>Now</span><span><i class="pin k-next"></i>Next</span><span><i class="pin k-plan"></i>Target</span><span><i class="pin k-flag"></i>Milestone</span><span><i class="pin k-proposed"></i>Proposed</span></p></section>';
+    o += '</ol><p class="tlkey" aria-hidden="true"><span><i class="pin k-done"></i>Done</span><span><i class="pin k-now"></i>Now</span><span><i class="pin k-next"></i>Next</span><span><i class="pin k-plan"></i>Target</span><span><i class="pin k-flag"></i>Milestone</span><span><i class="pin k-proposed"></i>Proposed</span></p></section>';
     o += '<section class="tl-hz" aria-labelledby="tl-h"><h2 id="tl-h">Where we want to be</h2><ol class="hz">';
     M.horizons.forEach(function (h) { var id = add(h.pop); o += '<li><button type="button" class="hzb h-' + h.kind + '" data-tl="' + id + '"><span class="hl">' + esc(h.label) + '</span><span class="hd">' + esc(h.date) + '</span><b>' + esc(h.big) + '</b><span class="hs">' + esc(h.sub) + '</span></button></li>'; });
     o += '</ol><p class="fine">The plan line is a straight line between the checkpoints you approved on 20 Dec. It is my projection, not money in the bank.</p></section>';
     o += '<section class="tl-proj" aria-labelledby="tl-p"><h2 id="tl-p">Every project on its own route</h2><ul class="prs">';
     M.projects.forEach(function (p) {
       var np = p.pins.length, ni = p.pins.findIndex(function (x) { return x.kind === 'now'; });
-      o += '<li class="pr' + (p.waiting ? ' wait' : '') + '"><div class="pn"><b>' + esc(p.name) + '</b><em>' + esc(p.stage ? (p.waiting ? 'Waiting, ' : '') + p.of + ': ' + p.stage : 'Stage not set') + '</em><span>' + esc(p.phrase) + '</span></div><ol class="mini" style="--n:' + np + ';--done:' + (ni < 0 ? 0 : ((ni + 0.5) / np * 100)).toFixed(2) + '%">';
+      o += '<li class="pr' + (p.waiting ? ' wait' : '') + '"><div class="pn"><b>' + esc(p.name) + '</b><em>' + esc(p.stage ? (p.waiting ? 'Waiting, ' : '') + p.of + ': ' + p.stage : 'Stage not set') + '</em><span>' + esc(p.phrase) + '</span></div><ol class="tlmini" style="--n:' + np + ';--done:' + (ni < 0 ? 0 : ((ni + 0.5) / np * 100)).toFixed(2) + '%">';
       p.pins.forEach(function (x) { var id = add(x.pop); o += '<li class="mp mk-' + x.kind + (x.start ? ' m-start' : '') + (x.flag ? ' m-flag' : '') + '">' + pinHtml(x.kind, id, (x.start ? 'Start: ' : x.flag ? 'Milestone: ' : 'Stage: ') + x.pop.title + ', ' + x.pop.tag) + '<span class="ml">' + esc(x.start || x.flag ? x.label : '') + '</span></li>'; });
       o += '</ol></li>';
     });
     o += '</ul></section>';
-    o += '<dialog class="tl-pop" id="tl-pop" aria-labelledby="tl-pt"><form method="dialog"><p class="pt"><span class="tag"></span></p><h3 id="tl-pt"></h3><div class="pl"></div><p class="ps"></p><button class="x" value="close">Close</button></form></dialog>';
+    o += '<dialog class="tl-pop" id="tl-pop" aria-labelledby="tl-pt"><form method="dialog"><p class="pt"><span class="tag"></span></p><h3 id="tl-pt"></h3><div class="tlpl"></div><p class="ps"></p><button class="x" value="close">Close</button></form></dialog>';
     return { html: '<div class="tl">' + o + '</div>', pops: POP };
   }
 
@@ -188,7 +188,7 @@
       var p = r.pops[Number(b.getAttribute('data-tl'))]; if (!p) return;
       var tag = dlg.querySelector('.tag'); tag.textContent = p.tag; tag.className = 'tag t-' + String(p.tag).toLowerCase().replace(/\s+/g, '-');
       dlg.querySelector('h3').textContent = p.title;
-      dlg.querySelector('.pl').innerHTML = (p.lines || []).filter(Boolean).map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('');
+      dlg.querySelector('.tlpl').innerHTML = (p.lines || []).filter(Boolean).map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('');
       dlg.querySelector('.ps').textContent = p.src ? 'Source: ' + p.src : '';
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
     });

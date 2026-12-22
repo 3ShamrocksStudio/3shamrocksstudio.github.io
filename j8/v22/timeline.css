@@ -37,10 +37,10 @@
 .s-now .sw{color:var(--royal);font-weight:800}
 .here{display:inline-block;white-space:nowrap;margin-top:4px;padding:2px 8px;border-radius:var(--r);background:var(--royal);color:#fff;font:700 12px/1.5 "Heebo",sans-serif}
 .s-proposed .sw,.s-proposed .sd{color:var(--ink-3)}
-.key{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
-.key span{display:inline-flex;align-items:center;gap:7px}
-.key .pin{width:14px;height:14px;border-width:2px;box-shadow:none;cursor:default}
-.key .k-proposed{border-width:2px}
+.tlkey{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+.tlkey span{display:inline-flex;align-items:center;gap:7px}
+.tlkey .pin{width:14px;height:14px;border-width:2px;box-shadow:none;cursor:default}
+.tlkey .k-proposed{border-width:2px}
 
 /* where we want to be */
 .hz{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -64,14 +64,14 @@
 .pn em{display:block;font:600 14px/1.35 "Heebo",sans-serif;font-style:normal;color:var(--royal)}
 .pr.wait .pn em{color:var(--indigo)}
 .pn span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.4;color:var(--ink-2)}
-.mini{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.tlmini{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
 .mp{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0}
 .mp::before{content:"";position:absolute;left:50%;right:-50%;top:10px;border-top:2px dashed var(--line-2)}
 .mp.mk-done::before{border-top:2px solid var(--sky)}
 .mp:last-child::before{display:none}
-.mini .pin{width:20px;height:20px;border-width:2px;margin-top:1px}
-.mini .k-now{width:22px;height:22px;margin-top:0;box-shadow:0 0 0 4px var(--royal-2)}
-.mini .pin svg{width:12px;height:12px}
+.tlmini .pin{width:20px;height:20px;border-width:2px;margin-top:1px}
+.tlmini .k-now{width:22px;height:22px;margin-top:0;box-shadow:0 0 0 4px var(--royal-2)}
+.tlmini .pin svg{width:12px;height:12px}
 .ml{margin-top:5px;max-width:100%;font-size:12px;line-height:1.2;color:var(--ink-3);white-space:nowrap}
 .m-flag .ml{color:var(--indigo);font-weight:700}
 .mk-late .ml{color:var(--red)}
@@ -87,7 +87,7 @@
 .t-late{background:var(--red-2);color:var(--red)}
 .t-proposed,.t-not-set,.t-later{background:var(--page);color:var(--ink-2)}
 .tl-pop h3{margin:0 0 8px;font:800 21px/1.25 "Heebo",sans-serif}
-.tl-pop .pl p{margin:0 0 8px;font-size:16px;line-height:1.45;color:var(--ink-2)}
+.tl-pop .tlpl p{margin:0 0 8px;font-size:16px;line-height:1.45;color:var(--ink-2)}
 .tl-pop .ps{margin:10px 0 16px;font-size:13px;color:var(--ink-3)}
 .tl-pop .x{width:100%;padding:12px;border:0;border-radius:var(--r);background:var(--royal);color:#fff;font:700 16px "Heebo",sans-serif;cursor:pointer}
 .tl-foot{max-width:1180px;margin:0 auto;padding:0 16px 32px;font-size:13px;color:var(--ink-3)}
