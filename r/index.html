@@ -96,7 +96,7 @@ fetch(RPC,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},bo
   h+='<div><h1>בדקתי את עמוד הבית שלכם</h1><p class="host">'+esc(j.host)+'</p><p class="sum">בדיקה אוטומטית לפי WCAG 2.1 ברמה AA'+(dt?', '+esc(dt):'')+'. '+(total?'נמצאו '+esc(total)+' סוגי בעיות.':'לא נמצאו כשלים בבדיקה האוטומטית.')+'</p></div></section>';
   if(fs.length){
     h+='<h2>מה כדאי לתקן קודם</h2>';
-    fs.forEach(function(f){h+='<article class="find" style="--c:'+(sevC[f.severity]||'var(--minor)')+'"><h3>'+esc(f.title)+'</h3><p class="sv">'+esc(sevHe[f.severity]||'')+' · WCAG '+esc(f.wcag)+' · '+esc(f.count)+' מקומות בקוד</p><p>'+esc(f.why)+'</p></article>';});
+    fs.forEach(function(f){h+='<article class="find" style="--c:'+(sevC[f.severity]||'var(--minor)')+'"><h3>'+esc(f.title)+'</h3><p class="sv">'+esc(sevHe[f.severity]||'')+' · WCAG '+esc(f.wcag)+' · '+(f.count==1?'מקום אחד בקוד':esc(f.count)+' מקומות בקוד')+'</p><p>'+esc(f.why)+'</p></article>';});
     var rest=total-fs.length;
     if(rest>0) h+='<p class="more">ועוד '+esc(rest)+' סוגי בעיות מופיעים בדוח המלא.</p>';
   }
