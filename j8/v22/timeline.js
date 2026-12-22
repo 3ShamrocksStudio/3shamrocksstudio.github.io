@@ -127,8 +127,17 @@
     var nowLines = [];
     if (due.length) nowLines.push('Due today: ' + msLines(due).join('; ') + '.');
     if (late.length) nowLines.push('Past its date: ' + msLines(late).join('; ') + '.');
+    var DA = typeof window !== 'undefined' && window.J8DA, rpLines = [], alLine = ''; if (DA) { /* phone reminders and re-planning (duealerts.js), calm: one line each, no countdown */
+      var TT = mine.filter(function (m) { return m.id && !m.decision; }).map(function (m) { return { id: m.id, title: m.show, due: m.due, owner: 'dave', status: 'open', blocked_by: m.blocked_by || [], extra: m.extra || {} }; });
+      (D.team_deps || []).forEach(function (x) { TT.push(x); });
+      var rp = DA.replan(TT, now), mv = {}; rp.moves.forEach(function (m) { mv[m.id] = m.to; });
+      mine.forEach(function (m) { if (mv[m.id]) { m.movedFrom = m.due; m.due = mv[m.id]; m.late = m.due < today; } }); TT.forEach(function (x) { if (mv[x.id]) x.due = mv[x.id]; });
+      rpLines = rp.lines;
+      var al = (DA.nextAlert || function (a, b, c) { return DA.planAlerts(a, b, c)[0]; })(TT, now, D.alerts_sent || {});
+      alLine = !al ? '' : ((al.at <= now + 6e4 ? 'A phone reminder goes now' : 'Next phone reminder: ' + new Intl.DateTimeFormat('en-GB', { timeZone: TZ, weekday: dayKey(al.at) === today ? undefined : 'short', hour: '2-digit', minute: '2-digit', hour12: false }).format(al.at)) + (al.ids.length > 1 ? ', one alert for ' + al.ids.length + ' steps' : ', for ' + (TT.filter(function (x) { return x.id === al.ids[0]; })[0] || {}).title) + (al.ids.length > 1 ? '. It opens your steps in J8NIX.' : '. It opens the step in J8NIX.')); }
     var dueToday = mine.filter(function (m) { return m.due === today; }).length, lateN = mine.filter(function (m) { return m.late; }).length;
-    if (mine.length) nowLines.push(mine.length + ' steps wait for you: ' + dueToday + ' due today' + (lateN ? ', ' + lateN + ' past their date' : '') + (lateN ? '. Today first, then the most urgent of the late ones.' : '. None is past its date.'));
+    if (mine.length) nowLines.push(mine.length + ' steps wait for you' + (dueToday ? ': ' + dueToday + ' due today' : '') + (lateN ? ', ' + lateN + ' past their date' : '') + (lateN ? '. Today first, then the most urgent of the late ones.' : '. None is past its date.'));
+    if (DA) { rpLines.forEach(function (l) { nowLines.push(l); }); if (alLine) nowLines.push(alLine); }
     if (D.okwait_all) { var linked = Object.keys(W).reduce(function (n, k) { return n + (Number(W[k].okwait) || 0); }, 0); nowLines.push(D.okwait_all + ' cards wait in J8NIX review' + (D.okwait_all > linked ? ': ' + linked + ' sit under a project route, ' + (D.okwait_all - linked) + ' are studio-wide.' : '.') + (D.held_all ? ' ' + D.held_all + ' more are scheduled emails that also wait for your OK.' : '')); }
     stops.push({ kind: 'now', ts: now, top: 'Today', w: due.length ? due[0].short : live.length + ' projects moving', sub: due.length ? due[0].name : '', risk: due.length && due[0].cond ? cap(due[0].cond.replace(/^after\s+/i, 'only after ')) : '', here: true,
       doNow: mine.length ? { label: 'Do now', text: mine.length + ' steps wait for you' + (dueToday ? ', ' + dueToday + ' due today' : '') + (lateN ? ', ' + lateN + ' late' : '') } : null,
@@ -344,5 +353,5 @@
     return r;
   }
 
-  window.J8TL = { VER: '2.8.5', model: model, fromJ: fromJ, html: html, mount: mount };
+  window.J8TL = { VER: '2.9.0', model: model, fromJ: fromJ, html: html, mount: mount };
 })();
