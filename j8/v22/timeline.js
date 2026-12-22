@@ -1,5 +1,5 @@
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
-   J8NIX Timeline 2.3.0 (22 Dec 2026, staging, not linked from the live J8NIX yet).
+   J8NIX Timeline 2.5.0 (22 Dec 2026, staging, not linked from the live J8NIX yet).
    Goal line: J8NIX for Dave Markovich. J8NIX is about finishing work: in a few seconds he sees when everything started, what is done,
    where each product, tool and process stands today, what to do now, what comes next, and which milestones should be done today,
    tomorrow, in 1 week and in 1, 2, 6 and 12 months. The $16M destination stays as the far flag. No money totals on this screen.
@@ -30,16 +30,9 @@
   function cut(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s; }
   function cap(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
   function short(name) { return String(name || '').replace(/\s*\([^)]*\)\s*$/, '').replace(/:.*$/, '').trim(); }
-  function phraseOf(s) {   /* the status line keeps its own date, and "today" in it means that date */
-    s = String(s || ''); var m = /^(\d{1,2}\s\w{3}):\s*/.exec(s), d = m ? m[1] : '';
-    var body = first(s.replace(/^\d{1,2}\s\w{3}:\s*/, ''));
-    if (d) body = body.replace(/\(checked today\)/gi, '(checked ' + d + ')').replace(/\b(sent|checked|added|made|connected) today\b/gi, '$1 on ' + d);
-    body = cut(body, 110);
-    return d ? d + ': ' + body : body;
-  }
   function dated(s) {   /* "today" inside an old status line means the day it was written */
     s = String(s || ''); var m = /^(\d{1,2}\s\w{3}):/.exec(s); if (!m) return s;
-    return s.replace(/\(checked today\)/gi, '(checked ' + m[1] + ')').replace(/\b(sent|checked|added|made|connected) today\b/gi, '$1 on ' + m[1]);
+    return s.replace(/\(checked today\)/gi, '(checked ' + m[1] + ')').replace(/\b(sent|checked|added|made|connected) today\b/gi, '$1 on ' + m[1]).replace(/(^\d{1,2}\s\w{3}:\s*|[.;!?]\s+)Today\b/g, '$1On ' + m[1]).replace(/\btoday\b/g, 'that day');
   }
   function msParts(txt) {   /* a milestone, worded as the result it stands for, plus any condition in brackets */
     txt = String(txt || ''); var m = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(txt);
@@ -91,7 +84,7 @@
     recent.sort(function (a, b) { return b.ts - a.ts; }); recent = recent.slice(0, 5); if (D.done_all) doneAll = D.done_all;
     var nameOf = {}; all.forEach(function (p) { nameOf[p.id] = short(p.name); });
     (D.mine || []).forEach(function (m) { if (m.length < 5) m = [m[0], null, m[1], m[2], null]; if (/nothing needed from you/i.test(m[2] || '')) return; var dd = m[3] ? String(m[3]).slice(0, 10) : '';
-      var it = { pid: m[0] === '-' ? 'p-general' : m[0], id: m[1], p: nameOf[m[0]] || 'Studio', title: m[2], show: you(m[2]), due: dd || null, late: !!dd && dd < today, sev: m[4], mine: true }; it.kind = kindOf(it); (it.kind === 'req' ? asks : mine).push(it); });
+      var it = { pid: m[0] === '-' ? 'p-general' : m[0], id: m[1], p: nameOf[m[0]] || 'Studio', title: m[2], show: you(m[2]), action: you(noMoney((D.actions || {})[m[1]] || '')), okp: (W[m[0]] || {}).okwait || 0, due: dd || null, late: !!dd && dd < today, sev: m[4], mine: true }; it.kind = kindOf(it); (it.kind === 'req' ? asks : mine).push(it); });
     var sv = function (x) { return x.sev in SEV ? SEV[x.sev] : 2; }, bucket = function (x) { return !x.due ? 2 : x.due < today ? 1 : 0; };
     var rank = function (a, b) { var A = bucket(a), B = bucket(b); if (A !== B) return A - B;
       if (A === 0) return String(a.due).localeCompare(String(b.due)) || sv(a) - sv(b);
@@ -121,16 +114,17 @@
     if (late.length) nowLines.push('Past its date: ' + msLines(late).join('; ') + '.');
     var dueToday = mine.filter(function (m) { return m.due === today; }).length, lateN = mine.filter(function (m) { return m.late; }).length;
     if (mine.length) nowLines.push(mine.length + ' steps wait for you: ' + dueToday + ' due today' + (lateN ? ', ' + lateN + ' past their date' : '') + '. Today first, then the most urgent of the late ones.');
-    if (D.okwait_all) nowLines.push(D.okwait_all + ' cards wait in J8NIX review, across every project.');
+    if (D.okwait_all) { var linked = Object.keys(W).reduce(function (n, k) { return n + (Number(W[k].okwait) || 0); }, 0); nowLines.push(D.okwait_all + ' cards wait in J8NIX review' + (D.okwait_all > linked ? ': ' + linked + ' sit under a project route, ' + (D.okwait_all - linked) + ' are studio-wide.' : '.')); }
     stops.push({ kind: 'now', ts: now, top: 'Today', w: due.length ? due[0].short : live.length + ' projects moving', sub: due.length ? due[0].name : '', risk: due.length && due[0].cond ? cap(due[0].cond.replace(/^after\s+/i, 'only after ')) : '', here: true,
       doNow: mine.length ? { label: 'Do now', text: (dueToday || mine.length) + (dueToday ? ' of your steps due today' : ' of your steps open') } : null,
       pop: { tag: 'Now', title: 'Where we are today', lines: nowLines.length ? nowLines : ['Nothing is due today.'], steps: mine, asks: asks, src: 'J8NIX projects, steps and cards', link: D.okwait_all ? { href: '/j8/review/', text: 'Open J8NIX review' } : null } });
     var groups = {};
     ahead.forEach(function (m) { (groups[m.key] = groups[m.key] || []).push(m); });
+    var firstReal = Object.keys(groups).sort().filter(function (k) { return groups[k].some(function (m) { return !m.proposed; }); })[0];
     Object.keys(groups).sort().forEach(function (k, i) {
       var g = groups[k], allProp = g.every(function (m) { return m.proposed; });
       var ld = g.filter(function (m) { return !m.proposed; })[0] || g[0];
-      stops.push({ kind: allProp ? 'proposed' : 'flag', ts: g[0].ts, top: 'by ' + dShort(g[0].ts, now), w: ld.short, sub: ld.name + (g.length > 1 ? ', +' + (g.length - 1) + ' more' : ''), next: i === 0, nextProp: i === 0 && allProp,
+      stops.push({ kind: allProp ? 'proposed' : 'flag', ts: g[0].ts, top: 'by ' + dShort(g[0].ts, now), w: ld.short, sub: ld.name + (g.length > 1 ? ', +' + (g.length - 1) + ' more' : ''), next: k === firstReal, nextProp: false,
         pop: { tag: allProp ? 'Proposed' : 'Milestone', title: g.length === 1 ? g[0].label : g.length + ' milestones by ' + dShort(g[0].ts, now), lines: msLines(g).concat(g.some(function (m) { return m.proposed; }) ? ['"Proposed" means J8NIX suggests it because that project has no milestone yet. It is not approved.'] : []), src: 'J8NIX project milestones' } });
     });
     (D.plans || []).slice().sort(function (a, b) { return t(a.deadline) - t(b.deadline); }).forEach(function (pl, i, arr) {
@@ -163,7 +157,8 @@
       pins.push(isNaN(s0) ? GAP : { kind: 'done', label: dShort(s0, now), aria: 'Started ' + dShort(s0, now), pop: { tag: 'Done', title: short(p.name) + ' started', lines: ['First step on ' + dShort(s0, now) + '.'], src: 'J8NIX steps and cards' } });
       pins.push(!x.ndone ? GAP : { kind: 'done', label: x.ndone + ' done', aria: x.ndone + (x.ndone === 1 ? ' step done' : ' steps done'), pop: { tag: 'Done', title: x.ndone + (x.ndone === 1 ? ' step done' : ' steps done'), lines: (x.recent || []).map(function (r) { return dShort(t(r[1]), now) + ': ' + r[0]; }), src: 'J8NIX steps marked done' } });
       var projPop = { tag: waiting ? 'Waiting' : 'Now', title: short(p.name) + ', ' + (st.set ? st.label.charAt(0).toLowerCase() + st.label.slice(1) : 'stage not set'), lines: [you(noMoney(dated(p.now)))], steps: steps, more: x.nopen > steps.length ? x.nopen + ' open steps in all.' : '', src: 'J8NIX project page and steps', link: x.okwait ? { href: '/j8/review/', text: x.okwait + ' cards to review in J8NIX' } : null };
-      pins.push({ kind: waiting ? 'wait' : 'now', label: waiting ? 'Waiting' : 'Now', aria: 'Now: ' + st.label, pop: projPop });
+      var yoursNow = myS.some(function (q) { return !q.late && q.kind !== 'passed'; });
+      pins.push({ kind: waiting ? 'wait' : yoursNow ? 'now' : 'jnow', label: waiting ? 'Waiting' : yoursNow ? 'Your move' : 'J8NIX on it', aria: 'Now: ' + st.label, pop: projPop });
       pins.push(!p.next ? GAP : { kind: 'next', label: st.next || 'Next', aria: 'Next: ' + first(p.next), pop: { tag: 'Next', title: st.next ? 'Next stage: ' + st.next : 'What comes next', lines: [you(noMoney(p.next))], src: 'J8NIX project page' } });
       if (p.milestone && !isNaN(mts)) { var mk = dayKey(mts), k = mk < today ? 'late' : mk === today ? 'today' : 'flag';
         pins.push({ kind: k, label: k === 'today' ? 'Today' : dShort(mts, now), aria: 'Milestone: ' + msLabel(p.milestone), pop: { tag: k === 'late' ? 'Past its date' : 'Milestone', title: msLabel(p.milestone), lines: [(k === 'today' ? 'Due today, ' : k === 'late' ? 'Was due ' : 'Due ') + dShort(mts, now) + '.'], src: 'J8NIX project milestone' } });
@@ -260,14 +255,14 @@
 
   function stepRow(x, now, extra) {
     var due = x.due ? dShort(t(x.due), now) : '', k = x.kind || (x.mine ? 'do' : 'team');
-    var meta = [x.mine && x.p ? x.p : '', !x.mine ? (/^(claude|team|j8nix)?$/i.test(x.who || '') ? 'J8NIX' : 'J8NIX ' + x.who) : '', k === 'passed' ? 'its time has passed (' + due + ')' : due ? (x.late ? 'was due ' : 'due ') + due : '', k === 'req' ? 'your request' : ''].filter(Boolean).join(', ');
+    var meta = [x.mine && x.p ? x.p : '', !x.mine ? 'J8NIX' : '', k === 'passed' ? 'its time has passed (' + due + ')' : due ? (x.late ? 'was due ' : 'due ') + due : '', k === 'req' ? 'your request' : ''].filter(Boolean).join(', ');
     var B = function (act, label, pri) { return '<button type="button"' + (pri ? ' class="pri"' : '') + ' data-act="' + act + '">' + label + '</button>'; }, acts = '';
     if (k === 'ask') acts = B('answer', 'Answer', 1) + B('comment', 'Comment') + B('cancel', 'Cancel');
-    else if (k === 'review') acts = '<a class="pri" href="/j8/review/">Open review</a>' + B('done', 'Mark done') + B('comment', 'Comment') + B('cancel', 'Cancel');
+    else if (k === 'review') acts = '<a class="pri" href="/j8/review/' + (x.okp && x.pid ? '?p=' + encodeURIComponent(x.pid) : '') + '">Review the cards</a>' + B('comment', 'Comment') + B('cancel', 'Cancel');
     else if (k === 'passed') acts = B('change', 'New date or wording', 1) + B('done', 'Mark done') + B('cancel', 'Cancel');
     else if (k === 'req' || k === 'team') acts = B('comment', 'Comment', k === 'req') + B('change', 'Change') + B('cancel', 'Cancel');
     else acts = B('done', 'Done', 1) + B('change', 'Change') + B('comment', 'Comment') + B('cancel', 'Cancel');
-    return '<li class="st k-' + k + (x.sev === 'r' ? ' urgent' : '') + (x.late ? ' late' : '') + (extra ? ' extra' : '') + '"' + (extra ? ' hidden' : '') + ' data-id="' + esc(x.id) + '" data-pid="' + esc(x.pid || 'p-general') + '" data-title="' + esc(x.title) + '"><p><b>' + esc(x.show || x.title) + '</b><span>' + esc(meta) + '</span></p>'
+    return '<li class="st k-' + k + (x.sev === 'r' ? ' urgent' : '') + (x.late ? ' late' : '') + (extra ? ' extra' : '') + '"' + (extra ? ' hidden' : '') + ' data-id="' + esc(x.id) + '" data-pid="' + esc(x.pid || 'p-general') + '" data-title="' + esc(x.title) + '"><p><b>' + esc(x.show || x.title) + '</b><span>' + esc(meta) + '</span></p>' + (x.action ? '<details class="how"><summary>What to do</summary><p>' + esc(x.action) + '</p></details>' : '')
       + '<div class="acts">' + acts + '</div><div class="frm" hidden></div><p class="sr" role="status" tabindex="-1"></p></li>';
   }
   function mount(root, M, opts) {
@@ -311,20 +306,21 @@
       var ta = frm.querySelector('textarea'), txt = ta ? ta.value.trim() : '';
       if (/^send-(answer|comment|change)$/.test(a) && (!txt || (a === 'send-change' && txt === title))) { say(a === 'send-change' ? 'Change the text first.' : 'Write something first.'); ta.focus(); return; }
       if (!api) { frm.hidden = true; frm.innerHTML = ''; say('Preview only: nothing was changed.'); return; }
+      if (!li._acts) li._acts = acts.innerHTML;
       var closed = function (m) { frm.hidden = true; frm.innerHTML = ''; li.classList.add('gone'); acts.innerHTML = '<button type="button" data-act="undo">Undo</button>'; say(m); };
       var kept = function (m) { busy(false); frm.hidden = true; frm.innerHTML = ''; say(m); };
       busy(true);
-      if (a === 'undo') api.tasks.undo(id).then(function () { li.classList.remove('gone'); acts.innerHTML = '<button type="button" data-act="comment">Comment</button>'; say('Back on the list.'); }, fail);
+      if (a === 'undo') api.tasks.undo(id).then(function () { li.classList.remove('gone'); acts.innerHTML = li._acts; say('Back on the list.'); }, fail);
       else if (a === 'done') api.tasks.done(id).then(function () { closed('Marked done.'); }, fail);
       else if (a === 'send-cancel') api.tasks.drop(id).then(function () { closed('Cancelled.'); }, fail);
       else if (a === 'send-change') api.tasks.edit(id, { title: txt }).then(function () { li.querySelector('b').textContent = txt; li.setAttribute('data-title', txt); kept('Changed.'); }, fail);
       else if (a === 'send-comment') api.inbox.send(pid, txt, id).then(function () { kept('Comment sent to the team.'); }, fail);
-      else if (a === 'send-answer') api.inbox.send(pid, 'Answer: ' + txt, id).then(function () { return api.tasks.done(id); }).then(function () { closed('Answer sent, step closed.'); }, fail);
+      else if (a === 'send-answer') api.inbox.send(pid, 'Answer: ' + txt, id).then(function () { return api.tasks.done(id).then(function () { closed('Answer sent, step closed.'); }, function () { busy(false); frm.hidden = true; frm.innerHTML = ''; acts.innerHTML = '<button type="button" class="pri" data-act="done">Close the step</button>'; say('Answer sent. The step is still open: close it here.'); }); }, fail);
       else busy(false);
     }
     root.addEventListener('click', root._tlClick);
     return r;
   }
 
-  window.J8TL = { VER: '2.4.0', model: model, fromJ: fromJ, html: html, mount: mount };
+  window.J8TL = { VER: '2.5.0', model: model, fromJ: fromJ, html: html, mount: mount };
 })();

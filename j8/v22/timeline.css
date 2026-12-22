@@ -1,19 +1,19 @@
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
-   J8NIX Timeline 2.0.0 (22 Dec 2026, staging). Trail Map on the J8NIX mission board (3SDS 6.1). Heebo 800 for headings.
+   J8NIX Timeline 2.5.0 (22 Dec 2026, staging). Trail Map on the J8NIX mission board (3SDS 6.1). Heebo 800 for headings.
    Colour logic, one meaning each: temperature is distance from today. Done and settled = cool. Today and your move = the hottest warm.
    The next milestones = a lighter warm. Far goals = deep violet. Late = red. Dashed = not reached yet; dashed warm = proposed.
    Two colour options for Dave to choose from (A is my pick; research notes in timeline-palette.md); each keeps J8NIX royal and the light page, and adds warm tones.
-   Every text colour below passes 4.5:1 on its background; every line and pin edge passes 3:1 on the white card (the not-yet line #8C93AD is 3.0:1). Phone first: the mission line runs down; from 900 px it runs across. */
+   Every text colour below passes 4.5:1 on its background; every line and pin edge passes 3:1 on the white card and on the warm section tints (not-yet line #737A93, warm line #9A6F00). Phone first: the mission line runs down; from 900 px it runs across. */
 .tl{
   --cool:#2AB9FF;--cool-ink:#0B2A6B;--cool-soft:#E3F5FF;--cool-line:#1A8FCB;
   --hot:#E4532B;--hot-ink:#B23A0E;--hot-soft:#FFE6DA;--hot-line:#E4532B;
-  --warm:#F5C84B;--warm-ink:#8A6200;--warm-mark:#5C3F00;--warm-soft:#FFF6DC;--warm-line:#B8860B;
+  --warm:#F5C84B;--warm-ink:#8A6200;--warm-mark:#5C3F00;--warm-soft:#FFF6DC;--warm-line:#9A6F00;
   --far:#5A2FC2;--dest:#2E2373;--late:#C8283A;
   --tl-page:var(--page);
   max-width:1180px;margin:0 auto;padding:20px 16px 48px}
 html[data-pal="b"] .tl{
   --cool:#1FA7B8;--cool-ink:#052F35;--cool-soft:#E0F4F6;--cool-line:#178A99;
-  --hot:#F2A20C;--hot-ink:#8A4B00;--hot-soft:#FFF1D6;--hot-line:#D07A00;
+  --hot:#F2A20C;--hot-ink:#8A4B00;--hot-soft:#FFF1D6;--hot-line:#B86A00;
   --warm:#FF9E6B;--warm-ink:#A2461A;--warm-mark:#4A1A00;--warm-soft:#FFEEE4;--warm-line:#D9743F;
   --far:#7B2D8E;--dest:#3A1450}
 html[data-pal="b"] .tl .k-now,html[data-pal="b"] .tl .k-today{color:#3D2200}
@@ -24,7 +24,7 @@ html[data-pal="b"] .tl .k-now,html[data-pal="b"] .tl .k-today{color:#3D2200}
 .tl-head h1::after{content:"";display:block;width:140px;height:6px;margin-top:12px;border-radius:3px;background:linear-gradient(90deg,var(--cool) 0 33%,var(--hot) 33% 66%,var(--warm) 66%)}
 .tl-head p{margin:12px 0 0;font-size:17px;color:var(--ink-2)}
 .tl section{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--warm);border-radius:var(--r);padding:20px 18px;margin:0 0 16px}
-.tl{--line-2:#8C93AD}
+.tl{--line-2:#737A93}
 .tl section.tl-main{border-top-color:var(--hot);background:linear-gradient(180deg,var(--hot-soft) 0,#FFF9F5 220px,#FFFCFA 100%)}
 .tl section.tl-hz,.tl section.tl-proj{background:linear-gradient(180deg,var(--warm-soft) 0,#FFFDF6 240px,#FFFDF8 100%)}
 .prs>.pr:nth-child(even):not(.frz){background:linear-gradient(90deg,rgba(255,230,218,.45),rgba(255,246,220,0) 70%);margin:0 -18px;padding-left:18px;padding-right:18px}
@@ -223,3 +223,11 @@ html[data-pal="b"] body{background:linear-gradient(180deg,#FFF6E6 0,#F2F5FC 560p
 }
 @media (prefers-reduced-motion:reduce){.tl *{transition:none!important;animation:none!important}}
 .mp.mk-gap{min-height:22px}
+
+.tl .k-jnow{width:26px;height:26px;background:var(--warm);border-color:var(--warm-line);color:var(--warm-mark)}
+.mp.mk-jnow::before{border-top:2px dashed var(--warm-line)}
+.mk-jnow .ml{color:var(--warm-ink);font-weight:700}
+.mk-now .ml{color:var(--hot-ink);font-weight:800}
+.how{margin:4px 0 2px}
+.how summary{cursor:pointer;font:700 13px "Heebo",sans-serif;color:var(--hot-ink)}
+.how p{margin:4px 0 0;font-size:14px;line-height:1.45;color:var(--ink-2);white-space:pre-line}
