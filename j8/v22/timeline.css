@@ -111,7 +111,7 @@
   .hzb.h-proposed,.hzb.h-unset{border-left:1px solid var(--line);border-top:4px dashed var(--line-2)}
 }
 @media (min-width:900px){
-  .dn{max-width:150px}
+  .dn{max-width:190px;font-size:12px}
   .route{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
   .stop{padding:0 6px;min-height:0;display:flex;flex-direction:column;align-items:center;text-align:center}
   .stop>.pin,.stop>.k-now{position:relative;left:auto;top:auto;margin:4px 0 10px}
