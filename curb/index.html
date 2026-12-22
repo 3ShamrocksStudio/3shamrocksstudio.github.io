@@ -134,6 +134,9 @@ h1,h2,h3{font-weight:900;line-height:1.02;letter-spacing:-.025em;text-wrap:balan
 .cells .cell:last-child{border-right:0}
 .cell h3{font-size:1.15rem;font-weight:800;letter-spacing:-.01em}
 .cell .unit{font:600 .8rem/1.3 var(--mono);color:var(--muted);margin-top:4px}
+.hist ul{margin:6px 0 12px;padding-left:20px}
+.hist-l{list-style:none;margin:14px 0 0;padding:0;font:500 .86rem/1.4 var(--mono);color:var(--ink)}
+.hist-l li{padding:8px 0 8px 12px;border-left:4px solid var(--petrol);border-bottom:1px solid var(--concrete)}
 .c-score{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .gauge{position:relative;width:184px;height:184px;margin-top:8px}
 .gauge svg{width:100%;height:100%}
@@ -332,7 +335,7 @@ section.blk{padding-block:84px}
 }
 @media print{.row2>.cell:first-child{position:static}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://3shamrocks.com/curb/#app", "name": "Curb", "url": "https://3shamrocks.com/curb/", "description": "Paste a URL. In about 20 seconds you get a score, clear charts of what works and what doesn't, and what to fix first. Built for founders who'd rather fix it now than after the first complaint.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "inLanguage": "en", "image": "https://3shamrocks.com/assets/brand-v3/curb/share-1200x630.png", "publisher": {"@type": "Organization", "@id": "https://3shamrocks.com/#studio", "name": "3Shamrocks Studio", "url": "https://3shamrocks.com/"}, "offers": [{"@type": "Offer", "name": "Scan", "description": "The scan is free forever.", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Full report", "description": "Every issue on the page, where it is, and the exact code to fix it. Plus a ready draft of your accessibility statement. One site, $29.", "price": "29", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/accessibility-report-pro"}, {"@type": "Offer", "name": "Weekly watch", "description": "The full report, every week. $12 a month.", "price": "12", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/accessibility-monitor", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "12", "priceCurrency": "USD", "unitCode": "MON", "billingDuration": "P1M"}}, {"@type": "Offer", "name": "Studio pack, 10 sites", "description": "One license key, 10 client sites: a full report and statement draft for each.", "price": "149", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/curb-studio-10"}, {"@type": "Offer", "name": "Studio pack, 50 sites", "description": "One license key, 50 client sites: a full report and statement draft for each.", "price": "490", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/curb-studio-50"}]}, {"@type": "FAQPage", "@id": "https://3shamrocks.com/curb/#faq", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Does a passing score mean my site is compliant?", "acceptedAnswer": {"@type": "Answer", "text": "No. Automated checks find part of the problems, not all of them. Curb tells you what a machine can see. A full audit also needs a person to test with a keyboard and a screen reader. This isn't legal advice."}}, {"@type": "Question", "name": "I have an accessibility widget. Am I covered?", "acceptedAnswer": {"@type": "Answer", "text": "Widgets add a menu on top of your site. They don't fix the code underneath, so the issues Curb finds stay there. Curb tells you if it sees a widget."}}, {"@type": "Question", "name": "Which pages do you check?", "acceptedAnswer": {"@type": "Answer", "text": "The address you paste, usually your homepage. Paste any other page to check it too."}}, {"@type": "Question", "name": "What do you store?", "acceptedAnswer": {"@type": "Answer", "text": "The site's host name and score. For rate limiting, a salted one-way hash of your IP for about 3 days. For buyers, a hash of the license key and the site it's tied to. No names, and your email only if you leave it for the report: kept with the site and score for up to a year, only to email you about your site's accessibility."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://3shamrocks.com/curb/#app", "name": "Curb", "url": "https://3shamrocks.com/curb/", "description": "Paste a URL. In about 20 seconds you get a score, clear charts of what works and what doesn't, and what to fix first. Built for founders who'd rather fix it now than after the first complaint.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "inLanguage": "en", "image": "https://3shamrocks.com/assets/brand-v3/curb/share-1200x630.png", "publisher": {"@type": "Organization", "@id": "https://3shamrocks.com/#studio", "name": "3Shamrocks Studio", "url": "https://3shamrocks.com/"}, "offers": [{"@type": "Offer", "name": "Scan", "description": "The scan is free forever.", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Full report", "description": "Every issue on the page, where it is, and the exact code to fix it. Plus a ready draft of your accessibility statement. One site, $29.", "price": "29", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/accessibility-report-pro"}, {"@type": "Offer", "name": "Weekly watch", "description": "The full report, every week. $12 a month.", "price": "12", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/accessibility-monitor", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "12", "priceCurrency": "USD", "unitCode": "MON", "billingDuration": "P1M"}}, {"@type": "Offer", "name": "Studio pack, 10 sites", "description": "One license key, 10 client sites: a full report and statement draft for each.", "price": "149", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/curb-studio-10"}, {"@type": "Offer", "name": "Studio pack, 50 sites", "description": "One license key, 50 client sites: a full report and statement draft for each.", "price": "490", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/curb-studio-50"}]}, {"@type": "FAQPage", "@id": "https://3shamrocks.com/curb/#faq", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Does a passing score mean my site is compliant?", "acceptedAnswer": {"@type": "Answer", "text": "No. Automated checks find part of the problems, not all of them. Curb tells you what a machine can see. A full audit also needs a person to test with a keyboard and a screen reader. This isn't legal advice."}}, {"@type": "Question", "name": "I have an accessibility widget. Am I covered?", "acceptedAnswer": {"@type": "Answer", "text": "Widgets add a menu on top of your site. They don't fix the code underneath, so the issues Curb finds stay there. Curb tells you if it sees a widget."}}, {"@type": "Question", "name": "Which pages do you check?", "acceptedAnswer": {"@type": "Answer", "text": "The address you paste, usually your homepage. Paste any other page to check it too."}}, {"@type": "Question", "name": "What do you store?", "acceptedAnswer": {"@type": "Answer", "text": "The site's host name and score. For rate limiting, a salted one-way hash of your IP for about 3 days. For buyers, a hash of the license key and the site it's tied to. No names, and your email only if you leave it for the report: kept with the site and score for up to a year, only to email you about your site's accessibility. Visits and button clicks are counted without cookies, IP or any ID: only the page, the name of the site you came from, phone or computer, and language."}}]}]}</script>
 </head>
 <body>
 
@@ -391,7 +394,7 @@ section.blk{padding-block:84px}
           <div><dt>Page</dt><dd>Homepage</dd></div>
           <div><dt>Checks applied</dt><dd id="r-checks">31</dd></div>
         </dl>
-        <div class="sh-acts"><button class="btn o sm" type="button" id="share" hidden>Copy link to this report</button><button class="btn o sm" type="button" id="pdf">Save as PDF</button><span class="share-msg" id="share-msg" aria-live="polite"></span></div>
+        <div class="sh-acts"><button class="btn o sm" type="button" id="share" hidden>Send this to whoever fixes your site</button><button class="btn o sm" type="button" id="pdf">Save as PDF</button><span class="share-msg" id="share-msg" aria-live="polite"></span></div>
       </header>
 
       <div class="cells">
@@ -448,6 +451,11 @@ section.blk{padding-block:84px}
           <div class="finds" id="finds"></div>
         </section>
       </div>
+
+      <section class="cell hist" id="hist" hidden aria-labelledby="h-hist" style="border-right:0">
+        <h3 id="h-hist">Your site over time</h3>
+        <div id="hist-body"></div>
+      </section>
 
       <div class="sh-cta">
         <div>
@@ -516,7 +524,7 @@ section.blk{padding-block:84px}
       <div><dt>Does a passing score mean my site is compliant?</dt><dd>No. Automated checks find part of the problems, not all of them. Curb tells you what a machine can see. A full audit also needs a person to test with a keyboard and a screen reader. This isn't legal advice.</dd></div>
       <div><dt>I have an accessibility widget. Am I covered?</dt><dd>Widgets add a menu on top of your site. They don't fix the code underneath, so the issues Curb finds stay there. Curb tells you if it sees a widget.</dd></div>
       <div><dt>Which pages do you check?</dt><dd>The address you paste, usually your homepage. Paste any other page to check it too.</dd></div>
-      <div><dt>What do you store?</dt><dd>The site's host name and score. For rate limiting, a salted one-way hash of your IP for about 3 days. For buyers, a hash of the license key and the site it's tied to. No names, and your email only if you leave it for the report: kept with the site and score for up to a year, only to email you about your site's accessibility.</dd></div>
+      <div><dt>What do you store?</dt><dd>The site's host name and score. For rate limiting, a salted one-way hash of your IP for about 3 days. For buyers, a hash of the license key and the site it's tied to. No names, and your email only if you leave it for the report: kept with the site and score for up to a year, only to email you about your site's accessibility. Visits and button clicks are counted without cookies, IP or any ID: only the page, the name of the site you came from, phone or computer, and language.</dd></div>
     </dl>
     <p class="after">Guides I wrote for founders: <a href="/curb/european-accessibility-act/">the European Accessibility Act for online stores</a>, <a href="/curb/ada-website-lawsuits/">ADA website lawsuits</a> and <a href="/curb/free-accessibility-check/">what a free scan finds and misses</a>.</p>
   </div>
@@ -556,6 +564,20 @@ section.blk{padding-block:84px}
       h+='<path d="M60 60L'+x0.toFixed(3)+' '+y0.toFixed(3)+'A'+R+' '+R+' 0 '+(a1-a0>Math.PI?1:0)+' 1 '+x1.toFixed(3)+' '+y1.toFixed(3)+'Z" fill="'+p.col+'" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>';a0=a1;});
     svg.innerHTML=h;}
 
+  function histHtml(m){
+    if(m.error) return '<p class="unit">Your history couldn\'t load this time. Check again in a few minutes.</p>';
+    var nm=function(id){var x=m.titles&&m.titles[id];return esc(x?x.title:id);};
+    var dt=function(s){try{return new Date(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}catch(x){return '';}};
+    var ul=function(t,ids){return '<p><b>'+t+' ('+ids.length+')</b></p>'+(ids.length?'<ul>'+ids.map(function(i){return '<li>'+nm(i)+'</li>';}).join('')+'</ul>':'<p class="unit">None</p>');};
+    var h='<p class="unit">Watching '+esc(m.watched_url||'')+'. Next automatic check around '+esc(dt(m.next_check_at))+'.</p>';
+    if(m.last_auto_status&&m.last_auto_status!=='ok') h+='<p class="unit">The last weekly check couldn\'t finish. I\'ll try again within a day.</p>';
+    if(!m.this_check_saved) h+='<p class="unit">This check was on another page, so it isn\'t in the history. The history follows one page.</p>';
+    var hs=m.history||[]; if(!hs.length) return h+'<p>No checks in the history yet.</p>';
+    var t=hs[0];
+    h+=t.compared?((!t.fixed.length&&!t.new.length)?'<p>Same issue types as the check before.</p>':ul('Fixed since the check before',t.fixed)+ul('New since the check before',t.new)):'<p>This is the first check in your history. From the next one you\'ll see what got fixed and what\'s new.</p>';
+    h+='<ol class="hist-l">'+hs.map(function(e){return '<li>'+esc(dt(e.at))+' · score '+(e.score==null?'-':e.score)+' · '+(e.issues|0)+' issue types'+(e.compared?' · fixed '+e.fixed.length+' · new '+e.new.length:'')+' · '+(e.auto?'weekly check':'your check')+'</li>';}).join('')+'</ol>';
+    return h;
+  }
   function render(d,isSample){
     var lab=$('rep-label');
     lab.textContent=isSample?'Sample report. A real scan, name withheld.':(d.paid?'Full report, unlocked with your key.':'Your free report, live from this scan.');
@@ -571,7 +593,7 @@ section.blk{padding-block:84px}
     $('g-img').setAttribute('aria-label','Score '+d.score+' out of 100, '+v[0]);
     /* 2. severity bars, scaled to the largest count */
     var c=d.counts||{},parts=SEV.map(function(s){return {l:s[1],v:c[s[0]]||0,col:css(s[2])}}),types=parts.reduce(function(a,p){return a+p.v},0),mx=Math.max.apply(null,parts.map(function(p){return p.v}));
-    $('sev-unit').textContent=types?'Types of issue found: '+types:'No WCAG failures found';
+    $('sev-unit').textContent=types?'Types of issue found: '+types:(d.legal_count?'No WCAG failures found. 1 legal item to check below':'No WCAG failures found');
     $('sev').innerHTML=parts.map(function(p){return '<div class="sev-row"><span>'+p.l+'</span><span class="sev-track" aria-hidden="true"><span class="sev-fill" style="background:'+p.col+'" data-w="'+(mx?p.v/mx*100:0)+'"></span></span><span class="n">'+p.v+'</span></div>'}).join('');
     /* the engine counts advisory checks inside failed_count; show them apart so the numbers agree */
     var pa=d.passed_count||0,fl=d.failed_count||0,ad=Math.min(fl,d.advisory_count||0),fa=fl-ad,na=d.na_count||0,tot=pa+fl+na;
@@ -586,7 +608,7 @@ section.blk{padding-block:84px}
     pie($('pie'),pp);
     $('pie').setAttribute('aria-label',ptot?'Pie chart: '+pp.map(function(p){return PR[p.k][0]+' '+p.v}).join(', '):'Pie chart: no WCAG failures to show');
     $('pkey').innerHTML=pp.map(function(p){return '<li><i style="background:'+p.col+'"></i><span>'+PR[p.k][0]+'<small>'+PR[p.k][1]+'</small></span><b>'+p.v+'</b></li>'}).join('');
-    $('pie-note').textContent=!ptot?'No failed WCAG checks to split.':(d.hidden_findings&&!d.paid?'Based on the '+ptot+' issue types shown. '+d.hidden_findings+' more are in the full report.':'Based on all '+ptot+' issue types found.');
+    $('pie-note').textContent=!ptot?'No failed WCAG checks to split.':(d.hidden_findings&&!d.paid?'Based on the '+ptot+' issue types shown. '+d.hidden_findings+(d.hidden_findings>1?' more are':' more is')+' in the full report.':'Based on all '+ptot+' issue types found.');
     /* signals */
     var sig=[],st=d.statement||{},ov=d.overlays||[];
     sig.push(st.found?['ok','✓','Accessibility statement found','Good. Keep it up to date.']:['no','!','No accessibility statement found','In Israel, sites that serve the public need one.']);
@@ -603,6 +625,7 @@ section.blk{padding-block:84px}
     if(!list.length) h='<p class="empty">No issues found in the checks that apply to this page. Nice work.</p>';
     if(d.hidden_findings&&!d.paid) h+='<div class="more-locked"><b>'+d.hidden_findings+' more issue'+(d.hidden_findings>1?'s':'')+' found on this page.</b><a class="btn p sm" href="'+esc(d.buy_url||'https://markodave.gumroad.com/l/accessibility-report-pro')+'" target="_blank" rel="noopener">See all, with fixes, for $29</a></div>';
     $('finds').innerHTML=h;
+    if(d.paid&&d.monitor&&!isSample){$('hist-body').innerHTML=histHtml(d.monitor);$('hist').hidden=false;}else $('hist').hidden=true;
     if(d.buy_url) $('buy').href=d.buy_url;
     /* email me this report: only after a real free scan, never on the sample */
     var free=!isSample&&!d.paid&&typeof d.score==='number';
@@ -655,7 +678,7 @@ section.blk{padding-block:84px}
   $('pdf').addEventListener('click',function(){ev('pdf');window.print();});
   $('share').addEventListener('click',function(){var u=location.href,m=$('share-msg');ev('share');
     function ok(){m.textContent='Link copied. Anyone with it sees a fresh scan of this site.';}
-    if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:'Accessibility report from Curb',url:u}).catch(function(){});return;}
+    if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:'Accessibility report from Curb',text:'Here is what Curb found on our site. Can you take a look?',url:u}).catch(function(){});return;}
     if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){m.textContent=u;});else m.textContent=u;});
   render(SAMPLE,true);
   var q=null;try{q=new URLSearchParams(location.search).get('url')}catch(x){}

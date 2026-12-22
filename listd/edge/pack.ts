@@ -143,6 +143,12 @@ Deno.serve(async (req) => {
     if (!tier) return R.json({ ok: false, reason }, reason === "license_check_failed" ? 502 : 403);
     const kh = await sha256(key);
     const bind = await bindLicense(row, kh);
+    if (bind === "license_used") {
+      // The buyer holds the paid key, so send them back to the check it opened (lost personal link recovery).
+      const mine = await rest(`mamlitz_checks?license_hash=eq.${kh}&token=neq.${row.token}&select=token&order=created_at.asc&limit=1`);
+      const back = mine?.[0]?.token;
+      if (isToken(back)) return R.json({ ok: false, reason: bind, token: back }, 403);
+    }
     if (bind) return R.json({ ok: false, reason: bind }, 403);
     if (await hit(`open:${kh}`) > OPEN_PER_KEY_DAY) return R.json({ ok: false, reason: "rate_limited" }, 429);
     const plan = row.plan === "watch" || tier === "watch" ? "watch" : "pack";
