@@ -742,7 +742,7 @@
     var st = sentToday(), cap = 30, perDay = Math.min(n, cap);
     var when = 'From dave@3shamrocks.com at your Mac\u2019s 9:11 run on ' + esc(day) + ', ' + 'up to your ' + cap + ' a day, shared with any other approved emails' + '. Today ' + st + ' of ' + cap + ' have gone out.';
     var ck = M.filter(function (a) { return !!exOf(a).known_contact_check; }).length;
-    var known = ck === n ? 'No trace of them in your mail or past clients. Untick anyone you know.' : ck ? ck + ' of ' + n + ' checked: no trace in your mail or past clients. ' + (n - ck) + ' not checked yet.' : 'Not checked yet against your mail and past clients.';
+    var known = ck === n ? 'No trace of them in your mail or past clients. If you know one of them, untick them in the full list further down.' : ck ? ck + ' of ' + n + ' checked: no trace in your mail or past clients. ' + (n - ck) + ' not checked yet.' : 'Not checked yet against your mail and past clients.';
     var what = n + ' ' + (firsts === n ? 'first emails' : 'emails') + (fnd * 2 > n ? ', each one names a real problem we found on their own site' : ', written the same way');
     var who = '<ul class="cxl cxw">' + M.map(function (a) { var s0 = siteOf(a), nm = bizOf(a) || mailOf(a), f = findShort(a), pic = exOf(a).finding_picture;
       return '<li><div class="cxn"><span dir="auto">' + esc(nm) + '</span>' + (s0 ? '<a class="lnk" dir="ltr" href="' + esc(s0) + '" data-a="win">' + esc(hostOf(s0)) + '</a>' : '') + '</div>'
