@@ -98,7 +98,7 @@
     recent.sort(function (a, b) { return b.ts - a.ts; }); recent = recent.slice(0, 5); if (D.done_all) doneAll = D.done_all;
     var nameOf = {}; all.forEach(function (p) { nameOf[p.id] = short(p.name); });
     (D.mine || []).forEach(function (m) { if (m.length < 5) m = [m[0], null, m[1], m[2], null]; if (/nothing needed from you/i.test(m[2] || '')) return; var dd = m[3] ? String(m[3]).slice(0, 10) : '';
-      var it = { extra: m[5] || {}, blocked_by: m[6] || [], pid: m[0] === '-' ? 'p-general' : m[0], id: m[1], p: nameOf[m[0]] || 'Studio', title: m[2], show: you(m[2]), action: you(noMoney((D.actions || {})[m[1]] || '')), okp: (W[m[0]] || {}).okwait || 0, due: dd || null, late: !!dd && dd < today, sev: m[4], mine: true }; it.kind = kindOf(it); (it.kind === 'req' ? asks : mine).push(it); });
+      var it = { dueRaw: m[3] || null, extra: m[5] || {}, blocked_by: m[6] || [], pid: m[0] === '-' ? 'p-general' : m[0], id: m[1], p: nameOf[m[0]] || 'Studio', title: m[2], show: you(m[2]), action: you(noMoney((D.actions || {})[m[1]] || '')), okp: (W[m[0]] || {}).okwait || 0, due: dd || null, late: !!dd && dd < today, sev: m[4], mine: true }; it.kind = kindOf(it); (it.kind === 'req' ? asks : mine).push(it); });
     var sv = function (x) { return x.sev in SEV ? SEV[x.sev] : 2; }, bucket = function (x) { return !x.due ? 2 : x.due < today ? 1 : 0; };
     var rank = function (a, b) { var A = bucket(a), B = bucket(b); if (A !== B) return A - B;
       if (A === 0) return String(a.due).localeCompare(String(b.due)) || sv(a) - sv(b);
@@ -128,7 +128,7 @@
     if (due.length) nowLines.push('Due today: ' + msLines(due).join('; ') + '.');
     if (late.length) nowLines.push('Past its date: ' + msLines(late).join('; ') + '.');
     var DA = typeof window !== 'undefined' && window.J8DA, rpLines = [], alLine = ''; if (DA) { /* phone reminders and re-planning (duealerts.js), calm: one line each, no countdown */
-      var TT = mine.filter(function (m) { return m.id && !m.decision; }).map(function (m) { return { id: m.id, title: m.show, due: m.due, owner: 'dave', status: 'open', blocked_by: m.blocked_by || [], extra: m.extra || {} }; });
+      var TT = mine.filter(function (m) { return m.id && !m.decision; }).map(function (m) { return { id: m.id, title: m.show, due: m.dueRaw || m.due, owner: 'dave', status: 'open', blocked_by: m.blocked_by || [], extra: m.extra || {} }; });
       (D.team_deps || []).forEach(function (x) { TT.push(x); });
       var rp = DA.replan(TT, now), mv = {}; rp.moves.forEach(function (m) { mv[m.id] = m.to; });
       mine.forEach(function (m) { if (mv[m.id]) { m.movedFrom = m.due; m.due = mv[m.id]; m.late = m.due < today; } }); TT.forEach(function (x) { if (mv[x.id]) x.due = mv[x.id]; });
@@ -353,5 +353,5 @@
     return r;
   }
 
-  window.J8TL = { VER: '2.9.1', model: model, fromJ: fromJ, html: html, mount: mount };
+  window.J8TL = { VER: '2.9.2', model: model, fromJ: fromJ, html: html, mount: mount };
 })();

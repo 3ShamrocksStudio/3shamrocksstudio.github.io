@@ -1,5 +1,5 @@
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
-   J8NIX due alerts and re-planning 0.2.0 (22 Dec 2026, staging only, not wired to any phone or schedule).
+   J8NIX due alerts and re-planning 0.3.0 (22 Dec 2026, staging only, not wired to any phone or schedule).
    Dave Markovich, 22 Dec 11:13: "If actions are time sensitive ... J8NIX must be able to notify user when they
    need to do something so it doesn't fall behind. If fell behind schedule, J8NIX must recalculate, re-evaluate,
    recalibrate and redirect processes in the correct order in the right direction."
@@ -17,7 +17,7 @@
   'use strict';
   var TZ = 'Asia/Jerusalem', DAY = 864e5, F = null, W = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var SLOTS = { 0: [540, 840, 1080], 1: [540, 840, 1080], 2: [540, 840, 1080], 3: [540, 840, 1080], 4: [540, 840, 1080], 5: [540, 720], 6: [] };
-  var FRI_END = 14 * 60, CAP = 3, LINK = '/j8/#today/';
+  var FRI_END = 14 * 60, CAP = 3, GRACE = 60, LINK = '/j8/#today/';
   function il(ms) {
     if (!F) F = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
     var o = {}; F.formatToParts(new Date(ms)).forEach(function (p) { o[p.type] = p.value; });
@@ -43,6 +43,7 @@
   function back(day) { return wdOf(day) === 6 ? addDays(day, -1) : day; } /* when it rings: Saturday rings Friday */
   function fwd(day) { return wdOf(day) === 6 ? addDays(day, 1) : day; }   /* where it moves: never onto Saturday */
   function prevWork(day) { var d = addDays(day, -1); return wdOf(d) === 6 ? addDays(d, -1) : d; }
+  function fmtW(day) { return new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }).format(Date.parse(day + 'T12:00:00Z')); }
   function fmt(day) { return new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short' }).format(Date.parse(day + 'T12:00:00Z')); }
   function isDave(x) { return /^dave$/i.test(x.owner || ''); }
   function bb(x) { return Array.isArray(x.blocked_by) ? x.blocked_by : x.blocked_by ? [x.blocked_by] : []; }
@@ -55,90 +56,111 @@
   function hash(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h.toString(36); }
   function clean(tasks) { var seen = {}, out = []; (tasks || []).forEach(function (x) { if (x && x.id && !seen[x.id] && (!x.status || x.status === 'open')) { seen[x.id] = 1; out.push(x); } }); return out; }
 
+  /* steps that sit in a blocked_by loop: they never move on their own (a loop would push dates out forever) */
+  function loops(all, byId) {
+    var bad = {};
+    all.forEach(function (x) {
+      var seen = {}, stack = bb(x).slice();
+      while (stack.length) { var b = stack.pop(); if (b === x.id) { bad[x.id] = 1; break; } if (seen[b] || !byId[b]) continue; seen[b] = 1; stack = stack.concat(bb(byId[b])); }
+    });
+    return bad;
+  }
+  /* how many steps wait on this one, down the whole chain */
+  function reach(all, byId) {
+    var kids = {}; all.forEach(function (x) { bb(x).forEach(function (b) { (kids[b] = kids[b] || []).push(x.id); }); });
+    var out = {}; all.forEach(function (x) { var seen = {}, st = (kids[x.id] || []).slice(), n = 0; while (st.length) { var k = st.pop(); if (seen[k] || k === x.id) continue; seen[k] = 1; n++; st = st.concat(kids[k] || []); } out[x.id] = n; });
+    return out;
+  }
+  function slotLeft(day, mins) { var wd = wdOf(day); return (SLOTS[wd] || []).some(function (m) { return m > mins - GRACE && !quiet(at(day, m)); }); }
+
   /* Re-plan: what slipped, the new dates and what goes first. Changes nothing itself; returns the changes to apply. */
   function replan(tasks, now) {
-    var all = clean(tasks), byId = {}, unlock = {}, t0 = il(now), today = t0.day;
-    all.forEach(function (x) { byId[x.id] = x; bb(x).forEach(function (b) { unlock[b] = (unlock[b] || 0) + 1; }); });
-    var left = (SLOTS[t0.wd] || []).some(function (m) { return m > t0.mins; }) && !quiet(now);
-    var next = left ? today : fwd(addDays(today, 1));
-    var late = all.filter(function (x) { return isDave(x) && dated(x) && dueDay(x) < today; });
+    var all = clean(tasks), byId = {}, t0 = il(now), today = t0.day;
+    all.forEach(function (x) { byId[x.id] = x; });
+    var loop = loops(all, byId), unlock = reach(all, byId);
+    var next = slotLeft(today, t0.mins) ? today : fwd(addDays(today, 1));
+    var late = all.filter(function (x) { return isDave(x) && dated(x) && dueDay(x) < today && !loop[x.id]; });
     late.sort(function (a, b) { return (unlock[b.id] || 0) - (unlock[a.id] || 0) || String(a.due).localeCompare(String(b.due)); });
-    var nd = {}, moves = [], flags = [], flagged = {}, n = 0;
-    late.forEach(function (x) {
-      if (hard(x)) { flags.push({ id: x.id, was: dueDay(x), reason: 'passed' }); flagged[x.id] = 1; return; }
-      nd[x.id] = next; moves.push({ id: x.id, from: dueDay(x), to: next, order: ++n });
-    });
+    var nd = {}, flags = [], flagged = {}, main = {};
+    late.forEach(function (x) { if (hard(x)) { flags.push({ id: x.id, was: dueDay(x), reason: 'passed' }); flagged[x.id] = 'passed'; } });
+    late.forEach(function (x) { if (!flagged[x.id]) { nd[x.id] = next; main[x.id] = 1; } });
     /* pass new dates down every chain; each step after a moved step lands at least one working day later */
-    var main = {}; moves.forEach(function (m) { main[m.id] = 1; });
     for (var pass = 0, changed = true; changed && pass <= all.length; pass++) {
       changed = false;
       all.forEach(function (d) {
-        if (flagged[d.id]) return;
-        var bs = bb(d), want = null, blockedByFlag = false;
-        bs.forEach(function (b) { if (nd[b]) { var c = fwd(addDays(nd[b], 1)); if (!want || c > want) want = c; } if (flagged[b]) blockedByFlag = true; });
-        if (blockedByFlag && !flagged[d.id]) { flags.push({ id: d.id, was: dated(d) ? dueDay(d) : '', reason: 'waits-on-flag' }); flagged[d.id] = 1; changed = true; return; }
+        if (flagged[d.id] || loop[d.id]) return;
+        var want = null, onFlag = null;
+        bb(d).forEach(function (b) { if (nd[b]) { var c = fwd(addDays(nd[b], 1)); if (!want || c > want) want = c; } if (flagged[b] === 'passed' || flagged[b] === 'blocker') onFlag = onFlag || b; });
+        if (onFlag) { flagged[d.id] = 'waits'; flags.push({ id: d.id, was: dated(d) ? dueDay(d) : '', reason: 'waits', on: onFlag }); delete nd[d.id]; delete main[d.id]; changed = true; return; }
         if (!want || !dated(d)) return;
-        var cur = nd[d.id] || dueDay(d); if (main[d.id] && want > cur) { nd[d.id] = want; moves.forEach(function (m) { if (m.id === d.id) m.to = want; }); changed = true; return; }
-        if (want <= cur) return;
-        if (hard(d)) { flags.push({ id: d.id, was: dueDay(d), reason: 'blocker', lands: want }); flagged[d.id] = 1; changed = true; return; }
+        var cur = nd[d.id] || dueDay(d); if (want <= cur) return;
+        if (hard(d)) { flagged[d.id] = 'blocker'; flags.push({ id: d.id, was: dueDay(d), reason: 'blocker', lands: want }); changed = true; return; }
         nd[d.id] = want; changed = true;
       });
     }
+    var moves = [], n = 0;
+    late.forEach(function (x) { if (main[x.id] && nd[x.id]) moves.push({ id: x.id, from: dueDay(x), to: nd[x.id], order: ++n }); });
     Object.keys(nd).forEach(function (id) { if (!main[id]) moves.push({ id: id, from: dueDay(byId[id]), to: nd[id], after: true }); });
-    var lines = [], mainM = moves.filter(function (m) { return !m.after; }), deps = moves.length - mainM.length;
-    if (flags.length === 1) { var f = flags[0], fx = byId[f.id];
-      lines.push(label(fx) + (f.reason === 'passed' ? ': its outside deadline was ' + fmt(f.was) : f.reason === 'blocker' ? ': its outside deadline is ' + fmt(f.was) + ', and the step before it now lands on ' + fmt(f.lands) : ': it waits on a step whose outside deadline passed') + '. It stays as it is and needs your decision.'); }
-    else if (flags.length > 1) { var ds = flags.map(function (f) { return f.was; }).filter(Boolean).sort(); lines.push(flags.length + ' outside deadlines need your decision' + (ds.length ? ' (earliest ' + fmt(ds[0]) + ')' : '') + '. They stay as they are.'); }
+    var lines = [], hardF = flags.filter(function (f) { return f.reason !== 'waits'; }), waitF = flags.length - hardF.length;
+    if (hardF.length === 1) { var f = hardF[0], fx = byId[f.id];
+      lines.push(label(fx) + (f.reason === 'passed' ? ': its outside deadline was ' + fmt(f.was) : ': its outside deadline is ' + fmt(f.was) + ', and the step before it now lands on ' + fmt(f.lands)) + '. It stays as it is and needs your decision' + (waitF ? '; ' + waitF + (waitF === 1 ? ' step waits on it.' : ' steps wait on it.') : '.')); }
+    else if (hardF.length > 1) { var ds = hardF.map(function (f) { return f.was; }).sort(); lines.push(hardF.length + ' outside deadlines need your decision (earliest ' + fmt(ds[0]) + '). They stay as they are' + (waitF ? '; ' + waitF + (waitF === 1 ? ' step waits on them.' : ' steps wait on them.') : '.')); }
+    var mainM = moves.filter(function (m) { return !m.after; }), deps = moves.length - mainM.length;
     if (mainM.length) {
-      var froms = mainM.map(function (m) { return m.from; }).sort(), to = mainM[0].to;
-      var s = mainM.length === 1 ? label(byId[mainM[0].id]) + ' slipped from ' + fmt(froms[0]) : mainM.length + ' of your steps slipped (from ' + fmt(froms[0]) + (froms[0] === froms[froms.length - 1] ? '' : ' to ' + fmt(froms[froms.length - 1])) + ')';
-      lines.push(s + '. New date: ' + fmt(to) + (deps ? '; ' + deps + (deps === 1 ? ' step after them moves too.' : ' steps after them move too.') : '.'));
+      var froms = mainM.map(function (m) { return m.from; }).sort(), tos = mainM.map(function (m) { return m.to; }).sort(), one = mainM.length === 1;
+      var sx = one ? label(byId[mainM[0].id]) + ' slipped from ' + fmt(froms[0]) : mainM.length + ' of your steps slipped (from ' + fmt(froms[0]) + (froms[0] === froms[froms.length - 1] ? '' : ' to ' + fmt(froms[froms.length - 1])) + ')';
+      lines.push(sx + '. ' + (tos[0] === tos[tos.length - 1] ? 'New date: ' + fmt(tos[0]) : 'New dates from ' + fmt(tos[0])) + (deps ? '; ' + deps + (deps === 1 ? ' step' : ' steps') + ' after ' + (one ? 'it' : 'them') + (deps === 1 ? ' moves too.' : ' move too.') : '.'));
       var up = byId[mainM[0].id];
       lines.push('Next: ' + label(up) + (unlock[up.id] ? ', because it unlocks ' + unlock[up.id] + (unlock[up.id] === 1 ? ' other step.' : ' other steps.') : '.'));
     }
     return { moves: moves, flags: flags, lines: lines.slice(0, 3), sends: [] /* re-planning never sends anything */ };
   }
 
-  /* Today's pushes for steps that wait on Dave. sent: { 'id@due': {first, repeat, seen} }. loudToday: pushes already made today. */
+  /* Today's pushes for steps that wait on Dave. sent: { 'id@due': {first, repeat, seen, heads} }. loudToday: pushes already made today. */
   function planAlerts(tasks, now, sent, loudToday) {
-    sent = sent || {}; var all = clean(tasks), t0 = il(now), today = t0.day, slots = SLOTS[t0.wd] || [], moved = {}, unlock = {};
-    var rp = replan(all, now); rp.moves.forEach(function (m) { moved[m.id] = m.to; });
-    all.forEach(function (x) { bb(x).forEach(function (b) { unlock[b] = (unlock[b] || 0) + 1; }); });
-    var free = slots.filter(function (m) { return m >= t0.mins && !quiet(at(today, m)); });
-    if (!free.length) return [];
-    var bySlot = {};
+    sent = sent || {}; var all = clean(tasks), t0 = il(now), today = t0.day, slots = SLOTS[t0.wd] || [], moved = {}, byId = {};
+    all.forEach(function (x) { byId[x.id] = x; });
+    var unlock = reach(all, byId), rp = replan(all, now); rp.moves.forEach(function (m) { moved[m.id] = m.to; });
+    var free = slots.filter(function (m) { return m > t0.mins - GRACE && !quiet(at(today, m)); });
+    var tick = function (m) { return Math.ceil(m / 15) * 15; }, bySlot = {};
     function put(m, x, kind) { (bySlot[m] = bySlot[m] || []).push({ x: x, kind: kind }); }
     all.filter(function (x) { return isDave(x) && dated(x); }).forEach(function (x) {
       var due = moved[x.id] || dueDay(x), key = x.id + '@' + due, s = sent[key] || {}, dm = moved[x.id] ? null : dueMins(x);
-      if (hard(x) && back(prevWork(due)) === today && !s.heads) { put(free[free.length - 1], x, 'heads'); return; }
-      if (dm !== null && due > today) { /* a timed step whose time comes before tomorrow's first slot + 2h: ring today */
-        var nextDay = due, firstNext = (SLOTS[wdOf(nextDay)] || [])[0];
-        if (back(prevWork(due)) === today && (firstNext === undefined || firstNext > dm - 120) && !s.first) put(free[free.length - 1], x, 'first');
+      if (hard(x) && !s.heads && due > today && back(prevWork(due)) === today) { if (free.length) put(free[free.length - 1], x, due === addDays(today, 1) ? 'heads1' : 'heads'); return; }
+      if (dm !== null && due > today) { /* a timed step whose time comes before tomorrow's first slot + 2h rings today */
+        var firstNext = (SLOTS[wdOf(due)] || [])[0];
+        if (!s.first && back(prevWork(due)) === today && (firstNext === undefined || firstNext > dm - 120) && free.length) put(free[free.length - 1], x, 'first');
         return;
       }
       if (back(due) !== today) return;
       if (!s.first) {
-        var latest = dm !== null ? dm - 120 : 1440, ok = free.filter(function (m) { return m <= latest; });
-        put(ok.length ? ok[0] : free[0], x, 'first');
-      } else if (!s.repeat && !s.seen) {
+        if (dm === null) { if (free.length) put(free[0], x, 'first'); return; }
+        var ok = free.filter(function (m) { return m <= dm - 120; });
+        if (ok.length) put(ok[0], x, 'first');
+        else { var tk = tick(t0.mins); if (tk < dm && !quiet(at(today, tk))) put(tk, x, 'first'); } /* no slot early enough: ring at the next quarter hour before its time */
+      } else if (!s.repeat && !s.seen && !moved[x.id]) { /* a moved step gets one new alert, no repeat */
         var firstM = il(s.first).day === today ? il(s.first).mins : -1e4, gap = t0.wd === 5 ? 180 : 240;
-        var r = free.filter(function (m) { return m >= firstM + gap && !(t0.wd === 5 && m >= FRI_END - 15); })[0];
+        var r = free.filter(function (m) { return m >= firstM + gap && !(t0.wd === 5 && m >= FRI_END - 15) && (dm === null || m < dm); })[0];
         if (r !== undefined) put(r, x, 'repeat');
       }
     });
     var keys = Object.keys(bySlot).map(Number).sort(function (a, b) { return a - b; });
     var allow = Math.max(0, CAP - 1 - (loudToday || 0)); /* never take the day's last free push */
-    while (keys.length > allow && keys.length > 1) { var last = keys.pop(); bySlot[keys[keys.length - 1]] = bySlot[keys[keys.length - 1]].concat(bySlot[last]); }
     if (!allow) return [];
+    while (keys.length > allow) { var last = keys.pop(); bySlot[keys[keys.length - 1]] = bySlot[keys[keys.length - 1]].concat(bySlot[last]); }
     return keys.map(function (m) {
       var it = bySlot[m].sort(function (a, b) { return (unlock[b.x.id] || 0) - (unlock[a.x.id] || 0) || String(a.x.due).localeCompare(String(b.x.due)); });
       var ids = it.map(function (i) { return i.x.id; }), rep = it.every(function (i) { return i.kind === 'repeat'; }), n = it.length;
+      var heads = it.filter(function (i) { return /^heads/.test(i.kind); }), h0 = heads[0];
+      var title = rep ? 'Still waiting for you: ' + (n === 1 ? label(it[0].x) : n + ' steps')
+        : n === 1 && h0 ? (h0.kind === 'heads1' ? 'Tomorrow is the outside deadline: ' : 'Outside deadline ' + fmtW(dueDay(h0.x)) + ': ') + label(h0.x)
+        : n === 1 ? 'For you today: ' + label(it[0].x)
+        : n + ' steps wait for you' + (heads.length ? ', one outside deadline next' : ' today');
       return {
-        at: at(today, m), test: false,
-        title: rep ? 'Still waiting for you: ' + (n === 1 ? label(it[0].x) : n + ' steps') : it.some(function (i) { return i.kind === 'heads'; }) && n === 1 ? 'Tomorrow is the outside deadline: ' + label(it[0].x) : n === 1 ? 'For you today: ' + label(it[0].x) : n + ' steps wait for you today',
+        at: Math.max(at(today, m), now), test: false, title: title,
         url: LINK + encodeURIComponent(ids[0]), /* the first step opens; the rest sit just below it in Today */
         tag: (rep ? 'due-r-' : 'due-') + today + '-' + hash(ids.join(',')),
-        ids: ids, keys: it.map(function (i) { return { key: i.x.id + '@' + (moved[i.x.id] || dueDay(i.x)), kind: i.kind }; })
+        ids: ids, keys: it.map(function (i) { return { key: i.x.id + '@' + (moved[i.x.id] || dueDay(i.x)), kind: /^heads/.test(i.kind) ? 'heads' : i.kind }; })
       };
     });
   }
@@ -146,9 +168,9 @@
   function nextAlert(tasks, now, sent, loudToday) {
     var p = planAlerts(tasks, now, sent, loudToday)[0]; if (p) return p;
     var d = il(now).day;
-    for (var k = 1; k <= 3; k++) { p = planAlerts(tasks, at(addDays(d, k), 7 * 60), sent, 0)[0]; if (p) return p; }
+    for (var k = 1; k <= 3; k++) { p = planAlerts(tasks, at(addDays(d, k), 480), sent, 0)[0]; if (p) return p; }
     return null;
   }
-  var API = { planAlerts: planAlerts, nextAlert: nextAlert, replan: replan, quiet: quiet, quietEnd: quietEnd, at: at, VER: '0.2.0' };
+  var API = { planAlerts: planAlerts, nextAlert: nextAlert, replan: replan, quiet: quiet, quietEnd: quietEnd, at: at, VER: '0.3.0' };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else G.J8DA = API;
 })(typeof self !== 'undefined' ? self : this);
