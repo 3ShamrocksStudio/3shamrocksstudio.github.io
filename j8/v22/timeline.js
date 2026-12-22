@@ -1,5 +1,5 @@
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
-   J8NIX Timeline 2.8.0 (22 Dec 2026, staging, not linked from the live J8NIX yet).
+   J8NIX Timeline 2.8.2 (22 Dec 2026, staging, not linked from the live J8NIX yet).
    Goal line: J8NIX for Dave Markovich. J8NIX is about finishing work: in a few seconds he sees when everything started, what is done,
    where each product, tool and process stands today, what to do now, what comes next, and which milestones should be done today,
    tomorrow, in 1 week and in 1, 2, 6 and 12 months. The $16M destination stays as the far flag. No money totals on this screen.
@@ -131,7 +131,7 @@
     if (mine.length) nowLines.push(mine.length + ' steps wait for you: ' + dueToday + ' due today' + (lateN ? ', ' + lateN + ' past their date' : '') + '. Today first, then the most urgent of the late ones.');
     if (D.okwait_all) { var linked = Object.keys(W).reduce(function (n, k) { return n + (Number(W[k].okwait) || 0); }, 0); nowLines.push(D.okwait_all + ' cards wait in J8NIX review' + (D.okwait_all > linked ? ': ' + linked + ' sit under a project route, ' + (D.okwait_all - linked) + ' are studio-wide.' : '.')); }
     stops.push({ kind: 'now', ts: now, top: 'Today', w: due.length ? due[0].short : live.length + ' projects moving', sub: due.length ? due[0].name : '', risk: due.length && due[0].cond ? cap(due[0].cond.replace(/^after\s+/i, 'only after ')) : '', here: true,
-      doNow: mine.length ? { label: 'Do now', text: mine.length + ' steps wait for you' + (dueToday ? ', ' + dueToday + ' due today' : '') } : null,
+      doNow: mine.length ? { label: 'Do now', text: mine.length + ' steps wait for you' + (dueToday ? ', ' + dueToday + ' due today' : '') + (lateN ? ', ' + lateN + ' late' : '') } : null,
       pop: { tag: 'Now', title: 'Where we are today', lines: nowLines.length ? nowLines : ['Nothing is due today.'], steps: mine, asks: asks, src: 'J8NIX projects, steps and cards', link: D.okwait_all ? { href: '/j8/review/', text: 'Open J8NIX review' } : null } });
     var groups = {};
     ahead.forEach(function (m) { (groups[m.key] = groups[m.key] || []).push(m); });
@@ -279,7 +279,7 @@
     if (k === 'ask' && x.decision) acts = B('answer', 'Decide', 1);
     else if (k === 'ask') acts = B('answer', 'Answer', 1) + B('comment', 'Comment') + B('cancel', 'Cancel');
     else if (k === 'review') acts = '<a class="pri" href="/j8/review/' + (x.okp && x.pid && !MULTI[x.pid] ? '?p=' + encodeURIComponent(x.pid) : '') + '">Review the cards</a>' + B('comment', 'Comment') + B('cancel', 'Cancel');
-    else if (k === 'passed') acts = B('change', 'New date or wording', 1) + B('done', 'Mark done') + B('cancel', 'Cancel');
+    else if (k === 'passed') acts = B('change', 'New date or wording', 1) + (/card|tap approve/i.test(x.action || '') ? '<a href="/j8/review/">Review the cards</a>' : '') + B('done', 'Mark done') + B('cancel', 'Cancel');
     else if (k === 'req' || k === 'team') acts = B('comment', 'Comment', k === 'req') + B('change', 'Change') + B('cancel', 'Cancel');
     else acts = B('done', 'Done', 1) + B('change', 'Change') + B('comment', 'Comment') + B('cancel', 'Cancel');
     return '<li class="st k-' + k + (x.sev === 'r' ? ' urgent' : '') + (x.late ? ' late' : '') + (extra ? ' extra' : '') + '"' + (extra ? ' hidden' : '') + ' data-id="' + esc(x.id) + '" data-pid="' + esc(x.pid || 'p-general') + '" data-title="' + esc(x.title) + '"><p><b>' + esc(x.show || x.title) + '</b><span>' + esc(meta) + '</span></p>' + (x.action ? '<details class="how"><summary>What to do</summary><p>' + esc(x.action) + '</p></details>' : '')
@@ -319,12 +319,13 @@
       if (a === 'back') { frm.hidden = true; frm.innerHTML = ''; acts.querySelector('button, a').focus(); return; }
       if (a === 'answer' || a === 'change' || a === 'comment') {
         var lab = { answer: id ? 'Your answer' : 'Your decision', change: 'New wording or date for this step', comment: 'Your comment for the team' }[a];
-        frm.innerHTML = '<label>' + lab + '<textarea rows="2">' + (a === 'change' ? esc(title) : '') + '</textarea></label><div class="acts"><button type="button" class="pri" data-act="send-' + a + '">Send</button><button type="button" data-act="back">Back</button></div>';
+        frm.innerHTML = '<label>' + lab + '<textarea rows="2">' + (a === 'change' ? esc(title) : '') + '</textarea></label>' + (a === 'change' && id ? '<label>New date (optional)<input type="date" class="nd"></label>' : '') + '<div class="acts"><button type="button" class="pri" data-act="send-' + a + '">Send</button><button type="button" data-act="back">Back</button></div>';
         frm.hidden = false; frm.querySelector('textarea').focus(); return;
       }
       if (a === 'cancel') { frm.innerHTML = '<p>Cancel this step? You can undo it.</p><div class="acts"><button type="button" class="pri" data-act="send-cancel">Yes, cancel it</button><button type="button" data-act="back">Keep it</button></div>'; frm.hidden = false; frm.querySelector('button').focus(); return; }
       var ta = frm.querySelector('textarea'), txt = ta ? ta.value.trim() : '';
-      if (/^send-(answer|comment|change)$/.test(a) && (!txt || (a === 'send-change' && txt === title))) { say(a === 'send-change' ? 'Change the text first.' : 'Write something first.'); ta.focus(); return; }
+      var nd = frm.querySelector('.nd') ? frm.querySelector('.nd').value : '';
+      if (/^send-(answer|comment|change)$/.test(a) && (!txt || (a === 'send-change' && txt === title && !nd))) { say(a === 'send-change' ? 'Change the text first.' : 'Write something first.'); ta.focus(); return; }
       if (!api) { frm.hidden = true; frm.innerHTML = ''; say('Preview only: nothing was changed.'); return; }
       if (!li._acts) li._acts = acts.innerHTML;
       var closed = function (m) { frm.hidden = true; frm.innerHTML = ''; li.classList.add('gone'); acts.innerHTML = '<button type="button" data-act="undo">Undo</button>'; say(m); };
@@ -333,7 +334,7 @@
       if (a === 'undo') api.tasks.undo(id).then(function () { li.classList.remove('gone'); acts.innerHTML = li._acts; say('Back on the list.'); }, fail);
       else if (a === 'done') api.tasks.done(id).then(function () { closed('Marked done.'); }, fail);
       else if (a === 'send-cancel') api.tasks.drop(id).then(function () { closed('Cancelled.'); }, fail);
-      else if (a === 'send-change') api.tasks.edit(id, { title: txt }).then(function () { li.querySelector('b').textContent = txt; li.setAttribute('data-title', txt); kept('Changed.'); }, fail);
+      else if (a === 'send-change') api.tasks.edit(id, nd ? { title: txt, due: nd } : { title: txt }).then(function () { li.querySelector('b').textContent = txt; li.setAttribute('data-title', txt); kept('Changed.'); }, fail);
       else if (a === 'send-comment') api.inbox.send(pid, txt, id).then(function () { kept('Comment sent to the team.'); }, fail);
       else if (a === 'send-answer' && !id) api.inbox.send(pid, 'Decision: ' + txt).then(function () { closed('Decision sent to the team.'); acts.innerHTML = ''; }, fail);
       else if (a === 'send-answer') api.inbox.send(pid, 'Answer: ' + txt, id).then(function () { return api.tasks.done(id).then(function () { closed('Answer sent, step closed.'); }, function () { busy(false); frm.hidden = true; frm.innerHTML = ''; acts.innerHTML = '<button type="button" class="pri" data-act="done">Close the step</button>'; say('Answer sent. The step is still open: close it here.'); }); }, fail);
@@ -343,5 +344,5 @@
     return r;
   }
 
-  window.J8TL = { VER: '2.8.0', model: model, fromJ: fromJ, html: html, mount: mount };
+  window.J8TL = { VER: '2.8.2', model: model, fromJ: fromJ, html: html, mount: mount };
 })();
