@@ -393,6 +393,7 @@ summary.f-row::-webkit-details-marker{display:none}
 /* the verdict stamp sits top-left on the result sheet, clear of the struck-out row and the score */
 @media(min-width:600px){.result .sheet .stamp.big{top:18px;bottom:auto}.result .sheet .asked{padding-left:250px}}
 </style>
+<script src="/js/hits.js?v=h2" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ink-edge" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -597,7 +598,7 @@ summary.f-row::-webkit-details-marker{display:none}
     </ul>
 
     <h3 id="privacy" style="margin-top:28px">פרטיות</h3>
-    <p class="small">מה שאתם מקלידים נשלח ל-Gemini API של Google. בשימוש החינמי, Google עשויה להשתמש בזה כדי לשפר את המודלים שלה. אני שומר רק את מה שצריך כדי להציג לכם את התוצאה ואת החבילה: שם העסק, העיר, התחום, כתובת האתר, התוצאה, וגיבוב (hash) של כתובת ה-IP כדי להגביל שימוש לרעה. הכול נמחק 90 יום אחרי השימוש האחרון. מייל נשמר רק אם השארתם אותו וסימנתם הסכמה כדי לפתוח את הדוח המלא. אז אני שומר אותו עם הבדיקה עד שנה, ואפשר לבקש הסרה בכל רגע ב-<a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a> או בתשובה "הסר" לכל מייל. התשלום מתבצע ב-Gumroad.</p>
+    <p class="small">מה שאתם מקלידים נשלח ל-Gemini API של Google. בשימוש החינמי, Google עשויה להשתמש בזה כדי לשפר את המודלים שלה. אני שומר רק את מה שצריך כדי להציג לכם את התוצאה ואת החבילה: שם העסק, העיר, התחום, כתובת האתר, התוצאה, וגיבוב (hash) של כתובת ה-IP כדי להגביל שימוש לרעה. הכול נמחק 90 יום אחרי השימוש האחרון. מייל נשמר רק אם השארתם אותו וסימנתם הסכמה כדי לפתוח את הדוח המלא. אז אני שומר אותו עם הבדיקה עד שנה, ואפשר לבקש הסרה בכל רגע ב-<a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a> או בתשובה "הסר" לכל מייל. התשלום מתבצע ב-Gumroad. את הביקורים והלחיצות בעמוד אני סופר בלי עוגיות, בלי כתובת IP ובלי מזהה: רק העמוד, שם האתר שממנו הגעתם, נייד או מחשב, והשפה.</p>
     <p class="small">בבדיקה המלאה לאתר, כתובת האתר נשלחת ל-Google PageSpeed Insights, ו-Google טוענת את הדף ומצלמת אותו. צילום המסך והטקסט הגלוי של הדף נשלחים ל-Gemini API של Google לבדיקת העיצוב והתוכן. אני שומר את הכתובת, את התוצאה (כולל צילום המסך הראשון) וגיבוב של כתובת ה-IP, ומוחק אחרי 90 יום. אל תבדקו כאן דפים עם מידע פרטי.</p>
 
     <h3 id="a11y" style="margin-top:28px">הצהרת נגישות</h3>
@@ -948,6 +949,12 @@ $("sf").addEventListener("submit",function(e){
 });
 })();
 
+</script>
+<script>
+(function(){function ev(e){try{if(window.s3hit)window.s3hit(e)}catch(x){}}
+document.addEventListener('submit',function(e){var t=e.target;if(t&&(t.id==='f'||t.id==='sf'))ev('scan');},true);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#buy-pack,#buy-watch');if(!a)return;ev(a.id==='buy-watch'?'monitor_click':'buy_click');},true);
+})();
 </script>
 </body>
 </html>
