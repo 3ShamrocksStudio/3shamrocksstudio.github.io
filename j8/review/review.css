@@ -338,3 +338,4 @@ details.full summary{cursor:pointer;min-height:44px;display:flex;align-items:cen
 .rlist span{color:var(--ink-3);font-size:14px;word-break:break-all;padding-left:14px}
 .rdy .btn{width:100%}
 .rdy .undo{min-height:44px;padding:0 16px;border:1px solid #7A84A3;border-radius:6px;background:#fff;color:#060833;font:inherit;font-weight:600;cursor:pointer}
+.end a.btn.ok,.end a.btn.ok:visited{color:#fff}   /* 1.26.3: the end screen button text was dark on dark */
