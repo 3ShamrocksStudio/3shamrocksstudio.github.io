@@ -14,6 +14,7 @@
 .tl button.pin::after{content:"";position:absolute;inset:-11px}
 .tl button.pin:hover{transform:scale(1.15)}
 .tl .pin svg{width:14px;height:14px}
+.tl .k-done svg path{stroke:var(--indigo)}
 .tl .k-done{background:var(--sky);border-color:var(--sky)}
 .tl .k-now{width:30px;height:30px;background:var(--royal);border-color:var(--royal);box-shadow:0 0 0 6px var(--royal-2)}
 .tl .k-next{border-color:var(--royal);background:var(--royal-2)}
@@ -35,6 +36,9 @@
 .sd b{color:var(--indigo);font-weight:800;margin-left:4px}
 .sw{display:block;font:700 16px/1.3 "Heebo",sans-serif;color:var(--ink)}
 .s-now .sw{color:var(--royal);font-weight:800}
+.dn{display:block;margin-top:6px;font-size:13px;line-height:1.35;color:var(--ink-2)}
+.dn b{color:var(--ink);font-weight:700}
+.nx{display:inline-block;margin-top:4px;padding:1px 7px;border-radius:var(--r);border:1px solid var(--royal);color:var(--royal);font:700 12px/1.5 "Heebo",sans-serif}
 .here{display:inline-block;white-space:nowrap;margin-top:4px;padding:2px 8px;border-radius:var(--r);background:var(--royal);color:#fff;font:700 12px/1.5 "Heebo",sans-serif}
 .s-proposed .sw,.s-proposed .sd{color:var(--ink-3)}
 .tlkey{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
@@ -69,6 +73,7 @@
 .mp::before{content:"";position:absolute;left:50%;right:-50%;top:10px;border-top:2px dashed var(--line-2)}
 .mp.mk-done::before{border-top:2px solid var(--sky)}
 .mp:last-child::before{display:none}
+.tlmini button.pin::after{inset:-6px}
 .tlmini .pin{width:20px;height:20px;border-width:2px;margin-top:1px}
 .tlmini .k-now{width:22px;height:22px;margin-top:0;box-shadow:0 0 0 4px var(--royal-2)}
 .tlmini .pin svg{width:12px;height:12px}
@@ -106,6 +111,7 @@
   .hzb.h-proposed,.hzb.h-unset{border-left:1px solid var(--line);border-top:4px dashed var(--line-2)}
 }
 @media (min-width:900px){
+  .dn{max-width:150px}
   .route{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
   .stop{padding:0 6px;min-height:0;display:flex;flex-direction:column;align-items:center;text-align:center}
   .stop>.pin,.stop>.k-now{position:relative;left:auto;top:auto;margin:4px 0 10px}
