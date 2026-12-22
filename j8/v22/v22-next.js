@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '23.3.4', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '23.3.5', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -124,7 +124,7 @@
   /* a step written as "open J8NIX, then find X" loses those lines once the button opens X itself */
   function tidy(txt, tg) {
     var L = String(txt || '').replace(/[–—]/g, ',')
-      .replace(/\s*\(?(?:https?:\/\/|www\.)[^\s)]+\)?/g, '').replace(/\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+){1,}\b/g, 'the key').replace(/\b(?:run|id|#)\s*\d{6,}\b/gi, '').replace(/\b\d{8,}\b/g, '')   /* 23.3.3: no links, keys or run ids on screen */
+      .replace(/\(\s*(?:https?:\/\/|www\.)[^\s)]+\s*\)/g, '').replace(/(?:https?:\/\/|www\.)[^\s),]+/g, 'the link').replace(/\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+){1,}\b/g, 'the key').replace(/\b(?:run|id|#)\s*\d{6,}\b/gi, '').replace(/\b\d{8,}\b/g, '')   /* 23.3.3: no links, keys or run ids on screen */
       .replace(/\s+\((\d)\)\s+/g, '\n$1. ').replace(/(?:^|\s)(\d)\)\s+(?=[A-Z])/g, '\n$1. ').split('\n');
     if (tg && tg.id) L = L.filter(function (l) { return !/open the link:?\s*j8nix opens on approve/i.test(l) && !/^\s*(\d+[.)]\s*)?find\b/i.test(l); });
     var n = 0; return L.map(function (l) { return /^\s*\d+[.)]\s+/.test(l) ? (++n) + '. ' + l.replace(/^\s*\d+[.)]\s+/, '') : l; }).join('\n').trim();
@@ -552,7 +552,7 @@
      due-date check rewrites them every morning, which is not progress. */
     var best = { ts: NaN, what: '', label: '' };
     function take(ts, what, label) { if (!isNaN(ts) && ts <= Date.now() + 6e4 && (isNaN(best.ts) || ts > best.ts)) best = { ts: ts, what: what, label: label || '' }; }
-    memo('tasksL', function () { return safe(function () { return J().tasks.list(); }, []) || []; }).forEach(function (k) { if (k.project_id === p.id && k.status === 'done') take(t(k.done_at), 'step done', /\?\s*$/.test(tShow(k)) ? 'Decided: ' + tShow(k).replace(/\?\s*$/, '') : tShow(k)); });
+    memo('tasksL', function () { return safe(function () { return J().tasks.list(); }, []) || []; }).forEach(function (k) { if (k.project_id === p.id && k.status === 'done') take(t(k.done_at), 'step done', tShow(k).replace(/\?\s*$/, '')); });
     memo('apL', function () { return safe(function () { return J().approvals.list(); }, []) || []; }).forEach(function (a) { if (a.product === p.id && a.status === 'sent') take(t(a.sent_at), 'message sent', a.kind === 'post' ? 'Post published' : a.kind === 'application' ? 'Job form sent' : 'Email sent'); });
     memo('runsL', function () { return safe(function () { return J().runs.list(); }, []) || []; }).forEach(function (r) { if (r.moved && (r.project === p.id || (r.projects || []).indexOf(p.id) >= 0)) take(t(r.ended || r.started), 'team moved it', r.name ? 'Team run: ' + clean(r.name) : 'Team moved it'); });
     return best;
@@ -755,8 +755,8 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
   function onTime(p, mv) {
     var pc = pace(p, mv), ls = lateStep(p), d = isNaN(mv.ts) ? null : Math.floor((Date.now() - mv.ts) / DAY);
     if (grp(p) === 'waiting') return { c: 'out', w: 'Outside answer', why: 'Waits for an answer from outside.' };
-    if (ls) return { c: 'bad', w: 'Behind', why: 'A step was due ' + dShort(t(ls.due)) + ': ' + cut(tShow(ls), 60) };
-    if (pc === 'stuck') return { c: 'bad', w: 'Behind', why: d == null ? 'No real move recorded yet.' : 'No real move for ' + d + ' days.' };
+    if (ls) { var dl = Math.max(1, Math.floor((Date.now() - t(ls.due)) / DAY)); return { c: 'bad', w: dl + (dl === 1 ? ' day late' : ' days late'), why: 'A step was due ' + dShort(t(ls.due)) + ': ' + cut(tShow(ls), 70) }; }
+    if (pc === 'stuck') return { c: 'bad', w: d == null ? 'No move yet' : 'Quiet ' + d + ' days', why: d == null ? 'No real move recorded yet.' : 'No real move for ' + d + ' days.' };
     if (pc === 'slow') return { c: 'slow', w: 'Quiet ' + d + ' days', why: 'Quiet for ' + d + ' days.' };
     return { c: 'ok', w: 'On time', why: 'Moved in the last 2 days.' };
   }
@@ -817,11 +817,12 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var nm = function (r) { return safe(function () { return rname(r); }, '') || clean(r.name || r.arm || 'A helper'); };
     var nx = R.filter(function (r) { return r.enabled && (r.extra || {}).cron; }).map(function (r) { return { r: r, at: nextFire(r.extra.cron, now) }; }).filter(function (x) { return x.at; }).sort(function (a, b) { return a.at - b.at; }).slice(0, 3);
     var seen = {}, done = RU.filter(function (x) { var tt = t(x.ended || x.started); if (isNaN(tt) || now - tt > DAY || seen[x.arm]) return false; seen[x.arm] = 1; return true; }).slice(0, 4);
-    var bad = R.filter(function (r) { return r.enabled && Array.isArray((r.extra || {}).missed) && r.extra.missed.length; });
+    var lastRun = {}; RU.forEach(function (x) { var tt = t(x.ended || x.started); if (x.arm && !isNaN(tt) && !(lastRun[x.arm] > tt)) lastRun[x.arm] = tt; });
+    var bad = R.filter(function (r) { var M = (r.extra || {}).missed; return r.enabled && Array.isArray(M) && M.some(function (m) { return !(lastRun[r.arm] > t(m)); }); });   /* 23.3.5: a miss counts only if no run came after it */
     var AN = {}; R.forEach(function (r) { if (r.arm) AN[r.arm] = nm(r); });   /* a helper's plain name, never the team's internal label */
     var failed = RU.filter(function (x) { var tt = t(x.ended || x.started); return x.status === 'failed' && now - tt < DAY; });
     var h = '<section class="sec doing"><h2>J8NIX is doing</h2>';
-    if (bad.length || failed.length) h += '<p class="dwarn">' + esc((bad.length ? (bad.length === 1 ? 'A helper missed a run: ' : bad.length + ' helpers missed a run: ') + bad.map(function (r) { return clean(r.name || r.arm); }).slice(0, 3).join(', ') : '') + (bad.length && failed.length ? '. ' : '') + (failed.length ? failed.length + (failed.length === 1 ? ' run failed today' : ' runs failed today') : '') + '. The team checks it.') + '</p>';
+    if (bad.length || failed.length) h += '<p class="dwarn">' + esc((bad.length ? (bad.length === 1 ? 'A helper missed a run: ' : bad.length + ' helpers missed a run: ') + bad.map(nm).slice(0, 3).join(', ') : '') + (bad.length && failed.length ? '. ' : '') + (failed.length ? failed.length + (failed.length === 1 ? ' run failed today' : ' runs failed today') : '') + '. The team checks it.') + '</p>';
     h += '<h3>Next runs</h3>' + (nx.length ? '<ul class="dl">' + nx.map(function (x) { return '<li><b>' + esc(whenCap(x.at)) + '</b><span>' + esc(nm(x.r)) + '</span></li>'; }).join('') + '</ul>' : '<p class="calm">No helper runs on a schedule right now.</p>');
     h += '<h3>Done in the last 24 hours</h3>' + (done.length ? '<ul class="dl">' + done.map(function (x) { return '<li><b>' + esc(whenCap(t(x.ended || x.started)).replace(/^Today /, '')) + '</b><span><em>' + esc(AN[x.arm] || clean0(x.arm || 'A helper')) + ':</em> ' + esc(plainRun(x.arm || '', x.summary)) + '</span></li>'; }).join('') + '</ul>' : '<p class="calm">No helper run logged in the last 24 hours.</p>');
     return h + notes('t:rq-1222-home@J8NIX-is-doing', 'What should change in J8NIX is doing?', 'Tell me what to change') + '</section>';
@@ -870,7 +871,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var h = '<section class="sec projs"><h2>Projects <span class="c">' + act.length + '</span></h2>'
       + '<p class="sum">' + [ok ? ok + ' on time' : '', bad ? bad + ' behind' : '', act.length - ok - bad ? (act.length - ok - bad) + ' quiet or waiting outside' : ''].filter(Boolean).join(', ') + '. Yours first, then the ones behind.</p>'
       + '<div class="phead" aria-hidden="true"><span></span><span>Project and next step</span><span>Stage</span><span>Last thing done</span><span>On time?</span><span></span></div>'
-      + (L.length ? '<ul class="plist">' + L.map(projLine).join('') + '</ul>' : '<p class="calm">No active projects.</p>');
+      + (L.length ? '<ul class="plist' + (all ? '' : ' cap3') + '">' + L.map(projLine).join('') + '</ul>' : '<p class="calm">No active projects.</p>');
     if (act.length > 6) h += '<button type="button" class="more" data-x="more" data-id="hp:all">' + (all ? 'Show fewer' : 'Show all ' + act.length) + '</button>';
     if (rest.length) {
       var o2 = !!S.more['g:rest'];
@@ -1000,7 +1001,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var h = '<section class="wait"><h2>Waiting for you <span class="c">' + n + '</span></h2>';
     if (!n) return h + '<p class="calm">Nothing else waits on you.</p></section>';
     var R = all ? rest : rest.slice(0, CAP);
-    h += '<ul class="list">' + R.map(wRow).join('');
+    h += '<ul class="list' + (all ? '' : ' cap3') + '">' + R.map(wRow).join('');
     if (o && (all || rest.length < CAP)) h += '<li><a class="row" href="../review/?embed=1" data-x="pop" data-t="Your approvals"><span class="dot you"></span><span class="ttl">Other drafts ready for your OK</span><span class="chip you">' + o + '</span>' + chev() + '</a></li>';
     h += '</ul>';
     if (n > CAP) h += '<button type="button" class="more" data-x="more" data-id="hw:all">' + (all ? 'Show fewer' : 'Show all ' + n) + '</button>';
@@ -1010,7 +1011,9 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     MV = {}; WK.t = 0;
     var d = safe(function () { return new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: TZ }); }, '');
     var hr = Number(safe(function () { return new Date().toLocaleTimeString('en-GB', { hour: '2-digit', hour12: false, timeZone: TZ }); }, '12'));
-    var W = waitList(), now = W.L[0] || null, rest = W.L.slice(1), dr = !now && W.other;
+    var W = waitList(), now = W.L[0] || null, rest = W.L.slice(1);
+    W = { L: W.L, other: Math.max(0, queue0().mine - W.L.reduce(function (a, w) { return a + (w.n || 0); }, 0)) };   /* 23.3.5: every draft counted once */
+    var dr = !now && W.other;
     var h = '<div class="hello"><h1>' + (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + ', Dave Markovich</h1><p>' + esc(d) + '</p></div>';
     h += '<div class="chg"><p><b>New:</b> the helpers and your week, at the bottom.</p>' + notes('t:rq-1222-home', 'What should change on this home?', 'Tell me what to change') + '</div>';
     h += '<div class="ops">' + vNow(now, W.other) + vWait(W, rest, dr) + '</div>';
