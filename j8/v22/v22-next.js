@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '24.0.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '24.0.2', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -46,13 +46,13 @@
   var pg = document.getElementById('pg');
 
   /* ---------- helpers ---------- */
-  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"'`]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;' }[c]; }); }
+  function esc(v) { return maskTxt(String(v == null ? '' : v)).replace(/[&<>"'`]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;' }[c]; }); }
   function safe(fn, d) { try { var v = fn(); return v == null ? d : v; } catch (e) { return d; } }
-  function clean(s) { return maskTxt(cap(clean0(s))); }
+  function clean(s) { return cap(clean0(s)); }
   var MASKW = null;
   function maskTxt(x) {   /* staging only (window.J8MASK): no names or amounts on a page that opens without a sign-in */
-    if (!window.J8MASK) return x; x = String(x || '');
-    if (!MASKW) { MASKW = []; safe(function () { (J().deals.list() || []).forEach(function (d) { var b = d.brief || {}, e = d.extra || {}; String([e.name, b.who].filter(Boolean).join(' ')).split(/[\s,()\-]+/).forEach(function (w) { w = w.replace(/^ד["״]ר$|^Dr\.?$/i, ''); if (w.length >= 3 && !/^(the|and|for|של|מועצה|אזורית|המרכז|לרפואה|טבעית|מודיעין)$/i.test(w)) MASKW.push(w); }); }); }, null); MASKW.push('Rita', 'Shapiro', 'Tal', 'Rotem', 'Eldari'); }
+    if (!window.J8MASK || (MASKW && MASKW.busy === 2)) return x; x = String(x || '');
+    if (!MASKW) { MASKW = []; MASKW.busy = 1; safe(function () { (J().deals.list() || []).forEach(function (d) { var b = d.brief || {}, e = d.extra || {}; String([e.name, b.who].filter(Boolean).join(' ')).split(/[\s,()\-]+/).forEach(function (w) { w = w.replace(/^ד["״]ר$|^Dr\.?$/i, ''); if (w.length >= 3 && !/^(the|and|for|של|מועצה|אזורית|המרכז|לרפואה|טבעית|מודיעין)$/i.test(w)) MASKW.push(w); }); }); }, null); MASKW.push('Rita', 'Shapiro', 'Tal', 'Rotem', 'Eldari', 'Freeman', 'Doron', 'Klinger', 'Yafit', 'Mario', 'Hanan', 'Talia', 'Aviva', 'Tiltan'); MASKW.busy = 0; }
     x = x.replace(/₪\s?[\d,.]+|[\d,.]+\s?₪|\b\d[\d,.]*\s?(?:ILS|NIS)\b/g, 'the amount');
     MASKW.forEach(function (w) { x = x.replace(new RegExp('(^|[^\\p{L}])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}])', 'gu'), '$1a lead'); });
     return x;
@@ -1088,7 +1088,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var key = 'ml:' + d.id, op = !!S.open[key], x = d.extra || {}, due = t(d.next_due_at), late = !isNaN(due) && due < Date.now() - 36e5;
     var lk = x.link ? target(x.link, d.product, '') : null, pj = short(projName(d.product) || '');
     return '<li><button type="button" class="row r2" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (late ? 'late' : 'you') + '"></span><span class="ttl" dir="auto"><bdi dir="auto">' + esc(leadWho(d)) + '</bdi>' + subLine(pj, 'they answered, your reply keeps it moving') + '</span>'
-      + '<span class="chip ' + (late ? 'late' : 'by') + '">' + (isNaN(due) ? 'Yours' : (late ? 'Yours since ' : 'Yours by ') + esc(dShort(due))) + '</span>' + chev() + '</button>'
+      + '<span class="chip ' + (late ? 'yours' : 'by') + '">' + (isNaN(due) ? 'Yours' : (late ? 'Yours since ' : 'Yours by ') + esc(dShort(due))) + '</span>' + chev() + '</button>'
       + (op ? '<div class="det" dir="auto">' + (d.next_step ? '<p><b>Next:</b> ' + esc(clean(d.next_step)) + '</p>' : '') + (x.why ? '<p><b>Why it matters:</b> ' + esc(clean(x.why)) + '</p>' : '')
         + (lk ? '<div class="acts">' + openBtn(lk, leadWho(d), 'pri') + '</div>' : '') + '</div>' : '') + '</li>';
   }
@@ -1111,6 +1111,8 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var seen = {}, done = RU.filter(function (x) { var tt = t(x.ended || x.started); if (isNaN(tt) || now - tt > DAY || seen[x.arm] || x.status === 'failed') return false; seen[x.arm] = 1; return true; }).slice(0, 2);
     var nx = R.filter(function (r) { return r.enabled && (r.extra || {}).cron; }).map(function (r) { return { r: r, at: nextFire(r.extra.cron, now) }; }).filter(function (x) { return x.at; }).sort(function (a, b) { return a.at - b.at; })[0];
     var L = done.map(function (x) { return '<li><b>' + esc(whenCap(t(x.ended || x.started)).replace(/^Today /, '')) + '</b><span><em>' + esc(AN[x.arm] || 'A helper') + ':</em> ' + esc(plainRun(x.arm || '', x.summary)) + '</span></li>'; });
+    var PM = projAll().filter(function (p) { return !p.hidden && (grp(p) === 'active' || grp(p) === 'waiting'); }).map(function (p) { return { p: p, m: moved(p) }; }).filter(function (o) { return !isNaN(o.m.ts) && now - o.m.ts < 3 * DAY; }).sort(function (a, b) { return b.m.ts - a.m.ts; }).slice(0, 2);
+    L = PM.map(function (o) { return '<li><b>' + esc(dShort(o.m.ts)) + '</b><span><em>' + esc(short(o.p.name)) + ':</em> ' + esc(cut(o.m.label || o.m.what, 90)) + '</span></li>'; }).concat(L).slice(0, 3);
     if (nx) L.push('<li><b>' + esc(whenCap(nx.at)) + '</b><span><em>Next:</em> ' + esc(AN[nx.r.arm] || clean(nx.r.name || 'A helper')) + '</span></li>');
     return L.length ? '<ul class="dl">' + L.join('') + '</ul>' : '<p class="calm">No helper run in the last 24 hours.</p>';
   }
@@ -1119,13 +1121,15 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var d = safe(function () { return new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: TZ }); }, '');
     var hr = Number(safe(function () { return new Date().toLocaleTimeString('en-GB', { hour: '2-digit', hour12: false, timeZone: TZ }); }, '12'));
     var L = leadsData(), you = L.you.slice().sort(function (a, b) { return (t(a.next_due_at) || 0) - (t(b.next_due_at) || 0); }).slice(0, 2);
-    var W = waitList().L, w3 = W.slice(0, 3), restN = W.length - w3.length + Math.max(0, queue0().mine - W.reduce(function (a, w) { return a + (w.n || 0); }, 0));
+    var lid = function (u) { return decodeURIComponent((/[?&]id=([^&#\s]+)/.exec(String(u || '')) || [])[1] || ''); }, LA = {};
+    you.forEach(function (d) { var x = d.extra || {}; [d.approval_id, x.approval_id, lid(x.link)].forEach(function (a) { if (a) LA[a] = 1; }); });
+    var W = waitList().L.filter(function (w) { var k = w.x.k, x = k.extra || {}; return !(LA[lid(k.link)] || LA[x.approval_id]); }), w3 = W.slice(0, 3), restN = W.length - w3.length + Math.max(0, queue0().mine - W.reduce(function (a, w) { return a + (w.n || 0); }, 0));
     var h = '<div class="hello"><h1>' + (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + ', Dave Markovich</h1><p>' + esc(d) + '</p></div>';
     if (PUSHBTN) h += pushLine();
     h += '<div class="h2g">';
     h += '<section class="sec h2s money"><h2>Money today</h2>' + (you.length || L.off.length ? '<ul class="list">' + you.map(h2Lead).join('') + h2Offers(L) + '</ul>' : '<p class="calm">No lead waits on you right now.</p>') + '</section>';
-    h += '<section class="sec h2s waits"><h2>Waits for you <span class="c">' + Math.min(3, W.length) + '</span></h2>' + (w3.length ? '<ul class="list">' + w3.map(h2Wait).join('') + '</ul>' : '<p class="calm">Nothing waits on you.</p>')
-      + (restN > 0 ? '<a class="more2" href="#full">See everything that waits for you</a>' : '') + '</section>';
+    h += '<section class="sec h2s waits"><h2>Waits for you <span class="c">' + W.length + '</span></h2>' + (w3.length ? '<ul class="list">' + w3.map(h2Wait).join('') + '</ul>' : '<p class="calm">Nothing waits on you.</p>')
+      + (restN > 0 ? '<a class="more2" href="#full">See all ' + W.length + ' and the drafts</a>' : '') + '</section>';
     h += '<section class="sec h2s moving"><h2>Moving</h2>' + h2Moving() + '</section>';
     h += '</div>';
     var mo = !!S.more['h2:more'];
@@ -1151,7 +1155,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     if (!S.ready) return;
     var a = document.activeElement; if (!force && a && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) return;
     if (!force && [].some.call(pg.querySelectorAll('textarea'), function (x) { return x.value.trim(); })) return;   /* 21.0.3: never wipe unsent words */
-    MEMO = {}; var h; try { h = S.tab === 'projects' ? vProjects() : S.tab === 'talk' ? vTalk() : S.tab === 'team' ? vTeam() : S.tab === 'today' ? vToday() : S.tab === 'timeline' ? vTimeline() : S.tab === 'progress' ? vProgress() : S.tab === 'full' ? vHome() : vHome2(); } finally { MEMO = null; }
+    MEMO = {}; MASKW = null; var h; try { h = S.tab === 'projects' ? vProjects() : S.tab === 'talk' ? vTalk() : S.tab === 'team' ? vTeam() : S.tab === 'today' ? vToday() : S.tab === 'timeline' ? vTimeline() : S.tab === 'progress' ? vProgress() : S.tab === 'full' ? vHome() : vHome2(); } finally { MEMO = null; }
     h = keyFit(h); nav(); if (h !== last || force) { last = h; pg.innerHTML = h; restore(); if (S.tab === 'timeline') tlMount(true); } else if (S.tab === 'timeline') tlMount(false);
   }
   /* 22.4.0 (22 Dec 2026, Dave Markovich in J8NIX: "Put it live"): the timeline screen (timeline.js 2.9.x, J8TL) on live J8NIX data.
