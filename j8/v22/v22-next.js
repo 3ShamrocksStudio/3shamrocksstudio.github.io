@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '25.3.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '25.3.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -1289,7 +1289,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var rk = function (p) { return Number((p.extra || {}).moving_rank) || 50 + (Number(p.order) || 50); }; A.sort(function (a, b) { return b[1].top - a[1].top || b[1].n - a[1].n || rk(a[0]) - rk(b[0]); }); P.sort(function (a, b) { return b[1].top - a[1].top || b[1].n - a[1].n; });
     var xp = A.reduce(function (n, q) { return n + q[1].n * 100; }, 0), max = A.length * XPL.length * 100;
     var h = '<div class="hello"><h1>Product levels</h1><p>Every product climbs 11 levels, from Start to Sell. Tap one to see its path and the next step.</p></div>';
-    h += '<div class="xptop"><p><b>' + xp.toLocaleString('en-US') + ' XP</b> for ' + A.length + ' active products. Each passed level is 100 XP.</p><span class="xpbar" aria-hidden="true"><i style="width:' + (max ? Math.round(xp / max * 100) : 0) + '%"></i></span>' + '<p class="xpkey"><span><i class="xd ok"></i>Passed</span><span><i class="xd cur"></i>Open, do next</span><span><i class="xd ah"></i>Started</span><span><i class="xd"></i>To do</span></p>' + '</div>';
+    h += '<div class="xptop"><p><b>' + xp.toLocaleString('en-US') + ' of ' + max.toLocaleString('en-US') + ' XP</b> for ' + A.length + ' active products. Each passed level is 100 XP.</p><span class="xpbar" aria-hidden="true"><i style="width:' + (max ? Math.round(xp / max * 100) : 0) + '%"></i></span>' + '<p class="xpkey"><span><i class="xd ok"></i>Passed</span><span><i class="xd cur"></i>Open, do next</span><span><i class="xd ah"></i>Started</span><span><i class="xd"></i>To do</span></p>' + '</div>';
     h += '<section class="sec xpsec"><ul class="xplist">' + A.map(function (q) { return xpRow(q[0], q[1]); }).join('') + '</ul>';
     h += '</section>';
     if (P.length) h += '<section class="sec xpsec"><button type="button" class="more2" data-x="more" data-id="xp:paused" aria-expanded="' + !!S.more['xp:paused'] + '">' + (S.more['xp:paused'] ? 'Hide the ' : 'Show the ') + P.length + ' paused products</button>'
