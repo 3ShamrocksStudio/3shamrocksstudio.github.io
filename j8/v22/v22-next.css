@@ -843,3 +843,35 @@ a.more.h2more{justify-content:space-between;padding:14px 16px;margin:8px 0 18px;
 .qfold .t{width:24px;flex:none}
 .qfx{margin-inline-start:auto;color:var(--royal)}
 @media (prefers-reduced-motion:reduce){.qpath li.qx .qn{animation:none}.qtr .t.qx{transform:none}}
+/* 26.3.0: winding road per product, level = stages cleared, your moves today, quieter team cards */
+.medal{width:60px;height:60px}
+.medal small{font-size:8.5px}
+.medal small+b+small{margin:1px 0 0;opacity:.85}
+.qroad{display:block;width:100%;max-width:360px;height:auto;margin:2px 0 0;overflow:visible}
+.qroad .rl{stroke:#D8D2C4;stroke-width:3;stroke-dasharray:4 4;stroke-linecap:round}
+.qroad .rl.on{stroke:#2AB9FF;stroke-dasharray:none}
+.qroad .rn circle{fill:#F1EEF7;stroke:#D8D2C4;stroke-width:1.5}
+.qroad .rn text{font:800 11px "Heebo",sans-serif;text-anchor:middle;fill:#8A93B8}
+.qroad .rn.ok circle{fill:#2AB9FF;stroke:#2AB9FF}
+.qroad .rn.ok text{fill:#0B2A6B}
+.qroad .rn.qx circle{fill:#E4532B;stroke:#fff;stroke-width:2}
+.qroad .rn.qx text{fill:#fff;font-size:13px}
+.qroad .rn.qx .halo{fill:rgba(228,83,43,.22);stroke:none;transform-origin:center;transform-box:fill-box;animation:qhalo 2.2s ease-in-out infinite}
+.qroad .rn.gap circle{fill:#FFF4EE;stroke:#E4532B;stroke-width:2}
+.qroad .rn.gap text{fill:#B23A0E}
+.qroad .rn.ah circle{fill:#EEE8FB;stroke:#C9B8F2;stroke-width:2}
+.qroad .rn.ah text{fill:#4A2BA6}
+.pz .qroad .rn.ok circle{fill:#C9D3E8;stroke:#C9D3E8}
+.pz .qroad .rn.ok text{fill:#3A4266}
+.pz .qroad .rn.qx circle{fill:#B9C2DC}
+.pz .qroad .rl.on{stroke:#C9D3E8}
+@keyframes qhalo{0%,100%{transform:scale(.85);opacity:.6}50%{transform:scale(1.15);opacity:1}}
+.qst.pz{color:var(--ink-3)}
+.qquest ol{margin:6px 0 0;padding:0 0 0 20px;display:grid;gap:4px}
+.qquest li{font-weight:500;color:#fff}
+.qquest li b{color:#fff;font-weight:800}
+.qmove.tm{padding-top:0}
+.qm2{margin:0;font-size:14px;line-height:1.4;color:var(--ink-2)}
+.qm2 b{color:var(--indigo);font-weight:800}
+.qc.mine{border-color:#F6C9B6;box-shadow:0 0 0 2px rgba(228,83,43,.12)}
+@media (prefers-reduced-motion:reduce){.qroad .rn.qx .halo{animation:none}}
