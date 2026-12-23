@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '24.2.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '24.2.2', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -198,8 +198,8 @@
     var x = k.extra || {}; if (!x.steps || !x.steps.length) return [k];
     var yn = x.steps.filter(function (st) { return /^Say yes or no to /.test(st.t); });
     var L = yn.length > 1 ? x.steps.filter(function (st) { return yn.indexOf(st) < 0; }) : x.steps.slice();
-    if (yn.length > 1) L.push({ id: 'answers', t: yn.length + ' answers wait for you in the SH\u2721MER chat', min: yn.length, due: yn.map(function (st) { return st.due; }).filter(Boolean).sort()[0] || null, why: 'They are about: ' + yn.map(function (st) { return st.t.replace(/^Say yes or no to /, '').replace(/ going live$/, ''); }).join(', ') + '.', link: yn[0].link, lt: 'Answer in the SH\u2721MER chat' });
-    return L.map(function (st) { return { id: k.id + ':' + st.id, project_id: k.project_id, title: st.t, minutes: st.min, link: st.link, link_text: st.lt, why: st.why, owner: k.owner, status: k.status, due: st.due, sev: k.sev, extra: { step_of: k.id } }; });
+    if (yn.length > 1) L.push({ id: 'answers', t: 'Answer ' + yn.length + ' yes-or-no questions in the SH\u2721MER chat', min: yn.length, due: yn.map(function (st) { return st.due; }).filter(Boolean).sort()[0] || null, why: 'The SH\u2721MER launch and the first Command sales wait on these answers.', about: yn.map(function (st) { return st.t.replace(/^Say yes or no to /, '').replace(/ going live$/, ''); }), link: yn[0].link, lt: 'Open the SH\u2721MER chat' });
+    return L.map(function (st) { return { id: k.id + ':' + st.id, project_id: k.project_id, title: st.t, minutes: st.min, link: st.link, link_text: st.lt, why: st.why, owner: k.owner, status: k.status, due: st.due, sev: k.sev, extra: { step_of: k.id, about: st.about || null } }; });
   }
   function steps() { return memo('steps', steps0); }
   function steps0() {
@@ -1092,7 +1092,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var ops = '<div class="ops">' + vNow(now, W.other) + vWait(W, rest, dr) + '</div>';   /* 23.4.1: one tap turns reminders on for this phone; shown only where they are off */
     h += ops + chg;
     h += vPipe() + vProjHome() + '<div class="ops2">' + vDoing() + vSoon() + '</div>';   /* pushLine() waits: the older approval alerts send about 200 a day and must follow the 3-a-day rule first */
-    h += '<p class="team1"><a href="#progress">Open the old Progress screen</a><a href="#talk">Write to the team</a></p>';
+    h += '<p class="team1"><a href="#talk">Write to the team</a></p>';
     return h;
   }
 
@@ -1138,7 +1138,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var y = clean(p.you || ''); if (y && !/^nothing\b/i.test(y)) return { t: y.replace(/\s*\(\d+\s*min\)\.?$/i, ''), you: true };
     return { t: nothing(p.next) ? '' : first(p.next), you: false };
   }
-  function det3(next, why, btn) { return '<div class="det d3" dir="auto">' + (next ? '<div class="d3n"><b>Next</b>' + next + '</div>' : '') + (why ? '<p class="d3w"><b>Why it matters</b>' + esc(why) + '</p>' : '') + (btn ? '<div class="acts">' + btn + '</div>' : '') + '</div>'; }
+  function det3(next, why, btn, nl, wl) { return '<div class="det d3" dir="auto">' + (next ? '<div class="d3n"><b>' + (nl || 'Next') + '</b>' + next + '</div>' : '') + (why ? '<p class="d3w"><b>' + (wl || 'Why it matters') + '</b>' + esc(why) + '</p>' : '') + (btn ? '<div class="acts">' + btn + '</div>' : '') + '</div>'; }
   function subLine(pj, why) { var a = [pj, why].filter(Boolean); return a.length ? '<span class="sub" dir="auto">' + esc(cut(a.join(': '), 110)) + '</span>' : ''; }
   function h2Lead(d) {   /* a lead that answered and waits on you: who, the project, why, one tap */
     var key = 'ml:' + d.id, op = !!S.open[key], x = d.extra || {}, due = t(d.next_due_at), late = !isNaN(due) && day(due) < day(Date.now());
@@ -1153,16 +1153,22 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     return '<li><button type="button" class="row r2" data-x="open" data-id="' + key + '" aria-expanded="' + op + '"><span class="dot up"></span><span class="ttl">' + n + (n === 1 ? ' offer is out' : ' offers are out') + subLine('', 'waiting for their answers, any answer is handled the same day') + '</span><span class="chip plain">Waiting</span>' + chev() + '</button>'
       + (op ? '<div class="det d3" dir="auto"><ul class="list">' + OF.map(h2Off).join('') + '</ul><p class="d3w">The team watches for their answers and checks in on the date shown.</p></div>' : '') + '</li>';
   }
+  function h2Ans(L) {   /* 24.2.2: leads that answered earlier and wait on the team, one line, the list one tap deeper */
+    var AN = L.ans.filter(function (d) { return (d.extra || {}).waits !== 'you'; }), n = AN.length; if (!n) return '';
+    var key = 'mo:ans', op = !!S.open[key];
+    return '<li><button type="button" class="row r2" data-x="open" data-id="' + key + '" aria-expanded="' + op + '"><span class="dot up"></span><span class="ttl">' + n + (n === 1 ? ' lead answered earlier' : ' leads answered earlier') + subLine('', 'the team is following up, nothing waits on you') + '</span><span class="chip plain">Team</span>' + chev() + '</button>'
+      + (op ? '<div class="det d3" dir="auto"><ul class="list">' + AN.map(h2Off).join('') + '</ul></div>' : '') + '</li>';
+  }
   function h2Off(d) {
     var x = d.extra || {}, due = t(d.next_due_at), pj = short(projName(d.product) || '');
-    return '<li><div class="row r2 static"><span class="dot up"></span><span class="ttl" dir="auto"><bdi dir="auto">' + esc(leadWho(d)) + '</bdi>' + subLine('', cut(clean(d.next_step || 'Offer sent. Waiting for an answer.'), 80)) + '</span><span class="chip plain">' + (isNaN(due) || day(due) < day(Date.now()) ? 'Waiting' : 'Check ' + esc(dShort(due))) + '</span></div></li>';
+    return '<li><div class="row r2 static"><span class="dot up"></span><span class="ttl" dir="auto"><bdi dir="auto">' + esc(leadWho(d)) + '</bdi>' + subLine('', cut(clean(d.next_step || 'Offer sent. Waiting for an answer.'), 80)) + '</span><span class="chip plain">' + (isNaN(due) || day(due) < day(Date.now()) ? 'Waiting' : 'Team checks ' + esc(dShort(due))) + '</span></div></li>';
   }
   function h2Wait(w) {   /* a step or batch that waits on you, with its project and why */
     var x = w.x, k = x.k, key = 'h2:' + k.id, op = !!S.open[key];
     var why = w.b ? w.n + (w.n === 1 ? ' email to a lead, ready to read' : ' emails to leads, ready to read') : k.minutes ? 'about ' + k.minutes + ' min of yours' : '';
     var tg = op ? target(k.link, k.project_id, k.link_text) : null;
     return '<li><button type="button" class="row r2" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (x.today ? 'you' : 'up') + '"></span><span class="ttl" dir="auto">' + esc(tShow(k)) + subLine(short(projName(k.project_id) || ''), why) + '</span>' + h2Chip(x.d) + chev() + '</button>'
-      + (op ? (w.b ? det3('<p>Read the ' + w.n + (w.n === 1 ? ' email' : ' emails') + (!isNaN(w.go) ? '. They go out ' + esc(whenTxt(w.go)) + ' once you approve.' : ' and approve the ones that fit.') + '</p>', h2WhyT(k) || 'These emails bring new leads. Nothing goes out until you approve.', batchBtn(w, 'pri')) : det3(k.extra && k.extra.step_of ? '' : h2How(k, tg), h2WhyT(k) || 'Only you can do this, and ' + (short(projName(k.project_id) || '') || 'the project') + ' waits on it.', h2Btn(k, tg))) : '') + '</li>';
+      + (op ? (w.b ? det3('<p>Read the ' + w.n + (w.n === 1 ? ' email' : ' emails') + (!isNaN(w.go) ? '. They go out ' + esc(whenTxt(w.go)) + ' once you approve.' : ' and approve the ones that fit.') + '</p>', h2WhyT(k) || 'These emails bring new leads. Nothing goes out until you approve.', batchBtn(w, 'pri')) : det3(k.extra && k.extra.step_of ? (k.extra.about ? '<ul class="hsteps ab">' + k.extra.about.map(function (a) { return '<li>' + esc(a.charAt(0).toUpperCase() + a.slice(1)) + '</li>'; }).join('') + '</ul>' : '') : h2How(k, tg), h2WhyT(k) || 'Only you can do this, and ' + (short(projName(k.project_id) || '') || 'the project') + ' waits on it.', h2Btn(k, tg), k.extra && k.extra.about ? 'About' : '')) : '') + '</li>';
   }
   function h2WhyT(k) { var y = clean(k.why || (k.extra || {}).why || '').split(/(?<=[.!?])\s/)[0]; return y && y.length < 160 && !/audit|Duet task/i.test(y) ? y : ''; }
   function h2How(k, tg) {   /* the step's parts, as a numbered list when it has them */
@@ -1183,7 +1189,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var L = done.map(function (x) { return '<li><b>' + esc(whenCap(t(x.ended || x.started)).replace(/^Today /, '')) + '</b><span><em>' + esc(AN[x.arm] || 'A helper') + ':</em> ' + esc(plainRun(x.arm || '', x.summary)) + '</span></li>'; });
     var PS = projAll().filter(function (p) { return !p.hidden && grp(p) === 'active' && stg(p); }).map(function (p) { return { p: p, g: stg(p), you: h2Next(p).you }; }).sort(function (a, b) { var ra = Number((a.p.extra || {}).moving_rank) || 99, rb = Number((b.p.extra || {}).moving_rank) || 99; return ra - rb || (b.g.i / b.g.N) - (a.g.i / a.g.N); }).slice(0, 3);
     if (PS.length) return '<ul class="list mov">' + PS.map(function (o) { return (function () { var key = 'mv:' + o.p.id, op = !!S.open[key], mv = moved(o.p); return '<li class="mv1"><button type="button" class="row r2" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot up"></span><span class="ttl" dir="auto">' + esc(short(o.p.name)) + subLine('', cut(clean(plainP(noStamp(o.p.now || ''))).split(/(?<=[.!?])\s/)[0] || you2(h2Next(o.p).t), 90)) + '</span>' + chev() + '</button>'
-      + (op ? det3('<p>' + esc(nothing(o.p.now) ? '' : cut(clean(tidy(plainP(noStamp(o.p.now)))), 220)) + '</p>' + (h2Next(o.p).t ? '<p class="d3s">' + (h2Next(o.p).you ? 'Your next step: ' : 'Next: ') + esc(you2(h2Next(o.p).t)) + '</p>' : ''), '', '<a class="btn" href="#full" data-x="goproj" data-id="' + esc(o.p.id) + '">Open the project</a>') : '') + '</li>'; })(); }).join('') + '</ul>';
+      + (op ? det3('<p>' + esc(nothing(o.p.now) ? '' : cut(clean(tidy(plainP(noStamp(o.p.now)))), 220)) + '</p>' + (h2Next(o.p).t ? '<p class="d3s">' + (h2Next(o.p).you ? 'Your next step: ' : 'Team next: ') + esc(you2(h2Next(o.p).t)) + '</p>' : ''), '', '<a class="btn" href="#full" data-x="goproj" data-id="' + esc(o.p.id) + '">Open the project</a>', 'Status') : '') + '</li>'; })(); }).join('') + '</ul>';
     var PM = projAll().filter(function (p) { return !p.hidden && (grp(p) === 'active' || grp(p) === 'waiting'); }).map(function (p) { return { p: p, m: moved(p) }; }).filter(function (o) { return !isNaN(o.m.ts) && now - o.m.ts < 3 * DAY; }).sort(function (a, b) { return b.m.ts - a.m.ts; }).slice(0, 2);
     L = PM.map(function (o) { return '<li><b>' + esc(dShort(o.m.ts)) + '</b><span><em>' + esc(short(o.p.name)) + ':</em> ' + esc(cut(o.m.label || o.m.what, 90)) + '</span></li>'; }).concat(L).slice(0, 3);
     if (nx) L.push('<li><b>' + esc(whenCap(nx.at)) + '</b><span><em>Next:</em> ' + esc(AN[nx.r.arm] || clean(nx.r.name || 'A helper')) + '</span></li>');
@@ -1200,7 +1206,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var h = '<div class="hello"><h1>' + (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + ', Dave</h1><p>' + esc(d) + '</p></div>';
     if (PUSHBTN) h += pushLine();
     h += '<div class="h2g">';
-    h += '<section class="sec h2s money"><h2>Clients and leads</h2>' + (you.length ? '' : '<p class="h2cnt">No client waits on your answer right now.</p>') + (you.length || L.off.length ? '<ul class="list">' + you.map(h2Lead).join('') + h2Offers(L) + '</ul>' : '') + '</section>';
+    h += '<section class="sec h2s money"><h2>Clients and leads</h2>' + (you.length ? '' : '<p class="h2cnt">No client waits on your answer right now.</p>') + (you.length || L.off.length || L.ans.length ? '<ul class="list">' + you.map(h2Lead).join('') + h2Offers(L) + h2Ans(L) + '</ul>' : '') + '</section>';
     h += '<section class="sec h2s waits"><h2>Waits for you</h2>' + (W.length > 5 ? '<p class="h2cnt">' + (S.more['h2:wall'] ? 'All ' + W.length : 'The first 3 of ' + W.length) + '</p>' : '') + (w3.length ? '<ul class="list">' + (S.more['h2:wall'] ? W : w3).map(h2Wait).join('') + '</ul>' : '<p class="calm">Nothing waits on you.</p>')
       + (restN > 0 ? '<button type="button" class="more2" data-x="more" data-id="h2:wall">' + (S.more['h2:wall'] ? 'Show the first 3' : 'Show the other ' + restN) + '</button>' : '') + '</section>';
     h += '<section class="sec h2s moving"><h2>Moving</h2>' + h2Moving() + '</section>';
