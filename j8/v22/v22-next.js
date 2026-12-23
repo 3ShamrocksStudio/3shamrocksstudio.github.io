@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '23.4.6', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '23.4.7', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -209,7 +209,7 @@
     var k = x.k, key = ctx + ':' + k.id, op = !!S.open[key];
     var chip = whenChip(x);   /* 23.4.0: every row has the same kind of badge: when it is due */
     var tg = op ? target(k.link, k.project_id, k.link_text) : null;
-    return '<li><button type="button" class="row" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (x.old ? '' : x.late ? 'late' : 'you') + '"></span><span class="ttl" dir="auto">' + esc(tShow(k)) + '</span>' + chip + chev() + '</button>'
+    return '<li><button type="button" class="row" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (x.old ? 'late' : x.late ? 'late' : x.today ? 'you' : 'up') + '"></span><span class="ttl" dir="auto">' + esc(tShow(k)) + '</span>' + chip + chev() + '</button>'
       + (op ? '<div class="det" dir="auto">' + (x.old ? '<p class="oldq">This was due on ' + esc(dShort(x.d)) + '. Still needed? Do it, tap Done, or ask the team to drop it.</p>' : '') + stepBody(k, tg) + notes('t:' + k.id, 'Note to the team about this step') + '</div>' : '') + '</li>';
   }
   /* 21.2.0: a question gets its answers as buttons (from the task's own options, or the quoted words in "Reply "a", "b" or "c"") */
@@ -646,7 +646,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var w = x.waits === 'you' ? ['you', late ? 'Yours since' : 'Yours by'] : x.waits === 'team' ? ['team', 'Team by'] : ['out', 'Check back'];
     var lk = x.link ? target(x.link, d.product, '') : null;
     return '<li><button type="button" class="row" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (late ? 'late' : w[0] === 'you' ? 'you' : '') + '"></span><span class="ttl" dir="auto"><bdi dir="auto">' + esc(leadWho(d)) + '</bdi></span>'
-      + '<span class="chip ' + (w[0] === 'you' ? (late ? 'late' : 'you') : 'off') + '">' + (isNaN(due) ? esc(w[0] === 'you' ? 'Yours' : w[0] === 'team' ? 'Team' : 'Their answer') : esc(w[1]) + ' ' + esc(dShort(due))) + '</span>' + chev() + '</button>'
+      + '<span class="chip ' + (w[0] === 'you' ? (late ? 'late' : 'by') : 'off') + '">' + (isNaN(due) ? esc(w[0] === 'you' ? 'Yours' : w[0] === 'team' ? 'Team' : 'Waiting on them') : esc(w[1]) + ' ' + esc(dShort(due))) + '</span>' + chev() + '</button>'
       + (op ? '<div class="det" dir="auto"><p><b>Where it stands:</b> ' + esc(DST[d.stage] || d.stage) + '.</p>'
         + (d.next_step ? '<p><b>Next:</b> ' + esc(clean(d.next_step)) + '</p>' : '')
         + (x.why ? '<p><b>Why it matters:</b> ' + esc(clean(x.why)) + '</p>' : '')
@@ -772,8 +772,13 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
   }
   var PUSHBTN = true;   /* live copy keeps this false until the 3-a-day alert cap is in the database */
   var HOT = {};   /* 23.4.0: only the 2 projects furthest behind show red; the others behind show amber */
+  function mySteps(p) {
+    var td = function (k) { var d = t(k.due); return isNaN(d) ? 9e15 : d; };
+    return memo('tasksL', function () { return safe(function () { return J().tasks.list(); }, []) || []; }).filter(function (k) { return k.project_id === p.id && k.status === 'open' && /^dave$/i.test(k.owner || ''); }).sort(function (a, b) { return td(a) - td(b); });
+  }
   function nextStep(p) {   /* the next real step: yours first, then the team's oldest open one; the project's own line when none */
     var L = memo('tasksL', function () { return safe(function () { return J().tasks.list(); }, []) || []; }).filter(function (k) { return k.project_id === p.id && k.status !== 'done' && k.status !== 'dropped'; });
+    var Y = mySteps(p); if (Y.length) return { t: tShow(Y[0]).replace(/\?\s*$/, ''), you: true, n: Y.length };   /* 23.4.7: a step of yours comes first */
     var ls = lateStep(p); if (ls) return { t: tShow(ls).replace(/\?\s*$/, ''), you: /^dave$/i.test(ls.owner || '') };   /* 23.4.3: the late badge and the Next line name the same step */
     var td = function (k) { var d = t(k.due); return isNaN(d) ? 9e15 : d; };
     L.sort(function (a, b) { return (/^dave$/i.test(b.owner || '') ? 1 : 0) - (/^dave$/i.test(a.owner || '') ? 1 : 0) || td(a) - td(b); });
@@ -859,7 +864,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var todayN = WL.filter(function (w) { return w.x.today || w.x.late; }).length;   /* 23.4.0: the same rows Waiting for you marks */
     mine.forEach(function (k) { var d = mv[k.id] ? mv[k.id].to : String(k.due).slice(0, 10); if (d <= td || inW[k.id]) return; if (d <= end) items.push({ d: d, w: tShow(k), tag: mv[k.id] ? 'Moved from ' + dShort(t(mv[k.id].from + 'T12:00:00Z')) : 'Your step', you: 1 }); });
     if (false) (safe(function () { return J().deals.list(); }, []) || []).forEach(function (dl) { var x = dl.extra || {}; if (dl.stage === 'lost' || dl.stage === 'paid' || x.hide || x.waits !== 'you') return; var due = t(dl.next_due_at); if (isNaN(due)) return; var d = ilp(due).day; if (d <= td) return; if (d <= end) items.push({ d: d, w: leadWho(dl) + ': ' + cut(clean(dl.next_step || 'next step'), 70), tag: 'Lead', you: 1 }); });
-    TK.filter(function (k) { return k.status === 'open' && !/^dave$/i.test(k.owner || '') && /^\d{4}-\d{2}-\d{2}/.test(k.due || ''); }).forEach(function (k) { var d = String(k.due).slice(0, 10); if (d > td && d <= end) items.push({ d: d, w: short(projName(k.project_id)) + ': ' + tShow(k), tag: 'Team' }); });
+    TK.filter(function (k) { return k.status === 'open' && !/^dave$/i.test(k.owner || '') && /^\d{4}-\d{2}-\d{2}/.test(k.due || ''); }).forEach(function (k) { var d = String(k.due).slice(0, 10); if (d > td && d <= end) items.push({ d: d, w: short(projName(k.project_id)) + ': ' + tShow(k), tag: '' }); });
     projAll().forEach(function (p) { if (p.hidden || !p.milestone || !p.milestone_at) return; var d = String(p.milestone_at).slice(0, 10); if (d > td && d <= end) items.push({ d: d, w: short(p.name) + ': ' + cut(clean(p.milestone), 70), tag: 'Milestone' }); });
     items.sort(function (a, b) { return a.d.localeCompare(b.d) || (b.you || 0) - (a.you || 0); });
     var lab = function (d) { var tm = ilp(now + DAY).day; return d <= td ? 'Today' : d === tm ? 'Tomorrow' : safe(function () { return new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }).format(Date.parse(d + 'T12:00:00Z')); }, d); };
@@ -868,7 +873,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     h += '<p class="stoday"><b>Today:</b> ' + (todayN ? 'what is due or late is marked in Waiting for you above.' : 'nothing of yours is due.') + '</p>';
     if (!items.length) return h + '<p class="calm">Nothing dated for the next 7 days.</p>' + notes('t:rq-1222-home@Today-and-next', 'What should change in Today and next?', 'Tell me what to change') + '</section>';
     var cur = '';
-    h += '<ul class="dl soonl">' + L.map(function (x) { var g = lab(x.d), hd = g !== cur ? (cur = g, '<li class="dh">' + esc(g) + '</li>') : ''; return hd + '<li><b class="tg' + (x.you ? ' you' : '') + '">' + esc(x.tag) + '</b><span dir="auto">' + esc(cut(x.w, 100)) + '</span></li>'; }).join('') + '</ul>';
+    h += '<ul class="dl soonl">' + L.map(function (x) { var g = lab(x.d), hd = g !== cur ? (cur = g, '<li class="dh">' + esc(g) + '</li>') : ''; return hd + '<li>' + (x.tag ? '<b class="tg' + (x.you ? ' you' : '') + '">' + esc(x.tag) + '</b>' : '<b class="tg none"></b>') + '<span dir="auto">' + esc(x.w) + '</span></li>'; }).join('') + '</ul>';
     if (items.length > 6) h += '<button type="button" class="more" data-x="more" data-id="soon:all">' + (all ? 'Show fewer' : 'Show all ' + items.length) + '</button>';
     return h + notes('t:rq-1222-home@Today-and-next', 'What should change in Today and next?', 'Tell me what to change') + '</section>';
   }
@@ -880,6 +885,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
       + '<div><span>Stage</span><b>' + (g ? (g.i + 1) + ' of ' + g.N + ', ' + esc(g.ST[g.i]) : 'Not set') + '</b>' + (g && g.i < g.N - 1 ? '<small>Next: ' + esc(g.ST[g.i + 1]) + '</small>' : '') + '</div>'
       + '<div><span>Steps done</span><b>' + (wk.all ? wk.done + ' of ' + wk.all : 'None listed') + '</b>' + (wk.all ? '<em class="mini"><i style="width:' + Math.round(wk.done / wk.all * 100) + '%"></i></em>' : '') + '</div>'
       + '</div>'
+      + (function () { var Y = mySteps(p); return Y.length ? '<p dir="auto"><b>Your ' + (Y.length === 1 ? 'step' : Y.length + ' steps') + ' here:</b> ' + esc(Y.slice(0, 3).map(function (k) { return cut(tShow(k), 80); }).join('; ')) + (Y.length > 3 ? '; and ' + (Y.length - 3) + ' more in Waiting for you' : '') + '.</p>' : ''; })()
       + (nw ? '<p dir="auto"><b>Where it stands' + (st0 ? ', ' + esc(st0) : '') + ':</b> ' + esc(cut(clean(tidy(nw)), 260)) + '</p>' : '')
       + (nx ? '<p dir="auto"><b>Plan:</b> ' + esc(cut(clean(tidy(nx)), 200)) + '</p>' : '')
       + notes('p:' + p.id, 'What should change on ' + short(p.name) + '?', 'Write to the team about this project') + '</div>';
@@ -1017,7 +1023,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
   function wRow(w) {
     if (!w.b) return stepRow(w.x, 'hw');
     var x = w.x, k = x.k, key = 'hw:' + k.id, op = !!S.open[key];
-    return '<li><button type="button" class="row" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (x.late ? 'late' : 'you') + '"></span><span class="ttl" dir="auto">' + esc(tShow(k)) + ' <small class="cnt">' + w.n + (w.n === 1 ? ' email' : ' emails') + '</small></span>' + whenChip(x) + chev() + '</button>'
+    return '<li><button type="button" class="row" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (x.late || x.old ? 'late' : x.today ? 'you' : 'up') + '"></span><span class="ttl" dir="auto">' + esc(tShow(k)) + ' <small class="cnt">' + w.n + (w.n === 1 ? ' email' : ' emails') + '</small></span>' + whenChip(x) + chev() + '</button>'
       + (op ? '<div class="det" dir="auto"><p>' + esc(wWhy(w)) + '</p>' + (wWhen(x) ? '<p class="meta">' + esc(wWhen(x)) + '</p>' : '') + '<div class="acts">' + batchBtn(w, 'pri') + '</div>' + notes('t:' + k.id, 'Note to the team about this step') + '</div>' : '') + '</li>';
   }
   function vWait(W, rest, dr) {   /* dr: the other drafts already sit in Now */
@@ -1041,8 +1047,8 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     W = { L: W.L, other: Math.max(0, queue0().mine - W.L.reduce(function (a, w) { return a + (w.n || 0); }, 0)) };   /* 23.3.5: every draft counted once */
     var dr = !now && W.other;
     var h = '<div class="hello"><h1>' + (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + ', Dave Markovich</h1><p>' + esc(d) + '</p></div>';
-    var NEWT = 'waiting steps grouped by Late, Today and Coming up, and each project says who moves next.', hid = safe(function () { return localStorage.getItem('j8new') === NEWT; }, false);
-    if (!hid) h += '<div class="chg"><button type="button" class="chgx" data-x="hidenew" data-v="' + esc(NEWT) + '" aria-label="Hide this note">Hide</button><p><b>New:</b> waiting steps grouped by Late, Today and Coming up, and each project says who moves next.</p>' + notes('t:rq-1222-home', 'What should change on this home?', 'Tell me what to change') + '</div>';
+    var NEWT = 'each project shows your step first, and opened projects list your steps there.', hid = safe(function () { return localStorage.getItem('j8new') === NEWT; }, false);
+    if (!hid) h += '<div class="chg"><button type="button" class="chgx" data-x="hidenew" data-v="' + esc(NEWT) + '" aria-label="Hide this note">Hide</button><p><b>New:</b> each project shows your step first, and opened projects list your steps there.</p>' + notes('t:rq-1222-home', 'What should change on this home?', 'Tell me what to change') + '</div>';
     if (PUSHBTN) h += pushLine();   /* 23.4.1: one tap turns reminders on for this phone; shown only where they are off */
     h += '<div class="ops">' + vNow(now, W.other) + vWait(W, rest, dr) + '</div>';
     h += vPipe() + vProjHome() + '<div class="ops2">' + vDoing() + vSoon() + '</div>';   /* pushLine() waits: the older approval alerts send about 200 a day and must follow the 3-a-day rule first */
