@@ -328,7 +328,7 @@ async function sql(q){
 async function call(body){
   try{
     if(S.mode==='rec')return await recorded(body);
-    if(window.CR_FN){const r=await fetch(window.CR_FN,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});return await r.json()}
+    if(window.CR_FN){const ask=async()=>(await fetch(window.CR_FN,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})).json();let r=await ask();if(r.why==='busy'&&body.do==='fix'){await new Promise(z=>setTimeout(z,2500));r=await ask()}return r} // a busy writer costs no credits, so ask once more before telling the visitor
     const b64=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(body))));
     const [{id}]=await sql(`select public.cr_preview_call('${b64}') as id`);
     for(let i=0;i<70;i++){await new Promise(r=>setTimeout(r,i<6?900:1700));const [row]=await sql(`select status_code, content, error_msg from net._http_response where id=${Number(id)}`);if(row){if(row.error_msg||!row.content)return{ok:false,why:'server'};return JSON.parse(row.content)}}
