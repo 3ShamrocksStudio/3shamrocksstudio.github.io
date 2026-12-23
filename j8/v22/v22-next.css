@@ -675,3 +675,10 @@ a.more.h2more{justify-content:space-between;padding:14px 16px;margin:8px 0 18px;
 .xpsec{margin-bottom:12px;padding-bottom:0}
 .xpsec>.more2{margin:4px 16px 8px}
 .xpfoot{font-size:14px;color:var(--ink-3);margin:8px 2px 16px}
+/* 25.0.1 */
+.xpsec{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.xpsec:has(>.more2:only-child){background:none;border:0}
+.xpx.xpnow{color:#B23A0E}
+.xpath li.ok,.xpath li.fut{padding-bottom:8px}
+.xpath .ok h3,.xpath .fut h3{margin-top:5px}
+.xpath .ok p{font-size:14px}
