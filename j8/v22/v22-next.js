@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '26.7.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '26.7.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -1277,7 +1277,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     if (z.goal <= 10) { var gx = Math.min(Math.max(P[z.goal][0], 24), 316); h += '<text class="rlab now" x="' + gx + '" y="' + (z.goal % 2 ? 74 : 6) + '">' + SH[z.goal] + '</text>'; }
     return h + '</svg>';
   }
-  function xpFor(z) { return z.now > 10 ? 'for the next sale' : (z.now !== z.goal ? 'side quest ' : 'for ') + esc(XPL[z.now]); }
+  function xpFor(z) { return z.now > 10 ? 'for the next sale' : (z.now < z.top && !z.ok[z.now] ? 'side quest ' : 'for ') + esc(XPL[z.now]); }
   function xpGo(z) { return z.link ? '<a class="btn go qgo" href="' + esc(z.link) + '" data-x="win">' + icon('open') + '<span>' + esc(z.linkText || 'Open it') + '</span></a>' : ''; }
   function xpMove(z, inPath) {
     if (z.paused) return '<div class="qmove pz"><p class="qm2"><b>' + (z.who === 'you' ? 'You' : 'Team') + ', to restart:</b> ' + esc(cut(xpNx(z).replace(/^./, function (m) { return m.toLowerCase(); }), 110)) + '</p></div>';
