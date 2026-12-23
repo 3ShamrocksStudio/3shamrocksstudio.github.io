@@ -294,3 +294,19 @@ footer .wrap a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:430px){.dock .wrap{gap:12px}.dock .txt{font-size:14px;letter-spacing:-.01em}}
 @media(max-width:380px){.dock .cw{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 #next>.err.ask{margin:0 0 28px}
+
+/* first screen v2 (3SDS round, 23 Dec): outcome first, gift second, real proof by the button */
+.hero h1{font-size:clamp(44px,6vw,88px)}
+.hero .gift{font:900 clamp(20px,2vw,26px)/1.1 var(--head);color:var(--gold);margin-top:10px}
+.hero .gift+.lede{margin-top:18px}
+.proof{display:flex;align-items:center;gap:16px;margin-top:22px;padding:14px 18px;background:rgba(255,255,255,.08);border-inline-start:6px solid var(--leaf);max-width:620px}
+.proof b{font-family:var(--head);font-weight:900;font-size:32px;line-height:1;color:var(--leaf);white-space:nowrap;display:grid;justify-items:center}
+.proof b.was{color:var(--gold)}
+.proof b i{font-family:inherit;font-size:14px;line-height:1.5;font-weight:700;font-style:normal;color:#EDEAFB}
+.proof em{font-style:normal;color:#EDEAFB;font-size:24px}
+.proof span{flex:1;min-width:0;font-size:16px;line-height:1.45;color:#fff}
+.proof a{color:var(--gold);white-space:nowrap}
+/* wide screens: the figure stands beside the card, in the page margin where there is room, otherwise the card makes room */
+@media(min-width:1180px){.herocard{--p:clamp(0px,142px - (100vw - 1152px)/2,124px);padding-top:20px;padding-inline-end:var(--p)}.herocard .mini{height:236px;top:auto;bottom:-6px;inset-inline-start:auto;inset-inline-end:calc(var(--p) - 124px);z-index:3;overflow:visible}}
+@media(max-width:560px){.proof{gap:12px;padding:14px}.proof a{display:inline-block;white-space:normal;padding-block:4px}}
+@media(max-width:360px){.proof{flex-wrap:wrap}.proof span{flex-basis:100%}}
