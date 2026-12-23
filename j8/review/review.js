@@ -79,7 +79,7 @@
     return (d < new Date() ? 'Was planned for ' : 'Goes out ') + t;
   }
   function where(a) { var c0 = String(a.channel || '').replace(/\s*\(today[\u2019']?s \d+ (?:are|is) used\)/ig, '').replace(/\bfrom 0?9:00\b/g, 'at 9:11'), pdf = /upload the pdf/i.test(c0); return plain(c0.replace(/\s*\((Dave posts it|[^)]*upload[^)]*)\)\s*/ig, ' ').replace(/\bDave['\u2019]s personal profile\b/i, 'your profile').replace(/\bDave['\u2019]s profile\b/i, 'your profile')).replace(/\s+,/g, ',').trim() + (pdf ? ', with a PDF' : ''); }
-  function byHand(a) { return /dave posts it|upload the pdf|send by hand/i.test((a.channel || '') + ' ' + (a.label || '')); }
+  function byHand(a) { return /dave posts it|you post it|upload the pdf|send by hand/i.test((a.channel || '') + ' ' + (a.label || '')); }
   function dirOf(t) { return /[֐-׿]/.test(String(t || '').slice(0, 200)) ? 'rtl' : 'ltr'; }
   function text(a) { return J8.approvals.textOf(a); }
 
@@ -359,7 +359,7 @@
   /* ---------- 1.34.0: the short queue and What you approved ---------- */
   var OV = !ONE && !BATCH && !PROJ && !EMBED, ov = OV, ovItem = false;
   function bTitle(b) { var w = whyThese(b.members), s0 = exOf(b.members[0]).subject || b.members[0].subject; return b.members.length + ' ' + b.noun + (w ? ': ' + w : s0 ? ': ' + plain(String(s0)) : ''); }
-  function ovTitle(a) { if (a.isB) return bTitle(a); var p = plain(String(pname(a) || '')); if (!p || a.kind === 'post' || /^(draft|facebook post|linkedin post|instagram post|post|this draft)$/i.test(p)) p = allName(a); return p || 'A draft'; }
+  function ovTitle(a) { if (a.isB) return bTitle(a); var p = plain(String(pname(a) || '')); if (!p || a.kind === 'post' || /^(draft|facebook post|linkedin post|instagram post|post|this draft)$/i.test(p)) p = allName(a); if (/^Post:\s*$/.test(p)) p = 'A post'; if (p.length < 14 && a.channel) p += ': ' + short(where(a) || plain(String(a.channel)), 70); return p || 'A draft'; }
   function ovLine(a) { if (a.isB) { var SD = splitDays(a.members); return 'Goes out ' + daysTxt(SD) + ', at 9:11, after you approve.'; } return short(afterOf(a), 110); }
   function prevOk(a) {   /* a card you approved before that came back changed */
     var e = exOf(a), r = null;
@@ -369,7 +369,7 @@
     var cn = ''; Object.keys(e).filter(function (k) { return /^change_note/.test(k); }).sort().forEach(function (k) { cn = String(e[k] || ''); });
     r.note = plain(cn); return r; }
   function apState(a) {   /* one plain state for something you approved */
-    var e = exOf(a), st = a.status || '', h = isoMs(a.hold_until), dd = function (v) { var d = new Date(isoMs(v)); return isNaN(d) ? '' : d.toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem' }); };
+    var e = exOf(a), st = a.status || '', h = isoMs(a.hold_until), dd = function (v) { var d = new Date(typeof v === 'number' ? v : isoMs(v)); return isNaN(d) ? '' : d.toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem' }); };
     if (st === 'sent' || a.sent_at || e.sent_at) return { k: 'sent', t: (a.kind === 'post' ? 'Posted ' : 'Sent ') + dd(a.sent_at || e.sent_at || a.decided_at) };
     if (e.posted_at) return { k: 'sent', t: 'Posted ' + dd(e.posted_at) };
     if (e.hold_reason || e.held_reason) return { k: 'held', t: 'Held by me: ' + short(plain(String(e.hold_reason || e.held_reason)).replace(/\bDave\b/g, 'you').replace(/^Ready for you\S* review\.\s*/i, ''), 130) };
@@ -384,7 +384,7 @@
     Object.keys(raw).forEach(function (k) { var x = Object.assign({ id: k }, raw[k]); if (!x || x.kind === 'template' || !/^(approved|edited|queued|sent)$/.test(x.status || '')) return;
       var t0 = isoMs(x.decided_at || x.sent_at || (x.extra || {}).sent_at); if (isNaN(t0) || t0 < from) return; out.push({ a: x, at: t0, s: apState(x) }); });
     out.sort(function (p, q) { return q.at - p.at; });
-    var G = {}, L = []; out.forEach(function (o) { var bk = (o.a.batch || exOf(o.a).batch || o.a.id) + '|' + o.s.t; if (G[bk]) { G[bk].n++; return; } G[bk] = { a: o.a, at: o.at, s: o.s, n: 1 }; L.push(G[bk]); });
+    var G = {}, L = []; out.forEach(function (o) { var bk = (o.a.batch || exOf(o.a).batch || o.a.id) + '|' + o.s.k + '|' + (o.s.k === 'sent' ? dShort(o.a.sent_at || exOf(o.a).sent_at || o.at) : o.s.t); if (G[bk]) { G[bk].n++; return; } G[bk] = { a: o.a, at: o.at, s: o.s.k === 'sent' ? { k: 'sent', t: o.s.t.replace(/, \d\d:\d\d$/, '') } : o.s, n: 1 }; L.push(G[bk]); });
     return L; }
   function ovBack() { if (!OV || ov) return; var it = stage.querySelector('.item'); if (it && !it.querySelector('.ovbk')) it.insertAdjacentHTML('afterbegin', '<p class="ovbk"><button type="button" class="lnk" data-a="ovback">Back to your list</button></p>'); }
   function renderOverview() {
@@ -392,7 +392,7 @@
     var row3 = function (a) { var k = items.indexOf(a), pv = !a.isB && prevOk(a);
       return '<li><div class="ovt"><b dir="auto">' + esc(ovTitle(a)) + '</b><span>' + esc(ovLine(a)) + '</span>' + (pv ? '<span class="ovp">You approved this on ' + esc(dShort(pv.at)) + '. I changed it since.</span>' : '') + '</div><button type="button" class="btn ok bsm" data-a="ovopen" data-k="' + k + '">Open</button></li>'; };
     var later = function (a) { var k = items.indexOf(a); return '<li><button type="button" class="lnk" data-a="ovopen" data-k="' + k + '"><span dir="auto">' + esc(ovTitle(a)) + '</span></button></li>'; };
-    var apRow = function (g) { var lb = ovTitle(g.a); return '<li class="ap ap-' + g.s.k + '"><b dir="auto">' + esc(lb) + (g.n > 1 ? ' and ' + (g.n - 1) + ' more like it' : '') + '</b><span>' + esc(g.s.t) + '</span><i>Approved ' + esc(dShort(g.a.decided_at || g.at)) + '</i></li>'; };
+    var apRow = function (g) { var lb = ovTitle(g.a).replace(/^Your email to /, ''), nn = g.a.kind === 'email' || leadMail(g.a) ? 'emails' : g.a.kind === 'post' ? 'posts' : 'items'; return '<li class="ap ap-' + g.s.k + '"><b dir="auto">' + (g.n > 1 ? esc(g.n + ' ' + nn + ': ' + lb + ' and ' + (g.n - 1) + ' more') : esc(ovTitle(g.a))) + '</b><span>' + esc(g.s.t) + '</span><i>Approved ' + esc(dShort(g.a.decided_at || g.at)) + '</i></li>'; };
     stage.innerHTML = '<article class="ov">'
       + '<section class="ovq"><h1>' + (tq ? 'First, one question from the team' : q3.length ? (q3.length === 1 ? '1 thing to decide' : q3.length + ' things to decide') + ' now' : 'Nothing to decide now') + '</h1>'
       + (tq ? '<p><button type="button" class="btn ok" data-a="ovq">Answer the question</button></p>' : '')
