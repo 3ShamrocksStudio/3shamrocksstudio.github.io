@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '23.4.4', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '23.4.5', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -197,10 +197,10 @@
       return { k: k, d: d, late: late && !old, old: old, today: today, w: (old ? 10 : 0) + (k.sev === 'r' ? 0 : 3) + (late ? 0 : today ? 1 : 2) };
     }).sort(function (a, b) { return a.w - b.w || (isNaN(a.d) ? 1 : isNaN(b.d) ? -1 : a.d - b.d) || (a.k.minutes || 99) - (b.k.minutes || 99); });
   }
-  var GRP = false;   /* 23.4.4: inside Waiting for you the rows sit under Late / Today / Coming up headings, so the row repeats no pill */
+  var WGRP = false;   /* 23.4.4: inside Waiting for you the rows sit under Late / Today / Coming up headings, so the row repeats no pill */
   function wGroup(x) { return x.late || x.old ? 'Late' : x.today ? 'Today' : 'Coming up'; }
   function whenChip(x) {
-    if (GRP && (x.late || x.old || x.today)) return '';
+    if (WGRP && (x.late || x.old || x.today)) return '';
     var tm = !isNaN(x.d) && day(x.d) === day(Date.now() + 864e5);
     return x.old ? '<span class="chip off">Due ' + esc(dShort(x.d)) + '</span>' : x.late ? '<span class="chip late">Late since ' + esc(dShort(x.d)) + '</span>' : x.today ? '<span class="chip you">Today</span>'
       : tm ? '<span class="chip plain">Tomorrow</span>' : !isNaN(x.d) ? '<span class="chip plain">Due ' + esc(dShort(x.d)) + '</span>' : '<span class="chip plain">Any time</span>';
@@ -1025,9 +1025,9 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var h = '<section class="wait"><h2>Waiting for you <span class="c">' + n + '</span></h2>';
     if (!n) return h + '<p class="calm">Nothing else waits on you.</p></section>';
     var R = all ? rest : rest.slice(0, CAP), cnt = {}; rest.forEach(function (w) { var g = wGroup(w.x); cnt[g] = (cnt[g] || 0) + 1; });
-    var cur = ''; GRP = true;
+    var cur = ''; WGRP = true;
     h += '<ul class="list' + (all ? '' : ' cap3') + '">' + R.map(function (w) { var g = wGroup(w.x), hd = g !== cur ? (cur = g, '<li class="wgh ' + g.toLowerCase().replace(' ', '') + '">' + g + ' <span>' + cnt[g] + '</span></li>') : ''; return hd + wRow(w); }).join('');
-    GRP = false;
+    WGRP = false;
     if (o && (all || rest.length < CAP)) h += '<li><a class="row" href="../review/?embed=1" data-x="pop" data-t="Your approvals"><span class="dot you"></span><span class="ttl">Other drafts ready for your OK <small class="cnt">' + o + '</small></span><span class="chip plain">Any time</span>' + chev() + '</a></li>';
     h += '</ul>';
     if (n > CAP) h += '<button type="button" class="more" data-x="more" data-id="hw:all">' + (all ? 'Show fewer' : 'Show all ' + n) + '</button>';
