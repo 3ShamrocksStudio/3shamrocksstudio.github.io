@@ -167,7 +167,7 @@ footer.site a{color:var(--ink-2)}
   a{color:#000}
 }
 
-@font-face{font-family:"3S Meruba";src:url("/3sds/signs-of-life/3S-Meruba-Black.woff2?v=24") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"3S Meruba";src:url("/3sds/signs-of-life/3S-Meruba-Black.woff2?v=25") format("woff2");font-weight:900;font-display:swap}
 .hx-top{background:#22398F;border-bottom:0}
 .hx-top nav a{color:#EFE5C8;font:500 16px "forma-djr-text","Rubik",sans-serif}
 .hx-top nav a:hover{color:#E0A02A}
@@ -283,6 +283,15 @@ footer{color:#3a372f}
  .hx-res{display:none}
  .hx-mini{clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%,0 16px);box-shadow:none;border:0;padding:14px 16px;filter:none}
 }
+
+.hx-stake{margin:16px 0 0!important;font-size:18px!important}
+.hx-lab{text-align:start!important;font-size:18px!important}
+.hx-lab small{display:block;white-space:nowrap;font:500 14px/1.3 "forma-djr-text","Rubik",sans-serif;margin-top:4px}
+.hx-sc{justify-content:flex-start!important}
+.hx-why{text-align:start!important}
+.hx-rows li.c1 b{color:#AE3320;font-size:32px!important}
+.hx-mini span{font-size:15px}.hx-mini strong{display:block;font-weight:700}
+.hx-mini b{font-size:34px!important;white-space:nowrap}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://3shamrocks.com/a11y/#faq", "inLanguage": "he", "mainEntity": [{"@type": "Question", "name": "האם העסק שלי חייב אתר נגיש בישראל?", "acceptedAnswer": {"@type": "Answer", "text": "אתר שנותן שירות לציבור נדרש לעמוד בתקנות הנגישות לשירות (תקן ישראלי 5568, שמבוסס על WCAG 2.0 ברמה AA) ולפרסם הצהרת נגישות. יש פטורים מסוימים, למשל לעסקים קטנים מאוד."}}, {"@type": "Question", "name": "מה הסיכון אם האתר לא נגיש?", "acceptedAnswer": {"@type": "Answer", "text": "החוק מאפשר לבית המשפט לפסוק פיצוי של עד 50,000 ₪ (צמוד למדד) בלי הוכחת נזק, ויש גם אכיפה של נציבות שוויון זכויות לאנשים עם מוגבלות."}}, {"@type": "Question", "name": "אני מוכר לאירופה. מה זה ה-EAA?", "acceptedAnswer": {"@type": "Answer", "text": "חוק הנגישות האירופי (European Accessibility Act, Directive 2019/882) חל מ-28 ביוני 2025 על מוצרים ושירותים לצרכנים, כולל מסחר מקוון, גם לעסקים מחוץ לאיחוד שמוכרים לצרכנים בו. מיקרו-עסקים (פחות מ-10 עובדים ומחזור שנתי או מאזן של עד 2 מיליון אירו) פטורים בתחום השירותים."}}, {"@type": "Question", "name": "ובארצות הברית?", "acceptedAnswer": {"@type": "Answer", "text": "בארה\"ב הוגשו ב-2025 כ-5,000 תביעות על נגישות דיגיטלית לפי חוק ה-ADA, רובן נגד אתרי מסחר."}}, {"@type": "Question", "name": "יש לי תוסף נגישות. זה לא מספיק?", "acceptedAnswer": {"@type": "Answer", "text": "לא. תוסף (וידג'ט) משנה את התצוגה, אבל לא מתקן את הקוד שמתחת: תמונה בלי alt או טופס בלי תוויות נשארים כאלה. ב-2025 רשות הסחר הפדרלית בארה\"ב (FTC) חייבה את accessiBe לשלם מיליון דולר על טענות מטעות שהכלי שלה הופך כל אתר לעומד בהנחיות WCAG."}}, {"@type": "Question", "name": "האם הבדיקה הזו היא אישור שהאתר שלי עומד בחוק?", "acceptedAnswer": {"@type": "Answer", "text": "לא. היא מראה מה הבדיקות האוטומטיות מצאו בעמוד אחד, ועוזרת לתעדף תיקונים. היא לא מחליפה בדיקה ידנית מלאה, ולא ייעוץ משפטי."}}]}</script>
 </head>
@@ -307,8 +316,9 @@ footer{color:#3a372f}
     <div class="wrap hx-grid">
       <div class="hx-copy">
         <h1 class="hx-h"><span>בדיקת נגישות</span> <span>לאתר שלכם</span> <span class="hx-y">חינם, תוך 20 שניות</span></h1>
+        <p class="hx-stake">אתר שלא נגיש יכול לעלות עד 50,000 ₪ פיצוי לכל תביעה, גם בלי הוכחת נזק. <a href="#faq">מה החוק אומר</a></p>
         <p class="hx-lede">מדביקים כתובת, ומקבלים ציון ואת הבעיות שכדאי לתקן קודם.</p>
-        <div class="hx-mini" aria-hidden="true"><b>54</b><span>מתוך 100 בבדיקה אמיתית של חנות אונליין ישראלית: 34 תמונות בלי טקסט חלופי, ועוד 6 סוגי בעיות.</span></div>
+        <div class="hx-mini" aria-hidden="true"><b dir="ltr">54/100</b><span><strong>בדיקה אמיתית של חנות אונליין ישראלית</strong>34 תמונות בלי טקסט חלופי, ועוד 6 סוגי בעיות</span></div>
         <form class="scan-form" id="scan-form" novalidate>
         <label for="url" data-i18n="urlLabel">כתובת האתר לבדיקה</label>
         <div class="row">
@@ -318,13 +328,13 @@ footer{color:#3a372f}
         <p class="hint" id="url-hint" data-i18n="urlHint">עמוד אחד בכל בדיקה, בלי מייל ובלי הרשמה.</p>
         <p class="msg" id="scan-msg" role="status" aria-live="polite"></p>
       </form>
-        <p class="hx-stake">אתר שלא נגיש יכול לעלות עד 50,000 ₪ פיצוי לכל תביעה, גם בלי הוכחת נזק. <a href="#faq">מה החוק אומר</a></p>
+        
       
       </div>
       <figure class="hx-res" aria-label="דוגמה לתוצאה: בדיקה אמיתית של דף בית בחנות אונליין ישראלית, ציון 54 מתוך 100">
         <div class="hx-wrap"><div class="hx-card">
           <span class="hx-hole" aria-hidden="true"></span>
-          <p class="hx-lab">בדיקה אמיתית של חנות אונליין ישראלית, 30 בנובמבר 2026</p>
+          <p class="hx-lab">ככה נראית התוצאה שתקבלו<small>בדיקה אמיתית של חנות אונליין ישראלית, 30.11.2026</small></p>
           <div class="hx-sc"><b>54</b><span>מתוך 100</span></div>
           <p class="hx-why">ירדו 46 נקודות על 7 סוגי בעיות. כאן 3 מהן.</p>
           <ul class="hx-rows"><li class="hd"><span>מה מצאתי בדף</span><b>פעמים</b></li>
@@ -334,7 +344,7 @@ footer{color:#3a372f}
             
           </ul>
           <div class="hx-perf" aria-hidden="true"></div>
-          <div class="hx-foot"><span>ככה נראית התוצאה שתקבלו</span></div>
+          <div class="hx-foot"><span>בדיקת נגישות של 3Shamrocks Studio</span></div>
         </div></div>
         
         
