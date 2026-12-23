@@ -87,6 +87,7 @@ section.block{padding:48px 0;border-top:1px solid var(--line)}
 .score small{font-size:22px;color:var(--ink-3);font-weight:700}
 .bar{height:10px;background:#2a2638;border-radius:99px;overflow:hidden;margin-top:10px;width:180px}
 .bar span{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--violet-2))}
+.say{max-width:34ch;margin-top:12px;font-size:16px;line-height:1.5}
 .counts{display:flex;gap:10px;flex-wrap:wrap;list-style:none;margin-top:6px}
 .counts li{background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px}
 .sev{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;color:#000}
@@ -350,7 +351,7 @@ histOther:"העמוד הזה לא במעקב, כי כבר יש בו 6 עמודי
 histLatest:"מאז הבדיקה הקודמת",histFixed:"תוקנו",histNew:"חדשות",histFixedNote:"״תוקנו״ הן סוגי בעיות שהבדיקה האוטומטית כבר לא מוצאת בעמוד; ״חדשות״ הן סוגי בעיות שלא היו בבדיקה הקודמת.",histSame:"אין שינוי מאז הבדיקה הקודמת.",histCount:"אותם סוגי בעיות כמו בבדיקה הקודמת, אבל מספר המקומות השתנה. הפירוט בטבלה למטה.",
 histEngine:"הבודק עודכן בין שתי הבדיקות, אז חלק מהשינויים יכולים לנבוע מהעדכון ולא מהאתר.",histAll:"כל הבדיקות",histAuto:"בדיקה שבועית",histYou:"בדיקה שלכם",histErr:"לא הצלחתי לטעון את ההיסטוריה כרגע. הדוח המלא תקין; נסו שוב מאוחר יותר.",
 scanning:"בודקים את העמוד… זה לוקח בדרך כלל 5 עד 20 שניות.",done:"הבדיקה הסתיימה. התוצאות למטה.",needUrl:"הזינו כתובת אתר, למשל example.co.il",
-score:"ציון",of100:"/100",noScore:"אין ציון",noScoreWhy:"העמוד נבנה כמעט כולו ב-JavaScript, ולכן הבדיקה ראתה רק שלד ריק. כדי לא להטעות, לא נתתי ציון.",
+v90:"העמוד עבר כמעט את כל הבדיקות.",v70:"יש כמה דברים לתקן.",v40:"חלק מהגולשים ייתקעו בעמוד הזה.",v0:"גולשים עם מוגבלות ייתקעו בהרבה מקומות בעמוד הזה.",vHow:"הציון מתחיל ב-100 ויורד לפי מספר סוגי הבעיות והחומרה שלהן.",score:"ציון",of100:"/100",noScore:"אין ציון",noScoreWhy:"העמוד נבנה כמעט כולו ב-JavaScript, ולכן הבדיקה ראתה רק שלד ריק. כדי לא להטעות, לא נתתי ציון.",
 found:"נמצאו",issuesKinds:"סוגי בעיות",checksRun:"בדיקות הורצו",passed:"עברו",sev:{critical:"קריטי",serious:"חמור",moderate:"בינוני",minor:"קל"},
 overlayYes:"זוהה תוסף נגישות: ",overlayNote:"תוסף משנה את התצוגה אבל לא מתקן את הקוד. הבעיות למטה נמצאו בקוד עצמו, גם עם התוסף.",overlayNo:"לא זוהה תוסף נגישות",overlayNoNote:"וזה בסדר: תיקון בקוד עדיף על תוסף.",overlayNoJs:"לא נמצא תפריט נגישות ב-HTML של העמוד",jsCheck:"ייתכן שהוא מתווסף ב-JavaScript. בדקו ידנית.",
 stmtYes:"נמצא קישור להצהרת נגישות",stmtNo:"לא נמצא קישור להצהרת נגישות",stmtNoNote:"בישראל זו דרישה לאתר שנותן שירות לציבור. הדוח המלא כולל טיוטה מוכנה.",stmtNoJs:"לא נמצא קישור להצהרת נגישות ב-HTML של העמוד",
@@ -392,7 +393,7 @@ histOther:"This page isn't on the watch, because 6 pages are on it already. To m
 histLatest:"Since the previous check",histFixed:"Fixed",histNew:"New",histFixedNote:"\"Fixed\" are issue types the automated check no longer finds on the page; \"New\" are issue types that weren't there in the previous check.",histSame:"No change since the previous check.",histCount:"Same issue types as the previous check, but not in the same number of places. The table below shows where.",
 histEngine:"The checker was updated between these two checks, so some changes may come from the update, not from the site.",histAll:"All checks",histAuto:"Weekly check",histYou:"Your check",histErr:"I couldn't load the history right now. The full report is fine; try again later.",
 scanning:"Checking the page… this usually takes 5 to 20 seconds.",done:"Check finished. Results below.",needUrl:"Enter a website address, e.g. example.com",
-score:"Score",of100:"/100",noScore:"No score",noScoreWhy:"The page is built almost entirely by JavaScript, so the check saw only an empty shell. To avoid misleading you, I didn't give a score.",
+v90:"The page passes almost every check.",v70:"There are a few things to fix.",v40:"Some visitors will get stuck on this page.",v0:"Visitors with disabilities will get stuck in many places on this page.",vHow:"The score starts at 100 and drops with the number of issue types and how severe they are.",score:"Score",of100:"/100",noScore:"No score",noScoreWhy:"The page is built almost entirely by JavaScript, so the check saw only an empty shell. To avoid misleading you, I didn't give a score.",
 found:"Found",issuesKinds:"issue types",checksRun:"checks run",passed:"passed",sev:{critical:"Critical",serious:"Serious",moderate:"Moderate",minor:"Minor"},
 overlayYes:"Overlay widget detected: ",overlayNote:"A widget changes the display but doesn't fix the code. The issues below were found in the code itself, widget or not.",overlayNo:"No overlay widget detected",overlayNoNote:"That's fine: fixing the code beats a widget.",overlayNoJs:"No accessibility menu found in the page's HTML",jsCheck:"It may be added by JavaScript. Check manually.",
 stmtYes:"Accessibility statement link found",stmtNo:"No accessibility statement link found",stmtNoNote:"In Israel it's required for sites serving the public; the EAA requires accessibility information too. The full report includes a ready draft.",stmtNoJs:"Accessibility statement link not found in the page's HTML",
@@ -497,9 +498,10 @@ function render(j, relang){
   h+='<div class="panel"><div class="res-head"><div>';
   if(j.score===null||j.score===undefined){h+='<p class="score">'+esc(L.noScore)+'</p>';}
   else{h+='<p class="score" role="img" aria-label="'+esc(L.score+" "+j.score+" "+L.of100)+'">'+j.score+'<small>'+L.of100+'</small></p><div class="bar" aria-hidden="true"><span style="width:'+Math.max(0,Math.min(100,j.score))+'%"></span></div>';}
+  if(j.score!=null)h+='<p class="say"><strong>'+esc(j.score>=90?L.v90:j.score>=70?L.v70:j.score>=40?L.v40:L.v0)+'</strong> '+esc(L.vHow)+'</p>';
   h+='</div><div><p><strong>'+esc(L.scanned)+'</strong> <span dir="ltr" style="overflow-wrap:anywhere">'+esc(j.url)+'</span>'+(j.paid?' · <span class="sev minor">'+esc(L.paidBadge)+'</span>':'')+'</p>';
   h+='<p><bdi>'+j.checks_run+'</bdi> '+esc(L.checksRun)+' · <bdi>'+(j.passed_count||0)+'</bdi> '+esc(L.passed)+' · '+esc(L.found)+' <bdi>'+Math.max(0,j.total_findings-(j.advisory_count||0))+'</bdi> '+esc(L.issuesKinds)+'</p>';
-  h+='<ul class="counts">';["critical","serious","moderate","minor"].forEach(function(s){h+='<li>'+esc(sevLabel(s))+': <bdi>'+(j.counts[s]||0)+'</bdi></li>';});h+='<li>'+esc(L.advisory)+': <bdi>'+(j.advisory_count||0)+'</bdi></li></ul></div></div>';
+  h+='<ul class="counts">';["critical","serious","moderate","minor"].forEach(function(s){h+='<li>'+esc(sevLabel(s))+': <bdi>'+(j.counts[s]||0)+'</bdi></li>';});if(j.legal_count)h+='<li>'+esc(L.legal)+': <bdi>'+j.legal_count+'</bdi></li>';h+='<li>'+esc(L.advisory)+': <bdi>'+(j.advisory_count||0)+'</bdi></li></ul></div></div>';
   if(j.score===null||j.score===undefined) h+='<p class="hint">'+esc(L.noScoreWhy)+'</p>'; else if(j.stats&&j.stats.jsRendered) h+='<p class="hint">'+esc(L.jsNote)+'</p>';
   var jsH=!!(j.stats&&j.stats.jsHeavy), stU=!!(j.statement&&j.statement.unverified);
   h+='<div class="facts"><div class="fact"><strong>'+(j.overlays&&j.overlays.length?esc(L.overlayYes+j.overlays.join(", ")):esc(jsH?L.overlayNoJs:L.overlayNo))+'</strong>'+esc(j.overlays&&j.overlays.length?L.overlayNote:jsH?L.jsCheck:L.overlayNoNote)+'</div>';
