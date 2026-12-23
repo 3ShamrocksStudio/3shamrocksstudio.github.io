@@ -421,3 +421,39 @@ a.lnk.leave{font-weight:600}
 .batch .bacts .leaveb{grid-column:1/-1;justify-content:center;min-height:40px;font-size:15px}
 @media (max-width:560px){.prog #count{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}.prog .bar{display:none}.prog .all{font-size:13px;white-space:nowrap}.prog .wm{height:22px;width:auto}}
 .ctx .cxp bdi{display:block}
+
+/* 1.34.0: the short queue and What you approved */
+.ov{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.ov h1{font-size:26px;line-height:1.2;margin:0 0 12px;font-weight:800}
+.ov h2{font-size:18px;margin:0 0 10px;font-weight:800}
+.ovq,.ova{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.ovq{border-left:6px solid var(--royal)}
+.ovl{list-style:none;margin:0;padding:0;counter-reset:ov}
+.ovl li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.ovl li:first-child{border-top:0}
+.ovt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ovt b{font-size:16px;line-height:1.3}
+.ovt span{font-size:14px;color:var(--ink-2)}
+.ovt .ovp{color:#9A3412;font-weight:600}
+.ovl .btn{flex:none;min-width:86px;min-height:44px}
+.ovlater{margin-top:10px}
+.ovlater summary{cursor:pointer;font-weight:700;color:var(--royal);padding:6px 0}
+.ovlater ul{list-style:none;margin:6px 0 0;padding:0}
+.ovlater li{padding:6px 0;border-top:1px solid var(--line)}
+.ovlater .lnk{text-align:left;font-size:14px}
+.apl{list-style:none;margin:0;padding:0}
+.apl li{display:grid;grid-template-columns:1fr;gap:2px;padding:10px 0 10px 12px;border-top:1px solid var(--line);border-left:4px solid var(--line-2)}
+.apl li:first-child{border-top:0}
+.apl li b{font-size:15px}
+.apl li span{font-size:14px}
+.apl li i{font-style:normal;font-size:12px;color:var(--ink-3)}
+.apl .ap-sent{border-left-color:#16A34A}
+.apl .ap-go{border-left-color:var(--sky)}
+.apl .ap-held{border-left-color:#C2410C}
+.apl .ap-held span{color:#9A3412}
+.apl .ap-wait{border-left-color:#A1A9C2}
+.ovbk{margin:0 0 6px}
+.ovbk .lnk{font-weight:700;font-size:15px}
+.item:has(> .ovbk){grid-template-rows:auto auto auto 1fr}
+@media (min-width:960px){.item > .ovbk{grid-column:1 / -1}.item:has(> .ovbk) .view{grid-row:2 / 5}.item:has(> .ovbk):has(> .allb) .view{grid-row:3 / 6}}
+@media (max-width:560px){.ov h1{font-size:22px}.ovl li{align-items:flex-start}}
