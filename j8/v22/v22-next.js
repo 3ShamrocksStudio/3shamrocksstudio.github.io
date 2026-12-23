@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '25.0.2', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '25.1.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -1254,8 +1254,8 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var x = (p.extra || {}).xp; if (!x) return null;
     var ok = {}; (x.passed || []).forEach(function (q) { ok[q.i] = q; }); if (!CP_RULE && x.c2) ok[2] = ok[2] || { i: 2, proof: 'A working demo exists.' };
     var lvl = 0; while (ok[lvl] && lvl < XPL.length) lvl++;
-    var ah = {}; (x.ahead || []).forEach(function (q) { if (q.i > lvl) ah[q.i] = q; });
-    return { lvl: lvl, ok: ok, ah: ah, n: Object.keys(ok).length, next: x.next || '', who: x.who === 'you' ? 'you' : 'team', paused: !!x.paused || p.status === 'parked' };
+    var ah = {}; (x.ahead || []).forEach(function (q) { if (!ok[q.i]) ah[q.i] = q; });
+    return { lvl: lvl, ok: ok, ah: ah, n: Object.keys(ok).length, next: x.next || '', who: x.who === 'you' ? 'you' : 'team', also: x.also || '', hold: x.hold || '', t10: x.t10 || '', paused: !!x.paused || p.status === 'parked' };
   }
   function xpDots(z) { var h = ''; for (var i = 0; i < XPL.length; i++) h += '<i class="xd ' + (z.ok[i] ? 'ok' : i === z.lvl ? 'cur' : z.ah[i] ? 'ah' : '') + '"></i>'; return '<span class="xpd" aria-hidden="true">' + h + '</span>'; }
   function xpNx(z) { var n = clean(z.next).replace(/^When [^,]+ is unfrozen, /i, '').replace(/^When it is unfrozen, /i, ''); if (z.who === 'team') n = n.replace(/^the team /i, ''); return n.replace(/^./, function (m) { return m.toUpperCase(); }); }
@@ -1264,11 +1264,12 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var h = '<ol class="xpath">';
     for (var i = 0; i < XPL.length; i++) {
       var c = z.ok[i] ? 'ok' : i === z.lvl ? 'cur' : z.ah[i] ? 'ah' : 'fut', body;
+      var test = i === 10 && z.t10 ? z.t10 : XPT[i];
       if (c === 'ok') body = '<p>' + esc(clean(z.ok[i].proof)) + '</p>';
-      else if (c === 'cur') body = '<p class="xpt"><b>Passed when:</b> ' + esc(XPT[i]) + '</p><div class="xpnext">' + xpWho(z.who) + '<p><b>' + (z.paused ? 'When it is unpaused:' : 'Next step:') + '</b> ' + esc(xpNx(z)) + '</p></div>';
-      else if (c === 'ah') body = '<p class="xpe"><b>Done early:</b> ' + esc(clean(z.ah[i].what)) + '</p><p class="xpt">Passed when: ' + esc(XPT[i]) + '</p>';
-      else body = '<p class="xpt">Passed when: ' + esc(XPT[i]) + '</p>';
-      h += '<li class="' + c + '"><span class="xpm" aria-hidden="true">' + (c === 'ok' ? '&#10003;' : i + 1) + '</span><div><h3>' + esc(XPL[i]) + (c === 'ok' ? ' <span class="xpx">+100 XP</span>' : c === 'cur' ? ' <span class="xpx xpnow">You are here</span>' : '') + '</h3>' + body + '</div></li>';
+      else if (c === 'cur') body = '<p class="xpt"><b>Passed when:</b> ' + esc(test) + '</p><div class="xpnext">' + xpWho(z.who) + '<p><b>' + (z.paused ? 'When it is unpaused:' : 'Next step:') + '</b> ' + esc(xpNx(z)) + '</p></div>';
+      else if (c === 'ah') body = '<p class="xpe"><b>Started:</b> ' + esc(clean(z.ah[i].what)) + '</p><p class="xpt">Passed when: ' + esc(test) + '</p>';
+      else body = '<p class="xpt">Passed when: ' + esc(test) + '</p>';
+      h += '<li class="' + c + '"><span class="xpm" aria-hidden="true">' + (c === 'ok' ? '&#10003;' : i + 1) + '</span><div><h3>' + esc(XPL[i]) + (c === 'ok' ? ' <span class="xpx">+100 XP</span>' : c === 'cur' ? ' <span class="xpx xpnow">Next level</span>' : '') + '</h3>' + body + '</div></li>';
     }
     return h + '</ol>';
   }
@@ -1276,19 +1277,21 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var id = 'xp:' + p.id, open = !!S.open[id], nx = xpNx(z);
     return '<li class="xpi' + (z.paused ? ' pz' : '') + (open ? ' open' : '') + '"><button type="button" class="xprow" data-x="open" data-id="' + esc(id) + '" aria-expanded="' + open + '">'
       + '<span class="xph"><span class="xpn">' + esc(XPN[p.id] || projName(p.id)) + '</span><span class="xps">' + (z.n * 100) + ' XP</span></span>'
-      + '<span class="xpl">' + xpDots(z) + '<span class="xplv">' + (z.paused ? 'Paused at ' : '') + 'Level ' + (z.lvl + 1) + ': ' + esc(XPL[Math.min(z.lvl, 10)]) + '</span></span>'
-      + (z.paused ? '' : '<span class="xpnx">' + xpWho(z.who) + '<span>' + esc(cut(nx, 90)) + '</span></span>')
+      + '<span class="xpl">' + xpDots(z) + '<span class="xpc">' + z.n + ' of 11</span></span>'
+      + '<span class="xplv">' + (z.lvl > 10 ? 'All 11 levels passed' : (z.paused ? 'Paused. Next level: ' : 'Next level: ') + esc(XPL[z.lvl])) + '</span>'
+      + (z.hold && !z.paused ? '<span class="xphold">' + esc(z.hold.replace(/^Held at [^:]+:\s*/, '')) + '</span>' : '')
+      + (z.paused ? '' : '<span class="xpnx">' + xpWho(z.who) + '<span>' + esc(cut(nx, 150)) + '</span></span>' + (z.also ? '<span class="xpnx">' + xpWho('you') + '<span>' + esc(clean(z.also)) + '</span></span>' : ''))
       + chev() + '</button>' + (open ? xpPath(p, z) : '') + '</li>';
   }
   function vLevels() {
     var all = safe(function () { return J().projects.list(); }, []) || [], A = [], P = [];
     all.forEach(function (p) { var z = xpOf(p); if (!z || p.status === 'done' || p.status === 'killed') return; (z.paused ? P : A).push([p, z]); });
-    var rk = function (p) { return Number((p.extra || {}).moving_rank) || 50 + (Number(p.order) || 50); }; A.sort(function (a, b) { return b[1].lvl - a[1].lvl || b[1].n - a[1].n || rk(a[0]) - rk(b[0]); }); P.sort(function (a, b) { return b[1].lvl - a[1].lvl; });
+    var rk = function (p) { return Number((p.extra || {}).moving_rank) || 50 + (Number(p.order) || 50); }; A.sort(function (a, b) { return b[1].n - a[1].n || b[1].lvl - a[1].lvl || rk(a[0]) - rk(b[0]); }); P.sort(function (a, b) { return b[1].n - a[1].n; });
     var xp = A.reduce(function (n, q) { return n + q[1].n * 100; }, 0), max = A.length * XPL.length * 100;
     var h = '<div class="hello"><h1>Product levels</h1><p>Every product climbs 11 levels, from Start to Sell. Tap one to see its path and the next step.</p></div>';
     h += '<div class="xptop"><p><b>' + xp.toLocaleString('en-US') + ' XP</b> for ' + A.length + ' active products. Each passed level is 100 XP.</p><span class="xpbar" aria-hidden="true"><i style="width:' + (max ? Math.round(xp / max * 100) : 0) + '%"></i></span></div>';
     h += '<section class="sec xpsec"><ul class="xplist">' + A.map(function (q) { return xpRow(q[0], q[1]); }).join('') + '</ul>';
-    h += '<p class="xpkey"><span><i class="xd ok"></i>Passed</span><span><i class="xd cur"></i>You are here</span><span><i class="xd ah"></i>Done early</span><span><i class="xd"></i>Ahead</span></p></section>';
+    h += '<p class="xpkey"><span><i class="xd ok"></i>Passed</span><span><i class="xd cur"></i>Next level</span><span><i class="xd ah"></i>Started</span><span><i class="xd"></i>Ahead</span></p></section>';
     if (P.length) h += '<section class="sec xpsec"><button type="button" class="more2" data-x="more" data-id="xp:paused" aria-expanded="' + !!S.more['xp:paused'] + '">' + (S.more['xp:paused'] ? 'Hide the ' : 'Show the ') + P.length + ' paused products</button>'
       + (S.more['xp:paused'] ? '<ul class="xplist">' + P.map(function (q) { return xpRow(q[0], q[1]); }).join('') + '</ul>' : '') + '</section>';
     h += '<p class="xpfoot">Job search, payments and the grant are not products, so they stay on Home. <a href="#home">Back to Home</a></p>';

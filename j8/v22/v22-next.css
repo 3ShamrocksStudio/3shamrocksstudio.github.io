@@ -687,3 +687,8 @@ a.more.h2more{justify-content:space-between;padding:14px 16px;margin:8px 0 18px;
 .xprow>span{margin:0}
 .xpnx{font-size:14px;line-height:1.35;margin-top:2px}
 .xpw{padding:4px 7px;font-size:11px}
+/* 25.1.0 */
+.xprow .chev{grid-row:1/-1}
+.xpc{font:700 13px/1 "Heebo",sans-serif;color:var(--ink-3)}
+.xphold{font-size:14px;color:var(--ink-3);line-height:1.35}
+.xpnx+.xpnx{margin-top:4px}
