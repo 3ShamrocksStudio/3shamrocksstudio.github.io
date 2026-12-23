@@ -6,7 +6,7 @@ const T={"he":{"dir":"rtl","other":"English","how":"איך זה עובד","home"
 const dec=u=>{try{return decodeURI(u)}catch{return u}},$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 const PRICE={page:2,fix:4,again:2,copy:5,compare:3,statement:10};
-const SITE=window.CR_SITE||null,SHOP=window.CR_SHOP||{},shop=k=>/^https:\/\/([a-z0-9-]+\.)?gumroad\.com\/[^\s"'<>]+$/.test(SHOP[k]||'')?SHOP[k]:'',selling=!!shop('60'),FREE=!!SITE&&!selling,note=e=>{try{window.s3hit?.(e)}catch{}};
+const SITE=window.CR_SITE||null,SHOP=window.CR_SHOP||{},shop=k=>/^https:\/\/([a-z0-9-]+\.)?gumroad\.com\/[^\s"'<>]+$/.test(SHOP[k]||'')?SHOP[k]:'',selling=!!shop('60'),FREE=!!SITE&&!selling,note=e=>{try{window.s3hit?.(e)}catch{}};document.addEventListener('click',e=>{if(e.target.closest?.('a[href^="mailto:dave@3shamrocks.com"]'))note('help_click')},true);
 const S={lang:SITE?SITE.lang:store.get('cr_lang')||(/^he/i.test(navigator.language||'')?'he':'en'),view:'start',mode:'wait',pages:3,data:null,bal:0,fixes:[],busy:null,err:null,open:null,msg:'',cmp:null,rep:false,punched:0,sites:{},tour:-1};
 if(FREE)freeWords();
 let t=T[S.lang];
@@ -299,7 +299,7 @@ async function check(url,how='check'){
   const old=S.data,r=await call({do:'check',url,pay:how==='page'||undefined,license:S.wait||undefined,key:S.key||store.get('cr_key')||undefined,newkey:S.key||store.get('cr_key')?undefined:freshKey()});S.busy=null;
   if(r.why==='ask'){S.ask=r;S.view='start';draw();$('.ask button')?.focus();return}
   if(!r.ok&&how==='page'&&S.view==='work'&&r.why!=='key'){S.pgErr=r.why;draw('#pgs');return}
-  if(!r.ok){if(r.why==='key'){store.set('cr_key','');S.key='';r.why='gone';Object.assign(S,{data:null,fixes:[],sites:{},bal:0,view:'start'})}S.err=r.why==='rec'?null:r.why;if(r.why==='credits'&&S.view==='work'){draw(FREE?'#next':'#price');return}if(S.view==='work'){draw('#next');return}draw();$('.field')?.focus();return}
+  if(!r.ok&&how==='check'&&r.why!=='key')note('scan_fail');if(!r.ok){if(r.why==='key'){store.set('cr_key','');S.key='';r.why='gone';Object.assign(S,{data:null,fixes:[],sites:{},bal:0,view:'start'})}S.err=r.why==='rec'?null:r.why;if(r.why==='credits'&&S.view==='work'){draw(FREE?'#next':'#price');return}if(S.view==='work'){draw('#next');return}draw();$('.field')?.focus();return}
   const same=old&&old.url===r.url;take(r);note('scan_ok');if(S.wait&&r.keyed){S.wait='';S.keep=1;store.set('cr_lic','');S.bal=r.keyed.balance;S.note=()=>t.keyIn(r.keyed.added,r.keyed.balance,'');draw('#top');return}if(S.wait){const k=S.wait;S.wait='';store.set('cr_lic','');draw('#top');return void license(k,'#top')}
   if(how==='recheck'||same){const n=(r.back||[]).length;const w=S.fixes.some(f=>f.url===r.url&&!f.verified);S.note=()=>[n?t.backGot(n):w?t.same:'',r.prev&&r.prev.total<r.m.total?t.up(r.prev.total,r.m.total):'',r.week?t.weekGot(r.week):''].filter(Boolean).join(' ')}
   else if(r.week)S.note=()=>t.weekGot(r.week);else if(r.given>0&&r.given<30)S.note=()=>t.fewer(r.given)
