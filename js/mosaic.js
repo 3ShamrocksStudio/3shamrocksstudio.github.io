@@ -18,9 +18,11 @@
   var img = vis.querySelector('img');
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var HOVER = matchMedia('(hover:hover) and (pointer:fine)').matches;
-  var BASE = 'assets/studio/mosaic/', VER = 'm11';
+  var BASE = '/assets/studio/mosaic/', VER = 'm11';
+  var HE = /^he/i.test(document.documentElement.lang); /* the Hebrew studio page uses the same mosaic with Hebrew controls */
+  function abs(u) { return /^(?:[a-z]+:|\/|#)/i.test(u || '#') ? u : '/' + u; }
   var NF = 21; /* floats per tile */
-  var EFFECTS = [['tornado', 'Tornado'], ['spectrum', 'Spectrum'], ['bigbang', 'Big bang'], ['ripple', 'Ripple']];
+  var EFFECTS = HE ? [['tornado', 'טורנדו'], ['spectrum', 'קשת צבעים'], ['bigbang', 'המפץ הגדול'], ['ripple', 'אדווה']] : [['tornado', 'Tornado'], ['spectrum', 'Spectrum'], ['bigbang', 'Big bang'], ['ripple', 'Ripple']];
 
   var io = new IntersectionObserver(function (es) {
     if (!es[0].isIntersecting) return;
@@ -199,10 +201,10 @@
     /* chrome: lens ring, hint, effect / colours / reset buttons */
     function el(tag, cls, html) { var e = document.createElement(tag); e.className = cls; if (html) e.innerHTML = html; return e; }
     var ring = el('div', 'mz-lens'), hint = el('div', 'mz-hint'), bar = el('div', 'mz-bar');
-    var bFx = el('button', 'mz-btn mz-fx'), bCol = el('button', 'mz-btn', '<i class="mz-sw" aria-hidden="true"></i>Colours'), bRst = el('button', 'mz-btn mz-rst', 'Reset');
+    var bFx = el('button', 'mz-btn mz-fx'), bCol = el('button', 'mz-btn', '<i class="mz-sw" aria-hidden="true"></i>' + (HE ? 'צבעים' : 'Colours')), bRst = el('button', 'mz-btn mz-rst', HE ? 'מהתחלה' : 'Reset');
     [bFx, bCol, bRst].forEach(function (b) { b.type = 'button'; bar.appendChild(b); });
     ring.setAttribute('aria-hidden', 'true'); hint.setAttribute('aria-live', 'polite');
-    bCol.setAttribute('aria-label', 'Browse the work by colour');
+    bCol.setAttribute('aria-label', HE ? 'לראות את העבודות לפי צבע' : 'Browse the work by colour');
     vis.appendChild(cv); vis.appendChild(ring); vis.appendChild(hint); vis.appendChild(bar);
 
     var w = 0, h = 0, dpr = 1;
@@ -229,11 +231,11 @@
     function setHint() {
       var t;
       if (fx.name) t = EFFECTS[fx.i][1] + '…';
-      else if (cam.ts) t = HOVER ? 'Click a tile to open its colour family, or drag to look around' : 'Tap a tile for its colour family, or drag to look around';
-      else t = HOVER ? 'Click me to zoom in, or double-click for a surprise' : 'Tap me to zoom in, or double-tap for a surprise';
+      else if (cam.ts) t = HE ? 'לחצו על משבצת כדי לראות עבודות באותו צבע, או גררו כדי להסתובב' : HOVER ? 'Click a tile to open its colour family, or drag to look around' : 'Tap a tile for its colour family, or drag to look around';
+      else t = HE ? 'לחצו עליי כדי להתקרב. לחיצה כפולה היא הפתעה' : HOVER ? 'Click me to zoom in, or double-click for a surprise' : 'Tap me to zoom in, or double-tap for a surprise';
       hint.textContent = t;
       bFx.innerHTML = '<span aria-hidden="true">✦</span> ' + EFFECTS[effIdx][1];
-      bFx.setAttribute('aria-label', 'Play the ' + EFFECTS[effIdx][1] + ' effect');
+      bFx.setAttribute('aria-label', HE ? 'להפעיל אפקט: ' + EFFECTS[effIdx][1] : 'Play the ' + EFFECTS[effIdx][1] + ' effect');
       bRst.hidden = !(cam.ts || changed);
       vis.classList.toggle('mz-z', !!cam.ts);
       vis.setAttribute('data-mz', fx.name || (cam.ts ? 'zoom' : 'rest'));
@@ -423,20 +425,22 @@
     function hex(c) { return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]; }
     function cdist(a, b) { var x = hex(a), y = hex(b), r = (x[0] + y[0]) / 2; return Math.sqrt((2 + r / 256) * Math.pow(x[0] - y[0], 2) + 4 * Math.pow(x[1] - y[1], 2) + (2 + (255 - r) / 256) * Math.pow(x[2] - y[2], 2)); }
     function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+    var HF = { red: 'אדום', orange: 'כתום', yellow: 'זהב', green: 'ירוק', teal: 'טורקיז', blue: 'כחול', purple: 'סגול', pink: 'ורוד', night: 'לילה', light: 'בהיר', multi: 'צבעוני' };
+    function famName(f) { return HE ? 'עבודות ב' + (HF[f[0]] || 'צבע הזה') : f[1] + ' family'; }
     function openFamily(aid) {
-      getLib().then(function (lib) { showFamily(lib, aid); cue('sparkle'); }).catch(function () { /* no viewer */ });
+      getLib().then(function (lib) { lib.assets.forEach(function (a) { a.s = abs(a.s); a.t = abs(a.t); a.f = abs(a.f); }); showFamily(lib, aid); cue('sparkle'); }).catch(function () { /* no viewer */ });
     }
     function famUI() {
       if (fam.root) return fam.root;
       var r = el('div', 'mzf');
       r.setAttribute('role', 'dialog'); r.setAttribute('aria-modal', 'true'); r.setAttribute('aria-labelledby', 'mzf-t'); r.hidden = true;
       r.innerHTML = '<div class="mzf-top"><i class="mzf-dot" aria-hidden="true"></i><div class="mzf-h"><b id="mzf-t"></b><span class="mzf-n"></span></div>' +
-        '<div class="mzf-fams" role="group" aria-label="Other colour families"></div><button class="mzf-x" type="button" aria-label="Close">&times;</button></div>' +
+        '<div class="mzf-fams" role="group" aria-label="' + (HE ? 'משפחות צבע נוספות' : 'Other colour families') + '"></div><button class="mzf-x" type="button" aria-label="' + (HE ? 'סגירה' : 'Close') + '">&times;</button></div>' +
         '<div class="mzf-grid"></div>' +
         '<div class="mzf-view" hidden><div class="mzf-stage"><img class="mzf-big" alt="" decoding="async"></div>' +
         '<div class="mzf-cap"><span class="mzf-ct"></span><a class="mzf-go"></a><span class="mzf-k"></span></div>' +
-        '<button class="mzf-a mzf-p" type="button" aria-label="Previous">&lsaquo;</button><button class="mzf-a mzf-nx" type="button" aria-label="Next">&rsaquo;</button>' +
-        '<button class="mzf-x mzf-vx" type="button" aria-label="Back to the colour family">&times;</button></div>';
+        '<button class="mzf-a mzf-p" type="button" aria-label="' + (HE ? 'הקודם' : 'Previous') + '">&lsaquo;</button><button class="mzf-a mzf-nx" type="button" aria-label="' + (HE ? 'הבא' : 'Next') + '">&rsaquo;</button>' +
+        '<button class="mzf-x mzf-vx" type="button" aria-label="' + (HE ? 'חזרה לכל העבודות בצבע הזה' : 'Back to the colour family') + '">&times;</button></div>';
       document.body.appendChild(r);
       r.querySelector('.mzf-top .mzf-x').addEventListener('click', closeFamily);
       r.querySelector('.mzf-vx').addEventListener('click', closeView);
@@ -466,8 +470,8 @@
       fam.list = list; fam.i = -1;
       var r = famUI();
       r.style.setProperty('--fc', base.c);
-      r.querySelector('#mzf-t').textContent = (names[base.fam] || 'Colour') + ' family';
-      r.querySelector('.mzf-n').textContent = list.length + ' pieces of work';
+      r.querySelector('#mzf-t').textContent = famName([base.fam, names[base.fam] || 'Colour']);
+      r.querySelector('.mzf-n').textContent = HE ? list.length + ' עבודות' : list.length + ' pieces of work';
       /* the other families, each as a dot of its own most typical colour */
       var fams = lib.fams.filter(function (f) { return f[0] !== base.fam && A.some(function (a) { return a.fam === f[0]; }); });
       r.querySelector('.mzf-fams').innerHTML = fams.map(function (f) {
@@ -475,13 +479,13 @@
         var rep = m[Math.floor(m.length / 2)];
         m.sort(function (a, b) { return hex(A[a].c).reduce(function (s, v) { return s + v; }, 0) - hex(A[b].c).reduce(function (s, v) { return s + v; }, 0); });
         rep = m[Math.floor(m.length / 2)];
-        return '<button type="button" data-a="' + rep + '" style="--c:' + A[rep].c + '" aria-label="' + esc(f[1]) + ' family" title="' + esc(f[1]) + '"></button>';
+        return '<button type="button" data-a="' + rep + '" style="--c:' + A[rep].c + '" aria-label="' + esc(famName(f)) + '" title="' + esc(HE ? famName(f) : f[1]) + '"></button>';
       }).join('');
       r.querySelector('.mzf-grid').innerHTML = list.map(function (i, k) {
         var a = A[i], pn = (lib.products[a.p] || {}).n || '';
         return '<button class="mzf-c' + (a.cut ? ' cut' : '') + '" type="button" data-k="' + k + '" style="--c:' + a.c + '">' +
-          '<img src="' + esc(a.s) + '" srcset="' + esc(a.s) + ' 320w, ' + esc(a.t) + ' 640w" sizes="(max-width:600px) 46vw, 240px" alt="' + esc(pn + ', ' + a.l) + '" loading="lazy" decoding="async">' +
-          '<span><b>' + esc(pn) + '</b> ' + esc(a.l) + '</span></button>';
+          '<img src="' + esc(a.s) + '" srcset="' + esc(a.s) + ' 320w, ' + esc(a.t) + ' 640w" sizes="(max-width:600px) 46vw, 240px" alt="' + esc(HE ? pn : pn + ', ' + a.l) + '" loading="lazy" decoding="async">' +
+          '<span><b>' + esc(pn) + '</b>' + (HE ? '' : ' ' + esc(a.l)) + '</span></button>';
       }).join('');
       r.querySelector('.mzf-grid').scrollTop = 0;
       r.querySelector('.mzf-view').hidden = true;
@@ -500,11 +504,11 @@
       big.classList.remove('in'); big.src = a.t; /* the sharp thumbnail first, then the full-size image */
       var full = new Image(); full.decoding = 'async';
       full.onload = function () { if (fam.i === k) big.src = a.f; }; full.src = a.f;
-      big.alt = pr.n + ', ' + a.l;
+      big.alt = HE ? pr.n : pr.n + ', ' + a.l;
       requestAnimationFrame(function () { big.classList.add('in'); });
       r.querySelector('.mzf-view').classList.toggle('cut', !!a.cut);
-      r.querySelector('.mzf-ct').innerHTML = '<b>' + esc(pr.n) + '</b> ' + esc(a.l);
-      var go = r.querySelector('.mzf-go'); go.href = pr.h; go.textContent = 'Open the project →';
+      r.querySelector('.mzf-ct').innerHTML = '<b>' + esc(pr.n) + '</b>' + (HE ? '' : ' ' + esc(a.l));
+      var go = r.querySelector('.mzf-go'); go.href = abs(pr.h); go.textContent = HE ? 'לדף הפרויקט, באנגלית' : 'Open the project →';
       go.hidden = !pr.h || pr.h === '#about';
       r.querySelector('.mzf-k').textContent = (k + 1) + ' / ' + n;
       var v = r.querySelector('.mzf-view'); if (v.hidden) { v.hidden = false; r.querySelector('.mzf-vx').focus({ preventScroll: true }); }

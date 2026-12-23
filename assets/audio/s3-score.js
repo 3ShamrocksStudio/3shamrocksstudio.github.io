@@ -313,7 +313,7 @@
       }).observe(D.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
     }
     /* ---------- toggle, hint, gestures, visibility ---------- */
-    function draw() { if (!btn) return; var v = on && heard; btn.setAttribute('aria-pressed', v ? 'true' : 'false'); btn.setAttribute('aria-label', v ? 'Sound on' : 'Sound off'); btn.title = v ? 'Sound on' : 'Sound off'; }
+    function draw() { if (!btn) return; var v = on && heard; btn.setAttribute('aria-pressed', v ? 'true' : 'false'); var he = /^he/i.test(document.documentElement.lang), tx = he ? (v ? 'הצליל פועל' : 'הצליל כבוי') : (v ? 'Sound on' : 'Sound off'); btn.setAttribute('aria-label', tx); btn.title = tx; }
     function hint(show) {
       if (!btn) return;
       if (show) {

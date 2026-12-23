@@ -9,7 +9,7 @@
   if (!bg || !img) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { bg.classList.add('fr-still'); return; }
 
-  var MASK = 'assets/studio/forest/forest-mask.png?v=f1';
+  var MASK = '/assets/studio/forest/forest-mask.png?v=f1';
   var IW = 3, IH = 2;                       /* image aspect, 3:2 */
   var ANCHOR = [0.341, 0.578];              /* where the stem leaves the mound */
   var dpr = 1, W = 0, H = 0, map = [0, 0, 1, 1], t0 = performance.now(), T = 0, last = 0;

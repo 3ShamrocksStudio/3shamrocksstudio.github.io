@@ -1,0 +1,80 @@
+<!--@check-->
+<!-- FREE CHECK: the studio's own scanner, first result on this page -->
+<section id="check" aria-labelledby="ck-h">
+  <div class="wrap">
+    <div>
+      <h2 id="ck-h" class="reveal">מה עוצר אנשים באתר שלכם?</h2>
+      <p class="lede reveal">הקלידו כתובת. אני בודק את דף הבית לפי WCAG, הבסיס של ת״י 5568, והציון והבעיות הראשונות מופיעים כאן תוך כחצי דקה.</p>
+      <form class="ck-form" id="ck-form" action="/a11y/" method="get">
+        <label for="ck-url">כתובת האתר שלכם</label>
+        <input id="ck-url" name="url" type="text" inputmode="url" autocomplete="url" maxlength="300" placeholder="your-site.co.il" aria-describedby="ck-priv" required>
+        <button class="btn btn-primary" id="ck-go" type="submit">לבדוק עכשיו</button>
+        <p class="ck-priv" id="ck-priv">בלי הרשמה ובלי מייל. אני שומר רק את שם האתר ואת הציון, וגיבוב של כתובת ה-IP לכ-3 ימים, כדי להגביל את מספר הבדיקות. <a href="/a11y/#privacy">עוד על פרטיות</a></p>
+      </form>
+      <p class="ck-msg" id="ck-msg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="ck-lap"><div class="lt" style="--glow:rgba(47,183,201,.55)">
+      <div class="lid"><div class="scr"><div class="ck-scr" id="ck-scr" data-s="idle">
+        <div class="ck-st st-idle"><b>הציון שלכם יופיע כאן</b><span>מתוך 100, עם מה שצריך לתקן</span></div>
+        <div class="ck-st st-run" aria-hidden="true"><b>קורא את דף הבית שלכם</b><i></i><span>כותרות, תמונות, טפסים, צבעים וקישורים</span></div>
+        <div class="ck-st st-done"><span class="ck-num" id="ck-num">0</span><span class="ck-of">מתוך 100 בנגישות</span><span class="ck-host" id="ck-host"></span></div>
+      </div><i class="glare"></i></div></div><div class="base"></div>
+      <span class="shade"></span>
+    </div></div>
+    <div class="ck-res" id="ck-res" hidden>
+      <div><h3 id="ck-rh" tabindex="-1"></h3><ul class="ck-list" id="ck-list"></ul></div>
+      <div class="ck-next"><h3>מה עושים עם זה</h3><p id="ck-np"></p><a class="btn btn-primary" id="ck-mail" href="mailto:dave@3shamrocks.com">לשלוח לי את הממצאים</a><p class="ck-also" id="ck-also"></p></div>
+    </div>
+  </div>
+</section>
+<!--/@-->
+<!--@before-->
+<!-- BEFORE AND AFTER: a real screen of the studio's own product, November 2026 -->
+<section id="before" aria-labelledby="ba-h">
+  <div class="wrap">
+    <div>
+      <h2 id="ba-h" class="reveal">אותו מסך, לפני ואחרי מותג</h2>
+      <p class="lede reveal">זה מסך המטלות של Chore Royale, משחק משפחתי שאני בונה. גררו את הקו וראו מה השתנה כשהמוצר קיבל מותג.</p>
+      <ul class="ba-list reveal">
+        <li style="--c:#ffd12e"><b>פעולה אחת לכל מטלה.</b> במקום ארבעה כפתורים קטנים, כפתור זהב אחד: Grab.</li>
+        <li style="--c:#9b59f7"><b>אייקונים במקום אימוג׳י.</b> ציירתי 45 אייקונים שנראים כמו משפחה אחת.</li>
+        <li style="--c:#2fb7c9"><b>צבע שאומר משהו.</b> הצבע והתווית מראים כמה המטלה שווה עוד לפני שקוראים.</li>
+      </ul>
+      <div class="ba-act reveal"><a class="btn btn-ghost" id="ba-mail" href="mailto:dave@3shamrocks.com?subject=%D7%9B%D7%9B%D7%94%20%D7%A0%D7%A8%D7%90%D7%94%20%D7%94%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99%20%D7%94%D7%99%D7%95%D7%9D%20%5Bhe-before%5D&amp;body=%D7%94%D7%99%D7%99%20%D7%93%D7%99%D7%99%D7%91%2C%0A%0A%D7%96%D7%94%20%D7%94%D7%A7%D7%99%D7%A9%D7%95%D7%A8%20%D7%90%D7%95%20%D7%94%D7%AA%D7%9E%D7%95%D7%A0%D7%94%3A%0A%D7%9E%D7%94%20%D7%9E%D7%A4%D7%A8%D7%99%D7%A2%20%D7%9C%D7%99%20%D7%94%D7%99%D7%95%D7%9D%3A%0A">לשלוח לי את ה״לפני״ שלכם</a></div>
+      <p class="ba-src reveal">שני המסכים אמיתיים, מתוך המוצר שלי, מנובמבר 2026.</p>
+    </div>
+    <div class="ba-dev"><div class="ph"><div class="bez"><div class="scr"><div class="ba" id="ba">
+      <img src="assets/work/chore-royale/scr-chores.jpg" alt="לפני: מסך מטלות לבן עם אימוג׳י והרבה כפתורים קטנים" width="585" height="1266" loading="lazy">
+      <img class="ba-new" src="assets/work/chore-royale/live-grid.webp" alt="אחרי: אותו מסך בסגול ובזהב של Chore Royale, עם אייקונים מצוירים וכפתור אחד לכל מטלה" width="440" height="952" loading="lazy">
+      <span class="ba-tag a" aria-hidden="true">לפני</span><span class="ba-tag b" aria-hidden="true">אחרי</span>
+      <input type="range" min="0" max="100" value="50" step="1" aria-label="להזיז את הקו בין המסך שלפני למסך שאחרי">
+      <span class="ba-line" aria-hidden="true"></span>
+    </div></div></div></div></div>
+  </div>
+</section>
+<!--/@-->
+<!--@fit-->
+<!-- WHAT FITS YOU: three questions, one service -->
+<section id="fit" aria-labelledby="fx-h">
+  <div class="wrap">
+    <div class="fx-scene"><div class="fr"><canvas id="fx-cv" width="288" height="216" role="img" aria-label="סטודיו בפיקסלים עם הדמות של דייב מרקוביץ׳. כל תשובה מוסיפה לו משהו."></canvas></div></div>
+    <div>
+      <h2 id="fx-h" class="reveal">מה מתאים לכם?</h2>
+      <p class="lede reveal">שלוש שאלות, בלי פרטים אישיים. כל תשובה בונה משהו בסטודיו, ובסוף תקבלו הצעה אחת.</p>
+      <div class="fx-bar" aria-hidden="true"><i style="--c:#8be36a"></i><i style="--c:#2fb7c9"></i><i style="--c:#9b59f7"></i></div>
+      <div id="fx-stage" aria-live="polite"><noscript><a class="btn btn-ghost" href="mailto:dave@3shamrocks.com">לכתוב לי</a></noscript></div>
+    </div>
+  </div>
+</section>
+<!--/@-->
+<!--@faq-->
+<!-- QUESTIONS -->
+<section id="faq" aria-labelledby="fq-h">
+  <div class="wrap">
+    <h2 id="fq-h" class="reveal">שאלות שעסקים שואלים אותי</h2>
+    <div>
+{{FAQ}}
+    </div>
+  </div>
+</section>
+<!--/@-->

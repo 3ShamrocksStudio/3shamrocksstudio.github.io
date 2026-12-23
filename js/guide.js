@@ -8,7 +8,9 @@
   var PRODUCTS = ['shomer', 'lickpick', 'trashure-hunters', 'chore-royale', 'fairent', 'concepts'];
   var ALIAS = { ezra: 'concepts', milo: 'concepts', rk: 'concepts' };
   var KEY_XP = 's3.xp', KEY_ACH = 's3.ach', KEY_OFF = 's3.guide.off', KEY_SEEN = 's3.guide.seen';
-  var MAIL = 'mailto:dave@3shamrocks.com?subject=New%20project';
+  var HE = /^he/i.test(D.documentElement.lang); /* the Hebrew studio page, /he/: same guide, Hebrew words, root paths */
+  var MAIL = HE ? 'mailto:dave@3shamrocks.com?subject=' + encodeURIComponent('פנייה מהאתר [he-guide]') : 'mailto:dave@3shamrocks.com?subject=New%20project';
+  function L(en, he) { return HE ? he : en; }
 
   function get(st, k) { try { return W[st].getItem(k); } catch (e) { return null; } }
   function set(st, k, v) { try { W[st].setItem(k, v); } catch (e) { /* not remembered */ } }
@@ -41,7 +43,7 @@
   }, true);
 
   /* ---------- achievements: real counts from this visitor's own opens, at most 3 ever ---------- */
-  var TIERS = [[1, 'First Look'], [3, 'Explorer'], [6, 'Completionist']];
+  var TIERS = [[1, 'First Look', 'מבט ראשון'], [3, 'Explorer', 'חוקרים'], [6, 'Completionist', 'ראיתם הכול']];
   var live = el('div', 'gd-live'); live.setAttribute('role', 'status'); live.setAttribute('aria-live', 'polite');
   D.body.appendChild(live);
   function achievements() {
@@ -52,7 +54,7 @@
     set('localStorage', KEY_ACH, JSON.stringify(seen));
     var toast = el('div', 'gd-toast',
       '<span class="gd-toast-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10v3a5 5 0 0 1-10 0V4Zm-3 1h3v2a3 3 0 0 1-3-2Zm16 0h-3v2a3 3 0 0 0 3-2ZM10 13h4l-.5 3h2v3h-7v-3h2Z"/></svg></span>' +
-      '<span class="gd-toast-tx"><small>Achievement unlocked</small><b>' + hit[1] + '</b><em>' + n + ' of ' + PRODUCTS.length + ' work pages opened</em>' +
+      '<span class="gd-toast-tx"><small>' + L('Achievement unlocked', 'הישג חדש') + '</small><b>' + L(hit[1], hit[2]) + '</b><em>' + L(n + ' of ' + PRODUCTS.length + ' work pages opened', 'פתחתם ' + n + ' מתוך ' + PRODUCTS.length + ' עמודי עבודות') + '</em>' +
       '<i class="gd-toast-bar" aria-hidden="true"><i style="width:' + Math.round(n / PRODUCTS.length * 100) + '%"></i></i></span>');
     live.appendChild(toast);
     requestAnimationFrame(function () { requestAnimationFrame(function () { toast.classList.add('in'); }); });
@@ -62,7 +64,7 @@
   setTimeout(achievements, 1200);
 
   /* ---------- sticky mobile CTA ---------- */
-  var bar = el('div', 'gd-bar', '<span>Got something worth building?</span><a class="gd-bar-cta" href="' + MAIL + '">Let\'s talk</a>');
+  var bar = el('div', 'gd-bar', HE ? '<span>בדיקה חינם, בלי הרשמה</span><a class="gd-bar-cta" href="#check">לבדוק את האתר</a>' : '<span>Got something worth building?</span><a class="gd-bar-cta" href="' + MAIL + '">Let\'s talk</a>');
   bar.setAttribute('aria-hidden', 'true'); bar.querySelector('a').tabIndex = -1;
   D.body.appendChild(bar);
   var heroOut = false, endIn = false, panelOpen = false, raf = 0;
@@ -104,21 +106,33 @@
     look: { say: 'Wander freely. Every product page you open counts toward a badge.',
       go: [['Browse the work', '#work'], ['See the brands', '#identity']] }
   };
+  if (HE) SCRIPT = {
+    start: { say: 'היי, אני מיני-דייב, העוזר הכתוב מראש של דייב (לא דייב עצמו). מה מביא אתכם?',
+      opts: [['העסק שלי צריך מותג או אתר', 'designer'], ['רוצה לדעת מה לא עובד באתר', 'site'], ['עבודות בתחום הבריאות', 'health'], ['רק מסתכלים', 'look']] },
+    designer: { say: 'שלוש שאלות קצרות יגידו לכם מה מתאים לעסק. אפשר גם פשוט לכתוב לדייב.',
+      go: [['מה מתאים לכם? 3 שאלות', '#fit', 1], ['לכתוב לדייב', MAIL]] },
+    site: { say: 'מקלידים כתובת, והציון מופיע כאן בעמוד. בלי הרשמה.',
+      go: [['לבדוק את האתר שלי', '#check', 1]] },
+    health: { say: 'לדייב יותר מ-10 שנים ב-HealthTech. כדאי להתחיל כאן.',
+      go: [['VIBRANT ו-AposHealth', '#experience'], ['SH✡MER, ביטחון אישי וקהילתי', '#work']] },
+    look: { say: 'תסתובבו חופשי. כל דף מוצר שתפתחו נספר להישג.',
+      go: [['לעבודות', '#work'], ['לפני ואחרי', '#before']] }
+  };
   /* once the homepage has its Concept Lab tile, concept links point at work/concepts.html */
-  function useLab() { SCRIPT.games.go.forEach(function (g) { if (g[3]) { g[0] = 'Concept Lab: Rookie & King'; g[1] = 'work/concepts.html'; } }); }
+  function useLab() { if (!SCRIPT.games) return; SCRIPT.games.go.forEach(function (g) { if (g[3]) { g[0] = 'Concept Lab: Rookie & King'; g[1] = 'work/concepts.html'; } }); }
   var dismissed = get('localStorage', KEY_OFF) === '1';
   if (dismissed || get('sessionStorage', KEY_SEEN) === '1') return;
 
   var AV = '<span class="gd-av" aria-hidden="true"></span>';
   var bub = el('div', 'gd-bub',
     '<button type="button" class="gd-open" aria-expanded="false" aria-controls="gd-panel">' + AV +
-    '<span class="gd-bub-tx"><b>Need a guide?</b><small>Mini-Dave, a scripted guide</small></span></button>' +
-    '<button type="button" class="gd-x gd-bub-x" aria-label="Dismiss Mini-Dave guide"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2 2 10"/></svg></button>');
+    '<span class="gd-bub-tx"><b>' + L('Need a guide?', 'צריכים כיוון?') + '</b><small>' + L('Mini-Dave, a scripted guide', 'מיני-דייב, מדריך כתוב מראש') + '</small></span></button>' +
+    '<button type="button" class="gd-x gd-bub-x" aria-label="' + L('Dismiss Mini-Dave guide', 'להסתיר את המדריך') + '"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2 2 10"/></svg></button>');
   var panel = el('section', 'gd-panel',
-    '<header class="gd-head">' + AV + '<span class="gd-name"><b>Mini-Dave</b><small>a scripted guide</small></span>' +
-    '<button type="button" class="gd-x gd-close" aria-label="Close guide (Esc)"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2 2 10"/></svg></button></header>' +
+    '<header class="gd-head">' + AV + '<span class="gd-name"><b>' + L('Mini-Dave', 'מיני-דייב') + '</b><small>' + L('a scripted guide', 'מדריך כתוב מראש') + '</small></span>' +
+    '<button type="button" class="gd-x gd-close" aria-label="' + L('Close guide (Esc)', 'לסגור את המדריך (Esc)') + '"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2 2 10"/></svg></button></header>' +
     '<p class="gd-say" aria-live="polite"></p><div class="gd-opts"></div>');
-  panel.id = 'gd-panel'; panel.setAttribute('aria-label', 'Mini-Dave, scripted guide'); panel.hidden = true;
+  panel.id = 'gd-panel'; panel.setAttribute('aria-label', L('Mini-Dave, scripted guide', 'מיני-דייב, מדריך כתוב מראש')); panel.hidden = true;
   var openBtn = bub.querySelector('.gd-open'), say = panel.querySelector('.gd-say'), opts = panel.querySelector('.gd-opts');
 
   function words(s) {
@@ -138,7 +152,7 @@
     else {
       s.go.forEach(function (g) {
         var a = el('a', 'gd-opt gd-go' + (g[2] ? ' gd-pri' : '')); a.href = g[1];
-        a.innerHTML = '<span></span><i aria-hidden="true">→</i>'; a.firstChild.textContent = g[0];
+        a.innerHTML = '<span></span><i aria-hidden="true">' + L('→', '←') + '</i>'; a.firstChild.textContent = g[0];
         a.addEventListener('click', function (e) {
           sfx('click');
           if (g[1].charAt(0) === '#') {
@@ -148,7 +162,7 @@
         });
         opts.appendChild(a);
       });
-      var back = el('button', 'gd-back', '← Back'); back.type = 'button';
+      var back = el('button', 'gd-back', L('← Back', 'חזרה →')); back.type = 'button';
       back.addEventListener('click', function () { step('start'); opts.querySelector('.gd-opt').focus(); });
       opts.appendChild(back);
     }
@@ -184,7 +198,7 @@
   /* step aside while the contact forest is on screen, so the bubble never covers its text */
   /* same for the portfolio (#work) and in-house devices (#experience), so it never covers a device screen */
   /* and the hero, so it never covers the first-screen text */
-  var awaySecs = ['work', 'experience', 'contact'].map(function (id) { return D.getElementById(id); }).concat([D.querySelector('.hero')]).filter(Boolean), awayVis = new Set();
+  var awaySecs = ['work', 'experience', 'contact', 'check', 'fit', 'before'].map(function (id) { return D.getElementById(id); }).concat([D.querySelector('.hero')]).filter(Boolean), awayVis = new Set();
   if (awaySecs.length && 'IntersectionObserver' in W) {
     var awayIo = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) awayVis.add(e.target); else awayVis.delete(e.target); });
