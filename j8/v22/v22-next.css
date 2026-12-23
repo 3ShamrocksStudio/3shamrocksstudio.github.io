@@ -881,3 +881,13 @@ a.more.h2more{justify-content:space-between;padding:14px 16px;margin:8px 0 18px;
 .qline b{color:var(--ink)}
 .qtop{margin:0 14px 10px;padding:10px 12px;border-radius:12px;background:#F2FAFF;border:1px solid #CFEAF9}
 .qsub0{margin:0 0 6px;font:800 13px/1.2 "Heebo",sans-serif;color:#0B5F86}
+/* 26.5.0: working on = the stage the next move serves, wide road, diamond side quests, cleared count medal */
+.qrow{row-gap:8px}
+.qwide{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.qwide .qroad{max-width:none}
+.qroad .rn text{font-size:12px}
+.medal b{font-size:24px;line-height:1}
+.medal small{font-size:8.5px;line-height:1.05;margin:0}
+.qkey .k.dia{border-radius:3px;transform:rotate(45deg) scale(.85)}
+.qsq{align-self:flex-start;margin:0}
+.pz .qroad .rn.qx text{fill:#3A4266}
