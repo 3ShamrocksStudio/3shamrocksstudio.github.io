@@ -682,3 +682,8 @@ a.more.h2more{justify-content:space-between;padding:14px 16px;margin:8px 0 18px;
 .xpath li.ok,.xpath li.fut{padding-bottom:8px}
 .xpath .ok h3,.xpath .fut h3{margin-top:5px}
 .xpath .ok p{font-size:14px}
+/* 25.0.2: tighter rows so more products fit on a phone */
+.xprow{gap:3px 10px;padding:12px 16px;min-height:0}
+.xprow>span{margin:0}
+.xpnx{font-size:14px;line-height:1.35;margin-top:2px}
+.xpw{padding:4px 7px;font-size:11px}
