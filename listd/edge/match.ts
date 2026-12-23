@@ -115,3 +115,22 @@ export function mentionedIn(text: string, business: string, extra: string[] = []
   const hits = bt.filter((t) => tt.some((c) => tokenMatch(t, c))).length;
   return hits / bt.length >= 0.6;
 }
+
+// Before a line is shown as an AI mistake, make sure it is one. The model once called "במודיעין-מכבים-רעות" a wrong city
+// for a business in מודיעין, because the homepage names no city. What the visitor typed and the page itself decide here.
+const CITY_ALIAS: [RegExp, string][] = [[/^(תא|תל אביב( יפו)?)$/, "תל אביב"], [/^(ראשלצ|ראשון( לציון)?)$/, "ראשון לציון"], [/^(פת|פתח תקוו?ה)$/, "פתח תקוה"], [/^(בש|באר שבע)$/, "באר שבע"], [/^(ים|ירושלים)$/, "ירושלים"]];
+const plainHe = (s: string) => norm(s).replace(/וו/g, "ו").replace(/יי/g, "י");
+const phoneDigits = (s: string) => (s || "").replace(/\D/g, "").replace(/^972/, "0");
+export function realDifference(d: { field: string; ai_claim: string; site_text: string }, you: { business: string; city: string }, page: string): boolean {
+  if (d.field === "city" || d.field === "address") {
+    const typed = norm(you.city), city = plainHe(CITY_ALIAS.find(([r]) => r.test(typed))?.[1] || typed);
+    // same city as the visitor's own: for a city line that is no mistake. An address can still differ by street, so it needs a number on the page's side.
+    if (city && plainHe(d.ai_claim).includes(city)) return d.field === "address" && /\d/.test(d.ai_claim) && /\d/.test(d.site_text);
+  }
+  if (d.field === "phone") {
+    const ai = phoneDigits(d.ai_claim);
+    return ai.length >= 7 && phoneDigits(d.site_text).length >= 7 && !page.replace(/\D/g, "").replace(/972/g, "0").includes(ai);
+  }
+  if (d.field === "name") return !norm(d.ai_claim).includes(norm(you.business));
+  return true;
+}

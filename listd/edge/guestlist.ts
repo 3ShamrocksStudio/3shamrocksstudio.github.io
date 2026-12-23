@@ -9,7 +9,7 @@
 // Gemini answers from what it learned; no search tools are sent (not on the free tier).
 // deno-lint-ignore-file no-explicit-any
 import { bindLicense, clean, cleanLicense, clientIp, clientKind, config, gemini, geminiKey, hit, isToken, newToken, noDash, responder, rest, sha256, verifyLicense } from "./shared.ts";
-import { nameMatches, norm, sigTokens } from "./match.ts";
+import { nameMatches, norm, sigTokens, realDifference } from "./match.ts";
 import { aiChecks, decodeEntities, METHOD_V, ordered, parseRobots, publicView, robotsAllows, score, setWeights, siteChecks, visibleText } from "./method.ts";
 import { checkTarget, safeGet, UA_TOKEN } from "./net.ts";
 import { cleanNames, garbled, parseNames } from "./names.ts";
@@ -183,7 +183,7 @@ async function runGuestList(business: string, city: string, field: string, site:
   if (an && text && knows !== "no" && Array.isArray(an.differences)) {
     differences = an.differences
       .map((d: any) => ({ field: ["city", "address", "services", "phone", "name"].includes(d?.field) ? d.field : "other", ai_claim: str(d?.ai_claim, 220), site_text: str(d?.site_text, 220) }))
-      .filter((d: any) => d.ai_claim && d.site_text && quoted(d.ai_claim, ak) && quoted(d.site_text, text))
+      .filter((d: any) => d.ai_claim && d.site_text && quoted(d.ai_claim, ak) && quoted(d.site_text, text) && realDifference(d, { business, city }, text))
       .slice(0, 6);
   }
   const ai = aiChecks({ business, city, field, phrasings, knowQ: qk, knowAnswer: ak, knows, knowledgeSummary: an ? noLetter(str(an.knowledge_summary, 400)) : "", siteRead: !!text, differences });

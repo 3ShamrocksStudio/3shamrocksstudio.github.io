@@ -7,7 +7,7 @@
 // Gemini answers from what it learned; no search tools are sent (not on the free tier).
 // deno-lint-ignore-file no-explicit-any
 import { bindLicense, clean, cleanLicense, clientIp, config, gemini, geminiKey, hit, isToken, newToken, noDash, responder, rest, sha256, verifyLicense } from "./shared.ts";
-import { mentionedIn, nameMatches } from "./match.ts";
+import { mentionedIn, nameMatches, realDifference } from "./match.ts";
 
 const PER_IP_DAY = 5;
 const GLOBAL_DAY = 75; // one counter for every free AI check, see guestlist.ts
@@ -280,7 +280,7 @@ export async function runCheck(business: string, city: string, category: string,
   if (an && site.ok && knows !== "no" && Array.isArray(an.differences)) {
     differences = an.differences
       .map((d: any) => ({ field: ["city", "address", "services", "phone", "name"].includes(d?.field) ? d.field : "other", ai_claim: str(d?.ai_claim, 220), site_text: str(d?.site_text, 220) }))
-      .filter((d: any) => d.ai_claim && d.site_text && quoted(d.ai_claim, a2) && quoted(d.site_text, text))
+      .filter((d: any) => d.ai_claim && d.site_text && quoted(d.ai_claim, a2) && quoted(d.site_text, text) && realDifference(d, { business, city }, text))
       .slice(0, 6);
   }
   const facts = (o: any, withName: boolean) => {
