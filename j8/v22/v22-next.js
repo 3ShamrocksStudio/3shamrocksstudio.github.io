@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '24.0.3', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '24.0.4', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -234,7 +234,13 @@
     if (O && !O.reply) a = '';
     if (a && a.indexOf('\n') < 0 && a.length > 220) a = a.split(/(?<=[.!?])\s+(?=[A-Z0-9(\u05D0-\u05EA])/).join('\n');
     if (a) { var AL = a.split('\n'), dn = AL.filter(function (l) { return /^\s*(?:\d+\.\s*)?(?:DONE|done:|already done)\b/.test(l); }).length; a = AL.filter(function (l) { return !/^\s*(?:\d+\.\s*)?(?:DONE|done:|already done)\b/.test(l); }).join('\n') + (dn ? '\n(' + dn + (dn === 1 ? ' part is' : ' parts are') + ' already done.)' : ''); }
-    var how = a ? (fold ? '<button type="button" class="ntog" data-x="open" data-id="h:' + esc(k.id) + '" aria-expanded="' + !!S.open['h:' + k.id] + '">' + chev() + 'How to do it</button>' + (S.open['h:' + k.id] ? '<div class="steps">' + esc(a) + '</div>' : '') : '<div class="steps">' + esc(a) + '</div>') : '';
+    var stepsHtml = function (txt) {   /* 24.0.3: numbered parts show as a short list, numbered in order */
+      var Ls = String(txt).split('\n').map(function (l) { return l.trim(); }).filter(Boolean), num = Ls.filter(function (l) { return /^\d+[.)]\s/.test(l); }).length;
+      if (num < 2) return '<div class="steps">' + esc(txt) + '</div>';
+      var head = [], items = []; Ls.forEach(function (l) { if (/^\d+[.)]\s/.test(l)) items.push(l.replace(/^\d+[.)]\s+/, '')); else if (items.length) items[items.length - 1] += ' ' + l; else head.push(l); });
+      return (head.length ? '<p class="hhead">' + esc(head.join(' ')) + '</p>' : '') + '<ol class="hsteps">' + items.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ol>';
+    };
+    var how = a ? (fold ? '<button type="button" class="ntog" data-x="open" data-id="h:' + esc(k.id) + '" aria-expanded="' + !!S.open['h:' + k.id] + '">' + chev() + 'How to do it</button>' + (S.open['h:' + k.id] ? stepsHtml(a) : '') : stepsHtml(a)) : '';
     var acts;
     if (O) acts = (O.q ? '<p class="q" dir="auto">' + esc(O.q) + '</p>' : '') + '<div class="acts opts">' + O.o.map(function (v) { return '<button type="button" class="btn opt" data-x="answer" data-id="' + esc(k.id) + '" data-v="' + esc(v) + '">' + esc(cut(optLabel(v), 60)) + '</button>'; }).join('') + '</div>'
       + (tg ? '<div class="acts">' + openBtn(tg, clean(k.title), '') + '</div>' : '');
