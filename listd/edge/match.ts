@@ -134,3 +134,14 @@ export function realDifference(d: { field: string; ai_claim: string; site_text: 
   if (d.field === "name") return !norm(d.ai_claim).includes(norm(you.business));
   return true;
 }
+
+// The customer's question. "מי ... מומלצים" only fits a plural ("רופאי שיניים", "צלמים"). A visitor who typed one
+// ("סטודיו למיתוג", "חשמלאי", "מרפאת שיניים") or a service ("עיצוב פנים") gets a question that reads right for it.
+const ONE_ENDS_OT = new Set(["חנות", "סוכנות", "נגרות", "מסגרות", "אמנות", "אומנות", "צורפות", "זגגות", "קונדיטאות"]);
+export function recQuestion(field: string, city: string): string {
+  const f = field.trim().replace(/\s+/g, " "), words = f.split(" "), first = words[0].replace(/["'״׳]/g, "");
+  const many = !ONE_ENDS_OT.has(first) && (/(ים|ות|ין)$/.test(first) || (words.length > 1 && /[א-ת]{2}י$/.test(first)));
+  if (/[א-ת]/.test(first) && !many) return `אני מחפש ${f} ב${city}. על מי אתה ממליץ?`;
+  const rec = /ות$/.test(first) ? "מומלצות" : "מומלצים";
+  return words.length > 1 || f.startsWith("ה") ? `מי ${f} ${rec} ב${city}?` : `מי ה${f} ה${rec} ב${city}?`;
+}

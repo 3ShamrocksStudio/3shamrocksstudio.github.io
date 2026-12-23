@@ -167,6 +167,13 @@ t("physio: plain bullets, quoted brand and ד\"ר name are kept whole", () => {
   noneOf(got, ["חשוב", "בדקו"]);
 });
 
+// ---------- 6. the studio's own check, 23 Dec 2026: advice, groups and sites to search in were shown as businesses ----------
+t("advice, groups of people and platforms are not businesses", () => {
+  for (const no of ["הגדרת תקציב וצורך", "תיק עבודות (Portfolio)", "תיק העבודות", "כימיה", "כימיה אישית", "קהל יעד", "קהילות פייסבוק מקומיות", "קבוצת וואטסאפ מקומית", "קבוצות פייסבוק", "קהילה מקצועית", "Behance / Dribbble", "LinkedIn", "Instagram / Behance", "פייסבוק ואינסטגרם", "מעצבי מותגים מובילים באזור (מודיעין והשפלה)", "מעצבים פרילנסרים מוכרים במודיעין", "סטודיוos אחרים", "מורן רเกס"]) assert.ok(!looksLikeName(no), no);
+  for (const ok of ["סטודיו לירן מור (Liran Mor Studio)", "קרן שפירא", "דנה בר-און", "סטודיו ג'ינג'ר (Ginger)", "כימיה סטודיו למיתוג", "סגנון שיער", "תיק תק משלוחים", "Google Israel Consulting", "בית קפה גוגל", "Easy Dental", "משרד עורכי דין לוי ואחרים", "פרחי הגליל", "קבוצת לוי", "קבוצת אלון נדל\"ן", "קהילת הצילום"]) assert.ok(looksLikeName(ok), ok);
+  assert.deepEqual(cleanNames(["סטודיו פיוז'ן / מעצבים עצמאיים במודיעין"]), ["סטודיו פיוז'ן"]);
+});
+
 // ---------- looksLikeName unit rules ----------
 t("looksLikeName rules", () => {
   for (const ok of ["Flash Dental", `ד"ר לב ארי רונן`, "פלג בקר רואי חשבון", "SmileTLV", "א. ברזל ושות'"]) assert.ok(looksLikeName(ok), ok);

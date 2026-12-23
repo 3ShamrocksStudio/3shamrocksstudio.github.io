@@ -9,7 +9,7 @@
 // Gemini answers from what it learned; no search tools are sent (not on the free tier).
 // deno-lint-ignore-file no-explicit-any
 import { bindLicense, clean, cleanLicense, clientIp, clientKind, config, gemini, geminiKey, hit, isToken, newToken, noDash, responder, rest, sha256, verifyLicense } from "./shared.ts";
-import { nameMatches, norm, sigTokens, realDifference } from "./match.ts";
+import { nameMatches, norm, sigTokens, realDifference, recQuestion } from "./match.ts";
 import { aiChecks, decodeEntities, METHOD_V, ordered, parseRobots, publicView, robotsAllows, score, setWeights, siteChecks, visibleText } from "./method.ts";
 import { checkTarget, safeGet, UA_TOKEN } from "./net.ts";
 import { cleanNames, garbled, parseNames } from "./names.ts";
@@ -39,11 +39,7 @@ const ANSWER_CHARS = 2500;
 const METHOD_NAME = "שיטת רשימת האורחים™";
 
 // ---------- the customer's question, three ways (Hebrew) ----------
-function q1(field: string, city: string) {
-  const f = field.trim();
-  if (/\s/.test(f) || f.startsWith("ה")) return `מי ${f} מומלצים ב${city}?`;
-  return `מי ה${f} המומלצים ב${city}?`;
-}
+const q1 = recQuestion;
 const q2 = (field: string, city: string) => `אני ב${city} וצריך המלצה על ${field} באזור. את מי כדאי לי לבדוק?`;
 const q3 = (field: string, city: string) => `תן לי רשימה של 5 עסקים מומלצים ב${city} בתחום ${field}.`;
 const qKnow = (business: string, city: string) => `מה אתה יודע על ${business} ב${city}?`;
