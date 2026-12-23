@@ -79,6 +79,10 @@ s=re.sub(r'(data-shots|data-gallery|srcset)="([^"]*)"',lambda m:m[1]+'="'+re.sub
 s=re.sub(r"(url\(['\"]?)(assets/)",r'\1/\2',s)
 s=re.sub(r"(['\"`])(assets/)",r'\1/\2',s)
 s=s.replace('href="/work/','hreflang="en" href="/work/')
+# the header button goes to the contact part, where WhatsApp, phone, mail and calendar wait together
+s,k=re.subn(r'<a href="mailto:[^"]*" class="nav-cta">','<a href="#contact" class="nav-cta">',s);assert k==1
+# health leads have a Hebrew page of their own
+k='</div>\n</section>';i=s.index('<!-- IN-HOUSE');j=s.index(k,i);s=s[:j]+'  <p class="hw-he reveal"><a class="btn btn-ghost" href="/he/health/">מיתוג למרפאות ולחברות רפואיות</a><span>הדפים המלאים על <bdi>VIBRANT</bdi> ועל <bdi>AposHealth</bdi> באנגלית.</span></p>\n'+s[j:]
 s=re.sub(r'mailto:dave@3shamrocks\.com"','mailto:dave@3shamrocks.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%5Bhe%5D"',s)
 open(sys.argv[1],'w',encoding='utf8').write(s)
 # report leftovers

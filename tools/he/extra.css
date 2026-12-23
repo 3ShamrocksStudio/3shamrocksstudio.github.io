@@ -182,3 +182,6 @@ h2{font-size:clamp(33px,4.6vw,60px)}
 .all100 a{display:inline-flex;gap:10px;align-items:baseline;min-height:46px;padding:10px 16px;background:rgba(255,255,255,.07);color:#fff;font:600 16px/1.5 var(--font-b);text-decoration:none}
 .all100 a:hover{background:rgba(255,255,255,.14)}.all100 b{font:800 20px/1 var(--font-d);color:#8be36a}
 @media(prefers-reduced-motion:reduce){.pf-row i::before{transition:none;transform:none}}
+.car-dots{direction:ltr}
+.ba-act>p{font-size:17px;line-height:1.6;color:var(--ink-2);margin-bottom:14px}
+.hw-he{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:center;margin-top:44px;font-size:15.5px;color:var(--ink-2)}

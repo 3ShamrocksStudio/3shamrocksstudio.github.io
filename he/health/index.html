@@ -1002,6 +1002,9 @@ h2{font-size:clamp(33px,4.6vw,60px)}
 .all100 a{display:inline-flex;gap:10px;align-items:baseline;min-height:46px;padding:10px 16px;background:rgba(255,255,255,.07);color:#fff;font:600 16px/1.5 var(--font-b);text-decoration:none}
 .all100 a:hover{background:rgba(255,255,255,.14)}.all100 b{font:800 20px/1 var(--font-d);color:#8be36a}
 @media(prefers-reduced-motion:reduce){.pf-row i::before{transition:none;transform:none}}
+.car-dots{direction:ltr}
+.ba-act>p{font-size:17px;line-height:1.6;color:var(--ink-2);margin-bottom:14px}
+.hw-he{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:center;margin-top:44px;font-size:15.5px;color:var(--ink-2)}
 </style>
 <script src="/js/brand-transition.js?v=bt6"></script>
 </head>
@@ -1033,7 +1036,7 @@ h2{font-size:clamp(33px,4.6vw,60px)}
       <a href="/he/#fit" class="hm nav-fit">מה מתאים לכם</a>
       <a href="/" class="hm" lang="en" hreflang="en">English</a>
       <button type="button" class="snd" id="snd" aria-pressed="false" aria-label="הצליל כבוי" title="הצליל כבוי"><span class="snd-eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
-      <a href="mailto:dave@3shamrocks.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%5Bhe-health%5D" class="nav-cta">בואו נדבר</a>
+      <a href="#contact" class="nav-cta">בואו נדבר</a>
     </div>
   </div>
 </nav>
@@ -1219,7 +1222,7 @@ h2{font-size:clamp(33px,4.6vw,60px)}
     </div></div>
     <div class="ck-res" id="ck-res" hidden>
       <div><h3 id="ck-rh" tabindex="-1"></h3><ul class="ck-list" id="ck-list"></ul></div>
-      <div class="ck-next"><h3>מה עושים עם זה</h3><p id="ck-np"></p><a class="btn btn-primary" id="ck-mail" href="mailto:dave@3shamrocks.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%5Bhe-health%5D">שליחת הממצאים לדייב</a><div class="lead-alt" id="ck-alt"></div><p class="ck-also" id="ck-also"></p></div>
+      <div class="ck-next"><h3>מה עושים עם זה</h3><p id="ck-np"></p><a class="btn btn-primary" id="ck-mail" href="mailto:dave@3shamrocks.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%5Bhe-health%5D">שלחו לי את הממצאים</a><div class="lead-alt" id="ck-alt"></div><p class="ck-also" id="ck-also"></p></div>
     </div>
   </div>
 </section>
@@ -1714,7 +1717,7 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttri
 <script src="/js/forest.js?v=f3" defer></script>
 <script>
 /* Lead parts of the Hebrew page: the free check, before/after, and "what fits you".
-   Nothing is sent to the studio until the visitor presses send in their own mail app. Subject tags [he-...] show where a lead came from. */
+   Nothing is sent to the studio until the visitor presses send in their own mail app. Subject tags [he-...] show where a mail came from; WhatsApp messages say it in words. */
 (function(){
 'use strict';
 var D=document,$=function(i){return D.getElementById(i)},RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1722,11 +1725,19 @@ var MAIL='mailto:dave@3shamrocks.com';
 function ev(n){if(window.s3hit)window.s3hit(n)}
 function mail(sub,body){return MAIL+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)}
 var WA='https://wa.me/972524806699?text=';
+/* on a phone WhatsApp is the main button and mail the second one; on a computer the other way round */
+var PH=matchMedia('(max-width:700px)').matches;
+function wa(a,words){a.href=WA+encodeURIComponent(words);a.target='_blank';a.rel='noopener'}
+function send(a,box,href,words){if(PH){wa(a,words);a.setAttribute('aria-label',a.textContent+' בוואטסאפ, נפתח בחלון חדש')}else{a.href=href;a.removeAttribute('target');a.removeAttribute('aria-label')}alt(box,words,PH?href:'')}
 /* no mail app? the same words go by WhatsApp, or to the clipboard */
-function alt(box,words){box.textContent='';
-  var w=txt('a','או בוואטסאפ');w.href=WA+encodeURIComponent(words);w.target='_blank';w.rel='noopener';w.setAttribute('aria-label','או בוואטסאפ, נפתח בחלון חדש');w.addEventListener('click',function(){ev('cta_click')});box.appendChild(w);
-  if(navigator.clipboard){var c=txt('button','להעתיק את ההודעה');c.type='button';c.setAttribute('aria-live','polite');c.addEventListener('click',function(){navigator.clipboard.writeText(words).then(function(){c.textContent='ההודעה הועתקה'},function(){c.textContent='לא הצלחתי להעתיק'})});box.appendChild(c)}}
+function alt(box,words,ml){box.textContent='';
+  var w=txt('a',ml?'או במייל':'או בוואטסאפ');if(ml)w.href=ml;else{wa(w,words);w.setAttribute('aria-label','או בוואטסאפ, נפתח בחלון חדש')}w.addEventListener('click',function(){ev('cta_click')});box.appendChild(w);
+  if(navigator.clipboard){var c=txt('button','העתיקו את ההודעה');c.type='button';c.setAttribute('aria-live','polite');c.addEventListener('click',function(){navigator.clipboard.writeText(words).then(function(){c.textContent='ההודעה הועתקה'},function(){c.textContent='לא הצלחתי להעתיק'})});box.appendChild(c)}}
 function txt(tag,s){var e=D.createElement(tag);e.textContent=s;return e}
+
+/* the plain mail buttons follow the same rule on a phone */
+if(PH){[['.contact .btn-primary','היי דייב, הגעתי מהאתר. '],['.fq-ask .btn','היי דייב, יש לי שאלה מהאתר: ']].forEach(function(p){var a=D.querySelector(p[0]);if(a&&/^mailto:/.test(a.getAttribute('href'))){wa(a,p[1]);a.setAttribute('aria-label',a.textContent+' בוואטסאפ, נפתח בחלון חדש')}});
+  var bm=$('ba-mail'),bw=bm&&bm.parentNode.querySelector('.lead-alt a');if(bw){var mh=bm.href;bm.href=bw.href;bm.target='_blank';bm.rel='noopener';bm.setAttribute('aria-label',bm.textContent+' בוואטסאפ, נפתח בחלון חדש');bw.href=mh;bw.removeAttribute('target');bw.textContent='או במייל'}}
 
 /* ---------- 1. free check ---------- */
 var API='https://otkvebgrdiayjnqrytrn.supabase.co/functions/v1/a11y-scan';
@@ -1745,7 +1756,7 @@ if(form)form.addEventListener('submit',function(e){
         msg.textContent=j&&j.ok?'את האתר הזה הבדיקה האוטומטית לא מצליחה לקרוא. כתבו לי ואבדוק אותו בעצמי.':(ERR[j&&j.error]||'הבדיקה לא הצליחה הפעם. נסו שוב בעוד דקה.');help(u);return}
       ev('scan_ok');show(j,u)});
 });
-function help(u){var h=$('ck-help'),w='היי דייב, אשמח שתבדוק את האתר שלי: '+u,m=txt('a','לכתוב מייל');m.href=mail('בדיקה ידנית לאתר [he-health-check]',w+'\n\nשם:\n');h.textContent='';alt(h,w+' [he-health-check]');h.insertBefore(m,h.firstChild)}
+function help(u){var h=$('ck-help'),w='היי דייב, אשמח שתבדוק את האתר שלי: '+u,m=txt('a','כתבו לי מייל');m.href=mail('בדיקה ידנית לאתר [he-health-check]',w+'\n\nשם:\n');h.textContent='';alt(h,w);h.insertBefore(m,h.firstChild)}
 function name(f){return String(f.title||'').replace(/\s*\([^)]*\)\s*$/,'')}
 function show(j,u){
   var host=String(j.url||u).replace(/^https?:\/\//i,'').replace(/^www\./,'').split('/')[0],n=j.score;
@@ -1761,9 +1772,9 @@ function show(j,u){
   pick.forEach(function(f){var li=D.createElement('li');li.style.setProperty('--c',SEV[f.severity]||'#2fb7c9');li.appendChild(txt('b',name(f)+(f.count>1?' ('+f.count+' פעמים)':'')));li.appendChild(txt('p',f.why||''));list.appendChild(li)});
   var clean=!real.length;
   $('ck-np').textContent=clean?'דף הבית נראה טוב בבדיקה האוטומטית. היא לא מחליפה בדיקה ידנית עם קורא מסך ומקלדת, ולא אומרת אם האתר גם מביא פניות. על זה אפשר לדבר.':(total>pick.length?'יש '+total+' סוגי בעיות בדף הבית. ':'')+'ההודעה כבר מוכנה עם התוצאה. אענה לכם מה הייתי מתקן קודם, ומה זה דורש.';
-  var a=$('ck-mail');a.textContent=clean?'דברו איתי על האתר':'שליחת הממצאים לדייב';
+  var a=$('ck-mail');a.textContent=clean?'דברו איתי על האתר':'שלחו לי את הממצאים';
   var body='היי דייב,\n\nבדקתי את '+host+' באתר שלך וקיבלתי '+n+' מתוך 100.\n'+pick.map(function(f){return'- '+name(f)}).join('\n')+'\n\nמה היית מתקן קודם?\n';
-  a.href=mail('הבדיקה של '+host+': '+n+' מתוך 100 [he-health-check]',body+'\nשם:\nטלפון (לא חובה):\n');alt($('ck-alt'),body.trim()+'\n[he-health-check]');
+  send(a,$('ck-alt'),mail('הבדיקה של '+host+': '+n+' מתוך 100 [he-health-check]',body+'\nשם:\nטלפון (לא חובה):\n'),body.trim());
   var al=$('ck-also');al.textContent='';var l1=txt('a','גם לבדוק אם ה-AI ממליץ על העסק');l1.href='/check/?url='+encodeURIComponent(host)+'&src=he-health-check';al.appendChild(l1);
   res.hidden=false;
   setTimeout(function(){var h=$('ck-rh');h.focus({preventScroll:true});if(res.getBoundingClientRect().top>innerHeight*.8)scr.closest('.ck-lap').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})},RM?0:200);
@@ -1789,10 +1800,10 @@ var P={
   a11y:{c:'#2fb7c9',he:'הנגשת האתר לפי ת״י 5568',dur:'בדרך כלל שבוע מרגע שיש לי גישה לאתר',why:'התיקונים נעשים בקוד של האתר עצמו, בלי תוסף, כדי שכולם באמת יוכלו להשתמש בו.',li:['בדיקה אוטומטית וידנית, גם עם קורא מסך','תיקונים בקוד של האתר','הצהרת נגישות מעודכנת']}
 };
 var RE={c:'#9b59f7',he:'מיתוג מחדש לעסק',dur:'שישה שבועות',why:'העסק כבר מוכר ועובד. עכשיו הוא צריך להיראות כמו העבודה שאתם עושים היום.',li:['לוגו, צבעים, גופנים ומדריך מותג קצר','מסכי האתר או המוצר','עיצובים לפוסטים ולהצגת המראה החדש']};
-var ROLE=[O('biz','יש לי עסק','מרפאה, חנות, משרד או נותני שירות'),O('founder','יש לי סטארטאפ','אחרי גיוס, או בדרך אליו'),O('pl','אני מוביל/ה מוצר בחברה','עם מוצר שכבר עובד'),O('idea','יש לי רעיון','עוד לא בנוי')];
+var ROLE=[O('biz','יש לי עסק','מרפאה, חנות, משרד או נותני שירות'),O('founder','יש לי סטארטאפ','אחרי גיוס, או בדרך אליו'),O('pl','אנחנו מובילים מוצר בחברה','עם מוצר שכבר עובד'),O('idea','יש לי רעיון','עוד לא בנוי')];
 var STAGE={biz:[O('new','רק מתחילים','',{launch:3}),O('dated','ותיקים, אבל נראים מיושנים','',{launch:2,system:1}),O('bgrow','גדלים, והעיצוב לא עומד בקצב','',{lead:2,system:1})],
  founder:[O('raised','בדיוק סגרנו סבב גיוס','',{lead:2,launch:1}),O('v1','בונים את הגרסה הראשונה','',{launch:2,sprint:1}),O('users','באוויר, עם משתמשים אמיתיים','',{sprint:1,system:1,lead:1}),O('grow','גדלים מהר יותר מהעיצוב','',{system:2,lead:1})],
- pl:[O('nolead','אין מעצב/ת בכיר/ה בצוות','',{lead:3}),O('messy','כל מסך נראה קצת אחרת','',{system:3}),O('leak','אנשים נוטשים באמצע','הרשמה, תשלום או הזמנה',{sprint:3})],
+ pl:[O('nolead','חסר לנו מעצב בכיר','',{lead:3}),O('messy','כל מסך נראה קצת אחרת','',{system:3}),O('leak','אנשים נוטשים באמצע','הרשמה, תשלום או הזמנה',{sprint:3})],
  idea:[O('head','בינתיים רק בראש','',{launch:2}),O('sketch','סקיצות או מצגת','',{launch:2,sprint:1}),O('proto','אב-טיפוס ראשוני','',{sprint:1,launch:2})]};
 var ALL={brand:O('brand','מותג שזוכרים','לוגו, צבעים, גופנים ומדריך קצר',{launch:3},'launch'),flow:O('flow','לתקן את המקום שבו אנשים נתקעים','הרשמה, תשלום, הזמנה',{sprint:3},'sprint'),all:O('all','כל מה שצריך להשקה','מותג, מסכים ומערכת עיצוב',{launch:3},'launch'),sys:O('sys','מראה אחד בכל מקום','רכיבים משותפים לכל המסכים',{system:3},'system'),lead:O('lead','מעצב בכיר, כל שבוע','חלק מהצוות, לאורך זמן',{lead:3},'lead'),app:O('app','אפליקציה עובדת, לא רק עיצוב','מעוצבת ובנויה מקצה לקצה',{launch:2,sprint:1},'launch'),acc:O('sys','אתר שכולם יכולים להשתמש בו','הנגשה לפי ת״י 5568',{a11y:9},'a11y')};
 var NEED={biz:['brand','flow','acc','lead'],founder:['all','app','flow','lead'],pl:['flow','sys','lead','all'],idea:['brand','all','app','flow']};
@@ -1824,10 +1835,10 @@ function result(){
   var ul=D.createElement('ul');ul.className='fx-get';ul.style.setProperty('--c',p.c);p.li.forEach(function(x){ul.appendChild(txt('li',x))});st.appendChild(ul);
   var pr=txt('p','משך: '+p.dur+'. המחיר קבוע ונסגר בכתב לפני שמתחילים.');pr.className='fx-price';st.appendChild(pr);
   var act=D.createElement('div');act.className='fx-act';
-  var a=txt('a','שליחת התשובות לדייב');a.className='btn btn-primary';var body='היי דייב,\n\nעניתי על השאלות באתר:\n'+Q.map(function(q,i){return q+' '+ans[i].he}).join('\n')+'\nמה שהתאים לי: '+p.he+'\n';
-  a.href=mail(p.he+' [he-fit]',body+'\nהעסק:\nקישור לאתר, אם יש:\nשם:\n');act.appendChild(a);
+  var a=txt('a','שלחו לי את התשובות');a.className='btn btn-primary';var body='היי דייב,\n\nעניתי על השאלות באתר:\n'+Q.map(function(q,i){return q+' '+ans[i].he}).join('\n')+'\nמה שהתאים לי: '+p.he+'\n';
+  var la=D.createElement('div');la.className='lead-alt';send(a,la,mail(p.he+' [he-fit]',body+'\nהעסק:\nקישור לאתר, אם יש:\nשם:\n'),body.trim());act.appendChild(a);
   var t=txt('a','או להתקשר: ');t.className='fx-tel';t.href='tel:+972524806699';var n=txt('bdi','052-480-6699');t.appendChild(n);act.appendChild(t);
-  st.appendChild(act);var la=D.createElement('div');la.className='lead-alt';alt(la,body.trim()+'\n[he-fit]');st.appendChild(la);st.appendChild(bk('להתחיל מחדש',function(){ans=[];scene('back');draw(1)}));h.focus({preventScroll:true});
+  st.appendChild(act);st.appendChild(la);st.appendChild(bk('התחילו מחדש',function(){ans=[];scene('back');draw(1)}));h.focus({preventScroll:true});
 }
 draw();
 function load(){var s=D.createElement('script');s.src='/js/wwm-scene.js?v=2';s.onload=function(){SC=window.WWMScene;if(!SC)return;try{SC.mount($('fx-cv'),null);scene()}catch(e){}

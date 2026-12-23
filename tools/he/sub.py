@@ -14,7 +14,7 @@ for slug,p in PAGES.items():
     m0,m1=s.index('<main id="main">'),s.index('</main>')
     M=s[m0:m1]
     B=re.split(r'(?=<!-- (?:FREE CHECK|WORK: one|BEFORE AND AFTER|IDENTITY|IN-HOUSE|WHAT FITS|ABOUT -->|QUESTIONS|CONTACT))',M)
-    K={re.match(r'<!-- (\w+)',x)[1]:x for x in B[1:]};hero=B[0];chk=K['FREE'];exp=K['IN'];contact=K['CONTACT']
+    K={re.match(r'<!-- (\w+)',x)[1]:x for x in B[1:]};hero=B[0];chk=K['FREE'];exp=re.sub(r'  <p class="hw-he.*?</p>\n','',K['IN'],flags=re.S);contact=K['CONTACT']
     for x,y in p['hero']:
         assert x in hero,(slug,x[:60]);hero=hero.replace(x,y)
     hero=re.sub(r'<h1>.*?</h1>','<h1>'+''.join(f'<span class="ln"><span style="--d:{.1+.12*n:.2f}s">{t}</span></span>' for n,t in enumerate(p['h1']))+'</h1>',hero,flags=re.S)
