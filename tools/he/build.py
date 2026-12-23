@@ -73,10 +73,6 @@ s=re.sub(r"(url\(['\"]?)(assets/)",r'\1/\2',s)
 s=re.sub(r"(['\"`])(assets/)",r'\1/\2',s)
 s=s.replace('href="/work/','hreflang="en" href="/work/')
 s=re.sub(r'mailto:dave@3shamrocks\.com"','mailto:dave@3shamrocks.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%5Bhe%5D"',s)
-# Hebrew headlines come from the preloaded 3S Meruba, so the Adobe kit need not hold the first paint
-k='<link rel="stylesheet" href="https://use.typekit.net/clg6guu.css">'
-assert k in s
-s=s.replace(k,k[:-1]+' media="print" onload="this.media=\'all\'">',1)
 open(sys.argv[1],'w',encoding='utf8').write(s)
 # report leftovers
 body=s[s.index('<body'):s.index('<script>\n(function(){\nconst RM')]
