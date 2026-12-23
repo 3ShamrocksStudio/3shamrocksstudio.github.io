@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '24.2.2', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '24.2.3', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -123,7 +123,7 @@
     if (/^https:\/\/mail\.google\.com\//i.test(link)) return { href: link, pop: false, label: 'Open the email in Gmail' };
     return { href: link, pop: false, label: !T ? 'Open ' + host(link) : VERB.test(T) ? T : 'Open ' + (/^(the|your|a|an)\b/i.test(T) ? '' : 'the ') + T };
   }
-  var VERB = /^(open|read|see|view|go|sign|call|reply|send|watch|check|pick|add|fill|start|join|book|apply|answer|approve|try|copy|download|finish|review|tap|write|upload|look|listen|play|edit|choose|post)\b/i;
+  var VERB = /^(ask|get|stuck|open|read|see|view|go|sign|call|reply|send|watch|check|pick|add|fill|start|join|book|apply|answer|approve|try|copy|download|finish|review|tap|write|upload|look|listen|play|edit|choose|post)\b/i;
   function openBtn(tg, title, cls) {
     if (!tg) return '';
     return tg.pop ? '<a class="btn go ' + (cls || '') + '" href="' + esc(tg.href) + '" data-x="pop" data-t="' + esc(title) + '"' + (tg.full ? ' data-full="' + esc(tg.full) + '"' : '') + '>' + icon('open') + '<span dir="auto">' + esc(cut(tg.label, 40)) + '</span></a>'
@@ -199,7 +199,7 @@
     var yn = x.steps.filter(function (st) { return /^Say yes or no to /.test(st.t); });
     var L = yn.length > 1 ? x.steps.filter(function (st) { return yn.indexOf(st) < 0; }) : x.steps.slice();
     if (yn.length > 1) L.push({ id: 'answers', t: 'Answer ' + yn.length + ' yes-or-no questions in the SH\u2721MER chat', min: yn.length, due: yn.map(function (st) { return st.due; }).filter(Boolean).sort()[0] || null, why: 'The SH\u2721MER launch and the first Command sales wait on these answers.', about: yn.map(function (st) { return st.t.replace(/^Say yes or no to /, '').replace(/ going live$/, ''); }), link: yn[0].link, lt: 'Open the SH\u2721MER chat' });
-    return L.map(function (st) { return { id: k.id + ':' + st.id, project_id: k.project_id, title: st.t, minutes: st.min, link: st.link, link_text: st.lt, why: st.why, owner: k.owner, status: k.status, due: st.due, sev: k.sev, extra: { step_of: k.id, about: st.about || null } }; });
+    return L.map(function (st) { return { id: k.id + ':' + st.id, project_id: k.project_id, title: st.t, minutes: st.min, sub: st.sub || null, link: st.link, link_text: st.lt, why: st.why, owner: k.owner, status: k.status, due: st.due, sev: k.sev, extra: { step_of: k.id, about: st.about || null } }; });
   }
   function steps() { return memo('steps', steps0); }
   function steps0() {
@@ -1156,7 +1156,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
   function h2Ans(L) {   /* 24.2.2: leads that answered earlier and wait on the team, one line, the list one tap deeper */
     var AN = L.ans.filter(function (d) { return (d.extra || {}).waits !== 'you'; }), n = AN.length; if (!n) return '';
     var key = 'mo:ans', op = !!S.open[key];
-    return '<li><button type="button" class="row r2" data-x="open" data-id="' + key + '" aria-expanded="' + op + '"><span class="dot up"></span><span class="ttl">' + n + (n === 1 ? ' lead answered earlier' : ' leads answered earlier') + subLine('', 'the team is following up, nothing waits on you') + '</span><span class="chip plain">Team</span>' + chev() + '</button>'
+    return '<li><button type="button" class="row r2" data-x="open" data-id="' + key + '" aria-expanded="' + op + '"><span class="dot up"></span><span class="ttl">' + n + (n === 1 ? ' lead in follow-up' : ' leads in follow-up') + subLine('', 'the team keeps in touch until they answer') + '</span><span class="chip plain">Team</span>' + chev() + '</button>'
       + (op ? '<div class="det d3" dir="auto"><ul class="list">' + AN.map(h2Off).join('') + '</ul></div>' : '') + '</li>';
   }
   function h2Off(d) {
@@ -1165,7 +1165,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
   }
   function h2Wait(w) {   /* a step or batch that waits on you, with its project and why */
     var x = w.x, k = x.k, key = 'h2:' + k.id, op = !!S.open[key];
-    var why = w.b ? w.n + (w.n === 1 ? ' email to a lead, ready to read' : ' emails to leads, ready to read') : k.minutes ? 'about ' + k.minutes + ' min of yours' : '';
+    var why = w.b ? w.n + (w.n === 1 ? ' email to a lead, ready to read' : ' emails to leads, ready to read') : k.sub ? k.sub : k.minutes ? 'about ' + k.minutes + ' min of yours' : '';
     var tg = op ? target(k.link, k.project_id, k.link_text) : null;
     return '<li><button type="button" class="row r2" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (x.today ? 'you' : 'up') + '"></span><span class="ttl" dir="auto">' + esc(tShow(k)) + subLine(short(projName(k.project_id) || ''), why) + '</span>' + h2Chip(x.d) + chev() + '</button>'
       + (op ? (w.b ? det3('<p>Read the ' + w.n + (w.n === 1 ? ' email' : ' emails') + (!isNaN(w.go) ? '. They go out ' + esc(whenTxt(w.go)) + ' once you approve.' : ' and approve the ones that fit.') + '</p>', h2WhyT(k) || 'These emails bring new leads. Nothing goes out until you approve.', batchBtn(w, 'pri')) : det3(k.extra && k.extra.step_of ? (k.extra.about ? '<ul class="hsteps ab">' + k.extra.about.map(function (a) { return '<li>' + esc(a.charAt(0).toUpperCase() + a.slice(1)) + '</li>'; }).join('') + '</ul>' : '') : h2How(k, tg), h2WhyT(k) || 'Only you can do this, and ' + (short(projName(k.project_id) || '') || 'the project') + ' waits on it.', h2Btn(k, tg), k.extra && k.extra.about ? 'About' : '')) : '') + '</li>';
@@ -1217,7 +1217,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
   }
 
   /* ---------- nav ---------- */
-  var TABS = [['home', 'Home', 'today'], ['timeline', 'Timeline', 'route'], ['approvals', 'Approve', 'ok'], ['talk', 'Talk', 'talk']];
+  var TABS = [['home', 'Home', 'today'], ['timeline', 'Timeline', 'route'], ['talk', 'Talk', 'talk']];   /* 24.2.3: no Approve tab while approvals are asked in the chat; the review page still opens by link */
   var ROUTES = ['home', 'full', 'today', 'projects', 'talk', 'team', 'timeline', 'progress'];   /* 22.0.0: older screens still open by link */
   function nav() {
     var q = S.ready ? queue().mine + (qAsk() ? 1 : 0) : 0;
