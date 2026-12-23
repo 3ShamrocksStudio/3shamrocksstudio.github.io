@@ -4,9 +4,9 @@
 (function(){
 var API='https://otkvebgrdiayjnqrytrn.supabase.co/functions/v1/result-mail',N=0;
 var T={he:{lbl:'המייל שלכם',go:'שלחו לי את התוצאה',wait:'שולח…',note:'המייל ישמש רק לשליחת התוצאה, ולתשובה אם תכתבו לי. בלי רשימת תפוצה. נשמר עד שנה, ואפשר לבקש למחוק: ',
- ok:'קיבלתי! אשלח לכם את התוצאה בעצמי, תוך יום עבודה אחד.',bad_email:'המייל לא נראה תקין. נסו שוב.',no_scan:'לא מצאתי את הבדיקה הזו. בדקו את האתר שוב, ואז נסו עוד פעם.',rate_limited:'היו יותר מדי בקשות היום. נסו שוב מחר.',x:'משהו נשבר אצלי. נסו שוב בעוד דקה.'},
+ ok:'קיבלתי! אשלח לכם את התוצאה בעצמי, תוך יום עבודה אחד. מה שמגיע אחרי שישי בצהריים יוצא ביום ראשון בבוקר.',bad_email:'המייל לא נראה תקין. נסו שוב.',no_scan:'לא מצאתי את הבדיקה הזו. בדקו את האתר שוב, ואז נסו עוד פעם.',rate_limited:'היו יותר מדי בקשות היום. נסו שוב מחר.',x:'משהו נשבר אצלי. נסו שוב בעוד דקה.'},
 en:{lbl:'Your email',go:'Email me the result',wait:'Sending…',note:'Used only to send you this result, and to answer if you write back. No mailing list. Kept for up to a year. To have it deleted, write to ',
- ok:"Got it! I'll send you the result myself, within one working day.",bad_email:"That email doesn't look right. Try again.",no_scan:"I couldn't find this scan. Scan the site again, then try once more.",rate_limited:'Too many requests today. Try again tomorrow.',x:'Something broke on my side. Try again in a minute.'}};
+ ok:"Got it! I'll send you the result myself, within one working day. I'm in Israel, so anything after Friday afternoon goes out on Sunday morning.",bad_email:"That email doesn't look right. Try again.",no_scan:"I couldn't find this scan. Scan the site again, then try once more.",rate_limited:'Too many requests today. Try again tomorrow.',x:'Something broke on my side. Try again in a minute.'}};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';';});};
 function call(b){return fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json();});}
 window.s3mailCall=call;

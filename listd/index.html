@@ -762,7 +762,7 @@ function render(j){
   h+="<p>מקבלים את התיקונים למה שהבדיקה מצאה, מוכנים להעתקה, לפי הסדר שבדוח למטה. אף אחד לא יכול להבטיח שה-AI ימליץ עליכם. <a href=\"pack/#sample\" target=\"_blank\" rel=\"noopener\">ככה נראית חבילה אמיתית<span class=\"sr-only\"> (נפתח בחלון חדש)</span></a>.</p>";
   h+=opt(SHOP.pack,"","חבילת תיקון","הקוד, הטקסטים ורשימת הבדיקה, לפי הבדיקה הזו. נפתחת מיד אחרי התשלום.","490 ₪","תשלום אחד","לקנות את חבילת התיקון");
   h+=opt(SHOP.watch," alt","מעקב חודשי","החבילה, ובדיקה חוזרת מתי שרוצים. ביטול בכל רגע.","149 ₪","לחודש","להירשם למעקב החודשי");
-  h+='<div class="keep"><p>שמרו את הקישור האישי. דרכו פותחים את החבילה אחרי התשלום, והוא לא מופיע בשום מקום אחר.</p>';
+  h+='<div class="keep"><p>שמרו את הקישור האישי, למשל בהודעה לעצמכם. דרכו פותחים את החבילה אחרי התשלום, גם ממכשיר אחר. הוא לא מופיע בשום מקום אחר, גם לא בקבלה של Gumroad.</p>';
   h+='<div class="link-box"><label class="sr-only" for="mylink">הקישור האישי</label><input id="mylink" type="text" readonly value="'+esc(link)+'"><button class="btn" type="button" id="copy">העתיקו</button></div></div>';
   h+='<p class="stamp-row">נבדק ב-'+esc(new Date(j.checked_at||Date.now()).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"}))+" עם "+esc(j.model||"Gemini")+'. <a href="#plans">מה בדיוק בחבילות</a></p></div>';
   h+='<div class="panel report" id="report">'+reportHtml(LAST.checks)+'</div><section class="unlock rm" id="rm"></section>';
