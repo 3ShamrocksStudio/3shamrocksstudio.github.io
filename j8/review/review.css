@@ -457,3 +457,4 @@ a.lnk.leave{font-weight:600}
 .item:has(> .ovbk){grid-template-rows:auto auto auto 1fr}
 @media (min-width:960px){.item > .ovbk{grid-column:1 / -1}.item:has(> .ovbk) .view{grid-row:2 / 5}.item:has(> .ovbk):has(> .allb) .view{grid-row:3 / 6}}
 @media (max-width:560px){.ov h1{font-size:22px}.ovl li{align-items:flex-start}}
+/* 1.34.1: no style changes; version bump only */
