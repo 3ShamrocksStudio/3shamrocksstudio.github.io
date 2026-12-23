@@ -1,3 +1,6 @@
+# READ FIRST (23 Dec 2026)
+The main-chat task "Seasonal branding and marketing" is making these sets now, so the Holiday desk must not build or file them again: every calendar row whose status starts with "in-production: main-chat task". The list below is the older December plan, kept for reference. "3S Check" is still the name on /check/, and Listd is its own tool at /listd/.
+
 # Holiday sets: 5 Dec 2026 to 3 Jan 2027
 
 What the marketing team makes in the next 30 days, per brand. Rows match `calendar-2027.json` (same id).
@@ -58,7 +61,7 @@ Order = money x chance, divided by days to cash.
 - Money link: free check.
 
 **6. SH✡MER: New Year's Eve reel** (`hol-261231-shomer`)
-- Brief exists (`mkt-261231-shomer`): "Going out tonight? Tell your guardians when you should be home."
+- Brief exists (`mkt-261231-shomer`): "Going out tonight? Tell your SHOMERs when you should be home."
 - First test "תבדקו שהגעתי" on the current build. If it does not work, change the angle to SOS.
 - Make by Mon 21 Dec. Reel goes to Dave for his OK. Publish Thu 31 Dec 17:00.
 
