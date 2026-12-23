@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '26.6.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '26.7.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -1245,15 +1245,15 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
 
   /* ---------- 25.0.0: product levels, an XP path per product (Dave, 23 Dec 21:09). XP only for passed, proven levels. ---------- */
   var XPL = ['Start', 'Idea', 'Concept', 'Structure and R&D', 'Build', 'Design', 'Branding and identity', 'Design systems', 'Marketing', 'Launch', 'Sell'];
-  var XPN = { 'p-a11y': 'Curb', 'p-j8nix': 'J8NIX', 'p-gumroad': '3S Shop', 'p-services': '3S design services', 'p-th': 'Trashure Hunters', 'p-posters': 'Living posters', 'p-n1-care': 'Care Helper' };
-  var CP_RULE = true;   /* Concept needs a real person outside the studio who wants it or used it. Set false to drop that half of the test. */
-  var XPT = ['It has a name and a line on who it is for.', 'The problem it solves is written down.', CP_RULE ? 'A demo exists, and someone outside the studio wants it or used it.' : 'A sketch or demo of the answer exists.',
+  var XPN = { 'p-rk': 'R&K', 'p-nope': 'NOPE', 'p-a11y': 'Curb', 'p-j8nix': 'J8NIX', 'p-gumroad': '3S Shop', 'p-services': '3S design services', 'p-th': 'Trashure Hunters', 'p-posters': 'Living posters', 'p-n1-care': 'Care Helper' };
+  var CP_RULE = false;   /* 24 Dec: Concept = idea, audience and promise written down with proof. The outside-person check is now the first move of Sell. */
+  var XPT = ['It has a name and a line on who it is for.', 'The problem it solves is written down.', CP_RULE ? 'A demo exists, and someone outside the studio wants it or used it.' : 'Its idea, audience and promise are written down with proof.',
     'A prototype proved the way to build it.', 'A working version runs on a phone or the web.', 'Its screens are designed and checked.', 'Name, logo, colours and words are set and used on it.',
-    'Its colours, type and parts are written down and followed.', 'Something public brings people to it.', 'Anyone can get it or buy it.', 'At least one customer has paid.'];
+    'Its colours, type and parts are written down and followed.', 'Something public brings people to it.', 'Anyone can get it or buy it.', 'First someone outside the studio uses it, then someone pays.'];
   var XPW = [50, 50, 100, 100, 150, 100, 100, 100, 150, 200, 300], XPMAX = 1400;   /* later stages are worth more; all 11 make 1,400 XP */
   function xpOf(p) {
     var x = (p.extra || {}).xp; if (!x) return null;
-    var ok = {}; (x.passed || []).forEach(function (q) { ok[q.i] = q; }); if (!CP_RULE && x.c2) ok[2] = ok[2] || { i: 2, proof: 'A working demo exists.' };
+    var ok = {}; (x.passed || []).forEach(function (q) { ok[q.i] = q; });
     var lvl = 0; while (ok[lvl] && lvl < XPL.length) lvl++; var top = -1; Object.keys(ok).forEach(function (k) { top = Math.max(top, Number(k)); });
     var ah = {}; (x.ahead || []).forEach(function (q) { if (!ok[q.i]) ah[q.i] = q; });
     var gaps = []; for (var i = 0; i < top; i++) if (!ok[i]) gaps.push(i);
@@ -1273,11 +1273,11 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     for (i = 0; i < 11; i++) { var c = xpState(z, i), r = c === 'qx' ? 14 : 11;
       var shape = c === 'gap' ? '<rect x="' + (P[i][0] - 9.5) + '" y="' + (P[i][1] - 9.5) + '" width="19" height="19" rx="3" transform="rotate(45 ' + P[i][0] + ' ' + P[i][1] + ')"/>' : '<circle cx="' + P[i][0] + '" cy="' + P[i][1] + '" r="' + r + '"/>';
       h += '<g class="rn ' + c + '">' + (c === 'qx' && !z.paused ? '<circle class="halo" cx="' + P[i][0] + '" cy="' + P[i][1] + '" r="18"/>' : '') + shape + '<text x="' + P[i][0] + '" y="' + (P[i][1] + 4) + '">' + (c === 'ok' ? '&#10003;' : i + 1) + '</text></g>'; }
-        var SH = ['Start', 'Idea', 'Concept', 'R&D', 'Build', 'Design', 'Brand', 'System', 'Market', 'Launch', 'Sell'];
+        var SH = ['Start', 'Idea', 'Concept', 'R&D', 'Build', 'Design', 'Brand', 'Design set', 'Market', 'Launch', 'Sell'];
     if (z.goal <= 10) { var gx = Math.min(Math.max(P[z.goal][0], 24), 316); h += '<text class="rlab now" x="' + gx + '" y="' + (z.goal % 2 ? 74 : 6) + '">' + SH[z.goal] + '</text>'; }
     return h + '</svg>';
   }
-  function xpFor(z) { return z.now > 10 ? 'next' : (z.now !== z.goal ? 'side quest ' : 'for ') + esc(XPL[z.now]); }
+  function xpFor(z) { return z.now > 10 ? 'for the next sale' : (z.now !== z.goal ? 'side quest ' : 'for ') + esc(XPL[z.now]); }
   function xpGo(z) { return z.link ? '<a class="btn go qgo" href="' + esc(z.link) + '" data-x="win">' + icon('open') + '<span>' + esc(z.linkText || 'Open it') + '</span></a>' : ''; }
   function xpMove(z, inPath) {
     if (z.paused) return '<div class="qmove pz"><p class="qm2"><b>' + (z.who === 'you' ? 'You' : 'Team') + ', to restart:</b> ' + esc(cut(xpNx(z).replace(/^./, function (m) { return m.toLowerCase(); }), 110)) + '</p></div>';
@@ -1309,11 +1309,10 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
   function xpRow(p, z) {
     var id = 'xp:' + p.id, open = !!S.open[id], name = XPN[p.id] || projName(p.id), up = XPUP[p.id] ? ' levelup' : '';
     var other = z.gaps, sk = other.reduce(function (n, i) { return n + XPW[i]; }, 0);
-    var line = z.goal > 10 ? '<b>Main road done.</b>' : '<b>' + (z.paused ? 'Paused before:' : 'Next stage:') + '</b> ' + esc(XPL[z.goal]) + (z.paused ? '' : ', +' + XPW[z.goal] + ' XP');
+    var line = z.goal > 10 ? '<b>Sell cleared.</b> Next: the next paying client.' : '<b>' + (z.paused ? 'Paused before:' : 'Next stage:') + '</b> ' + esc(XPL[z.goal]) + (z.paused ? '' : ', +' + XPW[z.goal] + ' XP');
     return '<li class="qc' + (z.paused ? ' pz' : '') + (z.who === 'you' || z.also ? ' mine' : '') + (open ? ' open' : '') + up + '"><button type="button" class="qrow" data-x="open" data-id="' + esc(id) + '" aria-expanded="' + open + '">'
       + '<span class="medal" aria-hidden="true"><b>' + z.n + '</b><small>of 11</small><small>cleared</small></span>'
       + '<span class="qmain"><span class="qname">' + esc(name) + '</span><span class="qline">' + line + '</span>'
-      + (z.gaps.indexOf(2) >= 0 && !z.paused ? '<span class="qsq warn">Not proven yet: nobody outside the studio has asked for it</span>' : '')
       + (other.length ? '<span class="qsq">' + xpPl(other.length, 'side quest') + ' open, +' + sk + ' XP</span>' : '')
       + '<span class="sr">' + (z.paused ? 'Paused. ' : '') + xpPl(z.n, 'stage') + ' of 11 cleared, ' + z.xp.toLocaleString('en-US') + ' XP.</span></span>'
       + '<span class="qwide">' + xpTrail(z) + '<span class="qxp"><span class="qbar" aria-hidden="true"><i style="width:' + Math.round(z.xp / XPMAX * 100) + '%"></i></span><span class="qxpn">' + z.xp.toLocaleString('en-US') + ' / ' + XPMAX.toLocaleString('en-US') + ' XP</span></span></span>'
@@ -1330,7 +1329,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
   }
   function vLevels() {
     var all = safe(function () { return J().projects.list(); }, []) || [], A = [], P = [];
-    all.forEach(function (p) { var z = xpOf(p); if (!z || p.status === 'done' || p.status === 'killed') return; (z.paused ? P : A).push([p, z]); });
+    all.forEach(function (p) { var z = xpOf(p); if (!z || p.status === 'done' || (p.status === 'killed' && !z.paused)) return; (z.paused ? P : A).push([p, z]); });
     var rk = function (p) { return Number((p.extra || {}).moving_rank) || 50 + (Number(p.order) || 50); }, yy = function (z) { return z.who === 'you' || z.also ? 0 : 1; };
     A.sort(function (a, b) { return yy(a[1]) - yy(b[1]) || b[1].n - a[1].n || b[1].xp - a[1].xp || rk(a[0]) - rk(b[0]); }); P.sort(function (a, b) { return b[1].xp - a[1].xp; });
     if (!S.xpSeen) { S.xpSeen = 1; xpSeen(A.concat(P)); }
