@@ -567,3 +567,6 @@ img.plogo{background:#fff;border:1px solid var(--line-2);padding:2px;box-sizing:
 /* 23.4.9: the phone bar's active line sits inside the bar; a project with no logo gets the same light tile as the logos */
 .dock a[aria-current="page"]::before{top:0}
 .plogo.mono{background:#fff;color:var(--royal);border:1px solid var(--line-2);box-sizing:border-box}
+/* 23.4.11: on the phone the first 3 rows show, not counting the group headings; week tags stay on one line */
+@media (max-width:640px){.cap3>li:nth-child(n+4){display:revert}.cap3>li:nth-child(n+4 of :not(.wgh)),.cap3>li:nth-child(3 of :not(.wgh)) ~ li.wgh{display:none}}
+.soonl .tg{white-space:nowrap}
