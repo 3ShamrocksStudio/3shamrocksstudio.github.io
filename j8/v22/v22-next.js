@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '24.1.2', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '24.1.3', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -1116,7 +1116,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
       out.push(w);
     });
     var dv = function (w) { var d = w.x.d; return isNaN(d) || day(d) < day(Date.now()) ? 9e15 : d; };
-    return out.map(function (w, j) { w.j = j; return w; }).sort(function (a, b) { return dv(a) - dv(b) || a.j - b.j; });
+    return out.map(function (w, j) { w.j = j; return w; }).sort(function (a, b) { var sv = function (w) { var k = w.x.k; return k.extra && k.extra.step_of ? 1 : k.sev === 'r' ? 0 : 2; }; return dv(a) - dv(b) || sv(a) - sv(b) || a.j - b.j; });
   }
   function h2Next(p) {   /* 24.1.1: the Moving line names a step that is still true: your first shown step, then your project line, then the team's line */
     var W = memo('h2W', function () { return h2Expand(waitList().L); }), w = W.filter(function (x) { return x.x.k.project_id === p.id; })[0];
