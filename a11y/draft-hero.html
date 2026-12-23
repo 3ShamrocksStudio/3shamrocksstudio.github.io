@@ -247,6 +247,32 @@ footer.site a{color:var(--ink-2)}
 .hx-res .have-key summary{font-size:14px}
 .hx-res .have-key[open]{text-align:start}
 @media(max-width:900px){.hx-sc{display:none}}
+
+.hx-why{text-align:center;font:600 15px/1.3 "forma-djr-text","Rubik",sans-serif;margin:6px 0 0;color:#AE3320}
+.hx-rows li span small{font-size:14px!important;opacity:1!important;color:#3a372f}
+.hx .wrap.hx-grid{padding-bottom:40px}
+.hx{min-height:0}
+/* page below the hero in the brand ground, no black fields */
+:root{--bg:#EFE5C8;--panel:#E3D5AC;--panel-2:#E9DDB9;--ink:#151413;--ink-2:#3a372f;--ink-3:#5c5747;--violet:#22398F;--violet-2:#22398F;--violet-3:#22398F;--line:#c9bb92;--cf-line:#c9bb92;--cf-bg:#E3D5AC;--cf-ink:#151413;color-scheme:light}
+body{background:#EFE5C8;color:#151413}
+a:hover,nav a:hover{color:#AE3320}
+.hx-top nav a:hover{color:#E0A02A}
+input[type=text],input[type=email],input[type=tel],input[type=date],textarea{background:#F7F0DC;color:#151413;border-color:#151413}
+input::placeholder{color:#6d6656}
+.ex code,pre{background:#F7F0DC!important;color:#151413!important;border-color:#c9bb92!important}
+.btn{background:#22398F;color:#EFE5C8}.btn:hover{background:#151413;color:#EFE5C8}
+.btn.ghost{color:#151413;border-color:#151413}
+.bar{background:#d8caa0}.bar span{background:#22398F}
+.cta{background:#E3D5AC!important;border:3px solid #151413!important;border-radius:0}
+.panel,.issue,.scan-form,.fact,.counts li{border-radius:0}
+.msg.bad{color:#AE3320}
+h2,h3{color:#151413}
+section.block{border-top:3px solid #151413}
+.hx-key{padding:18px 0;background:#E3D5AC;border-bottom:3px solid #151413}
+.hx-key .have-key summary{font:600 16px "forma-djr-text","Rubik",sans-serif;cursor:pointer}
+.hx-key input[type=text]{border:3px solid #151413;border-radius:0}
+footer{color:#3a372f}
+@media(max-width:900px){.hx-top .logo img{height:22px}.hx-top nav a{font-size:14px}.hx-top .wrap{flex-wrap:nowrap;gap:10px}.hx-top nav ul{gap:12px;flex-wrap:nowrap}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://3shamrocks.com/a11y/#faq", "inLanguage": "he", "mainEntity": [{"@type": "Question", "name": "האם העסק שלי חייב אתר נגיש בישראל?", "acceptedAnswer": {"@type": "Answer", "text": "אתר שנותן שירות לציבור נדרש לעמוד בתקנות הנגישות לשירות (תקן ישראלי 5568, שמבוסס על WCAG 2.0 ברמה AA) ולפרסם הצהרת נגישות. יש פטורים מסוימים, למשל לעסקים קטנים מאוד."}}, {"@type": "Question", "name": "מה הסיכון אם האתר לא נגיש?", "acceptedAnswer": {"@type": "Answer", "text": "החוק מאפשר לבית המשפט לפסוק פיצוי של עד 50,000 ₪ (צמוד למדד) בלי הוכחת נזק, ויש גם אכיפה של נציבות שוויון זכויות לאנשים עם מוגבלות."}}, {"@type": "Question", "name": "אני מוכר לאירופה. מה זה ה-EAA?", "acceptedAnswer": {"@type": "Answer", "text": "חוק הנגישות האירופי (European Accessibility Act, Directive 2019/882) חל מ-28 ביוני 2025 על מוצרים ושירותים לצרכנים, כולל מסחר מקוון, גם לעסקים מחוץ לאיחוד שמוכרים לצרכנים בו. מיקרו-עסקים (פחות מ-10 עובדים ומחזור שנתי או מאזן של עד 2 מיליון אירו) פטורים בתחום השירותים."}}, {"@type": "Question", "name": "ובארצות הברית?", "acceptedAnswer": {"@type": "Answer", "text": "בארה\"ב הוגשו ב-2025 כ-5,000 תביעות על נגישות דיגיטלית לפי חוק ה-ADA, רובן נגד אתרי מסחר."}}, {"@type": "Question", "name": "יש לי תוסף נגישות. זה לא מספיק?", "acceptedAnswer": {"@type": "Answer", "text": "לא. תוסף (וידג'ט) משנה את התצוגה, אבל לא מתקן את הקוד שמתחת: תמונה בלי alt או טופס בלי תוויות נשארים כאלה. ב-2025 רשות הסחר הפדרלית בארה\"ב (FTC) חייבה את accessiBe לשלם מיליון דולר על טענות מטעות שהכלי שלה הופך כל אתר לעומד בהנחיות WCAG."}}, {"@type": "Question", "name": "האם הבדיקה הזו היא אישור שהאתר שלי עומד בחוק?", "acceptedAnswer": {"@type": "Answer", "text": "לא. היא מראה מה הבדיקות האוטומטיות מצאו בעמוד אחד, ועוזרת לתעדף תיקונים. היא לא מחליפה בדיקה ידנית מלאה, ולא ייעוץ משפטי."}}]}</script>
 </head>
@@ -257,8 +283,8 @@ footer.site a{color:var(--ink-2)}
     <a class="logo" href="https://3shamrocks.com/"><img src="../assets/studio/3shamrocks.png" alt="3Shamrocks Studio" width="905" height="133"></a>
     <nav aria-label="ראשי">
       <ul>
-        <li><a href="#about">מה הבדיקה יודעת</a></li>
-        <li><a href="#faq">חוק ושאלות</a></li>
+                <li><a href="#faq">חוק ושאלות</a></li>
+        <li><a href="#have-key">כבר קניתם?</a></li>
         <li><a href="/curb/" lang="en">English</a></li>
         <li hidden><button type="button" class="lang-btn" id="lang-btn" lang="en" hidden>English</button></li>
       </ul>
@@ -270,7 +296,7 @@ footer.site a{color:var(--ink-2)}
   <section class="hero hx" id="check">
     <div class="wrap hx-grid">
       <div class="hx-copy">
-        <h1 class="hx-h"><span>בדיקת נגישות</span> <span>לאתר שלכם</span> <span class="hx-y">חינם, תוך 20 שניות</span></h1>
+        <h1 class="hx-h"><span>בדיקת נגישות</span> <span>לאתר שלכם</span> <span class="hx-y">חינם, תוך 20 שניות, בלי הרשמה</span></h1>
         <p class="hx-lede">מדביקים כתובת ומקבלים ציון ואת הבעיות החמורות שכדאי לתקן קודם, עם הסבר פשוט למה כל אחת מפריעה לאנשים עם מוגבלות.</p>
         <p class="hx-stake">אתר שלא נגיש יכול לעלות עד 50,000 ₪ פיצוי לכל תביעה, גם בלי הוכחת נזק. <a href="#faq">מה החוק אומר</a></p>
         <div class="hx-mini" aria-hidden="true"><b>54</b><span>מתוך 100 בבדיקה אמיתית של חנות אונליין. 34 תמונות בלי טקסט חלופי.</span></div>
@@ -280,7 +306,7 @@ footer.site a{color:var(--ink-2)}
           <input type="text" id="url" name="url" inputmode="url" autocomplete="url" spellcheck="false" dir="ltr" placeholder="example.co.il" aria-describedby="url-hint" required>
           <button class="btn" type="submit" id="scan-btn" data-i18n="scanBtn">בדקו עכשיו</button>
         </div>
-        <p class="hint" id="url-hint" data-i18n="urlHint">עמוד אחד בכל בדיקה. לא ייעוץ משפטי.</p>
+        <p class="hint" id="url-hint" data-i18n="urlHint">עמוד אחד בכל בדיקה, בלי מייל ובלי הרשמה.</p>
         <p class="msg" id="scan-msg" role="status" aria-live="polite"></p>
       </form>
       
@@ -290,6 +316,7 @@ footer.site a{color:var(--ink-2)}
           <span class="hx-hole" aria-hidden="true"></span>
           <p class="hx-lab">בדיקה אמיתית: חנות אונליין ישראלית</p>
           <div class="hx-sc"><b>54</b><span>מתוך 100</span></div>
+          <p class="hx-why">ירדו 46 נקודות על 7 סוגי בעיות בדף</p>
           <ul class="hx-rows"><li class="hd"><span>מה מצאתי בדף</span><b>פעמים</b></li>
             <li class="c1"><span>תמונות בלי טקסט חלופי<small>קריטי</small></span><b>34</b></li>
             <li class="c2"><span>מי שגולש במקלדת נתקע על פריטים נסתרים<small>חמור</small></span><b>50</b></li>
@@ -300,7 +327,12 @@ footer.site a{color:var(--ink-2)}
           <div class="hx-foot"><span>ככה נראית התוצאה שתקבלו</span></div>
         </div></div>
         <figcaption>נבדקה ב-30 בנובמבר 2026. השם הוסתר.</figcaption>
-        <details class="have-key" id="have-key">
+        
+      </figure>
+    </div>
+    <div class="hx-strip" aria-hidden="true"></div>
+  </section>
+  <section class="hx-key"><div class="wrap"><details class="have-key" id="have-key">
         <summary data-i18n="hkTitle">כבר קניתם? פתחו כאן את הדוח</summary>
         <form id="hk-form" class="lic" novalidate>
           <label for="hk-url" data-i18n="hkSite">כתובת האתר שהמפתח נקנה בשבילו</label>
@@ -310,11 +342,7 @@ footer.site a{color:var(--ink-2)}
           <p class="hint" data-i18n="hkHelp">לא מוצאים את המפתח, או שמשהו לא נפתח? השיבו למייל של Gumroad או כתבו ל-dave@3shamrocks.com. בדרך כלל אני עונה תוך 2 ימי עבודה.</p>
           <p class="msg" id="hk-msg" role="status" aria-live="polite"></p>
         </form>
-      </details>
-      </figure>
-    </div>
-    <div class="hx-strip" aria-hidden="true"></div>
-  </section>
+      </details></div></section>
 
   <section class="block" id="results" hidden aria-labelledby="res-title" tabindex="-1">
     <div class="wrap">
@@ -431,7 +459,7 @@ var API="https://otkvebgrdiayjnqrytrn.supabase.co/functions/v1/a11y-scan";
 var T={
 he:{skip:"דלג לתוכן הראשי",navLabel:"ראשי",navCheck:"בדיקה",navAbout:"מה הבדיקה יודעת",navFaq:"חוק ושאלות",h1:"בדיקת נגישות לאתר: עיצוב טוב עובד לכולם",
 lede:"כלי חינמי של 3Shamrocks Studio, סטודיו לעיצוב מותג ומוצר. מדביקים כתובת, ומקבלים ציון, את הבעיות החמורות בעמוד והסבר פשוט למה כל אחת מפריעה לאנשים עם מוגבלות. בדיקות אוטומטיות לפי WCAG 2.x ברמות A/AA (הבסיס של תקן ישראלי 5568), בלי הרשמה.",
-urlLabel:"כתובת האתר לבדיקה",scanBtn:"בדקו עכשיו",urlHint:"עמוד אחד בכל בדיקה. לא ייעוץ משפטי.",resTitle:"תוצאות הבדיקה",
+urlLabel:"כתובת האתר לבדיקה",scanBtn:"בדקו עכשיו",urlHint:"עמוד אחד בכל בדיקה, בלי מייל ובלי הרשמה.",resTitle:"תוצאות הבדיקה",
 aboutTitle:"מה הבדיקה יכולה להגיד לכם, ומה לא",canTitle:"מה היא בודקת",
 can1:"את קוד ה-HTML של העמוד: תמונות בלי טקסט חלופי, שדות טופס בלי תווית, כפתורים וקישורים בלי שם, מבנה כותרות, שפה וכיווניות, זום חסום, iframe בלי כותרת, ARIA שגוי ועוד.",
 can2:"אם יש קישור להצהרת נגישות, ואם מותקן באתר תוסף נגישות (כמו accessiBe, UserWay, EqualWeb, נגיש בקליק).",can3:"ניגודיות צבעים, רק כשהצבעים כתובים ישירות בקוד העמוד.",
