@@ -294,6 +294,19 @@ footer{color:#3a372f}
 .hx-mini b{font-size:34px!important;white-space:nowrap}
 .hx-foot span{white-space:nowrap;font-size:17px}
 .hx-key{display:none}.hx-key:has(:target),.hx-key:target-within{display:block}
+
+.hx .hint{font-size:16px!important;line-height:1.5}
+.hx-who{margin-top:10px;font:600 16px/1.4 "forma-djr-text","Rubik",sans-serif;color:#EFE5C8}
+.hx-stake{font-size:18px!important}
+.hx-lab small{font-size:15px!important}
+.hx-rows li span small{font-size:15px!important;color:#151413!important}
+.hx .wrap.hx-grid{gap:48px;padding-bottom:32px}
+.hx{padding-top:34px!important}
+@media(max-width:900px){
+ .hx-mini{display:flex;align-items:center;gap:12px;background:#EFE5C8;padding:12px 16px 12px 16px;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%,0 18px);box-shadow:inset 0 0 0 3px #151413}
+ .hx-mini span{font-size:17px;font-weight:600}
+ .hx-mh{width:16px;height:16px;border-radius:50%;background:#22398F;box-shadow:0 0 0 3px #151413;flex:none}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://3shamrocks.com/a11y/#faq", "inLanguage": "he", "mainEntity": [{"@type": "Question", "name": "האם העסק שלי חייב אתר נגיש בישראל?", "acceptedAnswer": {"@type": "Answer", "text": "אתר שנותן שירות לציבור נדרש לעמוד בתקנות הנגישות לשירות (תקן ישראלי 5568, שמבוסס על WCAG 2.0 ברמה AA) ולפרסם הצהרת נגישות. יש פטורים מסוימים, למשל לעסקים קטנים מאוד."}}, {"@type": "Question", "name": "מה הסיכון אם האתר לא נגיש?", "acceptedAnswer": {"@type": "Answer", "text": "החוק מאפשר לבית המשפט לפסוק פיצוי של עד 50,000 ₪ (צמוד למדד) בלי הוכחת נזק, ויש גם אכיפה של נציבות שוויון זכויות לאנשים עם מוגבלות."}}, {"@type": "Question", "name": "אני מוכר לאירופה. מה זה ה-EAA?", "acceptedAnswer": {"@type": "Answer", "text": "חוק הנגישות האירופי (European Accessibility Act, Directive 2019/882) חל מ-28 ביוני 2025 על מוצרים ושירותים לצרכנים, כולל מסחר מקוון, גם לעסקים מחוץ לאיחוד שמוכרים לצרכנים בו. מיקרו-עסקים (פחות מ-10 עובדים ומחזור שנתי או מאזן של עד 2 מיליון אירו) פטורים בתחום השירותים."}}, {"@type": "Question", "name": "ובארצות הברית?", "acceptedAnswer": {"@type": "Answer", "text": "בארה\"ב הוגשו ב-2025 כ-5,000 תביעות על נגישות דיגיטלית לפי חוק ה-ADA, רובן נגד אתרי מסחר."}}, {"@type": "Question", "name": "יש לי תוסף נגישות. זה לא מספיק?", "acceptedAnswer": {"@type": "Answer", "text": "לא. תוסף (וידג'ט) משנה את התצוגה, אבל לא מתקן את הקוד שמתחת: תמונה בלי alt או טופס בלי תוויות נשארים כאלה. ב-2025 רשות הסחר הפדרלית בארה\"ב (FTC) חייבה את accessiBe לשלם מיליון דולר על טענות מטעות שהכלי שלה הופך כל אתר לעומד בהנחיות WCAG."}}, {"@type": "Question", "name": "האם הבדיקה הזו היא אישור שהאתר שלי עומד בחוק?", "acceptedAnswer": {"@type": "Answer", "text": "לא. היא מראה מה הבדיקות האוטומטיות מצאו בעמוד אחד, ועוזרת לתעדף תיקונים. היא לא מחליפה בדיקה ידנית מלאה, ולא ייעוץ משפטי."}}]}</script>
 </head>
@@ -319,15 +332,15 @@ footer{color:#3a372f}
       <div class="hx-copy">
         <h1 class="hx-h"><span>בדיקת נגישות</span> <span>לאתר שלכם</span> <span class="hx-y">חינם, תוך 20 שניות</span></h1>
         <p class="hx-stake">אתר שלא נגיש יכול לעלות עד 50,000 ₪ פיצוי לכל תביעה, גם בלי הוכחת נזק. <a href="#faq">מה החוק אומר</a></p>
-        <p class="hx-lede">מדביקים כתובת, ומקבלים ציון ואת הבעיות שכדאי לתקן קודם.</p>
-        <div class="hx-mini" aria-hidden="true"><b dir="ltr">54/100</b><span><strong>בדיקה אמיתית של חנות אונליין ישראלית</strong>34 תמונות בלי טקסט חלופי, ועוד 6 סוגי בעיות</span></div>
+        <div class="hx-mini" aria-hidden="true"><i class="hx-mh"></i><b dir="ltr">54/100</b><span>בבדיקה אמיתית של חנות אונליין</span></div>
         <form class="scan-form" id="scan-form" novalidate>
         <label for="url" data-i18n="urlLabel">כתובת האתר לבדיקה</label>
         <div class="row">
           <input type="text" id="url" name="url" inputmode="url" autocomplete="url" spellcheck="false" dir="ltr" placeholder="example.co.il" aria-describedby="url-hint" required>
           <button class="btn" type="submit" id="scan-btn" data-i18n="scanBtn">בדקו עכשיו</button>
         </div>
-        <p class="hint" id="url-hint" data-i18n="urlHint">עמוד אחד בכל בדיקה, בלי מייל ובלי הרשמה.</p>
+        <p class="hint" id="url-hint" data-i18n="urlHint">מקבלים ציון ואת הבעיות שכדאי לתקן קודם. עמוד אחד, בלי מייל ובלי הרשמה.</p>
+        <p class="hx-who">את הבדיקה בנה דייב מרקוביץ׳, 3Shamrocks Studio</p>
         <p class="msg" id="scan-msg" role="status" aria-live="polite"></p>
       </form>
         
@@ -481,7 +494,7 @@ var API="https://otkvebgrdiayjnqrytrn.supabase.co/functions/v1/a11y-scan";
 var T={
 he:{skip:"דלג לתוכן הראשי",navLabel:"ראשי",navCheck:"בדיקה",navAbout:"מה הבדיקה יודעת",navFaq:"חוק ושאלות",h1:"בדיקת נגישות לאתר: עיצוב טוב עובד לכולם",
 lede:"כלי חינמי של 3Shamrocks Studio, סטודיו לעיצוב מותג ומוצר. מדביקים כתובת, ומקבלים ציון, את הבעיות החמורות בעמוד והסבר פשוט למה כל אחת מפריעה לאנשים עם מוגבלות. בדיקות אוטומטיות לפי WCAG 2.x ברמות A/AA (הבסיס של תקן ישראלי 5568), בלי הרשמה.",
-urlLabel:"כתובת האתר לבדיקה",scanBtn:"בדקו עכשיו",urlHint:"עמוד אחד בכל בדיקה, בלי מייל ובלי הרשמה.",resTitle:"תוצאות הבדיקה",
+urlLabel:"כתובת האתר לבדיקה",scanBtn:"בדקו עכשיו",urlHint:"מקבלים ציון ואת הבעיות שכדאי לתקן קודם. עמוד אחד, בלי מייל ובלי הרשמה.",resTitle:"תוצאות הבדיקה",
 aboutTitle:"מה הבדיקה יכולה להגיד לכם, ומה לא",canTitle:"מה היא בודקת",
 can1:"את קוד ה-HTML של העמוד: תמונות בלי טקסט חלופי, שדות טופס בלי תווית, כפתורים וקישורים בלי שם, מבנה כותרות, שפה וכיווניות, זום חסום, iframe בלי כותרת, ARIA שגוי ועוד.",
 can2:"אם יש קישור להצהרת נגישות, ואם מותקן באתר תוסף נגישות (כמו accessiBe, UserWay, EqualWeb, נגיש בקליק).",can3:"ניגודיות צבעים, רק כשהצבעים כתובים ישירות בקוד העמוד.",
