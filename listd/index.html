@@ -680,7 +680,7 @@ $("f").addEventListener("submit",function(e){
   var v={business:$("business").value.trim(),city:$("city").value.trim(),category:$("category").value.trim(),website:$("website").value.trim()};
   var bad=validate(v);
   if(bad){$(bad).focus();return;}
-  $("fail").hidden=true;$("result").hidden=true;$("done-msg").textContent="";$("go").disabled=true;$("loading").hidden=false;
+  $("fail").hidden=true;$("result").hidden=true;$("done-msg").textContent="";$("go").disabled=true;$("go").textContent="בודק, עד שתי דקות";$("loading").hidden=false;
   var t0=Date.now();$("secs").textContent="";
   timer=setInterval(function(){var s=Math.round((Date.now()-t0)/1000);if(s>=3)$("secs").textContent=" ("+s+" שניות)";},1000);
   var ctrl=window.AbortController?new AbortController():null;var kill=setTimeout(function(){if(ctrl)ctrl.abort();},140000);
@@ -696,9 +696,9 @@ $("f").addEventListener("submit",function(e){
     }
     render(j);
   }).catch(function(){try{if(window.s3hit)s3hit("scan_fail");}catch(x){}fail(MSG.network);})
-  .then(function(){clearInterval(timer);clearTimeout(kill);$("loading").hidden=true;if(ready)$("go").disabled=false;});
+  .then(function(){clearInterval(timer);clearTimeout(kill);$("loading").hidden=true;if(ready){$("go").disabled=false;$("go").textContent="בדקו אותי";}});
 });
-function fail(m){$("fail").innerHTML=m;$("fail").hidden=false;}
+function fail(m){$("fail").innerHTML=m;$("fail").hidden=false;$("fail").scrollIntoView({block:"nearest"});}
 
 // model answers come as markdown: drop the markers, keep plain text (escaped later, never HTML)
 function plain(t){return String(t==null?"":t).replace(/\*\*|__/g,"").replace(/^[ \t]*#{1,6}[ \t]+/gm,"").replace(/^([ \t]*)[*-][ \t]+/gm,"$1• ");}
