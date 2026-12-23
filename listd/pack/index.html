@@ -164,6 +164,7 @@ bdi{overflow-wrap:anywhere}form>*,.row>*{min-width:0}
 </footer>
 
 <script src="/js/cal.js?v=1" defer></script>
+<script src="/js/region.js?v=1"></script>
 <script>
 (function(){
 "use strict";
@@ -182,6 +183,7 @@ var MSG={
   shop_not_ready:"התשלום עוד לא נפתח.",
   not_ready:"המערכת נפתחת בקרוב. נסו שוב בעוד כמה ימים.",
   ai_unavailable:"ה-AI לא ענה הפעם. נסו שוב בעוד דקה.",
+  region:"החבילה נכתבת עם ה-AI של Google, ותנאי השימוש שלו לא מאפשרים לי להפעיל אותו לגולשים מהאזור שלכם. כבר קניתם? כתבו לי ל-dave@3shamrocks.com ואטפל בזה.",
   rate_limited:"הגעתם למגבלה היומית. נסו שוב מחר.",
   dns_failed:"לא הצלחתי להגיע לאתר מהבדיקה. בדקו שהוא עובד ונסו שוב.",
   blocked:"אי אפשר לבדוק את הכתובת הזו.",
@@ -201,7 +203,7 @@ function fail(m){$("fail").textContent=m;$("fail").hidden=false;}
 function busy(on,t){$("loading").hidden=!on;if(t)$("loading-t").textContent=t;$("open").disabled=on;}
 function tokenFrom(s){var m=String(s||"").match(/[0-9a-f]{48}/);return m?m[0]:null;}
 var token=tokenFrom(location.hash)||tokenFrom(store.get("sl_last_token"));
-var hopped=false;
+var hopped=false,written=false;
 var fmt=function(d){try{return new Date(d).toLocaleDateString("he-IL");}catch(e){return "";}};
 
 function start(){
@@ -210,7 +212,7 @@ function start(){
   if(location.hash.indexOf(token)<0){try{history.replaceState(null,"","#t="+token);}catch(e){}}
   post("mamlitz-pack",{action:"peek",token:token}).then(function(j){
     if(!j.ok){fail(MSG[j.reason]||MSG.server_error);$("tok-form").hidden=false;return;}
-    store.set("sl_last_token",token);
+    store.set("sl_last_token",token);written=!!j.has_pack;
     $("who").innerHTML="החבילה של <strong>"+esc(j.business)+"</strong>, "+esc(j.city)+" ("+esc(j.category)+")<br><span class=\"small muted\">בדיקה מ-"+esc(fmt(j.checked_at))+(j.score!=null?", ציון "+esc(j.score)+" מתוך 100":"")+'. <a href="#" id="other">בדיקה אחרת?</a></span>';
     $("who").hidden=false;$("tok-form").hidden=true;$("key-form").hidden=false;
     $("other").addEventListener("click",function(e){e.preventDefault();token=null;$("pack").hidden=true;start();});
@@ -224,6 +226,7 @@ function open(){
   var key=$("key").value.trim();
   $("fail").hidden=true;
   if(!/^[A-Za-z0-9-]{8,64}$/.test(key)){fail("המפתח לא נראה תקין. העתיקו אותו כמו שהוא מ-Gumroad.");$("key").focus();return;}
+  if(window.s3region&&!written){fail(MSG.region);return;} // a pack that is already written opens everywhere
   busy(true,"פותחים את החבילה. בפעם הראשונה זה לוקח עד חצי דקה.");
   post("mamlitz-pack",{action:"open",token:token,license_key:key}).then(function(j){
     busy(false);
@@ -346,6 +349,7 @@ function render(j,key){
 }
 
 function rerun(key){
+  if(window.s3region){fail(MSG.region);return;}
   var b=$("rerun");b.disabled=true;$("fail").hidden=true;
   busy(true,"מריצים את הבדיקה שוב. זה לוקח בערך חצי דקה.");
   post("listd-guestlist",{action:"rerun",token:token,license_key:key}).then(function(j){
