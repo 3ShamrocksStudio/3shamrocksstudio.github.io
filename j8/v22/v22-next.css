@@ -570,3 +570,15 @@ img.plogo{background:#fff;border:1px solid var(--line-2);padding:2px;box-sizing:
 /* 23.4.11: on the phone the first 3 rows show, not counting the group headings; week tags stay on one line */
 @media (max-width:640px){.cap3>li:nth-child(n+4){display:revert}.cap3>li:nth-child(n+4 of :not(.wgh)),.cap3>li:nth-child(3 of :not(.wgh)) ~ li.wgh{display:none}}
 .soonl .tg{white-space:nowrap}
+/* 24.0.0 (23 Dec 2026): one morning screen. Money today, Waits for you (3 at most), Moving; each line names the project and why */
+.h2g{display:grid;gap:18px;margin:0 0 18px}
+@media (min-width:900px){.h2g{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}}
+.h2s{margin:0}
+.h2s h2{margin-bottom:10px}
+.h2s.money .list{border-top:4px solid #E4532B}
+.h2s.waits .list{border-top:4px solid var(--royal)}
+.row .ttl .sub{display:block;margin-top:3px;font-size:13px;font-weight:500;line-height:1.35;color:var(--ink-3)}
+.r2{align-items:flex-start}.r2 .dot{margin-top:7px}.r2 .chip{margin-top:2px}
+.more2{display:inline-block;margin:10px 2px 0;font:700 14px/1.2 "Heebo",sans-serif;color:var(--royal)}
+.h2more{display:flex;align-items:center;gap:8px;margin:6px 0 18px;font-weight:800}
+.h2s.moving .dl li{grid-template-columns:84px 1fr}

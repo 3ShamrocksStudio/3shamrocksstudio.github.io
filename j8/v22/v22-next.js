@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '23.4.11', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '24.0.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -48,7 +48,15 @@
   /* ---------- helpers ---------- */
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"'`]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;' }[c]; }); }
   function safe(fn, d) { try { var v = fn(); return v == null ? d : v; } catch (e) { return d; } }
-  function clean(s) { return cap(clean0(s)); }
+  function clean(s) { return maskTxt(cap(clean0(s))); }
+  var MASKW = null;
+  function maskTxt(x) {   /* staging only (window.J8MASK): no names or amounts on a page that opens without a sign-in */
+    if (!window.J8MASK) return x; x = String(x || '');
+    if (!MASKW) { MASKW = []; safe(function () { (J().deals.list() || []).forEach(function (d) { var b = d.brief || {}, e = d.extra || {}; String([e.name, b.who].filter(Boolean).join(' ')).split(/[\s,()\-]+/).forEach(function (w) { w = w.replace(/^ד["״]ר$|^Dr\.?$/i, ''); if (w.length >= 3 && !/^(the|and|for|של|מועצה|אזורית|המרכז|לרפואה|טבעית|מודיעין)$/i.test(w)) MASKW.push(w); }); }); }, null); MASKW.push('Rita', 'Shapiro', 'Tal'); }
+    x = x.replace(/₪\s?[\d,.]+|[\d,.]+\s?₪|\b\d[\d,.]*\s?(?:ILS|NIS)\b/g, 'the amount');
+    MASKW.forEach(function (w) { x = x.replace(new RegExp('(^|[^\\p{L}])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}])', 'gu'), '$1a lead'); });
+    return x;
+  }
   function cap(s) { return s.replace(/^\s+/, '').replace(/^[a-z]/, function (c) { return c.toUpperCase(); }); }
   function clean0(s) {
     return String(s || '').replace(/[\u{1F534}\u{1F7E0}\u{1F7E1}\u{1F7E2}⚪✅❌💰📤📥🎯]️?\s*/gu, '').replace(/\s*\((trig|session|run)_[^)]*\)/gi, '')
@@ -640,7 +648,7 @@
       + '<p class="sum">' + (mins ? 'About ' + mins + ' minutes in all. ' : '') + 'Tap one to see it and act.</p>'
       + '<ul class="list">' + L.map(function (x) { return stepRow(x, 'dc'); }).join('') + '</ul></section>';
   }
-  function leadWho(d) { var b = d.brief || {}, x = d.extra || {}; return clean(x.name || [b.who, b.org].filter(Boolean).join(', ') || 'Lead'); }
+  function leadWho(d) { if (window.J8MASK) return 'A lead (' + String(d.product || 'studio').replace(/^p-/, '') + ')'; var b = d.brief || {}, x = d.extra || {}; return clean(x.name || [b.who, b.org].filter(Boolean).join(', ') || 'Lead'); }
 function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving */
     var key = 'ld:' + d.id, op = !!S.open[key], x = d.extra || {}, due = t(d.next_due_at), late = !isNaN(due) && due < Date.now() - 36e5;
     var w = x.waits === 'you' ? ['you', late ? 'Yours since' : 'Yours by'] : x.waits === 'team' ? ['team', 'Team by'] : ['out', 'Check back'];
@@ -1070,12 +1078,70 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     return h;
   }
 
+
+  /* ---------- 24.0.0 (23 Dec 2026, Dave Markovich: "gradually start using J8NIX again, but she must improve"; he stopped because it was too complex
+     and unclear what is where, why and how). One screen for the morning: what earns money today, what waits for him (3 at most), what is moving.
+     Each line names the project and why it matters, with one tap to open it. Everything else sits one tap deeper. Approvals stay in the chat:
+     J8NIX shows and links. The full home stays at #full. Revert: send 'home' back to vHome in render(). */
+  function subLine(pj, why) { var a = [pj, why].filter(Boolean); return a.length ? '<span class="sub" dir="auto">' + esc(cut(a.join(': '), 110)) + '</span>' : ''; }
+  function h2Lead(d) {   /* a lead that answered and waits on you: who, the project, why, one tap */
+    var key = 'ml:' + d.id, op = !!S.open[key], x = d.extra || {}, due = t(d.next_due_at), late = !isNaN(due) && due < Date.now() - 36e5;
+    var lk = x.link ? target(x.link, d.product, '') : null, pj = short(projName(d.product) || '');
+    return '<li><button type="button" class="row r2" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (late ? 'late' : 'you') + '"></span><span class="ttl" dir="auto"><bdi dir="auto">' + esc(leadWho(d)) + '</bdi>' + subLine(pj, 'they answered, your reply keeps it moving') + '</span>'
+      + '<span class="chip ' + (late ? 'late' : 'by') + '">' + (isNaN(due) ? 'Yours' : (late ? 'Since ' : 'By ') + esc(dShort(due))) + '</span>' + chev() + '</button>'
+      + (op ? '<div class="det" dir="auto">' + (d.next_step ? '<p><b>Next:</b> ' + esc(clean(d.next_step)) + '</p>' : '') + (x.why ? '<p><b>Why it matters:</b> ' + esc(clean(x.why)) + '</p>' : '')
+        + (lk ? '<div class="acts">' + openBtn(lk, leadWho(d), 'pri') + '</div>' : '') + '</div>' : '') + '</li>';
+  }
+  function h2Offers(L) {   /* the offers that are out: one line, the list one tap deeper */
+    var n = L.off.length; if (!n) return '';
+    var key = 'mo:off', op = !!S.open[key];
+    return '<li><button type="button" class="row r2" data-x="open" data-id="' + key + '" aria-expanded="' + op + '"><span class="dot up"></span><span class="ttl">' + n + (n === 1 ? ' offer is out' : ' offers are out') + subLine('Clients', 'each yes is a paying client, the team answers the same day') + '</span><span class="chip plain">Waiting</span>' + chev() + '</button>'
+      + (op ? '<div class="det"><ul class="list">' + L.off.map(leadRow).join('') + '</ul></div>' : '') + '</li>';
+  }
+  function h2Wait(w) {   /* a step or batch that waits on you, with its project and why */
+    var x = w.x, k = x.k, key = 'h2:' + k.id, op = !!S.open[key], why = clean((k.extra || {}).why_short || k.why || (k.extra || {}).why || '');
+    why = why.split(/(?<=[.!?])\s/)[0];
+    var tg = op ? target(k.link, k.project_id, k.link_text) : null;
+    return '<li><button type="button" class="row r2" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (x.late || x.old ? 'late' : x.today ? 'you' : 'up') + '"></span><span class="ttl" dir="auto">' + esc(tShow(k)) + subLine(short(projName(k.project_id) || ''), why) + '</span>' + whenChip(x) + chev() + '</button>'
+      + (op ? '<div class="det" dir="auto">' + (w.b ? '<p>' + esc(wWhy(w)) + '</p><div class="acts">' + batchBtn(w, 'pri') + '</div>' : stepBody(k, tg, true)) + '</div>' : '') + '</li>';
+  }
+  function h2Moving() {
+    var now = Date.now(), RU = safe(function () { return J().runs.list(); }, []) || [], R = safe(function () { return J().routines.list(); }, []) || [];
+    var AN = {}; R.forEach(function (r) { if (r.arm) AN[r.arm] = safe(function () { return rname(r); }, '') || clean(r.name || r.arm); });
+    var seen = {}, done = RU.filter(function (x) { var tt = t(x.ended || x.started); if (isNaN(tt) || now - tt > DAY || seen[x.arm] || x.status === 'failed') return false; seen[x.arm] = 1; return true; }).slice(0, 2);
+    var nx = R.filter(function (r) { return r.enabled && (r.extra || {}).cron; }).map(function (r) { return { r: r, at: nextFire(r.extra.cron, now) }; }).filter(function (x) { return x.at; }).sort(function (a, b) { return a.at - b.at; })[0];
+    var L = done.map(function (x) { return '<li><b>' + esc(whenCap(t(x.ended || x.started)).replace(/^Today /, '')) + '</b><span><em>' + esc(AN[x.arm] || 'A helper') + ':</em> ' + esc(plainRun(x.arm || '', x.summary)) + '</span></li>'; });
+    if (nx) L.push('<li><b>' + esc(whenCap(nx.at)) + '</b><span><em>Next:</em> ' + esc(AN[nx.r.arm] || clean(nx.r.name || 'A helper')) + '</span></li>');
+    return L.length ? '<ul class="dl">' + L.join('') + '</ul>' : '<p class="calm">No helper run in the last 24 hours.</p>';
+  }
+  function vHome2() {
+    MV = {}; WK.t = 0;
+    var d = safe(function () { return new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: TZ }); }, '');
+    var hr = Number(safe(function () { return new Date().toLocaleTimeString('en-GB', { hour: '2-digit', hour12: false, timeZone: TZ }); }, '12'));
+    var L = leadsData(), you = L.you.slice().sort(function (a, b) { return (t(a.next_due_at) || 0) - (t(b.next_due_at) || 0); }).slice(0, 2);
+    var W = waitList().L, w3 = W.slice(0, 3), restN = W.length - w3.length + Math.max(0, queue0().mine - W.reduce(function (a, w) { return a + (w.n || 0); }, 0));
+    var h = '<div class="hello"><h1>' + (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + ', Dave Markovich</h1><p>' + esc(d) + '</p></div>';
+    if (PUSHBTN) h += pushLine();
+    h += '<div class="h2g">';
+    h += '<section class="sec h2s money"><h2>Money today</h2>' + (you.length || L.off.length ? '<ul class="list">' + you.map(h2Lead).join('') + h2Offers(L) + '</ul>' : '<p class="calm">No lead waits on you right now.</p>') + '</section>';
+    h += '<section class="sec h2s waits"><h2>Waits for you <span class="c">' + Math.min(3, W.length) + '</span></h2>' + (w3.length ? '<ul class="list">' + w3.map(h2Wait).join('') + '</ul>' : '<p class="calm">Nothing waits on you.</p>')
+      + (restN > 0 ? '<a class="more2" href="#full">' + restN + ' more, on the full list</a>' : '') + '</section>';
+    h += '<section class="sec h2s moving"><h2>Moving</h2>' + h2Moving() + '</section>';
+    h += '</div>';
+    var mo = !!S.more['h2:more'];
+    h += '<button type="button" class="more h2more" data-x="more" data-id="h2:more" aria-expanded="' + mo + '">' + chev() + (mo ? 'Hide leads, projects and your week' : 'Leads, projects and your week') + '</button>';
+    if (mo) h += vPipe() + vProjHome() + '<div class="ops2">' + vDoing() + vSoon() + '</div>';
+    h += notes('t:rq-1223-home2', 'What should change on this screen?', 'Tell me what to change');
+    h += '<p class="team1"><a href="#full">Open the full home</a><a href="#talk">Write to the team</a></p>';
+    return h;
+  }
+
   /* ---------- nav ---------- */
   var TABS = [['home', 'Home', 'today'], ['timeline', 'Timeline', 'route'], ['approvals', 'Approve', 'ok'], ['talk', 'Talk', 'talk']];
-  var ROUTES = ['home', 'today', 'projects', 'talk', 'team', 'timeline', 'progress'];   /* 22.0.0: older screens still open by link */
+  var ROUTES = ['home', 'full', 'today', 'projects', 'talk', 'team', 'timeline', 'progress'];   /* 22.0.0: older screens still open by link */
   function nav() {
     var q = S.ready ? queue().mine + (qAsk() ? 1 : 0) : 0;
-    var a = function (cls) { return TABS.map(function (x) { var ap = x[0] === 'approvals'; return '<a class="' + cls + '" href="' + (ap ? '../review/?embed=1" data-x="pop" data-t="Your approvals' : '#' + x[0]) + '"' + (S.tab === x[0] ? ' aria-current="page"' : '') + '>' + icon(x[2]) + '<span>' + x[1] + '</span>' + (x[0] === 'approvals' && q ? '<span class="n">' + q + '</span>' : '') + '</a>'; }).join(''); };
+    var a = function (cls) { return TABS.map(function (x) { var ap = x[0] === 'approvals'; return '<a class="' + cls + '" href="' + (ap ? '../review/?embed=1" data-x="pop" data-t="Your approvals' : '#' + x[0]) + '"' + (S.tab === x[0] || (x[0] === 'home' && S.tab === 'full') ? ' aria-current="page"' : '') + '>' + icon(x[2]) + '<span>' + x[1] + '</span>' + (x[0] === 'approvals' && q ? '<span class="n">' + q + '</span>' : '') + '</a>'; }).join(''); };
     document.getElementById('tabs').innerHTML = S.ready ? a('tab') : ''; document.getElementById('dock').innerHTML = S.ready ? a('') : ''; document.body.classList.toggle('out', !S.ready);
     var st = safe(function () { return J().status(); }, {}), lv = document.getElementById('live');
     lv.textContent = st.connected ? 'Up to date' : S.ready ? 'Offline' : ''; lv.className = 'live' + (st.connected ? '' : ' off');
@@ -1085,7 +1151,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     if (!S.ready) return;
     var a = document.activeElement; if (!force && a && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) return;
     if (!force && [].some.call(pg.querySelectorAll('textarea'), function (x) { return x.value.trim(); })) return;   /* 21.0.3: never wipe unsent words */
-    MEMO = {}; var h; try { h = S.tab === 'projects' ? vProjects() : S.tab === 'talk' ? vTalk() : S.tab === 'team' ? vTeam() : S.tab === 'today' ? vToday() : S.tab === 'timeline' ? vTimeline() : S.tab === 'progress' ? vProgress() : vHome(); } finally { MEMO = null; }
+    MEMO = {}; var h; try { h = S.tab === 'projects' ? vProjects() : S.tab === 'talk' ? vTalk() : S.tab === 'team' ? vTeam() : S.tab === 'today' ? vToday() : S.tab === 'timeline' ? vTimeline() : S.tab === 'progress' ? vProgress() : S.tab === 'full' ? vHome() : vHome2(); } finally { MEMO = null; }
     h = keyFit(h); nav(); if (h !== last || force) { last = h; pg.innerHTML = h; restore(); if (S.tab === 'timeline') tlMount(true); } else if (S.tab === 'timeline') tlMount(false);
   }
   /* 22.4.0 (22 Dec 2026, Dave Markovich in J8NIX: "Put it live"): the timeline screen (timeline.js 2.9.x, J8TL) on live J8NIX data.
