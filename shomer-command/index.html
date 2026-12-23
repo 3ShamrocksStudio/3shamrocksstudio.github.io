@@ -10,10 +10,10 @@
 <meta name="description" content="לוח הבקרה של SH✡MER לרבש&quot;צ, לקב&quot;ט ולמזכירות: אירועי SOS בקהילה על מפה אחת, בלי לחשוף שמות.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@300..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alef:wght@700&family=Frank+Ruhl+Libre:wght@700&family=Heebo:wght@300..900&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="../assets/shomer-pilot/favicon.png">
 <link rel="preload" as="image" href="assets/shots/dash-overview.webp" media="(min-width:701px)">
-<link rel="stylesheet" href="assets/sc.css?v=1201b">
+<link rel="stylesheet" href="assets/sc.css?v=1222">
 <style>
 /* ══ HERO ══ */
 .hero{padding-bottom:0;z-index:2}
@@ -109,6 +109,15 @@
 .credit b{color:var(--ink);font-weight:800}
 .talk{margin-top:22px;font-size:16.5px;color:var(--tx1)}
 .talk .link{color:#fff}
+.ask{max-width:680px;margin:40px auto 0;padding:30px 30px 28px;border-radius:22px;background:#fff;color:var(--ink);text-align:start;box-shadow:0 30px 60px -34px rgba(0,0,0,.6)}
+.ask h3{font-family:var(--font-head);font-size:27px;line-height:1.2;font-weight:700;color:var(--ink)}
+.ask .g{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ask .full{grid-column:1/-1}
+.ask .btn{width:100%}
+.ask .hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
+.ask .msg{margin-top:12px;font-size:15.5px;color:var(--ink2)}
+.ask .msg.bad{color:var(--r3)}
+@media(max-width:640px){.ask{padding:24px 18px}.ask .g{grid-template-columns:1fr}}
 
 /* ══ TRUST ══ */
 .tlist{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
@@ -174,6 +183,15 @@
   .steps h3{font-size:19px}
 }
 /* Year-end 2027 budget note (off unless html.ye27 is set by the date gate in the head) */
+.today-g{display:grid;grid-template-columns:1fr 1fr;gap:28px 64px}
+.today-g h3,.next h3{font-size:22px;font-weight:800;line-height:1.3;color:var(--ink)}
+.today-g p{margin-top:10px;font-size:17px;line-height:1.6;color:var(--ink2)}
+.next{margin-block:48px 40px;padding-top:36px;border-top:1px solid var(--hair2);scroll-margin-top:24px}
+.next ol{margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px 32px;list-style:none;padding:0}
+.next li b{display:block;font-size:18px;font-weight:800;color:var(--ink)}
+.next li span{display:block;margin-top:4px;font-size:16px;line-height:1.5;color:var(--ink2)}
+@media (max-width:900px){.today-g{grid-template-columns:1fr}.next ol{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.next ol{grid-template-columns:1fr}}
 .ye-note{display:none}
 html.ye27 .ye-note{display:flex;gap:12px;align-items:flex-start;margin-top:26px;max-width:34em;padding:12px 16px 12px 0;border-right:2px solid var(--g3,#E0A828);color:#fff;font-size:16px;line-height:1.55}
 html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
@@ -222,20 +240,20 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
   <div class="wrap hero-copy">
     <div>
       <span class="eyebrow">לוח בקרה לרבש"צ, לקב"ט ולמזכירות</span>
-      <h1 class="h1">תמונה ברורה ושקטה של מה שקורה בקהילה.</h1>
-      <p class="lead">תושב לוחץ SOS, והשומרים הקרובים אליו יודעים מיד, עם מיקום חי. באותו רגע האירוע מופיע אצלכם על המפה, בלי לחשוף שמות.</p>
+      <h1 class="h1">קריאות ה־SOS של התושבים, על מפה אחת.</h1>
+      <p class="lead">תושב לוחץ SOS באפליקציה, והשומרים שבחר מקבלים את המיקום החי שלו. בלוח שפתוח אצלכם רואים סוג, שעה ואזור, בלי שמות.</p>
       <div class="actions">
         <a class="btn" href="demo/" data-ab="hero_cta" data-ab-arm="demo" data-track="click_demo" data-track-x="hero">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg>
           להדגמה מודרכת · 90 שניות
         </a>
-        <a class="btn" href="checkout/?plan=pilot" data-ab="hero_cta" data-ab-arm="pilot" data-track="select_plan" data-track-x="hero-pilot">להתחיל פיילוט · <bdi>₪2,500</bdi></a>
+        <a class="btn" href="checkout/?plan=pilot" data-ab="hero_cta" data-ab-arm="pilot" data-track="select_plan" data-track-x="hero-pilot">לבקשת פיילוט · <bdi>₪2,500</bdi> + מע"מ</a>
         <a class="btn-ghost" href="#plans" data-track="view_plans" data-track-x="hero">לתוכניות ומחירים</a>
       </div>
-      <p class="ye-note"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="#E0A828" stroke-width="1.6"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="#E0A828" stroke-width="1.6" stroke-linecap="round"/><path d="m9 15 2 2 4-4.2" fill="none" stroke="#F5C840" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>המועצות מאשרות בימים אלה את תקציב 2027. פיילוט של 90 יום יכול להתחיל כבר בינואר. <a href="demo/" data-track="click_demo" data-track-x="ye27">להדגמה המודרכת</a></span></p>
+      <p class="ye-note"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="#E0A828" stroke-width="1.6"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="#E0A828" stroke-width="1.6" stroke-linecap="round"/><path d="m9 15 2 2 4-4.2" fill="none" stroke="#F5C840" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>יישוב, קיבוץ או מושב יכולים להתחיל פיילוט כבר בינואר. במועצה זה תלוי בתקציב 2027. <a href="#next" data-track="view_next" data-track-x="ye27">מה קורה אחרי הבקשה</a></span></p>
     </div>
     <ul class="facts">
-      <li><b>90 יום</b><span>פיילוט מלא, <bdi>₪2,500</bdi> לקהילה</span></li>
+      <li><b>90 יום</b><span>פיילוט, <bdi>₪2,500</bdi> + מע"מ לקהילה</span></li>
       <li><b>חינם</b><span>לתושבים, תמיד</span></li>
       <li><b>בלי שמות</b><span>הלוח מציג אירועים, לא אנשים</span></li>
     </ul>
@@ -252,7 +270,7 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
           <img src="assets/shots/dash-overview.webp" width="1800" height="1125" alt="צילום מסך של לוח הבקרה של SH✡MER במצב הדגמה: מדדי רשת, לוח אירועים עם קריאת SOS, פילוח עבירות ומפה.">
         </picture>
       </div>
-      <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E0A828"/><path d="M10 8v8l6-4z" fill="#0A1628"/></svg>לסיור מודרך בלוח האמיתי</span>
+      <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E0A828"/><path d="M10 8v8l6-4z" fill="#0A1628"/></svg>לסיור מודרך בלוח, במצב הדגמה</span>
     </a>
   </div>
 </header>
@@ -260,7 +278,7 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
 <main>
 <section class="sec after-hero on-paper" aria-labelledby="pain-t">
   <div class="wrap">
-    <p class="cap" style="color:var(--ink3);margin-top:-36px;margin-bottom:64px">צילום מסך אמיתי של לוח הבקרה במצב הדגמה. האירועים בו מדומים; נתוני הפשיעה הם נתוני משטרת ישראל הרשמיים לשנת 2025.</p>
+    <p class="cap" style="color:var(--ink3);margin-top:-36px;margin-bottom:64px">צילום מסך אמיתי של לוח הבקרה במצב הדגמה. האירועים בו מדומים; נתוני הפשיעה הם של משטרת ישראל לשנת 2025, ומוצגים רק בערים גדולות.</p>
     <div class="pain-grid">
       <div>
       <h2 class="h2" id="pain-t">ברגע הקשה, הדקות הראשונות הן של הקהילה.</h2>
@@ -284,7 +302,7 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
         <path d="M66 50 79.9 74H52.1zM66 82 52.1 58h27.8z" fill="none" stroke="#0A1628" stroke-width="3" stroke-linejoin="round"/>
         <circle cx="66" cy="2" r="4" fill="#F5C840"/><circle cx="10.6" cy="98" r="4" fill="#F5C840"/><circle cx="121.4" cy="98" r="4" fill="#F5C840"/>
       </svg>
-      <p><strong><span class="sh">SH<i>✡</i>MER</span> הופך את הקהילה לרשת של שומרים:</strong> מי שצריך עזרה לוחץ, ומי שהכי קרוב יודע מיד, עם מיקום חי.</p>
+      <p><strong><span class="sh">SH<i>✡</i>MER</span> הופך את הקהילה לרשת של שומרים:</strong> מי שצריך עזרה לוחץ, והמיקום החי שלו נשלח לשומרים שבחר.</p>
     </div>
   </div>
 </section>
@@ -304,14 +322,14 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
           <span class="demo-tag">הדגמה · נתונים לדוגמה</span>
           <img src="assets/shots/dash-sos-900.webp" srcset="assets/shots/dash-sos-900.webp 900w, assets/shots/dash-sos.webp 1800w" sizes="(max-width:900px) 100vw, 640px" width="1800" height="1125" loading="lazy" alt="לוח הבקרה במצב הדגמה: חלון אירוע SOS פתוח עם מיקום, טווח התראה ושיגור, והאירוע מסומן על המפה.">
         </div>
-        <p class="cap">חלון האירוע בלוח האמיתי, במצב הדגמה.</p>
+        <p class="cap">חלון האירוע בלוח, במצב הדגמה.</p>
       </div>
       <div>
         <ol class="steps">
-          <li class="sos"><span class="n">1</span><div><h3>תושב לוחץ SOS</h3><p>בלחיצה אחת באפליקציה, או בניעור הטלפון (אנדרואיד).</p></div></li>
-          <li><span class="n">2</span><div><h3>השומרים שלו יודעים מיד</h3><p>התראה עם מיקום חי, ישר לשומרים שבחר במעגל שלו.</p></div></li>
-          <li><span class="n">3</span><div><h3>אתם רואים את זה על המפה</h3><p>האירוע מופיע בלוח: מיקום, שעה וטווח סביבו. פרטי האירוע מוכנים להעברה ל־<bdi>100 / 101</bdi>.</p></div></li>
-          <li><span class="n">4</span><div><h3>מסמנים "טופל", והכל מתועד</h3><p>יומן תגובה לכל אירוע, ודוח מסודר להנהלת היישוב או למועצה.</p></div></li>
+          <li class="sos"><span class="n">1</span><div><h3>תושב לוחץ SOS</h3><p>בלחיצה אחת באפליקציה, או בלחיצה קצרה על כפתור ההפעלה וניעור (אנדרואיד).</p></div></li>
+          <li><span class="n">2</span><div><h3>השומרים שלו מקבלים התראה</h3><p>עם מיקום חי, ישר לשומרים שבחר. חשוב: ההתראה מגיעה כש-<span class="sh">SH<i>✡</i>MER</span> פתוחה אצלם בטלפון.</p></div></li>
+          <li><span class="n">3</span><div><h3>אתם רואים את זה על המפה</h3><p>כשהלוח פתוח על המסך, האירוע מופיע בו: סוג, שעה ואזור, בקירוב של כקילומטר. פרטי האירוע מוכנים להעברה ל־<bdi class="nw">100 / 101</bdi>.</p></div></li>
+          <li><span class="n">4</span><div><h3>מסמנים "טופל"</h3><p>יומן התגובה והדוח להנהלת היישוב נשמרים במחשב שבו טיפלתם באירוע.</p></div></li>
         </ol>
         <div class="actions">
           <a class="btn" href="demo/" data-track="click_demo" data-track-x="how">להדגמה מודרכת · 90 שניות</a>
@@ -321,19 +339,37 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
   </div>
 </section>
 
-<section class="sec on-paper" aria-labelledby="feat-t">
+<section class="sec on-paper today" id="today" aria-labelledby="today-t">
+  <div class="wrap">
+    <div class="sec-head"><div><h2 class="h2" id="today-t">מה תראו בלוח ביום הראשון.</h2></div></div>
+    <div class="today-g">
+      <div>
+        <h3>מעט אירועים, וזה בסדר</h3>
+        <p><span class="sh">SH<i>✡</i>MER</span> חדשה, ועדיין יש בה מעט משתמשים. הלוח מציג רק קריאות SOS ודיווחים של מי שמשתמשים באפליקציה, עד 18 ק"מ ממרכז היישוב. כשאין אירוע, המפה ריקה, ובהתחלה זה יהיה המצב הרגיל.</p>
+        <p>נתוני הפשיעה של המשטרה מוצגים רק ב־60 ערים גדולות. ביישוב קטן הם לא יופיעו.</p>
+      </div>
+      <div>
+        <h3>לכן מתחילים בפיילוט</h3>
+        <p>מצרפים 10 עד 20 שומרים ראשונים מהיישוב, ועושים תרגיל SOS מתואם. כך רואים אירוע מגיע ללוח שלכם, ולא רק בהדגמה.</p>
+        <p>היישובים שמתחילים עכשיו הם הראשונים. ביום ה־90 מחליטים לפי מה שראיתם.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec on-paper" aria-labelledby="feat-t" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <h2 class="h2" id="feat-t">כל מה שהקהילה צריכה, בטלפון של כל תושב.</h2>
+        <h2 class="h2" id="feat-t">מה יש לתושבים בטלפון, ומה יש לכם בלוח.</h2>
       </div>
       <p class="muted">האפליקציה חינם לכל תושב. הקהילה משלמת על לוח הבקרה, ההטמעה והליווי.</p>
     </div>
     <ul class="flist">
       <li><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><use href="#hex"/><use href="#i-sos" x="10" y="10" width="32" height="32"/></svg><div><h3>כפתור SOS</h3><p>מיקום חי נשלח לשומרים שבחרת במעגל שלך.</p></div></li>
       <li><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><use href="#hex"/><use href="#i-circle" x="10" y="10" width="32" height="32"/></svg><div><h3>השומרים שלי</h3><p>בוחרים מי בא אליך כשצריך. באישור הדדי בלבד.</p></div></li>
-      <li><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><use href="#hex"/><use href="#i-dash" x="10" y="10" width="32" height="32"/></svg><div><h3>לוח בקרה לרבש"צ / לקב"ט</h3><p>מפה חיה של אירועי SOS בקהילה, בלי שמות.</p></div></li>
-      <li><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><use href="#hex"/><use href="#i-shake" x="10" y="10" width="32" height="32"/></svg><div><h3>ניעור = SOS</h3><p>מפעילים גם כשהטלפון נעול (אנדרואיד).</p></div></li>
+      <li><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><use href="#hex"/><use href="#i-dash" x="10" y="10" width="32" height="32"/></svg><div><h3>לוח בקרה לרבש"צ / לקב"ט</h3><p>מפה של קריאות SOS באזור שלכם, בלי שמות.</p></div></li>
+      <li><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><use href="#hex"/><use href="#i-shake" x="10" y="10" width="32" height="32"/></svg><div><h3>הטלפון בכיס?</h3><p>לחיצה קצרה על כפתור ההפעלה ואז ניעור, גם כשהטלפון נעול (אנדרואיד).</p></div></li>
       <li><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><use href="#hex"/><use href="#i-arrive" x="10" y="10" width="32" height="32"/></svg><div><h3>"תבדקו שהגעתי"</h3><p>לא אישרת הגעה בזמן? השומרים שלך מקבלים התראה.</p></div></li>
       <li><svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><use href="#hex"/><use href="#i-call" x="10" y="10" width="32" height="32"/></svg><div><h3>"שיחה מאמא"</h3><p>שיחה מדומה ליציאה ממצב לא נוח. מילת קוד שגויה מפעילה SOS שקט.</p></div></li>
     </ul>
@@ -354,16 +390,16 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
         <span class="tag">הכי מתאים להתחלה</span>
         <h3 id="p-pilot">פיילוט "קהילה שומרת"</h3>
         <p class="for">90 יום · מתחילים קטן, מודדים יחד, מחליטים לפי מה שרואים.</p>
-        <div class="price"><b><bdi>₪2,500</bdi></b><span>לכל 90 הימים</span></div>
-        <p class="price-sub">תשלום אחד. ממשיכים? ה־<bdi>₪2,500</bdi> מקוזזים מהרישיון.</p>
+        <div class="price"><b><bdi>₪2,500</bdi></b><span>+ מע"מ, לכל 90 הימים</span></div>
+        <p class="price-sub"><bdi>₪2,950</bdi> כולל מע"מ. תשלום אחד. ממשיכים? ה־<bdi>₪2,500</bdi> מקוזזים מהרישיון.</p>
         <ul class="incl">
           <li><svg aria-hidden="true"><use href="#tick-g"/></svg><span>הטמעה: הדרכה קצרה לרבש"צ ולשומרים הראשונים</span></li>
           <li><svg aria-hidden="true"><use href="#tick-g"/></svg><span>לוח בקרה לרבש"צ / לקב"ט לכל התקופה</span></li>
           <li><svg aria-hidden="true"><use href="#tick-g"/></svg><span>הודעה לקבוצת היישוב, פוסטר ומדריך קצר</span></li>
           <li><svg aria-hidden="true"><use href="#tick-g"/></svg><span>תרגיל SOS מתואם, דוח כל שבועיים, פגישת סיכום ביום ה־90</span></li>
         </ul>
-        <a class="btn" href="checkout/?plan=pilot" data-track="select_plan" data-track-x="pilot">להתחיל פיילוט</a>
-        <p class="fine">ללא התחייבות להמשך. מחליטים יחד ביום ה־90.</p>
+        <a class="btn" href="checkout/?plan=pilot" data-track="select_plan" data-track-x="pilot">לבקשת פיילוט</a>
+        <p class="fine">הבקשה לא מחייבת. מקבלים הצעת מחיר ורק אז מחליטים.</p>
       </article>
 
       <article class="plan" aria-labelledby="p-lic">
@@ -383,12 +419,12 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
         </div>
         <ul class="incl">
           <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>האפליקציה חינם לכל התושבים</span></li>
-          <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>לוח הבקרה: מפת SOS חיה, בלי שמות</span></li>
+          <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>לוח הבקרה: מפת SOS, בלי שמות</span></li>
           <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>חומרי הטמעה ותרגיל SOS מתואם אחד בשנה</span></li>
           <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>תמיכה ישירה מדייב</span></li>
         </ul>
         <p class="credit" id="lic-credit">אחרי פיילוט: ה־<b><bdi>₪2,500</bdi></b> מקוזזים מהחיובים הראשונים</p>
-        <a class="btn-ghost" id="lic-cta" href="checkout/?plan=s&amp;period=month" data-track="select_plan" data-track-x="license">לרכישת רישיון</a>
+        <a class="btn-ghost" id="lic-cta" href="checkout/?plan=s&amp;period=month" data-track="select_plan" data-track-x="license">לבקשת רישיון</a>
         <p class="fine">יותר מ־10,000 תושבים? <a class="link" href="checkout/?plan=council">לרישיון מועצה</a></p>
       </article>
 
@@ -399,7 +435,7 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
         <div class="price"><b><bdi>₪2</bdi></b><span>לתושב לשנה</span></div>
         <p class="price-sub">מינימום <bdi>₪40,000</bdi> לשנה</p>
         <ul class="incl">
-          <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>לוח בקרה לכל יישוב, ותמונה אחת למועצה</span></li>
+          <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>לוח בקרה לכל יישוב, ולוח נוסף למועצה</span></li>
           <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>תשלום מול הזמנת רכש וחשבונית מס</span></li>
           <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>הצעת מחיר להדפסה תוך דקה</span></li>
           <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>אפשר להתחיל בפיילוט ביישוב אחד</span></li>
@@ -408,10 +444,20 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
         <p class="fine">ללא מכרז ברוב המקרים. <a class="link" href="#faq-tender">פרטים</a></p>
       </article>
     </div>
+    <div class="next" id="next">
+      <h3>מה קורה אחרי שלוחצים</h3>
+      <ol>
+        <li><b>שולחים בקשה</b><span>כשלוש דקות. לא מחייב, ובלי תשלום.</span></li>
+        <li><b>מקבלים הצעת מחיר</b><span>במייל, בתוך יום עסקים, עם התנאים המלאים.</span></li>
+        <li><b>מאשרים ומשלמים</b><span>רק אם ההצעה מתאימה לכם. חשבונית מס לכל תשלום.</span></li>
+        <li><b>מתחילים</b><span>שיחת פתיחה של 15 דקות, שומרים ראשונים ותרגיל SOS.</span></li>
+      </ol>
+    </div>
+
 
     <div class="partner">
       <svg viewBox="0 0 52 52" class="ic" aria-hidden="true" style="width:44px;height:44px;--hexf:rgba(10,22,40,.08);--hexs:rgba(10,22,40,.5);--duo:rgba(10,22,40,.25)"><use href="#hex"/><use href="#i-together" x="10" y="10" width="32" height="32"/></svg>
-      <p><strong>אין עדיין סעיף תקציבי?</strong> את הפיילוט אפשר לממן גם דרך תורם, קרן או תקציב אחריות חברתית של חברה. נשמח לעזור.</p>
+      <p><strong>אין עדיין סעיף תקציבי?</strong> את הפיילוט אפשר לממן גם דרך תורם, קרן או תקציב אחריות חברתית של חברה. אשמח לעזור.</p>
       <a class="btn-ghost btn-sm" id="partner-cta" href="#" data-track="sponsor_ask" data-track-x="plans">לתיאום שיחה</a>
     </div>
 
@@ -454,15 +500,15 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
     <div class="faq">
       <details>
         <summary>זה מחליף את המשטרה, מד"א או 100?</summary>
-        <div class="a"><p>לא. <span class="sh">SH<i>✡</i>MER</span> הוא כלי קהילתי, לא שירות חירום. בחירום מחייגים קודם ל־<bdi>100 · 101 · 102</bdi>. <span class="sh">SH<i>✡</i>MER</span> מביא את מי שכבר נמצא דקה ממך, ונותן לרבש"צ תמונה ברורה. הלוח לא משגר אוטומטית לשירותי החירום; פרטי האירוע מוכנים להעברה ידנית.</p></div>
+        <div class="a"><p>לא. <span class="sh">SH<i>✡</i>MER</span> הוא כלי קהילתי, לא שירות חירום. בחירום מחייגים קודם ל־<bdi>100 · 101 · 102</bdi>. <span class="sh">SH<i>✡</i>MER</span> שולח התראה לשומרים שבחרת, ונותן לרבש"צ תמונה ברורה. הלוח לא משגר אוטומטית לשירותי החירום; פרטי האירוע מוכנים להעברה ידנית.</p></div>
       </details>
       <details>
         <summary>מה הרבש"צ רואה בלוח, ומה לא?</summary>
-        <div class="a"><p>הלוח מציג אירועים: סוג, שעה ומיקום האירוע. הוא לא מציג שמות, ולא עוקב אחרי תושבים. מיקום משותף רק עם השומרים שהתושב בחר ואישר.</p><p>נוכחות של מכשירים ברשת מוצגת רק בקירוב של כקילומטר ובלי פרטים מזהים, ורשומות נמחקות אוטומטית אחרי 90 יום לכל היותר.</p></div>
+        <div class="a"><p>הלוח מציג אירועים: סוג, שעה ואזור האירוע, בקירוב של כקילומטר. אירוע חדש מופיע כשהלוח פתוח על המסך. הוא לא מציג שמות, ולא עוקב אחרי תושבים. מיקום משותף רק עם השומרים שהתושב בחר ואישר.</p><p>נוכחות של מכשירים ברשת מוצגת רק בקירוב של כקילומטר ובלי פרטים מזהים, ורשומות נמחקות אוטומטית אחרי 90 יום לכל היותר.</p></div>
       </details>
       <details id="faq-tender">
         <summary>צריך מכרז?</summary>
-        <div class="a"><p>ברוב המקרים לא. תקנות המכרזים של הרשויות המקומיות מאפשרות התקשרות בלי מכרז עד סכום שנקבע בתקנות ומתעדכן לפי המדד ב־16 בכל חודש; הסכום לעיריות שונה מהסכום למועצות מקומיות ואזוריות. הסכום המעודכן מתפרסם באתר משרד הפנים. הפיילוט והרישיון הקהילתי נמוכים בהרבה מהתקרות האלה.</p><p>ההחלטה הסופית אצל הגזבר או היועץ המשפטי של הגוף המשלם. נשמח להעביר הצעת מחיר מסודרת.</p><p class="src">מקור: <a href="https://www.gov.il/BlobFolder/guide/guides-for-selected1/he/home_main_local-government_Information-guides_commity-guides-tendercommity.pdf" rel="noopener" target="_blank">משרד הפנים, מדריך לנבחרים: ועדת מכרזים</a> · <a href="https://library.mevaker.gov.il/sites/DigitalLibrary/Pages/Reports/7497-4.aspx" rel="noopener" target="_blank">מבקר המדינה, התקשרויות הרשויות המקומיות בפטור ממכרז</a></p></div>
+        <div class="a"><p>ברוב המקרים לא. תקנות המכרזים של הרשויות המקומיות מאפשרות התקשרות בלי מכרז עד סכום שנקבע בתקנות ומתעדכן לפי המדד ב־16 בכל חודש; הסכום לעיריות שונה מהסכום למועצות מקומיות ואזוריות. הסכום המעודכן מתפרסם באתר משרד הפנים. הפיילוט והרישיון הקהילתי נמוכים בהרבה מהתקרות האלה.</p><p>ההחלטה הסופית אצל הגזבר או היועץ המשפטי של הגוף המשלם. אשמח להעביר הצעת מחיר מסודרת.</p><p class="src">מקור: <a href="https://www.gov.il/BlobFolder/guide/guides-for-selected1/he/home_main_local-government_Information-guides_commity-guides-tendercommity.pdf" rel="noopener" target="_blank">משרד הפנים, מדריך לנבחרים: ועדת מכרזים</a> · <a href="https://library.mevaker.gov.il/sites/DigitalLibrary/Pages/Reports/7497-4.aspx" rel="noopener" target="_blank">מבקר המדינה, התקשרויות הרשויות המקומיות בפטור ממכרז</a></p></div>
       </details>
       <details>
         <summary>מקבלים חשבונית מס?</summary>
@@ -470,7 +516,7 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
       </details>
       <details>
         <summary>איך משלמים?</summary>
-        <div class="a"><p>רישיון חודשי: הוראת קבע חודשית בכרטיס אשראי, בעמוד תשלום מאובטח. ביטול בכל עת.</p><p>פיילוט ורישיון שנתי: באשראי, ב־Bit, ב־Apple Pay או ב־Google Pay, בעמוד תשלום מאובטח. אפשר גם בהעברה בנקאית מול הזמנה.</p><p>מועצות ורשויות: מקבלים הצעת מחיר, ומשלמים מול הזמנת רכש וחשבונית מס.</p></div>
+        <div class="a"><p>שולחים בקשה, ומקבלים במייל הצעת מחיר מסודרת עם התנאים ופרטי התשלום. משלמים רק אחרי שאישרתם אותה. אפשר גם בהעברה בנקאית. רישיון חודשי אפשר לבטל בכל עת.</p><p>מועצות ורשויות: מקבלים הצעת מחיר, ומשלמים מול הזמנת רכש וחשבונית מס.</p></div>
       </details>
       <details>
         <summary>מה קורה ביום ה־90?</summary>
@@ -482,7 +528,7 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
       </details>
       <details>
         <summary>מה צריך מאיתנו?</summary>
-        <div class="a"><p>איש קשר אחד מטעם הקהילה (בדרך כלל הרבש"צ או המזכיר/ה), רשימה של 10–20 שומרים ראשונים, ו־15 דקות לשיחת פתיחה.</p></div>
+        <div class="a"><p>איש קשר אחד מטעם הקהילה (בדרך כלל הרבש"צ או המזכיר/ה), רשימה של 10 עד 20 שומרים ראשונים, ו־15 דקות לשיחת פתיחה.</p></div>
       </details>
       <details>
         <summary>התושבים צריכים לשלם?</summary>
@@ -506,9 +552,21 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
     <p class="lead">90 שניות בהדגמה, ואתם יודעים אם זה מתאים לקהילה שלכם.</p>
     <div class="actions">
       <a class="btn" href="demo/" data-track="click_demo" data-track-x="cta">להדגמה מודרכת · 90 שניות</a>
-      <a class="btn-ghost" href="checkout/?plan=pilot" data-track="select_plan" data-track-x="cta-pilot">להתחיל פיילוט · <bdi>₪2,500</bdi></a>
+      <a class="btn-ghost" href="checkout/?plan=pilot" data-track="select_plan" data-track-x="cta-pilot">לבקשת פיילוט · <bdi>₪2,500</bdi> + מע"מ</a>
     </div>
-    <p class="talk">מעדיפים לדבר קודם? <a class="link tap" id="call-cta" href="mailto:dave@3shamrocks.com?subject=%D7%A4%D7%99%D7%99%D7%9C%D7%95%D7%98%20SH%E2%9C%A1MER" data-track="contact_click" data-track-x="cta-call">לתיאום שיחה של 15 דקות</a></p>
+    <form class="ask" id="ask" novalidate aria-labelledby="ask-t">
+      <h3 id="ask-t">רוצים שאראה לכם איך זה נראה?</h3>
+      <div class="g">
+        <div class="field"><label for="a-name">שם מלא</label><input class="input" id="a-name" autocomplete="name" required maxlength="80"></div>
+        <div class="field"><label for="a-org">יישוב, קהילה או מועצה</label><input class="input" id="a-org" autocomplete="organization" required maxlength="120"></div>
+        <div class="field"><label for="a-role">תפקיד</label><select class="select" id="a-role"><option>רבש"צ</option><option>קב"ט</option><option>מזכיר/ה</option><option>יו"ר ועד</option><option>מנהל/ת קהילה</option><option>אחר</option></select></div>
+        <div class="field" id="a-email-f"><label for="a-email">אימייל</label><input class="input ltr" id="a-email" type="email" autocomplete="email" required maxlength="160"></div>
+        <label class="check full" id="a-upd-f"><input type="checkbox" id="a-upd"><span>אפשר לשלוח לי במייל גם עדכונים והצעות על <span class="sh">SH<i>✡</i>MER</span>. אפשר להפסיק בכל רגע. (לא חובה)</span></label>
+        <div class="hp" aria-hidden="true"><label for="a-web">אתר</label><input id="a-web" tabindex="-1" autocomplete="off"></div>
+        <button class="btn full" type="submit" id="a-go">לתיאום הדגמה</button>
+      </div>
+      <p class="msg" id="a-msg" role="status">הפרטים משמשים רק כדי לחזור אליכם, ולעדכונים אם סימנתם. <a class="link" href="https://www.shomer-app.co.il/privacy.html" rel="noopener">מדיניות הפרטיות</a></p>
+    </form>
     <div class="contact">
       <strong>דייב מרקוביץ' · 3Shamrocks Studio</strong>
       <a class="ltr tap" href="mailto:dave@3shamrocks.com" data-track="contact_click" data-track-x="cta">dave@3shamrocks.com</a>
@@ -525,7 +583,7 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
   </div>
 </footer>
 
-<script src="assets/sc.js"></script>
+<script src="assets/sc.js?v=1223"></script>
 <script>
 (function(){
   SC.track('view_landing');
@@ -555,7 +613,35 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
   });
   var callBody='שלום דייב,\nנשמח לתאם שיחה של 15 דקות על SH✡MER לקהילה שלנו.\n\nשם הקהילה:\nמספר תושבים (בערך):\nשם ותפקיד:\nטלפון:\n';
   document.getElementById('partner-cta').href=SC.mailto('פיילוט SH✡MER · מימון הפיילוט', callBody);
-  document.getElementById('call-cta').href=SC.mailto('פיילוט SH✡MER', callBody);
+  var ask=document.getElementById('ask'), G=function(i){ return document.getElementById(i); };
+  /* email mode (REQ_MODE in assets/sc.js): the button opens a ready mail, nothing is saved */
+  if(SC.EMAIL_ONLY){
+    G('a-email-f').hidden=G('a-upd-f').hidden=true; G('a-email-f').style.display=G('a-upd-f').style.display='none';
+    G('a-go').textContent='לפתיחת מייל מוכן'; G('a-msg').textContent='ייפתח מייל אל דייב מרקוביץ׳ עם הפרטים שמילאתם. שום דבר לא נשמר בעמוד.';
+  }
+  function askMail(d){ return 'שלום דייב,\nאשמח לתאם הדגמה של SH✡MER Command.\n\nשם: '+d.name+'\nיישוב: '+d.org+'\nתפקיד: '+d.role+(d.email?'\nאימייל: '+d.email:'')+'\n'; }
+  ask.addEventListener('input',function(e){ e.target.removeAttribute('aria-invalid'); });
+  ask.addEventListener('submit',function(e){
+    e.preventDefault(); var bad=null, m=G('a-msg');
+    (SC.EMAIL_ONLY?['a-name','a-org']:['a-name','a-org','a-email']).forEach(function(i){ var el=G(i), v=el.value.trim(), ok=i==='a-email'?/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v):v.length>1; el.setAttribute('aria-invalid',ok?'false':'true'); if(!ok&&!bad) bad=el; });
+    if(bad){ m.className='msg bad'; m.textContent='נא למלא את השדות המסומנים'; bad.focus(); return; }
+    var d={kind:'demo',name:G('a-name').value.trim(),org:G('a-org').value.trim(),role:G('a-role').value,email:G('a-email').value.trim(),updates:G('a-upd').checked,hp:G('a-web').value};
+    if(SC.EMAIL_ONLY){
+      var url=SC.mailto('הדגמה של SH✡MER Command · '+d.org,askMail(d)), cp=document.createElement('button');
+      m.className='msg'; m.innerHTML='<b>עוד צעד אחד: שלחו את המייל שנפתח.</b> אחזור אליכם בתוך יום עסקים.<br>לא נפתח מייל? כתבו ל־<bdi>'+SC.CONTACT+'</bdi> ';
+      cp.type='button'; cp.className='link'; cp.id='a-copy'; cp.textContent='העתקת הפרטים'; cp.onclick=function(){ SC.copy(askMail(d)); }; m.appendChild(cp);
+      SC.track('demo_request',{saved:false,mode:'email'}); SC.openMail(url); return;
+    }
+    var go=G('a-go'); go.setAttribute('aria-disabled','true'); go.disabled=true; m.className='msg'; m.textContent='שולח…';
+    SC.sendRequest(d).then(function(ok){
+      SC.track('demo_request',{saved:ok});
+      if(ok){ ask.querySelector('.g').hidden=true; ask.querySelector('.g').style.display='none'; G('ask-t').textContent='תודה, הפנייה התקבלה.'; m.textContent='אחזור אליכם במייל בתוך יום עסקים. דייב מרקוביץ׳'; return; }
+      go.removeAttribute('aria-disabled'); go.disabled=false;
+      var a=document.createElement('a'); a.className='link'; a.textContent='שליחה במייל';
+      a.href=SC.mailto('הדגמה של SH✡MER Command · '+d.org,askMail(d));
+      m.className='msg bad'; m.textContent='השליחה לא הצליחה כרגע. אפשר לשלוח את אותם פרטים כאן: '; m.appendChild(a);
+    });
+  });
   render();
   /* plans section view */
   try{ var seen=false, io=new IntersectionObserver(function(en){ if(!seen&&en[0].isIntersecting){ seen=true; SC.track('view_plans',{x:'scroll'}); io.disconnect(); } },{threshold:.3}); io.observe(document.getElementById('plans')); }catch(e){}

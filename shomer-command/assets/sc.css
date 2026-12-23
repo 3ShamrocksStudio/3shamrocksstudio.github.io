@@ -3,7 +3,7 @@
 :root{
   /* brand source of truth: www.shomer-app.co.il (index.html). Navy bar #0C1B3A, navy band #1F315F,
      gold #E0A828 CTA and star (app gold, BRAND.md), light band #F3F4F8, footer #141C27.
-     Type: Heebo for all interface text, Frank Ruhl Libre 700/900 for headlines and the wordmark. */
+     Type: Heebo for all interface text, Alef Bold for headlines (as on the live site), Frank Ruhl Libre for the wordmark only. */
   --n0:#08152F; --n1:#0C1B3A; --n2:#13234A; --n3:#1A2B55; --n4:#1F315F; --n5:#283C70; --n6:#33487E;
   --g1:#9A6C1A; --g2:#C09020; --g3:#E0A828; --g4:#F5C840;
   --p1:#5C6B82; --p2:#8392AB; --p3:#B6C2D6; --p4:#E6ECF6;
@@ -13,7 +13,7 @@
   --hair:rgba(22,32,46,.11); --hair2:rgba(22,32,46,.2); --hair-n:rgba(205,214,236,.18);
   --grad-gold:linear-gradient(135deg,#E0A828 0%,#E0A828 100%);
   --font:'Heebo',system-ui,-apple-system,Arial,sans-serif;
-  --font-head:'Frank Ruhl Libre','Heebo',serif;
+  --font-head:'Alef','Heebo',sans-serif;
   --wrap:1240px; --gut:32px;
   --focus:0 0 0 3px rgba(224,168,40,.6);
   --sh-card:0 1px 0 rgba(22,32,46,.04),0 18px 40px -24px rgba(22,32,46,.28);

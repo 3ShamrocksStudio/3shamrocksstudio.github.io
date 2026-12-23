@@ -9,9 +9,9 @@
 <title>SH✡MER Command · ברוכים הבאים</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@300..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alef:wght@700&family=Frank+Ruhl+Libre:wght@700&family=Heebo:wght@300..900&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="../../assets/shomer-pilot/favicon.png">
-<link rel="stylesheet" href="../assets/sc.css">
+<link rel="stylesheet" href="../assets/sc.css?v=1222">
 <style>
 .whero{padding-bottom:64px}
 .whero .topbar{height:72px}
@@ -157,7 +157,7 @@
   </div>
 </footer>
 
-<script src="../assets/sc.js"></script>
+<script src="../assets/sc.js?v=1223"></script>
 <script>
 (function(){
   'use strict';
@@ -166,7 +166,7 @@
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   if(preview){ $('flag').hidden=false; $('lead').textContent='כך ייראה העמוד מיד אחרי התשלום. החשבונית וההזמנה ללוח יישלחו לאימייל באופן אוטומטי, ברגע שהתשלום יחובר.'; }
   if(org) $('h1').innerHTML='ברוכים הבאים ל־<span class="sh">SH<i>✡</i>MER</span>, '+esc(org)+'.';
-  var text='שלום! '+(org?('הקהילה שלנו, '+org+', '):'הקהילה שלנו ')+'מצטרפת ל־SH✡MER.\nבלחיצה אחת, השומרים הקרובים אליך יודעים איפה אתה ובאים.\n\nאני מזמין/ה אותך להיות אחד השומרים הראשונים שלנו:\n1. מורידים את האפליקציה (חינם): https://www.shomer-app.co.il\n2. בוחרים את "השומרים שלי" במעגל שלך.\n\nתודה, ושנהיה תמיד בטוחים.';
+  var text='שלום! '+(org?('הקהילה שלנו, '+org+', '):'הקהילה שלנו ')+'מצטרפת ל־SH✡MER.\nבלחיצה אחת, המיקום החי שלך נשלח לשומרים שבחרת.\n\nאני מזמין/ה אותך להיות אחד השומרים הראשונים שלנו:\n1. מורידים את האפליקציה (חינם): https://www.shomer-app.co.il\n2. בוחרים את "השומרים שלי" במעגל שלך.\n\nתודה, ושנהיה תמיד בטוחים.';
   $('msg').textContent=text;
   $('copy').addEventListener('click',function(){ SC.copy(text); });
   $('wa').href='https://wa.me/?text='+encodeURIComponent(text);

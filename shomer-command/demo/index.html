@@ -9,9 +9,9 @@
 <title>SH✡MER Command · הדגמה מודרכת</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@300..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alef:wght@700&family=Frank+Ruhl+Libre:wght@700&family=Heebo:wght@300..900&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="../../assets/shomer-pilot/favicon.png">
-<link rel="stylesheet" href="../assets/sc.css">
+<link rel="stylesheet" href="../assets/sc.css?v=1222">
 <style>
 /* Guided product tour — pattern after Navattic / Storylane / Arcade tours and the Stripe, Linear and
    Intercom product tours: short intro with a promise, first value moment on step 1, a dimmed backdrop with
@@ -213,7 +213,7 @@ body.touring #block{display:block}
   <iframe id="dash" title="לוח הבקרה של SH✡MER במצב הדגמה, עם נתונים לדוגמה" tabindex="-1"></iframe>
   <div id="block" aria-hidden="true"></div>
   <div id="spot" aria-hidden="true"></div>
-  <div id="loader"><div><div class="ring"></div>טוען את לוח הבקרה האמיתי, במצב הדגמה…</div></div>
+  <div id="loader"><div><div class="ring"></div>טוען את לוח הבקרה, במצב הדגמה…</div></div>
 
   <!-- intro -->
   <section class="modal" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-t">
@@ -266,7 +266,7 @@ body.touring #block{display:block}
   <section class="modal" id="end" role="dialog" aria-modal="true" aria-labelledby="end-t">
     <div class="mk"><img src="../../assets/shomer-pilot/brand-badge.webp" alt="" width="360" height="360"><span>שלב 10 מתוך 10 · סיימתם</span></div>
     <h2 id="end-t">רוצים את זה בקהילה שלכם?</h2>
-    <div class="recap"><span>SOS בזמן אמת</span><span>מפה בלי שמות</span><span>תיעוד ודוח</span></div>
+    <div class="recap"><span>SOS על המפה</span><span>מפה בלי שמות</span><span>תיעוד ודוח</span></div>
     <div class="price-line"><b><bdi>₪2,500</bdi></b><span>פיילוט "קהילה שומרת" · 90 יום לקהילה, לפני מע"מ. מקוזז מהשנה הראשונה אם ממשיכים. חינם לתושבים, תמיד.</span></div>
     <div class="acts">
       <a class="btn" href="../#plans" id="end-plans" data-track="view_plans" data-track-x="demo-end">לבחירת תוכנית ←</a>
@@ -282,22 +282,22 @@ body.touring #block{display:block}
 </div>
 </div>
 
-<script src="../assets/sc.js"></script>
+<script src="../assets/sc.js?v=1223"></script>
 <script>
 (function(){
   'use strict';
   /* nine steps in the real order of use, then the closing card (step 10: plans). The dashboard runs a
      few seconds of normal operation first; the sample SOS arrives at step 3 and the checklist takes over. */
   var STEPS=[
-    {k:'מצב רגיל', ic:'map', sel:'#c-map', act:'normal', t:'יום רגיל', b:'המפה מציגה את גבול השיפוט, נתוני פשיעה ודיווחים אחרונים.', a:'כל הטריטוריה בתמונה אחת, בזמן אמת.', m:'הפס הירוק בראש הלוח מסמן שהכל שקט.'},
+    {k:'מצב רגיל', ic:'map', sel:'#c-map', act:'normal', t:'יום רגיל', b:'המפה מציגה את גבול השיפוט ודיווחים אחרונים. בערים הגדולות מוצגים גם נתוני הפשיעה של המשטרה.', a:'כל האזור על מפה אחת.', m:'הפס הירוק בראש הלוח מסמן שהכל שקט.'},
     {k:'הקהילה', ic:'users', sel:'#c-net', act:'normal', t:'הקהילה במספרים', b:'מכשירים מחוברים ופעילים היום, ואירועים פתוחים.', a:'רואים בשנייה אם יש במה לטפל.', m:'בלי שמות ובלי מעקב אחרי תושבים.'},
-    {k:'התראה נכנסת', ic:'bell', sos:1, sel:'#live-strip', alt:'#c-recs', act:'alarm', t:'קריאת SOS נכנסת', b:'תושבת לחצה SOS, והלוח עובר מיד למצב חירום.', a:'אי אפשר לפספס. יודעים מיד.', m:'הפס העליון הופך לאדום, המסגרות מהבהבות באדום ובכחול, והאירוע קופץ לראש הלוח.'},
+    {k:'התראה נכנסת', ic:'bell', sos:1, sel:'#live-strip', alt:'#c-recs', act:'alarm', t:'קריאת SOS נכנסת', b:'תושבת לחצה SOS, והלוח הפתוח על המסך עובר למצב חירום.', a:'רואים שקרה משהו, ובאיזה אזור.', m:'הפס העליון הופך לאדום, המסגרות מהבהבות באדום ובכחול, והאירוע קופץ לראש הלוח.'},
     {k:'אישור קבלה', ic:'check', sos:1, sel:'#sc-guide', alt:'#c-recs', act:'ack', t:'מאשרים קבלה', b:'לוחצים "קיבלתי": האזעקה משתתקת, ומועד הקבלה נרשם ביומן.', a:'צעד אחר צעד. שום דבר לא נשכח.', m:'רשימת הצעדים נפתחת לבד, וכל צעד נפתח רק אחרי הקודם.'},
-    {k:'איתור', ic:'pin', sos:1, sel:'#c-map', act:'locate', t:'מאתרים על המפה', b:'המפה מתמקדת במיקום האירוע, ברמת הרחוב.', a:'מיקום מדויק, בלי לפגוע בפרטיות.', m:'הלוח מציג אירועים, לא אנשים: אין שמות ואין מעקב.'},
-    {k:'קשר ושיגור', ic:'phone', sos:1, sel:'#resp', alt:'#sc-guide', act:'dispatch', t:'יוצרים קשר ומשגרים', b:'בוחרים למי לפנות: שיטור, ביטחון או מגיבים רפואיים.', a:'הכל במקום אחד, בלי לחפש.', m:'פרטי האירוע מוכנים להעברה ל־100 / 101.'},
+    {k:'איתור', ic:'pin', sos:1, sel:'#c-map', act:'locate', t:'מאתרים על המפה', b:'המפה מתמקדת באזור האירוע, בקירוב של כקילומטר.', a:'יודעים איפה, בלי לחשוף מי.', m:'הלוח מציג אירועים, לא אנשים: אין שמות ואין מעקב.'},
+    {k:'יצירת קשר', ic:'phone', sos:1, sel:'#resp', alt:'#sc-guide', act:'dispatch', t:'יוצרים קשר', b:'בוחרים למי לפנות: שיטור, ביטחון או מגיבים רפואיים. ההתקשרות עצמה נעשית על ידכם.', a:'הכל במקום אחד, בלי לחפש.', m:'פרטי האירוע מוכנים להעברה ל־100 / 101.'},
     {k:'טיפול', ic:'shield', sel:'#resp .rfin-btn', alt:'#resp', act:'resolve', t:'מסמנים "טופל"', b:'המצב בשליטה? לוחצים "סגור אירוע וחזור ללוח": האירוע מסומן "טופל", והלוח יוצא ממצב חירום.', a:'כולם רואים מיד שהאירוע הסתיים.'},
     {k:'תיעוד', ic:'doc', sel:'#sc-report .acct-card', alt:'#sc-guide', act:'file', side:'left', t:'ממלאים דוח אירוע', b:'רוב השדות כבר ממולאים מהיומן.', a:'תיעוד מסודר לתחקיר, להנהלה ולמועצה.', m:'מועד, מיקום, סוג האירוע, מה נעשה, התוצאה והערות.'},
-    {k:'דוחות והיסטוריה', ic:'history', sel:'#c-feed', act:'history', t:'הכל נשמר בהיסטוריה', b:'האירוע עובר ל"אירועים קודמים", עם השעות, הטיפול והדוח.', a:'פחות עבודה ידנית, יותר שקיפות.', m:'כפתור "ייצוא" מפיק דוח מסודר להנהלה.'}
+    {k:'דוחות והיסטוריה', ic:'history', sel:'#c-feed', act:'history', t:'האירוע נשמר בהיסטוריה', b:'האירוע עובר ל"אירועים קודמים" במחשב שבו טיפלתם בו, עם השעות, הטיפול והדוח.', a:'פחות עבודה ידנית, יותר שקיפות.', m:'כפתור "ייצוא" מפיק דוח מסודר להנהלה.'}
   ];
   var N=STEPS.length, TOTAL=N+1; /* + the closing card */
   var $=function(id){return document.getElementById(id);};
