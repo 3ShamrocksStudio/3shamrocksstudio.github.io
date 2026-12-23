@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '24.1.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '24.1.2', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -1141,7 +1141,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
   }
   function h2Off(d) {
     var x = d.extra || {}, due = t(d.next_due_at), pj = short(projName(d.product) || '');
-    return '<li><div class="row r2 static"><span class="dot up"></span><span class="ttl" dir="auto"><bdi dir="auto">' + esc(leadWho(d)) + '</bdi>' + subLine(pj, cut(clean(d.next_step || 'offer sent'), 80)) + '</span><span class="chip plain">' + (isNaN(due) || day(due) < day(Date.now()) ? 'Waiting' : 'Check ' + esc(dShort(due))) + '</span></div></li>';
+    return '<li><div class="row r2 static"><span class="dot up"></span><span class="ttl" dir="auto"><bdi dir="auto">' + esc(leadWho(d)) + '</bdi>' + subLine('', cut(clean(d.next_step || 'Offer sent. Waiting for an answer.'), 80)) + '</span><span class="chip plain">' + (isNaN(due) || day(due) < day(Date.now()) ? 'Waiting' : 'Check ' + esc(dShort(due))) + '</span></div></li>';
   }
   function h2Wait(w) {   /* a step or batch that waits on you, with its project and why */
     var x = w.x, k = x.k, key = 'h2:' + k.id, op = !!S.open[key];
@@ -1168,8 +1168,8 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var nx = R.filter(function (r) { return r.enabled && (r.extra || {}).cron; }).map(function (r) { return { r: r, at: nextFire(r.extra.cron, now) }; }).filter(function (x) { return x.at; }).sort(function (a, b) { return a.at - b.at; })[0];
     var L = done.map(function (x) { return '<li><b>' + esc(whenCap(t(x.ended || x.started)).replace(/^Today /, '')) + '</b><span><em>' + esc(AN[x.arm] || 'A helper') + ':</em> ' + esc(plainRun(x.arm || '', x.summary)) + '</span></li>'; });
     var PS = projAll().filter(function (p) { return !p.hidden && grp(p) === 'active' && stg(p); }).map(function (p) { return { p: p, g: stg(p), you: h2Next(p).you }; }).sort(function (a, b) { var ra = Number((a.p.extra || {}).moving_rank) || 99, rb = Number((b.p.extra || {}).moving_rank) || 99; return ra - rb || (b.g.i / b.g.N) - (a.g.i / a.g.N); }).slice(0, 3);
-    if (PS.length) return '<ul class="list mov">' + PS.map(function (o) { return (function () { var key = 'mv:' + o.p.id, op = !!S.open[key], mv = moved(o.p); return '<li class="mv1"><button type="button" class="row r2" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (o.you ? 'you' : 'up') + '"></span><span class="ttl" dir="auto">' + esc(short(o.p.name)) + subLine(o.you ? 'You next' : 'Team is on', cut(you2(h2Next(o.p).t), 60)) + '</span>' + chev() + '</button>'
-      + (op ? det3('<p>' + esc(you2(h2Next(o.p).t)) + '</p><p class="d3s">Stage: ' + esc(o.g.ST[o.g.i]) + ', ' + (o.g.i + 1) + ' of ' + o.g.N + (isNaN(mv.ts) ? '' : '. Last thing done ' + esc(dShort(mv.ts)) + ': ' + esc(cut(mv.label || mv.what, 90))) + '</p>', nothing(o.p.now) ? '' : cut(clean(tidy(plainP(noStamp(o.p.now)))), 200), '<a class="btn" href="#full" data-x="goproj" data-id="' + esc(o.p.id) + '">Open the project</a>') : '') + '</li>'; })(); }).join('') + '</ul>' + (nx ? '<p class="nxr">Next helper run: ' + esc(whenCap(nx.at)) + ', ' + esc(AN[nx.r.arm] || clean(nx.r.name || 'a helper')) + '</p>' : '');
+    if (PS.length) return '<ul class="list mov">' + PS.map(function (o) { return (function () { var key = 'mv:' + o.p.id, op = !!S.open[key], mv = moved(o.p); return '<li class="mv1"><button type="button" class="row r2" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (o.you ? 'you' : 'up') + '"></span><span class="ttl" dir="auto">' + esc(short(o.p.name)) + subLine(o.you ? 'You next' : 'Next', cut(you2(h2Next(o.p).t), 60)) + '</span>' + chev() + '</button>'
+      + (op ? det3('<p>' + esc(nothing(o.p.now) ? you2(h2Next(o.p).t) : cut(clean(tidy(plainP(noStamp(o.p.now)))), 220)) + '</p>', '', '<a class="btn" href="#full" data-x="goproj" data-id="' + esc(o.p.id) + '">Open the project</a>') : '') + '</li>'; })(); }).join('') + '</ul>';
     var PM = projAll().filter(function (p) { return !p.hidden && (grp(p) === 'active' || grp(p) === 'waiting'); }).map(function (p) { return { p: p, m: moved(p) }; }).filter(function (o) { return !isNaN(o.m.ts) && now - o.m.ts < 3 * DAY; }).sort(function (a, b) { return b.m.ts - a.m.ts; }).slice(0, 2);
     L = PM.map(function (o) { return '<li><b>' + esc(dShort(o.m.ts)) + '</b><span><em>' + esc(short(o.p.name)) + ':</em> ' + esc(cut(o.m.label || o.m.what, 90)) + '</span></li>'; }).concat(L).slice(0, 3);
     if (nx) L.push('<li><b>' + esc(whenCap(nx.at)) + '</b><span><em>Next:</em> ' + esc(AN[nx.r.arm] || clean(nx.r.name || 'A helper')) + '</span></li>');
@@ -1187,13 +1187,11 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     if (PUSHBTN) h += pushLine();
     h += '<div class="h2g">';
     h += '<section class="sec h2s money"><h2>Clients and leads</h2>' + (you.length ? '' : '<p class="h2cnt">No client waits on your answer right now.</p>') + (you.length || L.off.length ? '<ul class="list">' + you.map(h2Lead).join('') + h2Offers(L) + '</ul>' : '') + '</section>';
-    h += '<section class="sec h2s waits"><h2>Waits for you</h2>' + (W.length > 3 ? '<p class="h2cnt">The first 3 of ' + W.length + '</p>' : '') + (w3.length ? '<ul class="list">' + (S.more['h2:wall'] ? W : w3).map(h2Wait).join('') + '</ul>' : '<p class="calm">Nothing waits on you.</p>')
+    h += '<section class="sec h2s waits"><h2>Waits for you</h2>' + (W.length > 3 ? '<p class="h2cnt">' + (S.more['h2:wall'] ? 'All ' + W.length : 'The first 3 of ' + W.length) + '</p>' : '') + (w3.length ? '<ul class="list">' + (S.more['h2:wall'] ? W : w3).map(h2Wait).join('') + '</ul>' : '<p class="calm">Nothing waits on you.</p>')
       + (restN > 0 ? '<button type="button" class="more2" data-x="more" data-id="h2:wall">' + (S.more['h2:wall'] ? 'Show the first 3' : 'Show the other ' + restN) + '</button>' : '') + '</section>';
     h += '<section class="sec h2s moving"><h2>Moving</h2>' + h2Moving() + '</section>';
     h += '</div>';
-    var mo = !!S.more['h2:more'];
-    h += '<button type="button" class="more h2more" data-x="more" data-id="h2:more" aria-expanded="' + mo + '">' + chev() + (mo ? 'Hide leads, projects and your week' : 'Leads, projects and your week') + '</button>';
-    if (mo) h += vPipe() + vProjHome() + '<div class="ops2">' + vDoing() + vSoon() + '</div>';
+    h += '<a class="more h2more" href="#full">' + chev() + 'All leads, projects and your week</a>';
     h += notes('t:rq-1223-home2', 'What should change on this screen?', 'Tell me what to change');
     return h;
   }

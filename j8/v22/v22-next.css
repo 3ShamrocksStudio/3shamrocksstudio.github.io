@@ -19,7 +19,7 @@ a{color:var(--royal)}
 svg.ic{width:24px;height:24px;flex:none}
 
 /* top bar */
-.bar{position:sticky;top:0;z-index:10;background:rgba(242,245,252,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar{position:sticky;top:0;z-index:10;background:#f2f5fc;backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
 .bar .in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:20px;min-height:60px}
 .brand{display:flex;align-items:center}
 .brand img{height:30px;width:auto;display:block}
@@ -617,3 +617,5 @@ img.plogo{background:#fff;border:1px solid var(--line-2);padding:2px;box-sizing:
 .row.static:hover{background:inherit}
 /* 24.1.0: the waits list opens in place */
 button.more2 { background: none; border: 0; padding: 10px 0 0; font: inherit; font-weight: 700; color: var(--royal); cursor: pointer; min-height: 44px; }
+
+/* 24.1.2 */ a.more.h2more{display:flex;align-items:center;gap:6px;text-decoration:none}
