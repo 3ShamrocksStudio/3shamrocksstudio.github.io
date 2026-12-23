@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '23.4.8', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '23.4.10', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -786,7 +786,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
   }
   function nextStep(p) {   /* the next real step: yours first, then the team's oldest open one; the project's own line when none */
     var L = memo('tasksL', function () { return safe(function () { return J().tasks.list(); }, []) || []; }).filter(function (k) { return k.project_id === p.id && k.status !== 'done' && k.status !== 'dropped'; });
-    var Y = mySteps(p); if (Y.length) return { t: tShow(Y[0]).replace(/\?\s*$/, ''), you: true, n: Y.length };   /* 23.4.7: a step of yours comes first */
+    var Y = mySteps(p); if (Y.length) return { t: tShow(Y[0]).replace(/\?\s*$/, ''), you: true, n: Y.length, k: Y[0] };   /* 23.4.7: a step of yours comes first */
     var ls = lateStep(p); if (ls) return { t: tShow(ls).replace(/\?\s*$/, ''), you: /^dave$/i.test(ls.owner || '') };   /* 23.4.3: the late badge and the Next line name the same step */
     var td = function (k) { var d = t(k.due); return isNaN(d) ? 9e15 : d; };
     L.sort(function (a, b) { return (/^dave$/i.test(b.owner || '') ? 1 : 0) - (/^dave$/i.test(a.owner || '') ? 1 : 0) || td(a) - td(b); });
@@ -794,7 +794,11 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
   }
   function projLine(p) {
     var key = 'hp:' + p.id, op = !!S.open[key], mv = moved(p), g = stg(p), w = waits(p), ot = onTime(p, mv), ns = nextStep(p), nx = ns.t;
-    if (ot.c === 'bad' && (ot.d || 0) < 14) ot = { c: 'slow', w: ot.w, why: ot.why };   /* 23.4.4: red means 2 weeks or more behind, amber less */
+    if (ot.c === 'bad' && (ot.d || 0) < 14) ot = { c: 'slow', w: ot.w, why: ot.why };
+    if (ns.you && ns.k) {   /* 23.4.10: when your step is next, the badge is about your step; the team's lateness stays in the opened line */
+      var yd = String(ns.k.due || '').slice(0, 10), td0 = ilp(Date.now()).day, why0 = ot.c === 'bad' || ot.c === 'slow' ? ' The team also has a step behind: ' + ot.why : '';
+      ot = !yd ? { c: 'you', w: 'Your step', why: 'Your step is next, with no date set.' + why0 } : yd < td0 ? { c: 'bad', w: 'Your step is late', why: 'Your step was due ' + dShort(Date.parse(yd + 'T12:00:00Z')) + '.' + why0 } : { c: 'you', w: yd === td0 ? 'Your step today' : 'Your step ' + dShort(Date.parse(yd + 'T12:00:00Z')), why: 'Your step is next.' + why0 };
+    }   /* 23.4.4: red means 2 weeks or more behind, amber less */
     var last = isNaN(mv.ts) ? 'Nothing done yet on record' : 'Done ' + dShort(mv.ts) + ': ' + (mv.label || mv.what);
     return '<li class="pl2 ' + ot.c + (op ? ' open' : '') + '"><button type="button" class="pline" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '">'
       + logoHtml(p)
@@ -872,7 +876,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var todayN = WL.filter(function (w) { return w.x.today || w.x.late; }).length;   /* 23.4.0: the same rows Waiting for you marks */
     mine.forEach(function (k) { var d = mv[k.id] ? mv[k.id].to : String(k.due).slice(0, 10); if (d <= td || inW[k.id]) return; if (d <= end) items.push({ d: d, w: tShow(k), tag: mv[k.id] ? 'Moved from ' + dShort(t(mv[k.id].from + 'T12:00:00Z')) : 'Your step', you: 1 }); });
     if (false) (safe(function () { return J().deals.list(); }, []) || []).forEach(function (dl) { var x = dl.extra || {}; if (dl.stage === 'lost' || dl.stage === 'paid' || x.hide || x.waits !== 'you') return; var due = t(dl.next_due_at); if (isNaN(due)) return; var d = ilp(due).day; if (d <= td) return; if (d <= end) items.push({ d: d, w: leadWho(dl) + ': ' + cut(clean(dl.next_step || 'next step'), 70), tag: 'Lead', you: 1 }); });
-    TK.filter(function (k) { return k.status === 'open' && !/^dave$/i.test(k.owner || '') && /^\d{4}-\d{2}-\d{2}/.test(k.due || ''); }).forEach(function (k) { var d = String(k.due).slice(0, 10); if (d > td && d <= end) items.push({ d: d, w: short(projName(k.project_id)) + ': ' + tShow(k), tag: '' }); });
+    TK.filter(function (k) { return k.status === 'open' && !/^dave$/i.test(k.owner || '') && /^\d{4}-\d{2}-\d{2}/.test(k.due || ''); }).forEach(function (k) { var d = String(k.due).slice(0, 10); if (d > td && d <= end) items.push({ d: d, w: tShow(k), tag: cut(short(projName(k.project_id)), 18) }); });
     projAll().forEach(function (p) { if (p.hidden || !p.milestone || !p.milestone_at) return; var d = String(p.milestone_at).slice(0, 10); if (d > td && d <= end) items.push({ d: d, w: short(p.name) + ': ' + cut(clean(p.milestone), 70), tag: 'Milestone' }); });
     items.sort(function (a, b) { return a.d.localeCompare(b.d) || (b.you || 0) - (a.you || 0); });
     var lab = function (d) { var tm = ilp(now + DAY).day; return d <= td ? 'Today' : d === tm ? 'Tomorrow' : safe(function () { return new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }).format(Date.parse(d + 'T12:00:00Z')); }, d); };
@@ -1055,10 +1059,12 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     W = { L: W.L, other: Math.max(0, queue0().mine - W.L.reduce(function (a, w) { return a + (w.n || 0); }, 0)) };   /* 23.3.5: every draft counted once */
     var dr = !now && W.other;
     var h = '<div class="hello"><h1>' + (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + ', Dave Markovich</h1><p>' + esc(d) + '</p></div>';
-    var NEWT = 'plainer step wording, and a project waiting only on your OK says so instead of late.', hid = safe(function () { return localStorage.getItem('j8new') === NEWT; }, false);
-    if (!hid) h += '<div class="chg"><button type="button" class="chgx" data-x="hidenew" data-v="' + esc(NEWT) + '" aria-label="Hide this note">Hide</button><p><b>New:</b> plainer step wording, and a project waiting only on your OK says so instead of late.</p>' + notes('t:rq-1222-home', 'What should change on this home?', 'Tell me what to change') + '</div>';
-    if (PUSHBTN) h += pushLine();   /* 23.4.1: one tap turns reminders on for this phone; shown only where they are off */
-    h += '<div class="ops">' + vNow(now, W.other) + vWait(W, rest, dr) + '</div>';
+    var NEWT = 'when your step is next, the project badge is about your step.', hid = safe(function () { return localStorage.getItem('j8new') === NEWT; }, false);
+    var chg = '';
+    if (!hid) chg += '<div class="chg"><button type="button" class="chgx" data-x="hidenew" data-v="' + esc(NEWT) + '" aria-label="Hide this note">Hide</button><p><b>New:</b> when your step is next, the project badge is about your step.</p>' + notes('t:rq-1222-home', 'What should change on this home?', 'Tell me what to change') + '</div>';
+    if (PUSHBTN) h += pushLine();
+    var ops = '<div class="ops">' + vNow(now, W.other) + vWait(W, rest, dr) + '</div>';   /* 23.4.1: one tap turns reminders on for this phone; shown only where they are off */
+    h += ops + chg;
     h += vPipe() + vProjHome() + '<div class="ops2">' + vDoing() + vSoon() + '</div>';   /* pushLine() waits: the older approval alerts send about 200 a day and must follow the 3-a-day rule first */
     h += '<p class="team1"><a href="#progress">Open the old Progress screen</a><a href="#talk">Write to the team</a></p>';
     return h;

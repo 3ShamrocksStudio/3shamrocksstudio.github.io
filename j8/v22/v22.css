@@ -564,3 +564,6 @@ img.plogo{background:#fff;border:1px solid var(--line-2);padding:2px;box-sizing:
 .soonl .tg.none{background:transparent;border:0;padding:0;min-width:0}
 @media (min-width:900px){.ops .now{position:sticky;top:84px}}
 .pt.you{background:#FFE6DA;color:#B23A0E}
+/* 23.4.9: the phone bar's active line sits inside the bar; a project with no logo gets the same light tile as the logos */
+.dock a[aria-current="page"]::before{top:0}
+.plogo.mono{background:#fff;color:var(--royal);border:1px solid var(--line-2);box-sizing:border-box}
