@@ -402,6 +402,16 @@ bdi{overflow-wrap:anywhere}form>*,.row>*{min-width:0}
 .proof-line .stamp{font-size:26px;flex:none;direction:ltr}
 .sample .sheet .stamp.big{top:auto!important;bottom:22px}
 @media(max-width:600px){.blank.city{flex:0 1 5.5em;min-width:5em}.ask{font-size:26px}}
+
+.names li i{height:14px!important;background:#cfcfc8!important}
+.blank input::placeholder,.line input::placeholder{color:#6b685e!important;font:500 17px "IBM Plex Sans Hebrew",sans-serif!important}
+.cityg{display:inline-flex;align-items:baseline;gap:8px;flex-wrap:nowrap;flex:1 1 12em}
+#go{width:100%;background:var(--ink);color:var(--hi);min-height:60px;font-size:24px}
+#go:hover{background:var(--stamp);color:#fff}
+.real-sc{display:flex;align-items:center;gap:16px;padding:18px 20px}
+.real-sc b{font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:800;font-size:54px;line-height:1;color:var(--out)}
+.real-sc span{font:500 15px/1.45 "IBM Plex Sans Hebrew",sans-serif}
+.sample .sheet .stamp.big{top:auto!important;bottom:16px!important}
 </style>
 <script src="/js/hits.js?v=h2" defer></script>
 </head>
@@ -428,16 +438,16 @@ bdi{overflow-wrap:anywhere}form>*,.row>*{min-width:0}
         <div class="ask">
           <span aria-hidden="true">"מי</span>
           <span class="blank"><label for="category" class="sr-only">התחום שלכם, ברבים</label><input id="category" name="category" type="text" maxlength="40" required placeholder="לדוגמה: רופאי שיניים" aria-describedby="category-hint category-err"></span>
-          <span aria-hidden="true">מומלצים ב</span>
-          <span class="blank city"><label for="city" class="sr-only">עיר</label><input id="city" name="city" type="text" autocomplete="address-level2" maxlength="40" required placeholder="לדוגמה: מודיעין" aria-describedby="city-err"><span aria-hidden="true" class="qm">?"</span></span>
+          <span class="cityg"><span aria-hidden="true">מומלצים ב</span>
+          <span class="blank city"><label for="city" class="sr-only">עיר</label><input id="city" name="city" type="text" autocomplete="address-level2" maxlength="40" required placeholder="לדוגמה: מודיעין" aria-describedby="city-err"><span aria-hidden="true" class="qm">?"</span></span></span>
         </div>
         <span class="ask-hint" id="category-hint">התחום ברבים, כמו שלקוח שואל: חשמלאים, קוסמטיקאיות, עורכי דין.</span>
         <div class="err" id="category-err" hidden></div>
         <div class="err" id="city-err" hidden></div>
         <ol class="names" aria-hidden="true">
-          <li><b>1.</b><span class="nx">עסק אחר</span></li>
-          <li><b>2.</b><span class="nx">עסק אחר</span></li>
-          <li><b>3.</b><span class="nx">עסק אחר</span></li>
+          <li><b>1.</b><i></i></li>
+          <li><b>2.</b><i></i></li>
+          <li><b>3.</b><i></i></li>
         </ol>
         <div class="line"><b aria-hidden="true">4.</b><label for="business">שם העסק</label><input id="business" name="business" type="text" autocomplete="organization" maxlength="80" required placeholder="אתם?" aria-describedby="business-err"></div>
         <div class="err" id="business-err" hidden></div>
@@ -445,7 +455,7 @@ bdi{overflow-wrap:anywhere}form>*,.row>*{min-width:0}
         <span class="ask-hint" id="website-hint">אני קורא את האתר כמו שבוט של AI קורא אותו, ובודק אם ה-AI טועה בפרטים שלכם.</span>
         <div class="err" id="website-err" hidden></div>
         <div class="go-row"><button class="btn" id="go" type="submit">בדקו אותי</button></div>
-        <p class="proof-line"><span class="stamp out">31/100</span><span>ב-1 בדצמבר 2026 הרצתי את Listd על הסטודיו שלי, 3Shamrocks Studio. Gemini לא הזכיר אותי. <a href="#story-h">מה יצא</a></span></p>
+        <p class="proof-line"><span class="stamp out">31/100</span><span>ב-1 בדצמבר 2026 בדקתי כאן את הסטודיו שלי. ה-AI לא הזכיר אותי.</span></p>
         <p class="fine">חינם ובלי הרשמה, עד 3 בדיקות ביום, לוקח עד שתי דקות. מה שתקלידו נשלח ל-Google (<a href="#privacy">פרטים</a>).</p>
       </form>
       <div id="status" role="status" aria-live="polite">
@@ -455,25 +465,18 @@ bdi{overflow-wrap:anywhere}form>*,.row>*{min-width:0}
       </div>
     </div>
 
-    <aside class="sample" id="sample" aria-label="דוגמה לתוצאה">
-      <span class="tag">דוגמה</span>
+    <aside class="sample" id="sample" aria-label="התוצאה האמיתית של 3Shamrocks Studio">
+      <span class="tag">תוצאה אמיתית</span>
       <div class="sheet">
         <span class="stamp big out" aria-hidden="true">לא ברשימה</span>
-        <p class="asked">שאלתי את Gemini:<q>מי רופאי שיניים מומלצים במודיעין?</q></p>
+        <p class="asked">שאלתי את Gemini:<q>מי מעצבי מותגים מומלצים במודיעין?</q></p>
         <ol class="list">
-          <li><span class="nm">מרפאה א׳</span></li>
-          <li><span class="nm">מרפאה ב׳</span></li>
-          <li><span class="nm">מרפאה ג׳</span></li>
-          <li class="out"><span class="nm">מרפאת שיניים כהן</span></li>
+          <li><span class="nm">עסק אחר</span></li>
+          <li><span class="nm">עסק אחר</span></li>
+          <li class="out"><span class="nm" dir="ltr">3Shamrocks Studio</span></li>
         </ol>
       </div>
-      <div class="panel">
-        <ul class="checks3">
-          <li><div class="sm-row"><span class="t">הרשימה</span><span class="s">לא הופעתם<small>ה-AI המליץ על 3 אחרים</small></span></div></li>
-          <li><div class="sm-row"><span class="t">ההיכרות</span><span class="s">מכיר חלקית<small>יודע את השם, לא את השירותים</small></span></div></li>
-          <li><div class="sm-row"><span class="t">הדיוק</span><span class="s">טעות בשירותים<small>אמר הלבנת שיניים, באתר כתוב יישור שיניים</small></span></div></li>
-        </ul>
-      </div>
+      <div class="panel real-sc"><b dir="ltr">31/100</b><span>הסטודיו שלי, 1 בדצמבר 2026. עיצוב מותגים 20 שנה, ובכל זאת בחוץ. בלי שמות העסקים האחרים.</span></div>
     </aside>
   </div>
 
