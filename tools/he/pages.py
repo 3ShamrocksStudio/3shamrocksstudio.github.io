@@ -29,10 +29,11 @@ def row(c,name,url,what,k,b,a,bl,al): return f'''      <li class="reveal" style=
 ROWS=[
 ('#9b59f7','דף הפרויקטים הרפואיים','/work/healthtech.html','לשוניות שקורא מסך לא הבין. נתתי לכל אחת שם ותפקיד בקוד.','נגישות, בטלפון','87','100','https-3shamrocks-com-work-healthtech-html/7z308vrjm4woybp6f83slm','https-3shamrocks-com-work-healthtech-html/38g3qunqk393yj6kuuduq5'),
 ('#2fb7c9','דף הבית','/','הכותרת חיכתה לגופנים. עכשיו התוכן הראשי מופיע אחרי 1.7 שניות במקום 3.9.','מהירות, בטלפון. לפני התיקון 84 עד 93, אחריו 99 עד 100','84','100','https-3shamrocks-com/ldwshngfln1j46knxu2mzv','https-3shamrocks-com/9ju2y7m990tcp5wx03vmw2'),
-('#8be36a','המדריך של Listd','/listd/guide/guide.html','הכותרות היו בסדר לא נכון ולא היה אזור תוכן ראשי.','נגישות, בטלפון','93','100','https-3shamrocks-com-listd-guide-guide-html/ui2gr2dj3kmub56z07a301','https-3shamrocks-com-listd-guide-guide-html/o9vgmqdp21uws8rf0ljfml'),
+('#ffd12e','דף הפרויקט של SH&#10017;MER','/work/shomer.html','הרשימות והלשוניות נבנו בקוד בצורה שקורא מסך לא הבין. בניתי אותן מחדש.','נגישות, בטלפון','82','100','https-3shamrocks-com-work-shomer-html/47yxq2ry3g46grjpqjhz3m','https-3shamrocks-com-work-shomer-html/3dpd5ihjibmkpv4zaybdt9'),
+('#8be36a','המדריך של Listd','/listd/guide/guide.html','הכותרות היו בסדר לא נכון ולא היה אזור תוכן ראשי.','נגישות, בטלפון','93','100','https-3shamrocks-com-listd-guide-guide-html/ui2gr2dj3kmub56z07a301','https-3shamrocks-com-listd-guide-guide-html/4monveghrzn5kz305e9ze5'),
 ('#ffffff','Curb, בדיקת נגישות באנגלית','/curb/','שורת טקסט אחת הייתה חלשה מדי על הרקע.','נגישות, בטלפון','97','100','https-3shamrocks-com-curb/axu24s30ns59fp0fshf4t9','https-3shamrocks-com-curb/sm0pbcyfsvwsroqnvh3vid'),
 ]
-ALL=[('דף הבית באנגלית','/'),('דף הבית בעברית','/he/'),('על הסטודיו','/about/'),('החנות','/shop/'),('Launch Sprint','/sprint/'),('Listd','/listd/'),('Curb','/curb/'),('בדיקת עסק','/check/'),('בדיקת נגישות','/a11y/'),('הנגשת אתר','/a11y/fix/'),('עבודות רפואיות','/work/healthtech.html')]
+ALL=[('דף הבית באנגלית','/'),('דף הבית בעברית','/he/'),('על הסטודיו','/about/'),('החנות','/shop/'),('Launch Sprint','/sprint/'),('Listd','/listd/'),('Curb','/curb/'),('בדיקת עסק','/check/'),('בדיקת נגישות','/a11y/'),('הנגשת אתר','/a11y/fix/'),('עבודות רפואיות','/work/healthtech.html'),('מיתוג למרפאות','/he/health/'),('המדריך של Listd','/listd/guide/guide.html'),('Chore Royale','/work/chore-royale.html'),('LickPick','/work/lickpick.html'),('SH&#10017;MER','/work/shomer.html')]
 SITES='''<!-- SITES: before and after -->
 <section id="sites" aria-labelledby="st-h">
   <div class="wrap">
