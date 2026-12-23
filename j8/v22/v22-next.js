@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '24.2.3', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '24.2.4', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -198,8 +198,8 @@
     var x = k.extra || {}; if (!x.steps || !x.steps.length) return [k];
     var yn = x.steps.filter(function (st) { return /^Say yes or no to /.test(st.t); });
     var L = yn.length > 1 ? x.steps.filter(function (st) { return yn.indexOf(st) < 0; }) : x.steps.slice();
-    if (yn.length > 1) L.push({ id: 'answers', t: 'Answer ' + yn.length + ' yes-or-no questions in the SH\u2721MER chat', min: yn.length, due: yn.map(function (st) { return st.due; }).filter(Boolean).sort()[0] || null, why: 'The SH\u2721MER launch and the first Command sales wait on these answers.', about: yn.map(function (st) { return st.t.replace(/^Say yes or no to /, '').replace(/ going live$/, ''); }), link: yn[0].link, lt: 'Open the SH\u2721MER chat' });
-    return L.map(function (st) { return { id: k.id + ':' + st.id, project_id: k.project_id, title: st.t, minutes: st.min, sub: st.sub || null, link: st.link, link_text: st.lt, why: st.why, owner: k.owner, status: k.status, due: st.due, sev: k.sev, extra: { step_of: k.id, about: st.about || null } }; });
+    if (yn.length > 1) L.push({ blocks: false, id: 'answers', t: 'Answer ' + yn.length + ' yes-or-no questions in the SH\u2721MER chat', min: yn.length, due: yn.map(function (st) { return st.due; }).filter(Boolean).sort()[0] || null, why: 'The SH\u2721MER launch and the first Command sales wait on these answers.', about: yn.map(function (st) { return st.t.replace(/^Say yes or no to /, '').replace(/ going live$/, ''); }), link: yn[0].link, lt: 'Open the SH\u2721MER chat' });
+    return L.map(function (st) { return { id: k.id + ':' + st.id, project_id: k.project_id, title: st.t, minutes: st.min, sub: st.sub || null, how: st.how || null, link: st.link, link_text: st.lt, why: st.why, owner: k.owner, status: k.status, due: st.due, sev: k.sev, extra: { step_of: k.id, about: st.about || null, blocks: !!st.blocks } }; });
   }
   function steps() { return memo('steps', steps0); }
   function steps0() {
@@ -682,7 +682,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
      Leads that answered and wait on him come first. No money anywhere. Stages and their sources:
      checked, held back = email drafts with extra.no_send (checked against the business's site, waiting for their send day or his tick);
      waiting for your OK = email drafts ready to approve; sent this week = drafts sent in the last 7 days; answered, offer out, clients = j8_deals by stage. */
-  var LST = [['ans', 'Answered'], ['off', 'Offer out'], ['cli', 'Clients']];   /* 24.2.0: draft and send counts left out, they did not match the mail sent by hand */
+  var LST = [['ans', 'In follow-up'], ['off', 'Offer out'], ['cli', 'Clients']];   /* 24.2.0: draft and send counts left out, they did not match the mail sent by hand */
   function leadsData() { return memo('leadsD', function () {
     var AL = safe(function () { return J().approvals.list(); }, []) || [];
     var em = AL.filter(function (a) { return (!a.status || a.status === 'pending') && a.kind === 'email' && a.source !== 'j8nix-app'; });
@@ -1104,7 +1104,9 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
   /* 24.1.0 (23 Dec 2026, the coordinator after Dave's 16:15 message): every line on this screen must be true today.
      A step marked extra.home_hide stays in the data but not here; a step with extra.steps shows one line per step;
      a date shows only while it is still a real deadline (today or later); no batch of drafts asks here, approvals stay in the chat. */
-  function h2Chip(d) {
+  function h2Chip(d, k) {
+    var bl = k && k.extra && k.extra.blocks;
+    if (bl) { var dd0 = isNaN(d) ? NaN : day(d), td1 = day(Date.now()); return '<span class="chip late">Launch waits' + (isNaN(dd0) || dd0 < td1 ? '' : dd0 === td1 ? ', today' : dd0 === day(Date.now() + 864e5) ? ', tomorrow' : ', ' + esc(dShort(d))) + '</span>'; }
     if (isNaN(d)) return '';
     var td = day(Date.now()), dd = day(d);
     if (dd < td) return '';
@@ -1161,14 +1163,14 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
   }
   function h2Off(d) {
     var x = d.extra || {}, due = t(d.next_due_at), pj = short(projName(d.product) || '');
-    return '<li><div class="row r2 static"><span class="dot up"></span><span class="ttl" dir="auto"><bdi dir="auto">' + esc(leadWho(d)) + '</bdi>' + subLine('', cut(clean(d.next_step || 'Offer sent. Waiting for an answer.'), 80)) + '</span><span class="chip plain">' + (isNaN(due) || day(due) < day(Date.now()) ? 'Waiting' : 'Team checks ' + esc(dShort(due))) + '</span></div></li>';
+    return '<li><div class="row r2 static"><span class="dot up"></span><span class="ttl" dir="auto"><bdi dir="auto">' + esc(leadWho(d)) + '</bdi>' + (d.next_step ? '<span class="sub wrap" dir="auto">' + esc(clean(d.next_step)) + '</span>' : subLine('', 'Offer sent. Waiting for an answer.')) + '</span><span class="chip plain">' + (isNaN(due) || day(due) < day(Date.now()) ? 'Waiting' : 'Team checks ' + esc(dShort(due))) + '</span></div></li>';
   }
   function h2Wait(w) {   /* a step or batch that waits on you, with its project and why */
     var x = w.x, k = x.k, key = 'h2:' + k.id, op = !!S.open[key];
     var why = w.b ? w.n + (w.n === 1 ? ' email to a lead, ready to read' : ' emails to leads, ready to read') : k.sub ? k.sub : k.minutes ? 'about ' + k.minutes + ' min of yours' : '';
     var tg = op ? target(k.link, k.project_id, k.link_text) : null;
-    return '<li><button type="button" class="row r2" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (x.today ? 'you' : 'up') + '"></span><span class="ttl" dir="auto">' + esc(tShow(k)) + subLine(short(projName(k.project_id) || ''), why) + '</span>' + h2Chip(x.d) + chev() + '</button>'
-      + (op ? (w.b ? det3('<p>Read the ' + w.n + (w.n === 1 ? ' email' : ' emails') + (!isNaN(w.go) ? '. They go out ' + esc(whenTxt(w.go)) + ' once you approve.' : ' and approve the ones that fit.') + '</p>', h2WhyT(k) || 'These emails bring new leads. Nothing goes out until you approve.', batchBtn(w, 'pri')) : det3(k.extra && k.extra.step_of ? (k.extra.about ? '<ul class="hsteps ab">' + k.extra.about.map(function (a) { return '<li>' + esc(a.charAt(0).toUpperCase() + a.slice(1)) + '</li>'; }).join('') + '</ul>' : '') : h2How(k, tg), h2WhyT(k) || 'Only you can do this, and ' + (short(projName(k.project_id) || '') || 'the project') + ' waits on it.', h2Btn(k, tg), k.extra && k.extra.about ? 'About' : '')) : '') + '</li>';
+    return '<li><button type="button" class="row r2" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (x.today ? 'you' : 'up') + '"></span><span class="ttl" dir="auto">' + esc(tShow(k)) + subLine(short(projName(k.project_id) || ''), why) + '</span>' + h2Chip(x.d, k) + chev() + '</button>'
+      + (op ? (w.b ? det3('<p>Read the ' + w.n + (w.n === 1 ? ' email' : ' emails') + (!isNaN(w.go) ? '. They go out ' + esc(whenTxt(w.go)) + ' once you approve.' : ' and approve the ones that fit.') + '</p>', h2WhyT(k) || 'These emails bring new leads. Nothing goes out until you approve.', batchBtn(w, 'pri')) : det3(k.extra && k.extra.step_of ? (k.how ? '<ol class="hsteps">' + k.how.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ol>' : k.extra.about ? '<ul class="hsteps ab">' + k.extra.about.map(function (a) { return '<li>' + esc(a.charAt(0).toUpperCase() + a.slice(1)) + '</li>'; }).join('') + '</ul>' : '') : h2How(k, tg), h2WhyT(k) || 'Only you can do this, and ' + (short(projName(k.project_id) || '') || 'the project') + ' waits on it.', h2Btn(k, tg), k.how ? 'How' : k.extra && k.extra.about ? 'About' : '')) : '') + '</li>';
   }
   function h2WhyT(k) { var y = clean(k.why || (k.extra || {}).why || '').split(/(?<=[.!?])\s/)[0]; return y && y.length < 160 && !/audit|Duet task/i.test(y) ? y : ''; }
   function h2How(k, tg) {   /* the step's parts, as a numbered list when it has them */
@@ -1188,8 +1190,8 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var nx = R.filter(function (r) { return r.enabled && (r.extra || {}).cron; }).map(function (r) { return { r: r, at: nextFire(r.extra.cron, now) }; }).filter(function (x) { return x.at; }).sort(function (a, b) { return a.at - b.at; })[0];
     var L = done.map(function (x) { return '<li><b>' + esc(whenCap(t(x.ended || x.started)).replace(/^Today /, '')) + '</b><span><em>' + esc(AN[x.arm] || 'A helper') + ':</em> ' + esc(plainRun(x.arm || '', x.summary)) + '</span></li>'; });
     var PS = projAll().filter(function (p) { return !p.hidden && grp(p) === 'active' && stg(p); }).map(function (p) { return { p: p, g: stg(p), you: h2Next(p).you }; }).sort(function (a, b) { var ra = Number((a.p.extra || {}).moving_rank) || 99, rb = Number((b.p.extra || {}).moving_rank) || 99; return ra - rb || (b.g.i / b.g.N) - (a.g.i / a.g.N); }).slice(0, 3);
-    if (PS.length) return '<ul class="list mov">' + PS.map(function (o) { return (function () { var key = 'mv:' + o.p.id, op = !!S.open[key], mv = moved(o.p); return '<li class="mv1"><button type="button" class="row r2" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot up"></span><span class="ttl" dir="auto">' + esc(short(o.p.name)) + subLine('', cut(clean(plainP(noStamp(o.p.now || ''))).split(/(?<=[.!?])\s/)[0] || you2(h2Next(o.p).t), 90)) + '</span>' + chev() + '</button>'
-      + (op ? det3('<p>' + esc(nothing(o.p.now) ? '' : cut(clean(tidy(plainP(noStamp(o.p.now)))), 220)) + '</p>' + (h2Next(o.p).t ? '<p class="d3s">' + (h2Next(o.p).you ? 'Your next step: ' : 'Team next: ') + esc(you2(h2Next(o.p).t)) + '</p>' : ''), '', '<a class="btn" href="#full" data-x="goproj" data-id="' + esc(o.p.id) + '">Open the project</a>', 'Status') : '') + '</li>'; })(); }).join('') + '</ul>';
+    if (PS.length) return '<ul class="list mov">' + PS.map(function (o) { return (function () { var key = 'mv:' + o.p.id, op = !!S.open[key], mv = moved(o.p); return '<li class="mv1"><button type="button" class="row r2" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot up"></span><span class="ttl" dir="auto">' + esc(short(o.p.name)) + (op ? '' : subLine('', cut(clean(plainP(noStamp(o.p.now || ''))).split(/(?<=[.!?])\s/)[0] || you2(h2Next(o.p).t), 90))) + '</span>' + chev() + '</button>'
+      + (op ? det3('<p>' + esc(nothing(o.p.now) ? '' : cut(clean(tidy(plainP(noStamp(o.p.now)))), 220)) + '</p>' + (h2Next(o.p).t && !h2Next(o.p).you ? '<p class="d3s">' + ('Team next: ') + esc(you2(h2Next(o.p).t)) + '</p>' : ''), '', '<a class="btn" href="#full" data-x="goproj" data-id="' + esc(o.p.id) + '">Open the project</a>', 'Status') : '') + '</li>'; })(); }).join('') + '</ul>';
     var PM = projAll().filter(function (p) { return !p.hidden && (grp(p) === 'active' || grp(p) === 'waiting'); }).map(function (p) { return { p: p, m: moved(p) }; }).filter(function (o) { return !isNaN(o.m.ts) && now - o.m.ts < 3 * DAY; }).sort(function (a, b) { return b.m.ts - a.m.ts; }).slice(0, 2);
     L = PM.map(function (o) { return '<li><b>' + esc(dShort(o.m.ts)) + '</b><span><em>' + esc(short(o.p.name)) + ':</em> ' + esc(cut(o.m.label || o.m.what, 90)) + '</span></li>'; }).concat(L).slice(0, 3);
     if (nx) L.push('<li><b>' + esc(whenCap(nx.at)) + '</b><span><em>Next:</em> ' + esc(AN[nx.r.arm] || clean(nx.r.name || 'A helper')) + '</span></li>');
