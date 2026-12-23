@@ -234,7 +234,7 @@
       <section class="state" id="soon" hidden aria-live="polite">
         <svg class="ico" viewBox="0 0 52 52" aria-hidden="true" style="color:var(--ink);--duo:var(--g3);--hexf:rgba(224,168,40,.14);--hexs:rgba(224,168,40,.55);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><use href="#hex"/><use href="#i-alert" x="10" y="10" width="32" height="32"/></svg>
         <h2 id="soon-h">שלחו את הבקשה במייל</h2>
-        <p id="soon-p">הבקשה עוד לא נשלחה, ולא נאסף שום פרט תשלום. שלחו אותה מתיבת המייל שלכם, ודייב יחזור אליכם בתוך יום עסקים עם הצעת מחיר מסודרת.</p>
+        <p id="soon-p">הבקשה עוד לא נשלחה, ולא נאסף שום פרט תשלום. שלחו אותה מתיבת המייל שלכם, ודייב מרקוביץ׳ יחזור אליכם בתוך יום עסקים עם הצעת מחיר מסודרת.</p>
         <div class="acts">
           <a class="btn" id="soon-mail" href="#" data-track="lead_order_email">שליחת הבקשה במייל</a>
           <button type="button" class="btn-ghost" id="soon-copy">העתקת סיכום הבקשה</button>
@@ -427,7 +427,7 @@
       if(r!=='placeholder'){ free(); return; }
       return SC.sendRequest({kind:o.plan==='pilot'?'pilot':'licence',name:o.contact,org:o.org,role:o.role,email:o.email,phone:o.phone,
         notes:o.plan_name+' · '+ils(o.total)+' כולל מע"מ · משלם: '+o.payer+' · תושבים: '+o.residents+(o.credit?' · קיזוז פיילוט '+ils(o.credit):'')}).then(function(saved){ free();
-      if(saved){ $('soon-h').textContent='הבקשה התקבלה'; $('soon-p').textContent='דייב יחזור אליכם בתוך יום עסקים עם הצעת מחיר מסודרת והתנאים הסופיים. לא נאסף שום פרט תשלום, והבקשה לא מחייבת אתכם.'; $('soon-mail').hidden=true; }
+      if(saved){ $('soon-h').textContent='הבקשה התקבלה'; $('soon-p').textContent='דייב מרקוביץ׳ יחזור אליכם בתוך יום עסקים עם הצעת מחיר מסודרת והתנאים הסופיים. לא נאסף שום פרט תשלום, והבקשה לא מחייבת אתכם.'; $('soon-mail').hidden=true; }
       SC.track('order_request',{plan:o.plan,saved:saved});
       hideAll(); $('soon').hidden=false; stepper(3);
       $('soon-mail').href=SC.mailto('בקשה להצעת מחיר SH✡MER Command · '+o.org, orderText(o)+'\nנשמח להצעת מחיר.\n');
