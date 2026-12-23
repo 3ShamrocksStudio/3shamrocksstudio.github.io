@@ -600,3 +600,8 @@ img.plogo{background:#fff;border:1px solid var(--line-2);padding:2px;box-sizing:
 .hsteps li::before{content:counter(hs);position:absolute;left:10px;top:9px;width:22px;height:22px;border-radius:50%;background:var(--royal);color:#fff;font:800 12px/22px "Heebo",sans-serif;text-align:center}
 .hhead{margin:0 0 8px;color:var(--ink-2)}
 .nxr{background:none;border:0;padding:0;color:var(--ink-3)}
+.h2cnt{margin:-4px 0 8px;font-size:13px;color:var(--ink-3)}
+.h2why{margin:0 0 10px}
+.dl.mov li.mv1{display:block;padding:10px 14px}.dl.mov li.mv1 em{font-style:normal;font-weight:800;color:var(--ink)}
+@media (min-width:900px){.h2g{grid-template-areas:"money waits" "moving waits";grid-template-rows:auto 1fr}}
+.soonl li.dh{list-style:none}

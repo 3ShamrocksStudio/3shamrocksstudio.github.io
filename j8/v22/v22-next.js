@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '24.0.5', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '24.0.6', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -1110,8 +1110,9 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var why = w.b ? w.n + (w.n === 1 ? ' email to a lead, ready to read' : ' emails to leads, ready to read') : k.minutes ? 'about ' + k.minutes + ' min of yours' : '';
     var tg = op ? target(k.link, k.project_id, k.link_text) : null;
     return '<li><button type="button" class="row r2" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (x.late || x.old ? 'late' : x.today ? 'you' : 'up') + '"></span><span class="ttl" dir="auto">' + esc(tShow(k)) + subLine(short(projName(k.project_id) || ''), why) + '</span>' + whenChip(x) + chev() + '</button>'
-      + (op ? '<div class="det" dir="auto">' + (w.b ? '<p>' + esc(wWhy(w)) + '</p><div class="acts">' + batchBtn(w, 'pri') + '</div>' : stepBody(k, tg, true)) + '</div>' : '') + '</li>';
+      + (op ? '<div class="det" dir="auto">' + (w.b ? '<p>' + esc(wWhy(w)) + '</p><div class="acts">' + batchBtn(w, 'pri') + '</div>' : h2Why(k) + stepBody(k, tg, false)) + '</div>' : '') + '</li>';
   }
+  function h2Why(k) { var y = clean(k.why || (k.extra || {}).why || '').split(/(?<=[.!?])\s/)[0]; return y && y.length < 160 && !/audit|Duet task/i.test(y) ? '<p class="h2why"><b>Why it matters:</b> ' + esc(y) + '</p>' : ''; }
   function h2Moving() {
     var now = Date.now(), RU = safe(function () { return J().runs.list(); }, []) || [], R = safe(function () { return J().routines.list(); }, []) || [];
     var AN = {}; R.forEach(function (r) { if (r.arm) AN[r.arm] = safe(function () { return rname(r); }, '') || clean(r.name || r.arm); });
@@ -1119,7 +1120,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var nx = R.filter(function (r) { return r.enabled && (r.extra || {}).cron; }).map(function (r) { return { r: r, at: nextFire(r.extra.cron, now) }; }).filter(function (x) { return x.at; }).sort(function (a, b) { return a.at - b.at; })[0];
     var L = done.map(function (x) { return '<li><b>' + esc(whenCap(t(x.ended || x.started)).replace(/^Today /, '')) + '</b><span><em>' + esc(AN[x.arm] || 'A helper') + ':</em> ' + esc(plainRun(x.arm || '', x.summary)) + '</span></li>'; });
     var PS = projAll().filter(function (p) { return !p.hidden && grp(p) === 'active' && stg(p); }).map(function (p) { return { p: p, g: stg(p), you: nextStep(p).you }; }).sort(function (a, b) { return (b.g.i / b.g.N) - (a.g.i / a.g.N); }).slice(0, 3);
-    if (PS.length) return '<ul class="dl mov">' + PS.map(function (o) { return '<li><b>' + esc(o.g.ST[o.g.i]) + '<small>' + (o.g.i + 1) + ' of ' + o.g.N + '</small></b><span><em>' + esc(short(o.p.name)) + ':</em> ' + esc(cut((o.you ? 'You next: ' : 'Team next: ') + nextStep(o.p).t, 80)) + '</span></li>'; }).join('') + '</ul>' + (nx ? '<p class="nxr">Next helper run: ' + esc(whenCap(nx.at)) + ', ' + esc(AN[nx.r.arm] || clean(nx.r.name || 'a helper')) + '</p>' : '');
+    if (PS.length) return '<ul class="dl mov">' + PS.map(function (o) { return '<li class="mv1"><span><em>' + esc(short(o.p.name)) + '</em> ' + esc(cut((o.you ? 'your next step: ' : 'the team is doing: ') + nextStep(o.p).t, 90)) + '</span></li>'; }).join('') + '</ul>' + (nx ? '<p class="nxr">Next helper run: ' + esc(whenCap(nx.at)) + ', ' + esc(AN[nx.r.arm] || clean(nx.r.name || 'a helper')) + '</p>' : '');
     var PM = projAll().filter(function (p) { return !p.hidden && (grp(p) === 'active' || grp(p) === 'waiting'); }).map(function (p) { return { p: p, m: moved(p) }; }).filter(function (o) { return !isNaN(o.m.ts) && now - o.m.ts < 3 * DAY; }).sort(function (a, b) { return b.m.ts - a.m.ts; }).slice(0, 2);
     L = PM.map(function (o) { return '<li><b>' + esc(dShort(o.m.ts)) + '</b><span><em>' + esc(short(o.p.name)) + ':</em> ' + esc(cut(o.m.label || o.m.what, 90)) + '</span></li>'; }).concat(L).slice(0, 3);
     if (nx) L.push('<li><b>' + esc(whenCap(nx.at)) + '</b><span><em>Next:</em> ' + esc(AN[nx.r.arm] || clean(nx.r.name || 'A helper')) + '</span></li>');
@@ -1137,15 +1138,15 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     if (PUSHBTN) h += pushLine();
     h += '<div class="h2g">';
     h += '<section class="sec h2s money"><h2>Money today</h2>' + (you.length || L.off.length ? '<ul class="list">' + you.map(h2Lead).join('') + h2Offers(L) + '</ul>' : '<p class="calm">No lead waits on you right now.</p>') + '</section>';
-    h += '<section class="sec h2s waits"><h2>Waits for you</h2>' + (w3.length ? '<ul class="list">' + w3.map(h2Wait).join('') + '</ul>' : '<p class="calm">Nothing waits on you.</p>')
-      + (restN > 0 ? '<a class="more2" href="#full">See everything that waits for you</a>' : '') + '</section>';
+    h += '<section class="sec h2s waits"><h2>Waits for you</h2>' + (W.length > 3 ? '<p class="h2cnt">The first 3 of ' + W.length + '</p>' : '') + (w3.length ? '<ul class="list">' + w3.map(h2Wait).join('') + '</ul>' : '<p class="calm">Nothing waits on you.</p>')
+      + (restN > 0 ? '<a class="more2" href="#full">See all ' + W.length + ' on the full home</a>' : '') + '</section>';
     h += '<section class="sec h2s moving"><h2>Moving</h2>' + h2Moving() + '</section>';
     h += '</div>';
     var mo = !!S.more['h2:more'];
     h += '<button type="button" class="more h2more" data-x="more" data-id="h2:more" aria-expanded="' + mo + '">' + chev() + (mo ? 'Hide leads, projects and your week' : 'Leads, projects and your week') + '</button>';
     if (mo) h += vPipe() + vProjHome() + '<div class="ops2">' + vDoing() + vSoon() + '</div>';
     h += notes('t:rq-1223-home2', 'What should change on this screen?', 'Tell me what to change');
-    h += '<p class="team1"><a href="#full">Open the full home</a><a href="#talk">Write to the team</a></p>';
+    h += '<p class="team1"><a href="#talk">Write to the team</a></p>';
     return h;
   }
 
@@ -1203,6 +1204,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     saveTyped();
   });
   function route() { var h = (location.hash || '#home').slice(1), sid = (/^today\/([\w-]{1,80})$/.exec(h) || [])[1]; if (sid) { h = 'today'; S.open['s:' + sid] = true; S.more.steps = true; }
+    if (h === 'home' || ROUTES.indexOf(h) < 0) { Object.keys(S.open).forEach(function (q) { if (/^(h2|ml|mo|h):/.test(q)) delete S.open[q]; }); delete S.more['h2:more']; }
     S.tab = ROUTES.indexOf(h) >= 0 ? h : 'home'; last = ''; var to = document.getElementById('toast'); if (to) to.className = 'toast'; render(true); var el = sid && document.querySelector('[data-id="s:' + sid + '"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' }); else window.scrollTo(0, 0); }
 
   /* ---------- actions ---------- */
