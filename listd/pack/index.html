@@ -116,7 +116,7 @@ bdi{overflow-wrap:anywhere}form>*,.row>*{min-width:0}
 
 <main class="wrap" id="main">
   <div class="paid"><h1 id="h">חבילת התיקון שלכם</h1><span class="stamp" id="paid" hidden>שולם</span></div>
-  <p class="muted" id="lead">מזינים את מפתח הרישיון מהקבלה של Gumroad, והחבילה נפתחת כאן. עוד לא קניתם? <a href="#sample">ככה נראית חבילה אמיתית</a>.</p>
+  <p class="muted" id="lead">מזינים את מפתח הרישיון מהקבלה של Gumroad, והחבילה נפתחת כאן. עוד לא קניתם? <a href="#sample">ככה נראית חבילה לדוגמה</a>.</p>
 
   <div id="who" class="who" hidden></div>
 
@@ -265,7 +265,7 @@ function sample(){
   token="sample";$("fail").hidden=true;["who","tok-form","key-form","help"].forEach(function(i){$(i).hidden=true;});
   fetch("sample.json").then(function(r){return r.json();}).then(function(j){
     $("h").textContent="ככה נראית חבילת תיקון";document.title="Listd | חבילת תיקון לדוגמה";
-    $("lead").innerHTML="זו החבילה האמיתית של הסטודיו שלי, 3Shamrocks Studio. ציון 47 מתוך 100, ולא ברשימה. היא נוצרה מהבדיקה ומדף הבית שלי ב-23.12.2026, ותיקנתי בה רק את האיות של השם שלי. שלכם תיכתב מהבדיקה ומהאתר שלכם.";
+    $("lead").innerHTML="<strong>דוגמה של מה שיש בפנים.</strong> החבילה הזאת נכתבה לסטודיו שלי, 3Shamrocks Studio, מדף הבית שלו ב-23.12.2026, בלי חלק הציון. תיקנתי בה רק את האיות של השם שלי. שלכם תיכתב מהבדיקה ומהאתר שלכם.";
     render(j,null);
   }).catch(function(){fail(MSG.network);});
 }
