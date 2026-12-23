@@ -360,6 +360,9 @@ body{background:#1F1856}
 .hx-me p{margin:0;font-size:16px;line-height:1.5;color:#f6f4ff}
 .hx-me b{display:block;font-size:17px;color:#F5C84B;margin-bottom:2px}
 .hx-me{flex-direction:column;align-items:flex-start;gap:6px}.hx-me .hx-src{font-size:13px;line-height:1.45;color:#cfc9f2}.hx-me .hx-src a{color:#8BE36A;text-decoration:underline}
+.hx-me b{display:inline;font-size:inherit;color:#fff;margin:0}.hx-me .hx-src{font-size:16px;line-height:1.5;color:#f6f4ff}.hx-me .hx-src em{font-style:normal;font-weight:800;color:#F5C84B}.hx-me .hx-src a{font-size:13px;color:#8BE36A}
+@media(min-width:981px){.hx-me{width:var(--scf,100%);max-width:none;margin-inline:auto;box-sizing:border-box}}
+.nav-cta{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}.nav-cta:hover{background:rgba(139,227,106,.18);color:#fff}
 @media(max-width:700px){.hx-me{margin:6px 0 16px}.hx-me p{font-size:15px}}
 </style>
 </head>
@@ -408,9 +411,8 @@ body{background:#1F1856}
     </div>
 
       <div class="hx-me" style="grid-area:proof">
-        <p><b><span data-en>Dave Markovich, brand and product designer</span><span data-he>דייב מרקוביץ׳, מעצב מותגים ומוצרים</span></b>
-        <span data-en>20+ years of brand and product design. I led the app design and the brand for <bdi>VIBRANT</bdi>, and my design drove 68%+ retention.</span><span data-he>יותר מ-20 שנה של עיצוב מותגים ומוצרים. הובלתי את עיצוב האפליקציה ואת המותג של <bdi dir="ltr">VIBRANT</bdi>, והעיצוב שלי הצליח להביא <span class="nw">ל-<bdi dir="ltr">68%+ retention</bdi></span></span></p>
-        <p class="hx-src"><span data-en>Patients who used the app I designed ordered a first refill twice as often: <span class="nw">68% against 34%.</span></span><span data-he>מטופלים שהשתמשו באפליקציה שעיצבתי הזמינו מילוי ראשון פי שניים: <span class="nw"><bdi dir="ltr">68%</bdi> מול <bdi dir="ltr">34%</bdi>.</span></span> <a href="https://hcplive.com/view/stool-diary-app-aids-vibrating-capsule-compliance-efficacy-chronic-constipation" target="_blank" rel="noopener">HCPLive</a></p>
+        <p><span data-en><b>Dave Markovich</b>, brand and product designer for 20+ years. I led the app design and the brand for <bdi>VIBRANT</bdi>.</span><span data-he><b>דייב מרקוביץ׳</b>, מעצב מותגים ומוצרים כבר יותר מ-20 שנה. הובלתי את עיצוב האפליקציה ואת המותג של <bdi dir="ltr">VIBRANT</bdi>.</span></p>
+        <p class="hx-src"><span data-en>Patients who used the app I designed ordered a first refill twice as often: <span class="nw"><em>68%</em> against <em>34%</em>.</span></span><span data-he>מטופלים שהשתמשו באפליקציה שעיצבתי הזמינו מילוי ראשון פי שניים: <span class="nw"><em><bdi dir="ltr">68%</bdi></em> מול <em><bdi dir="ltr">34%</bdi></em>.</span></span> <a href="https://hcplive.com/view/stool-diary-app-aids-vibrating-capsule-compliance-efficacy-chronic-constipation" target="_blank" rel="noopener">HCPLive</a></p>
       </div>
     <div class="qx-panel" id="qx-panel">
       <div class="meter" id="meter" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span class="meter-n pxl" id="meter-n">0/5</span><span class="meter-bar" id="meter-bar" aria-hidden="true"></span></div>
@@ -682,7 +684,7 @@ function syncScene(changed){if(SC)SC.set(sceneState(Math.min(step,N)),changed);d
 function fitScene(){
   /* on 1x screens keep whole pixels (k x 288); on dense screens fill the column */
   var avail=scEl.clientWidth-8,dpr=devicePixelRatio||1,k=Math.floor(avail/288);
-  scEl.style.setProperty('--scf',(dpr<2&&k>=2)?(k*288+8)+'px':'100%');
+  var scf=(dpr<2&&k>=2)?(k*288+8)+'px':'100%';scEl.style.setProperty('--scf',scf);var hm=document.querySelector('.hx-me');if(hm)hm.style.setProperty('--scf',scf);
 }
 addEventListener('resize',fitScene);fitScene();
 
