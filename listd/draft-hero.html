@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Listd | בדקו אם ה-AI ממליץ עליכם</title>
 <meta name="description" content="לקוחות שואלים את ChatGPT ואת Gemini את מי להזמין. בדיקה חינם: האם ה-AI ממליץ על העסק שלכם, מה הוא יודע עליכם, ואיפה הוא טועה.">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://otkvebgrdiayjnqrytrn.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#FFE500">
@@ -111,6 +111,8 @@ input[aria-invalid="true"]{border-bottom-color:var(--out)!important}
 .go-row .btn{flex:1 1 auto}
 @media(min-width:600px){.go-row .btn{flex:0 0 auto}}
 .fine{font-size:14px;color:var(--muted);margin:10px 0 0}
+.paid{font-size:16px;font-weight:600;color:var(--ink);margin:12px 0 0;max-width:46ch}.paid a{font-weight:700}
+
 .notice{padding:12px 14px;background:var(--grey);font-weight:700;margin:12px 0 0;max-width:600px}
 .notice.bad{background:var(--paper);color:var(--out);box-shadow:inset 0 0 0 2px var(--out)}
 
@@ -394,26 +396,8 @@ summary.f-row::-webkit-details-marker{display:none}
 .fine-c{font-size:14px;color:var(--muted)}
 /* the verdict stamp sits top-left on the result sheet, clear of the struck-out row and the score */
 @media(min-width:600px){.result .sheet .stamp.big{top:18px;bottom:auto}.result .sheet .asked{padding-left:250px}}
+@media(min-width:600px){.story .sheet .stamp.big{top:18px;bottom:auto}.story .sheet .asked{padding-left:250px}.sample .sheet .stamp.big{font-size:34px}}
 bdi{overflow-wrap:anywhere}form>*,.row>*{min-width:0}
-
-.names li .nx{font-size:18px;color:#9a9a92;letter-spacing:.02em}
-.blank input::placeholder,.line input::placeholder{color:#8d8a7e;font-size:.72em}
-.proof-line{display:flex;align-items:center;gap:14px;margin:16px 0 0;font:500 15px/1.4 "IBM Plex Sans Hebrew",sans-serif}
-.proof-line .stamp{font-size:26px;flex:none;direction:ltr}
-.sample .sheet .stamp.big{top:auto!important;bottom:22px}
-@media(max-width:600px){.blank.city{flex:0 1 5.5em;min-width:5em}.ask{font-size:26px}}
-
-.names li i{height:14px!important;background:#cfcfc8!important}
-.blank input::placeholder,.line input::placeholder{color:#6b685e!important;font:500 17px "IBM Plex Sans Hebrew",sans-serif!important}
-.cityg{display:inline-flex;align-items:baseline;gap:8px;flex-wrap:nowrap;flex:1 1 12em}
-#go{width:100%;background:var(--ink);color:var(--hi);min-height:60px;font-size:24px}
-#go:hover{background:var(--stamp);color:#fff}
-.real-sc{display:flex;align-items:center;gap:16px;padding:18px 20px}
-.real-sc b{font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:800;font-size:54px;line-height:1;color:var(--out)}
-.real-sc span{font:500 15px/1.45 "IBM Plex Sans Hebrew",sans-serif}
-.sample .sheet .stamp.big{top:auto!important;bottom:16px!important}
-.names li i{display:block}.names li:nth-child(1) i{width:52%}.names li:nth-child(2) i{width:38%}.names li:nth-child(3) i{width:46%}
-@media(min-width:901px){.proof-line{display:none}}
 </style>
 <script src="/js/hits.js?v=h2" defer></script>
 </head>
@@ -421,6 +405,7 @@ bdi{overflow-wrap:anywhere}form>*,.row>*{min-width:0}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ink-edge" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <a class="skip" href="#check">דלגו לבדיקה</a>
 
+<script src="/season/season.js?v=1" data-brand="listd"></script>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="./" aria-label="Listd, דף הבית"><img src="/assets/brand-v3/listd/logo-on-yellow.png" alt="Listd" width="76" height="44"></a>
@@ -439,26 +424,26 @@ bdi{overflow-wrap:anywhere}form>*,.row>*{min-width:0}
         <p class="slip-q">לקוח שואל את ה-AI:</p>
         <div class="ask">
           <span aria-hidden="true">"מי</span>
-          <span class="blank"><label for="category" class="sr-only">התחום שלכם, ברבים</label><input id="category" name="category" type="text" maxlength="40" required placeholder="לדוגמה: רופאי שיניים" aria-describedby="category-hint category-err"></span>
-          <span class="cityg"><span aria-hidden="true">מומלצים ב</span>
-          <span class="blank city"><label for="city" class="sr-only">עיר</label><input id="city" name="city" type="text" autocomplete="address-level2" maxlength="40" required placeholder="לדוגמה: מודיעין" aria-describedby="city-err"><span aria-hidden="true" class="qm">?"</span></span></span>
+          <span class="blank"><label for="category" class="sr-only">התחום שלכם, ברבים</label><input id="category" name="category" type="text" maxlength="40" required placeholder="רופאי שיניים" aria-describedby="category-hint category-err"></span>
+          <span aria-hidden="true">מומלצים ב</span>
+          <span class="blank city"><label for="city" class="sr-only">עיר</label><input id="city" name="city" type="text" autocomplete="address-level2" maxlength="40" required placeholder="מודיעין" aria-describedby="city-err"><span aria-hidden="true" class="qm">?"</span></span>
         </div>
         <span class="ask-hint" id="category-hint">התחום ברבים, כמו שלקוח שואל: חשמלאים, קוסמטיקאיות, עורכי דין.</span>
         <div class="err" id="category-err" hidden></div>
         <div class="err" id="city-err" hidden></div>
         <ol class="names" aria-hidden="true">
-          <li><b>1.</b><i></i></li>
-          <li><b>2.</b><i></i></li>
-          <li><b>3.</b><i></i></li>
+          <li><b>1.</b><i style="width:52%"></i></li>
+          <li><b>2.</b><i style="width:38%"></i></li>
+          <li><b>3.</b><i style="width:46%"></i></li>
         </ol>
         <div class="line"><b aria-hidden="true">4.</b><label for="business">שם העסק</label><input id="business" name="business" type="text" autocomplete="organization" maxlength="80" required placeholder="אתם?" aria-describedby="business-err"></div>
         <div class="err" id="business-err" hidden></div>
-        <div class="line site"><b aria-hidden="true">5.</b><label for="website">האתר</label><input id="website" name="website" type="url" inputmode="url" autocomplete="url" maxlength="300" required placeholder="your-site.co.il" aria-describedby="website-hint website-err"></div>
+        <div class="line site"><b aria-hidden="true"></b><label for="website">האתר</label><input id="website" name="website" type="url" inputmode="url" autocomplete="url" maxlength="300" required placeholder="your-site.co.il" aria-describedby="website-hint website-err"></div>
         <span class="ask-hint" id="website-hint">אני קורא את האתר כמו שבוט של AI קורא אותו, ובודק אם ה-AI טועה בפרטים שלכם.</span>
         <div class="err" id="website-err" hidden></div>
         <div class="go-row"><button class="btn" id="go" type="submit">בדקו אותי</button></div>
-        <p class="proof-line"><span class="stamp out">31/100</span><span>ב-1 בדצמבר 2026 בדקתי כאן את הסטודיו שלי. ה-AI לא הזכיר אותי.</span></p>
-        <p class="fine">חינם ובלי הרשמה, עד 3 בדיקות ביום, לוקח עד שתי דקות. מה שתקלידו נשלח ל-Google (<a href="#privacy">פרטים</a>).</p>
+        <p class="paid">הציון בחינם. את התיקונים עצמם מקבלים בחבילת תיקון ב-490 ₪, שנבנית מהבדיקה שלכם. <a href="pack/#sample">ככה נראית חבילה אמיתית</a></p>
+        <p class="fine">הבדיקה חינם ובלי הרשמה, עד 3 ביום, עד שתי דקות. הציון ומה לתקן קודם מופיעים מיד, ושאר הדוח נפתח עם מייל. מה שתקלידו נשלח ל-Google (<a href="#privacy">פרטים</a>).</p>
       </form>
       <div id="status" role="status" aria-live="polite">
         <div class="loading" id="loading" hidden><span class="spin" aria-hidden="true"></span><span>שואל את Gemini שלוש פעמים, קורא את האתר ומדפיס את הרשימה<span id="secs"></span></span></div>
@@ -468,17 +453,23 @@ bdi{overflow-wrap:anywhere}form>*,.row>*{min-width:0}
     </div>
 
     <aside class="sample" id="sample" aria-label="התוצאה האמיתית של 3Shamrocks Studio">
-      <span class="tag">תוצאה אמיתית</span>
+      <span class="tag">תוצאה אמיתית: הסטודיו שלי</span>
       <div class="sheet">
         <span class="stamp big out" aria-hidden="true">לא ברשימה</span>
         <p class="asked">שאלתי את Gemini:<q>מי מעצבי מותגים מומלצים במודיעין?</q></p>
         <ol class="list">
-          <li><span class="nm">עסק אחר</span></li>
-          <li><span class="nm">עסק אחר</span></li>
-          <li class="out"><span class="nm" dir="ltr">3Shamrocks Studio</span></li>
+          <li><span class="bar" style="width:55%"></span><span class="sr-only">עסק אחר</span></li>
+          <li><span class="bar" style="width:40%"></span><span class="sr-only">עסק אחר</span></li>
+          <li class="out"><span class="nm" lang="en" dir="ltr">3Shamrocks Studio</span><em>לא ברשימה</em></li>
         </ol>
       </div>
-      <div class="panel real-sc"><b dir="ltr">31/100</b><span>הסטודיו שלי, 1 בדצמבר 2026. עיצוב מותגים 20 שנה, ובכל זאת בחוץ. בלי שמות העסקים האחרים.</span></div>
+      <div class="panel">
+        <ul class="checks3">
+          <li><div class="sm-row"><span class="t">הרשימה</span><span class="s">לא הופעתי<small>Gemini המליץ על שני עסקים אחרים</small></span></div></li>
+          <li><div class="sm-row"><span class="t">הציון</span><span class="s">עלה מ-31 ל-47<small>בדיקה ב-1 בדצמבר, ושוב ב-23 בדצמבר 2026</small></span></div></li>
+          <li><div class="sm-row"><span class="t">התיקון</span><span class="s">3 דברים לתקן קודם<small><a href="pack/#sample">חבילת התיקון שלי פתוחה כאן</a></small></span></div></li>
+        </ul>
+      </div>
     </aside>
   </div>
 
@@ -492,6 +483,7 @@ bdi{overflow-wrap:anywhere}form>*,.row>*{min-width:0}
     <h2 id="story-h">הרצתי את Listd על הסטודיו שלי</h2>
     <p>ב-1 בדצמבר 2026 בדקתי את 3Shamrocks Studio. שאלתי את Gemini מי מעצבי מותגים מומלצים במודיעין. הוא המליץ על שני עסקים אחרים, ואותי לא הזכיר.</p>
     <p>קיבלתי 31 מתוך 100. אני מעצב מותגים 20 שנה, ובכל זאת נשארתי בחוץ.</p>
+    <p>ב-23 בדצמבר בדקתי שוב. הציון עלה ל-47, ואני עדיין לא ברשימה. גם לי נשארו 3 דברים לתקן קודם, ו<a href="pack/#sample">חבילת התיקון שלי פתוחה כאן</a> לכל מי שרוצה לראות.</p>
     <div class="sheet proof">
       <span class="stamp big out" aria-hidden="true">לא ברשימה</span>
       <p class="asked">שאלתי את Gemini:<q>מי מעצבי מותגים מומלצים במודיעין?</q></p>
@@ -633,6 +625,7 @@ bdi{overflow-wrap:anywhere}form>*,.row>*{min-width:0}
     <span><a href="https://3shamrocks.com/">3Shamrocks Studio</a> | <a href="#privacy">פרטיות</a> | <a href="#a11y">נגישות</a></span>
   </div>
 </footer>
+<script src="/js/region.js?v=1"></script>
 <script>
 (function(){
 "use strict";
@@ -654,7 +647,11 @@ function setBuy(id,url,label){
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[aria-disabled="true"]');if(a)e.preventDefault();});
 
 function offBuy(id){var a=$(id);a.href="#plans";a.setAttribute("aria-disabled","true");a.removeAttribute("target");a.textContent="התשלום נפתח בקרוב";}
-fetch(API,{method:"GET"}).then(function(r){return r.json();}).then(function(j){
+// Google's terms: its free AI service isn't offered in the EU, the UK or Switzerland. Said before anyone fills in a form or pays.
+if(window.s3region){ready=false;$("not-ready").innerHTML='הבדיקה עוד לא פתוחה באזור שלכם: היא עובדת עם ה-AI של Google, ותנאי השימוש שלו לא מאפשרים לי להציע אותה שם. בינתיים אפשר לבדוק בחינם <a href="/a11y/">את נגישות האתר</a>.';$("not-ready").hidden=false;
+  ["go","site-go"].forEach(function(i){$(i).disabled=true;$(i).textContent="עוד לא פתוח באזור שלכם";});
+  ["buy-pack","buy-watch"].forEach(function(i){offBuy(i);$(i).textContent="עוד לא פתוח באזור שלכם";});}
+else fetch(API,{method:"GET"}).then(function(r){return r.json();}).then(function(j){
   if(!j||!j.ok)return;
   if(!j.ready){ready=false;$("not-ready").hidden=false;$("go").disabled=true;$("go").textContent="הבדיקה נפתחת בקרוב";}
   SHOP.pack=j.ready&&okShop(j.pack_url)?j.pack_url:null;
@@ -757,7 +754,7 @@ function render(j){
     h+='<ol class="list">';
     names.forEach(function(n){var nm=String(n.name||"");if(nm.length>=78)nm=nm.replace(/[\s,;:(\/-]+\S*$/,"")+"…";h+="<li"+(n.you?' class="you"':"")+'><span class="nm">'+esc(nm)+"</span>"+(n.you?"<em>זה אתם</em>":"")+"</li>";});
     if(!names.some(function(n){return n.you;}))h+='<li class="out"><span class="nm">'+esc(j.business)+"</span><em>"+(j.verdict==="edge"?"הוזכרתם, לא ברשימה":"לא ברשימה")+"</em></li>";
-    h+='</ol><p class="unver">השמות כמו שה-AI כתב אותם. לא בדקתי אותם. שאלתי עוד שני ניסוחים, והם בדוח למטה.</p>';
+    h+='</ol><p class="unver">השמות כמו שה-AI כתב אותם. לא בדקתי אותם. שאלתי עוד שני ניסוחים, והם בדוח למטה. התשובה היא מהידע של Gemini, בלי חיפוש חי, ו-ChatGPT יכול לענות אחרת.</p>';
   } else h+='<p>על הניסוח הזה ה-AI לא נתן רשימת שמות. שני ניסוחים נוספים בדוח למטה.</p>';
   h+='<p class="score-line"><span class="score-n" dir="ltr">'+esc(j.score)+'<small>/100</small></span> לפי '+esc(j.method||"שיטת רשימת האורחים™")+'. <a href="#method">איך זה מחושב</a></p></div>';
 
