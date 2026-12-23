@@ -75,6 +75,15 @@ Hanukkah 2026 stayed on 3shamrocks.com after it ended, and Dave had to point it 
 - Daily check: `.github/workflows/holiday-check.yml` runs `node ops/tools/holiday-check.mjs` at 00:17 Israel time and on every push. It fails, and opens a "Holiday look past its end date" issue, when a look is past its date or has no date.
 - After the holiday, the next session takes the holiday attributes and files out; the visitor never sees the old look in the meantime.
 
+## The season layer: one file, every site (23 Dec 2026)
+Seasonal looks on the live sites come from `season/season.js`. Do not build preview copies of pages any more.
+- Add a season: one entry in `SEASONS` (id, from, until, sign, copy per brand and language). Dates are Israel calendar days, and the look removes itself after the last day.
+- Keep a new season as `draft:true` until the independent review gives 90 or more. A draft shows only with `?season=YYYY-MM-DD` on the page.
+- Switch off: `ON=false` for every site, or delete the brand's line in the season for one site.
+- Each brand is drawn in its own material (studio lights, credits punch cards, accessibility braille, Listd printer paper, Curb tactile paving, check lab plate). Never one design in several colours.
+- After a change, raise `?v=` on the script line in the pages, run `node ops/tools/holiday-check.mjs .`, and look at 390, 834, 1024, 1366 and 1920 wide.
+- New Year 2027 runs 24 Dec to 4 Jan. Purim and Passover 2027 are in the file as drafts.
+
 ## Timing
 - Israeli LinkedIn: 08:30, Sunday to Thursday.
 - Israeli Instagram: 20:00 to 21:30.
