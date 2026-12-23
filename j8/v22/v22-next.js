@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '24.0.10', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '24.0.11', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -1093,9 +1093,9 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
   function det3(next, why, btn) { return '<div class="det d3" dir="auto">' + (next ? '<div class="d3n"><b>Next</b>' + next + '</div>' : '') + (why ? '<p class="d3w"><b>Why it matters</b>' + esc(why) + '</p>' : '') + (btn ? '<div class="acts">' + btn + '</div>' : '') + '</div>'; }
   function subLine(pj, why) { var a = [pj, why].filter(Boolean); return a.length ? '<span class="sub" dir="auto">' + esc(cut(a.join(': '), 110)) + '</span>' : ''; }
   function h2Lead(d) {   /* a lead that answered and waits on you: who, the project, why, one tap */
-    var key = 'ml:' + d.id, op = !!S.open[key], x = d.extra || {}, due = t(d.next_due_at), late = !isNaN(due) && due < Date.now() - 36e5;
-    var lk = x.link ? target(x.link, d.product, '') : null, pj = short(projName(d.product) || '');
-    return '<li><button type="button" class="row r2" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (late ? 'late' : 'you') + '"></span><span class="ttl" dir="auto"><bdi dir="auto">' + esc(leadWho(d)) + '</bdi>' + subLine(pj, 'they answered, your reply keeps it moving') + '</span>'
+    var key = 'ml:' + d.id, op = !!S.open[key], x = d.extra || {}, due = t(d.next_due_at), late = !isNaN(due) && day(due) < day(Date.now());
+    var lk = x.link ? target(x.link, d.product, '') : null, pj = short(projName(d.product) || ''), why0 = d.next_step ? cut(clean(d.next_step).split(/(?<=[.!?])\s/)[0], 70) : 'they answered, your reply keeps it moving';
+    return '<li><button type="button" class="row r2" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (late ? 'late' : 'you') + '"></span><span class="ttl" dir="auto"><bdi dir="auto">' + esc(leadWho(d)) + '</bdi>' + subLine(pj, why0) + '</span>'
       + '<span class="chip ' + (late ? 'late' : 'by') + '">' + (isNaN(due) ? 'Yours' : (late ? 'Late ' : 'Reply by ') + esc(dShort(due))) + '</span>' + chev() + '</button>'
       + (op ? det3(d.next_step ? '<p>' + esc(clean(d.next_step)) + '</p>' : '', x.why ? clean(x.why) : 'They answered. A reply while it is fresh is the shortest way to a paying client.', lk ? openBtn(lk, leadWho(d), 'pri') : '<a class="btn pri" href="#full">Open the lead</a>') : '') + '</li>';
   }
@@ -1114,7 +1114,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var why = w.b ? w.n + (w.n === 1 ? ' email to a lead, ready to read' : ' emails to leads, ready to read') : k.minutes ? 'about ' + k.minutes + ' min of yours' : '';
     var tg = op ? target(k.link, k.project_id, k.link_text) : null;
     return '<li><button type="button" class="row r2" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (x.late || x.old ? 'late' : x.today ? 'you' : 'up') + '"></span><span class="ttl" dir="auto">' + esc(tShow(k)) + subLine(short(projName(k.project_id) || ''), why) + '</span>' + whenChip(x) + chev() + '</button>'
-      + (op ? (w.b ? det3('<p>Read the ' + w.n + (w.n === 1 ? ' email' : ' emails') + (!isNaN(w.go) ? '. They go out ' + esc(whenTxt(w.go)) + ' once you approve.' : ' and approve the ones that fit.') + '</p>', h2WhyT(k) || 'These emails bring new leads. Nothing goes out until you approve.', batchBtn(w, 'pri')) : det3(h2How(k, tg), h2WhyT(k), h2Btn(k, tg))) : '') + '</li>';
+      + (op ? (w.b ? det3('<p>Read the ' + w.n + (w.n === 1 ? ' email' : ' emails') + (!isNaN(w.go) ? '. They go out ' + esc(whenTxt(w.go)) + ' once you approve.' : ' and approve the ones that fit.') + '</p>', h2WhyT(k) || 'These emails bring new leads. Nothing goes out until you approve.', batchBtn(w, 'pri')) : det3(h2How(k, tg), h2WhyT(k) || 'Only you can do this, and ' + (short(projName(k.project_id) || '') || 'the project') + ' waits on it.', h2Btn(k, tg))) : '') + '</li>';
   }
   function h2WhyT(k) { var y = clean(k.why || (k.extra || {}).why || '').split(/(?<=[.!?])\s/)[0]; return y && y.length < 160 && !/audit|Duet task/i.test(y) ? y : ''; }
   function h2How(k, tg) {   /* the step's parts, as a numbered list when it has them */
@@ -1135,7 +1135,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var L = done.map(function (x) { return '<li><b>' + esc(whenCap(t(x.ended || x.started)).replace(/^Today /, '')) + '</b><span><em>' + esc(AN[x.arm] || 'A helper') + ':</em> ' + esc(plainRun(x.arm || '', x.summary)) + '</span></li>'; });
     var PS = projAll().filter(function (p) { return !p.hidden && grp(p) === 'active' && stg(p); }).map(function (p) { return { p: p, g: stg(p), you: nextStep(p).you }; }).sort(function (a, b) { return (b.g.i / b.g.N) - (a.g.i / a.g.N); }).slice(0, 3);
     if (PS.length) return '<ul class="list mov">' + PS.map(function (o) { return (function () { var key = 'mv:' + o.p.id, op = !!S.open[key], mv = moved(o.p); return '<li class="mv1"><button type="button" class="row r2" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (o.you ? 'you' : 'up') + '"></span><span class="ttl" dir="auto">' + esc(short(o.p.name)) + subLine(o.you ? 'You next' : 'Team is on', cut(you2(nextStep(o.p).t), 60)) + '</span>' + chev() + '</button>'
-      + (op ? det3('<p>' + esc(you2(nextStep(o.p).t)) + '</p><p class="d3s">Stage: ' + esc(o.g.ST[o.g.i]) + ', ' + (o.g.i + 1) + ' of ' + o.g.N + (isNaN(mv.ts) ? '' : '. Last thing done ' + esc(dShort(mv.ts)) + ': ' + esc(cut(mv.label || mv.what, 90))) + '</p>', nothing(o.p.now) ? '' : cut(clean(tidy(plainP(noStamp(o.p.now)))), 200), '<a class="btn" href="#full">Open the project</a>') : '') + '</li>'; })(); }).join('') + '</ul>' + (nx ? '<p class="nxr">Next helper run: ' + esc(whenCap(nx.at)) + ', ' + esc(AN[nx.r.arm] || clean(nx.r.name || 'a helper')) + '</p>' : '');
+      + (op ? det3('<p>' + esc(you2(nextStep(o.p).t)) + '</p><p class="d3s">Stage: ' + esc(o.g.ST[o.g.i]) + ', ' + (o.g.i + 1) + ' of ' + o.g.N + (isNaN(mv.ts) ? '' : '. Last thing done ' + esc(dShort(mv.ts)) + ': ' + esc(cut(mv.label || mv.what, 90))) + '</p>', nothing(o.p.now) ? '' : cut(clean(tidy(plainP(noStamp(o.p.now)))), 200), '<a class="btn" href="#full" data-x="goproj" data-id="' + esc(o.p.id) + '">Open the project</a>') : '') + '</li>'; })(); }).join('') + '</ul>' + (nx ? '<p class="nxr">Next helper run: ' + esc(whenCap(nx.at)) + ', ' + esc(AN[nx.r.arm] || clean(nx.r.name || 'a helper')) + '</p>' : '');
     var PM = projAll().filter(function (p) { return !p.hidden && (grp(p) === 'active' || grp(p) === 'waiting'); }).map(function (p) { return { p: p, m: moved(p) }; }).filter(function (o) { return !isNaN(o.m.ts) && now - o.m.ts < 3 * DAY; }).sort(function (a, b) { return b.m.ts - a.m.ts; }).slice(0, 2);
     L = PM.map(function (o) { return '<li><b>' + esc(dShort(o.m.ts)) + '</b><span><em>' + esc(short(o.p.name)) + ':</em> ' + esc(cut(o.m.label || o.m.what, 90)) + '</span></li>'; }).concat(L).slice(0, 3);
     if (nx) L.push('<li><b>' + esc(whenCap(nx.at)) + '</b><span><em>Next:</em> ' + esc(AN[nx.r.arm] || clean(nx.r.name || 'A helper')) + '</span></li>');
@@ -1245,9 +1245,11 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     }
     if (x === 'pop') { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); openPop(b.getAttribute('href'), b.getAttribute('data-t') || 'J8NIX', b.getAttribute('data-full')); return; }
     if (x === 'open') { var was = !!S.open[id], top0 = b.getBoundingClientRect ? b.getBoundingClientRect().top : null; if (/^(h2|ml|mo|mv):/.test(id)) Object.keys(S.open).forEach(function (q) { if (/^(h2|ml|mo|mv):/.test(q)) delete S.open[q]; }); S.open[id] = !was; render(true);
-      var el2 = pg.querySelector('[data-id="' + id.replace(/"/g, '') + '"]'); if (el2 && el2.getBoundingClientRect && top0 != null) { var r = el2.getBoundingClientRect(); window.scrollBy(0, r.top - top0); r = el2.getBoundingClientRect(); if (r.top < 56) window.scrollBy(0, r.top - 72); }   /* 24.0.10: the row you tapped stays where it was */
+      var el2 = pg.querySelector('[data-id="' + id.replace(/"/g, '') + '"]'); if (el2 && el2.getBoundingClientRect && top0 != null) { var r = el2.getBoundingClientRect(); window.scrollBy(0, r.top - top0); r = el2.getBoundingClientRect(); if (r.top < 56) window.scrollBy(0, r.top - 72);
+        var dd = el2.nextElementSibling; if (dd && dd.getBoundingClientRect) { var db = dd.getBoundingClientRect().bottom, rt = el2.getBoundingClientRect().top; if (db > window.innerHeight - 70) window.scrollBy(0, Math.min(db - window.innerHeight + 90, rt - 72)); } }   /* 24.0.10: the row you tapped stays where it was */
       return; }
     if (x === 'more') { S.more[id] = !S.more[id]; render(true); return; }
+    if (x === 'goproj') { e.preventDefault(); S.open['hp:' + id] = true; S.more['hp:all'] = true; S.tab = 'full'; try { history.pushState(null, '', '#full'); } catch (e4) { } render(true); var pe = pg.querySelector('[data-id="hp:' + id + '"]'); if (pe && pe.scrollIntoView) pe.scrollIntoView({ block: 'start' }); window.scrollBy(0, -72); return; }
     if (x === 'hidenew') { safe(function () { localStorage.setItem('j8new', b.getAttribute('data-v') || ''); }, null); render(true); return; }
     if (x === 'push') {   /* 23.2.0: turn on phone reminders on this device (the device asks for permission) */
       b.disabled = true;
