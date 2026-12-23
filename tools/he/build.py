@@ -77,7 +77,7 @@ open(sys.argv[1],'w',encoding='utf8').write(s)
 # Hebrew headlines come from the preloaded 3S Meruba, so the Adobe kit need not hold the first paint
 k='<link rel="stylesheet" href="https://use.typekit.net/clg6guu.css">'
 assert k in s
-s=s.replace(k,k[:-1]+(' media="print" onload="this.media=\'all\'">'),1)
+s=s.replace(k,k[:-1]+' media="print" onload="this.media=\'all\'">',1)
 # report leftovers
 body=s[s.index('<body'):s.index('<script>\n(function(){\nconst RM')]
 body=re.sub(r'<(script|style|svg)\b.*?</\1>','',body,flags=re.S)
