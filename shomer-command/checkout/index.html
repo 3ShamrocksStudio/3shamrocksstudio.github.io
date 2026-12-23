@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0C1B3A">
-<title>SH✡MER Command · הזמנה</title>
+<title>SH✡MER Command · בקשה להצעת מחיר</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alef:wght@700&family=Frank+Ruhl+Libre:wght@700&family=Heebo:wght@300..900&display=swap" rel="stylesheet">
@@ -169,7 +169,7 @@
       <img class="brand-badge" src="../../assets/shomer-pilot/brand-badge.webp" alt="" width="360" height="360"><span class="wordmark" aria-label="SH✡MER">SH<span class="star">✡</span>MER<span class="wm-app">.app</span></span>
       <small>COMMAND</small>
     </a>
-    <span class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="#F5C840" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>הזמנה מאובטחת · חשבונית מס לכל תשלום</span></span>
+    <span class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="#F5C840" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>בקשה בלי תשלום · חשבונית מס לכל תשלום בהמשך</span></span>
   </div>
 </header>
 
@@ -177,13 +177,13 @@
   <div class="wrap co-grid">
     <div class="main">
       <a class="back" href="../#plans">→ חזרה לתוכניות</a>
-      <h1 id="h1">הזמנת <span class="sh">SH<i>✡</i>MER Command</span></h1>
-      <p class="sub" id="sub">שלוש דקות, וההזמנה אצלנו.</p>
+      <h1 id="h1">בקשה ל־<span class="sh">SH<i>✡</i>MER Command</span></h1>
+      <p class="sub" id="sub">שלוש דקות. מקבלים הצעת מחיר במייל, ורק אז מחליטים.</p>
 
-      <ol class="stepper" id="stepper" aria-label="שלבי ההזמנה">
+      <ol class="stepper" id="stepper" aria-label="שלבי הבקשה">
         <li data-s="1"><span class="n">1</span><span class="lbl">תוכנית</span></li>
-        <li data-s="2"><span class="n">2</span><span class="lbl">פרטים לחשבונית</span></li>
-        <li data-s="3"><span class="n">3</span><span class="lbl">סיכום ותשלום</span></li>
+        <li data-s="2"><span class="n">2</span><span class="lbl">פרטים להצעה</span></li>
+        <li data-s="3"><span class="n">3</span><span class="lbl">סיכום ושליחה</span></li>
       </ol>
 
       <!-- STEP 1 · plan -->
@@ -197,7 +197,7 @@
 
       <!-- STEP 2 · details (purchase) -->
       <section class="panel" id="s2" hidden aria-labelledby="s2-t">
-        <h2 id="s2-t">פרטים לחשבונית ולגישה ללוח<small>הפרטים נשלחים רק כשתשלחו את ההזמנה בשלב הבא.</small></h2>
+        <h2 id="s2-t">פרטים להצעת המחיר<small>הפרטים נשלחים רק כשתשלחו את הבקשה בשלב הבא.</small></h2>
         <form id="f2" novalidate>
           <div class="grid2">
             <div class="field"><label for="org">שם הקהילה / היישוב <span class="req">*</span></label><input class="input" id="org" name="org" required autocomplete="organization"></div>
@@ -208,7 +208,7 @@
             <label class="check full" id="credit-row" hidden><input type="checkbox" id="c-credit"><span>כבר עשינו פיילוט "קהילה שומרת". לקזז <bdi>₪2,500</bdi> מהחיובים הראשונים. <small>(נאמת מול ההזמנה הקודמת)</small></span></label>
             <div class="field"><label for="name">שם איש הקשר <span class="req">*</span></label><input class="input" id="name" name="name" required autocomplete="name"></div>
             <div class="field"><label for="role">תפקיד</label><select class="select" id="role" name="role"><option>רבש"צ</option><option>קב"ט</option><option>מזכיר/ה</option><option>יו"ר ועד</option><option>אחר</option></select></div>
-            <div class="field"><label for="email">אימייל <span class="req">*</span></label><input class="input ltr" id="email" name="email" type="email" required autocomplete="email"><small>לכאן תישלח החשבונית וההזמנה ללוח הבקרה.</small></div>
+            <div class="field"><label for="email">אימייל <span class="req">*</span></label><input class="input ltr" id="email" name="email" type="email" required autocomplete="email"><small>לכאן תישלח הצעת המחיר.</small></div>
             <div class="field"><label for="phone">טלפון <span class="req">*</span></label><input class="input ltr" id="phone" name="phone" type="tel" required autocomplete="tel" maxlength="15"></div>
           </div>
           <p class="err" id="e2" role="alert"></p>
@@ -218,26 +218,26 @@
 
       <!-- STEP 3 · review + pay -->
       <section class="panel" id="s3" hidden aria-labelledby="s3-t">
-        <h2 id="s3-t">סיכום ותשלום<small id="s3-sub"></small></h2>
+        <h2 id="s3-t">סיכום הבקשה<small id="s3-sub"></small></h2>
         <div class="checks">
-          <label class="check"><input type="checkbox" id="c-terms"><span>קראתי ואני מסכים/ה ל<a class="link" href="../terms/" target="_blank" rel="noopener">תנאי הרישיון</a> ול<a class="link" href="https://www.shomer-app.co.il/privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</span></label>
+          <label class="check"><input type="checkbox" id="c-terms"><span>ידוע לי שזו בקשה להצעת מחיר, ולא הזמנה מחייבת. <a class="link" href="../terms/" target="_blank" rel="noopener">תנאי הרישיון</a> הם עדיין טיוטה, והנוסח הסופי יישלח אליי לאישור יחד עם ההצעה.</span></label>
           <label class="check"><input type="checkbox" id="c-100"><span>ידוע לי ש־<span class="sh">SH<i>✡</i>MER</span> הוא כלי קהילתי ואינו מחליף את <bdi class="nw">100 · 101 · 102</bdi>.</span></label>
         </div>
         <div class="paybox"><span id="pay-l">תשלום מאובטח דרך Morning (חשבונית ירוקה):</span><span class="methods"><span>Visa / Mastercard</span><span data-once>Bit</span><span data-once>Apple Pay</span><span data-once>Google Pay</span></span></div>
-        <p id="pay-next" hidden style="margin-top:18px;font-size:16px;color:var(--ink2)">אחרי השליחה תקבלו במייל הצעת מחיר מסודרת וקישור לתשלום מאובטח. לא משלמים בעמוד הזה.</p>
+        <p id="pay-next" hidden style="margin-top:18px;font-size:16px;color:var(--ink2)">אחרי השליחה תקבלו במייל הצעת מחיר מסודרת עם התנאים הסופיים. לא משלמים בעמוד הזה, ושום דבר לא מתחיל לפני שאישרתם אותה. הפרטים נשמרים כדי לטפל בבקשה, לפי <a class="link" href="https://www.shomer-app.co.il/privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</p>
         <p class="err" id="e3" role="alert"></p>
         <div class="nav2"><button type="button" class="btn-ghost" data-back="2">→ חזרה</button><span class="sp"></span><button type="button" class="btn" id="pay">לתשלום מאובטח</button></div>
-        <p style="margin-top:16px;font-size:15px;color:var(--ink3)">מעדיפים העברה בנקאית או הזמנת רכש? <button type="button" class="altpay" id="alt">לסיכום הזמנה להדפסה</button></p>
+        <p style="margin-top:16px;font-size:15px;color:var(--ink3)">מעדיפים העברה בנקאית או הזמנת רכש? <button type="button" class="altpay" id="alt">לסיכום להדפסה</button></p>
       </section>
 
       <!-- placeholder state: no payment account connected yet -->
       <section class="state" id="soon" hidden aria-live="polite">
         <svg class="ico" viewBox="0 0 52 52" aria-hidden="true" style="color:var(--ink);--duo:var(--g3);--hexf:rgba(224,168,40,.14);--hexs:rgba(224,168,40,.55);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><use href="#hex"/><use href="#i-alert" x="10" y="10" width="32" height="32"/></svg>
-        <h2 id="soon-h">שלחו את ההזמנה במייל</h2>
-        <p id="soon-p">ההזמנה עוד לא נשלחה, ולא נאסף שום פרט תשלום. שלחו אותה מתיבת המייל שלכם, ודייב יחזור אליכם בתוך יום עסקים עם הצעת מחיר מסודרת וקישור לתשלום מאובטח.</p>
+        <h2 id="soon-h">שלחו את הבקשה במייל</h2>
+        <p id="soon-p">הבקשה עוד לא נשלחה, ולא נאסף שום פרט תשלום. שלחו אותה מתיבת המייל שלכם, ודייב יחזור אליכם בתוך יום עסקים עם הצעת מחיר מסודרת.</p>
         <div class="acts">
-          <a class="btn" id="soon-mail" href="#" data-track="lead_order_email">שליחת ההזמנה במייל</a>
-          <button type="button" class="btn-ghost" id="soon-copy">העתקת סיכום ההזמנה</button>
+          <a class="btn" id="soon-mail" href="#" data-track="lead_order_email">שליחת הבקשה במייל</a>
+          <button type="button" class="btn-ghost" id="soon-copy">העתקת סיכום הבקשה</button>
         </div>
         <p class="small">מה קורה אחרי התשלום? <a class="link" id="soon-preview" href="../welcome/?preview=1">תצוגה מקדימה של שלב ההטמעה</a></p>
       </section>
@@ -276,7 +276,7 @@
     </div>
 
     <aside class="sum" aria-labelledby="sum-t">
-      <h2 id="sum-t">סיכום הזמנה</h2>
+      <h2 id="sum-t">סיכום הבקשה</h2>
       <p class="pname" id="sum-name"></p>
       <p class="pfor" id="sum-for"></p>
       <div class="lines" id="sum-lines"></div>
@@ -330,7 +330,7 @@
   }
   function payBox(){ var m=lic()&&period==='month';
     var key=plan==='pilot'?'pilot':plan+(m?'_m':'_y'), live=(SC.PAY.mode==='link'&&SC.PAY.links[key]&&!credit())||SC.PAY.mode==='api';
-    $('pay').textContent=live?'לתשלום מאובטח':'שליחת ההזמנה'; document.querySelector('.paybox').hidden=!live; $('pay-next').hidden=!!live;
+    $('pay').textContent=live?'לתשלום מאובטח':'שליחת הבקשה'; document.querySelector('.paybox').hidden=!live; $('pay-next').hidden=!!live;
     $('pay-l').textContent=m?'הוראת קבע חודשית מאובטחת דרך Morning (חשבונית ירוקה):':'תשלום מאובטח דרך Morning (חשבונית ירוקה):';
     document.querySelectorAll('[data-once]').forEach(function(x){ x.hidden=m; }); }
 
@@ -371,8 +371,8 @@
     hideAll();
     var council=(n==='q');
     $('stepper').hidden=council;
-    $('h1').innerHTML=council?'הצעת מחיר · <span class="sh">SH<i>✡</i>MER Command</span>':'הזמנת <span class="sh">SH<i>✡</i>MER Command</span>';
-    $('sub').textContent=council?'דקה אחת, והצעה מסודרת להדפסה בידיים שלכם.':'שלוש דקות, וההזמנה אצלנו.';
+    $('h1').innerHTML=council?'הצעת מחיר · <span class="sh">SH<i>✡</i>MER Command</span>':'בקשה ל־<span class="sh">SH<i>✡</i>MER Command</span>';
+    $('sub').textContent=council?'דקה אחת, והצעה מסודרת להדפסה בידיים שלכם.':'שלוש דקות. מקבלים הצעת מחיר במייל, ורק אז מחליטים.';
     if(council){ plan='council'; $('sq').hidden=false; summary(); SC.track('checkout_step',{n:'quote'}); return; }
     step=n; $('s'+n).hidden=false; stepper(n); $('credit-row').hidden=(plan==='pilot'); summary();
     if(n===3) $('s3-sub').textContent=pname()+' · '+$('org').value.trim();
@@ -414,7 +414,7 @@
   }
   function orderText(o){
     var m=o.period==='month';
-    return 'הזמנת SH✡MER Command\n\nתוכנית: '+o.plan_name+(m?'\nחיוב: חודשי בהוראת קבע, ביטול בכל עת':o.period==='year'?'\nחיוב: שנתי מראש':'')+(o.credit?'\nקיזוז פיילוט: '+ils(-o.credit)+(m?' מהחיובים הראשונים':''):'')+'\nמחיר לפני מע"מ'+(m?' לחודש':'')+': '+ils(o.amount_net)+'\nמע"מ 18%: '+ils(o.vat)+'\nסה"כ'+(m?' לחודש':'')+': '+ils(o.total)
+    return 'בקשה להצעת מחיר · SH✡MER Command\n\nתוכנית: '+o.plan_name+(m?'\nחיוב: חודשי בהוראת קבע, ביטול בכל עת':o.period==='year'?'\nחיוב: שנתי מראש':'')+(o.credit?'\nקיזוז פיילוט: '+ils(-o.credit)+(m?' מהחיובים הראשונים':''):'')+'\nמחיר לפני מע"מ'+(m?' לחודש':'')+': '+ils(o.amount_net)+'\nמע"מ 18%: '+ils(o.vat)+'\nסה"כ'+(m?' לחודש':'')+': '+ils(o.total)
       +'\n\nקהילה: '+o.org+'\nגוף משלם: '+o.payer+(o.tax_id?' ('+o.tax_id+')':'')+'\nמספר תושבים: '+o.residents.toLocaleString('en-US')
       +'\nאיש קשר: '+o.contact+' · '+o.role+'\nאימייל: '+o.email+'\nטלפון: '+o.phone+'\n';
   }
@@ -427,10 +427,10 @@
       if(r!=='placeholder'){ free(); return; }
       return SC.sendRequest({kind:o.plan==='pilot'?'pilot':'licence',name:o.contact,org:o.org,role:o.role,email:o.email,phone:o.phone,
         notes:o.plan_name+' · '+ils(o.total)+' כולל מע"מ · משלם: '+o.payer+' · תושבים: '+o.residents+(o.credit?' · קיזוז פיילוט '+ils(o.credit):'')}).then(function(saved){ free();
-      if(saved){ $('soon-h').textContent='ההזמנה התקבלה'; $('soon-p').textContent='דייב יחזור אליכם בתוך יום עסקים עם הצעת מחיר מסודרת וקישור לתשלום מאובטח. לא נאסף שום פרט תשלום.'; $('soon-mail').hidden=true; }
+      if(saved){ $('soon-h').textContent='הבקשה התקבלה'; $('soon-p').textContent='דייב יחזור אליכם בתוך יום עסקים עם הצעת מחיר מסודרת והתנאים הסופיים. לא נאסף שום פרט תשלום, והבקשה לא מחייבת אתכם.'; $('soon-mail').hidden=true; }
       SC.track('order_request',{plan:o.plan,saved:saved});
       hideAll(); $('soon').hidden=false; stepper(3);
-      $('soon-mail').href=SC.mailto('הזמנת SH✡MER Command · '+o.org, orderText(o)+'\nנשמח לקישור לתשלום.\n');
+      $('soon-mail').href=SC.mailto('בקשה להצעת מחיר SH✡MER Command · '+o.org, orderText(o)+'\nנשמח להצעת מחיר.\n');
       $('soon-copy').onclick=function(){ SC.copy(orderText(o)); };
       $('soon-preview').href='../welcome/?preview=1&plan='+encodeURIComponent(o.plan)+'&org='+encodeURIComponent(o.org);
       $('soon').scrollIntoView({block:'start',behavior:'smooth'});
@@ -453,10 +453,9 @@
       +'<table class="qtable"><thead><tr><th>פריט</th><th class="num">סכום</th></tr></thead><tbody>'+rows+'</tbody>'
       +'<tfoot><tr><td>סה"כ לפני מע"מ</td><td class="num"><bdi>'+ils(v.net)+'</bdi></td></tr><tr><td>מע"מ 18%</td><td class="num"><bdi>'+ils(v.vat)+'</bdi></td></tr><tr class="t"><td>סה"כ לתשלום</td><td class="num"><bdi>'+ils(v.total)+'</bdi></td></tr></tfoot></table>'
       +'<div class="qterms"><h3>תנאים</h3><ul>'+o.terms.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></div>'
-      +'<div class="qsign"><div>חתימה וחותמת המזמין</div><div>תאריך</div></div>'
       +'<p class="qnote">'+o.note+'</p></article>';
   }
-  var baseTerms=['האפליקציה חינם לכל התושבים. המחיר הוא לקהילה, לא לתושב.','חשבונית מס תונפק עם התשלום.','SH✡MER הוא כלי קהילתי ואינו מחליף את <bdi>100 · 101 · 102</bdi>.'];
+  var baseTerms=['סיכום בלבד. ההתחייבות מתחילה רק אחרי הצעת מחיר ותנאים סופיים ששני הצדדים אישרו בכתב.','האפליקציה חינם לכל התושבים. המחיר הוא לקהילה, לא לתושב.','חשבונית מס תונפק עם התשלום.','SH✡MER הוא כלי קהילתי ואינו מחליף את <bdi>100 · 101 · 102</bdi>.'];
   function showDoc(html,h,p,mailSubj,mailBody,kind){
     hideAll(); $('quote-doc').innerHTML=html; $('quote-doc').hidden=false; $('doc-acts').hidden=false; $('stepper').hidden=(kind==='quote');
     $('doc-h').textContent=h; $('doc-p').textContent=p; $('doc-mail').href=SC.mailto(mailSubj,mailBody);
@@ -468,11 +467,11 @@
   /* bank transfer / PO order summary */
   $('alt').addEventListener('click',function(){
     var o=order();
-    showDoc(doc({title:'סיכום הזמנה',ref:ref('SO'),to:o.payer+' · '+o.org,contact:o.contact+' · '+o.role,email:o.email,phone:o.phone,net:o.amount_net,
+    showDoc(doc({title:'סיכום בקשה',ref:ref('SO'),to:o.payer+' · '+o.org,contact:o.contact+' · '+o.role,email:o.email,phone:o.phone,net:o.amount_net,
       rows:[[esc(o.plan_name)+'<br><span style="color:var(--ink3);font-size:14px">'+(plan==='pilot'?'90 יום · מקוזז מהרישיון אם ממשיכים':o.period==='month'?'חיוב חודשי בהוראת קבע · ביטול בכל עת · הסכום לחודש':'שנתי מראש')+'</span>',o.list_price]].concat(o.credit&&o.period!=='month'?[['קיזוז פיילוט "קהילה שומרת"',-o.credit]]:[]),
-      terms:['תשלום בהעברה בנקאית או מול הזמנת רכש. פרטי חשבון יישלחו עם אישור ההזמנה.','ההזמנה בתוקף 30 יום.'].concat(o.credit&&o.period==='month'?['קיזוז פיילוט "קהילה שומרת" ('+ils(o.credit)+') מהחיובים החודשיים הראשונים.']:[],baseTerms),
-      note:'מסמך זה הוא סיכום הזמנה, ואינו חשבונית מס.'}),
-      'סיכום ההזמנה מוכן','הדפיסו או שמרו כ־PDF, ושלחו לנו. נחזור עם פרטי העברה וחשבונית.','סיכום הזמנה SH✡MER Command · '+o.org, orderText(o)+'\nמבקשים לשלם בהעברה בנקאית / מול הזמנת רכש.\n','order');
+      terms:['תשלום בהעברה בנקאית או מול הזמנת רכש. פרטי החשבון יישלחו עם הצעת המחיר.'].concat(o.credit&&o.period==='month'?['קיזוז פיילוט "קהילה שומרת" ('+ils(o.credit)+') מהחיובים החודשיים הראשונים.']:[],baseTerms),
+      note:'מסמך זה הוא סיכום של בקשה. הוא אינו הצעת מחיר, הזמנה או חשבונית מס.'}),
+      'סיכום הבקשה מוכן','הדפיסו או שמרו כ־PDF, ושלחו לנו. נחזור עם הצעת מחיר מסודרת.','סיכום בקשה SH✡MER Command · '+o.org, orderText(o)+'\nמבקשים לשלם בהעברה בנקאית / מול הזמנת רכש.\n','order');
     SC.track('order_doc',{plan:plan});
   });
 
@@ -487,10 +486,10 @@
     if(pil) rows.unshift([P.pilot.name+' ביישוב אחד<br><span style="color:var(--ink3);font-size:14px">מקוזז מהשנה הראשונה אם ממשיכים</span>',2500]);
     var total=net+(pil?2500:0), o={org:$('q-org').value.trim(),contact:$('q-name').value.trim()+' · '+$('q-role').value,email:$('q-email').value.trim(),phone:$('q-phone').value.trim()};
     var R=ref('Q');
-    showDoc(doc({title:'הצעת מחיר',ref:R,to:o.org,contact:o.contact,email:o.email,phone:o.phone,net:total,rows:rows,
+    showDoc(doc({title:'הצעת מחיר ראשונית',ref:R,to:o.org,contact:o.contact,email:o.email,phone:o.phone,net:total,rows:rows,
       terms:['תשלום מול הזמנת רכש וחשבונית מס.','ההצעה בתוקף 30 יום מתאריך ההפקה.','כולל: לוח בקרה לכל יישוב, חומרי הטמעה, תרגיל SOS מתואם אחד בשנה ותמיכה ישירה.'].concat(baseTerms),
-      note:'הצעה זו הופקה באופן עצמאי באתר, ואינה מחייבת עד לאישור בכתב של 3Shamrocks Studio וחתימת המזמין.'}),
-      'הצעת המחיר מוכנה','הדפיסו או שמרו כ־PDF להגשה לגזברות, ושלחו לנו עותק כדי שנתאם שיחת היכרות.',
+      note:'הצעה זו הופקה באופן עצמאי באתר, ואינה מחייבת אף צד עד להצעה סופית ולאישור בכתב של שני הצדדים.'}),
+      'הצעת המחיר הראשונית מוכנה','הדפיסו או שמרו כ־PDF להגשה לגזברות, ושלחו לנו עותק כדי שנתאם שיחת היכרות.',
       'הצעת מחיר '+R+' · '+o.org,
       'שלום דייב,\nהפקנו הצעת מחיר '+R+' באתר.\n\nמועצה / רשות: '+o.org+'\nתושבים: '+r.toLocaleString('en-US')+(com?'\nיישובים: '+com:'')+'\nסה"כ לפני מע"מ: '+ils(total)+'\n\nאיש קשר: '+o.contact+'\nאימייל: '+o.email+'\nטלפון: '+o.phone+'\n','quote');
     SC.track('quote_created',{residents_band:r<20000?'<20k':r<50000?'20-50k':'50k+'});
