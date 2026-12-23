@@ -18,7 +18,7 @@ var API='https://otkvebgrdiayjnqrytrn.supabase.co/functions/v1/a11y-scan';
 var ERR={rate_limited:'הבדיקות החינמיות לשעה הזו נגמרו. הן נפתחות שוב בתחילת השעה הבאה.',blocked_host:'זה לא נראה כמו כתובת של אתר. נסו למשל example.co.il',bad_url:'הכתובת לא תקינה. נסו למשל example.co.il',dns_failed:'לא מצאתי את האתר. בדקו שהכתובת נכונה.',timeout:'האתר לא ענה תוך 10 שניות. נסו שוב בעוד רגע.',fetch_failed:'לא הצלחתי להתחבר לאתר. אולי הוא סגור לגולשים מחו״ל. כתבו לי ואבדוק אותו בעצמי: dave@3shamrocks.com',http_error:'האתר החזיר שגיאה. בדקו שהוא עובד ונסו שוב.',moved_site:'הכתובת הזו מעבירה לאתר אחר. נסו את הכתובת החדשה.'};
 var SEV={critical:'#ff5d5d',serious:'#ffb13b',moderate:'#2fb7c9',minor:'#9b59f7'};
 var form=$('ck-form'),url=$('ck-url'),go=$('ck-go'),msg=$('ck-msg'),scr=$('ck-scr'),res=$('ck-res');
-form.addEventListener('submit',function(e){
+if(form)form.addEventListener('submit',function(e){
   e.preventDefault();
   var u=url.value.trim();if(!u){msg.textContent='הקלידו את כתובת האתר, למשל example.co.il';url.focus();return}
   go.disabled=true;res.hidden=true;scr.dataset.s='run';if(innerWidth<981)scr.closest('.ck-lap').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});msg.textContent='בודק את האתר. זה לוקח בערך חצי דקה.';ev('scan');
@@ -54,13 +54,16 @@ function show(j,u){
 }
 
 /* ---------- 2. before and after ---------- */
-var ba=$('ba'),rng=ba.querySelector('input');
+var ba=$('ba');if(ba)(function(){
+var rng=ba.querySelector('input');
 function mv(){ba.style.setProperty('--p',rng.value+'%');rng.setAttribute('aria-valuetext','לפני '+rng.value+'%, אחרי '+(100-rng.value)+'%');ba.querySelector('.a').style.opacity=rng.value<20?0:1;ba.querySelector('.b').style.opacity=rng.value>80?0:1}
 rng.addEventListener('input',mv);mv();
 if(!RM&&'IntersectionObserver' in window){var seen=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;seen.disconnect();var t0=performance.now(),live=1;rng.addEventListener('pointerdown',function(){live=0},{once:true});rng.addEventListener('keydown',function(){live=0},{once:true});
   (function f(){if(!live)return;var k=Math.min(1,(performance.now()-t0)/2400);rng.value=50+Math.sin(k*Math.PI*2)*34;mv();if(k<1)requestAnimationFrame(f)})()},{threshold:.55});seen.observe(ba)}
+})();
 
 /* ---------- 3. what fits you: same scene, same scoring as /work-with-me.html ---------- */
+if($('fit'))(function(){
 function O(id,he,sub,s,k){return{id:id,he:he,sub:sub,s:s||{},k:k}}
 var P={
   lead:{c:'#8be36a',he:'מעצב בכיר לצד העסק, כל חודש',dur:'חודשי, אפשר לעצור בכל חודש',why:'מה שיקדם אתכם עכשיו הוא לא עוד פרויקט, אלא מישהו בכיר שנמצא שם כל שבוע ודואג שהכול ייראה נכון.',li:['עיצוב המוצר, האתר וחומרי המותג','עזרה בהחלטה מה עושים הלאה','דרך עבודה פשוטה, כדי שהעיצוב לא יעכב אתכם']},
@@ -114,4 +117,5 @@ draw();
 function load(){var s=D.createElement('script');s.src='/js/wwm-scene.js?v=2';s.onload=function(){SC=window.WWMScene;if(!SC)return;try{SC.mount($('fx-cv'),null);scene()}catch(e){}
   if(ans.length<3&&!st.contains(D.activeElement))draw()};D.body.appendChild(s)}
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();load()}},{rootMargin:'500px 0px'});io.observe($('fit'))}else load();
+})();
 })();

@@ -147,4 +147,37 @@ h2{font-size:clamp(33px,4.6vw,60px)}
 .lead-alt a,.lead-alt button{all:unset;cursor:pointer;font:600 16px/1.4 var(--font-b);color:var(--act-3);text-decoration:underline;text-underline-offset:4px;padding:10px 0}
 .lead-alt a:focus-visible,.lead-alt button:focus-visible{outline:2px solid var(--act-2);outline-offset:3px}
 /* phone: say who and what to do first, then the show */
-@media(max-width:700px){.hero-sub{order:3}.hero-actions{order:4}.lvl,.hero-dev,.minime-stand{order:5}.stats{order:6}.hero-offer{order:7}.hero-actions{margin-top:22px}.gd-bar>span{font-family:var(--font-b);font-weight:700}}
+@media(max-width:700px){.hero-sub{order:3}.hero-actions{order:4}.lvl,.hero-dev,.minime-stand{order:5}.stats{order:6}.hero-offer{order:7}.hero-actions{margin-top:22px}.hero .hero-offer{margin-top:22px}.gd-bar>span{font-family:var(--font-b);font-weight:700}}
+
+/* ===== proof parts (buyer pages) ===== */
+.pf .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px 72px;align-items:center}
+.pf-bars{display:grid;gap:26px}
+.pf-row b{display:flex;align-items:baseline;gap:14px;font:800 clamp(56px,8.4vw,118px)/.95 var(--font-d);color:var(--c)}
+.pf-row b small{font:600 clamp(16px,1.5vw,19px)/1.35 var(--font-b);color:#fff}
+.pf-row i{display:block;height:26px;margin-top:12px;border-radius:13px;background:rgba(255,255,255,.09);overflow:hidden}
+.pf-row i::before{content:"";display:block;height:100%;width:var(--v);border-radius:13px;background:var(--c);transform-origin:right;transition:transform 1.3s var(--ease);transform:scaleX(0)}
+.pf-bars.visible .pf-row i::before{transform:none}
+.pf-src{font-size:15px;line-height:1.65;color:var(--ink-2);margin-top:22px;max-width:560px}.pf-src a,.lk{color:var(--act-3);text-decoration:underline;text-underline-offset:3px}
+.pf-act{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+@media(max-width:900px){.pf .wrap{grid-template-columns:minmax(0,1fr)}}
+/* what a clinic gets */
+.get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px;margin-top:52px}
+.get article{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 20px;padding-top:22px;border-top:3px solid var(--c)}
+.get svg{width:46px;height:46px;--ic-ink:#fff;--ic-a:var(--act-2);grid-row:span 2}
+.get h3{font-size:clamp(21px,1.9vw,26px);line-height:1.2}.get p{font-size:17px;line-height:1.65;color:var(--ink-2);grid-column:2}
+@media(max-width:760px){.get{grid-template-columns:minmax(0,1fr);gap:32px}}
+/* before and after per page */
+.sc{list-style:none;display:grid;gap:0;margin-top:48px}
+.sc li{display:grid;grid-template-columns:minmax(0,1.25fr) auto minmax(0,1fr);gap:8px 44px;align-items:center;padding:26px 0;border-top:3px solid var(--c)}
+.sc h3{font-size:clamp(22px,2.2vw,30px);line-height:1.15}.sc p{font-size:16.5px;line-height:1.6;color:var(--ink-2);margin-top:6px}
+.sc-n{display:flex;align-items:center;gap:20px;font:800 clamp(46px,5.6vw,78px)/1 var(--font-d)}
+.sc-n s{text-decoration:none;color:var(--ink-3)}.sc-n b{color:#8be36a}.sc-n svg{width:34px;height:34px;flex:none}
+.sc-l{font-size:15px;line-height:1.7;color:var(--ink-2)}.sc-l a{color:var(--act-3);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+@media(max-width:900px){.sc li{grid-template-columns:minmax(0,1fr);gap:14px}}
+.how{list-style:none;counter-reset:h;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px;margin-top:44px}
+.how li{padding-top:18px;border-top:3px solid var(--c);font-size:17px;line-height:1.65;color:var(--ink-2)}.how b{display:block;font:800 22px/1.25 var(--font-d);color:#fff;margin-bottom:6px}
+@media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}}
+.all100{list-style:none;display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.all100 a{display:inline-flex;gap:10px;align-items:baseline;min-height:46px;padding:10px 16px;background:rgba(255,255,255,.07);color:#fff;font:600 16px/1.5 var(--font-b);text-decoration:none}
+.all100 a:hover{background:rgba(255,255,255,.14)}.all100 b{font:800 20px/1 var(--font-d);color:#8be36a}
+@media(prefers-reduced-motion:reduce){.pf-row i::before{transition:none;transform:none}}
