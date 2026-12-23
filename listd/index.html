@@ -138,6 +138,12 @@ input[aria-invalid="true"]{border-bottom-color:var(--out)!important}
 .list li.you .nm::before{content:"";position:absolute;z-index:-1;inset:.08em -.06em 0;background:var(--hi);transform:skewX(-12deg) rotate(-1deg)}
 .list li.you em{margin-inline-start:auto;font-style:normal;font-family:"IBM Plex Sans Hebrew",sans-serif;font-size:14px;font-weight:700;color:var(--stamp)}
 .list li.out::before{content:"\00D7";color:var(--out)}
+.clip-card .clip{background:var(--paper);border-top:6px solid var(--ink);padding:22px 24px 18px;transform:rotate(-1.2deg)}
+.clip-card .clip-big{font-size:20px;line-height:1.45;font-weight:700;margin:0 0 6px}
+.clip-card .fig{display:block;font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:800;font-size:112px;line-height:.9;color:var(--stamp);text-align:right;margin-bottom:6px}
+.clip-card .clip-was{font-size:18px;font-weight:600;margin:0 0 14px}
+.clip-card .clip-src{font-size:13px;color:var(--muted);margin:0;border-top:1px solid var(--line);padding-top:10px}.clip-card .clip-src a{color:var(--ink);font-weight:700}
+.clip-card .clip-so{font-size:18px;line-height:1.5;font-weight:600;margin:22px 4px 0}
 .list li.out .nm{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--ink);color:var(--muted)}
 .list li.out em{margin-inline-start:auto;font-style:normal;font-family:"IBM Plex Sans Hebrew",sans-serif;font-size:14px;font-weight:700;color:var(--out)}
 .sheet .stamp.big{position:absolute;top:14px;left:12px;font-size:40px;mix-blend-mode:multiply}
@@ -452,24 +458,13 @@ bdi{overflow-wrap:anywhere}form>*,.row>*{min-width:0}
       </div>
     </div>
 
-    <aside class="sample" id="sample" aria-label="התוצאה האמיתית של 3Shamrocks Studio">
-      <span class="tag">תוצאה אמיתית: הסטודיו שלי</span>
-      <div class="sheet">
-        <span class="stamp big out" aria-hidden="true">לא ברשימה</span>
-        <p class="asked">שאלתי את Gemini:<q>מי מעצבי מותגים מומלצים במודיעין?</q></p>
-        <ol class="list">
-          <li><span class="bar" style="width:55%"></span><span class="sr-only">עסק אחר</span></li>
-          <li><span class="bar" style="width:40%"></span><span class="sr-only">עסק אחר</span></li>
-          <li class="out"><span class="nm" lang="en" dir="ltr">3Shamrocks Studio</span><em>לא ברשימה</em></li>
-        </ol>
+    <aside class="sample clip-card" id="sample" aria-label="כמה לקוחות כבר שואלים את ה-AI">
+      <div class="clip">
+        <p class="clip-big"><span class="fig" dir="ltr">45%</span> מהצרכנים בארה"ב השתמשו ב-ChatGPT ובכלי AI אחרים כדי לקבל המלצה על עסק מקומי.</p>
+        <p class="clip-was">שנה קודם, <span dir="ltr">6%</span>.</p>
+        <p class="clip-src">BrightLocal, סקר הביקורות המקומיות 2026, 1,002 מבוגרים בארה"ב. <a href="https://www.brightlocal.com/research/local-consumer-review-survey/" target="_blank" rel="noopener">המקור (נפתח בחלון חדש)</a></p>
       </div>
-      <div class="panel">
-        <ul class="checks3">
-          <li><div class="sm-row"><span class="t">הרשימה</span><span class="s">לא הופעתי<small>Gemini המליץ על שני עסקים אחרים</small></span></div></li>
-          <li><div class="sm-row"><span class="t">הציון</span><span class="s">מ-47 ל-55<small>אותה בדיקה, לפני התיקונים ואחריהם, 23 בדצמבר 2026</small></span></div></li>
-          <li><div class="sm-row"><span class="t">התיקון</span><span class="s">טלפון וכרטיס עסק בקוד<small><a href="pack/#sample">חבילת התיקון שלי פתוחה כאן</a></small></span></div></li>
-        </ul>
-      </div>
+      <p class="clip-so">ה-AI ממליץ על מי שהוא מצליח לקרוא ולהבין. הבדיקה מראה לכם בתוך שתי דקות אם הוא קורא אתכם, ומה לתקן קודם.</p>
     </aside>
   </div>
 
