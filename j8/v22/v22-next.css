@@ -623,3 +623,4 @@ button.more2 { background: none; border: 0; padding: 10px 0 0; font: inherit; fo
 /* 24.2.4: lead notes wrap; the way to the full screen is a full-width card */
 .sub.wrap{white-space:normal;overflow:visible;text-overflow:clip;display:block}
 a.more.h2more{justify-content:space-between;padding:14px 16px;margin:8px 0 18px;background:#fff;border:1px solid var(--line);border-radius:8px;color:var(--ink);min-height:48px}
+/* 24.2.7 */ .abl{margin:4px 0 8px;padding-left:20px}.abl li{margin:2px 0}
