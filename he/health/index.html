@@ -1007,6 +1007,9 @@ h2{font-size:clamp(33px,4.6vw,60px)}
 .hw-he{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:center;margin-top:44px;font-size:15.5px;color:var(--ink-2)}
 .ck-own{grid-column:1/-1;font-size:16px;line-height:1.6;color:var(--ink-2);margin-top:6px}
 @media(min-width:981px){#work{padding-bottom:56px}#identity{padding-bottom:72px}}
+
+.wa-on{display:inline-flex;align-items:center;justify-content:center;gap:9px}.wa-on svg{flex:none}
+@media(max-width:600px){.lvl-ms{height:56px}.lvl-ms li,.lvl-ms li b{font-size:13px}.lvl-ms li:nth-child(2){white-space:normal;width:96px}}
 </style>
 <script src="/js/brand-transition.js?v=bt6"></script>
 </head>
@@ -1296,8 +1299,8 @@ h2{font-size:clamp(33px,4.6vw,60px)}
     <div class="f-top">
       <div>
         <img class="f-logo" src="/assets/studio/3shamrocks.png" alt="3Shamrocks Studio" width="905" height="133" loading="lazy">
-        <p class="f-tag">סטודיו בוטיק לעיצוב מותג ומוצר, מאז 2007.</p>
-        <p class="f-tag"><bdi>3Shamrocks Studio</bdi>, סטודיו למיתוג ועיצוב במודיעין.<br><a href="tel:+972524806699" dir="ltr">052-480-6699</a><br><a href="mailto:dave@3shamrocks.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%5Bhe-health%5D">dave@3shamrocks.com</a></p>
+        
+        <p class="f-tag"><bdi>3Shamrocks Studio</bdi>, סטודיו למיתוג ועיצוב במודיעין, מאז 2007.<br><a href="tel:+972524806699" dir="ltr">052-480-6699</a><br><a href="mailto:dave@3shamrocks.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%5Bhe-health%5D">dave@3shamrocks.com</a></p>
       </div>
       <div class="f-col">
         <h3>מוצרים</h3>
@@ -1731,7 +1734,10 @@ var WA='https://wa.me/972524806699?text=';
 /* on a phone WhatsApp is the main button and mail the second one; on a computer the other way round */
 var PH=matchMedia('(max-width:700px)').matches;
 function wa(a,words){a.href=WA+encodeURIComponent(words);a.target='_blank';a.rel='noopener'}
-function send(a,box,href,words){if(PH){wa(a,words);a.setAttribute('aria-label',a.textContent+' בוואטסאפ, נפתח בחלון חדש')}else{a.href=href;a.removeAttribute('target');a.removeAttribute('aria-label')}alt(box,words,PH?href:'')}
+/* the WhatsApp mark goes on the main buttons, so nobody is surprised when the app opens */
+var WI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 18.8z"/><path d="M8.5 11h7M8.5 14h4.5" stroke-linecap="round"/></svg>';
+function mark(a){a.setAttribute('aria-label',a.textContent.trim()+' בוואטסאפ, נפתח בחלון חדש');a.classList.add('wa-on');if(!a.querySelector('svg'))a.insertAdjacentHTML('afterbegin',WI)}
+function send(a,box,href,words){if(PH){wa(a,words);mark(a)}else{a.href=href;a.removeAttribute('target');a.removeAttribute('aria-label')}alt(box,words,PH?href:'')}
 /* no mail app? the same words go by WhatsApp, or to the clipboard */
 function alt(box,words,ml){box.textContent='';
   var w=txt('a',ml?'או במייל':'או בוואטסאפ');if(ml)w.href=ml;else{wa(w,words);w.setAttribute('aria-label','או בוואטסאפ, נפתח בחלון חדש')}w.addEventListener('click',function(){ev('cta_click')});box.appendChild(w);
@@ -1739,9 +1745,9 @@ function alt(box,words,ml){box.textContent='';
 function txt(tag,s){var e=D.createElement(tag);e.textContent=s;return e}
 
 /* the plain mail buttons follow the same rule on a phone */
-if(PH){[['.contact .btn-primary','היי דייב, הגעתי מהאתר. '],['.fq-ask .btn','היי דייב, יש לי שאלה מהאתר: ']].forEach(function(p){var a=D.querySelector(p[0]);if(a&&/^mailto:/.test(a.getAttribute('href'))){wa(a,p[1]);a.setAttribute('aria-label',a.textContent+' בוואטסאפ, נפתח בחלון חדש')}});
-  var ht=$('he-talk');if(ht){wa(ht,'היי דייב, הגעתי מהאתר ויש לי פרויקט: ');ht.setAttribute('aria-label',ht.textContent+' בוואטסאפ, נפתח בחלון חדש')}
-  var bm=$('ba-mail'),bw=bm&&bm.parentNode.querySelector('.lead-alt a');if(bw){var mh=bm.href;bm.href=bw.href;bm.target='_blank';bm.rel='noopener';bm.setAttribute('aria-label',bm.textContent+' בוואטסאפ, נפתח בחלון חדש');bw.href=mh;bw.removeAttribute('target');bw.textContent='או במייל'}}
+if(PH){[['.contact .btn-primary','היי דייב, הגעתי מהאתר. '],['.fq-ask .btn','היי דייב, יש לי שאלה מהאתר: ']].forEach(function(p){var a=D.querySelector(p[0]);if(a&&/^mailto:/.test(a.getAttribute('href'))){wa(a,p[1]);mark(a)}});
+  var ht=$('he-talk');if(ht){wa(ht,'היי דייב, הגעתי מהאתר ויש לי פרויקט: ');mark(ht)}
+  var bm=$('ba-mail'),bw=bm&&bm.parentNode.querySelector('.lead-alt a');if(bw){var mh=bm.href;bm.href=bw.href;bm.target='_blank';bm.rel='noopener';mark(bm);bw.href=mh;bw.removeAttribute('target');bw.textContent='או במייל'}}
 
 /* ---------- 1. free check ---------- */
 var API='https://otkvebgrdiayjnqrytrn.supabase.co/functions/v1/a11y-scan';
@@ -1752,7 +1758,7 @@ if(form)form.addEventListener('submit',function(e){
   e.preventDefault();
   var u=url.value.trim();if(!u){msg.textContent='הקלידו את כתובת האתר, למשל example.co.il';url.focus();return}
   go.disabled=true;$('ck-help').textContent='';res.hidden=true;scr.dataset.s='run';if(innerWidth<981)scr.closest('.ck-lap').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});msg.textContent='בודק את האתר. זה לוקח בערך חצי דקה.';ev('scan');
-  fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url:u,lang:'he'})})
+  fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url:u,lang:'he'}),signal:window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(90000):undefined})
     .then(function(r){return r.json()}).catch(function(){return{ok:false,error:'net'}})
     .then(function(j){
       go.disabled=false;
@@ -1801,7 +1807,7 @@ var P={
   sprint:{c:'#2fb7c9',he:'עיצוב מחדש של תהליך אחד',dur:'שבועיים',why:'יש נקודה אחת שבה אנשים נתקעים. הכי נכון לתקן אותה קודם, עד הסוף.',li:['תוכנית בעמוד אחד','כל המסכים של התהליך, מעוצבים עד הסוף','גרסה שאפשר ללחוץ עליה, וקבצים למי שבונה']},
   launch:{c:'#9b59f7',he:'חבילת השקה',dur:'שישה שבועות',why:'אתם יוצאים עם משהו חדש, והוא צריך להיראות מוכן מהיום הראשון.',li:['לוגו, צבעים, גופנים ומדריך מותג קצר','מסכי האתר או המוצר','עיצובים לפוסטים ולהודעת ההשקה']},
   site:{c:'#2fb7c9',he:'אתר חדש או שדרוג אתר',dur:'תלוי במספר העמודים, ונסגר מראש',why:'מי שנכנס לאתר צריך להבין מהר מה אתם עושים, ואיך פונים אליכם.',li:['עמודים ברורים, בעיצוב של המותג שלכם','דרך אחת קלה לפנות: וואטסאפ, טלפון או טופס','אתר נגיש ומהיר, גם בטלפון']},
-  app:{c:'#8be36a',he:'עיצוב ובניית אפליקציה',dur:'תלוי בגודל האפליקציה, ונסגר מראש',why:'אתם צריכים מוצר שאנשים באמת משתמשים בו, לא רק מסכים יפים.',li:['המסכים, האייקונים והמותג של האפליקציה','אפליקציה עובדת, עם נתונים אמיתיים','ליווי עד שהאפליקציה באוויר']},
+  app:{c:'#8be36a',he:'עיצוב ובניית אפליקציה',dur:'תלוי בגודל האפליקציה, ונסגר מראש',why:'אתם צריכים מוצר שאנשים משתמשים בו כל יום.',li:['המסכים, האייקונים והמותג של האפליקציה','אפליקציה עובדת, עם נתונים אמיתיים','ליווי עד שהאפליקציה באוויר']},
   system:{c:'#9b59f7',he:'מערכת עיצוב',dur:'4 עד 6 שבועות',why:'המוצר גדל מהר יותר מכללי העיצוב שלו. סט אחד של רכיבים, וכל מסך חדש ירגיש שהוא שייך.',li:['סקירה של הקיים, עם מה לתקן קודם','כללים לצבע ולטיפוגרפיה ורכיבים מוכנים','הדרכה קצרה לצוות']},
   a11y:{c:'#2fb7c9',he:'הנגשת האתר לפי ת״י 5568',dur:'בדרך כלל שבוע מרגע שיש לי גישה לאתר',why:'התיקונים נעשים בקוד של האתר עצמו, בלי תוסף, כדי שכולם באמת יוכלו להשתמש בו.',li:['בדיקה אוטומטית וידנית, גם עם קורא מסך','תיקונים בקוד של האתר','הצהרת נגישות מעודכנת']}
 };
@@ -1811,7 +1817,7 @@ var STAGE={biz:[O('new','רק מתחילים','',{launch:3}),O('dated','ותיק
  founder:[O('raised','בדיוק סגרנו סבב גיוס','',{lead:2,launch:1}),O('v1','בונים את הגרסה הראשונה','',{launch:2,sprint:1}),O('users','באוויר, עם משתמשים אמיתיים','',{sprint:1,system:1,lead:1}),O('grow','גדלים מהר יותר מהעיצוב','',{system:2,lead:1})],
  pl:[O('nolead','חסר לנו מעצב בכיר','',{lead:3}),O('messy','כל מסך נראה קצת אחרת','',{system:3}),O('leak','אנשים נוטשים באמצע','הרשמה, תשלום או הזמנה',{sprint:3})],
  idea:[O('head','בינתיים רק בראש','',{launch:2}),O('sketch','סקיצות או מצגת','',{launch:2,sprint:1}),O('proto','אב-טיפוס ראשוני','',{sprint:1,launch:2})]};
-var ALL={site:O('all','אתר חדש או שדרוג אתר','עמודים ברורים שקל לפנות דרכם',{site:9},'site'),brand:O('brand','מותג שזוכרים','לוגו, צבעים, גופנים ומדריך קצר',{launch:3},'launch'),flow:O('flow','לתקן את המקום שבו אנשים נתקעים','הרשמה, תשלום, הזמנה',{sprint:3},'sprint'),all:O('all','כל מה שצריך להשקה','מותג, מסכים ומערכת עיצוב',{launch:3},'launch'),sys:O('sys','מראה אחד בכל מקום','רכיבים משותפים לכל המסכים',{system:3},'system'),lead:O('lead','מעצב בכיר, כל שבוע','חלק מהצוות, לאורך זמן',{lead:3},'lead'),app:O('app','אפליקציה עובדת, לא רק עיצוב','מעוצבת ובנויה מקצה לקצה',{app:9},'app'),acc:O('sys','אתר שכולם יכולים להשתמש בו','הנגשה לפי ת״י 5568',{a11y:9},'a11y')};
+var ALL={site:O('all','אתר חדש או שדרוג אתר','עמודים ברורים שקל לפנות דרכם',{site:9},'site'),brand:O('brand','מותג שזוכרים','לוגו, צבעים, גופנים ומדריך קצר',{launch:3},'launch'),flow:O('flow','לתקן את המקום שבו אנשים נתקעים','הרשמה, תשלום, הזמנה',{sprint:3},'sprint'),all:O('all','כל מה שצריך להשקה','מותג, מסכים ומערכת עיצוב',{launch:3},'launch'),sys:O('sys','מראה אחד בכל מקום','רכיבים משותפים לכל המסכים',{system:3},'system'),lead:O('lead','מעצב בכיר, כל שבוע','חלק מהצוות, לאורך זמן',{lead:3},'lead'),app:O('app','אפליקציה עובדת','מעוצבת ובנויה מקצה לקצה',{app:9},'app'),acc:O('sys','אתר שכולם יכולים להשתמש בו','הנגשה לפי ת״י 5568',{a11y:9},'a11y')};
 var NEED={biz:['brand','site','flow','acc','lead'],founder:['all','app','flow','lead'],pl:['flow','sys','lead','all'],idea:['brand','app','all']};
 var KEYS=['role','stage','need'],Q=['מי אתם?','איפה זה עומד היום?','מה הכי יעזור לכם עכשיו?'];
 var st=$('fx-stage'),bars=[].slice.call(D.querySelectorAll('.fx-bar i')),ans=[],SC=null,touched=false;
@@ -1836,7 +1842,7 @@ function result(){
   var sc={},best=ans[2].k;ans.forEach(function(a){for(var k in a.s)sc[k]=(sc[k]||0)+a.s[k]});
   Object.keys(sc).forEach(function(k){if(sc[k]>(sc[best]||0))best=k});
   var p=P[best];if(best==='launch'&&(ans[1].id==='dated'||ans[1].id==='bgrow'))p=RE;scene(null,best==='a11y'?'sprint':best==='app'||best==='site'?'launch':best);
-  var h=head('הכי מתאים לכם: '+p.he);st.appendChild(h);
+  var h=head('הכי מתאים לכם: '),hs=txt('span',p.he);hs.style.display='block';h.appendChild(hs);st.appendChild(h);
   var w=txt('p',p.why);w.className='fx-why';st.appendChild(w);
   var ul=D.createElement('ul');ul.className='fx-get';ul.style.setProperty('--c',p.c);p.li.forEach(function(x){ul.appendChild(txt('li',x))});st.appendChild(ul);
   var pr=txt('p','משך: '+p.dur+'. המחיר קבוע ונסגר בכתב לפני שמתחילים.');pr.className='fx-price';st.appendChild(pr);

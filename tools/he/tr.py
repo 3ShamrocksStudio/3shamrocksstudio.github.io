@@ -102,14 +102,14 @@ T=[
 ('aria-label="Close gallery"','aria-label="לסגור את הגלריה"'),('aria-label="Previous image"','aria-label="התמונה הקודמת"'),('aria-label="Next image"','aria-label="התמונה הבאה"'),
 # about
 ('alt="Dave Markovich, founder of 3Shamrocks Studio"','alt="דייב מרקוביץ׳, הבעלים של 3Shamrocks Studio"'),
-('<h2 class="reveal">20 years, disciplined by strategy</h2>','<h2 class="reveal">20 שנה של עיצוב, וקודם כול אסטרטגיה</h2>'),
+('<h2 class="reveal">20 years, disciplined by strategy</h2>','<h2 class="reveal">20 שנה של עיצוב שמתחיל באסטרטגיה</h2>'),
 ('More than 20 years of experience. My own studio since 2007.','יותר מ-20 שנות ניסיון. סטודיו משלי מאז 2007.'),
 ('3Shamrocks Studio is a small product and design studio I founded in 2007. I pair product strategy with creative direction, and I use my own fast workflow to deliver senior level design at the speed a small team needs.','<bdi>3Shamrocks Studio</bdi> הוא סטודיו קטן במודיעין לעיצוב מותג ומוצר, שפתחתי ב-2007. אני מחבר בין אסטרטגיה לקריאייטיב, ועובד מהר, כך שגם עסק קטן מקבל עיצוב ברמה של חברה גדולה.'),
 ('Every product starts with a story worth telling. Then I work the craft until it feels right. From the first idea to launch, fast, deep, and built to last.','אני מתחיל מהסיפור של העסק, ומשם מלטש כל פרט, מהרעיון הראשון ועד ההשקה.'),
 ('<b>Brand and identity</b><span>Logos, icon sets and brand languages that work on every screen.</span>','<b>מיתוג לעסקים</b><span>לוגו, צבעים, אייקונים ושפה אחת בכל מקום שהעסק מופיע בו.</span>'),
 ('<b>UI and UX design</b><span>Complex flows turned into screens people get right away.</span>','<b>עיצוב אתרים ומסכים</b><span>תהליכים מסובכים הופכים למסכים שמבינים מיד.</span>'),
 ('<b>Design systems</b><span>Tokens and components your team can build with.</span>','<b>מערכות עיצוב</b><span>רכיבים וכללים שהצוות שלכם יכול לבנות איתם.</span>'),
-('<b>Product build</b><span>Working apps with live code and real data.</span>','<b>בניית אפליקציות</b><span>אפליקציות שעובדות באמת, לא רק מסכים יפים.</span>'),
+('<b>Product build</b><span>Working apps with live code and real data.</span>','<b>בניית אפליקציות</b><span>אפליקציות עובדות, עם קוד ונתונים אמיתיים.</span>'),
 # contact
 ('aria-label="The 3Shamrocks logo"','aria-label="הלוגו של 3Shamrocks"'),
 ('<h2 class="reveal">Got something worth building?</h2>','<h2 class="reveal">יש לכם משהו ששווה לבנות?</h2>'),
@@ -121,8 +121,8 @@ T=[
 ('&ldquo;Thank you for your professional, courteous and patient service.&rdquo;','״תודה על שירות מקצועי, אדיב וסבלני״'),
 ('</span> Google reviews, translated from Hebrew<span class="sr-only"> (opens in a new window)</span>','</span> מתוך הביקורות בגוגל<span class="sr-only"> (נפתח בחלון חדש)</span>'),
 # footer
-('Boutique product and design studio, since 2007. Senior design at startup speed.','סטודיו בוטיק לעיצוב מותג ומוצר, מאז 2007.'),
-('3Shamrocks Studio, brand and product design in Modi&#x27;in, Israel. <a href="tel:+972524806699">052-480-6699</a>, <a','<bdi>3Shamrocks Studio</bdi>, סטודיו למיתוג ועיצוב במודיעין.<br><a href="tel:+972524806699" dir="ltr">052-480-6699</a><br><a'),
+('<p class="f-tag">Boutique product and design studio, since 2007. Senior design at startup speed.</p>',''),
+('3Shamrocks Studio, brand and product design in Modi&#x27;in, Israel. <a href="tel:+972524806699">052-480-6699</a>, <a','<bdi>3Shamrocks Studio</bdi>, סטודיו למיתוג ועיצוב במודיעין, מאז 2007.<br><a href="tel:+972524806699" dir="ltr">052-480-6699</a><br><a'),
 ('<h3>Products</h3>','<h3>מוצרים</h3>'),('<h3>Studio</h3>','<h3>הסטודיו</h3>'),
 ('<a href="#work">Work</a>','<a href="#work">עבודות</a>'),('<a href="#identity">Brands</a>','<a href="#identity">מותגים</a>'),
 ('<a href="about/">About</a>\n        <a href="he/" lang="he" hreflang="he">עברית</a>\n        <a href="shop/">Shop for self-serve kits</a>','<a href="#faq">שאלות</a>\n        <a href="/" lang="en" hreflang="en">English</a>'),
