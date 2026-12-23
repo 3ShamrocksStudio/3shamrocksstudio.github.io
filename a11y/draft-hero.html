@@ -190,10 +190,10 @@ footer.site a{color:var(--ink-2)}
 .hx .have-key summary{color:#EFE5C8;font:500 15px "forma-djr-text","Rubik",sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .hx .have-key input[type=text]{background:#EFE5C8;color:#151413;border:3px solid #151413;border-radius:0}
 .hx-res{margin:0;justify-self:center;width:100%;max-width:440px}
-.hx-card{position:relative;background:#EFE5C8;color:#151413;padding:64px 30px 0;clip-path:polygon(64px 0,calc(100% - 64px) 0,100% 64px,100% 100%,0 100%,0 64px);box-shadow:inset 0 0 0 4px #151413}
-.hx-card::before{content:"";position:absolute;inset:0;border:4px solid #151413;clip-path:inherit;pointer-events:none}
+.hx-card{position:relative;background:#EFE5C8;color:#151413;padding:64px 30px 0;clip-path:polygon(64px 0,calc(100% - 64px) 0,100% 64px,100% 100%,0 100%,0 64px)}
+.hx-wrap{filter:drop-shadow(4px 0 0 #151413) drop-shadow(-4px 0 0 #151413) drop-shadow(0 4px 0 #151413) drop-shadow(0 -4px 0 #151413)}
 .hx-hole{position:absolute;top:22px;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#22398F;box-shadow:0 0 0 4px #151413}
-.hx-sc{display:flex;align-items:baseline;gap:12px;justify-content:center;direction:ltr}
+.hx-sc{display:flex;align-items:baseline;gap:12px;justify-content:center}
 .hx-sc b{font:900 112px/.9 "3S Meruba",sans-serif;color:#AE3320}
 .hx-sc span{font:900 22px/1 "3S Meruba",sans-serif}
 .hx-rows{list-style:none;margin:22px 0 26px;padding:0}
@@ -202,7 +202,7 @@ footer.site a{color:var(--ink-2)}
 .hx-rows li.c1::before{background:#AE3320}.hx-rows li.c2::before{background:#E0A02A}.hx-rows li.c4::before{background:#3A9A5C}
 .hx-rows li b{margin-inline-start:auto;font:900 26px/1 "3S Meruba",sans-serif}
 .hx-perf{height:24px;margin:0 -30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='24'%3E%3Cpath d='M0 12H190' stroke='%23151413' stroke-width='2' stroke-dasharray='7 5'/%3E%3Cpath d='M250 12H440' stroke='%23151413' stroke-width='2' stroke-dasharray='7 5'/%3E%3Cpath d='M190 12H200L207 2L216 22L223 7L229 12H250' fill='none' stroke='%23151413' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 24px no-repeat}
-.hx-foot{display:flex;align-items:center;gap:14px;margin:0 -30px;padding:14px 26px;background:#22398F;color:#EFE5C8;font:900 22px/1 "3S Meruba",sans-serif;box-shadow:inset 0 0 0 4px #151413}
+.hx-foot{display:flex;align-items:center;gap:14px;margin:0 -30px;padding:14px 26px;background:#22398F;color:#EFE5C8;font:900 22px/1 "3S Meruba",sans-serif}
 .hx-t{width:30px;height:auto;flex:none}
 .hx-res figcaption{margin-top:14px;font:400 14px/1.45 "forma-djr-text","Rubik",sans-serif;color:#d9d2bb;text-align:center}
 .hx-strip{height:44px;background:
@@ -264,7 +264,7 @@ footer.site a{color:var(--ink-2)}
         <p class="hx-std">בלי הרשמה. בדיקות אוטומטיות לפי WCAG 2.x ברמות A/AA, הבסיס של תקן ישראלי 5568.</p>
       </div>
       <figure class="hx-res" aria-label="דוגמה לתוצאה: בדיקה אמיתית של דף בית בחנות אונליין ישראלית, ציון 54 מתוך 100">
-        <div class="hx-card">
+        <div class="hx-wrap"><div class="hx-card">
           <span class="hx-hole" aria-hidden="true"></span>
           <div class="hx-sc"><b>54</b><span>מתוך 100</span></div>
           <ul class="hx-rows">
@@ -275,7 +275,7 @@ footer.site a{color:var(--ink-2)}
           </ul>
           <div class="hx-perf" aria-hidden="true"></div>
           <div class="hx-foot"><svg class="hx-t" viewBox="0 0 60 94" aria-hidden="true"><path d="M13 0H47L60 13V94H0V13Z" fill="#EFE5C8" stroke="#151413" stroke-width="4"/><circle cx="30" cy="14" r="5.5" fill="#EFE5C8" stroke="#151413" stroke-width="3"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="23" fill="#151413">3S</text><path d="M0 64.5H19M41 64.5H60" stroke="#151413" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="2" y="67" width="56" height="25" fill="#22398F"/><path d="M13 0H47L60 13V94H0V13Z" fill="none" stroke="#151413" stroke-width="4"/><path d="M19 64.5H23L26.5 54L31 89L34.5 59L37.5 64.5H41" fill="none" stroke="#EFE5C8" stroke-width="5" stroke-linejoin="round"/><path d="M19 64.5H23L26.5 54L31 89L34.5 59L37.5 64.5H41" fill="none" stroke="#151413" stroke-width="2.4" stroke-linejoin="round"/></svg><span>בדיקת נגישות</span></div>
-        </div>
+        </div></div>
         <figcaption>בדיקה אמיתית של דף הבית בחנות אונליין ישראלית, 30 בנובמבר 2026. בלי השם.</figcaption>
       </figure>
     </div>
