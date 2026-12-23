@@ -224,7 +224,7 @@
           <label class="check"><input type="checkbox" id="c-100"><span>ידוע לי ש־<span class="sh">SH<i>✡</i>MER</span> הוא כלי קהילתי ואינו מחליף את <bdi class="nw">100 · 101 · 102</bdi>.</span></label>
         </div>
         <div class="paybox"><span id="pay-l">תשלום מאובטח דרך Morning (חשבונית ירוקה):</span><span class="methods"><span>Visa / Mastercard</span><span data-once>Bit</span><span data-once>Apple Pay</span><span data-once>Google Pay</span></span></div>
-        <p id="pay-next" hidden style="margin-top:18px;font-size:16px;color:var(--ink2)">אחרי השליחה תקבלו במייל הצעת מחיר מסודרת עם התנאים הסופיים. לא משלמים בעמוד הזה, ושום דבר לא מתחיל לפני שאישרתם אותה. הפרטים נשמרים כדי לטפל בבקשה, לפי <a class="link" href="https://www.shomer-app.co.il/privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</p>
+        <p id="pay-next" hidden style="margin-top:18px;font-size:16px;color:var(--ink2)">אחרי השליחה תקבלו במייל הצעת מחיר מסודרת עם התנאים הסופיים. לא משלמים בעמוד הזה, ושום דבר לא מתחיל לפני שאישרתם אותה. <span id="pay-save">הפרטים נשמרים כדי לטפל בבקשה, לפי <a class="link" href="https://www.shomer-app.co.il/privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</span></p>
         <p class="err" id="e3" role="alert"></p>
         <div class="nav2"><button type="button" class="btn-ghost" data-back="2">→ חזרה</button><span class="sp"></span><button type="button" class="btn" id="pay">לתשלום מאובטח</button></div>
         <p style="margin-top:16px;font-size:15px;color:var(--ink3)">מעדיפים העברה בנקאית או הזמנת רכש? <button type="button" class="altpay" id="alt">לסיכום להדפסה</button></p>
@@ -239,6 +239,7 @@
           <a class="btn" id="soon-mail" href="#" data-track="lead_order_email">שליחת הבקשה במייל</a>
           <button type="button" class="btn-ghost" id="soon-copy">העתקת סיכום הבקשה</button>
         </div>
+        <p class="small" id="soon-help">לא נפתח מייל? העתיקו את הסיכום ושלחו אותו ל־<bdi>dave@3shamrocks.com</bdi></p>
         <p class="small">מה קורה אחרי התשלום? <a class="link" id="soon-preview" href="../welcome/?preview=1">תצוגה מקדימה של שלב ההטמעה</a></p>
       </section>
 
@@ -293,7 +294,7 @@
   </div>
 </footer>
 
-<script src="../assets/sc.js?v=1222"></script>
+<script src="../assets/sc.js?v=1223"></script>
 <script>
 (function(){
   'use strict';
@@ -301,8 +302,8 @@
   var P=SC.PLANS, ils=SC.ils;
   var INCL={
     pilot:['הטמעה: הדרכה לרבש"צ ולשומרים הראשונים','לוח בקרה לכל 90 הימים','הודעה לקבוצת היישוב, פוסטר ומדריך','תרגיל SOS מתואם, דוח כל שבועיים, סיכום ביום ה־90','האפליקציה חינם לכל התושבים'],
-    lic:['לוח בקרה: מפת SOS חיה, בלי שמות','האפליקציה חינם לכל התושבים','חומרי הטמעה ותרגיל SOS מתואם אחד בשנה','תמיכה ישירה מדייב'],
-    council:['לוח בקרה לכל יישוב, ותמונה אחת למועצה','האפליקציה חינם לכל התושבים','הטמעה וחומרים לכל היישובים','תשלום מול הזמנת רכש וחשבונית מס']
+    lic:['לוח בקרה: מפת SOS, בלי שמות','האפליקציה חינם לכל התושבים','חומרי הטמעה ותרגיל SOS מתואם אחד בשנה','תמיכה ישירה מדייב'],
+    council:['לוח בקרה לכל יישוב, ולוח נוסף למועצה','האפליקציה חינם לכל התושבים','הטמעה וחומרים לכל היישובים','תשלום מול הזמנת רכש וחשבונית מס']
   };
   var MAXRES={s:1000,m:5000,l:10000};
   function mo(k){ return 'לחודש · או '+ils(P[k].price)+' לשנה'; }
@@ -330,7 +331,7 @@
   }
   function payBox(){ var m=lic()&&period==='month';
     var key=plan==='pilot'?'pilot':plan+(m?'_m':'_y'), live=(SC.PAY.mode==='link'&&SC.PAY.links[key]&&!credit())||SC.PAY.mode==='api';
-    $('pay').textContent=live?'לתשלום מאובטח':'שליחת הבקשה'; document.querySelector('.paybox').hidden=!live; $('pay-next').hidden=!!live;
+    $('pay').textContent=live?'לתשלום מאובטח':SC.EMAIL_ONLY?'לפתיחת מייל מוכן':'שליחת הבקשה'; document.querySelector('.paybox').hidden=!live; $('pay-next').hidden=!!live;
     $('pay-l').textContent=m?'הוראת קבע חודשית מאובטחת דרך Morning (חשבונית ירוקה):':'תשלום מאובטח דרך Morning (חשבונית ירוקה):';
     document.querySelectorAll('[data-once]').forEach(function(x){ x.hidden=m; }); }
 
@@ -382,6 +383,7 @@
   document.querySelectorAll('[data-back]').forEach(function(b){ b.addEventListener('click',function(){ go(+b.getAttribute('data-back')); }); });
   $('to2').addEventListener('click',function(){ go(2); $('org').focus(); });
 
+  if(SC.EMAIL_ONLY) $('pay-save').textContent='הפרטים נכנסים למייל שתשלחו, ולא נשמרים בעמוד.';
   /* step 2 validation */
   var EM=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   function val(form,ids,err){
@@ -412,6 +414,10 @@
       residents:+$('residents').value.replace(/\D/g,''), contact:$('name').value.trim(), role:$('role').value, email:$('email').value.trim(), phone:$('phone').value.trim(),
       list_price:list, credit:cr, amount_net:v.net, vat:v.vat, total:v.total, currency:'ILS'};
   }
+  /* short on purpose: some mail apps on Windows cut a mail link at about 2,000 characters, and each Hebrew letter takes 6 */
+  function orderMail(o){
+    return P[o.plan].short+(o.period==='month'?', חודשי':o.period==='year'?', שנתי':'')+(o.credit?', אחרי פיילוט':'')+': '+ils(o.amount_net)+' + מע"מ\nקהילה: '+o.org+'\nמשלם: '+o.payer+(o.tax_id?' ('+o.tax_id+')':'')+'\nתושבים: '+o.residents+'\nשם: '+o.contact+', '+o.role+'\n'+o.email+'\n'+o.phone+'\n';
+  }
   function orderText(o){
     var m=o.period==='month';
     return 'בקשה להצעת מחיר · SH✡MER Command\n\nתוכנית: '+o.plan_name+(m?'\nחיוב: חודשי בהוראת קבע, ביטול בכל עת':o.period==='year'?'\nחיוב: שנתי מראש':'')+(o.credit?'\nקיזוז פיילוט: '+ils(-o.credit)+(m?' מהחיובים הראשונים':''):'')+'\nמחיר לפני מע"מ'+(m?' לחודש':'')+': '+ils(o.amount_net)+'\nמע"מ 18%: '+ils(o.vat)+'\nסה"כ'+(m?' לחודש':'')+': '+ils(o.total)
@@ -427,10 +433,11 @@
       if(r!=='placeholder'){ free(); return; }
       return SC.sendRequest({kind:o.plan==='pilot'?'pilot':'licence',name:o.contact,org:o.org,role:o.role,email:o.email,phone:o.phone,
         notes:o.plan_name+' · '+ils(o.total)+' כולל מע"מ · משלם: '+o.payer+' · תושבים: '+o.residents+(o.credit?' · קיזוז פיילוט '+ils(o.credit):'')}).then(function(saved){ free();
-      if(saved){ $('soon-h').textContent='הבקשה התקבלה'; $('soon-p').textContent='דייב מרקוביץ׳ יחזור אליכם בתוך יום עסקים עם הצעת מחיר מסודרת והתנאים הסופיים. לא נאסף שום פרט תשלום, והבקשה לא מחייבת אתכם.'; $('soon-mail').hidden=true; }
+      if(saved){ $('soon-h').textContent='הבקשה התקבלה'; $('soon-p').textContent='דייב מרקוביץ׳ יחזור אליכם בתוך יום עסקים עם הצעת מחיר מסודרת והתנאים הסופיים. לא נאסף שום פרט תשלום, והבקשה לא מחייבת אתכם.'; $('soon-mail').hidden=true; $('soon-help').hidden=true; }
       SC.track('order_request',{plan:o.plan,saved:saved});
       hideAll(); $('soon').hidden=false; stepper(3);
-      $('soon-mail').href=SC.mailto('בקשה להצעת מחיר SH✡MER Command · '+o.org, orderText(o)+'\nנשמח להצעת מחיר.\n');
+      $('soon-mail').href=SC.mailto('בקשה להצעת מחיר · SH✡MER Command', orderMail(o));
+      if(SC.EMAIL_ONLY){ $('soon-h').textContent='עוד צעד אחד: שלחו את המייל'; $('soon-p').textContent='המייל עם פרטי הבקשה מוכן, והבקשה מגיעה אליי רק אחרי שתשלחו אותו. אחזור אליכם בתוך יום עסקים עם הצעת מחיר. הבקשה לא מחייבת. דייב מרקוביץ׳'; $('soon-mail').textContent='לפתיחת המייל'; SC.openMail($('soon-mail').href); }
       $('soon-copy').onclick=function(){ SC.copy(orderText(o)); };
       $('soon-preview').href='../welcome/?preview=1&plan='+encodeURIComponent(o.plan)+'&org='+encodeURIComponent(o.org);
       $('soon').scrollIntoView({block:'start',behavior:'smooth'});

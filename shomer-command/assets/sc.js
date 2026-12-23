@@ -14,8 +14,11 @@
   /* ═══ 1b. REQUESTS: demo requests and orders are saved in the studio's own database, and a card opens in J8NIX.
      If the save fails for any reason the caller gets false and falls back to email, so no buyer is lost. */
   var REQ = { url: 'https://otkvebgrdiayjnqrytrn.supabase.co/rest/v1/rpc/command_intake_submit', key: 'sb_publishable_ZSMgkwuVwKwqrMgEIlG4Nw_-CmQ_Yct' };
+  /* 'save' = saved to the database, email as fallback · 'email' = the buttons open a ready mail to CONTACT and nothing is saved */
+  var REQ_MODE = 'save';
+  var EMAIL_ONLY = REQ_MODE === 'email';
   function sendRequest(d) {
-    if (!REQ.url || !W.fetch) return Promise.resolve(false);
+    if (EMAIL_ONLY || !REQ.url || !W.fetch) return Promise.resolve(false);
     var ctl = W.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ctl) ctl.abort(); }, 9000);
     return fetch(REQ.url, { method: 'POST', signal: ctl ? ctl.signal : undefined, headers: { 'Content-Type': 'application/json', apikey: REQ.key },
       body: JSON.stringify({ p_kind: d.kind, p_name: d.name, p_org: d.org, p_role: d.role || '', p_email: d.email, p_phone: d.phone || '', p_notes: d.notes || '', p_updates: !!d.updates, p_hp: d.hp || '' }) })
@@ -38,9 +41,9 @@
       note: 'מקוזז מהרישיון אם ממשיכים. ללא התחייבות להמשך.' },
     s: { key: 's', name: 'רישיון · עד 1,000 תושבים', short: 'עד 1,000 תושבים', month: 890, price: 9900, period: 'לשנה', residents: 'עד 1,000 תושבים', perResident: 10,
       note: 'שילמתם פיילוט? ה־₪2,500 מקוזזים.' },
-    m: { key: 'm', name: 'רישיון · עד 5,000 תושבים', short: 'עד 5,000 תושבים', month: 1590, price: 18000, period: 'לשנה', residents: '1,001–5,000 תושבים',
+    m: { key: 'm', name: 'רישיון · עד 5,000 תושבים', short: 'עד 5,000 תושבים', month: 1590, price: 18000, period: 'לשנה', residents: '1,001 עד 5,000 תושבים',
       note: 'שילמתם פיילוט? ה־₪2,500 מקוזזים.' },
-    l: { key: 'l', name: 'רישיון · עד 10,000 תושבים', short: 'עד 10,000 תושבים', month: 2190, price: 25000, period: 'לשנה', residents: '5,001–10,000 תושבים',
+    l: { key: 'l', name: 'רישיון · עד 10,000 תושבים', short: 'עד 10,000 תושבים', month: 2190, price: 25000, period: 'לשנה', residents: '5,001 עד 10,000 תושבים',
       note: 'שילמתם פיילוט? ה־₪2,500 מקוזזים.' }
   };
   var COUNCIL = { name: 'רישיון מועצה', perResident: 2, min: 40000 };
@@ -143,7 +146,9 @@
     return 'mailto:' + CONTACT + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
 
-  W.SC = { PAY: PAY, PLANS: PLANS, COUNCIL: COUNCIL, PILOT_CREDIT: PILOT_CREDIT, monthly: monthly, saving: saving, VAT: VAT, CONTACT: CONTACT, ils: ils, withVat: withVat,
+  function openMail(url) { W.location.href = url; }
+
+  W.SC = { EMAIL_ONLY: EMAIL_ONLY, openMail: openMail, PAY: PAY, PLANS: PLANS, COUNCIL: COUNCIL, PILOT_CREDIT: PILOT_CREDIT, monthly: monthly, saving: saving, VAT: VAT, CONTACT: CONTACT, ils: ils, withVat: withVat,
     councilPrice: councilPrice, track: track, variant: variant, startPayment: startPayment, sendRequest: sendRequest, toast: toast,
     copy: copy, mailto: mailto, sget: sget, sset: sset, _buffer: buffer };
 

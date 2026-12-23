@@ -282,14 +282,14 @@ body.touring #block{display:block}
 </div>
 </div>
 
-<script src="../assets/sc.js?v=1222"></script>
+<script src="../assets/sc.js?v=1223"></script>
 <script>
 (function(){
   'use strict';
   /* nine steps in the real order of use, then the closing card (step 10: plans). The dashboard runs a
      few seconds of normal operation first; the sample SOS arrives at step 3 and the checklist takes over. */
   var STEPS=[
-    {k:'מצב רגיל', ic:'map', sel:'#c-map', act:'normal', t:'יום רגיל', b:'המפה מציגה את גבול השיפוט ודיווחים אחרונים. בערים הגדולות מוצגים גם נתוני הפשיעה של המשטרה.', a:'כל הטריטוריה בתמונה אחת.', m:'הפס הירוק בראש הלוח מסמן שהכל שקט.'},
+    {k:'מצב רגיל', ic:'map', sel:'#c-map', act:'normal', t:'יום רגיל', b:'המפה מציגה את גבול השיפוט ודיווחים אחרונים. בערים הגדולות מוצגים גם נתוני הפשיעה של המשטרה.', a:'כל האזור על מפה אחת.', m:'הפס הירוק בראש הלוח מסמן שהכל שקט.'},
     {k:'הקהילה', ic:'users', sel:'#c-net', act:'normal', t:'הקהילה במספרים', b:'מכשירים מחוברים ופעילים היום, ואירועים פתוחים.', a:'רואים בשנייה אם יש במה לטפל.', m:'בלי שמות ובלי מעקב אחרי תושבים.'},
     {k:'התראה נכנסת', ic:'bell', sos:1, sel:'#live-strip', alt:'#c-recs', act:'alarm', t:'קריאת SOS נכנסת', b:'תושבת לחצה SOS, והלוח הפתוח על המסך עובר למצב חירום.', a:'רואים שקרה משהו, ובאיזה אזור.', m:'הפס העליון הופך לאדום, המסגרות מהבהבות באדום ובכחול, והאירוע קופץ לראש הלוח.'},
     {k:'אישור קבלה', ic:'check', sos:1, sel:'#sc-guide', alt:'#c-recs', act:'ack', t:'מאשרים קבלה', b:'לוחצים "קיבלתי": האזעקה משתתקת, ומועד הקבלה נרשם ביומן.', a:'צעד אחר צעד. שום דבר לא נשכח.', m:'רשימת הצעדים נפתחת לבד, וכל צעד נפתח רק אחרי הקודם.'},
