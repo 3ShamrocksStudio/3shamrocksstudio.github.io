@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '24.2.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '24.2.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -188,12 +188,12 @@
   /* ---------- your steps: most urgent first ---------- */
   function qAsk() {   /* 21.11.0: the newest open question with answer buttons; Approve shows it first, before the drafts */
     if (!queue().mine) return null;
-    return (safe(function () { return J().tasks.open(); }, []) || []).filter(function (k) { return String(k.owner || '').toLowerCase() === 'dave' && k.extra && k.extra.ask && k.extra.ask.options && !k.extra.routine; })
+    return (safe(function () { return J().tasks.open(); }, []) || []).filter(function (k) { return String(k.owner || '').toLowerCase() === 'dave' && k.extra && k.extra.ask && k.extra.ask.options && !k.extra.routine && !k.extra.home_hide; })
       .sort(function (a, b) { return String(b.created || b.updated_at || '').localeCompare(String(a.created || a.updated_at || '')); })[0] || null;
   }
   /* 24.2.0 (23 Dec 2026): a step marked extra.home_hide (dropped, stopped or done elsewhere) is left out of every list, and a step that lists
      extra.steps counts as one step per line, so the full home and the morning screen tell the same story. */
-  function tasksL() { return memo('tasksL', function () { return (safe(function () { return J().tasks.list(); }, []) || []).filter(function (k) { return !(k.extra || {}).home_hide; }); }); }
+  function tasksL() { return memo('tasksL', function () { return [].concat.apply([], (safe(function () { return J().tasks.list(); }, []) || []).filter(function (k) { return !(k.extra || {}).home_hide; }).map(splitSteps)); }); }
   function splitSteps(k) {
     var x = k.extra || {}; if (!x.steps || !x.steps.length) return [k];
     var yn = x.steps.filter(function (st) { return /^Say yes or no to /.test(st.t); });
@@ -798,7 +798,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var pc = pace(p, mv), ls = lateStep(p), d = isNaN(mv.ts) ? null : Math.floor((Date.now() - mv.ts) / DAY);
     if (grp(p) === 'waiting') return { c: 'out', w: 'Outside answer', why: 'Waits for an answer from outside.' };
     if (!ls) { var wa = overdue(p).filter(apPending); if (wa.length) return { c: 'you', w: 'Waits on your OK', why: wa.length + (wa.length === 1 ? ' card waits' : ' cards wait') + ' for your OK, for example: ' + cut(tShow(wa[0]), 70) }; }
-    if (ls) { var dl = Math.max(1, Math.round((Date.parse(ilp(Date.now()).day + 'T12:00:00Z') - Date.parse(String(ls.due).slice(0, 10) + 'T12:00:00Z')) / DAY)); return { c: 'bad', d: dl, w: dl + (dl === 1 ? ' day late' : ' days late'), why: 'A step was due ' + dShort(t(ls.due)) + ': ' + cut(tShow(ls), 70) }; }
+    if (ls) { var dl = Math.max(1, Math.round((Date.parse(ilp(Date.now()).day + 'T12:00:00Z') - Date.parse(String(ls.due).slice(0, 10) + 'T12:00:00Z')) / DAY)); return { c: 'bad', d: dl, w: 'Team catching up', why: 'A team step was planned for ' + dShort(t(ls.due)) + ': ' + cut(tShow(ls), 70) }; }
     if (pc === 'stuck') return { c: 'bad', d: d == null ? 0 : d, w: d == null ? 'No move yet' : 'Quiet ' + d + ' days', why: d == null ? 'No real move recorded yet.' : 'No real move for ' + d + ' days.' };
     if (pc === 'slow') return { c: 'slow', w: 'Quiet ' + d + ' days', why: 'Quiet for ' + d + ' days.' };
     return { c: 'ok', w: 'On time', why: 'Moved in the last 2 days.' };
@@ -819,7 +819,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
   }
   function projLine(p) {
     var key = 'hp:' + p.id, op = !!S.open[key], mv = moved(p), g = stg(p), w = waits(p), ot = onTime(p, mv), ns = nextStep(p), nx = ns.t;
-    if (ot.c === 'bad' && (ot.d || 0) < 14) ot = { c: 'slow', w: ot.w, why: ot.why };
+    if (ot.c === 'bad') ot = { c: 'slow', w: ot.w, why: ot.why };
     if (ns.you && ns.k) {   /* 23.4.10: when your step is next, the badge is about your step; the team's lateness stays in the opened line */
       var yd = String(ns.k.due || '').slice(0, 10), td0 = ilp(Date.now()).day, why0 = ot.c === 'bad' || ot.c === 'slow' ? ' The team also has a step behind: ' + ot.why : '';
       ot = !yd ? { c: 'you', w: 'Your step', why: 'Your step is next, with no date set.' + why0 } : yd < td0 ? { c: 'bad', w: (function () { var n = Math.max(1, Math.round((Date.parse(td0 + 'T12:00:00Z') - Date.parse(yd + 'T12:00:00Z')) / DAY)); return 'Yours, ' + n + (n === 1 ? ' day late' : ' days late'); })(), why: 'Your step was due ' + dShort(Date.parse(yd + 'T12:00:00Z')) + '.' + why0 } : { c: 'you', w: yd === td0 ? 'Your step today' : 'Your step ' + dShort(Date.parse(yd + 'T12:00:00Z')), why: 'Your step is next.' + why0 };
@@ -936,7 +936,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var O = act.map(function (p) { return onTime(p, moved(p)).c; }), bad = O.filter(function (c) { return c === 'bad'; }).length, ok = O.filter(function (c) { return c === 'ok'; }).length, yo = O.filter(function (c) { return c === 'you'; }).length;
     var all = !!S.more['hp:all'], L = all ? act : act.slice(0, 6);
     var h = '<section class="sec projs"><h2>Projects <span class="c">' + act.length + '</span></h2>'
-      + '<p class="sum">' + [ok ? ok + ' on time' : '', bad ? bad + ' behind' : '', yo ? yo + ' waiting on your OK' : '', act.length - ok - bad - yo ? (act.length - ok - bad - yo) + ' quiet or waiting outside' : ''].filter(Boolean).join(', ') + '. Projects with a step of yours come first.</p>'
+      + '<p class="sum">' + [ok ? ok + ' on time' : '', bad ? bad + ' with the team catching up' : '', yo ? yo + ' waiting on your OK' : '', act.length - ok - bad - yo ? (act.length - ok - bad - yo) + ' quiet or waiting outside' : ''].filter(Boolean).join(', ') + '. Projects with a step of yours come first.</p>'
       + '<div class="phead" aria-hidden="true"><span></span><span>Project and next step</span><span>Stage</span><span>Last thing done</span><span>On time?</span><span></span></div>'
       + (L.length ? '<ul class="plist' + (all ? '' : ' cap3') + '">' + L.map(projLine).join('') + '</ul>' : '<p class="calm">No active projects.</p>');
     if (act.length > 6) h += '<button type="button" class="more" data-x="more" data-id="hp:all">' + (all ? 'Show fewer' : 'Show all ' + act.length) + '</button>';
@@ -1087,7 +1087,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var h = back + '<div class="hello"><h1>' + (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + ', Dave</h1><p>' + esc(d) + '</p></div>';
     var NEWT = 'when your step is next, the project badge is about your step.', hid = safe(function () { return localStorage.getItem('j8new') === NEWT; }, false);
     var chg = '';
-    if (!hid) chg += '<div class="chg"><button type="button" class="chgx" data-x="hidenew" data-v="' + esc(NEWT) + '" aria-label="Hide this note">Hide</button><p><b>New:</b> when your step is next, the project badge is about your step.</p>' + notes('t:rq-1222-home', 'What should change on this home?', 'Tell me what to change') + '</div>';
+    if (false) chg += '<div class="chg"><button type="button" class="chgx" data-x="hidenew" data-v="' + esc(NEWT) + '" aria-label="Hide this note">Hide</button><p><b>New:</b> when your step is next, the project badge is about your step.</p>' + notes('t:rq-1222-home', 'What should change on this home?', 'Tell me what to change') + '</div>';
     if (PUSHBTN) h += pushLine();
     var ops = '<div class="ops">' + vNow(now, W.other) + vWait(W, rest, dr) + '</div>';   /* 23.4.1: one tap turns reminders on for this phone; shown only where they are off */
     h += ops + chg;
