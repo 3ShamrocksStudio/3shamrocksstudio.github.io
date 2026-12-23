@@ -786,7 +786,7 @@ function genStatement(j){
 }
 window.addEventListener("afterprint",function(){document.body.className="";});
 /* Hebrew page; English visitors go to Curb, the English accessibility check */
-var qs=new URLSearchParams(location.search); if(qs.get("lang")==="en"){location.replace("/curb/");return;} if(qs.get("lang")==="he") applyLang("he"); if(qs.get("url")){ $("url").value=qs.get("url"); }
+var qs=new URLSearchParams(location.search); if(qs.get("lang")==="en"){location.replace("/curb/");return;} if(qs.get("lang")==="he") applyLang("he"); if(qs.get("url")){ $("url").value=qs.get("url"); var fm=$("url").form; if(fm&&fm.requestSubmit) setTimeout(function(){fm.requestSubmit();},300); }
 })();
 </script>
 <script src="/js/cal.js?v=1" defer></script>
