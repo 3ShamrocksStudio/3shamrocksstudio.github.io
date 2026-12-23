@@ -48,5 +48,26 @@
 <script>window.CR_SITE={lang:'he',base:'/credits/'};window.CR_FN="https://otkvebgrdiayjnqrytrn.supabase.co/functions/v1/credits";window.CR_SHOP={"60":"","130":"","280":"","450":"","700":"","month":"","studio":""}</script>
 <script src="/js/hits.js?v=h2" defer></script>
 <script src="/credits/app.js?v=6" defer></script>
+<script>
+/* draft only: the page is drawn by app.js, so the new first screen is laid over each drawing */
+(function(){
+const H1OLD='30 קרדיטים מתנה לתיקון האתר שלכם';
+function fix(){
+  const h=document.querySelector('.hero h1');
+  if(!h||h.dataset.d||h.textContent.trim()!==H1OLD) return;
+  h.dataset.d=1; h.textContent='תיקונים מוכנים לאתר שלכם';
+  const g=document.createElement('p'); g.className='gift'; g.textContent='30 קרדיטים מתנה להתחלה'; h.after(g);
+  const lede=document.querySelector('.hero .lede'); if(lede) lede.innerHTML=lede.innerHTML.replace('4 קרדיטים','<span class="nw">4 קרדיטים</span>');
+  const sm=document.querySelector('.hero p.small');
+  if(sm){ sm.innerHTML='הבדיקה הראשונה בחינם, בלי סיסמה ובלי כרטיס אשראי. <a class="nw" href="/credits/privacy/">מה נשמר ואיך מוחקים</a>.';
+    const p=document.createElement('p'); p.className='proof';
+    p.innerHTML='<b dir="ltr">44 → 68</b><span>הציון עלה בדף תרגול אמיתי של W3C: 7 תיקונים מוכנים, 29 קרדיטים.<small>דייב מרקוביץ׳, 3Shamrocks Studio</small></span>';
+    sm.after(p); }
+  document.querySelectorAll('.herocard .cell').forEach(c=>{c.innerHTML='<i class="dot"></i>'});
+}
+new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener('DOMContentLoaded',fix);
+})();
+</script>
 </body>
 </html>
