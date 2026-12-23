@@ -15,7 +15,7 @@
      If the save fails for any reason the caller gets false and falls back to email, so no buyer is lost. */
   var REQ = { url: 'https://otkvebgrdiayjnqrytrn.supabase.co/rest/v1/rpc/command_intake_submit', key: 'sb_publishable_ZSMgkwuVwKwqrMgEIlG4Nw_-CmQ_Yct' };
   /* 'save' = saved to the database, email as fallback · 'email' = the buttons open a ready mail to CONTACT and nothing is saved */
-  var REQ_MODE = 'save';
+  var REQ_MODE = 'email';
   var EMAIL_ONLY = REQ_MODE === 'email';
   function sendRequest(d) {
     if (EMAIL_ONLY || !REQ.url || !W.fetch) return Promise.resolve(false);
