@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '23.4.3', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '23.4.6', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -197,7 +197,10 @@
       return { k: k, d: d, late: late && !old, old: old, today: today, w: (old ? 10 : 0) + (k.sev === 'r' ? 0 : 3) + (late ? 0 : today ? 1 : 2) };
     }).sort(function (a, b) { return a.w - b.w || (isNaN(a.d) ? 1 : isNaN(b.d) ? -1 : a.d - b.d) || (a.k.minutes || 99) - (b.k.minutes || 99); });
   }
+  var WGRP = false;   /* 23.4.4: inside Waiting for you the rows sit under Late / Today / Coming up headings, so the row repeats no pill */
+  function wGroup(x) { return x.late || x.old ? 'Late' : x.today ? 'Today' : 'Coming up'; }
   function whenChip(x) {
+    if (WGRP && (x.late || x.old || x.today)) return '';
     var tm = !isNaN(x.d) && day(x.d) === day(Date.now() + 864e5);
     return x.old ? '<span class="chip off">Due ' + esc(dShort(x.d)) + '</span>' : x.late ? '<span class="chip late">Late since ' + esc(dShort(x.d)) + '</span>' : x.today ? '<span class="chip you">Today</span>'
       : tm ? '<span class="chip plain">Tomorrow</span>' : !isNaN(x.d) ? '<span class="chip plain">Due ' + esc(dShort(x.d)) + '</span>' : '<span class="chip plain">Any time</span>';
@@ -221,6 +224,8 @@
     var O = opts(k), a = tidy(k.action, tg); if (a.length > 220) fold = true;   /* 23.3.3: a long how-to folds */
     if (O && O.reply) a = a.replace(/^\s*reply\s+(?:"[^"]+"(?:\s*(?:,|or)\s*)?)+/i, '').trim();
     if (O && !O.reply) a = '';
+    if (a && a.indexOf('\n') < 0 && a.length > 220) a = a.split(/(?<=[.!?])\s+(?=[A-Z0-9(\u05D0-\u05EA])/).join('\n');
+    if (a) { var AL = a.split('\n'), dn = AL.filter(function (l) { return /^\s*(?:\d+\.\s*)?(?:DONE|done:|already done)\b/.test(l); }).length; a = AL.filter(function (l) { return !/^\s*(?:\d+\.\s*)?(?:DONE|done:|already done)\b/.test(l); }).join('\n') + (dn ? '\n(' + dn + (dn === 1 ? ' part is' : ' parts are') + ' already done.)' : ''); }
     var how = a ? (fold ? '<button type="button" class="ntog" data-x="open" data-id="h:' + esc(k.id) + '" aria-expanded="' + !!S.open['h:' + k.id] + '">' + chev() + 'How to do it</button>' + (S.open['h:' + k.id] ? '<div class="steps">' + esc(a) + '</div>' : '') : '<div class="steps">' + esc(a) + '</div>') : '';
     var acts;
     if (O) acts = (O.q ? '<p class="q" dir="auto">' + esc(O.q) + '</p>' : '') + '<div class="acts opts">' + O.o.map(function (v) { return '<button type="button" class="btn opt" data-x="answer" data-id="' + esc(k.id) + '" data-v="' + esc(v) + '">' + esc(cut(optLabel(v), 60)) + '</button>'; }).join('') + '</div>'
@@ -640,7 +645,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var key = 'ld:' + d.id, op = !!S.open[key], x = d.extra || {}, due = t(d.next_due_at), late = !isNaN(due) && due < Date.now() - 36e5;
     var w = x.waits === 'you' ? ['you', late ? 'Yours since' : 'Yours by'] : x.waits === 'team' ? ['team', 'Team by'] : ['out', 'Check back'];
     var lk = x.link ? target(x.link, d.product, '') : null;
-    return '<li><button type="button" class="row" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (late ? 'late' : w[0] === 'you' ? 'you' : '') + '"></span><span class="ttl"><bdi dir="auto">' + esc(leadWho(d)) + '</bdi></span>'
+    return '<li><button type="button" class="row" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (late ? 'late' : w[0] === 'you' ? 'you' : '') + '"></span><span class="ttl" dir="auto"><bdi dir="auto">' + esc(leadWho(d)) + '</bdi></span>'
       + '<span class="chip ' + (w[0] === 'you' ? (late ? 'late' : 'you') : 'off') + '">' + (isNaN(due) ? esc(w[0] === 'you' ? 'Yours' : w[0] === 'team' ? 'Team' : 'Their answer') : esc(w[1]) + ' ' + esc(dShort(due))) + '</span>' + chev() + '</button>'
       + (op ? '<div class="det" dir="auto"><p><b>Where it stands:</b> ' + esc(DST[d.stage] || d.stage) + '.</p>'
         + (d.next_step ? '<p><b>Next:</b> ' + esc(clean(d.next_step)) + '</p>' : '')
@@ -760,7 +765,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
   function onTime(p, mv) {
     var pc = pace(p, mv), ls = lateStep(p), d = isNaN(mv.ts) ? null : Math.floor((Date.now() - mv.ts) / DAY);
     if (grp(p) === 'waiting') return { c: 'out', w: 'Outside answer', why: 'Waits for an answer from outside.' };
-    if (ls) { var dl = Math.max(1, Math.floor((Date.now() - t(ls.due)) / DAY)); return { c: 'bad', d: dl, w: dl + (dl === 1 ? ' day late' : ' days late'), why: 'A step was due ' + dShort(t(ls.due)) + ': ' + cut(tShow(ls), 70) }; }
+    if (ls) { var dl = Math.max(1, Math.round((Date.parse(ilp(Date.now()).day + 'T12:00:00Z') - Date.parse(String(ls.due).slice(0, 10) + 'T12:00:00Z')) / DAY)); return { c: 'bad', d: dl, w: dl + (dl === 1 ? ' day late' : ' days late'), why: 'A step was due ' + dShort(t(ls.due)) + ': ' + cut(tShow(ls), 70) }; }
     if (pc === 'stuck') return { c: 'bad', d: d == null ? 0 : d, w: d == null ? 'No move yet' : 'Quiet ' + d + ' days', why: d == null ? 'No real move recorded yet.' : 'No real move for ' + d + ' days.' };
     if (pc === 'slow') return { c: 'slow', w: 'Quiet ' + d + ' days', why: 'Quiet for ' + d + ' days.' };
     return { c: 'ok', w: 'On time', why: 'Moved in the last 2 days.' };
@@ -769,18 +774,18 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
   var HOT = {};   /* 23.4.0: only the 2 projects furthest behind show red; the others behind show amber */
   function nextStep(p) {   /* the next real step: yours first, then the team's oldest open one; the project's own line when none */
     var L = memo('tasksL', function () { return safe(function () { return J().tasks.list(); }, []) || []; }).filter(function (k) { return k.project_id === p.id && k.status !== 'done' && k.status !== 'dropped'; });
-    var ls = lateStep(p); if (ls) return tShow(ls).replace(/\?\s*$/, '');   /* 23.4.3: the late badge and the Next line name the same step */
+    var ls = lateStep(p); if (ls) return { t: tShow(ls).replace(/\?\s*$/, ''), you: /^dave$/i.test(ls.owner || '') };   /* 23.4.3: the late badge and the Next line name the same step */
     var td = function (k) { var d = t(k.due); return isNaN(d) ? 9e15 : d; };
     L.sort(function (a, b) { return (/^dave$/i.test(b.owner || '') ? 1 : 0) - (/^dave$/i.test(a.owner || '') ? 1 : 0) || td(a) - td(b); });
-    return L[0] ? tShow(L[0]).replace(/\?\s*$/, '') : (nothing(p.next) ? '' : first(p.next));
+    return L[0] ? { t: tShow(L[0]).replace(/\?\s*$/, ''), you: /^dave$/i.test(L[0].owner || '') } : { t: nothing(p.next) ? '' : first(p.next), you: false };
   }
   function projLine(p) {
-    var key = 'hp:' + p.id, op = !!S.open[key], mv = moved(p), g = stg(p), w = waits(p), ot = onTime(p, mv), nx = nextStep(p);
-    if (ot.c === 'bad' && !HOT[p.id]) ot = { c: 'slow', w: ot.w, why: ot.why };
+    var key = 'hp:' + p.id, op = !!S.open[key], mv = moved(p), g = stg(p), w = waits(p), ot = onTime(p, mv), ns = nextStep(p), nx = ns.t;
+    if (ot.c === 'bad' && (ot.d || 0) < 14) ot = { c: 'slow', w: ot.w, why: ot.why };   /* 23.4.4: red means 2 weeks or more behind, amber less */
     var last = isNaN(mv.ts) ? 'Nothing done yet on record' : 'Done ' + dShort(mv.ts) + ': ' + (mv.label || mv.what);
     return '<li class="pl2 ' + ot.c + (op ? ' open' : '') + '"><button type="button" class="pline" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '">'
       + logoHtml(p)
-      + '<span class="pn"><span class="nm" dir="auto">' + esc(short(p.name)) + (w.c === 'you' ? ' <em class="yb">Yours</em>' : '') + '</span>'
+      + '<span class="pn"><span class="nm" dir="auto">' + esc(short(p.name)) + (nx ? (ns.you ? ' <em class="yb">You next</em>' : ' <em class="yb tm">Team next</em>') : '') + '</span>'
       + '<span class="pnx" dir="auto">' + (nx ? 'Next: ' + esc(cut(nx, 90)) : 'Next step not set') + '</span></span>'
       + '<span class="ps">' + (g ? esc(g.ST[g.i]) + ' <small>' + (g.i + 1) + ' of ' + g.N + '</small>' : 'Stage not set') + '</span>'
       + '<span class="pd" dir="auto" title="' + esc(last) + '">' + esc(cut(last, 90)) + '</span>'
@@ -854,6 +859,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var todayN = WL.filter(function (w) { return w.x.today || w.x.late; }).length;   /* 23.4.0: the same rows Waiting for you marks */
     mine.forEach(function (k) { var d = mv[k.id] ? mv[k.id].to : String(k.due).slice(0, 10); if (d <= td || inW[k.id]) return; if (d <= end) items.push({ d: d, w: tShow(k), tag: mv[k.id] ? 'Moved from ' + dShort(t(mv[k.id].from + 'T12:00:00Z')) : 'Your step', you: 1 }); });
     if (false) (safe(function () { return J().deals.list(); }, []) || []).forEach(function (dl) { var x = dl.extra || {}; if (dl.stage === 'lost' || dl.stage === 'paid' || x.hide || x.waits !== 'you') return; var due = t(dl.next_due_at); if (isNaN(due)) return; var d = ilp(due).day; if (d <= td) return; if (d <= end) items.push({ d: d, w: leadWho(dl) + ': ' + cut(clean(dl.next_step || 'next step'), 70), tag: 'Lead', you: 1 }); });
+    TK.filter(function (k) { return k.status === 'open' && !/^dave$/i.test(k.owner || '') && /^\d{4}-\d{2}-\d{2}/.test(k.due || ''); }).forEach(function (k) { var d = String(k.due).slice(0, 10); if (d > td && d <= end) items.push({ d: d, w: short(projName(k.project_id)) + ': ' + tShow(k), tag: 'Team' }); });
     projAll().forEach(function (p) { if (p.hidden || !p.milestone || !p.milestone_at) return; var d = String(p.milestone_at).slice(0, 10); if (d > td && d <= end) items.push({ d: d, w: short(p.name) + ': ' + cut(clean(p.milestone), 70), tag: 'Milestone' }); });
     items.sort(function (a, b) { return a.d.localeCompare(b.d) || (b.you || 0) - (a.you || 0); });
     var lab = function (d) { var tm = ilp(now + DAY).day; return d <= td ? 'Today' : d === tm ? 'Tomorrow' : safe(function () { return new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }).format(Date.parse(d + 'T12:00:00Z')); }, d); };
@@ -873,7 +879,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     return '<div class="drill"><div class="facts">'
       + '<div><span>Stage</span><b>' + (g ? (g.i + 1) + ' of ' + g.N + ', ' + esc(g.ST[g.i]) : 'Not set') + '</b>' + (g && g.i < g.N - 1 ? '<small>Next: ' + esc(g.ST[g.i + 1]) + '</small>' : '') + '</div>'
       + '<div><span>Steps done</span><b>' + (wk.all ? wk.done + ' of ' + wk.all : 'None listed') + '</b>' + (wk.all ? '<em class="mini"><i style="width:' + Math.round(wk.done / wk.all * 100) + '%"></i></em>' : '') + '</div>'
-      + '<div><span>Last real move</span><b>' + (isNaN(mv.ts) ? 'None recorded' : esc(dShort(mv.ts))) + '</b></div></div>'
+      + '</div>'
       + (nw ? '<p dir="auto"><b>Where it stands' + (st0 ? ', ' + esc(st0) : '') + ':</b> ' + esc(cut(clean(tidy(nw)), 260)) + '</p>' : '')
       + (nx ? '<p dir="auto"><b>Plan:</b> ' + esc(cut(clean(tidy(nx)), 200)) + '</p>' : '')
       + notes('p:' + p.id, 'What should change on ' + short(p.name) + '?', 'Write to the team about this project') + '</div>';
@@ -887,7 +893,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var O = act.map(function (p) { return onTime(p, moved(p)).c; }), bad = O.filter(function (c) { return c === 'bad'; }).length, ok = O.filter(function (c) { return c === 'ok'; }).length;
     var all = !!S.more['hp:all'], L = all ? act : act.slice(0, 6);
     var h = '<section class="sec projs"><h2>Projects <span class="c">' + act.length + '</span></h2>'
-      + '<p class="sum">' + [ok ? ok + ' on time' : '', bad ? bad + ' behind' : '', act.length - ok - bad ? (act.length - ok - bad) + ' quiet or waiting outside' : ''].filter(Boolean).join(', ') + '. Yours first, then the ones behind.</p>'
+      + '<p class="sum">' + [ok ? ok + ' on time' : '', bad ? bad + ' behind' : '', act.length - ok - bad ? (act.length - ok - bad) + ' quiet or waiting outside' : ''].filter(Boolean).join(', ') + '. Projects with a step of yours come first.</p>'
       + '<div class="phead" aria-hidden="true"><span></span><span>Project and next step</span><span>Stage</span><span>Last thing done</span><span>On time?</span><span></span></div>'
       + (L.length ? '<ul class="plist' + (all ? '' : ' cap3') + '">' + L.map(projLine).join('') + '</ul>' : '<p class="calm">No active projects.</p>');
     if (act.length > 6) h += '<button type="button" class="more" data-x="more" data-id="hp:all">' + (all ? 'Show fewer' : 'Show all ' + act.length) + '</button>';
@@ -958,8 +964,8 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     for (var i = 0; i < L.length; i++) if (!has || has[L[i]]) return L[i];
     return null;
   }
-  function you2(x) { return String(x || '').replace(/\bDave Markovich's\b|\bDave's\b/g, 'your').replace(/\b(?:to|for|by|from|with|without|ask|asks|tell|tells) Dave Markovich\b/g, function (m0) { return m0.replace(/Dave Markovich/, 'you'); }).replace(/\b(to|for|by|from|with|without|ask|asks|tell|tells|ping|pings) Dave\b/g, '$1 you').replace(/^Dave\b/, 'You'); }   /* 23.3.4: he reads it, so "you" */
-  function tShow(k) { return you2(clean(String(k.title || '').replace(/\s*\((?:about\s+|~)?\d+\s*min(?:utes)?\)/ig, '').replace(/,\s*(?:about\s+|~)?\d+\s*min(?:utes)?\b(?!\s*each)/ig, '').replace(/\s*\((?:batch|group)\s+[\w-]+\)/ig, '').replace(/\s+(?:batch|group)\s+[a-z0-9]+(?:-[a-z0-9]+)+\b/ig, ''))); }   /* no internal ids on screen */
+  function you2(x) { return String(x || '').replace(/\bDave Markovich's\b|\bDave's\b/g, 'your').replace(/\b(?:to|for|by|from|with|without|ask|asks|tell|tells) Dave Markovich\b/g, function (m0) { return m0.replace(/Dave Markovich/, 'you'); }).replace(/\b(to|for|by|from|with|without|ask|asks|tell|tells|ping|pings) Dave\b/g, '$1 you').replace(/^Dave\b/, 'You').replace(/\bDave(?: Markovich)?\b/g, 'you'); }   /* 23.3.4: he reads it, so "you" */
+  function tShow(k) { return you2(clean(String(k.title || '').replace(/\s*\u00B7\s*/g, ', ').replace(/\s*\((?:about\s+|~)?\d+\s*min(?:utes)?\)/ig, '').replace(/,\s*(?:about\s+|~)?\d+\s*min(?:utes)?\b(?!\s*each)/ig, '').replace(/\s*\((?:batch|group)\s+[\w-]+\)/ig, '').replace(/\s+(?:batch|group)\s+[a-z0-9]+(?:-[a-z0-9]+)+\b/ig, ''))); }   /* no internal ids on screen */
   function whenTxt(ts) {
     var d0 = day(Date.now()), d1 = day(ts), hm = safe(function () { return new Date(ts).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: TZ }); }, '');
     if (d1 === d0) return 'today ' + hm;
@@ -1018,8 +1024,10 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var o = dr ? 0 : W.other, n = rest.length + (o ? 1 : 0), all = !!S.more['hw:all'], CAP = 5;
     var h = '<section class="wait"><h2>Waiting for you <span class="c">' + n + '</span></h2>';
     if (!n) return h + '<p class="calm">Nothing else waits on you.</p></section>';
-    var R = all ? rest : rest.slice(0, CAP);
-    h += '<ul class="list' + (all ? '' : ' cap3') + '">' + R.map(wRow).join('');
+    var R = all ? rest : rest.slice(0, CAP), cnt = {}; rest.forEach(function (w) { var g = wGroup(w.x); cnt[g] = (cnt[g] || 0) + 1; });
+    var cur = ''; WGRP = true;
+    h += '<ul class="list' + (all ? '' : ' cap3') + '">' + R.map(function (w) { var g = wGroup(w.x), hd = g !== cur ? (cur = g, '<li class="wgh ' + g.toLowerCase().replace(' ', '') + '">' + g + ' <span>' + cnt[g] + '</span></li>') : ''; return hd + wRow(w); }).join('');
+    WGRP = false;
     if (o && (all || rest.length < CAP)) h += '<li><a class="row" href="../review/?embed=1" data-x="pop" data-t="Your approvals"><span class="dot you"></span><span class="ttl">Other drafts ready for your OK <small class="cnt">' + o + '</small></span><span class="chip plain">Any time</span>' + chev() + '</a></li>';
     h += '</ul>';
     if (n > CAP) h += '<button type="button" class="more" data-x="more" data-id="hw:all">' + (all ? 'Show fewer' : 'Show all ' + n) + '</button>';
@@ -1033,7 +1041,8 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     W = { L: W.L, other: Math.max(0, queue0().mine - W.L.reduce(function (a, w) { return a + (w.n || 0); }, 0)) };   /* 23.3.5: every draft counted once */
     var dr = !now && W.other;
     var h = '<div class="hello"><h1>' + (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + ', Dave Markovich</h1><p>' + esc(d) + '</p></div>';
-    h += '<div class="chg"><p><b>New:</b> one badge per row, and the next real step for each project.</p>' + notes('t:rq-1222-home', 'What should change on this home?', 'Tell me what to change') + '</div>';
+    var NEWT = 'waiting steps grouped by Late, Today and Coming up, and each project says who moves next.', hid = safe(function () { return localStorage.getItem('j8new') === NEWT; }, false);
+    if (!hid) h += '<div class="chg"><button type="button" class="chgx" data-x="hidenew" data-v="' + esc(NEWT) + '" aria-label="Hide this note">Hide</button><p><b>New:</b> waiting steps grouped by Late, Today and Coming up, and each project says who moves next.</p>' + notes('t:rq-1222-home', 'What should change on this home?', 'Tell me what to change') + '</div>';
     if (PUSHBTN) h += pushLine();   /* 23.4.1: one tap turns reminders on for this phone; shown only where they are off */
     h += '<div class="ops">' + vNow(now, W.other) + vWait(W, rest, dr) + '</div>';
     h += vPipe() + vProjHome() + '<div class="ops2">' + vDoing() + vSoon() + '</div>';   /* pushLine() waits: the older approval alerts send about 200 a day and must follow the 3-a-day rule first */
@@ -1122,6 +1131,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     if (x === 'pop') { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); openPop(b.getAttribute('href'), b.getAttribute('data-t') || 'J8NIX', b.getAttribute('data-full')); return; }
     if (x === 'open') { S.open[id] = !S.open[id]; render(true); return; }
     if (x === 'more') { S.more[id] = !S.more[id]; render(true); return; }
+    if (x === 'hidenew') { safe(function () { localStorage.setItem('j8new', b.getAttribute('data-v') || ''); }, null); render(true); return; }
     if (x === 'push') {   /* 23.2.0: turn on phone reminders on this device (the device asks for permission) */
       b.disabled = true;
       J().push.enable().then(function () { S.pushOn = true; toast('Reminders are on for this device.', null, false, 5000); render(true); },
