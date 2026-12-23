@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '24.1.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '24.1.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -1118,6 +1118,12 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var dv = function (w) { var d = w.x.d; return isNaN(d) || day(d) < day(Date.now()) ? 9e15 : d; };
     return out.map(function (w, j) { w.j = j; return w; }).sort(function (a, b) { return dv(a) - dv(b) || a.j - b.j; });
   }
+  function h2Next(p) {   /* 24.1.1: the Moving line names a step that is still true: your first shown step, then your project line, then the team's line */
+    var W = memo('h2W', function () { return h2Expand(waitList().L); }), w = W.filter(function (x) { return x.x.k.project_id === p.id; })[0];
+    if (w) return { t: tShow(w.x.k), you: true };
+    var y = clean(p.you || ''); if (y && !/^nothing\b/i.test(y)) return { t: y.replace(/\s*\(\d+\s*min\)\.?$/i, ''), you: true };
+    return { t: nothing(p.next) ? '' : first(p.next), you: false };
+  }
   function det3(next, why, btn) { return '<div class="det d3" dir="auto">' + (next ? '<div class="d3n"><b>Next</b>' + next + '</div>' : '') + (why ? '<p class="d3w"><b>Why it matters</b>' + esc(why) + '</p>' : '') + (btn ? '<div class="acts">' + btn + '</div>' : '') + '</div>'; }
   function subLine(pj, why) { var a = [pj, why].filter(Boolean); return a.length ? '<span class="sub" dir="auto">' + esc(cut(a.join(': '), 110)) + '</span>' : ''; }
   function h2Lead(d) {   /* a lead that answered and waits on you: who, the project, why, one tap */
@@ -1161,9 +1167,9 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var seen = {}, done = RU.filter(function (x) { var tt = t(x.ended || x.started); if (isNaN(tt) || now - tt > DAY || seen[x.arm] || x.status === 'failed') return false; seen[x.arm] = 1; return true; }).slice(0, 2);
     var nx = R.filter(function (r) { return r.enabled && (r.extra || {}).cron; }).map(function (r) { return { r: r, at: nextFire(r.extra.cron, now) }; }).filter(function (x) { return x.at; }).sort(function (a, b) { return a.at - b.at; })[0];
     var L = done.map(function (x) { return '<li><b>' + esc(whenCap(t(x.ended || x.started)).replace(/^Today /, '')) + '</b><span><em>' + esc(AN[x.arm] || 'A helper') + ':</em> ' + esc(plainRun(x.arm || '', x.summary)) + '</span></li>'; });
-    var PS = projAll().filter(function (p) { return !p.hidden && grp(p) === 'active' && stg(p); }).map(function (p) { return { p: p, g: stg(p), you: nextStep(p).you }; }).sort(function (a, b) { var ra = Number((a.p.extra || {}).moving_rank) || 99, rb = Number((b.p.extra || {}).moving_rank) || 99; return ra - rb || (b.g.i / b.g.N) - (a.g.i / a.g.N); }).slice(0, 3);
-    if (PS.length) return '<ul class="list mov">' + PS.map(function (o) { return (function () { var key = 'mv:' + o.p.id, op = !!S.open[key], mv = moved(o.p); return '<li class="mv1"><button type="button" class="row r2" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (o.you ? 'you' : 'up') + '"></span><span class="ttl" dir="auto">' + esc(short(o.p.name)) + subLine(o.you ? 'You next' : 'Team is on', cut(you2(nextStep(o.p).t), 60)) + '</span>' + chev() + '</button>'
-      + (op ? det3('<p>' + esc(you2(nextStep(o.p).t)) + '</p><p class="d3s">Stage: ' + esc(o.g.ST[o.g.i]) + ', ' + (o.g.i + 1) + ' of ' + o.g.N + (isNaN(mv.ts) ? '' : '. Last thing done ' + esc(dShort(mv.ts)) + ': ' + esc(cut(mv.label || mv.what, 90))) + '</p>', nothing(o.p.now) ? '' : cut(clean(tidy(plainP(noStamp(o.p.now)))), 200), '<a class="btn" href="#full" data-x="goproj" data-id="' + esc(o.p.id) + '">Open the project</a>') : '') + '</li>'; })(); }).join('') + '</ul>' + (nx ? '<p class="nxr">Next helper run: ' + esc(whenCap(nx.at)) + ', ' + esc(AN[nx.r.arm] || clean(nx.r.name || 'a helper')) + '</p>' : '');
+    var PS = projAll().filter(function (p) { return !p.hidden && grp(p) === 'active' && stg(p); }).map(function (p) { return { p: p, g: stg(p), you: h2Next(p).you }; }).sort(function (a, b) { var ra = Number((a.p.extra || {}).moving_rank) || 99, rb = Number((b.p.extra || {}).moving_rank) || 99; return ra - rb || (b.g.i / b.g.N) - (a.g.i / a.g.N); }).slice(0, 3);
+    if (PS.length) return '<ul class="list mov">' + PS.map(function (o) { return (function () { var key = 'mv:' + o.p.id, op = !!S.open[key], mv = moved(o.p); return '<li class="mv1"><button type="button" class="row r2" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (o.you ? 'you' : 'up') + '"></span><span class="ttl" dir="auto">' + esc(short(o.p.name)) + subLine(o.you ? 'You next' : 'Team is on', cut(you2(h2Next(o.p).t), 60)) + '</span>' + chev() + '</button>'
+      + (op ? det3('<p>' + esc(you2(h2Next(o.p).t)) + '</p><p class="d3s">Stage: ' + esc(o.g.ST[o.g.i]) + ', ' + (o.g.i + 1) + ' of ' + o.g.N + (isNaN(mv.ts) ? '' : '. Last thing done ' + esc(dShort(mv.ts)) + ': ' + esc(cut(mv.label || mv.what, 90))) + '</p>', nothing(o.p.now) ? '' : cut(clean(tidy(plainP(noStamp(o.p.now)))), 200), '<a class="btn" href="#full" data-x="goproj" data-id="' + esc(o.p.id) + '">Open the project</a>') : '') + '</li>'; })(); }).join('') + '</ul>' + (nx ? '<p class="nxr">Next helper run: ' + esc(whenCap(nx.at)) + ', ' + esc(AN[nx.r.arm] || clean(nx.r.name || 'a helper')) + '</p>' : '');
     var PM = projAll().filter(function (p) { return !p.hidden && (grp(p) === 'active' || grp(p) === 'waiting'); }).map(function (p) { return { p: p, m: moved(p) }; }).filter(function (o) { return !isNaN(o.m.ts) && now - o.m.ts < 3 * DAY; }).sort(function (a, b) { return b.m.ts - a.m.ts; }).slice(0, 2);
     L = PM.map(function (o) { return '<li><b>' + esc(dShort(o.m.ts)) + '</b><span><em>' + esc(short(o.p.name)) + ':</em> ' + esc(cut(o.m.label || o.m.what, 90)) + '</span></li>'; }).concat(L).slice(0, 3);
     if (nx) L.push('<li><b>' + esc(whenCap(nx.at)) + '</b><span><em>Next:</em> ' + esc(AN[nx.r.arm] || clean(nx.r.name || 'A helper')) + '</span></li>');
