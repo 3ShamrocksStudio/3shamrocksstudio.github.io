@@ -620,7 +620,7 @@ function scan(url,license,cb){
   var body={url:url,lang:lang},my=++turn; if(license) body.license=license;
   if(window.s3hit) s3hit("scan");
   busy(true);
-  post(body,function(j){if(my!==turn)return;busy(false);if(j.ok&&!license)typedAs[hostOf(j.url)]=url;if(j.ok&&license&&typedAs[hostOf(j.url)])store("a11y-lic:"+hostOf(typedAs[hostOf(j.url)]),license);cb(j);});
+  post(body,function(j){if(my!==turn)return;busy(false);try{if(window.s3hit)s3hit(j.ok?(license?"unlock_ok":"scan_ok"):"scan_fail");}catch(x){}if(j.ok&&!license)typedAs[hostOf(j.url)]=url;if(j.ok&&license&&typedAs[hostOf(j.url)])store("a11y-lic:"+hostOf(typedAs[hostOf(j.url)]),license);cb(j);});
 }
 function post(body,cb){
   window.s3ask(API,body).then(cb).catch(function(){cb({ok:false,error:"generic"});});
@@ -795,5 +795,6 @@ var qs=new URLSearchParams(location.search); if(qs.get("lang")==="en"){location.
 <script src="/js/cal.js?v=1" defer></script>
 <script src="/js/result-mail.js?v=1" defer></script>
 <script src="/js/hits.js?v=h2" defer></script>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="gumroad.com"],a[href*="mrng.to"],a[href*="greeninvoice"]');if(!a||!window.s3hit)return;try{s3hit(/monitor/.test(a.href)?"monitor_click":"buy_click")}catch(x){}},true);</script>
 </body>
 </html>
