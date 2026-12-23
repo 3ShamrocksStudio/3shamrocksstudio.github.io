@@ -710,7 +710,7 @@ function genStatement(j){
 }
 window.addEventListener("afterprint",function(){document.body.className="";});
 /* draft: Hebrew only */
-var qs=new URLSearchParams(location.search); if(qs.get("lang")==="en") applyLang("en"); if(qs.get("url")){ $("url").value=qs.get("url"); }
+var qs=new URLSearchParams(location.search); if(qs.get("lang")==="en") applyLang("en"); if(qs.get("lang")==="he") applyLang("he"); if(qs.get("url")){ $("url").value=qs.get("url"); }
 })();
 </script>
 <script src="/js/cal.js?v=1" defer></script>
