@@ -619,4 +619,7 @@ img.plogo{background:#fff;border:1px solid var(--line-2);padding:2px;box-sizing:
 button.more2 { background: none; border: 0; padding: 10px 0 0; font: inherit; font-weight: 700; color: var(--royal); cursor: pointer; min-height: 44px; }
 
 /* 24.1.2 */ a.more.h2more{display:flex;align-items:center;gap:6px;text-decoration:none}
-/* 24.2.2 */ .hsteps.ab{list-style:disc}
+/* 24.2.2 */ .hsteps.ab{list-style:none;padding-left:0}
+/* 24.2.4: lead notes wrap; the way to the full screen is a full-width card */
+.sub.wrap{white-space:normal;overflow:visible;text-overflow:clip;display:block}
+a.more.h2more{justify-content:space-between;padding:14px 16px;margin:8px 0 18px;background:#fff;border:1px solid var(--line);border-radius:8px;color:var(--ink);min-height:48px}

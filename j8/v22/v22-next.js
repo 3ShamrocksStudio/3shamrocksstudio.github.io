@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '24.2.5', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '24.2.6', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -1106,7 +1106,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
      a date shows only while it is still a real deadline (today or later); no batch of drafts asks here, approvals stay in the chat. */
   function h2Chip(d, k) {
     var bl = k && k.extra && k.extra.blocks;
-    if (bl) { var dd0 = isNaN(d) ? NaN : day(d), td1 = day(Date.now()); return '<span class="chip late">Launch waits' + (isNaN(d) || dd0 < td1 ? '' : dd0 === td1 ? ', today' : dd0 === day(Date.now() + 864e5) ? ', tomorrow' : ', ' + esc(dShort(d))) + '</span>'; }
+    if (bl) { var dd0 = isNaN(d) ? NaN : day(d), td1 = day(Date.now()); return '<span class="chip late">' + (isNaN(d) || dd0 < td1 ? 'Launch waits' : dd0 === td1 ? 'Launch: today' : dd0 === day(Date.now() + 864e5) ? 'Launch: tomorrow' : 'Launch: ' + esc(dShort(d))) + '</span>'; }
     if (isNaN(d)) return '';
     var td = day(Date.now()), dd = day(d);
     if (dd < td) return '';
