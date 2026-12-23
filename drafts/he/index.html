@@ -50,11 +50,13 @@ p{margin:0} img{display:block;max-width:100%;height:auto} ul{margin:0;padding:0;
 .hero h1{font-size:clamp(46px,6.5vw,98px);line-height:.98}
 .hero .sds-lede{margin-top:26px;max-width:31em}
 .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;align-items:center}
+.chk{margin-top:16px;font-size:17px;color:var(--sds-text)} .btw{gap:.3em}
 .g{display:inline-flex;align-items:center;gap:10px;margin-top:24px;color:var(--sds-text)!important;min-height:44px}
 .g b{color:var(--sds-gold)}
+@media(min-width:1000px){body{position:relative} body::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(circle at 9% 18%,var(--sds-gold) 0 2.2px,transparent 3.4px),radial-gradient(circle at 92% 46%,var(--sds-mint) 0 2px,transparent 3.2px),radial-gradient(circle at 5% 77%,var(--sds-violet-light) 0 2px,transparent 3.2px);background-size:100% 540px;-webkit-mask:linear-gradient(90deg,#000 0 calc((100% - 1200px)/2),transparent 0 calc((100% + 1200px)/2),#000 0);mask:linear-gradient(90deg,#000 0 calc((100% - 1200px)/2),transparent 0 calc((100% + 1200px)/2),#000 0)} header,main,footer{position:relative;z-index:1}}
 /* the card */
 .card{position:relative;background:var(--sds-violet-deep);padding:0 0 26px;margin-top:86px;transform:rotate(-1.5deg)}
-.card .pic{display:block;width:62%;margin:-86px auto 0 8%;}
+.card .pic{display:block;width:62%;margin:-86px 0 0 auto}
 .card .sds-river{margin:0}
 .card dl{margin:0;padding:22px 30px 0;display:grid;gap:3px}
 .card .nm{font:900 clamp(28px,2.7vw,40px)/1.05 "3S Meruba",omnes-hebrew,Arial,sans-serif;margin:0}
@@ -104,7 +106,7 @@ details[open] summary::after{transform:rotate(135deg);margin:6px 0 0}
 summary h3{font-size:clamp(21px,1.9vw,27px);line-height:1.2}
 details p{padding:0 0 26px;font-size:18px;line-height:1.65;color:var(--sds-text-2);max-width:36em}
 .q15{margin-top:clamp(52px,6vw,84px);background:var(--sds-violet-ink);padding:clamp(26px,4vw,52px)}
-.q15 ul{display:grid;grid-template-columns:1fr 1fr;gap:22px clamp(24px,5vw,70px);margin-top:26px}
+.q15 ul{display:grid;grid-template-columns:repeat(3,1fr);gap:22px clamp(24px,5vw,70px);margin-top:26px}
 .q15 li{font-size:18px;line-height:1.6;color:var(--sds-text)} .q15 b{color:var(--sds-text);display:block;font-size:20px}
 .end{text-align:start}
 .quotes{display:flex;flex-wrap:wrap;gap:14px 44px;margin:48px 0 0;padding:28px 34px;background:var(--sds-mint);color:var(--sds-night)}
@@ -123,7 +125,7 @@ footer a{display:inline-block;padding:6px 0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transform:none}}
 </style>
 </head>
-<body class="sds sds-night sds-fireflies">
+<body class="sds sds-night">
 <a class="skip" href="#main">דלג לתוכן הראשי</a>
 <header id="top"><div class="sds-wrap">
   <a href="/he/" aria-label="3Shamrocks Studio, דף הבית"><img src="/assets/studio/3shamrocks.png" alt="3Shamrocks Studio" width="905" height="133"></a>
@@ -133,11 +135,12 @@ footer a{display:inline-block;padding:6px 0}
 <div class="sds-wrap hero">
   <div>
     <h1>סטודיו למיתוג ועיצוב במודיעין</h1>
-    <p class="sds-lede">אני דייב מרקוביץ׳, ואני מעצב מותגים, אתרים ואפליקציות כבר יותר מ-20 שנה. העסק שלכם מקבל אותי ישירות: אותו אדם חושב, מעצב ובונה, עד שזה באוויר.</p>
+    <p class="sds-lede">אני דייב מרקוביץ׳, ואני מעצב מותגים, אתרים ואפליקציות כבר יותר מ-20 שנה. אתם עובדים ישירות מולי: אני חושב, מעצב ובונה, עד שהכול באוויר.</p>
     <div class="acts">
       <a class="sds-btn btn" href="/check/?src=he-home">לבדיקת העסק שלי בחינם</a>
       <a class="sds-btn sds-btn--line" href="mailto:dave@3shamrocks.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8">לכתוב לי</a>
     </div>
+    <p class="chk">בערך דקה, בלי הרשמה: האם ה-AI ממליץ עליכם, והאם האתר שלכם נגיש.</p>
     <a class="g" href="https://maps.google.com/?cid=18334575276684160102" target="_blank" rel="noopener"><b aria-hidden="true">★</b> 5.0 בגוגל, מ-4 ביקורות<span class="sds-sr"> (נפתח בחלון חדש)</span></a>
   </div>
   <div class="card sds-leaf sds-sprout">
@@ -162,7 +165,8 @@ footer a{display:inline-block;padding:6px 0}
         <p class="role">עיצוב האפליקציה (UX/UI) וכל עבודת המותג</p>
         <p>אפליקציה שמלווה טיפול רפואי. מטופלים שהשתמשו בה הזמינו טיפול נוסף פי שניים יותר.</p>
         <div class="bars" role="img" aria-label="הזמינו טיפול נוסף: 68% עם האפליקציה, 34% בלי האפליקציה"><div><span>עם האפליקציה</span><i style="--w:68%;--c:var(--sds-leaf)"></i><b>68%</b></div><div><span>בלי האפליקציה</span><i style="--w:34%;--c:var(--sds-violet-light)"></i><b>34%</b></div></div>
-        <p class="src">מחקר שהוצג בכנס ACG 2024. הנתון מראה קשר, ולא מוכיח שהאפליקציה היא הסיבה.</p>
+        <p class="src">מחקר שהוצג בכנס ACG 2024, לפי HCPLive. הנתון מראה קשר, ולא מוכיח שהאפליקציה היא הסיבה.</p>
+        <p><a href="/work/healthtech.html#vibrant" hreflang="en">לעבודה על VIBRANT, באנגלית</a></p>
       </div>
     </article>
     <article class="sp">
@@ -171,11 +175,11 @@ footer a{display:inline-block;padding:6px 0}
         <h3>AposHealth</h3>
         <p class="role">הובלת המותג ושיווק המוצר</p>
         <p>טיפול בכאבי ברכיים וגב. עיצבתי את ספר המותג, האיורים שמסבירים את הטיפול, חומרי השיווק בדפוס ובדיגיטל, האריזות וביתני התערוכות.</p>
-        <p><a href="/work/healthtech.html" hreflang="en">לעבודות ב-HealthTech, באנגלית</a></p>
+        <p><a href="/work/healthtech.html#apos" hreflang="en">לעבודה על AposHealth, באנגלית</a></p>
       </div>
     </article>
     <article class="sp">
-      <div class="fig sh sds-leaf"><img class="ph" src="/assets/work/shomer/app-map.webp" alt="מסך המפה באפליקציית SH✡MER, עם כפתור SOS" width="720" height="1558" loading="lazy"><img class="ph" src="/assets/work/shomer/app-around.webp" alt="מסך האירועים סביבי באפליקציית SH✡MER" width="720" height="1558" loading="lazy"></div>
+      <div class="fig sh sds-leaf"><img class="ph" src="/assets/work/shomer/app-map.webp" alt="מסך המפה באפליקציית SH✡MER, עם כפתור SOS" width="720" height="1558" loading="lazy"><img class="ph" src="/assets/work/shomer/app-route.webp" alt="אפליקציית SH✡MER: מסלול על המפה אל קריאת SOS" width="720" height="1558" loading="lazy"></div>
       <div>
         <h3>SH✡MER</h3>
         <p class="role">מותג, אפליקציה, אתר ולוח בקרה לרשויות</p>
@@ -190,11 +194,11 @@ footer a{display:inline-block;padding:6px 0}
   <h2 id="s-h">מה אפשר להזמין אצלי</h2>
   <div class="ticket">
     <ul>
-        <li><span class="ico i-violet"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M12 21V11M12 11C7 11 4 8.50 4 4c4.50 0 8 2.50 8 7Z"/><path d="M12 11c5 0 8-2.50 8-7-4.50 0-8 2.500-8 7Z" fill="currentColor"/></svg></span><div><h3>מיתוג לעסקים</h3><p>לוגו, צבעים, אותיות ושפה שנראים אותו דבר בכרטיס הביקור, באתר, ברשתות ובשלט. אתם מקבלים את כל הקבצים וספר מותג קצר שאפשר לעבוד איתו.</p></div></li>
-        <li><span class="ico i-ocean"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M3 5h18v14H3zM3 10h18"/><path d="M6 13h5v3H6z" fill="currentColor" stroke="none"/></svg></span><div><h3>עיצוב ושדרוג אתרים</h3><p>אתר חדש, או שיפוץ של הקיים: מה כתוב למעלה, לאן לוחצים, ואיך הכול נראה בטלפון. אני בודק קודם מה עוצר היום פניות, ומתקן את זה.</p><a href="/fix/">מה אפשר לתקן באתר שלכם</a></div></li>
+        <li><span class="ico i-violet"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M12 21V11M12 11C7 11 4 8.50 4 4c4.50 0 8 2.50 8 7Z"/><path d="M12 11c5 0 8-2.50 8-7-4.50 0-8 2.500-8 7Z" fill="currentColor"/></svg></span><div><h3>מיתוג לעסקים</h3><p>לוגו, צבעים, פונטים ושפה שנראים אחיד בכרטיס הביקור, באתר, ברשתות ובשלט. אתם מקבלים את כל הקבצים וספר מותג קצר שאפשר לעבוד איתו.</p></div></li>
+        <li><span class="ico i-ocean"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M3 5h18v14H3zM3 10h18"/><path d="M6 13h5v3H6z" fill="currentColor" stroke="none"/></svg></span><div><h3>עיצוב ושדרוג אתרים</h3><p>אתר חדש, או שיפוץ של הקיים: מה כתוב למעלה, לאן לוחצים, ואיך הכול נראה בטלפון. אני בודק קודם מה עוצר היום פניות, ומתקן את זה.</p><a href="/check/?src=he-sites">לבדוק מה לתקן באתר שלכם</a></div></li>
         <li><span class="ico i-leaf"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 2h10v20H7z"/><path d="M10 17h4v2h-4z" fill="currentColor" stroke="none"/></svg></span><div><h3>אפליקציות ומוצרים דיגיטליים</h3><p>מהרעיון ועד אפליקציה עובדת: מחקר, מסכים, מותג וקוד. אני מעצב ובונה בעצמי, בעזרת כלי AI, כך שאין העברה בין צוותים.</p></div></li>
         <li><span class="ico i-gold"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M4 8h16M12 10v5M12 15l-4 6M12 15l4 6"/><circle cx="12" cy="3.800" r="2" fill="currentColor" stroke="none"/></svg></span><div><h3>הנגשת אתר לפי ת״י 5568</h3><p>בדיקה ידנית ואוטומטית, תיקונים בקוד של האתר והצהרת נגישות, תוך שבוע. בלי תוסף.</p><a href="/a11y/fix/">איך זה עובד וכמה זה עולה</a></div></li>
-        <li><span class="ico i-violet"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M3 4h18v12H10l-5 5v-5H3z"/><path d="M8 8.5h8v3H8z" fill="currentColor" stroke="none"/></svg></span><div><h3>מה ה-AI אומר על העסק שלכם</h3><p>לקוחות שואלים היום את ChatGPT ואת Gemini. אני בודק מה הם יודעים עליכם, ומסדר את הפרטים שהם קוראים. מקום ברשימה שלהם אף אחד לא יכול להבטיח.</p><a href="/check/">לבדיקה בחינם</a></div></li>
+        <li><span class="ico i-violet"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M3 4h18v12H10l-5 5v-5H3z"/><path d="M8 8.5h8v3H8z" fill="currentColor" stroke="none"/></svg></span><div><h3>מה ה-AI אומר על העסק שלכם</h3><p>לקוחות שואלים היום כלי AI על עסקים כמו שלכם. הבדיקה בחינם שואלת את Gemini מה הוא יודע עליכם, ואני מסדר את הפרטים שהוא קורא. מקום ברשימה שלו אף אחד לא יכול להבטיח.</p><a href="/check/">לבדיקה בחינם</a></div></li>
     </ul>
     <div class="stub"><p>המחיר קבוע ונסגר בכתב לפני שמתחילים. לא בטוחים מה צריך? מתחילים מבדיקה.</p><a class="sds-btn btn" href="/check/?src=he-services">לבדיקת העסק שלי בחינם</a></div>
   </div>
@@ -216,9 +220,8 @@ footer a{display:inline-block;padding:6px 0}
   <div class="q15 sds-leaf">
     <h2>ככה בודקים מעצב ב-15 דקות, גם אותי</h2>
     <ul>
-      <li><b>עבודה חיה</b>בקשו קישור לאתר או לאפליקציה שכבר באוויר, ולא רק תמונות יפות.</li>
+      <li><b>עבודה שכבר באוויר</b>בקשו קישור לאתר או לאפליקציה שאפשר לפתוח, ולא רק תמונות יפות.</li>
       <li><b>מי עושה את העבודה</b>האם מי שמדבר איתכם הוא גם מי שמעצב ובונה, או שזה עובר לצוות אחר?</li>
-      <li><b>החודש שאחרי</b>מי מתקן כשמשהו נשבר אחרי ההשקה, ותוך כמה זמן?</li>
       <li><b>המחיר</b>קבוע ובכתב, לפני שמתחילים, עם רשימה של מה מקבלים.</li>
     </ul>
   </div>
@@ -228,7 +231,7 @@ footer a{display:inline-block;padding:6px 0}
   <span class="sds-river" aria-hidden="true" style="margin-bottom:clamp(40px,5vw,72px)"></span>
   <h2 id="c-h">ספרו לי מה העסק צריך</h2>
   <p class="sub">כמה מילים וקישור לאתר, אם יש. אני קורא ועונה בעצמי, במייל או בטלפון.</p>
-  <div class="acts"><a class="sds-btn btn" href="mailto:dave@3shamrocks.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8">לכתוב ל-<bdi>dave@3shamrocks.com</bdi></a><a class="sds-btn sds-btn--line" href="tel:+972524806699">להתקשר: <bdi>052-480-6699</bdi></a></div>
+  <div class="acts"><a class="sds-btn btn" href="/check/?src=he-end">לבדיקת העסק שלי בחינם</a><a class="sds-btn sds-btn--line btw" href="mailto:dave@3shamrocks.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8">לכתוב ל-<bdi>dave@3shamrocks.com</bdi></a><a class="sds-btn sds-btn--line btw" href="tel:+972524806699">להתקשר: <bdi>052-480-6699</bdi></a></div>
   <figure class="quotes sds-leaf"><blockquote>״מקצועי, יצירתי ומקסים.״</blockquote><blockquote>״תודה על שירות מקצועי, אדיב וסבלני״</blockquote><figcaption><a href="https://maps.google.com/?cid=18334575276684160102" target="_blank" rel="noopener">מתוך הביקורות בגוגל<span class="sds-sr"> (נפתח בחלון חדש)</span></a></figcaption></figure>
 </div></section>
 </main>
