@@ -15,21 +15,22 @@ function txt(tag,s){var e=D.createElement(tag);e.textContent=s;return e}
 
 /* ---------- 1. free check ---------- */
 var API='https://otkvebgrdiayjnqrytrn.supabase.co/functions/v1/a11y-scan';
-var ERR={rate_limited:'הבדיקות החינמיות לשעה הזו נגמרו. הן נפתחות שוב בתחילת השעה הבאה.',blocked_host:'זה לא נראה כמו כתובת של אתר. נסו למשל example.co.il',bad_url:'הכתובת לא תקינה. נסו למשל example.co.il',dns_failed:'לא מצאתי את האתר. בדקו שהכתובת נכונה.',timeout:'האתר לא ענה תוך 10 שניות. נסו שוב בעוד רגע.',fetch_failed:'לא הצלחתי להתחבר לאתר. אולי הוא סגור לגולשים מחו״ל. כתבו לי ואבדוק אותו בעצמי: dave@3shamrocks.com',http_error:'האתר החזיר שגיאה. בדקו שהוא עובד ונסו שוב.',moved_site:'הכתובת הזו מעבירה לאתר אחר. נסו את הכתובת החדשה.'};
+var ERR={rate_limited:'הבדיקות החינמיות לשעה הזו נגמרו. הן נפתחות שוב בתחילת השעה הבאה.',blocked_host:'זה לא נראה כמו כתובת של אתר. נסו למשל example.co.il',bad_url:'הכתובת לא תקינה. נסו למשל example.co.il',dns_failed:'לא מצאתי את האתר. בדקו שהכתובת נכונה.',timeout:'האתר לא ענה תוך 10 שניות. נסו שוב בעוד רגע.',fetch_failed:'לא הצלחתי להתחבר לאתר. אולי הוא סגור לגולשים מחו״ל. כתבו לי ואבדוק אותו בעצמי.',http_error:'האתר החזיר שגיאה. בדקו שהוא עובד ונסו שוב.',moved_site:'הכתובת הזו מעבירה לאתר אחר. נסו את הכתובת החדשה.'};
 var SEV={critical:'#ff5d5d',serious:'#ffb13b',moderate:'#2fb7c9',minor:'#9b59f7'};
 var form=$('ck-form'),url=$('ck-url'),go=$('ck-go'),msg=$('ck-msg'),scr=$('ck-scr'),res=$('ck-res');
 if(form)form.addEventListener('submit',function(e){
   e.preventDefault();
   var u=url.value.trim();if(!u){msg.textContent='הקלידו את כתובת האתר, למשל example.co.il';url.focus();return}
-  go.disabled=true;res.hidden=true;scr.dataset.s='run';if(innerWidth<981)scr.closest('.ck-lap').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});msg.textContent='בודק את האתר. זה לוקח בערך חצי דקה.';ev('scan');
+  go.disabled=true;$('ck-help').textContent='';res.hidden=true;scr.dataset.s='run';if(innerWidth<981)scr.closest('.ck-lap').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});msg.textContent='בודק את האתר. זה לוקח בערך חצי דקה.';ev('scan');
   fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url:u,lang:'he'})})
     .then(function(r){return r.json()}).catch(function(){return{ok:false,error:'net'}})
     .then(function(j){
       go.disabled=false;
       if(!j||!j.ok||j.score==null){scr.dataset.s='idle';ev('scan_fail');
-        msg.textContent=j&&j.ok?'האתר הזה נבנה בדפדפן בעזרת קוד, אז אין לי עליו ציון אמין מכאן. כתבו לי ואבדוק אותו ידנית: dave@3shamrocks.com':(ERR[j&&j.error]||'הבדיקה לא הצליחה הפעם. נסו שוב בעוד דקה.');return}
+        msg.textContent=j&&j.ok?'את האתר הזה הבדיקה האוטומטית לא מצליחה לקרוא. כתבו לי ואבדוק אותו בעצמי.':(ERR[j&&j.error]||'הבדיקה לא הצליחה הפעם. נסו שוב בעוד דקה.');help(u);return}
       ev('scan_ok');show(j,u)});
 });
+function help(u){var h=$('ck-help'),w='היי דייב, אשמח שתבדוק את האתר שלי: '+u,m=txt('a','לכתוב מייל');m.href=mail('בדיקה ידנית לאתר [he-check]',w+'\n\nשם:\n');h.textContent='';alt(h,w+' [he-check]');h.insertBefore(m,h.firstChild)}
 function name(f){return String(f.title||'').replace(/\s*\([^)]*\)\s*$/,'')}
 function show(j,u){
   var host=String(j.url||u).replace(/^https?:\/\//i,'').replace(/^www\./,'').split('/')[0],n=j.score;
@@ -45,7 +46,7 @@ function show(j,u){
   pick.forEach(function(f){var li=D.createElement('li');li.style.setProperty('--c',SEV[f.severity]||'#2fb7c9');li.appendChild(txt('b',name(f)+(f.count>1?' ('+f.count+' פעמים)':'')));li.appendChild(txt('p',f.why||''));list.appendChild(li)});
   var clean=!real.length;
   $('ck-np').textContent=clean?'דף הבית נראה טוב בבדיקה האוטומטית. היא לא מחליפה בדיקה ידנית עם קורא מסך ומקלדת, ולא אומרת אם האתר גם מביא פניות. על זה אפשר לדבר.':(total>pick.length?'יש '+total+' סוגי בעיות בדף הבית. ':'')+'ההודעה כבר מוכנה עם התוצאה. אענה לכם מה הייתי מתקן קודם, ומה זה דורש.';
-  var a=$('ck-mail');a.textContent=clean?'דברו איתי על האתר':'שלחו לי את הממצאים';
+  var a=$('ck-mail');a.textContent=clean?'דברו איתי על האתר':'שליחת הממצאים לדייב';
   var body='היי דייב,\n\nבדקתי את '+host+' באתר שלך וקיבלתי '+n+' מתוך 100.\n'+pick.map(function(f){return'- '+name(f)}).join('\n')+'\n\nמה היית מתקן קודם?\n';
   a.href=mail('הבדיקה של '+host+': '+n+' מתוך 100 [he-check]',body+'\nשם:\nטלפון (לא חובה):\n');alt($('ck-alt'),body.trim()+'\n[he-check]');
   var al=$('ck-also');al.textContent='';var l1=txt('a','גם לבדוק אם ה-AI ממליץ על העסק');l1.href='/check/?url='+encodeURIComponent(host)+'&src=he-check';al.appendChild(l1);
@@ -66,7 +67,7 @@ if(!RM&&'IntersectionObserver' in window){var seen=new IntersectionObserver(func
 if($('fit'))(function(){
 function O(id,he,sub,s,k){return{id:id,he:he,sub:sub,s:s||{},k:k}}
 var P={
-  lead:{c:'#8be36a',he:'מעצב בכיר לצד העסק, כל חודש',dur:'חודשי, אפשר לעצור בכל חודש',why:'מה שיקדם אתכם עכשיו הוא לא עוד פרויקט, אלא מישהו בכיר שנמצא שם כל שבוע ודואג שהכול ייראה נכון.',li:['עיצוב המוצר, האתר וחומרי המותג','עזרה בהחלטה מה עושים הלאה','דרך עבודה פשוטה, כדי שהעיצוב לא יעכב אתכם']},
+  lead:{c:'#8be36a',he:'מעצב בכיר לצד העסק, כל חודש',dur:'חודשי, אפשר לעצור בכל חודש',why:'אתם צריכים מעצב בכיר שמלווה אתכם כל שבוע ודואג שהכול ייראה נכון.',li:['עיצוב המוצר, האתר וחומרי המותג','עזרה בהחלטה מה עושים הלאה','דרך עבודה פשוטה, כדי שהעיצוב לא יעכב אתכם']},
   sprint:{c:'#2fb7c9',he:'עיצוב מחדש בשבועיים',dur:'שבועיים',why:'יש נקודה אחת שבה אנשים נתקעים. הכי נכון לתקן אותה קודם, עד הסוף.',li:['תוכנית בעמוד אחד','כל המסכים של המסלול, מעוצבים עד הסוף','גרסה שאפשר ללחוץ עליה, וקבצים למי שבונה']},
   launch:{c:'#9b59f7',he:'חבילת השקה',dur:'שישה שבועות',why:'אתם יוצאים עם משהו חדש, והוא צריך להיראות מוכן מהיום הראשון.',li:['לוגו, צבעים, גופנים ומדריך מותג קצר','מסכי האתר או המוצר','עיצובים לפוסטים ולהודעת ההשקה']},
   system:{c:'#9b59f7',he:'מערכת עיצוב',dur:'4 עד 6 שבועות',why:'המוצר גדל מהר יותר מכללי העיצוב שלו. סט אחד של רכיבים, וכל מסך חדש ירגיש שהוא שייך.',li:['סקירה של הקיים, עם מה לתקן קודם','כללים לצבע ולטיפוגרפיה ורכיבים מוכנים','הדרכה קצרה לצוות']},
@@ -108,7 +109,7 @@ function result(){
   var ul=D.createElement('ul');ul.className='fx-get';ul.style.setProperty('--c',p.c);p.li.forEach(function(x){ul.appendChild(txt('li',x))});st.appendChild(ul);
   var pr=txt('p','משך: '+p.dur+'. המחיר קבוע ונסגר בכתב לפני שמתחילים.');pr.className='fx-price';st.appendChild(pr);
   var act=D.createElement('div');act.className='fx-act';
-  var a=txt('a','שלחו לי את התשובות');a.className='btn btn-primary';var body='היי דייב,\n\nעניתי על השאלות באתר:\n'+Q.map(function(q,i){return q+' '+ans[i].he}).join('\n')+'\nמה שהתאים לי: '+p.he+'\n';
+  var a=txt('a','שליחת התשובות לדייב');a.className='btn btn-primary';var body='היי דייב,\n\nעניתי על השאלות באתר:\n'+Q.map(function(q,i){return q+' '+ans[i].he}).join('\n')+'\nמה שהתאים לי: '+p.he+'\n';
   a.href=mail(p.he+' [he-fit]',body+'\nהעסק:\nקישור לאתר, אם יש:\nשם:\n');act.appendChild(a);
   var t=txt('a','או להתקשר: ');t.className='fx-tel';t.href='tel:+972524806699';var n=txt('bdi','052-480-6699');t.appendChild(n);act.appendChild(t);
   st.appendChild(act);var la=D.createElement('div');la.className='lead-alt';alt(la,body.trim()+'\n[he-fit]');st.appendChild(la);st.appendChild(bk('להתחיל מחדש',function(){ans=[];scene('back');draw(1)}));h.focus({preventScroll:true});

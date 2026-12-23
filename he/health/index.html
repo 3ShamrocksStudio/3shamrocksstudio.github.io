@@ -857,6 +857,7 @@ h2{font-size:clamp(33px,4.6vw,60px)}
 .mzf-vx{right:auto;left:14px}
 .g-quotes blockquote{font-style:normal}
 @media(min-width:901px){.ct-main{grid-column:1}}
+.lb-p{left:auto;right:16px}.lb-nx{right:auto;left:16px}@media(max-width:700px){.lb-p{left:auto;right:calc(50% - 64px)}.lb-nx{right:auto;left:calc(50% - 64px)}}
 /* guide */
 .gd-bub{right:auto;left:20px}.gd-panel{right:auto;left:20px}.gd-toast{right:auto;left:20px}
 .gd-open{padding:7px 7px 7px 46px;text-align:right}.gd-bub-x{right:auto;left:9px}.gd-opt{text-align:right}
@@ -988,9 +989,9 @@ h2{font-size:clamp(33px,4.6vw,60px)}
 @media(max-width:760px){.get{grid-template-columns:minmax(0,1fr);gap:32px}}
 /* before and after per page */
 .sc{list-style:none;display:grid;gap:0;margin-top:48px}
-.sc li{display:grid;grid-template-columns:minmax(0,1.25fr) auto minmax(0,1fr);gap:8px 44px;align-items:center;padding:26px 0;border-top:3px solid var(--c)}
+.sc li{display:grid;grid-template-columns:minmax(0,1.2fr) 330px minmax(0,.9fr);gap:8px 44px;align-items:center;padding:26px 0;border-top:3px solid var(--c)}
 .sc h3{font-size:clamp(22px,2.2vw,30px);line-height:1.15}.sc p{font-size:16.5px;line-height:1.6;color:var(--ink-2);margin-top:6px}
-.sc-n{display:flex;align-items:center;gap:20px;font:800 clamp(46px,5.6vw,78px)/1 var(--font-d)}
+.sc-n{display:flex;align-items:center;justify-content:flex-start;gap:20px;font:800 clamp(46px,5.6vw,78px)/1 var(--font-d)}
 .sc-n s{text-decoration:none;color:var(--ink-3)}.sc-n b{color:#8be36a}.sc-n svg{width:34px;height:34px;flex:none}
 .sc-l{font-size:15px;line-height:1.7;color:var(--ink-2)}.sc-l a{color:var(--act-3);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 @media(max-width:900px){.sc li{grid-template-columns:minmax(0,1fr);gap:14px}}
@@ -1048,7 +1049,7 @@ h2{font-size:clamp(33px,4.6vw,60px)}
       <p class="hero-sub fade-in" style="--d:.55s">אני דייב מרקוביץ׳. 10 שנים עיצבתי בעולם הרפואי, מתוך החברות עצמן: האפליקציה והמותג של <bdi>VIBRANT</bdi>, והמותג ושיווק המוצר של <bdi>AposHealth</bdi>. היום אני עושה את זה גם למרפאות ולרופאים.</p>
       <p class="hero-offer fade-in" style="--d:.65s"><b>למי זה מתאים:</b> מרפאות פרטיות, רופאים, חברות מכשור רפואי וסטארטאפים בתחום הבריאות.</p>
       <div class="hero-actions fade-in" style="--d:.75s">
-        <a href="#check" class="btn btn-primary">בדקו את אתר המרפאה</a>
+        <a href="#check" class="btn btn-primary">בדיקת נגישות חינם לאתר</a>
         <a href="#experience" class="btn btn-ghost">לעבודות הרפואיות</a>
         <a href="/he/#fit" class="hero-fit">מה מתאים לכם? 3 שאלות</a>
       </div>
@@ -1058,7 +1059,7 @@ h2{font-size:clamp(33px,4.6vw,60px)}
 
     <div class="hero-character fade-in" style="--d:.3s">
       <div class="lvl" id="lvl" role="img" aria-label="רמה 20 פלוס: הסטודיו נפתח ב-2007, HealthTech ב-VIBRANT וב-AposHealth, המצאות השנה של TIME ל-2023, והיום 7 מוצרים בסטודיו">
-        <div class="lvl-head"><b>רמה <bdi>+20</bdi></b><span>בקריירה מאז 2007</span></div>
+        <div class="lvl-head"><b>רמה <bdi>+20</bdi></b><span>סטודיו משלי מאז 2007</span></div>
         <div class="lvl-track" aria-hidden="true"><i class="lvl-fill" id="lvl-fill"></i>
           <span class="lvl-node" style="--x:4%;--c:#9b59f7"></span><span class="lvl-node" style="--x:36%;--c:#fff"></span><span class="lvl-node" style="--x:68%;--c:#2fb7c9"></span><span class="lvl-node end" style="--x:calc(100% - 9px);--c:#8be36a"></span>
         </div>
@@ -1197,7 +1198,7 @@ h2{font-size:clamp(33px,4.6vw,60px)}
 <section id="check" aria-labelledby="ck-h">
   <div class="wrap">
     <div>
-      <h2 id="ck-h" class="reveal">כמה אתר המרפאה שלכם נגיש?</h2>
+      <h2 id="ck-h" class="reveal">עד כמה אתר המרפאה שלכם נגיש?</h2>
       <p class="lede reveal">הקלידו את כתובת האתר, ותוך כחצי דקה תקבלו כאן ציון לדף הבית ואת הבעיות הראשונות שכדאי לתקן. הבדיקה לפי הנחיות <bdi>WCAG</bdi>, שעליהן מבוסס ת״י 5568.</p>
       <form class="ck-form" id="ck-form" action="/a11y/" method="get">
         <label for="ck-url">כתובת האתר שלכם</label>
@@ -1206,6 +1207,7 @@ h2{font-size:clamp(33px,4.6vw,60px)}
         <p class="ck-priv" id="ck-priv">בלי הרשמה ובלי מייל. אני שומר רק את שם האתר ואת הציון, ולכ-3 ימים גם קוד שנוצר מכתובת <bdi>IP</bdi>, כדי להגביל את מספר הבדיקות. <a href="/a11y/#privacy">עוד על פרטיות</a></p>
       </form>
       <p class="ck-msg" id="ck-msg" role="status" aria-live="polite"></p>
+      <div class="lead-alt" id="ck-help"></div>
     </div>
     <div class="ck-lap"><div class="lt" style="--glow:rgba(47,183,201,.55)">
       <div class="lid"><div class="scr"><div class="ck-scr" id="ck-scr" data-s="idle">
@@ -1217,7 +1219,7 @@ h2{font-size:clamp(33px,4.6vw,60px)}
     </div></div>
     <div class="ck-res" id="ck-res" hidden>
       <div><h3 id="ck-rh" tabindex="-1"></h3><ul class="ck-list" id="ck-list"></ul></div>
-      <div class="ck-next"><h3>מה עושים עם זה</h3><p id="ck-np"></p><a class="btn btn-primary" id="ck-mail" href="mailto:dave@3shamrocks.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%5Bhe-health%5D">שלחו לי את הממצאים</a><div class="lead-alt" id="ck-alt"></div><p class="ck-also" id="ck-also"></p></div>
+      <div class="ck-next"><h3>מה עושים עם זה</h3><p id="ck-np"></p><a class="btn btn-primary" id="ck-mail" href="mailto:dave@3shamrocks.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%5Bhe-health%5D">שליחת הממצאים לדייב</a><div class="lead-alt" id="ck-alt"></div><p class="ck-also" id="ck-also"></p></div>
     </div>
   </div>
 </section>
@@ -1268,6 +1270,7 @@ h2{font-size:clamp(33px,4.6vw,60px)}
         <div class="contact-links reveal">
           <a href="mailto:dave@3shamrocks.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%5Bhe-health%5D"><svg aria-hidden="true"><use href="#s-mail"/></svg>dave@3shamrocks.com</a>
           <a href="tel:+972524806699"><svg aria-hidden="true"><use href="#s-phone"/></svg>052-480-6699</a>
+          <a href="https://wa.me/972524806699" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 18.8z"/><path d="M8.5 11h7M8.5 14h4.5" stroke-linecap="round"/></svg>וואטסאפ<span class="sr-only"> (נפתח בחלון חדש)</span></a>
           <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ082tbTMiwsAj5xoI3Y_H-md2nrQuqJFtpCaqk_5RIBLkznaqUv_up2mvCzU0ah2wFCivR1Beo1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#s-cal"/></svg>קבעו שיחה<span class="sr-only"> (נפתח בחלון חדש)</span></a>
           <a href="https://www.linkedin.com/in/davemarkovich/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#s-in"/></svg>LinkedIn<span class="sr-only"> (נפתח בחלון חדש)</span></a>
         </div>
@@ -1305,6 +1308,8 @@ h2{font-size:clamp(33px,4.6vw,60px)}
         <a href="#faq">שאלות</a>
         <a href="/" lang="en" hreflang="en">English</a>
         <a href="mailto:dave@3shamrocks.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%5Bhe-health%5D">כתבו לי</a>
+        <a href="/he/health/">מיתוג למרפאות ולחברות רפואיות</a>
+        <a href="/he/proof/">לפני ואחרי, עם מספרים</a>
         <a href="/check/?src=he-health-foot">בדיקת עסק בחינם</a>
         <a href="/listd/?src=he-health-foot">Listd: האם ה-AI ממליץ עליכם</a>
         <a href="/a11y/?src=he-health-foot">בדיקת נגישות לאתר</a>
@@ -1420,10 +1425,10 @@ const openLb=(function(){
   function close(){lb.classList.remove('in');lb.hidden=true;im.removeAttribute('src');document.documentElement.style.overflow='';document.body.style.paddingRight='';if(back)back.focus()}
   $('.lb-p',lb).addEventListener('click',()=>show(i-1));$('.lb-nx',lb).addEventListener('click',()=>show(i+1));x.addEventListener('click',close);
   lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-stage'))close()});
-  lb.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='ArrowRight')show(i+1);else if(e.key==='ArrowLeft')show(i-1);
+  lb.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='ArrowLeft')show(i+1);else if(e.key==='ArrowRight')show(i-1);
     else if(e.key==='Tab'){const f=$$('button',lb),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
   lb.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){sx=e.clientX;sy=e.clientY}});
-  lb.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))show(dx<0?i+1:i-1)});
+  lb.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))show(dx>0?i+1:i-1)});
   lb.addEventListener('pointercancel',()=>{sx=null});
   return function(it){set=it.dataset.gallery.split(',');name=it.dataset.title||'';t.textContent=name;back=it;
     const sw=innerWidth-document.documentElement.clientWidth;document.documentElement.style.overflow='hidden';if(sw)document.body.style.paddingRight=sw+'px';
@@ -1725,21 +1730,22 @@ function txt(tag,s){var e=D.createElement(tag);e.textContent=s;return e}
 
 /* ---------- 1. free check ---------- */
 var API='https://otkvebgrdiayjnqrytrn.supabase.co/functions/v1/a11y-scan';
-var ERR={rate_limited:'הבדיקות החינמיות לשעה הזו נגמרו. הן נפתחות שוב בתחילת השעה הבאה.',blocked_host:'זה לא נראה כמו כתובת של אתר. נסו למשל example.co.il',bad_url:'הכתובת לא תקינה. נסו למשל example.co.il',dns_failed:'לא מצאתי את האתר. בדקו שהכתובת נכונה.',timeout:'האתר לא ענה תוך 10 שניות. נסו שוב בעוד רגע.',fetch_failed:'לא הצלחתי להתחבר לאתר. אולי הוא סגור לגולשים מחו״ל. כתבו לי ואבדוק אותו בעצמי: dave@3shamrocks.com',http_error:'האתר החזיר שגיאה. בדקו שהוא עובד ונסו שוב.',moved_site:'הכתובת הזו מעבירה לאתר אחר. נסו את הכתובת החדשה.'};
+var ERR={rate_limited:'הבדיקות החינמיות לשעה הזו נגמרו. הן נפתחות שוב בתחילת השעה הבאה.',blocked_host:'זה לא נראה כמו כתובת של אתר. נסו למשל example.co.il',bad_url:'הכתובת לא תקינה. נסו למשל example.co.il',dns_failed:'לא מצאתי את האתר. בדקו שהכתובת נכונה.',timeout:'האתר לא ענה תוך 10 שניות. נסו שוב בעוד רגע.',fetch_failed:'לא הצלחתי להתחבר לאתר. אולי הוא סגור לגולשים מחו״ל. כתבו לי ואבדוק אותו בעצמי.',http_error:'האתר החזיר שגיאה. בדקו שהוא עובד ונסו שוב.',moved_site:'הכתובת הזו מעבירה לאתר אחר. נסו את הכתובת החדשה.'};
 var SEV={critical:'#ff5d5d',serious:'#ffb13b',moderate:'#2fb7c9',minor:'#9b59f7'};
 var form=$('ck-form'),url=$('ck-url'),go=$('ck-go'),msg=$('ck-msg'),scr=$('ck-scr'),res=$('ck-res');
 if(form)form.addEventListener('submit',function(e){
   e.preventDefault();
   var u=url.value.trim();if(!u){msg.textContent='הקלידו את כתובת האתר, למשל example.co.il';url.focus();return}
-  go.disabled=true;res.hidden=true;scr.dataset.s='run';if(innerWidth<981)scr.closest('.ck-lap').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});msg.textContent='בודק את האתר. זה לוקח בערך חצי דקה.';ev('scan');
+  go.disabled=true;$('ck-help').textContent='';res.hidden=true;scr.dataset.s='run';if(innerWidth<981)scr.closest('.ck-lap').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});msg.textContent='בודק את האתר. זה לוקח בערך חצי דקה.';ev('scan');
   fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url:u,lang:'he'})})
     .then(function(r){return r.json()}).catch(function(){return{ok:false,error:'net'}})
     .then(function(j){
       go.disabled=false;
       if(!j||!j.ok||j.score==null){scr.dataset.s='idle';ev('scan_fail');
-        msg.textContent=j&&j.ok?'האתר הזה נבנה בדפדפן בעזרת קוד, אז אין לי עליו ציון אמין מכאן. כתבו לי ואבדוק אותו ידנית: dave@3shamrocks.com':(ERR[j&&j.error]||'הבדיקה לא הצליחה הפעם. נסו שוב בעוד דקה.');return}
+        msg.textContent=j&&j.ok?'את האתר הזה הבדיקה האוטומטית לא מצליחה לקרוא. כתבו לי ואבדוק אותו בעצמי.':(ERR[j&&j.error]||'הבדיקה לא הצליחה הפעם. נסו שוב בעוד דקה.');help(u);return}
       ev('scan_ok');show(j,u)});
 });
+function help(u){var h=$('ck-help'),w='היי דייב, אשמח שתבדוק את האתר שלי: '+u,m=txt('a','לכתוב מייל');m.href=mail('בדיקה ידנית לאתר [he-health-check]',w+'\n\nשם:\n');h.textContent='';alt(h,w+' [he-health-check]');h.insertBefore(m,h.firstChild)}
 function name(f){return String(f.title||'').replace(/\s*\([^)]*\)\s*$/,'')}
 function show(j,u){
   var host=String(j.url||u).replace(/^https?:\/\//i,'').replace(/^www\./,'').split('/')[0],n=j.score;
@@ -1755,7 +1761,7 @@ function show(j,u){
   pick.forEach(function(f){var li=D.createElement('li');li.style.setProperty('--c',SEV[f.severity]||'#2fb7c9');li.appendChild(txt('b',name(f)+(f.count>1?' ('+f.count+' פעמים)':'')));li.appendChild(txt('p',f.why||''));list.appendChild(li)});
   var clean=!real.length;
   $('ck-np').textContent=clean?'דף הבית נראה טוב בבדיקה האוטומטית. היא לא מחליפה בדיקה ידנית עם קורא מסך ומקלדת, ולא אומרת אם האתר גם מביא פניות. על זה אפשר לדבר.':(total>pick.length?'יש '+total+' סוגי בעיות בדף הבית. ':'')+'ההודעה כבר מוכנה עם התוצאה. אענה לכם מה הייתי מתקן קודם, ומה זה דורש.';
-  var a=$('ck-mail');a.textContent=clean?'דברו איתי על האתר':'שלחו לי את הממצאים';
+  var a=$('ck-mail');a.textContent=clean?'דברו איתי על האתר':'שליחת הממצאים לדייב';
   var body='היי דייב,\n\nבדקתי את '+host+' באתר שלך וקיבלתי '+n+' מתוך 100.\n'+pick.map(function(f){return'- '+name(f)}).join('\n')+'\n\nמה היית מתקן קודם?\n';
   a.href=mail('הבדיקה של '+host+': '+n+' מתוך 100 [he-health-check]',body+'\nשם:\nטלפון (לא חובה):\n');alt($('ck-alt'),body.trim()+'\n[he-health-check]');
   var al=$('ck-also');al.textContent='';var l1=txt('a','גם לבדוק אם ה-AI ממליץ על העסק');l1.href='/check/?url='+encodeURIComponent(host)+'&src=he-health-check';al.appendChild(l1);
@@ -1776,7 +1782,7 @@ if(!RM&&'IntersectionObserver' in window){var seen=new IntersectionObserver(func
 if($('fit'))(function(){
 function O(id,he,sub,s,k){return{id:id,he:he,sub:sub,s:s||{},k:k}}
 var P={
-  lead:{c:'#8be36a',he:'מעצב בכיר לצד העסק, כל חודש',dur:'חודשי, אפשר לעצור בכל חודש',why:'מה שיקדם אתכם עכשיו הוא לא עוד פרויקט, אלא מישהו בכיר שנמצא שם כל שבוע ודואג שהכול ייראה נכון.',li:['עיצוב המוצר, האתר וחומרי המותג','עזרה בהחלטה מה עושים הלאה','דרך עבודה פשוטה, כדי שהעיצוב לא יעכב אתכם']},
+  lead:{c:'#8be36a',he:'מעצב בכיר לצד העסק, כל חודש',dur:'חודשי, אפשר לעצור בכל חודש',why:'אתם צריכים מעצב בכיר שמלווה אתכם כל שבוע ודואג שהכול ייראה נכון.',li:['עיצוב המוצר, האתר וחומרי המותג','עזרה בהחלטה מה עושים הלאה','דרך עבודה פשוטה, כדי שהעיצוב לא יעכב אתכם']},
   sprint:{c:'#2fb7c9',he:'עיצוב מחדש בשבועיים',dur:'שבועיים',why:'יש נקודה אחת שבה אנשים נתקעים. הכי נכון לתקן אותה קודם, עד הסוף.',li:['תוכנית בעמוד אחד','כל המסכים של המסלול, מעוצבים עד הסוף','גרסה שאפשר ללחוץ עליה, וקבצים למי שבונה']},
   launch:{c:'#9b59f7',he:'חבילת השקה',dur:'שישה שבועות',why:'אתם יוצאים עם משהו חדש, והוא צריך להיראות מוכן מהיום הראשון.',li:['לוגו, צבעים, גופנים ומדריך מותג קצר','מסכי האתר או המוצר','עיצובים לפוסטים ולהודעת ההשקה']},
   system:{c:'#9b59f7',he:'מערכת עיצוב',dur:'4 עד 6 שבועות',why:'המוצר גדל מהר יותר מכללי העיצוב שלו. סט אחד של רכיבים, וכל מסך חדש ירגיש שהוא שייך.',li:['סקירה של הקיים, עם מה לתקן קודם','כללים לצבע ולטיפוגרפיה ורכיבים מוכנים','הדרכה קצרה לצוות']},
@@ -1818,7 +1824,7 @@ function result(){
   var ul=D.createElement('ul');ul.className='fx-get';ul.style.setProperty('--c',p.c);p.li.forEach(function(x){ul.appendChild(txt('li',x))});st.appendChild(ul);
   var pr=txt('p','משך: '+p.dur+'. המחיר קבוע ונסגר בכתב לפני שמתחילים.');pr.className='fx-price';st.appendChild(pr);
   var act=D.createElement('div');act.className='fx-act';
-  var a=txt('a','שלחו לי את התשובות');a.className='btn btn-primary';var body='היי דייב,\n\nעניתי על השאלות באתר:\n'+Q.map(function(q,i){return q+' '+ans[i].he}).join('\n')+'\nמה שהתאים לי: '+p.he+'\n';
+  var a=txt('a','שליחת התשובות לדייב');a.className='btn btn-primary';var body='היי דייב,\n\nעניתי על השאלות באתר:\n'+Q.map(function(q,i){return q+' '+ans[i].he}).join('\n')+'\nמה שהתאים לי: '+p.he+'\n';
   a.href=mail(p.he+' [he-fit]',body+'\nהעסק:\nקישור לאתר, אם יש:\nשם:\n');act.appendChild(a);
   var t=txt('a','או להתקשר: ');t.className='fx-tel';t.href='tel:+972524806699';var n=txt('bdi','052-480-6699');t.appendChild(n);act.appendChild(t);
   st.appendChild(act);var la=D.createElement('div');la.className='lead-alt';alt(la,body.trim()+'\n[he-fit]');st.appendChild(la);st.appendChild(bk('להתחיל מחדש',function(){ans=[];scene('back');draw(1)}));h.focus({preventScroll:true});

@@ -14,7 +14,7 @@ for a,b in X: s=s.replace('"'+a+'"','"'+b+'"').replace('>'+a,'>'+b)
 for e,h in {'Air':'אוויר','Earth':'אדמה','Fire':'אש','Water':'מים','Space':'חלל'}.items():
     s=s.replace(f'"{e} egg"',f'"ביצת {h}"').replace(f'"{e} king"',f'"מלך {h}"').replace(f', {e.lower()} Elemonster"',f', Elemonster של {h}"')
 # the check leads the hero, the work comes second
-a='<a href="#work" class="btn btn-primary" >לעבודות שלי</a>'; b='<a href="#check" class="btn btn-ghost">בדקו את האתר שלכם</a>'
+a='<a href="#work" class="btn btn-primary" >לעבודות שלי</a>'; b='<a href="#check" class="btn btn-ghost">בדיקת נגישות חינם לאתר</a>'
 assert a in s and b in s
 s=s.replace(a,'@@A').replace(b,a.replace('btn-primary" ','btn-ghost"')).replace('@@A',b.replace('btn-ghost','btn-primary'))
 # head
@@ -64,6 +64,13 @@ before('<!-- ABOUT -->',P['fit'])
 before('<!-- CONTACT -->',P['faq'])
 js=open(H+'lead.js',encoding='utf8').read()
 s=s.replace('</body>','<script>\n'+js+'</script>\n</body>',1)
+# WhatsApp next to the phone, in the contact part
+i=s.index('<div class="contact-links'); t='<a href="tel:+972524806699">'; j=s.index('</a>',s.index(t,i))+4
+s=s[:j]+'''
+          <a href="https://wa.me/972524806699" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 18.8z"/><path d="M8.5 11h7M8.5 14h4.5" stroke-linecap="round"/></svg>וואטסאפ<span class="sr-only"> (נפתח בחלון חדש)</span></a>'''+s[j:]
+# the buyer pages, from the footer and the health work
+f='<a href="/check/?src=he-foot">'; assert f in s
+s=s.replace(f,'<a href="/he/health/">מיתוג למרפאות ולחברות רפואיות</a>\n        <a href="/he/proof/">לפני ואחרי, עם מספרים</a>\n        '+f)
 # root paths
 dirs='assets|js|work|shop|a11y|curb|check|about|th-site|season|credits|listd'
 s=re.sub(r'((?:href|src|srcset|poster|data-src|data-m|data-ios|data-anim|data-shots|data-gallery|data-href)=")((?:%s)/)'%dirs,r'\1/\2',s)

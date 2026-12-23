@@ -25,7 +25,7 @@ VB_SHOTS='''
 ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>'
 def row(c,name,url,what,k,b,a,bl,al): return f'''      <li class="reveal" style="--c:{c}"><div><h3>{name}</h3><p>{what}</p></div>
         <div class="sc-n"><s><span class="sr-only">לפני: </span><bdi>{b}</bdi></s>{ARROW}<b><span class="sr-only">אחרי: </span><bdi>{a}</bdi></b></div>
-        <div class="sc-l">{k}<br><a href="{PSI}{bl}?form_factor=mobile" target="_blank" rel="noopener">הדוח שלפני<span class="sr-only">, {name} (נפתח בחלון חדש)</span></a> ו<a href="{PSI}{al}?form_factor=mobile" target="_blank" rel="noopener">הדוח שאחרי<span class="sr-only">, {name} (נפתח בחלון חדש)</span></a><br><a href="{PSI.rstrip('/')}?url={quote('https://3shamrocks.com'+url,safe='')}" target="_blank" rel="noopener">להריץ שוב עכשיו<span class="sr-only">, {name} (נפתח בחלון חדש)</span></a></div></li>'''
+        <div class="sc-l">{k}<br><a href="{PSI}{bl}?form_factor=mobile" target="_blank" rel="noopener">הדוח שלפני<span class="sr-only">, {name} (נפתח בחלון חדש)</span></a> ו<a href="{PSI}{al}?form_factor=mobile" target="_blank" rel="noopener">הדוח שאחרי<span class="sr-only">, {name} (נפתח בחלון חדש)</span></a><br><a href="{PSI.rstrip('/')}?url={quote('https://3shamrocks.com'+url,safe='')}" target="_blank" rel="noopener">הריצו שוב עכשיו<span class="sr-only">, {name} (נפתח בחלון חדש)</span></a></div></li>'''
 ROWS=[
 ('#9b59f7','דף הפרויקטים הרפואיים','/work/healthtech.html','לשוניות שקורא מסך לא הבין. נתתי לכל אחת שם ותפקיד בקוד.','נגישות, בטלפון','87','100','https-3shamrocks-com-work-healthtech-html/7z308vrjm4woybp6f83slm','https-3shamrocks-com-work-healthtech-html/38g3qunqk393yj6kuuduq5'),
 ('#2fb7c9','דף הבית','/','הכותרת חיכתה לגופנים. עכשיו התוכן הראשי מופיע אחרי 1.8 שניות במקום 3.9.','מהירות, בטלפון. לפני התיקון הציון נע בין 84 ל-93','84','99','https-3shamrocks-com/ldwshngfln1j46knxu2mzv','https-3shamrocks-com/x0728mwpnofol1nuipz7wf'),
@@ -78,11 +78,11 @@ PAGES={
  h1=['מיתוג ועיצוב','למרפאות ולחברות','רפואיות'],
  sub='אני דייב מרקוביץ׳. 10 שנים עיצבתי בעולם הרפואי, מתוך החברות עצמן: האפליקציה והמותג של <bdi>VIBRANT</bdi>, והמותג ושיווק המוצר של <bdi>AposHealth</bdi>. היום אני עושה את זה גם למרפאות ולרופאים.',
  offer='<b>למי זה מתאים:</b> מרפאות פרטיות, רופאים, חברות מכשור רפואי וסטארטאפים בתחום הבריאות.',
- act='\n        <a href="#check" class="btn btn-primary">בדקו את אתר המרפאה</a>\n        <a href="#experience" class="btn btn-ghost">לעבודות הרפואיות</a>\n        <a href="/he/#fit" class="hero-fit">מה מתאים לכם? 3 שאלות</a>\n      ',
+ act='\n        <a href="#check" class="btn btn-primary">בדיקת נגישות חינם לאתר</a>\n        <a href="#experience" class="btn btn-ghost">לעבודות הרפואיות</a>\n        <a href="/he/#fit" class="hero-fit">מה מתאים לכם? 3 שאלות</a>\n      ',
  stats='במסך: אפליקציית <bdi>VIBRANT</bdi>, מתוך <bdi>Google Play</bdi>. הקפסולה עצמה נבחרה לאחת מהמצאות השנה של <bdi>TIME</bdi> ל-2023.',
  shots=VB_SHOTS,hero=[HOL],
  exp=[('מותג ומוצר בעולם הרפואי','העבודה שלי בתוך שתי חברות רפואיות')],
- check=[('כמה האתר שלכם נגיש?','כמה אתר המרפאה שלכם נגיש?')],
+ check=[('עד כמה האתר שלכם נגיש?','עד כמה אתר המרפאה שלכם נגיש?')],
  contact=[('יש לכם משהו ששווה לבנות?','בואו נדבר על המרפאה שלכם'),('ספרו לי על הרעיון או על העסק. אגיד לכם בכנות אם זה יכול לעבוד, כמה זמן זה ייקח ואיך הייתי בונה את זה.','ספרו לי במה אתם מטפלים ומה לא עובד היום. אגיד לכם בכנות מה הייתי משנה קודם, וכמה זמן זה ייקח.')],
  proof=vib('<p class="pf-act reveal"><a class="btn btn-ghost" href="/work/healthtech.html#vibrant" hreflang="en">כל העבודה על <bdi>VIBRANT</bdi>, באנגלית</a></p>'),
  own={'get':GET},order=['proof','exp','get','check','faq'],
@@ -100,7 +100,7 @@ PAGES={
  h1=['קודם בדקתי','את האתרים','שלי'],
  sub='אני דייב מרקוביץ׳, מ-<bdi>3Shamrocks Studio</bdi>. לפני שאני מציע לכם תיקון, הוא עובד אצלי. כאן יש תוצאות מבדיקות של אחרים, עם תאריך, מקור ודרך לבדוק אותי.',
  offer='<b>הכלל שלי:</b> רק מספרים שאפשר לבדוק לבד, וכתוב לידם מה הם לא מוכיחים.',
- act='\n        <a href="#sites" class="btn btn-primary">ראו מה השתנה</a>\n        <a href="#check" class="btn btn-ghost">בדקו את האתר שלכם</a>\n        <a href="#how" class="hero-fit">איך בודקים אותי</a>\n      ',
+ act='\n        <a href="#sites" class="btn btn-primary">ראו מה השתנה</a>\n        <a href="#check" class="btn btn-ghost">בדיקת נגישות חינם לאתר</a>\n        <a href="#how" class="hero-fit">איך בודקים אותי</a>\n      ',
  stats='10 שנים בעולם הרפואי, 7 מוצרים בסטודיו, ובדיקה אחת שכל אחד יכול להריץ: <bdi>Google PageSpeed</bdi>.',
  hero=[HOL],proof=vib(''),own={'sites':SITES,'how':HOW},order=['proof','sites','how','check','faq'],
  contact=[('יש לכם משהו ששווה לבנות?','רוצים ״אחרי״ משלכם?'),('ספרו לי על הרעיון או על העסק. אגיד לכם בכנות אם זה יכול לעבוד, כמה זמן זה ייקח ואיך הייתי בונה את זה.','שלחו לי את כתובת האתר. אגיד לכם מה הייתי מתקן קודם, ומה זה דורש.')],
