@@ -892,3 +892,12 @@ a.more.h2more{justify-content:space-between;padding:14px 16px;margin:8px 0 18px;
 .qsq{align-self:flex-start;margin:0}
 .pz .qroad .rn.qx text{fill:#3A4266}
 .qc .qmove{padding-left:14px}
+/* 26.6.0: next stage at the front of the road, one side-quest diamond everywhere */
+.qroad .rn.gap rect{fill:#FFF4EE;stroke:#E4532B;stroke-width:2}
+.qroad .rn.ah circle{fill:#D9CCF7;stroke:#7A5CD6;stroke-width:2}
+.qroad .rn.ah text{fill:#3D2391}
+.qkey .k.ah{background:#D9CCF7;border:2px solid #7A5CD6}
+.qkey .k.gap.dia{background:#FFF4EE;border:2px solid #E4532B}
+.qpath li.gap .qn{border-radius:6px;transform:rotate(45deg) scale(.82)}
+.qpath li.gap .qn i{font-style:normal;transform:rotate(-45deg)}
+.qpath .ah .qn{background:#D9CCF7;border-color:#7A5CD6;color:#3D2391}
