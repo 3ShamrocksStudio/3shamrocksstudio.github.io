@@ -95,6 +95,11 @@ h2{max-width:15em}
 .i-violet{color:var(--sds-violet-ink)}.i-ocean{color:var(--sds-ocean-ink)}.i-leaf{color:var(--sds-leaf-ink)}.i-gold{color:var(--sds-gold-ink)}
 .stub{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;justify-content:space-between;padding:26px clamp(18px,4vw,56px) 30px;border-top:3px dashed var(--sds-violet-deep)}
 .stub p{font-size:19px;color:var(--sds-text);max-width:30em}
+/* own proof */
+#proof{padding-bottom:0}
+.pf{background:var(--sds-ocean-ink);padding:clamp(28px,4.5vw,60px)} .pf .sub{color:var(--sds-text)}
+.pb{margin-top:32px;font-size:19px} .pb div{grid-template-columns:7em 1fr 2em} .pb i{height:26px;background:rgba(255,255,255,.16)} .pb b{font-size:24px}
+.pt{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(24px,5vw,70px);margin-top:32px} .pt p{font-size:18px;line-height:1.6;color:var(--sds-text)} .pt b{display:block;font-size:20px}
 /* questions */
 .qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(28px,6vw,90px);align-items:start}
 .mini{width:min(220px,58%);margin:34px auto 0}
@@ -119,7 +124,7 @@ footer a{display:inline-block;padding:6px 0}
  .hero,.sp,.qa{grid-template-columns:minmax(0,1fr)} .sp:nth-child(even) .fig{order:0}
  .hero h1{font-size:clamp(46px,14vw,74px)} .card{margin-top:96px} .card .pic{width:56%}
  .acts .sds-btn{width:100%}
- .ticket li>div,.q15 ul{grid-template-columns:minmax(0,1fr)} .ticket li a{grid-column:1} .ticket li{grid-template-columns:40px minmax(0,1fr);gap:14px} .ico svg{width:36px;height:36px}
+ .ticket li>div,.q15 ul,.pt{grid-template-columns:minmax(0,1fr)} .ticket li a{grid-column:1} .ticket li{grid-template-columns:40px minmax(0,1fr);gap:14px} .ico svg{width:36px;height:36px}
  .bars div{grid-template-columns:6.8em 1fr 2.8em} .stub .sds-btn{width:100%} .mini{width:150px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transform:none}}
@@ -204,7 +209,14 @@ footer a{display:inline-block;padding:6px 0}
   </div>
 </div></section>
 
-<!--OWNPROOF-->
+<section id="proof" aria-labelledby="p-h"><div class="sds-wrap">
+  <div class="pf sds-leaf">
+    <h2 id="p-h">קודם בדקתי את עצמי</h2>
+    <p class="sub">זו אותה בדיקה שאתם מקבלים בחינם, על האתר של הסטודיו, ב-23 בדצמבר 2026. הציון הוא מתוך 100.</p>
+    <div class="bars pb" role="img" aria-label="ציון נראות ב-AI: האתר לפני התיקונים 47, האתר אחרי התיקונים 55, הדף הזה בעברית 67"><div><span>האתר, לפני</span><i style="--w:47%;--c:var(--sds-violet-light)"></i><b>47</b></div><div><span>האתר, אחרי</span><i style="--w:55%;--c:var(--sds-gold)"></i><b>55</b></div><div><span>הדף הזה</span><i style="--w:67%;--c:var(--sds-leaf)"></i><b>67</b></div></div>
+    <div class="pt"><p><b>מה תיקנתי</b>טלפון גלוי, כרטיס עסק מלא בקוד ודף שלם בעברית.</p><p><b>מה עוד חסר</b>Gemini עדיין לא ממליץ עליי במודיעין. זה תלוי גם בפרופיל בגוגל, בביקורות ובאזכורים, ואני עובד על זה עכשיו.</p></div>
+  </div>
+</div></section>
 
 <section id="faq" aria-labelledby="f-h"><div class="sds-wrap">
   <div class="qa">
