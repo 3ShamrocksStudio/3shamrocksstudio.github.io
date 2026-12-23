@@ -606,3 +606,6 @@ img.plogo{background:#fff;border:1px solid var(--line-2);padding:2px;box-sizing:
 @media (min-width:900px){.h2g{grid-template-areas:"money waits" "moving waits";grid-template-rows:auto 1fr}}
 .soonl li.dh{list-style:none}
 @media (max-width:640px){.row.r2{flex-wrap:nowrap}.row.r2 .ttl{flex:1 1 auto;min-width:0}.row.r2 .chip{order:0;margin-inline-start:6px;font-size:12px;padding:5px 7px;white-space:normal;max-width:92px;text-align:center;line-height:1.15}.row.r2 .chev{order:0}.row.r2 .ttl + :not(.chev){margin-inline-start:6px}}
+.list.mov li.mv1{padding:0}
+.row.static{cursor:default}
+.h2s.moving .list{border-top:4px solid var(--sky,#38A6DE)}
