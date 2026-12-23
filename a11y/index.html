@@ -620,7 +620,7 @@ function scan(url,license,cb){
   var body={url:url,lang:lang},my=++turn; if(license) body.license=license;
   if(window.s3hit) s3hit("scan");
   busy(true);
-  post(body,function(j){if(my!==turn)return;busy(false);try{if(window.s3hit)s3hit(j.ok?(license?"unlock_ok":"scan_ok"):"scan_fail");}catch(x){}if(j.ok&&!license)typedAs[hostOf(j.url)]=url;if(j.ok&&license&&typedAs[hostOf(j.url)])store("a11y-lic:"+hostOf(typedAs[hostOf(j.url)]),license);cb(j);});
+  post(body,function(j){if(my!==turn)return;busy(false);try{if(window.s3hit)if(j.ok)s3hit(license?"unlock_ok":"scan_ok");else s3hit("scan_fail",j.error||"generic");}catch(x){}if(j.ok&&!license)typedAs[hostOf(j.url)]=url;if(j.ok&&license&&typedAs[hostOf(j.url)])store("a11y-lic:"+hostOf(typedAs[hostOf(j.url)]),license);cb(j);});
 }
 function post(body,cb){
   window.s3ask(API,body).then(cb).catch(function(){cb({ok:false,error:"generic"});});

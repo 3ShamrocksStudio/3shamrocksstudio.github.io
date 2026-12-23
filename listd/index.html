@@ -688,14 +688,14 @@ $("f").addEventListener("submit",function(e){
   .then(function(r){return r.json().catch(function(){return {ok:false,reason:"server_error"};});})
   .then(function(j){
     if(typeof j==="string"){try{j=JSON.parse(j);}catch(x){j={ok:false,reason:"server_error"};}}
-    try{if(window.s3hit)s3hit(j.ok?"scan_ok":"scan_fail");}catch(x){}
+    try{if(window.s3hit){if(j.ok)s3hit("scan_ok");else s3hit("scan_fail",j.reason||"server_error");}}catch(x){}
     if(!j.ok){
       if(j.reason==="invalid"&&j.field&&FIELDS[j.field]){showErr(j.field,FIELDS[j.field]);$(j.field).focus();return;}
       if((j.reason==="blocked"||j.reason==="dns_failed")){showErr("website",FIELDS[j.reason]);$("website").focus();return;}
       fail(MSG[j.reason]||MSG.server_error);return;
     }
     render(j);
-  }).catch(function(){try{if(window.s3hit)s3hit("scan_fail");}catch(x){}fail(MSG.network);})
+  }).catch(function(){try{if(window.s3hit)s3hit("scan_fail","network");}catch(x){}fail(MSG.network);})
   .then(function(){clearInterval(timer);clearTimeout(kill);$("loading").hidden=true;if(ready){$("go").disabled=false;$("go").textContent="בדקו אותי";}});
 });
 function fail(m){$("fail").innerHTML=m;$("fail").hidden=false;$("fail").scrollIntoView({block:"nearest"});}
@@ -952,13 +952,13 @@ $("sf").addEventListener("submit",function(e){
   fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({url:v}),signal:ctrl?ctrl.signal:undefined})
   .then(function(r){return r.json().catch(function(){return {ok:false,reason:"server_error"};});})
   .then(function(j){
-    try{if(window.s3hit)s3hit(j&&j.ok?"scan_ok":"scan_fail");}catch(x){}
+    try{if(window.s3hit){if(j&&j.ok)s3hit("scan_ok");else s3hit("scan_fail",(j&&j.reason)||"server_error");}}catch(x){}
     if(!j||!j.ok){var m=MSG[(j&&j.reason)||"server_error"]||MSG.server_error;
       if(j&&(j.reason==="invalid"||j.reason==="blocked"||j.reason==="dns_failed")){err.textContent=m;err.hidden=false;$("site-url").setAttribute("aria-invalid","true");$("site-url").focus();}
       else{$("site-fail").textContent=m;$("site-fail").hidden=false;}
       return;}
     render(j);
-  }).catch(function(){try{if(window.s3hit)s3hit("scan_fail");}catch(x){}$("site-fail").textContent=MSG.network;$("site-fail").hidden=false;})
+  }).catch(function(){try{if(window.s3hit)s3hit("scan_fail","network");}catch(x){}$("site-fail").textContent=MSG.network;$("site-fail").hidden=false;})
   .then(function(){clearInterval(timer);clearTimeout(kill);$("site-loading").hidden=true;$("site-go").disabled=false;});
 });
 })();

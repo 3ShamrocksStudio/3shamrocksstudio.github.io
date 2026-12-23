@@ -738,7 +738,7 @@ mailD=free?{from:'curb',domain:d.host,page:d.url,score:d.score,counts:c,ids:list
       if(my!==turn)return;
       document.querySelector('.sheet').classList.remove('busy');
       $('go').disabled=false;$('lic-go').disabled=false;
-      if(!j.ok){ev('scan_fail');var m=ERR[j.error]||ERR.generic;if(j.error==='license_other_domain'&&j.bound_domain)m+=j.bound_domain;if(j.error==='moved_site'&&j.moved_to)m+=j.moved_to;if(j.error==='http_error'&&j.status)m+=' ('+j.status+')';
+      if(!j.ok){try{if(window.s3hit)s3hit('scan_fail',j.error||'generic');else ev('scan_fail')}catch(x){}var m=ERR[j.error]||ERR.generic;if(j.error==='license_other_domain'&&j.bound_domain)m+=j.bound_domain;if(j.error==='moved_site'&&j.moved_to)m+=j.moved_to;if(j.error==='http_error'&&j.status)m+=' ('+j.status+')';
         if(license){s.textContent='';if(/^(blocked_by_site|js_or_blocked|empty_page|timeout|fetch_failed|http_error)$/.test(j.error))m+=' This try did not use up your key. Need this site checked? Email dave@3shamrocks.com and I will sort it out with you.';$('lic-msg').textContent=m;s.textContent='';}else{s.className='status bad';s.textContent=m;if(hold)$('rep-label').textContent=m;}return;}
       real=true;$('lic-u').value=j.url||url; s.textContent=''; if(license){mem(url,license);mem(j.url||url,license);if(typed[hostOf(j.url||url)])mem(typed[hostOf(j.url||url)],license);}else typed[hostOf(j.url||url)]=url; $('lic-msg').textContent=j.paid?'Full report unlocked.':'';
       ev(license?'unlock_ok':'scan_ok');
