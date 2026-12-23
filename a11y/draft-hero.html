@@ -292,6 +292,8 @@ footer{color:#3a372f}
 .hx-rows li.c1 b{color:#AE3320;font-size:32px!important}
 .hx-mini span{font-size:15px}.hx-mini strong{display:block;font-weight:700}
 .hx-mini b{font-size:34px!important;white-space:nowrap}
+.hx-foot span{white-space:nowrap;font-size:17px}
+.hx-key{display:none}.hx-key:has(:target),.hx-key:target-within{display:block}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://3shamrocks.com/a11y/#faq", "inLanguage": "he", "mainEntity": [{"@type": "Question", "name": "האם העסק שלי חייב אתר נגיש בישראל?", "acceptedAnswer": {"@type": "Answer", "text": "אתר שנותן שירות לציבור נדרש לעמוד בתקנות הנגישות לשירות (תקן ישראלי 5568, שמבוסס על WCAG 2.0 ברמה AA) ולפרסם הצהרת נגישות. יש פטורים מסוימים, למשל לעסקים קטנים מאוד."}}, {"@type": "Question", "name": "מה הסיכון אם האתר לא נגיש?", "acceptedAnswer": {"@type": "Answer", "text": "החוק מאפשר לבית המשפט לפסוק פיצוי של עד 50,000 ₪ (צמוד למדד) בלי הוכחת נזק, ויש גם אכיפה של נציבות שוויון זכויות לאנשים עם מוגבלות."}}, {"@type": "Question", "name": "אני מוכר לאירופה. מה זה ה-EAA?", "acceptedAnswer": {"@type": "Answer", "text": "חוק הנגישות האירופי (European Accessibility Act, Directive 2019/882) חל מ-28 ביוני 2025 על מוצרים ושירותים לצרכנים, כולל מסחר מקוון, גם לעסקים מחוץ לאיחוד שמוכרים לצרכנים בו. מיקרו-עסקים (פחות מ-10 עובדים ומחזור שנתי או מאזן של עד 2 מיליון אירו) פטורים בתחום השירותים."}}, {"@type": "Question", "name": "ובארצות הברית?", "acceptedAnswer": {"@type": "Answer", "text": "בארה\"ב הוגשו ב-2025 כ-5,000 תביעות על נגישות דיגיטלית לפי חוק ה-ADA, רובן נגד אתרי מסחר."}}, {"@type": "Question", "name": "יש לי תוסף נגישות. זה לא מספיק?", "acceptedAnswer": {"@type": "Answer", "text": "לא. תוסף (וידג'ט) משנה את התצוגה, אבל לא מתקן את הקוד שמתחת: תמונה בלי alt או טופס בלי תוויות נשארים כאלה. ב-2025 רשות הסחר הפדרלית בארה\"ב (FTC) חייבה את accessiBe לשלם מיליון דולר על טענות מטעות שהכלי שלה הופך כל אתר לעומד בהנחיות WCAG."}}, {"@type": "Question", "name": "האם הבדיקה הזו היא אישור שהאתר שלי עומד בחוק?", "acceptedAnswer": {"@type": "Answer", "text": "לא. היא מראה מה הבדיקות האוטומטיות מצאו בעמוד אחד, ועוזרת לתעדף תיקונים. היא לא מחליפה בדיקה ידנית מלאה, ולא ייעוץ משפטי."}}]}</script>
 </head>
@@ -303,7 +305,7 @@ footer{color:#3a372f}
     <nav aria-label="ראשי">
       <ul>
                 <li><a href="#faq">חוק ושאלות</a></li>
-        <li><a href="#have-key">כבר קניתם?</a></li>
+        <li><a href="#have-key" onclick="document.getElementById('key-band').style.display='block';document.getElementById('have-key').open=true">כבר קניתם?</a></li>
         <li><a href="/curb/" lang="en">English</a></li>
         <li hidden><button type="button" class="lang-btn" id="lang-btn" lang="en" hidden>English</button></li>
       </ul>
@@ -352,7 +354,7 @@ footer{color:#3a372f}
     </div>
     <div class="hx-strip" aria-hidden="true"></div>
   </section>
-  <section class="hx-key"><div class="wrap"><details class="have-key" id="have-key">
+  <section class="hx-key" id="key-band"><div class="wrap"><details class="have-key" id="have-key">
         <summary data-i18n="hkTitle">כבר קניתם? פתחו כאן את הדוח</summary>
         <form id="hk-form" class="lic" novalidate>
           <label for="hk-url" data-i18n="hkSite">כתובת האתר שהמפתח נקנה בשבילו</label>
