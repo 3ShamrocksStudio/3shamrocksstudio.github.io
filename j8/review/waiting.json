@@ -1,14 +1,75 @@
 {
   "note": "Public file: no names, addresses or message texts. To drop an item once it is done, set its done to the date, e.g. \"done\": \"2026-12-23\". Order is the order shown.",
-  "checked": "2026-12-23T11:10:00Z",
-  "yes_for": "Send all 4 leads, apply to both, credits live, run the test",
+  "checked": "2026-12-23T11:18:00Z",
+  "yes_for": "Apply to both, credits live, run the test",
   "items": [
-    { "id": "warm-leads-4", "what": "4 warm leads: their emails are written, with pictures.", "brings": "Paid work from people who already showed interest.", "button": "Answer in the chat", "url": "https://claude.ai/messages", "yes": 1, "done": null },
-    { "id": "roles-2", "what": "2 part-time product roles, with your Head of Design CV.", "brings": "Steady monthly income. Both are long shots, about 1 in 10.", "button": "Answer in the chat", "url": "https://claude.ai/messages", "yes": 1, "done": null },
-    { "id": "credits-tool", "what": "Credits tool: put it live with 30 free credits.", "brings": "First users for a paid tool. Payment stays closed for now.", "button": "Answer in the chat", "url": "https://claude.ai/messages", "yes": 1, "done": null },
-    { "id": "shomer-false-alarm", "what": "SH\u2721MER false alarm test: the last check before the fix.", "brings": "Clears the way for the SH\u2721MER launch.", "button": "Answer in the chat", "url": "https://claude.ai/messages", "yes": 1, "done": null },
-    { "id": "studio-drafts-9", "what": "9 new leads: press Send on each draft in your studio mail.", "brings": "9 new businesses hear from you today.", "button": "Open studio drafts", "url": "https://mail.google.com/mail/u/1/#drafts", "done": null },
-    { "id": "expo-steward", "what": "Paid event work, 28 to 30 Dec: are you free all three days?", "brings": "Three days of paid work next week.", "button": "Answer in radar", "url": "https://claude.ai/messages/chan_01AXirASRhbd8kNmjNLSp6iA", "done": null },
-    { "id": "shomer-video", "what": "SH\u2721MER video: play the 17 seconds and say if the sound is right.", "brings": "The launch video can go out.", "button": "Open in shmer", "url": "https://claude.ai/messages/chan_01RdHWHyJTuVJsic5Q2cC3aW", "done": null }
+    {
+      "id": "curb-linkedin-post",
+      "what": "Curb post for LinkedIn.",
+      "brings": "Free visitors to Curb. Goes up today at 16:00 if you press Send.",
+      "button": "Answer in the chat",
+      "url": "https://claude.ai/messages",
+      "done": null
+    },
+    {
+      "id": "warm-leads-4",
+      "what": "4 warm leads: their emails are written, with pictures.",
+      "brings": "Paid work from people who already showed interest.",
+      "button": "Answer in the chat",
+      "url": "https://claude.ai/messages",
+      "yes": 1,
+      "done": "2026-12-23"
+    },
+    {
+      "id": "roles-2",
+      "what": "2 part-time product roles, with your Head of Design CV.",
+      "brings": "Steady monthly income. Both are long shots, about 1 in 10.",
+      "button": "Answer in the chat",
+      "url": "https://claude.ai/messages",
+      "yes": 1,
+      "done": null
+    },
+    {
+      "id": "credits-tool",
+      "what": "Credits tool: put it live with 30 free credits.",
+      "brings": "First users for a paid tool. Payment stays closed for now.",
+      "button": "Answer in the chat",
+      "url": "https://claude.ai/messages",
+      "yes": 1,
+      "done": null
+    },
+    {
+      "id": "shomer-false-alarm",
+      "what": "SH✡MER false alarm test: the last check before the fix.",
+      "brings": "Clears the way for the SH✡MER launch.",
+      "button": "Answer in the chat",
+      "url": "https://claude.ai/messages",
+      "yes": 1,
+      "done": null
+    },
+    {
+      "id": "studio-drafts-9",
+      "what": "9 new leads: press Send on each draft in your studio mail.",
+      "brings": "9 new businesses hear from you today.",
+      "button": "Open studio drafts",
+      "url": "https://mail.google.com/mail/u/1/#drafts",
+      "done": null
+    },
+    {
+      "id": "expo-steward",
+      "what": "Paid event work, 28 to 30 Dec: are you free all three days?",
+      "brings": "Three days of paid work next week.",
+      "button": "Answer in radar",
+      "url": "https://claude.ai/messages/chan_01AXirASRhbd8kNmjNLSp6iA",
+      "done": null
+    },
+    {
+      "id": "shomer-video",
+      "what": "SH✡MER video: play the 17 seconds and say if the sound is right.",
+      "brings": "The launch video can go out.",
+      "button": "Open in shmer",
+      "url": "https://claude.ai/messages/chan_01RdHWHyJTuVJsic5Q2cC3aW",
+      "done": null
+    }
   ]
 }
