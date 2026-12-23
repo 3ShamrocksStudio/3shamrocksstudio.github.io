@@ -138,7 +138,13 @@ input[aria-invalid="true"]{border-bottom-color:var(--out)!important}
 .list li.you .nm::before{content:"";position:absolute;z-index:-1;inset:.08em -.06em 0;background:var(--hi);transform:skewX(-12deg) rotate(-1deg)}
 .list li.you em{margin-inline-start:auto;font-style:normal;font-family:"IBM Plex Sans Hebrew",sans-serif;font-size:14px;font-weight:700;color:var(--stamp)}
 .list li.out::before{content:"\00D7";color:var(--out)}
-.list.asks{font-family:"IBM Plex Sans Hebrew",sans-serif;font-variation-settings:normal;font-weight:500;font-size:17px;line-height:1.45}.list.asks li{align-items:flex-start;padding:10px 0}.list.asks li::before{content:"?";font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:800;font-size:28px;line-height:1;color:var(--ink)}.list.asks b{font-weight:700;background:var(--hi);padding:0 .2em}
+.pack-card .hook{font-size:19px;line-height:1.5;font-weight:600;margin:0 0 18px;color:var(--ink)}.pack-card .hook b{font-weight:800;background:var(--hi);padding:0 .15em}
+.pack-card .ticket{background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:20px 22px}
+.pack-card .tk-h{font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:800;font-size:34px;line-height:1;margin:0 0 14px}
+.pack-card .code{background:var(--ink);color:var(--hi);font:600 14px/1.6 ui-monospace,Menlo,Consolas,monospace;padding:12px 14px;margin:0 0 12px;white-space:pre;overflow-x:auto;text-align:left}
+.pack-card .faq-x{font-size:15px;margin:0 0 12px;padding-inline-start:12px;border-inline-start:4px solid var(--hi)}
+.pack-card .tk-in{font-size:16px;font-weight:600;margin:0 0 10px}
+.pack-card .tk-note{font-size:14px;color:var(--muted);margin:0}.pack-card .tk-note a{font-weight:700;color:var(--ink)}
 .list li.out .nm{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--ink);color:var(--muted)}
 .list li.out em{margin-inline-start:auto;font-style:normal;font-family:"IBM Plex Sans Hebrew",sans-serif;font-size:14px;font-weight:700;color:var(--out)}
 .sheet .stamp.big{position:absolute;top:14px;left:12px;font-size:40px;mix-blend-mode:multiply}
@@ -453,24 +459,19 @@ bdi{overflow-wrap:anywhere}form>*,.row>*{min-width:0}
       </div>
     </div>
 
-    <aside class="sample asks-card" id="sample" aria-label="מה הבדיקה שואלת ומה מקבלים">
-      <div class="sheet">
-        <p class="asked">אני שואל את Gemini שלוש שאלות, כמו שלקוח שלכם שואל:</p>
-        <ol class="list asks">
-          <li><span class="nm">מי <b class="q-cat">רופאי שיניים</b> מומלצים ב<b class="q-city">מודיעין</b>?</span></li>
-          <li><span class="nm">אני ב<b class="q-city">מודיעין</b> וצריך המלצה על <b class="q-cat">רופאי שיניים</b> באזור. את מי כדאי לי לבדוק?</span></li>
-          <li><span class="nm">תן לי רשימה של 5 עסקים מומלצים ב<b class="q-city">מודיעין</b> בתחום <b class="q-cat">רופאי שיניים</b>.</span></li>
-        </ol>
-      </div>
-      <div class="panel">
-        <ul class="checks3">
-          <li><div class="sm-row"><span class="t">הרשימה</span><span class="s">באיזה מקום אתם בכל תשובה<small>ומה ה-AI יודע עליכם כששואלים אותו בשם</small></span></div></li>
-          <li><div class="sm-row"><span class="t">האתר</span><span class="s">7 דברים שה-AI צריך לקרוא<small>בוטים, כרטיס עסק בקוד, טלפון ועיר, עברית, ביקורות</small></span></div></li>
-          <li><div class="sm-row"><span class="t">מקבלים</span><span class="s">ציון מ-0 עד 100 ומה לתקן קודם<small>מיד ובחינם. התיקונים עצמם בחבילה.</small></span></div></li>
-        </ul>
+    <aside class="sample pack-card" id="sample" aria-label="מה יש בחבילת התיקון">
+      <p class="hook">לקוח שואל את Gemini על <b class="q-cat">רופאי שיניים</b> ב<b class="q-city">מודיעין</b>, ומקבל כמה שמות. ה-AI ממליץ על מי שהוא מצליח לקרוא אצלו את הפרטים.</p>
+      <div class="ticket">
+        <p class="tk-h">חבילת התיקון <span class="nw">490 ₪</span></p>
+        <pre class="code" dir="ltr" lang="en"><code>"@type": "ProfessionalService",
+"name": "3Shamrocks Studio",
+"addressLocality": "מודיעין",</code></pre>
+        <p class="faq-x"><b>שאלה:</b> מהם השירותים העיקריים שמעניק 3Shamrocks Studio?</p>
+        <p class="tk-in">קוד מוכן להדבקה, טקסט אודות ו-5 שאלות נפוצות, כותרת ותיאור לדף הבית, ורשימת 7 מקומות לשם ולטלפון.</p>
+        <p class="tk-note">אלה קטעים אמיתיים מהחבילה שנוצרה לסטודיו שלי. שלכם נבנית מהבדיקה שלכם. <a href="pack/#sample">לפתוח את החבילה המלאה</a></p>
       </div>
     </aside>
-    <script>(function(){function m(id,cls){var i=document.getElementById(id);if(!i)return;function u(){var v=(i.value||'').trim()||i.placeholder;document.querySelectorAll('.asks-card .'+cls).forEach(function(e){e.textContent=v})}i.addEventListener('input',u);u()}m('category','q-cat');m('city','q-city')})();</script>
+    <script>(function(){function m(id,cls){var i=document.getElementById(id);if(!i)return;function u(){var v=(i.value||'').trim()||i.placeholder;document.querySelectorAll('.pack-card .'+cls).forEach(function(e){e.textContent=v})}i.addEventListener('input',u);u()}m('category','q-cat');m('city','q-city')})();</script>
   </div>
 
   <div class="wrap">
