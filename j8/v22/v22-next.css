@@ -695,3 +695,4 @@ a.more.h2more{justify-content:space-between;padding:14px 16px;margin:8px 0 18px;
 /* 25.1.1: chevron out of the grid so rows stay tight */
 .xprow{position:relative;grid-template-columns:1fr;padding-inline-end:44px}
 .xprow .chev{position:absolute;inset-inline-end:14px;top:50%;margin-top:-12px;grid-row:auto}
+.xprow .chev{width:20px;height:20px;color:var(--ink-3)}
