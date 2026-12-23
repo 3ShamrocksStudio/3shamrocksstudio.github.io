@@ -318,7 +318,7 @@
       if (!btn) return;
       if (show) {
         if (hintEl || lsGet(HINT)) return;
-        hintEl = D.createElement('span'); hintEl.className = 'snd-hint'; hintEl.setAttribute('aria-hidden', 'true'); hintEl.textContent = 'Tap anywhere for sound ♪';
+        hintEl = D.createElement('span'); hintEl.className = 'snd-hint'; hintEl.setAttribute('aria-hidden', 'true'); hintEl.textContent = D.documentElement.lang === 'he' ? 'לחצו בכל מקום בשביל צליל ♪' : 'Tap anywhere for sound ♪';
         btn.appendChild(hintEl); setTimeout(function () { if (hintEl) hintEl.classList.add('in'); }, 900);
       } else if (hintEl) { var h = hintEl; hintEl = null; h.classList.remove('in'); setTimeout(function () { if (h.parentNode) h.parentNode.removeChild(h); }, 500); }
     }

@@ -394,6 +394,7 @@ summary.f-row::-webkit-details-marker{display:none}
 .fine-c{font-size:14px;color:var(--muted)}
 /* the verdict stamp sits top-left on the result sheet, clear of the struck-out row and the score */
 @media(min-width:600px){.result .sheet .stamp.big{top:18px;bottom:auto}.result .sheet .asked{padding-left:250px}}
+@media(min-width:600px){.story .sheet .stamp.big{top:18px;bottom:auto}.story .sheet .asked{padding-left:250px}.sample .sheet .stamp.big{font-size:34px}}
 bdi{overflow-wrap:anywhere}form>*,.row>*{min-width:0}
 </style>
 <script src="/js/hits.js?v=h2" defer></script>
@@ -438,7 +439,7 @@ bdi{overflow-wrap:anywhere}form>*,.row>*{min-width:0}
         <span class="ask-hint" id="website-hint">אני קורא את האתר כמו שבוט של AI קורא אותו, ובודק אם ה-AI טועה בפרטים שלכם.</span>
         <div class="err" id="website-err" hidden></div>
         <div class="go-row"><button class="btn" id="go" type="submit">בדקו אותי</button></div>
-        <p class="fine">חינם ובלי הרשמה, עד 3 בדיקות ביום, לוקח עד שתי דקות. מה שתקלידו נשלח ל-Google (<a href="#privacy">פרטים</a>).</p>
+        <p class="fine">הבדיקה חינם ובלי הרשמה, עד 3 ביום, עד שתי דקות. הציון ומה לתקן קודם מופיעים מיד, ושאר הדוח נפתח עם מייל. מה שתקלידו נשלח ל-Google (<a href="#privacy">פרטים</a>).</p>
       </form>
       <div id="status" role="status" aria-live="polite">
         <div class="loading" id="loading" hidden><span class="spin" aria-hidden="true"></span><span>שואל את Gemini שלוש פעמים, קורא את האתר ומדפיס את הרשימה<span id="secs"></span></span></div>
@@ -745,7 +746,7 @@ function render(j){
     h+='<ol class="list">';
     names.forEach(function(n){var nm=String(n.name||"");if(nm.length>=78)nm=nm.replace(/[\s,;:(\/-]+\S*$/,"")+"…";h+="<li"+(n.you?' class="you"':"")+'><span class="nm">'+esc(nm)+"</span>"+(n.you?"<em>זה אתם</em>":"")+"</li>";});
     if(!names.some(function(n){return n.you;}))h+='<li class="out"><span class="nm">'+esc(j.business)+"</span><em>"+(j.verdict==="edge"?"הוזכרתם, לא ברשימה":"לא ברשימה")+"</em></li>";
-    h+='</ol><p class="unver">השמות כמו שה-AI כתב אותם. לא בדקתי אותם. שאלתי עוד שני ניסוחים, והם בדוח למטה.</p>';
+    h+='</ol><p class="unver">השמות כמו שה-AI כתב אותם. לא בדקתי אותם. שאלתי עוד שני ניסוחים, והם בדוח למטה. התשובה היא מהידע של Gemini, בלי חיפוש חי, ו-ChatGPT יכול לענות אחרת.</p>';
   } else h+='<p>על הניסוח הזה ה-AI לא נתן רשימת שמות. שני ניסוחים נוספים בדוח למטה.</p>';
   h+='<p class="score-line"><span class="score-n" dir="ltr">'+esc(j.score)+'<small>/100</small></span> לפי '+esc(j.method||"שיטת רשימת האורחים™")+'. <a href="#method">איך זה מחושב</a></p></div>';
 

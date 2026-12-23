@@ -205,6 +205,7 @@ h1,h2,h3{font-weight:900;line-height:1.02;letter-spacing:-.025em;text-wrap:balan
 .sheet.wait>*:not(.sh-head):not(.sh-cta){display:none}
 .sheet.wait .fields,.sheet.wait .sh-acts,.sheet.wait .buyonly,.sheet.wait #cta-h,.sheet.wait #cta-p,.sheet.wait .cta-ref{display:none}
 .sheet.noscore .buyonly{display:none}
+.find code,.find pre,.cf code,.cf pre{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
 .find pre{margin:8px 0 0;font:500 .82rem/1.5 var(--mono);background:var(--asphalt);color:#fff;padding:12px 14px;border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere}
 .stm{padding:24px 28px;border-bottom:1px solid var(--line)}
 .stm h3{font-size:1.4rem;font-weight:800}
@@ -475,7 +476,7 @@ section.blk{padding-block:84px}
           <h3 id="h-find">What to fix first</h3>
           <p class="unit" id="find-n"></p>
           <div class="two" id="two" role="group" aria-label="Which report to show" hidden><button type="button" id="see-free" aria-pressed="true">Free report</button><button type="button" id="see-full" aria-pressed="false">Full report, $29</button></div>
-          <p class="note" id="two-note" hidden>Opened this way for every issue type found. On your site, most fixes are written on your own code, for up to 40 places of each. This store's name is withheld, so the code here is a general example.</p>
+          <p class="note" id="two-note" hidden>Here are 5 of this page's 7 issue types, opened. The full report opens all of them, and on your site most fixes are written on your own code, for up to 40 places of each. This store's name is withheld, so the code here is a general example.</p>
           <div class="finds" id="finds"></div>
         </section>
       </div>
@@ -657,7 +658,7 @@ section.blk{padding-block:84px}
     /* 3. principles pie, from the issue types shown */
     var P={1:0,2:0,3:0,4:0},wc=(d.findings||[]).filter(function(f){return f.kind!=='advisory'}),adv=d.paid?(d.findings||[]).filter(function(f){return f.kind==='advisory'}):[];
     /* only real issues count as "more in the full report"; advice is named as advice */
-    var hid=d.paid?0:Math.max(0,types+(d.legal_count||0)-wc.length),jsH=!!(d.stats&&d.stats.jsHeavy);
+    var hid=d.paid?0:/* the missing statement is already shown, free, in the quick signals */Math.max(0,types-wc.filter(function(f){return f.kind!=='legal'}).length),jsH=!!(d.stats&&d.stats.jsHeavy);
     wc.forEach(function(f){var k=String(f.wcag||'').charAt(0);if(P[k]!=null)P[k]++;});
     var pp=[1,2,3,4].map(function(k){return {k:k,v:P[k],col:css(PR[k][2])}}),ptot=P[1]+P[2]+P[3]+P[4];
     pie($('pie'),pp);
