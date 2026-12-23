@@ -23,6 +23,7 @@
   function openLeft(ids) { function say2(sc) { var x = S.o.stays.filter(function (q) { return ids.some(function (i) { return i.id === q.id && i.sc === sc; }); }).map(function (q) { return L(q.t); }).join('. '); return x ? fill(sc ? T.open : T.openN, { x: x }) : ''; } return (say2(true) + ' ' + say2(false)).trim(); }
   function fail(why) { var on = { 's-preview': 'm-offer', 's-order': 'm-order', 's-wait': 'm-wait', 's-get': 'm-get', 's-proof': 'm-pr' }, k = Object.keys(on).filter(function (q) { return !$(q).hidden; })[0]; say(k ? on[k] : 'm-offer', why); } // said on the screen that shows
   function busy(btn, on) { if (on) btn.setAttribute('aria-disabled', 'true'); else btn.removeAttribute('aria-disabled'); }
+  function zone() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return ''; } }
   function off(btn) { return btn.getAttribute('aria-disabled') === 'true'; }
   var at = 's-offer';
   window.addEventListener('popstate', function (e) { // the phone's Back goes one screen back, not out of the order
@@ -41,7 +42,7 @@
   // ---------- 1. what can be fixed, and the price ----------
   function offer(url) {
     var b = $('scan-btn'); if (off(b)) return; busy(b, true); say('m-offer'); wait('wait1', T.wait1);
-    call({ do: 'offer', url: url }).then(function (r) {
+    call({ do: 'offer', url: url, tz: zone() }).then(function (r) {
       busy(b, false); wait('wait1');
       if (!r.ok) return say('m-offer', r.why);
       if (r.clean) { $('m-offer').textContent = fill(T.clean, r) + (r.stays.length ? ' ' + fill(T.cleanLeft, { x: r.stays.map(function (q) { return L(q.t); }).join('. ') }) : ''); return; }
@@ -63,7 +64,7 @@
   // ---------- 2. their own page, before and after ----------
   function preview() {
     var b = $('go-preview'); if (off(b)) return; busy(b, true); say('m-offer'); wait('wait1', T.wait2);
-    call({ do: 'preview', id: S.id }).then(function (r) {
+    call({ do: 'preview', id: S.id, tz: zone() }).then(function (r) {
       busy(b, false); wait('wait1'); if (!r.ok) return fail(r.why);
       S.o = r.order; S.cards = r.cards; S.g = r.gtexts; var pk = draft() || r.pick; if (pk) { S.style = pk.style; S.google = pk.google; S.edits = pk.edits || {}; document.querySelector('input[name=style][value=' + S.style + ']').checked = true; } drawOffer(); show('s-preview', 'h-prev'); drawPreview(r.page);
     });
