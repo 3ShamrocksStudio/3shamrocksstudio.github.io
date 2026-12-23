@@ -64,7 +64,7 @@
   setTimeout(achievements, 1200);
 
   /* ---------- sticky mobile CTA ---------- */
-  var bar = el('div', 'gd-bar', HE ? '<span>בדיקה חינם, בלי הרשמה</span><a class="gd-bar-cta" href="#check">לבדוק את האתר</a>' : '<span>Got something worth building?</span><a class="gd-bar-cta" href="' + MAIL + '">Let\'s talk</a>');
+  var bar = el('div', 'gd-bar', HE ? '<span>בדיקת נגישות בחינם</span><a class="gd-bar-cta" href="#check">בדקו את האתר</a>' : '<span>Got something worth building?</span><a class="gd-bar-cta" href="' + MAIL + '">Let\'s talk</a>');
   bar.setAttribute('aria-hidden', 'true'); bar.querySelector('a').tabIndex = -1;
   D.body.appendChild(bar);
   var heroOut = false, endIn = false, panelOpen = false, raf = 0;
@@ -84,7 +84,7 @@
   function q() { if (!raf) raf = requestAnimationFrame(barUpdate); }
   if ('IntersectionObserver' in W) {
     new IntersectionObserver(function (es) { heroOut = !es[0].isIntersecting; q(); }).observe(D.querySelector('.hero'));
-    var ends = [D.getElementById('contact'), D.querySelector('footer')].filter(Boolean), vis = new Set();
+    var ends = [D.getElementById('fit'), D.getElementById('check'), D.getElementById('contact'), D.querySelector('footer')].filter(Boolean), vis = new Set();
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (x) { if (x.isIntersecting) vis.add(x.target); else vis.delete(x.target); });
       endIn = vis.size > 0; q();
@@ -110,9 +110,9 @@
     start: { say: 'היי, אני מיני-דייב, העוזר הכתוב מראש של דייב (לא דייב עצמו). מה מביא אתכם?',
       opts: [['העסק שלי צריך מותג או אתר', 'designer'], ['רוצה לדעת מה לא עובד באתר', 'site'], ['עבודות בתחום הבריאות', 'health'], ['רק מסתכלים', 'look']] },
     designer: { say: 'שלוש שאלות קצרות יגידו לכם מה מתאים לעסק. אפשר גם פשוט לכתוב לדייב.',
-      go: [['מה מתאים לכם? 3 שאלות', '#fit', 1], ['לכתוב לדייב', MAIL]] },
+      go: [['מה מתאים לכם? 3 שאלות', '#fit', 1], ['כתבו לדייב', MAIL]] },
     site: { say: 'מקלידים כתובת, והציון מופיע כאן בעמוד. בלי הרשמה.',
-      go: [['לבדוק את האתר שלי', '#check', 1]] },
+      go: [['בדקו את האתר שלכם', '#check', 1]] },
     health: { say: 'לדייב יותר מ-10 שנים ב-HealthTech. כדאי להתחיל כאן.',
       go: [['VIBRANT ו-AposHealth', '#experience'], ['SH✡MER, ביטחון אישי וקהילתי', '#work']] },
     look: { say: 'תסתובבו חופשי. כל דף מוצר שתפתחו נספר להישג.',

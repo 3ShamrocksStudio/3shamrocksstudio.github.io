@@ -915,19 +915,19 @@ h2{font-size:clamp(33px,4.6vw,60px)}
 .ba-dev .ph{--pw:min(340px,74vw);--glow:rgba(107,58,255,.75)}
 .ba{position:absolute;inset:0;z-index:4;direction:ltr;touch-action:pan-y;--p:50%}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;user-select:none;-webkit-user-drag:none}
-.ba .ba-new{clip-path:inset(0 0 0 var(--p))}
-.ba-line{position:absolute;top:0;bottom:0;left:var(--p);width:4px;margin-left:-2px;background:#fff;z-index:3;pointer-events:none}
+.ba .ba-new{clip-path:inset(0 var(--p) 0 0)}
+.ba-line{position:absolute;top:0;bottom:0;right:var(--p);width:4px;margin-right:-2px;background:#fff;z-index:3;pointer-events:none}
 .ba-line::after{content:"";position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#8be36a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 7l-5 5 5 5M16 7l5 5-5 5'/%3E%3C/svg%3E") center/26px no-repeat;box-shadow:0 6px 20px rgba(0,0,0,.5)}
-.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:4;direction:ltr;touch-action:pan-y}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:4;direction:rtl;touch-action:pan-y}
 .ba input:focus-visible~.ba-line::after{outline:3px solid #fff;outline-offset:3px}
 .ba-tag{position:absolute;z-index:3;bottom:12%;padding:7px 13px;background:#000;color:#fff;font:700 15px/1 var(--font-b);direction:rtl;pointer-events:none}
-.ba-tag.a{left:0}.ba-tag.b{right:0;background:#8be36a;color:#000}
+.ba-tag.a{right:0}.ba-tag.b{left:0;background:#8be36a;color:#000}
 .ba-list{list-style:none;display:grid;gap:16px;margin-top:30px;max-width:520px}
 .ba-list li{font-size:17px;line-height:1.6;color:var(--ink-2);padding-right:18px;border-right:4px solid var(--c)}
 .ba-list b{color:#fff}
 .ba-act{margin-top:32px}
 .ba-src{font-size:14px;line-height:1.55;color:var(--ink-3);margin-top:20px;max-width:520px}
-@media(max-width:900px){#before .wrap{grid-template-columns:minmax(0,1fr)}.ba-dev{order:2}.ba-act{margin-top:26px}}
+@media(max-width:900px){#before .wrap{grid-template-columns:minmax(0,1fr);gap:0}#before .wrap>div:first-child{display:contents}#before h2{order:1}#before .lede{order:2}.ba-dev{order:3;margin:32px 0 8px}.ba-list{order:4}.ba-act{order:5;margin-top:28px}.ba-src{order:6}}
 
 /* ===== what fits you: the pixel studio from "Find your fit" builds itself while you answer ===== */
 #fit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:32px 60px;align-items:start}
@@ -951,7 +951,7 @@ h2{font-size:clamp(33px,4.6vw,60px)}
 .fx-price{font-size:15.5px;line-height:1.6;color:var(--ink-2);margin-bottom:22px}
 .fx-act{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
 .fx-act a.fx-tel{font:600 16px var(--font-b);color:var(--act-3);text-decoration:underline;text-underline-offset:4px;padding:10px 0}
-@media(max-width:980px){#fit .wrap{grid-template-columns:minmax(0,1fr)}.fx-scene{position:relative;top:auto;order:2;max-width:460px;width:100%;margin-inline:auto}}
+@media(max-width:980px){#fit .wrap{grid-template-columns:minmax(0,1fr);gap:0}#fit .wrap>div:last-child{display:contents}#fit h2{order:1}#fit .lede{order:2}.fx-scene{position:relative;top:auto;order:3;max-width:300px;width:78%;margin:24px auto 0}.fx-bar{order:4}#fx-stage{order:5}}
 
 /* ===== questions ===== */
 #faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 72px;align-items:start}
@@ -966,6 +966,11 @@ h2{font-size:clamp(33px,4.6vw,60px)}
 @media(max-width:900px){#faq .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.st-run i{clip-path:inset(0 0 0 40%)}}
 @media(max-width:700px){.bp-sh .bp-art{direction:rtl}}
+.lead-alt{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px}
+.lead-alt a,.lead-alt button{all:unset;cursor:pointer;font:600 16px/1.4 var(--font-b);color:var(--act-3);text-decoration:underline;text-underline-offset:4px;padding:10px 0}
+.lead-alt a:focus-visible,.lead-alt button:focus-visible{outline:2px solid var(--act-2);outline-offset:3px}
+/* phone: say who and what to do first, then the show */
+@media(max-width:700px){.hero-sub{order:3}.hero-actions{order:4}.lvl,.hero-dev,.minime-stand{order:5}.stats{order:6}.hero-offer{order:7}.hero-actions{margin-top:22px}.gd-bar>span{font-family:var(--font-b);font-weight:700}}
 </style>
 <script src="/js/brand-transition.js?v=bt6"></script>
 </head>
@@ -1010,19 +1015,19 @@ h2{font-size:clamp(33px,4.6vw,60px)}
     <div class="hero-content">
       <span class="hero-kicker fade-in" style="--d:.05s" aria-hidden="true"></span>
       <h1><span class="ln"><span style="--d:.1s">מרעיון ראשוני</span></span><span class="ln"><span style="--d:.22s">למוצר שאנשים</span></span><span class="ln"><span style="--d:.34s">אוהבים</span></span></h1>
-      <p class="hero-sub fade-in" style="--d:.55s">אני דייב מרקוביץ׳, מנהל עיצוב מוצר ומותג, ובעליו של <bdi>3Shamrocks Studio</bdi>, סטודיו למיתוג ועיצוב במודיעין. כבר יותר מ-20 שנה אני לוקח רעיון והופך אותו למוצר אמיתי: המותג, המסכים, האתר והאפליקציה, גמורים ועובדים.</p>
+      <p class="hero-sub fade-in" style="--d:.55s">אני דייב מרקוביץ׳, מנהל עיצוב מוצר ומותג כבר יותר מ-20 שנה. ב-<bdi>3Shamrocks Studio</bdi>, סטודיו למיתוג ועיצוב במודיעין, אני לוקח רעיון והופך אותו למוצר אמיתי: מותג, אתר ואפליקציה שעובדים.</p>
       <p class="hero-offer fade-in" style="--d:.65s"><b>לעסקים ולסטארטאפים:</b> אתם עובדים ישירות מולי, מהשיחה הראשונה ועד שהכול באוויר.</p>
       <div class="hero-actions fade-in" style="--d:.75s">
-        <a href="#check" class="btn btn-primary">לבדוק את האתר שלי</a>
-        <a href="#work" class="btn btn-ghost">לראות עבודות</a>
+        <a href="#check" class="btn btn-primary">בדקו את האתר שלכם</a>
+        <a href="#work" class="btn btn-ghost">לעבודות שלי</a>
         <a href="#fit" class="hero-fit">מה מתאים לכם? 3 שאלות</a>
       </div>
-      <p class="stats fade-in" style="--d:.85s">יותר מ-20 שנה בעיצוב מוצר, 10 מהן בעולם הרפואי. 7 מוצרים בסטודיו. מטופלים שהשתמשו באפליקציית <bdi>VIBRANT</bdi> הזמינו טיפול נוסף פי שניים יותר: 68% לעומת 34%, במחקר שהוצג ב-<bdi>ACG 2024</bdi>.</p>
+      <p class="stats fade-in" style="--d:.85s">10 שנים בעולם הרפואי, 7 מוצרים בסטודיו. 68% מהמטופלים שהשתמשו באפליקציית <bdi>VIBRANT</bdi> הזמינו טיפול נוסף, לעומת 34% מאלה שלא השתמשו בה (מחקר שהוצג ב-<bdi>ACG 2024</bdi>).</p>
       <a class="g-proof" href="https://maps.google.com/?cid=18334575276684160102" target="_blank" rel="noopener" aria-label="5.0 בגוגל, מ-4 ביקורות. נפתח בחלון חדש"><span class="g-star" aria-hidden="true">★</span> 5.0 בגוגל, מ-4 ביקורות</a>
     </div>
 
     <div class="hero-character fade-in" style="--d:.3s">
-      <div class="lvl" id="lvl" role="img" aria-label="רמה 20 פלוס: הסטודיו נפתח ב-2007, HealthTech ב-VIBRANT וב-AposHealth, ההמצאות הטובות של TIME לשנת 2023, והיום 7 מוצרים בסטודיו">
+      <div class="lvl" id="lvl" role="img" aria-label="רמה 20 פלוס: הסטודיו נפתח ב-2007, HealthTech ב-VIBRANT וב-AposHealth, המצאות השנה של TIME ל-2023, והיום 7 מוצרים בסטודיו">
         <div class="lvl-head"><b>רמה <bdi>+20</bdi></b><span>בקריירה מאז 2007</span></div>
         <div class="lvl-track" aria-hidden="true"><i class="lvl-fill" id="lvl-fill"></i>
           <span class="lvl-node" style="--x:4%;--c:#9b59f7"></span><span class="lvl-node" style="--x:36%;--c:#fff"></span><span class="lvl-node" style="--x:68%;--c:#2fb7c9"></span><span class="lvl-node end" style="--x:calc(100% - 9px);--c:#8be36a"></span>
@@ -1030,7 +1035,7 @@ h2{font-size:clamp(33px,4.6vw,60px)}
         <ol class="lvl-ms" aria-hidden="true">
           <li style="--x:4%"><b>2007</b>הסטודיו</li>
           <li style="--x:36%"><b>HealthTech</b><bdi>VIBRANT</bdi> ו-<bdi>AposHealth</bdi></li>
-          <li style="--x:68%"><b>TIME 2023</b>ההמצאות הטובות</li>
+          <li style="--x:68%"><b>TIME 2023</b>המצאות השנה</li>
           <li><b>היום</b>7 מוצרים</li>
         </ol>
       </div>
@@ -1081,13 +1086,13 @@ h2{font-size:clamp(33px,4.6vw,60px)}
 <section id="check" aria-labelledby="ck-h">
   <div class="wrap">
     <div>
-      <h2 id="ck-h" class="reveal">מה עוצר אנשים באתר שלכם?</h2>
-      <p class="lede reveal">הקלידו כתובת. אני בודק את דף הבית לפי WCAG, הבסיס של ת״י 5568, והציון והבעיות הראשונות מופיעים כאן תוך כחצי דקה.</p>
+      <h2 id="ck-h" class="reveal">כמה האתר שלכם נגיש?</h2>
+      <p class="lede reveal">הקלידו את כתובת האתר, ותוך כחצי דקה תקבלו כאן ציון לדף הבית ואת הבעיות הראשונות שכדאי לתקן. הבדיקה לפי הנחיות <bdi>WCAG</bdi>, שעליהן מבוסס ת״י 5568.</p>
       <form class="ck-form" id="ck-form" action="/a11y/" method="get">
         <label for="ck-url">כתובת האתר שלכם</label>
         <input id="ck-url" name="url" type="text" inputmode="url" autocomplete="url" maxlength="300" placeholder="your-site.co.il" aria-describedby="ck-priv" required>
-        <button class="btn btn-primary" id="ck-go" type="submit">לבדוק עכשיו</button>
-        <p class="ck-priv" id="ck-priv">בלי הרשמה ובלי מייל. אני שומר רק את שם האתר ואת הציון, וגיבוב של כתובת ה-IP לכ-3 ימים, כדי להגביל את מספר הבדיקות. <a href="/a11y/#privacy">עוד על פרטיות</a></p>
+        <button class="btn btn-primary" id="ck-go" type="submit">בדקו עכשיו</button>
+        <p class="ck-priv" id="ck-priv">בלי הרשמה ובלי מייל. אני שומר רק את שם האתר ואת הציון, ולכ-3 ימים גם קוד שנוצר מכתובת <bdi>IP</bdi>, כדי להגביל את מספר הבדיקות. <a href="/a11y/#privacy">עוד על פרטיות</a></p>
       </form>
       <p class="ck-msg" id="ck-msg" role="status" aria-live="polite"></p>
     </div>
@@ -1101,7 +1106,7 @@ h2{font-size:clamp(33px,4.6vw,60px)}
     </div></div>
     <div class="ck-res" id="ck-res" hidden>
       <div><h3 id="ck-rh" tabindex="-1"></h3><ul class="ck-list" id="ck-list"></ul></div>
-      <div class="ck-next"><h3>מה עושים עם זה</h3><p id="ck-np"></p><a class="btn btn-primary" id="ck-mail" href="mailto:dave@3shamrocks.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%5Bhe%5D">לשלוח לי את הממצאים</a><p class="ck-also" id="ck-also"></p></div>
+      <div class="ck-next"><h3>מה עושים עם זה</h3><p id="ck-np"></p><a class="btn btn-primary" id="ck-mail" href="mailto:dave@3shamrocks.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%5Bhe%5D">שלחו לי את הממצאים</a><div class="lead-alt" id="ck-alt"></div><p class="ck-also" id="ck-also"></p></div>
     </div>
   </div>
 </section>
@@ -1111,7 +1116,7 @@ h2{font-size:clamp(33px,4.6vw,60px)}
   <div class="wrap">
     <div class="stage-head">
       <div>
-        <h2 class="reveal">דברים שאני בונה</h2>
+        <h2 class="reveal">המוצרים שאני בונה</h2>
         <p class="lede reveal">לכל מוצר מותג משלו: הזהות, המסכים והאפליקציה העובדת. לחיצה פותחת את הדף שלו, באנגלית.</p>
       </div>
       <span class="hint reveal"><svg><use href="#i-app"/></svg><span><span class="h-fine">עברו עם העכבר על מסך כדי להדליק אותו</span><span class="h-touch">לחיצה מדליקה את המסך, לחיצה נוספת פותחת</span></span></span>
@@ -1125,7 +1130,7 @@ h2{font-size:clamp(33px,4.6vw,60px)}
             <div class="media"></div>
             <i class="glare"></i></div></div></div></div>
           <span class="shade"></span>
-          <span class="cap"><b>SH&#10017;MER</b><small>ביטחון אישי וקהילתי</small><span class="go">לפתוח &lsaquo;</span></span>
+          <span class="cap"><b>SH&#10017;MER</b><small>ביטחון אישי וקהילתי</small><span class="go">לדף המוצר &lsaquo;</span></span>
         </a>
         <a class="dev" hreflang="en" href="/work/lickpick.html" data-shots="/assets/studio/s9/lp-welcome.webp,/assets/studio/s9/lp-explain.webp,/assets/studio/s9/lp-export.webp" style="--o:2;--d:-2.8s;--glow:rgba(255,46,136,.6)">
           <div class="rig"><div class="ph"><div class="bez"><div class="scr">
@@ -1133,7 +1138,7 @@ h2{font-size:clamp(33px,4.6vw,60px)}
             <div class="media"></div>
             <i class="glare"></i></div></div></div></div>
           <span class="shade"></span>
-          <span class="cap"><b>LickPick</b><small>מוזיקה</small><span class="go">לפתוח &lsaquo;</span></span>
+          <span class="cap"><b>LickPick</b><small>מוזיקה</small><span class="go">לדף המוצר &lsaquo;</span></span>
         </a>
         <a class="dev" hreflang="en" href="/work/trashure-hunters.html" data-shots="/assets/studio/s9/th-map-earth.webp,/assets/studio/s9/th-found.webp,/assets/studio/s9/th-reveal.webp" style="--o:3;--d:-5.2s;--glow:rgba(255,108,0,.6)">
           <div class="rig"><div class="ph"><div class="bez"><div class="scr">
@@ -1141,7 +1146,7 @@ h2{font-size:clamp(33px,4.6vw,60px)}
             <div class="media"></div>
             <i class="glare"></i></div></div></div></div>
           <span class="shade"></span>
-          <span class="cap"><b>Trashure-Hunters</b><small>משחק סביבתי לילדים</small><span class="go">לפתוח &lsaquo;</span></span>
+          <span class="cap"><b>Trashure-Hunters</b><small>משחק סביבתי לילדים</small><span class="go">לדף המוצר &lsaquo;</span></span>
         </a>
       </div>
       <div class="row">
@@ -1151,7 +1156,7 @@ h2{font-size:clamp(33px,4.6vw,60px)}
             <div class="media"></div><span class="snap" aria-hidden="true">נתוני דוגמה</span>
             <i class="glare"></i></div></div></div></div>
           <span class="shade"></span>
-          <span class="cap"><b>Chore Royale</b><small>משחק משפחתי</small><span class="go">לפתוח &lsaquo;</span></span>
+          <span class="cap"><b>Chore Royale</b><small>משחק משפחתי</small><span class="go">לדף המוצר &lsaquo;</span></span>
         </a>
         <a class="dev" hreflang="en" href="/work/fairent.html" data-shots="/assets/work/fairent/card-receipt.webp,/assets/work/fairent/card-mark.webp" style="--o:6;--d:-4s;--glow:rgba(255,229,61,.6)">
           <div class="rig"><div class="ph"><div class="bez"><div class="scr">
@@ -1159,7 +1164,7 @@ h2{font-size:clamp(33px,4.6vw,60px)}
             <div class="media"></div>
             <i class="glare"></i></div></div></div></div>
           <span class="shade"></span>
-          <span class="cap"><b>FaiRent</b><small>שוכרים למען שוכרים</small><span class="go">לפתוח &lsaquo;</span></span>
+          <span class="cap"><b>FaiRent</b><small>שוכרים למען שוכרים</small><span class="go">לדף המוצר &lsaquo;</span></span>
         </a>
         <a class="dev" hreflang="en" href="/work/milo.html" data-shots="/assets/work/milo/milo-v2-panel-hello.webp,/assets/work/milo/milo-v2-panel-breathe.webp,/assets/work/milo/milo-v2-panel-brave.webp" style="--o:4;--d:-3.4s;--glow:rgba(244,42,146,.6)">
           <div class="rig"><div class="ph"><div class="bez"><div class="scr">
@@ -1167,14 +1172,14 @@ h2{font-size:clamp(33px,4.6vw,60px)}
             <div class="media"></div>
             <i class="glare"></i></div></div></div></div>
           <span class="shade"></span>
-          <span class="cap"><b>Milo</b><small>חבר לרגשות, לילדים</small><span class="go">לפתוח &lsaquo;</span></span>
+          <span class="cap"><b>Milo</b><small>חבר לרגשות, לילדים</small><span class="go">לדף המוצר &lsaquo;</span></span>
         </a>
         <a class="dev concept" hreflang="en" href="/work/rk.html" style="--o:7;--d:-2.2s;--glow:rgba(31,91,255,.6)">
           <div class="rig"><div class="ph"><div class="bez"><div class="scr">
             <div class="splash cs" style="--sp:radial-gradient(110% 70% at 50% 32%,#12286B,#06133F 60%,#020617)"><img src="/assets/brand-v3/rk/logo-stacked.png?v=rk72" alt="הלוגו של Rookie &amp; King" style="--lw2:70%" loading="lazy"><i class="ban" style="--b1:#1F5BFF;--b2:#06133F;--bt:#fff;--bf:.078" aria-hidden="true">קונספט</i></div>
             <i class="glare"></i></div></div></div></div>
           <span class="shade"></span>
-          <span class="cap"><b>Rookie &amp; King</b><small>משחק קשרים עסקיים, קונספט</small><span class="go">לפתוח &lsaquo;</span></span>
+          <span class="cap"><b>Rookie &amp; King</b><small>משחק קשרים עסקיים, קונספט</small><span class="go">לדף המוצר &lsaquo;</span></span>
         </a>
       </div>
     </div>
@@ -1192,7 +1197,7 @@ h2{font-size:clamp(33px,4.6vw,60px)}
         <li style="--c:#9b59f7"><b>אייקונים במקום אימוג׳י.</b> ציירתי 45 אייקונים שנראים כמו משפחה אחת.</li>
         <li style="--c:#2fb7c9"><b>צבע שאומר משהו.</b> הצבע והתווית מראים כמה המטלה שווה עוד לפני שקוראים.</li>
       </ul>
-      <div class="ba-act reveal"><a class="btn btn-ghost" id="ba-mail" href="mailto:dave@3shamrocks.com?subject=%D7%9B%D7%9B%D7%94%20%D7%A0%D7%A8%D7%90%D7%94%20%D7%94%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99%20%D7%94%D7%99%D7%95%D7%9D%20%5Bhe-before%5D&amp;body=%D7%94%D7%99%D7%99%20%D7%93%D7%99%D7%99%D7%91%2C%0A%0A%D7%96%D7%94%20%D7%94%D7%A7%D7%99%D7%A9%D7%95%D7%A8%20%D7%90%D7%95%20%D7%94%D7%AA%D7%9E%D7%95%D7%A0%D7%94%3A%0A%D7%9E%D7%94%20%D7%9E%D7%A4%D7%A8%D7%99%D7%A2%20%D7%9C%D7%99%20%D7%94%D7%99%D7%95%D7%9D%3A%0A">לשלוח לי את ה״לפני״ שלכם</a></div>
+      <div class="ba-act reveal"><a class="btn btn-ghost" id="ba-mail" href="mailto:dave@3shamrocks.com?subject=%D7%9B%D7%9B%D7%94%20%D7%A0%D7%A8%D7%90%D7%94%20%D7%94%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99%20%D7%94%D7%99%D7%95%D7%9D%20%5Bhe-before%5D&amp;body=%D7%94%D7%99%D7%99%20%D7%93%D7%99%D7%99%D7%91%2C%0A%0A%D7%96%D7%94%20%D7%94%D7%A7%D7%99%D7%A9%D7%95%D7%A8%20%D7%90%D7%95%20%D7%94%D7%AA%D7%9E%D7%95%D7%A0%D7%94%3A%0A%D7%9E%D7%94%20%D7%9E%D7%A4%D7%A8%D7%99%D7%A2%20%D7%9C%D7%99%20%D7%94%D7%99%D7%95%D7%9D%3A%0A">שלחו לי את ה״לפני״ שלכם</a></div>
       <p class="ba-src reveal">שני המסכים אמיתיים, מתוך המוצר שלי, מנובמבר 2026.</p>
     </div>
     <div class="ba-dev"><div class="ph"><div class="bez"><div class="scr"><div class="ba" id="ba">
@@ -1342,7 +1347,7 @@ h2{font-size:clamp(33px,4.6vw,60px)}
               <i class="glare"></i></div></div></div></div>
           </div>
         </div>
-        <div class="hw-cap"><span class="hw-role">תפקיד בתוך החברה: אפליקציה ומותג</span><b>VIBRANT</b><p>עיצבתי את האפליקציה שמלווה את המטופלים ואת המותג סביב קפסולת VIBRANT, מההמצאות הטובות של TIME לשנת 2023. טכנולוגיה רפואית מורכבת, בחוויה חמה ופשוטה.</p></div>
+        <div class="hw-cap"><span class="hw-role">תפקיד בתוך החברה: אפליקציה ומותג</span><b>VIBRANT</b><p>עיצבתי את האפליקציה שמלווה את המטופלים ואת המותג סביב קפסולת VIBRANT, שנבחרה לאחת מהמצאות השנה של TIME ל-2023. טכנולוגיה רפואית מורכבת, בחוויה חמה ופשוטה.</p></div>
       </div>
       <a class="htc htc-ap reveal" hreflang="en" href="/work/healthtech.html#apos"><span class="htc-d" aria-hidden="true"><svg class="htc-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="htc-t">כל העבודה על <bdi>AposHealth</bdi></span></a>
       <a class="htc htc-vb reveal" hreflang="en" href="/work/healthtech.html#vibrant"><svg class="htc-c" viewBox="0 0 58 34" aria-hidden="true"><g class="w" fill="none" stroke="#fff" stroke-linecap="round"><path d="M9 7a14 14 0 0 0 0 20" stroke-width="2"/><path d="M49 7a14 14 0 0 1 0 20" stroke-width="2"/><path d="M4.5 3a20 20 0 0 0 0 28" stroke-width="1.5" opacity=".6"/><path d="M53.5 3a20 20 0 0 1 0 28" stroke-width="1.5" opacity=".6"/></g><g class="q" fill="none" stroke="#fff" stroke-linecap="round"><rect x="14" y="9" width="30" height="16" rx="8" stroke-width="2.2"/><rect x="18" y="13" width="22" height="8" rx="4" stroke-width="1.3" opacity=".7"/><path d="M29.5 9.5v15" stroke-width="1.2" opacity=".55"/></g></svg><span class="htc-t">כל העבודה על <bdi>VIBRANT</bdi></span><svg class="htc-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -1366,7 +1371,7 @@ h2{font-size:clamp(33px,4.6vw,60px)}
       <h2 id="fx-h" class="reveal">מה מתאים לכם?</h2>
       <p class="lede reveal">שלוש שאלות, בלי פרטים אישיים. כל תשובה בונה משהו בסטודיו, ובסוף תקבלו הצעה אחת.</p>
       <div class="fx-bar" aria-hidden="true"><i style="--c:#8be36a"></i><i style="--c:#2fb7c9"></i><i style="--c:#9b59f7"></i></div>
-      <div id="fx-stage" aria-live="polite"><noscript><a class="btn btn-ghost" href="mailto:dave@3shamrocks.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%5Bhe%5D">לכתוב לי</a></noscript></div>
+      <div id="fx-stage" aria-live="polite"><noscript><a class="btn btn-ghost" href="mailto:dave@3shamrocks.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%5Bhe%5D">כתבו לי</a></noscript></div>
     </div>
   </div>
 </section>
@@ -1379,7 +1384,7 @@ h2{font-size:clamp(33px,4.6vw,60px)}
       <script src="/js/mosaic.js?v=s25m11" defer></script>
     </div>
     <div class="about-content">
-      <h2 class="reveal">20 שנה של עיצוב, עם אסטרטגיה מאחוריו</h2>
+      <h2 class="reveal">20 שנה של עיצוב שמתחיל באסטרטגיה</h2>
       <p class="about-stats reveal">יותר מ-20 שנות ניסיון. סטודיו משלי מאז 2007.</p>
       <p class="body"><bdi>3Shamrocks Studio</bdi> הוא סטודיו קטן במודיעין לעיצוב מותג ומוצר, שפתחתי ב-2007. אני מחבר אסטרטגיה עם קריאייטיב, ועובד מהר, כך שגם עסק קטן מקבל עיצוב ברמה של חברה גדולה.</p>
       <p class="body">כל מוצר מתחיל בסיפור ששווה לספר. אחר כך אני עובד על כל פרט עד שזה מרגיש נכון, מהרעיון הראשון ועד ההשקה.</p>
@@ -1398,7 +1403,7 @@ h2{font-size:clamp(33px,4.6vw,60px)}
   <div class="wrap">
     <div><h2 id="fq-h" class="reveal">שאלות שעסקים שואלים אותי</h2>
       <p class="lede reveal">יש לכם שאלה אחרת? אני קורא ועונה בעצמי.</p>
-      <p class="fq-ask reveal"><a class="btn btn-ghost" href="mailto:dave@3shamrocks.com?subject=%D7%A9%D7%90%D7%9C%D7%94%20%D7%9C%D7%A1%D7%98%D7%95%D7%93%D7%99%D7%95%20%5Bhe-faq%5D">לשאול אותי</a></p></div>
+      <p class="fq-ask reveal"><a class="btn btn-ghost" href="mailto:dave@3shamrocks.com?subject=%D7%A9%D7%90%D7%9C%D7%94%20%D7%9C%D7%A1%D7%98%D7%95%D7%93%D7%99%D7%95%20%5Bhe-faq%5D">שאלו אותי</a></p></div>
     <div>
       <details style="--c:#9b59f7" open><summary><h3>כמה עולה מיתוג או אתר?</h3></summary><p>המחיר קבוע ונסגר בכתב לפני שמתחילים, לפי מה שהעסק צריך. הבדיקה הראשונה בחינם: האם ה-AI ממליץ עליכם, והאם האתר נגיש.</p></details>
       <details style="--c:#2fb7c9"><summary><h3>אפשר להתחיל בקטן?</h3></summary><p>כן. אפשר להתחיל מתיקון אחד באתר, מהנגשה או מלוגו, ולהמשיך משם רק אם זה עובד בשבילכם.</p></details>
@@ -1432,11 +1437,11 @@ h2{font-size:clamp(33px,4.6vw,60px)}
       <div class="contact-inner">
         <h2 class="reveal">יש לכם משהו ששווה לבנות?</h2>
         <p class="contact-sub reveal">ספרו לי על הרעיון או על העסק. אגיד לכם בכנות אם זה יכול לעבוד, כמה זמן זה ייקח ואיך הייתי בונה את זה.</p>
-        <a href="mailto:dave@3shamrocks.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%5Bhe-end%5D" class="btn btn-primary reveal">לכתוב לי</a>
+        <a href="mailto:dave@3shamrocks.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%5Bhe-end%5D" class="btn btn-primary reveal">כתבו לי</a>
         <div class="contact-links reveal">
           <a href="mailto:dave@3shamrocks.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%5Bhe%5D"><svg aria-hidden="true"><use href="#s-mail"/></svg>dave@3shamrocks.com</a>
           <a href="tel:+972524806699"><svg aria-hidden="true"><use href="#s-phone"/></svg>052-480-6699</a>
-          <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ082tbTMiwsAj5xoI3Y_H-md2nrQuqJFtpCaqk_5RIBLkznaqUv_up2mvCzU0ah2wFCivR1Beo1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#s-cal"/></svg>לקבוע שיחה<span class="sr-only"> (נפתח בחלון חדש)</span></a>
+          <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ082tbTMiwsAj5xoI3Y_H-md2nrQuqJFtpCaqk_5RIBLkznaqUv_up2mvCzU0ah2wFCivR1Beo1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#s-cal"/></svg>קבעו שיחה<span class="sr-only"> (נפתח בחלון חדש)</span></a>
           <a href="https://www.linkedin.com/in/davemarkovich/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#s-in"/></svg>LinkedIn<span class="sr-only"> (נפתח בחלון חדש)</span></a>
         </div>
         <figure class="g-quotes reveal">
@@ -1456,7 +1461,7 @@ h2{font-size:clamp(33px,4.6vw,60px)}
       <div>
         <img class="f-logo" src="/assets/studio/3shamrocks.png" alt="3Shamrocks Studio" width="905" height="133" loading="lazy">
         <p class="f-tag">סטודיו בוטיק לעיצוב מותג ומוצר, מאז 2007.</p>
-        <p class="f-tag"><bdi>3Shamrocks Studio</bdi>, סטודיו למיתוג ועיצוב במודיעין. <a href="tel:+972524806699" dir="ltr">052-480-6699</a>, <a href="mailto:dave@3shamrocks.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%5Bhe%5D">dave@3shamrocks.com</a></p>
+        <p class="f-tag"><bdi>3Shamrocks Studio</bdi>, סטודיו למיתוג ועיצוב במודיעין.<br><a href="tel:+972524806699" dir="ltr">052-480-6699</a><br><a href="mailto:dave@3shamrocks.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%5Bhe%5D">dave@3shamrocks.com</a></p>
       </div>
       <div class="f-col">
         <h3>מוצרים</h3>
@@ -1472,7 +1477,7 @@ h2{font-size:clamp(33px,4.6vw,60px)}
         <a href="#identity">מותגים</a>
         <a href="#faq">שאלות</a>
         <a href="/" lang="en" hreflang="en">English</a>
-        <a href="mailto:dave@3shamrocks.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%5Bhe%5D">לכתוב לי</a>
+        <a href="mailto:dave@3shamrocks.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%5Bhe%5D">כתבו לי</a>
         <a href="/check/?src=he-foot">בדיקת עסק בחינם</a>
         <a href="/listd/?src=he-foot">Listd: האם ה-AI ממליץ עליכם</a>
         <a href="/a11y/?src=he-foot">בדיקת נגישות לאתר</a>
@@ -1873,7 +1878,7 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttri
 <script>/* not-live devices open their branded pages too */document.querySelectorAll('.dev[data-href]').forEach(function(d){function go(){location.href=d.dataset.href}d.style.cursor='pointer';d.addEventListener('click',go);d.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go()}})});</script>
 <script src="/assets/audio/s3-score.js?v=sc7" defer></script>
 <script src="/js/studio-sound.js?v=sc9" defer></script>
-<script src="/js/guide.js?v=g2" defer></script>
+<script src="/js/guide.js?v=g3" defer></script>
 <script src="/js/forest.js?v=f3" defer></script>
 <script>
 /* Lead parts of the Hebrew page: the free check, before/after, and "what fits you".
@@ -1884,6 +1889,11 @@ var D=document,$=function(i){return D.getElementById(i)},RM=matchMedia('(prefers
 var MAIL='mailto:dave@3shamrocks.com';
 function ev(n){if(window.s3hit)window.s3hit(n)}
 function mail(sub,body){return MAIL+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)}
+var WA='https://wa.me/972524806699?text=';
+/* no mail app? the same words go by WhatsApp, or to the clipboard */
+function alt(box,words){box.textContent='';
+  var w=txt('a','או בוואטסאפ');w.href=WA+encodeURIComponent(words);w.target='_blank';w.rel='noopener';w.setAttribute('aria-label','או בוואטסאפ, נפתח בחלון חדש');w.addEventListener('click',function(){ev('cta_click')});box.appendChild(w);
+  if(navigator.clipboard){var c=txt('button','להעתיק את ההודעה');c.type='button';c.setAttribute('aria-live','polite');c.addEventListener('click',function(){navigator.clipboard.writeText(words).then(function(){c.textContent='ההודעה הועתקה'},function(){c.textContent='לא הצלחתי להעתיק'})});box.appendChild(c)}}
 function txt(tag,s){var e=D.createElement(tag);e.textContent=s;return e}
 
 /* ---------- 1. free check ---------- */
@@ -1917,9 +1927,10 @@ function show(j,u){
   $('ck-rh').textContent=real.length?(pick.length===1?'הבעיה הראשונה שמצאתי':'הבעיות הראשונות שמצאתי'):(tips.length?'לא מצאתי בעיות. יש כמה המלצות':'הבדיקה האוטומטית לא מצאה בעיות');
   pick.forEach(function(f){var li=D.createElement('li');li.style.setProperty('--c',SEV[f.severity]||'#2fb7c9');li.appendChild(txt('b',name(f)+(f.count>1?' ('+f.count+' פעמים)':'')));li.appendChild(txt('p',f.why||''));list.appendChild(li)});
   var clean=!real.length;
-  $('ck-np').textContent=clean?'דף הבית נראה טוב בבדיקה האוטומטית. היא לא מחליפה בדיקה ידנית עם קורא מסך ומקלדת, ולא אומרת אם האתר גם מביא פניות. על זה אפשר לדבר.':(total>pick.length?'יש '+total+' סוגי בעיות בדף הבית. ':'')+'לחיצה פותחת מייל מוכן עם התוצאה. אענה לכם מה הייתי מתקן קודם, ומה זה דורש.';
-  var a=$('ck-mail');a.textContent=clean?'לדבר איתי על האתר':'לשלוח לי את הממצאים';
-  a.href=mail('הבדיקה של '+host+': '+n+' מתוך 100 [he-check]','היי דייב,\n\nבדקתי את '+host+' באתר שלך וקיבלתי '+n+' מתוך 100.\n'+pick.map(function(f){return'- '+name(f)}).join('\n')+'\n\nמה היית מתקן קודם?\n\nשם:\nטלפון (לא חובה):\n');
+  $('ck-np').textContent=clean?'דף הבית נראה טוב בבדיקה האוטומטית. היא לא מחליפה בדיקה ידנית עם קורא מסך ומקלדת, ולא אומרת אם האתר גם מביא פניות. על זה אפשר לדבר.':(total>pick.length?'יש '+total+' סוגי בעיות בדף הבית. ':'')+'ההודעה כבר מוכנה עם התוצאה. אענה לכם מה הייתי מתקן קודם, ומה זה דורש.';
+  var a=$('ck-mail');a.textContent=clean?'דברו איתי על האתר':'שלחו לי את הממצאים';
+  var body='היי דייב,\n\nבדקתי את '+host+' באתר שלך וקיבלתי '+n+' מתוך 100.\n'+pick.map(function(f){return'- '+name(f)}).join('\n')+'\n\nמה היית מתקן קודם?\n';
+  a.href=mail('הבדיקה של '+host+': '+n+' מתוך 100 [he-check]',body+'\nשם:\nטלפון (לא חובה):\n');alt($('ck-alt'),body.trim()+'\n[he-check]');
   var al=$('ck-also');al.textContent='';var l1=txt('a','גם לבדוק אם ה-AI ממליץ על העסק');l1.href='/check/?url='+encodeURIComponent(host)+'&src=he-check';al.appendChild(l1);
   res.hidden=false;
   setTimeout(function(){var h=$('ck-rh');h.focus({preventScroll:true});if(res.getBoundingClientRect().top>innerHeight*.8)scr.closest('.ck-lap').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})},RM?0:200);
@@ -1937,19 +1948,19 @@ function O(id,he,sub,s,k){return{id:id,he:he,sub:sub,s:s||{},k:k}}
 var P={
   lead:{c:'#8be36a',he:'מעצב בכיר לצד העסק, כל חודש',dur:'חודשי, אפשר לעצור בכל חודש',why:'מה שיקדם אתכם עכשיו הוא לא עוד פרויקט, אלא מישהו בכיר שנמצא שם כל שבוע ודואג שהכול ייראה נכון.',li:['עיצוב המוצר, האתר וחומרי המותג','עזרה בהחלטה מה עושים הלאה','דרך עבודה פשוטה, כדי שהעיצוב לא יעכב אתכם']},
   sprint:{c:'#2fb7c9',he:'עיצוב מחדש בשבועיים',dur:'שבועיים',why:'יש נקודה אחת שבה אנשים נתקעים. הכי נכון לתקן אותה קודם, עד הסוף.',li:['תוכנית בעמוד אחד','כל המסכים של המסלול, מעוצבים עד הסוף','גרסה שאפשר ללחוץ עליה, וקבצים למי שבונה']},
-  launch:{c:'#9b59f7',he:'חבילת השקה',dur:'שישה שבועות',why:'אתם יוצאים עם משהו חדש, והוא צריך להיראות מוכן מהיום הראשון.',li:['לוגו, צבעים, גופנים ומדריך מותג קצר','מסכי האתר או המוצר','הוויז׳ואלים שצריך כדי להכריז']},
+  launch:{c:'#9b59f7',he:'חבילת השקה',dur:'שישה שבועות',why:'אתם יוצאים עם משהו חדש, והוא צריך להיראות מוכן מהיום הראשון.',li:['לוגו, צבעים, גופנים ומדריך מותג קצר','מסכי האתר או המוצר','עיצובים לפוסטים ולהודעת ההשקה']},
   system:{c:'#9b59f7',he:'מערכת עיצוב',dur:'4 עד 6 שבועות',why:'המוצר גדל מהר יותר מכללי העיצוב שלו. סט אחד של רכיבים, וכל מסך חדש ירגיש שהוא שייך.',li:['סקירה של הקיים, עם מה לתקן קודם','כללים לצבע ולטיפוגרפיה ורכיבים מוכנים','הדרכה קצרה לצוות']},
   a11y:{c:'#2fb7c9',he:'הנגשת האתר לפי ת״י 5568',dur:'בדרך כלל שבוע מרגע שיש לי גישה לאתר',why:'התיקונים נעשים בקוד של האתר עצמו, בלי תוסף, כדי שכולם באמת יוכלו להשתמש בו.',li:['בדיקה אוטומטית וידנית, גם עם קורא מסך','תיקונים בקוד של האתר','הצהרת נגישות מעודכנת']}
 };
-var RE={c:'#9b59f7',he:'מיתוג מחדש לעסק',dur:'שישה שבועות',why:'העסק כבר מוכר ועובד. עכשיו הוא צריך להיראות כמו העבודה שאתם עושים היום.',li:['לוגו, צבעים, גופנים ומדריך מותג קצר','מסכי האתר או המוצר','הוויז׳ואלים שצריך כדי להציג את המראה החדש']};
+var RE={c:'#9b59f7',he:'מיתוג מחדש לעסק',dur:'שישה שבועות',why:'העסק כבר מוכר ועובד. עכשיו הוא צריך להיראות כמו העבודה שאתם עושים היום.',li:['לוגו, צבעים, גופנים ומדריך מותג קצר','מסכי האתר או המוצר','עיצובים לפוסטים ולהצגת המראה החדש']};
 var ROLE=[O('biz','יש לי עסק','מרפאה, חנות, משרד או נותני שירות'),O('founder','יש לי סטארטאפ','אחרי גיוס, או בדרך אליו'),O('pl','אני מוביל/ה מוצר בחברה','עם מוצר שכבר עובד'),O('idea','יש לי רעיון','עוד לא בנוי')];
 var STAGE={biz:[O('new','רק מתחילים','',{launch:3}),O('dated','ותיקים, אבל נראים מיושנים','',{launch:2,system:1}),O('bgrow','גדלים, והעיצוב לא עומד בקצב','',{lead:2,system:1})],
  founder:[O('raised','בדיוק סגרנו סבב גיוס','',{lead:2,launch:1}),O('v1','בונים את הגרסה הראשונה','',{launch:2,sprint:1}),O('users','באוויר, עם משתמשים אמיתיים','',{sprint:1,system:1,lead:1}),O('grow','גדלים מהר יותר מהעיצוב','',{system:2,lead:1})],
- pl:[O('nolead','אין מעצב/ת בכיר/ה בצוות','',{lead:3}),O('messy','כל מסך נראה קצת אחרת','',{system:3}),O('leak','מסלול אחד מאבד אנשים','הרשמה, תשלום או הזמנה',{sprint:3})],
- idea:[O('head','רק בראש','',{launch:2}),O('sketch','סקיצות או מצגת','',{launch:2,sprint:1}),O('proto','אב-טיפוס ראשוני','',{sprint:1,launch:2})]};
+ pl:[O('nolead','אין מעצב/ת בכיר/ה בצוות','',{lead:3}),O('messy','כל מסך נראה קצת אחרת','',{system:3}),O('leak','אנשים נוטשים באמצע','הרשמה, תשלום או הזמנה',{sprint:3})],
+ idea:[O('head','בינתיים רק בראש','',{launch:2}),O('sketch','סקיצות או מצגת','',{launch:2,sprint:1}),O('proto','אב-טיפוס ראשוני','',{sprint:1,launch:2})]};
 var ALL={brand:O('brand','מותג שזוכרים','לוגו, צבעים, גופנים ומדריך קצר',{launch:3},'launch'),flow:O('flow','לתקן את המקום שבו אנשים נתקעים','הרשמה, תשלום, הזמנה',{sprint:3},'sprint'),all:O('all','כל מה שצריך להשקה','מותג, מסכים ומערכת עיצוב',{launch:3},'launch'),sys:O('sys','מראה אחד בכל מקום','רכיבים משותפים לכל המסכים',{system:3},'system'),lead:O('lead','מעצב בכיר, כל שבוע','חלק מהצוות, לאורך זמן',{lead:3},'lead'),app:O('app','אפליקציה עובדת, לא רק עיצוב','מעוצבת ובנויה מקצה לקצה',{launch:2,sprint:1},'launch'),acc:O('sys','אתר שכולם יכולים להשתמש בו','הנגשה לפי ת״י 5568',{a11y:9},'a11y')};
 var NEED={biz:['brand','flow','acc','lead'],founder:['all','app','flow','lead'],pl:['flow','sys','lead','all'],idea:['brand','all','app','flow']};
-var KEYS=['role','stage','need'],Q=['מי אתם?','איפה זה עומד היום?','מה יעשה עכשיו את ההבדל הכי גדול?'];
+var KEYS=['role','stage','need'],Q=['מי אתם?','איפה זה עומד היום?','מה הכי יעזור לכם עכשיו?'];
 var st=$('fx-stage'),bars=[].slice.call(D.querySelectorAll('.fx-bar i')),ans=[],SC=null,touched=false;
 function opts(i){return i===0?ROLE:i===1?STAGE[ans[0].id]:NEED[ans[0].id].map(function(k){return ALL[k]})}
 function scene(ch,fin){if(!SC)return;var s={role:null,stage:null,need:null,when:null,budget:null,result:fin||null};ans.forEach(function(a,i){s[KEYS[i]]=a.id});SC.set(s,ch)}
@@ -1977,9 +1988,10 @@ function result(){
   var ul=D.createElement('ul');ul.className='fx-get';ul.style.setProperty('--c',p.c);p.li.forEach(function(x){ul.appendChild(txt('li',x))});st.appendChild(ul);
   var pr=txt('p','משך: '+p.dur+'. המחיר קבוע ונסגר בכתב לפני שמתחילים.');pr.className='fx-price';st.appendChild(pr);
   var act=D.createElement('div');act.className='fx-act';
-  var a=txt('a','לשלוח לי את התשובות');a.className='btn btn-primary';a.href=mail(p.he+' [he-fit]','היי דייב,\n\nעניתי על השאלות באתר:\n'+Q.map(function(q,i){return q+' '+ans[i].he}).join('\n')+'\nמה שהתאים לי: '+p.he+'\n\nהעסק:\nקישור לאתר, אם יש:\nשם:\n');act.appendChild(a);
+  var a=txt('a','שלחו לי את התשובות');a.className='btn btn-primary';var body='היי דייב,\n\nעניתי על השאלות באתר:\n'+Q.map(function(q,i){return q+' '+ans[i].he}).join('\n')+'\nמה שהתאים לי: '+p.he+'\n';
+  a.href=mail(p.he+' [he-fit]',body+'\nהעסק:\nקישור לאתר, אם יש:\nשם:\n');act.appendChild(a);
   var t=txt('a','או להתקשר: ');t.className='fx-tel';t.href='tel:+972524806699';var n=txt('bdi','052-480-6699');t.appendChild(n);act.appendChild(t);
-  st.appendChild(act);st.appendChild(bk('להתחיל מחדש',function(){ans=[];scene('back');draw(1)}));h.focus({preventScroll:true});
+  st.appendChild(act);var la=D.createElement('div');la.className='lead-alt';alt(la,body.trim()+'\n[he-fit]');st.appendChild(la);st.appendChild(bk('להתחיל מחדש',function(){ans=[];scene('back');draw(1)}));h.focus({preventScroll:true});
 }
 draw();
 function load(){var s=D.createElement('script');s.src='/js/wwm-scene.js?v=2';s.onload=function(){SC=window.WWMScene;if(!SC)return;try{SC.mount($('fx-cv'),null);scene()}catch(e){}

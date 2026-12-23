@@ -14,7 +14,7 @@ for a,b in X: s=s.replace('"'+a+'"','"'+b+'"').replace('>'+a,'>'+b)
 for e,h in {'Air':'אוויר','Earth':'אדמה','Fire':'אש','Water':'מים','Space':'חלל'}.items():
     s=s.replace(f'"{e} egg"',f'"ביצת {h}"').replace(f'"{e} king"',f'"מלך {h}"').replace(f', {e.lower()} Elemonster"',f', Elemonster של {h}"')
 # the check leads the hero, the work comes second
-a='<a href="#work" class="btn btn-primary" >לראות עבודות</a>'; b='<a href="#check" class="btn btn-ghost">לבדוק את האתר שלי</a>'
+a='<a href="#work" class="btn btn-primary" >לעבודות שלי</a>'; b='<a href="#check" class="btn btn-ghost">בדקו את האתר שלכם</a>'
 assert a in s and b in s
 s=s.replace(a,'@@A').replace(b,a.replace('btn-primary" ','btn-ghost"')).replace('@@A',b.replace('btn-ghost','btn-primary'))
 # head
