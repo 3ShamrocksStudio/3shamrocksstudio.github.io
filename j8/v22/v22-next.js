@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '24.0.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '24.0.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -52,7 +52,7 @@
   var MASKW = null;
   function maskTxt(x) {   /* staging only (window.J8MASK): no names or amounts on a page that opens without a sign-in */
     if (!window.J8MASK) return x; x = String(x || '');
-    if (!MASKW) { MASKW = []; safe(function () { (J().deals.list() || []).forEach(function (d) { var b = d.brief || {}, e = d.extra || {}; String([e.name, b.who].filter(Boolean).join(' ')).split(/[\s,()\-]+/).forEach(function (w) { w = w.replace(/^ד["״]ר$|^Dr\.?$/i, ''); if (w.length >= 3 && !/^(the|and|for|של|מועצה|אזורית|המרכז|לרפואה|טבעית|מודיעין)$/i.test(w)) MASKW.push(w); }); }); }, null); MASKW.push('Rita', 'Shapiro', 'Tal'); }
+    if (!MASKW) { MASKW = []; safe(function () { (J().deals.list() || []).forEach(function (d) { var b = d.brief || {}, e = d.extra || {}; String([e.name, b.who].filter(Boolean).join(' ')).split(/[\s,()\-]+/).forEach(function (w) { w = w.replace(/^ד["״]ר$|^Dr\.?$/i, ''); if (w.length >= 3 && !/^(the|and|for|של|מועצה|אזורית|המרכז|לרפואה|טבעית|מודיעין)$/i.test(w)) MASKW.push(w); }); }); }, null); MASKW.push('Rita', 'Shapiro', 'Tal', 'Rotem', 'Eldari'); }
     x = x.replace(/₪\s?[\d,.]+|[\d,.]+\s?₪|\b\d[\d,.]*\s?(?:ILS|NIS)\b/g, 'the amount');
     MASKW.forEach(function (w) { x = x.replace(new RegExp('(^|[^\\p{L}])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}])', 'gu'), '$1a lead'); });
     return x;
@@ -1088,7 +1088,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var key = 'ml:' + d.id, op = !!S.open[key], x = d.extra || {}, due = t(d.next_due_at), late = !isNaN(due) && due < Date.now() - 36e5;
     var lk = x.link ? target(x.link, d.product, '') : null, pj = short(projName(d.product) || '');
     return '<li><button type="button" class="row r2" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (late ? 'late' : 'you') + '"></span><span class="ttl" dir="auto"><bdi dir="auto">' + esc(leadWho(d)) + '</bdi>' + subLine(pj, 'they answered, your reply keeps it moving') + '</span>'
-      + '<span class="chip ' + (late ? 'late' : 'by') + '">' + (isNaN(due) ? 'Yours' : (late ? 'Since ' : 'By ') + esc(dShort(due))) + '</span>' + chev() + '</button>'
+      + '<span class="chip ' + (late ? 'late' : 'by') + '">' + (isNaN(due) ? 'Yours' : (late ? 'Yours since ' : 'Yours by ') + esc(dShort(due))) + '</span>' + chev() + '</button>'
       + (op ? '<div class="det" dir="auto">' + (d.next_step ? '<p><b>Next:</b> ' + esc(clean(d.next_step)) + '</p>' : '') + (x.why ? '<p><b>Why it matters:</b> ' + esc(clean(x.why)) + '</p>' : '')
         + (lk ? '<div class="acts">' + openBtn(lk, leadWho(d), 'pri') + '</div>' : '') + '</div>' : '') + '</li>';
   }
@@ -1099,8 +1099,8 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
       + (op ? '<div class="det"><ul class="list">' + L.off.map(leadRow).join('') + '</ul></div>' : '') + '</li>';
   }
   function h2Wait(w) {   /* a step or batch that waits on you, with its project and why */
-    var x = w.x, k = x.k, key = 'h2:' + k.id, op = !!S.open[key], why = clean((k.extra || {}).why_short || k.why || (k.extra || {}).why || '');
-    why = why.split(/(?<=[.!?])\s/)[0];
+    var x = w.x, k = x.k, key = 'h2:' + k.id, op = !!S.open[key];
+    var why = w.b ? w.n + (w.n === 1 ? ' email to a lead, ready to read' : ' emails to leads, ready to read') : k.minutes ? 'about ' + k.minutes + ' min of yours' : '';
     var tg = op ? target(k.link, k.project_id, k.link_text) : null;
     return '<li><button type="button" class="row r2" data-x="open" data-id="' + esc(key) + '" aria-expanded="' + op + '"><span class="dot ' + (x.late || x.old ? 'late' : x.today ? 'you' : 'up') + '"></span><span class="ttl" dir="auto">' + esc(tShow(k)) + subLine(short(projName(k.project_id) || ''), why) + '</span>' + whenChip(x) + chev() + '</button>'
       + (op ? '<div class="det" dir="auto">' + (w.b ? '<p>' + esc(wWhy(w)) + '</p><div class="acts">' + batchBtn(w, 'pri') + '</div>' : stepBody(k, tg, true)) + '</div>' : '') + '</li>';
@@ -1125,7 +1125,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     h += '<div class="h2g">';
     h += '<section class="sec h2s money"><h2>Money today</h2>' + (you.length || L.off.length ? '<ul class="list">' + you.map(h2Lead).join('') + h2Offers(L) + '</ul>' : '<p class="calm">No lead waits on you right now.</p>') + '</section>';
     h += '<section class="sec h2s waits"><h2>Waits for you <span class="c">' + Math.min(3, W.length) + '</span></h2>' + (w3.length ? '<ul class="list">' + w3.map(h2Wait).join('') + '</ul>' : '<p class="calm">Nothing waits on you.</p>')
-      + (restN > 0 ? '<a class="more2" href="#full">' + restN + ' more, on the full list</a>' : '') + '</section>';
+      + (restN > 0 ? '<a class="more2" href="#full">See everything that waits for you</a>' : '') + '</section>';
     h += '<section class="sec h2s moving"><h2>Moving</h2>' + h2Moving() + '</section>';
     h += '</div>';
     var mo = !!S.more['h2:more'];

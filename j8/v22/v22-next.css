@@ -582,3 +582,6 @@ img.plogo{background:#fff;border:1px solid var(--line-2);padding:2px;box-sizing:
 .more2{display:inline-block;margin:10px 2px 0;font:700 14px/1.2 "Heebo",sans-serif;color:var(--royal)}
 .h2more{display:flex;align-items:center;gap:8px;margin:6px 0 18px;font-weight:800}
 .h2s.moving .dl li{grid-template-columns:84px 1fr}
+.h2s>h2{font:900 24px/1.1 "Heebo",sans-serif;color:var(--ink);letter-spacing:-.01em;margin:0 0 10px}
+.h2s>h2::after{content:"";display:block;width:36px;height:4px;margin-top:6px;border-radius:2px;background:linear-gradient(90deg,#E4532B,#F6A623)}
+.h2s>h2 .c{font-size:15px;vertical-align:middle}
