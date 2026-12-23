@@ -16,7 +16,7 @@ var form=$('ck-form'),url=$('ck-url'),go=$('ck-go'),msg=$('ck-msg'),scr=$('ck-sc
 form.addEventListener('submit',function(e){
   e.preventDefault();
   var u=url.value.trim();if(!u){msg.textContent='הקלידו את כתובת האתר, למשל example.co.il';url.focus();return}
-  go.disabled=true;res.hidden=true;scr.dataset.s='run';msg.textContent='בודק את האתר. זה לוקח בערך חצי דקה.';ev('scan');
+  go.disabled=true;res.hidden=true;scr.dataset.s='run';if(innerWidth<981)scr.closest('.ck-lap').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});msg.textContent='בודק את האתר. זה לוקח בערך חצי דקה.';ev('scan');
   fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url:u,lang:'he'})})
     .then(function(r){return r.json()}).catch(function(){return{ok:false,error:'net'}})
     .then(function(j){
@@ -25,6 +25,7 @@ form.addEventListener('submit',function(e){
         msg.textContent=j&&j.ok?'האתר הזה נבנה בדפדפן בעזרת קוד, אז אין לי עליו ציון אמין מכאן. כתבו לי ואבדוק אותו ידנית: dave@3shamrocks.com':(ERR[j&&j.error]||'הבדיקה לא הצליחה הפעם. נסו שוב בעוד דקה.');return}
       ev('scan_ok');show(j,u)});
 });
+function name(f){return String(f.title||'').replace(/\s*\([^)]*\)\s*$/,'')}
 function show(j,u){
   var host=String(j.url||u).replace(/^https?:\/\//i,'').replace(/^www\./,'').split('/')[0],n=j.score;
   var real=(j.findings||[]).filter(function(f){return f.kind!=='advisory'}),tips=(j.findings||[]).filter(function(f){return f.kind==='advisory'});
@@ -32,15 +33,15 @@ function show(j,u){
   scr.style.setProperty('--sc',n>=90?'#8be36a':n>=70?'#ffd12e':'#ff8a5c');
   $('ck-host').textContent=host;scr.dataset.s='done';
   var out=$('ck-num'),t0=performance.now();
-  if(RM)out.textContent=n;else(function f(t){var k=Math.min(1,(t-t0)/1100);out.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0);
+  if(RM)out.textContent=n;else(function f(){var k=Math.min(1,(performance.now()-t0)/1100);out.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})();
   msg.textContent=host+' קיבל '+n+' מתוך 100.';
   var pick=(real.length?real:tips).slice(0,3),list=$('ck-list');list.textContent='';
   $('ck-rh').textContent=real.length?(pick.length===1?'הבעיה הראשונה שמצאתי':'הבעיות הראשונות שמצאתי'):(tips.length?'לא מצאתי בעיות. יש כמה המלצות':'הבדיקה האוטומטית לא מצאה בעיות');
-  pick.forEach(function(f){var li=D.createElement('li');li.style.setProperty('--c',SEV[f.severity]||'#2fb7c9');li.appendChild(txt('b',f.title+(f.count>1?' ('+f.count+' פעמים)':'')));li.appendChild(txt('p',f.why||''));list.appendChild(li)});
+  pick.forEach(function(f){var li=D.createElement('li');li.style.setProperty('--c',SEV[f.severity]||'#2fb7c9');li.appendChild(txt('b',name(f)+(f.count>1?' ('+f.count+' פעמים)':'')));li.appendChild(txt('p',f.why||''));list.appendChild(li)});
   var clean=!real.length;
   $('ck-np').textContent=clean?'דף הבית נראה טוב בבדיקה האוטומטית. היא לא מחליפה בדיקה ידנית עם קורא מסך ומקלדת, ולא אומרת אם האתר גם מביא פניות. על זה אפשר לדבר.':(total>pick.length?'יש '+total+' סוגי בעיות בדף הבית. ':'')+'לחיצה פותחת מייל מוכן עם התוצאה. אענה לכם מה הייתי מתקן קודם, ומה זה דורש.';
   var a=$('ck-mail');a.textContent=clean?'לדבר איתי על האתר':'לשלוח לי את הממצאים';
-  a.href=mail('הבדיקה של '+host+': '+n+' מתוך 100 [he-check]','היי דייב,\n\nבדקתי את '+host+' באתר שלך וקיבלתי '+n+' מתוך 100.\n'+pick.map(function(f){return'- '+f.title}).join('\n')+'\n\nמה היית מתקן קודם?\n\nשם:\nטלפון (לא חובה):\n');
+  a.href=mail('הבדיקה של '+host+': '+n+' מתוך 100 [he-check]','היי דייב,\n\nבדקתי את '+host+' באתר שלך וקיבלתי '+n+' מתוך 100.\n'+pick.map(function(f){return'- '+name(f)}).join('\n')+'\n\nמה היית מתקן קודם?\n\nשם:\nטלפון (לא חובה):\n');
   var al=$('ck-also');al.textContent='';var l1=txt('a','גם לבדוק אם ה-AI ממליץ על העסק');l1.href='/check/?url='+encodeURIComponent(host)+'&src=he-check';al.appendChild(l1);
   res.hidden=false;
   setTimeout(function(){var h=$('ck-rh');h.focus({preventScroll:true});if(res.getBoundingClientRect().top>innerHeight*.8)scr.closest('.ck-lap').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})},RM?0:200);
@@ -51,7 +52,7 @@ var ba=$('ba'),rng=ba.querySelector('input');
 function mv(){ba.style.setProperty('--p',rng.value+'%');rng.setAttribute('aria-valuetext','לפני '+rng.value+'%, אחרי '+(100-rng.value)+'%');ba.querySelector('.a').style.opacity=rng.value<20?0:1;ba.querySelector('.b').style.opacity=rng.value>80?0:1}
 rng.addEventListener('input',mv);mv();
 if(!RM&&'IntersectionObserver' in window){var seen=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;seen.disconnect();var t0=performance.now(),live=1;rng.addEventListener('pointerdown',function(){live=0},{once:true});rng.addEventListener('keydown',function(){live=0},{once:true});
-  (function f(t){if(!live)return;var k=Math.min(1,(t-t0)/2400);rng.value=50+Math.sin(k*Math.PI*2)*34;mv();if(k<1)requestAnimationFrame(f)})(t0)},{threshold:.55});seen.observe(ba)}
+  (function f(){if(!live)return;var k=Math.min(1,(performance.now()-t0)/2400);rng.value=50+Math.sin(k*Math.PI*2)*34;mv();if(k<1)requestAnimationFrame(f)})()},{threshold:.55});seen.observe(ba)}
 
 /* ---------- 3. what fits you: same scene, same scoring as /work-with-me.html ---------- */
 function O(id,he,sub,s,k){return{id:id,he:he,sub:sub,s:s||{},k:k}}

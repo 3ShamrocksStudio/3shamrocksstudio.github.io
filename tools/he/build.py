@@ -13,6 +13,10 @@ X=[('100 - Israel Police','100, משטרה'),('101 - Magen David Adom','101, מ�
 for a,b in X: s=s.replace('"'+a+'"','"'+b+'"').replace('>'+a,'>'+b)
 for e,h in {'Air':'אוויר','Earth':'אדמה','Fire':'אש','Water':'מים','Space':'חלל'}.items():
     s=s.replace(f'"{e} egg"',f'"ביצת {h}"').replace(f'"{e} king"',f'"מלך {h}"').replace(f', {e.lower()} Elemonster"',f', Elemonster של {h}"')
+# the check leads the hero, the work comes second
+a='<a href="#work" class="btn btn-primary" >לראות עבודות</a>'; b='<a href="#check" class="btn btn-ghost">לבדוק את האתר שלי</a>'
+assert a in s and b in s
+s=s.replace(a,'@@A').replace(b,a.replace('btn-primary" ','btn-ghost"')).replace('@@A',b.replace('btn-ghost','btn-primary'))
 # head
 from data import ld,faq
 for n in ld['@graph'][0]['hasOfferCatalog']['itemListElement']: n['itemOffered']['url']=n['itemOffered']['url'].replace('#services','#about')

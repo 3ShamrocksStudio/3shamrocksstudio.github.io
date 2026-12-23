@@ -132,6 +132,7 @@ h2{font-size:clamp(33px,4.6vw,60px)}
 
 /* ===== questions ===== */
 #faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 72px;align-items:start}
+.fq-ask{margin-top:26px}
 #faq details{border-top:3px solid var(--c)}
 #faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0}
 #faq summary::-webkit-details-marker{display:none}

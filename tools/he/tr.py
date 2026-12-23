@@ -22,7 +22,7 @@ T=[
 ('<a href="work-with-me.html?lang=en" class="btn btn-ghost">Start a project</a>\n','<a href="#check" class="btn btn-ghost">לבדוק את האתר שלי</a>\n'),
 ('<a href="work-with-me.html?lang=en" class="hero-fit">Find your fit in 60 sec</a>','<a href="#fit" class="hero-fit">מה מתאים לכם? 3 שאלות</a>'),
 ('More than 20 years in product design, 10 of them in HealthTech. 7 products in the studio. VIBRANT app users ordered a refill twice as often (68% vs 34%, ACG 2024).',
- 'יותר מ-20 שנה בעיצוב מוצר, 10 מהן ב-HealthTech. 7 מוצרים בסטודיו. מטופלים שהשתמשו באפליקציית VIBRANT הזמינו טיפול נוסף פי שניים יותר (68% לעומת 34%, ACG 2024).'),
+ 'יותר מ-20 שנה בעיצוב מוצר, 10 מהן בעולם הרפואי. 7 מוצרים בסטודיו. מטופלים שהשתמשו באפליקציית <bdi>VIBRANT</bdi> הזמינו טיפול נוסף פי שניים יותר: 68% לעומת 34%, במחקר שהוצג ב-<bdi>ACG 2024</bdi>.'),
 ('aria-label="Rated 5.0 on Google from 4 reviews. Opens Google Maps in a new window"','aria-label="5.0 בגוגל, מ-4 ביקורות. נפתח בחלון חדש"'),
 ('</span> 5.0 on Google from 4 reviews</a>','</span> 5.0 בגוגל, מ-4 ביקורות</a>'),
 ('aria-label="Career level 20 plus: studio founded 2007, in-house HealthTech at VIBRANT and AposHealth, TIME Best Inventions 2023, now 7 products in the studio"',
@@ -87,7 +87,7 @@ T=[
 ('Chore Royale mark"','הסמל של Chore Royale"'),('Chore Royale wordmark"','השם המעוצב של Chore Royale"'),('Chore Royale icon set"','סט האייקונים של Chore Royale"'),('Trashure-Hunters logo"','הלוגו של Trashure-Hunters"'),
 ('<small>Air</small>','<small>אוויר</small>'),('<small>Earth</small>','<small>אדמה</small>'),('<small>Fire</small>','<small>אש</small>'),('<small>Water</small>','<small>מים</small>'),('<small>Space</small>','<small>חלל</small>'),
 # healthtech
-('<h2 class="reveal">Product and brand leadership in HealthTech</h2>','<h2 class="reveal">מותג ומוצר ב-HealthTech</h2>'),
+('<h2 class="reveal">Product and brand leadership in HealthTech</h2>','<h2 class="reveal">מותג ומוצר בעולם הרפואי</h2>'),
 ('In-house roles inside two medical companies, where I led the brand and the product experience.','שני תפקידים בתוך חברות רפואיות. ב-VIBRANT עיצבתי את האפליקציה ואת כל המותג, וב-AposHealth הובלתי את המותג ואת שיווק המוצר.'),
 ('<span class="h-fine">Hover a device to switch it on</span><span class="h-touch">Tap a screen to switch it on, tap again for the gallery</span>','<span class="h-fine">עברו עם העכבר על מסך כדי להדליק אותו</span><span class="h-touch">לחיצה מדליקה את המסך, לחיצה נוספת פותחת גלריה</span>'),
 ('aria-label="AposHealth: brand and product marketing. Open the gallery"','aria-label="AposHealth: מותג ושיווק מוצר. לפתוח את הגלריה"'),
