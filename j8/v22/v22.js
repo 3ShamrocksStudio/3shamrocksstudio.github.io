@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '24.3.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '25.4.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -1214,13 +1214,14 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
       + (restN > 0 ? '<button type="button" class="more2" data-x="more" data-id="h2:wall">' + (S.more['h2:wall'] ? 'Show the first 3' : 'Show the other ' + restN) + '</button>' : '') + '</section>';
     h += '<section class="sec h2s moving"><h2>Moving</h2>' + h2Moving() + '</section>';
     h += '</div>';
+    h += '<a class="more h2more" href="#timeline"><span>Product levels: where each product is</span>' + chev() + '</a>';
     h += '<a class="more h2more" href="#full"><span>All leads, projects and your week</span>' + chev() + '</a>';
     h += notes('t:rq-1223-home2', 'What should change on this screen?', 'Tell me what to change');
     return h;
   }
 
   /* ---------- nav ---------- */
-  var TABS = [['home', 'Home', 'today'], ['timeline', 'Timeline', 'route'], ['talk', 'Talk', 'talk']];   /* 24.2.3: no Approve tab while approvals are asked in the chat; the review page still opens by link */
+  var TABS = [['home', 'Home', 'today'], ['timeline', 'Levels', 'route'], ['talk', 'Talk', 'talk']];   /* 24.2.3: no Approve tab while approvals are asked in the chat; the review page still opens by link */
   var ROUTES = ['home', 'full', 'today', 'projects', 'talk', 'team', 'timeline', 'progress'];   /* 22.0.0: older screens still open by link */
   function nav() {
     var q = S.ready ? queue().mine + (qAsk() ? 1 : 0) : 0;
@@ -1234,13 +1235,70 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     if (!S.ready) return;
     var a = document.activeElement; if (!force && a && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) return;
     if (!force && [].some.call(pg.querySelectorAll('textarea'), function (x) { return x.value.trim(); })) return;   /* 21.0.3: never wipe unsent words */
-    MEMO = {}; MASKW = null; var h; try { h = S.tab === 'projects' ? vProjects() : S.tab === 'talk' ? vTalk() : S.tab === 'team' ? vTeam() : S.tab === 'today' ? vToday() : S.tab === 'timeline' ? vTimeline() : S.tab === 'progress' ? vProgress() : S.tab === 'full' ? vHome() : vHome2(); } finally { MEMO = null; }
+    MEMO = {}; MASKW = null; var h; try { h = S.tab === 'projects' ? vProjects() : S.tab === 'talk' ? vTalk() : S.tab === 'team' ? vTeam() : S.tab === 'today' ? vToday() : S.tab === 'timeline' ? vLevels() : S.tab === 'progress' ? vProgress() : S.tab === 'full' ? vHome() : vHome2(); } finally { MEMO = null; }
     h = keyFit(h); nav(); if (h !== last || force) { last = h; pg.innerHTML = h; restore(); if (S.tab === 'timeline') tlMount(true); } else if (S.tab === 'timeline') tlMount(false);
   }
   /* 22.4.0 (22 Dec 2026, Dave Markovich in J8NIX: "Put it live"): the timeline screen (timeline.js 2.9.x, J8TL) on live J8NIX data.
      Every project on its own route, steps split into his and J8NIX's, the $16M destination as the far flag, no money totals.
      Phone reminders (duealerts.js) are not loaded here yet. Revert: git revert, or drop 'timeline' from ROUTES and TABS. */
   var TLAT = 0;
+
+  /* ---------- 25.0.0: product levels, an XP path per product (Dave, 23 Dec 21:09). XP only for passed, proven levels. ---------- */
+  var XPL = ['Start', 'Idea', 'Concept', 'Structure and R&D', 'Build', 'Design', 'Branding and identity', 'Design systems', 'Marketing', 'Launch', 'Sell'];
+  var XPN = { 'p-a11y': 'Curb', 'p-j8nix': 'J8NIX', 'p-gumroad': '3S Shop', 'p-services': '3S design services', 'p-th': 'Trashure Hunters', 'p-posters': 'Living posters', 'p-n1-care': 'Care Helper' };
+  var CP_RULE = true;   /* Concept needs a real person outside the studio who wants it or used it. Set false to drop that half of the test. */
+  var XPT = ['It has a name and a line on who it is for.', 'The problem it solves is written down.', CP_RULE ? 'A demo exists, and someone outside the studio wants it or used it.' : 'A sketch or demo of the answer exists.',
+    'A prototype proved the way to build it.', 'A working version runs on a phone or the web.', 'Its screens are designed and checked.', 'Name, logo, colours and words are set and used on it.',
+    'Its colours, type and parts are written down and followed.', 'Something public brings people to it.', 'Anyone can get it or buy it.', 'At least one customer has paid.'];
+  function xpOf(p) {
+    var x = (p.extra || {}).xp; if (!x) return null;
+    var ok = {}; (x.passed || []).forEach(function (q) { ok[q.i] = q; }); if (!CP_RULE && x.c2) ok[2] = ok[2] || { i: 2, proof: 'A working demo exists.' };
+    var lvl = 0; while (ok[lvl] && lvl < XPL.length) lvl++; var top = -1; Object.keys(ok).forEach(function (k) { top = Math.max(top, Number(k)); });
+    var ah = {}; (x.ahead || []).forEach(function (q) { if (!ok[q.i]) ah[q.i] = q; });
+    return { lvl: lvl, top: top, gaps: (function () { var g = []; for (var i = 0; i < top; i++) if (!ok[i]) g.push(i); return g; })(), ok: ok, ah: ah, n: Object.keys(ok).length, next: x.next || '', who: x.who === 'you' ? 'you' : 'team', also: x.also || '', tests: x.tests || null, hold: x.hold || '', t10: x.t10 || '', paused: !!x.paused || p.status === 'parked' };
+  }
+  function xpDots(z) { var h = ''; for (var i = 0; i < XPL.length; i++) h += '<i class="xd ' + (z.ok[i] ? 'ok' : (i < z.top || i === z.lvl) ? 'cur' : z.ah[i] ? 'ah' : '') + '"></i>'; return '<span class="xpd" aria-hidden="true">' + h + '</span>'; }
+  function xpNx(z) { var n = clean(z.next).replace(/^When [^,]+ is unfrozen, /i, '').replace(/^When it is unfrozen, /i, ''); if (z.who === 'team') n = n.replace(/^the team /i, ''); return n.replace(/^./, function (m) { return m.toUpperCase(); }); }
+  function xpWho(w) { return '<span class="xpw ' + w + '">' + (w === 'you' ? 'You' : 'Team') + '</span>'; }
+  function xpPath(p, z) {
+    var h = '<ol class="xpath">';
+    for (var i = 0; i < XPL.length; i++) {
+      var c = z.ok[i] ? 'ok' : i === z.lvl ? 'cur' : i < z.top ? 'opn' : z.ah[i] ? 'ah' : 'fut', body;
+      var test = (z.tests && z.tests[i]) || (i === 10 && z.t10) || XPT[i];
+      if (c === 'ok') body = '<p>' + esc(clean(z.ok[i].proof)) + '</p>';
+      else if (c === 'cur') body = '<p class="xpt"><b>Passed when:</b> ' + esc(test) + '</p><div class="xpnext">' + xpWho(z.who) + '<p><b>' + (z.paused ? 'When it is unpaused:' : 'Next step:') + '</b> ' + esc(xpNx(z)) + '</p></div>';
+      else if (c === 'opn') body = '<p class="xpt"><b>Still open. Passed when:</b> ' + esc(test) + '</p>' + (z.ah[i] ? '<p class="xpe"><b>Started:</b> ' + esc(clean(z.ah[i].what)) + '</p>' : '');
+      else if (c === 'ah') body = '<p class="xpe"><b>Started:</b> ' + esc(clean(z.ah[i].what)) + '</p><p class="xpt">Passed when: ' + esc(test) + '</p>';
+      else body = '<p class="xpt">Passed when: ' + esc(test) + '</p>';
+      h += '<li class="' + c + '"><span class="xpm" aria-hidden="true">' + (c === 'ok' ? '&#10003;' : i + 1) + '</span><div><h3>' + esc(XPL[i]) + (c === 'ok' ? ' <span class="xpx">+100 XP</span>' : c === 'cur' ? ' <span class="xpx xpnow">Do this next</span>' : '') + '</h3>' + body + '</div></li>';
+    }
+    return h + '</ol>';
+  }
+  function xpRow(p, z) {
+    var id = 'xp:' + p.id, open = !!S.open[id], nx = xpNx(z);
+    return '<li class="xpi' + (z.paused ? ' pz' : '') + (open ? ' open' : '') + '"><button type="button" class="xprow" data-x="open" data-id="' + esc(id) + '" aria-expanded="' + open + '">'
+      + '<span class="xph"><span class="xpn">' + esc(XPN[p.id] || projName(p.id)) + '</span><span class="xps">' + (z.n * 100).toLocaleString('en-US') + ' XP</span></span>'
+      + '<span class="xplv">' + (z.top < 0 ? 'Not started' : 'Level ' + (z.top + 1) + ' of 11 reached: ' + esc(XPL[z.top])) + '</span>'
+      + '<span class="xpl">' + xpDots(z) + '</span>'
+      + (z.paused ? '<span class="xpnx">' + xpWho(z.who) + '<span>To restart: ' + esc(cut(xpNx(z).replace(/^./, function (m) { return m.toLowerCase(); }), 110)) + '</span></span>' : z.gaps.length ? '<span class="xpgap"><b>Still open below:</b> ' + esc(z.gaps.map(function (i) { return XPL[i]; }).join(', ')) + (z.hold ? '. ' + esc(z.hold.replace(/^Held at [^:]+:\s*/, '').replace(/^./, function (m) { return m.toUpperCase(); })) : '') + '</span>' : z.top < 10 ? '<span class="xpgap"><b>Next level:</b> ' + esc(XPL[z.top + 1]) + '. ' + esc((z.tests && z.tests[z.top + 1]) || (z.top + 1 === 10 && z.t10) || XPT[z.top + 1]) + '</span>' : '')
+      + (z.paused ? '' : (z.also ? '<span class="xpnx">' + xpWho('you') + '<span>' + esc(clean(z.also)) + '</span></span>' : '') + '<span class="xpnx">' + xpWho(z.who) + '<span>' + esc(cut(nx, 150)) + '</span></span>')
+      + chev() + '</button>' + (open ? xpPath(p, z) : '') + '</li>';
+  }
+  function vLevels() {
+    var all = safe(function () { return J().projects.list(); }, []) || [], A = [], P = [];
+    all.forEach(function (p) { var z = xpOf(p); if (!z || p.status === 'done' || p.status === 'killed') return; (z.paused ? P : A).push([p, z]); });
+    var rk = function (p) { return Number((p.extra || {}).moving_rank) || 50 + (Number(p.order) || 50); }; var yy = function (z) { return z.who === 'you' || z.also ? 0 : 1; }; A.sort(function (a, b) { return yy(a[1]) - yy(b[1]) || b[1].top - a[1].top || b[1].n - a[1].n || rk(a[0]) - rk(b[0]); }); P.sort(function (a, b) { return b[1].top - a[1].top || b[1].n - a[1].n; });
+    var xp = A.reduce(function (n, q) { return n + q[1].n * 100; }, 0), max = A.length * XPL.length * 100;
+    var h = '<div class="hello"><h1>Product levels</h1><p>Every product climbs 11 levels, from Start to Sell. A level counts once it is proven, even if a lower one is still open. Tap a product for its path.</p></div>';
+    h += '<div class="xptop"><p><b>' + xp.toLocaleString('en-US') + ' of ' + max.toLocaleString('en-US') + ' XP</b> for ' + A.length + ' active products. Each passed level is 100 XP.</p><span class="xpbar" aria-hidden="true"><i style="width:' + (max ? Math.round(xp / max * 100) : 0) + '%"></i></span>' + '<p class="xpkey"><span><i class="xd ok"></i>Passed</span><span><i class="xd cur"></i>Still open</span><span><i class="xd ah"></i>Started</span><span><i class="xd"></i>To do</span></p>' + '</div>';
+    h += '<section class="sec xpsec"><ul class="xplist">' + A.map(function (q) { return xpRow(q[0], q[1]); }).join('') + '</ul>';
+    h += '</section>';
+    if (P.length) h += '<section class="sec xpsec"><button type="button" class="more2" data-x="more" data-id="xp:paused" aria-expanded="' + !!S.more['xp:paused'] + '">' + (S.more['xp:paused'] ? 'Hide the ' : 'Show the ') + P.length + ' paused products</button>'
+      + (S.more['xp:paused'] ? '<ul class="xplist">' + P.map(function (q) { return xpRow(q[0], q[1]); }).join('') + '</ul>' : '') + '</section>';
+    h += '<p class="xpfoot">Job search, payments and the grant are not products, so they stay on Home. <a href="#home">Back to Home</a></p>';
+    h += notes('t:rq-1217-j8timelines', 'What should change on the levels?', 'Tell me what to change');
+    return h;
+  }
   function vTimeline() {
     return '<p class="tlnew">New in J8NIX: the timeline. Tell me what to change and I fix it next.</p>'
       + note('t:rq-1217-j8timelines', 'What should change on the timeline?')
@@ -1299,7 +1357,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
       return;
     }
     if (x === 'pop') { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); openPop(b.getAttribute('href'), b.getAttribute('data-t') || 'J8NIX', b.getAttribute('data-full')); return; }
-    if (x === 'open') { var was = !!S.open[id], top0 = b.getBoundingClientRect ? b.getBoundingClientRect().top : null; if (/^(h2|ml|mo|mv):/.test(id)) Object.keys(S.open).forEach(function (q) { if (/^(h2|ml|mo|mv):/.test(q)) delete S.open[q]; }); S.open[id] = !was; render(true);
+    if (x === 'open') { var was = !!S.open[id], top0 = b.getBoundingClientRect ? b.getBoundingClientRect().top : null; if (/^(h2|ml|mo|mv|xp):/.test(id)) Object.keys(S.open).forEach(function (q) { if (/^(h2|ml|mo|mv|xp):/.test(q) && q.slice(0, 3) === id.slice(0, 3)) delete S.open[q]; }); S.open[id] = !was; render(true);
       var el2 = pg.querySelector('[data-id="' + id.replace(/"/g, '') + '"]'); if (el2 && el2.getBoundingClientRect && top0 != null) { var r = el2.getBoundingClientRect(); window.scrollBy(0, r.top - top0); r = el2.getBoundingClientRect(); if (r.top < 56) window.scrollBy(0, r.top - 72);
         var dd = el2.nextElementSibling; if (dd && dd.getBoundingClientRect) { var db = dd.getBoundingClientRect().bottom, rt = el2.getBoundingClientRect().top; if (db > window.innerHeight - 70) window.scrollBy(0, Math.min(db - window.innerHeight + 90, rt - 72)); } }   /* 24.0.10: the row you tapped stays where it was */
       return; }

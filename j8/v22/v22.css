@@ -624,3 +624,88 @@ button.more2 { background: none; border: 0; padding: 10px 0 0; font: inherit; fo
 .sub.wrap{white-space:normal;overflow:visible;text-overflow:clip;display:block}
 a.more.h2more{justify-content:space-between;padding:14px 16px;margin:8px 0 18px;background:#fff;border:1px solid var(--line);border-radius:8px;color:var(--ink);min-height:48px}
 /* 24.2.7 */ .abl{margin:4px 0 8px;padding-left:20px}.abl li{margin:2px 0}
+/* 25.0.0 product levels: an XP path per product. Passed = sky (settled), you are here = ember (warm, now), done early = 3S gold. */
+.xptop{margin:0 0 14px}
+.xptop p{margin:0 0 8px;color:var(--ink-2)}
+.xptop b{color:var(--ink);font-weight:800}
+.xpbar{display:block;height:10px;border-radius:5px;background:#EADFD3;overflow:hidden}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--sky),#E4532B);border-radius:5px}
+.xplist{list-style:none;margin:0;padding:0}
+.xpi{border-bottom:1px solid var(--line)}
+.xpi:last-child{border-bottom:0}
+.xprow{display:grid;grid-template-columns:1fr 24px;gap:6px 10px;width:100%;text-align:start;background:none;border:0;padding:14px 16px;cursor:pointer;min-height:64px;align-items:center}
+.xprow>*:not(.chev){grid-column:1}
+.xprow .chev{grid-column:2;grid-row:1/span 3;align-self:center;transition:transform .2s var(--std)}
+.xpi.open .xprow .chev{transform:rotate(90deg)}
+.xph{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.xpn{font:800 18px/1.25 "Heebo",sans-serif;color:var(--ink)}
+.xps{font:700 14px/1 "Heebo",sans-serif;color:#8A4B00;white-space:nowrap}
+.xpl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.xpd{display:inline-flex;gap:5px}
+.xd{display:inline-block;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--line-2);flex:none}
+.xd.ok{background:var(--sky);border-color:var(--sky)}
+.xd.cur{background:#E4532B;border-color:#E4532B;box-shadow:0 0 0 4px rgba(228,83,43,.22)}
+.xd.ah{background:#F5C84B;border-color:#B8860B}
+.xplv{font:700 15px/1.3 "Heebo",sans-serif;color:#B23A0E}
+.pz .xplv{color:var(--ink-3)}
+.xpnx{display:flex;gap:8px;align-items:flex-start;color:var(--ink-2);font-size:15px;line-height:1.4}
+.xpw{flex:none;font:800 12px/1 "Heebo",sans-serif;padding:5px 8px;border-radius:12px;background:var(--indigo-2);color:var(--indigo);margin-top:1px}
+.xpw.you{background:#FFE6DA;color:#B23A0E}
+.pz .xprow{opacity:.72}
+.xpath{list-style:none;margin:0;padding:4px 16px 16px 16px;position:relative}
+.xpath li{display:grid;grid-template-columns:32px 1fr;gap:12px;position:relative;padding-bottom:14px}
+.xpath li:not(:last-child)::before{content:"";position:absolute;left:15px;top:32px;bottom:0;width:2px;background:var(--line-2)}
+.xpath li.ok:not(:last-child)::before{background:var(--sky)}
+.xpm{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:800 14px/1 "Heebo",sans-serif;background:#fff;border:2px solid var(--line-2);color:var(--ink-3)}
+.xpath .ok .xpm{background:var(--sky);border-color:var(--sky);color:#0B2A6B}
+.xpath .cur .xpm{background:#E4532B;border-color:#E4532B;color:#fff;box-shadow:0 0 0 5px rgba(228,83,43,.2)}
+.xpath .ah .xpm{background:#F5C84B;border-color:#B8860B;color:#5C3F00}
+.xpath h3{margin:4px 0 2px;font:800 16px/1.3 "Heebo",sans-serif;color:var(--ink)}
+.xpath .fut h3{color:var(--ink-3);font-weight:700}
+.xpath p{margin:0;font-size:15px;line-height:1.45;color:var(--ink-2)}
+.xpath .xpt{color:var(--ink-3);font-size:14px}
+.xpath .cur .xpt{color:var(--ink-2);font-size:15px}
+.xpe b,.xpt b{color:var(--ink)}
+.xpx{font:700 12px/1 "Heebo",sans-serif;color:#0B5F86;margin-inline-start:6px;white-space:nowrap}
+.xpx.now{color:#B23A0E}
+.xpnext{display:flex;gap:8px;align-items:flex-start;margin-top:8px;padding:10px 12px;background:#FFF4EE;border:1px solid #F6C9B6;border-radius:8px}
+.xpnext p{color:var(--ink)}
+.xpkey{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;padding:10px 16px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+.xpkey span{display:inline-flex;align-items:center;gap:6px}
+.xpsec{margin-bottom:12px;padding-bottom:0}
+.xpsec>.more2{margin:4px 16px 8px}
+.xpfoot{font-size:14px;color:var(--ink-3);margin:8px 2px 16px}
+/* 25.0.1 */
+.xpsec{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.xpsec:has(>.more2:only-child){background:none;border:0}
+.xpx.xpnow{color:#B23A0E}
+.xpath li.ok,.xpath li.fut{padding-bottom:8px}
+.xpath .ok h3,.xpath .fut h3{margin-top:5px}
+.xpath .ok p{font-size:14px}
+/* 25.0.2: tighter rows so more products fit on a phone */
+.xprow{gap:3px 10px;padding:12px 16px;min-height:0}
+.xprow>span{margin:0}
+.xpnx{font-size:14px;line-height:1.35;margin-top:2px}
+.xpw{padding:4px 7px;font-size:11px}
+/* 25.1.0 */
+.xprow .chev{grid-row:1/-1}
+.xpc{font:700 13px/1 "Heebo",sans-serif;color:var(--ink-3)}
+.xphold{font-size:14px;color:var(--ink-3);line-height:1.35}
+.xpnx+.xpnx{margin-top:4px}
+/* 25.1.1: chevron out of the grid so rows stay tight */
+.xprow{position:relative;grid-template-columns:1fr;padding-inline-end:44px}
+.xprow .chev{position:absolute;inset-inline-end:14px;top:50%;margin-top:-12px;grid-row:auto}
+.xprow .chev{width:20px;height:20px;color:var(--ink-3)}
+/* 25.2.0: the level the product is on leads each row */
+.xplv{font:800 16px/1.3 "Heebo",sans-serif;color:var(--ink)}
+.pz .xplv{color:var(--ink-2)}
+.xd{width:14px;height:14px}
+.xpd{gap:4px}
+.xpc{font:600 13px/1.2 "Heebo",sans-serif;color:#8A6200}
+.xptop .xpkey{border-top:0;padding:10px 0 0}
+/* 25.3.0 */
+.xpgap{font-size:14px;line-height:1.35;color:var(--ink-2)}
+.xpgap b{color:#B23A0E;font-weight:800}
+/* 25.4.0 */
+.xpath .opn .xpm{background:#FFF4EE;border-color:#E4532B;color:#B23A0E}
+.xpath .opn h3{color:var(--ink)}

@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '25.4.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '25.4.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -1280,14 +1280,14 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
       + '<span class="xph"><span class="xpn">' + esc(XPN[p.id] || projName(p.id)) + '</span><span class="xps">' + (z.n * 100).toLocaleString('en-US') + ' XP</span></span>'
       + '<span class="xplv">' + (z.top < 0 ? 'Not started' : 'Level ' + (z.top + 1) + ' of 11 reached: ' + esc(XPL[z.top])) + '</span>'
       + '<span class="xpl">' + xpDots(z) + '</span>'
-      + (z.paused ? '<span class="xpnx">' + xpWho(z.who) + '<span>To restart: ' + esc(cut(xpNx(z).replace(/^./, function (m) { return m.toLowerCase(); }), 110)) + '</span></span>' : z.gaps.length ? '<span class="xpgap"><b>Still open below:</b> ' + esc(z.gaps.map(function (i) { return XPL[i]; }).join(', ')) + (z.hold ? '. ' + esc(z.hold.replace(/^Held at [^:]+:\s*/, '').replace(/^./, function (m) { return m.toUpperCase(); })) : '') + '</span>' : z.top < 10 ? '<span class="xpgap"><b>Next level:</b> ' + esc(XPL[z.top + 1]) + '. ' + esc(XPT[z.top + 1]) + '</span>' : '')
+      + (z.paused ? '<span class="xpnx">' + xpWho(z.who) + '<span>To restart: ' + esc(cut(xpNx(z).replace(/^./, function (m) { return m.toLowerCase(); }), 110)) + '</span></span>' : z.gaps.length ? '<span class="xpgap"><b>Still open below:</b> ' + esc(z.gaps.map(function (i) { return XPL[i]; }).join(', ')) + (z.hold ? '. ' + esc(z.hold.replace(/^Held at [^:]+:\s*/, '').replace(/^./, function (m) { return m.toUpperCase(); })) : '') + '</span>' : z.top < 10 ? '<span class="xpgap"><b>Next level:</b> ' + esc(XPL[z.top + 1]) + '. ' + esc((z.tests && z.tests[z.top + 1]) || (z.top + 1 === 10 && z.t10) || XPT[z.top + 1]) + '</span>' : '')
       + (z.paused ? '' : (z.also ? '<span class="xpnx">' + xpWho('you') + '<span>' + esc(clean(z.also)) + '</span></span>' : '') + '<span class="xpnx">' + xpWho(z.who) + '<span>' + esc(cut(nx, 150)) + '</span></span>')
       + chev() + '</button>' + (open ? xpPath(p, z) : '') + '</li>';
   }
   function vLevels() {
     var all = safe(function () { return J().projects.list(); }, []) || [], A = [], P = [];
     all.forEach(function (p) { var z = xpOf(p); if (!z || p.status === 'done' || p.status === 'killed') return; (z.paused ? P : A).push([p, z]); });
-    var rk = function (p) { return Number((p.extra || {}).moving_rank) || 50 + (Number(p.order) || 50); }; A.sort(function (a, b) { return b[1].top - a[1].top || b[1].n - a[1].n || rk(a[0]) - rk(b[0]); }); P.sort(function (a, b) { return b[1].top - a[1].top || b[1].n - a[1].n; });
+    var rk = function (p) { return Number((p.extra || {}).moving_rank) || 50 + (Number(p.order) || 50); }; var yy = function (z) { return z.who === 'you' || z.also ? 0 : 1; }; A.sort(function (a, b) { return yy(a[1]) - yy(b[1]) || b[1].top - a[1].top || b[1].n - a[1].n || rk(a[0]) - rk(b[0]); }); P.sort(function (a, b) { return b[1].top - a[1].top || b[1].n - a[1].n; });
     var xp = A.reduce(function (n, q) { return n + q[1].n * 100; }, 0), max = A.length * XPL.length * 100;
     var h = '<div class="hello"><h1>Product levels</h1><p>Every product climbs 11 levels, from Start to Sell. A level counts once it is proven, even if a lower one is still open. Tap a product for its path.</p></div>';
     h += '<div class="xptop"><p><b>' + xp.toLocaleString('en-US') + ' of ' + max.toLocaleString('en-US') + ' XP</b> for ' + A.length + ' active products. Each passed level is 100 XP.</p><span class="xpbar" aria-hidden="true"><i style="width:' + (max ? Math.round(xp / max * 100) : 0) + '%"></i></span>' + '<p class="xpkey"><span><i class="xd ok"></i>Passed</span><span><i class="xd cur"></i>Still open</span><span><i class="xd ah"></i>Started</span><span><i class="xd"></i>To do</span></p>' + '</div>';
