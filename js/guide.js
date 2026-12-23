@@ -10,6 +10,7 @@
   var KEY_XP = 's3.xp', KEY_ACH = 's3.ach', KEY_OFF = 's3.guide.off', KEY_SEEN = 's3.guide.seen';
   var HE = /^he/i.test(D.documentElement.lang); /* the Hebrew studio page, /he/: same guide, Hebrew words, root paths */
   var MAIL = HE ? 'mailto:dave@3shamrocks.com?subject=' + encodeURIComponent('פנייה מהאתר [he-guide]') : 'mailto:dave@3shamrocks.com?subject=New%20project';
+  var WA = 'https://wa.me/972524806699?text=' + encodeURIComponent('היי דייב, הגעתי מהאתר. ');
   function L(en, he) { return HE ? he : en; }
 
   function get(st, k) { try { return W[st].getItem(k); } catch (e) { return null; } }
@@ -64,7 +65,7 @@
   setTimeout(achievements, 1200);
 
   /* ---------- sticky mobile CTA ---------- */
-  var bar = el('div', 'gd-bar', HE ? '<span>יש לכם רעיון או עסק?</span><a class="gd-bar-cta" target="_blank" rel="noopener" aria-label="דברו איתי בוואטסאפ, נפתח בחלון חדש" href="https://wa.me/972524806699?text=' + encodeURIComponent('היי דייב, הגעתי מהאתר. ') + '">דברו איתי</a>' : '<span>Got something worth building?</span><a class="gd-bar-cta" href="' + MAIL + '">Let\'s talk</a>');
+  var bar = el('div', 'gd-bar', HE ? '<span>יש לכם רעיון או עסק?</span><a class="gd-bar-cta" target="_blank" rel="noopener" aria-label="דברו איתי בוואטסאפ, נפתח בחלון חדש" href="' + WA + '">דברו איתי</a>' : '<span>Got something worth building?</span><a class="gd-bar-cta" href="' + MAIL + '">Let\'s talk</a>');
   bar.setAttribute('aria-hidden', 'true'); bar.querySelector('a').tabIndex = -1;
   D.body.appendChild(bar);
   var heroOut = false, endIn = false, panelOpen = false, raf = 0;
@@ -110,7 +111,7 @@
     start: { say: 'היי, אני מיני-דייב, מדריך אוטומטי באתר. במה אפשר לעזור?',
       opts: [['העסק שלי צריך מותג או אתר', 'designer'], ['רוצה לדעת מה לא עובד באתר', 'site'], ['עבודות בתחום הבריאות', 'health'], ['רק מסתכלים', 'look']] },
     designer: { say: 'שלוש שאלות קצרות יגידו לכם מה מתאים לעסק. אפשר גם פשוט לכתוב לדייב.',
-      go: [['מה מתאים לכם? 3 שאלות', '#fit', 1], ['כתבו לדייב', MAIL]] },
+      go: [['מה מתאים לכם? 3 שאלות', '#fit', 1], ['כתבו לדייב', mobile.matches ? WA : MAIL]] },
     site: { say: 'מקלידים כתובת, והציון מופיע כאן בעמוד. בלי הרשמה.',
       go: [['בדקו את האתר שלכם', '#check', 1]] },
     health: { say: 'דייב עיצב 10 שנים בעולם הרפואי. כדאי להתחיל כאן.',
