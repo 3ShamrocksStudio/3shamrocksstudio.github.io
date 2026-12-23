@@ -361,6 +361,28 @@ section.blk{padding-block:84px}
 .eg{margin:22px 0 0;padding:20px 22px;background:#fff;border:1px solid var(--line)}.eg figcaption{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://3shamrocks.com/curb/#app", "name": "Curb", "url": "https://3shamrocks.com/curb/", "description": "Paste a URL. In about 20 seconds you get a score, clear charts of what works and what doesn't, and what to fix first. Built for founders who'd rather fix it now than after the first complaint.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "inLanguage": "en", "image": "https://3shamrocks.com/assets/brand-v3/curb/share-1200x630.png", "publisher": {"@type": "Organization", "@id": "https://3shamrocks.com/#studio", "name": "3Shamrocks Studio", "url": "https://3shamrocks.com/"}, "offers": [{"@type": "Offer", "name": "Scan", "description": "The scan is free forever.", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Full report", "description": "Every issue found, with up to 40 places for each, most fixes written on your own code, checks of the other pages of the site, a fix list file and an accessibility statement draft in English and Hebrew. One site, $29.", "price": "29", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/accessibility-report-pro"}, {"@type": "Offer", "name": "Weekly watch", "description": "The full report plus an automatic weekly re-check of up to 6 pages of the site, with a history of what got fixed and what's new. $12 a month.", "price": "12", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/accessibility-monitor", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "12", "priceCurrency": "USD", "unitCode": "MON", "billingDuration": "P1M"}}, {"@type": "Offer", "name": "Studio pack, 10 sites", "description": "One license key, 10 client sites: a full report and statement draft for each.", "price": "149", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/curb-studio-10"}, {"@type": "Offer", "name": "Studio pack, 50 sites", "description": "One license key, 50 client sites: a full report and statement draft for each.", "price": "490", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/curb-studio-50"}]}, {"@type": "FAQPage", "@id": "https://3shamrocks.com/curb/#faq", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Does a passing score mean my site is compliant?", "acceptedAnswer": {"@type": "Answer", "text": "No. Automated checks find part of the problems, not all of them. Curb tells you what a machine can see. A full audit also needs a person to test with a keyboard and a screen reader. This isn't legal advice."}}, {"@type": "Question", "name": "I have an accessibility widget. Am I covered?", "acceptedAnswer": {"@type": "Answer", "text": "Widgets add a menu on top of your site. They don't fix the code underneath, so the issues Curb finds stay there. Curb tells you if it sees a widget."}}, {"@type": "Question", "name": "Which pages do you check?", "acceptedAnswer": {"@type": "Answer", "text": "The free scan checks the address you paste, usually your homepage. The full report also lists other pages linked from it, and checks up to 5 of them at a time. It shows what repeats on every page, so you fix it once."}}, {"@type": "Question", "name": "What happens after I pay?", "acceptedAnswer": {"@type": "Answer", "text": "Gumroad emails you a license key right away. Come back here, type your site and paste the key under \"Already bought?\", and the full report opens on this page. One key covers one site. This browser remembers the key, so next time you only type your site."}}, {"@type": "Question", "name": "What if it isn't what I needed?", "acceptedAnswer": {"@type": "Answer", "text": "Email me within 14 days of buying the report or the weekly watch and you get a full refund."}}, {"@type": "Question", "name": "What do you store?", "acceptedAnswer": {"@type": "Answer", "text": "The site's host name and score. For rate limiting, a salted one-way hash of your IP and browser type for about 3 days. For buyers, a hash of the license key and the site it's tied to. For the weekly watch, also the addresses of the watched pages, their scores and issue counts, and your key, encrypted, only to confirm the subscription is active. No names, and your email only if you leave it for the report: kept with the site and score for up to a year, only to email you about your site's accessibility. Visits and button clicks are counted without cookies, IP or any ID: only the page, the name of the site you came from, phone or computer, and language."}}]}]}</script>
+<style>
+.ribbon{background:#005E64}
+.hero .dx-y{font:900 clamp(1.35rem,2.05vw,1.85rem)/1.15 var(--sans);letter-spacing:-.02em;color:var(--yellow);margin-top:24px;white-space:nowrap}
+.dx-pay{margin-top:14px;font-size:1rem;font-weight:700;color:#fff}
+@media(min-width:901px){.hero .wrap{align-items:center}}
+@media(max-width:520px){.hero .dx-y{white-space:normal}.hero .lede{display:none}}
+.hero .lede{margin-top:18px}
+.dx-who{margin-top:10px;font-size:.95rem;font-weight:700;color:#fff}
+.micro{font-size:.95rem}
+.mini{width:min(100%,540px);border-radius:0;border:3px solid var(--asphalt);box-shadow:14px 14px 0 var(--yellow)}
+.mini-top{background:var(--yellow);border-bottom:3px solid var(--asphalt);color:var(--ink);padding:14px 20px}
+.mini-top b{font-size:1.15rem}
+.dx-sc{padding:14px 20px 0;font:800 .8rem/1 var(--mono);letter-spacing:.02em;color:var(--muted)}
+.mini-body{grid-template-columns:150px 1fr;padding:12px 20px 20px}
+.mini .dial{width:150px;height:150px}
+.mini .dial b{font-size:3.1rem}
+.mini-list li{font-size:.95rem}
+.mini-list li.dx-hd{border-left-color:transparent;border-bottom:2px solid var(--asphalt);font:700 .75rem/1.2 var(--mono);color:var(--muted);padding-top:0}
+.mini-list li.dx-hd b{font:700 .75rem/1.2 var(--mono)}
+.mini figcaption{font-size:.85rem;color:#3d4649}
+@media(max-width:900px){.hero .wrap{padding-block:22px 36px;gap:20px}.hero .dx-y{margin-top:14px}.dx-pay{margin-top:10px}.hero h1{font-size:clamp(2.4rem,10vw,3.4rem)}.hero .lede{font-size:1.05rem}.mini{box-shadow:8px 8px 0 var(--yellow);width:calc(100% - 8px)}.mini-body{grid-template-columns:104px minmax(0,1fr)}.mini .dial{width:104px;height:104px}.mini .dial b{font-size:2.2rem}}
+</style>
 </head>
 <body>
 
@@ -379,20 +401,23 @@ section.blk{padding-block:84px}
   <div class="wrap">
     <div>
       <h1 id="h1">Can everyone use your product?</h1>
-      <p class="lede">Paste a URL. In about 20 seconds you get a score, clear charts of what works and what doesn't, and what to fix first. Built for founders who'd rather fix it now than after the first complaint.</p>
+      <p class="dx-y">Free accessibility check in about 20 seconds.</p>
+      <p class="lede">Paste a URL. You get a score, what blocks people, and what to fix first. For founders who'd rather fix it before the first complaint.</p>
       <form class="scan" id="scanform" novalidate>
         <label for="u" class="vh">Website address</label>
         <input id="u" name="u" type="url" inputmode="url" autocomplete="url" placeholder="yourstartup.com" required>
         <button class="btn y" type="submit" id="go">Scan it</button>
       </form>
       <p class="status" id="status" role="status" aria-live="polite"></p>
-      <p class="micro">Free, with no sign-up, up to 10 scans an hour. Checks against WCAG 2.1 and the Israeli standard IS 5568, on English and Hebrew sites.</p>
+      <p class="dx-pay">Need the fixes? The full report adds them, most written on your own code, $29 once.</p>
+      <p class="micro">No sign-up, up to 10 scans an hour. Checks against WCAG 2.1, the base of the EU and US rules, and the Israeli standard IS 5568. Built by Dave Markovich, 3Shamrocks Studio.</p>
     </div>
     <figure class="mini" aria-label="Preview of a Curb report: a real sample scan of an Israeli online store's homepage, scored 54 out of 100.">
       <div class="mini-top"><b>Curb report</b><span>Real sample scan</span></div>
+      <p class="dx-sc">Accessibility score</p>
       <div class="mini-body">
         <div class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#E6E4DE" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="#FF4A3D" stroke-width="12" stroke-dasharray="169.65 314.16" transform="rotate(-90 60 60)"/></svg><b>54</b></div>
-        <ul class="mini-list">
+        <ul class="mini-list"><li class="dx-hd"><span>What blocks people</span><b>Places</b></li>
           <li style="--c:var(--crit)"><span>Images without alt text</span><b>34</b></li>
           <li style="--c:var(--serious)"><span>Keyboard lands on hidden items</span><b>50</b></li>
           <li style="--c:var(--serious)"><span>Pinch-zoom blocked on mobile</span><b>1</b></li>
