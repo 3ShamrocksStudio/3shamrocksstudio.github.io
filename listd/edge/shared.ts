@@ -9,6 +9,8 @@ export const geminiKey = () => (Deno.env.get("GEMINI_API_KEY") || "").trim();
 
 export const PRIMARY_MODEL = "gemini-3.8-flash";
 export const FALLBACK_MODEL = "gemini-flash-lite-latest";
+// Google counts the free allowance per model, so a second light model doubles what a busy day can carry at no cost.
+export const RESERVE_MODEL = "gemini-3.1-flash-lite";
 const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 
 // ---------- CORS: only the live site and local development ----------
@@ -78,6 +80,10 @@ export function clientIp(req: Request) {
   return (req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || xff[xff.length - 1] || "0").trim();
 }
 
+// People behind one address (an office, a phone company) are told apart by browser and language, so one person's
+// checks don't use up everyone else's. Only a salted hash of it is kept, like the address itself.
+export const clientKind = (req: Request) => `${(req.headers.get("user-agent") || "").slice(0, 300)}|${(req.headers.get("accept-language") || "").slice(0, 60)}`;
+
 // ---------- input cleaning ----------
 export function clean(v: unknown, max: number): string {
   if (typeof v !== "string") return "";
@@ -86,7 +92,7 @@ export function clean(v: unknown, max: number): string {
 export const noDash = (s: string) => s.replace(/\s*[\u2014\u2013]\s*/g, ", ").replace(/,\s*,/g, ",");
 
 // ---------- Gemini (no tools: search grounding is not on the free tier) ----------
-export type GemOpts = { system?: string; schema?: any; maxTokens?: number; temperature?: number; timeoutMs?: number; fallbackMs?: number; images?: { mime: string; data: string }[] };
+export type GemOpts = { system?: string; schema?: any; maxTokens?: number; temperature?: number; timeoutMs?: number; fallbackMs?: number; deadline?: number; only?: string; images?: { mime: string; data: string }[] };
 export async function gemini(prompt: string, o: GemOpts = {}): Promise<{ text: string; model: string }> {
   const key = geminiKey();
   if (!key) throw new Error("not_ready");
@@ -101,18 +107,28 @@ export async function gemini(prompt: string, o: GemOpts = {}): Promise<{ text: s
   const body: any = { contents: [{ role: "user", parts: input }], generationConfig };
   if (o.system) body.systemInstruction = { parts: [{ text: o.system }] };
   const errs: string[] = [];
-  // Each model gets one quick retry on 429/503/500 (busy), so a short spike doesn't fail the check.
-  const plan: [number, string][] = [[0, PRIMARY_MODEL], [0, PRIMARY_MODEL], [1, FALLBACK_MODEL], [1, FALLBACK_MODEL]];
-  for (const [n, [i, model]] of plan.entries()) {
-    if (n % 2 === 1 && !/:(429|500|503)$/.test(errs[errs.length - 1] || "")) continue;
-    if (n % 2 === 1) await new Promise((res) => setTimeout(res, 1200));
+  // busy (500/503): one quick retry of the same model. Used up for this minute or day (429): the next model at once.
+  // With a deadline, a check that met a full minute waits for the next one instead of failing.
+  const left = () => (o.deadline ? o.deadline - Date.now() : Infinity);
+  const plan: [number, string, "" | "retry" | "wait"][] = [[0, PRIMARY_MODEL, ""], [0, PRIMARY_MODEL, "retry"], [1, FALLBACK_MODEL, ""], [1, FALLBACK_MODEL, "retry"], [1, RESERVE_MODEL, ""]];
+  if (o.deadline) plan.push([1, FALLBACK_MODEL, "wait"], [1, RESERVE_MODEL, ""]);
+  for (const [i, model, how] of o.only ? [[1, o.only, ""] as [number, string, string]] : plan) {
+    if (how === "retry") {
+      if (!/:(500|503)$/.test(errs[errs.length - 1] || "")) continue;
+      await new Promise((res) => setTimeout(res, 1200));
+    }
+    if (how === "wait") {
+      if (!errs.some((e) => e.endsWith(":429")) || left() < 30_000) break;
+      await new Promise((res) => setTimeout(res, 16_000 + Math.random() * 6000));
+    }
+    if (left() < 4000) break;
     let last = "";
     try {
       const r = await fetch(`${GEMINI_BASE}/${model}:generateContent`, {
         method: "POST",
         headers: { "content-type": "application/json", "x-goog-api-key": key },
         body: JSON.stringify(body),
-        signal: AbortSignal.timeout(i === 0 ? (o.timeoutMs ?? 20_000) : (o.fallbackMs ?? 15_000)),
+        signal: AbortSignal.timeout(Math.min(left(), i === 0 ? (o.timeoutMs ?? 20_000) : (o.fallbackMs ?? 15_000))),
       });
       if (!r.ok) {
         last = `${model}:${r.status}`;

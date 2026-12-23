@@ -12,11 +12,11 @@
 // No GEMINI_API_KEY -> design and content return not_ready; speed and a11y still run.
 // GET -> { ok, ai_ready }
 // deno-lint-ignore-file no-explicit-any
-import { clean, clientIp, config, gemini, geminiKey, hit, newToken, noDash, responder, rest, SB_KEY, SB_URL, sha256 } from "./shared.ts";
+import { clean, clientIp, clientKind, config, gemini, geminiKey, hit, newToken, noDash, responder, rest, SB_KEY, SB_URL, sha256 } from "./shared.ts";
 import { AUDIT_HE, METRIC_HE } from "./site-he.ts";
 import { CHECK_BY_ID } from "https://raw.githubusercontent.com/3ShamrocksStudio/3shamrocksstudio.github.io/bda88d75475a9fe68af5afd60ac2dab49a6e19b5/a11y/engine/engine.ts";
 
-const PER_IP_DAY = 3;
+const PER_DEVICE_DAY = 3, PER_IP_DAY = 15; // one person, and everyone behind one address (see guestlist.ts)
 const GLOBAL_DAY = 75; // one counter for every free AI check, see guestlist.ts
 const BUDGET_MS = 62_000;
 const TEXT_CHARS = 8000;
@@ -357,7 +357,7 @@ async function runDesign(url: string, text: string, psi: any, deadline: number):
   if (psi._full && psi._full.length < 1_800_000) images.push(b64(psi._full));
   let j: any, model = "";
   try {
-    const r = await gemini(designPrompt(url, text, images.length > 1), { schema: DESIGN_SCHEMA, temperature: 0.2, maxTokens: 6000, images, ...gemTimes(deadline) });
+    const r = await gemini(designPrompt(url, text, images.length > 1), { schema: DESIGN_SCHEMA, temperature: 0.2, maxTokens: 6000, images, ...gemTimes(deadline), deadline });
     model = r.model;
     j = JSON.parse(r.text);
   } catch (e) {
@@ -425,7 +425,7 @@ async function runContent(url: string, page: any, psi: any, deadline: number): P
   const img = psi?._full && psi._full.length < 1_800_000 ? psi._full : psi?._shot || null;
   let j: any, model = "";
   try {
-    const r = await gemini(contentPrompt(url, page.text, page.alts, !!img), { schema: CONTENT_SCHEMA, temperature: 0.3, maxTokens: 4000, images: img ? [b64(img)] : [], ...gemTimes(deadline) });
+    const r = await gemini(contentPrompt(url, page.text, page.alts, !!img), { schema: CONTENT_SCHEMA, temperature: 0.3, maxTokens: 4000, images: img ? [b64(img)] : [], ...gemTimes(deadline), deadline });
     model = r.model;
     j = JSON.parse(r.text);
   } catch (e) {
@@ -504,7 +504,8 @@ Deno.serve(async (req) => {
     const cfg = await config();
     const ip = clientIp(req);
     const ipHash = await sha256(`${cfg.ip_salt || ""}:${ip}`);
-    if (await hit(`site:ip:${ipHash}`) > PER_IP_DAY) return R.json({ ok: false, reason: "rate_limited" }, 429);
+    const devHash = await sha256(`${cfg.ip_salt || ""}:${ip}:${clientKind(req)}`);
+    if (await hit(`site:dev:${devHash}`) > PER_DEVICE_DAY || await hit(`site:ip:${ipHash}`) > PER_IP_DAY) return R.json({ ok: false, reason: "rate_limited" }, 429);
     if (await hit("gl:global") > GLOBAL_DAY) return R.json({ ok: false, reason: "busy" }, 429);
 
     const t0 = Date.now(), deadline = t0 + BUDGET_MS;

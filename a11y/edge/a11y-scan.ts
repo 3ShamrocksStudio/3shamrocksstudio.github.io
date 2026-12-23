@@ -11,7 +11,9 @@ declare const EdgeRuntime: { waitUntil(p: Promise<unknown>): void } | undefined;
 
 const SB_URL = Deno.env.get("SUPABASE_URL") || "";
 const SB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
-const FREE_PER_HOUR = 10;
+const FREE_PER_HOUR = 10; // one person
+const FREE_PER_HOUR_IP = 60; // everyone behind one address: an office, or a phone company that puts many people on one
+const MAX_AT_ONCE = 6; // scans in one worker at a time: it gets 2 seconds of processor, and passing that kills every scan in it
 const PAID_PER_HOUR_IP = 90;
 const PAID_PER_KEY_DAY = 60; // 10 full checks a day, each of up to 6 pages of the same site
 const CREDIT_PER_KEY_DAY = 180; // studio credit packs: many client sites a day
@@ -607,7 +609,18 @@ async function runMonitorBatch(): Promise<{ ran: number; results: string[] }> {
 }
 
 // ---------- handler ----------
+let running = 0;
 Deno.serve(async (req) => {
+  if (req.method !== "POST" || new URL(req.url).pathname.replace(/\/+$/, "").endsWith("/cron")) return handle(req);
+  if (running >= MAX_AT_ONCE) return err("busy_now", 503, { retry_after_s: 3 }); // nothing is counted; the page tries again by itself
+  running++;
+  try {
+    return await handle(req);
+  } finally {
+    running--;
+  }
+});
+async function handle(req: Request): Promise<Response> {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   // internal: hourly pg_cron tick. Needs the Vault token; anything else looks like a missing path.
   if (new URL(req.url).pathname.replace(/\/+$/, "").endsWith("/cron")) {
@@ -701,8 +714,10 @@ Deno.serve(async (req) => {
     // brand.com that forwards to brand.co.il is the same customer and the same site
     paid = true;
   } else {
-    const n = await hitCounter("ip:" + ipHash, hour.toISOString());
-    if (n > FREE_PER_HOUR) return err("rate_limited", 429, { limit: FREE_PER_HOUR, retry_after_s: 3600 - (Date.now() - hour.getTime()) / 1000 | 0 });
+    const kind = `${req.headers.get("user-agent") || ""}`.slice(0, 300) + "|" + `${req.headers.get("accept-language") || ""}`.slice(0, 60);
+    const devHash = (await sha256((cfg.ip_salt || "s") + "|" + ip + "|" + (inner ? "" : kind))).slice(0, 32);
+    const n = await hitCounter("dev:" + devHash, hour.toISOString());
+    if (n > FREE_PER_HOUR || await hitCounter("ip:" + ipHash, hour.toISOString()) > FREE_PER_HOUR_IP) return err("rate_limited", 429, { limit: FREE_PER_HOUR, retry_after_s: 3600 - (Date.now() - hour.getTime()) / 1000 | 0 });
   }
 
   // a subscriber takes a page off the weekly watch: no page is fetched and no check is used
@@ -827,4 +842,4 @@ Deno.serve(async (req) => {
     monitor_enabled: monOn,
     monitor_buy_url: monOn ? cfg.monitor_buy_url : null,
   });
-});
+}

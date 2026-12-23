@@ -8,7 +8,7 @@
 // POST { action:'rerun', token, license_key }              -> monthly subscriber: the same method again, with what changed
 // Gemini answers from what it learned; no search tools are sent (not on the free tier).
 // deno-lint-ignore-file no-explicit-any
-import { bindLicense, clean, cleanLicense, clientIp, config, gemini, geminiKey, hit, isToken, newToken, noDash, responder, rest, sha256, verifyLicense } from "./shared.ts";
+import { bindLicense, clean, cleanLicense, clientIp, clientKind, config, gemini, geminiKey, hit, isToken, newToken, noDash, responder, rest, sha256, verifyLicense } from "./shared.ts";
 import { nameMatches, norm, sigTokens } from "./match.ts";
 import { aiChecks, decodeEntities, METHOD_V, ordered, parseRobots, publicView, robotsAllows, score, setWeights, siteChecks, visibleText } from "./method.ts";
 import { checkTarget, safeGet, UA_TOKEN } from "./net.ts";
@@ -24,12 +24,13 @@ async function giveBack(bucket: string): Promise<void> {
   } catch { /* at worst one try stays counted */ }
 }
 
-const PER_IP_DAY = 3;
+const PER_DEVICE_DAY = 3; // one person
+const PER_IP_DAY = 15; // everyone behind one address: an office, or a phone company that puts many people on one
 // The AI plan allows about 100 of these checks a day. All free checks (this one, the website check, the first version)
 // share one counter and stop at 75, so a paying customer always gets a turn.
 const FREE_DAY = 75;
 const PAID_DAY = 25;
-const TRIES_PER_IP_DAY = 8; // failed runs give the check back, but still count here
+const TRIES_PER_IP_DAY = 40; // failed runs give the check back, but still count here
 const UNLOCK_PER_IP_DAY = 10;
 const RERUN_PER_KEY_DAY = 5;
 const SITE_CHARS = 8000;
@@ -133,9 +134,10 @@ function siteText(html: string) {
 }
 
 async function runGuestList(business: string, city: string, field: string, site: URL) {
+  const t0 = Date.now(); // the page waits 140 seconds, the platform allows 150
   const qs = [q1(field, city), q2(field, city), q3(field, city)];
   const qk = qKnow(business, city);
-  const ask = (q: string) => gemini(q, { maxTokens: 4096, timeoutMs: 35_000, fallbackMs: 15_000 }).then((r) => r, (e) => { console.error("guestlist ask failed", String((e as Error)?.message || e).slice(0, 200)); return null; });
+  const ask = (q: string) => gemini(q, { maxTokens: 4096, timeoutMs: 35_000, fallbackMs: 15_000, deadline: t0 + 85_000 }).then((r) => r, (e) => { console.error("guestlist ask failed", String((e as Error)?.message || e).slice(0, 200)); return null; });
   const reading = (async () => {
     const robotsUrl = new URL("/robots.txt", site.origin);
     const rb = await safeGet(robotsUrl, { maxBytes: 256 * 1024, timeoutMs: 6000, accept: "text/plain,*/*;q=0.5" });
@@ -161,7 +163,7 @@ async function runGuestList(business: string, city: string, field: string, site:
 
   let an: any = null;
   try {
-    const r = await gemini(prompt(business, city, field, qs.map((q, i) => [q, answers[i]] as [string, string]), qk, ak, text), { schema: SCHEMA, temperature: 0, maxTokens: 6000, timeoutMs: 30_000, fallbackMs: 20_000 });
+    const r = await gemini(prompt(business, city, field, qs.map((q, i) => [q, answers[i]] as [string, string]), qk, ak, text), { schema: SCHEMA, temperature: 0, maxTokens: 6000, timeoutMs: 30_000, fallbackMs: 20_000, deadline: t0 + 128_000 });
     an = JSON.parse(r.text);
   } catch { an = null; }
 
@@ -256,6 +258,7 @@ Deno.serve(async (req) => {
     try { wOk = setWeights(JSON.parse(cfg.glm_weights || "null")); } catch { /* equal weights */ }
     if (!wOk) console.error("glm_weights missing or invalid: equal weights");
     const ipHash = await sha256(`${cfg.ip_salt || ""}:${clientIp(req)}`);
+    const devHash = await sha256(`${cfg.ip_salt || ""}:${clientIp(req)}:${clientKind(req)}`);
 
     // ----- unlock: email with explicit consent -> full report -----
     if (body?.action === "unlock") {
@@ -332,9 +335,10 @@ Deno.serve(async (req) => {
     const bad = await checkTarget(val.v.site);
     if (bad) return R.json({ ok: false, reason: bad === "dns_failed" ? "dns_failed" : "blocked", field: "website" }, 400);
     if (await hit(`gl:try:${ipHash}`) > TRIES_PER_IP_DAY) return R.json({ ok: false, reason: "rate_limited" }, 429);
-    if (await hit(`gl:ip:${ipHash}`) > PER_IP_DAY) return R.json({ ok: false, reason: "rate_limited" }, 429);
+    if (await hit(`gl:dev:${devHash}`) > PER_DEVICE_DAY || await hit(`gl:ip:${ipHash}`) > PER_IP_DAY) return R.json({ ok: false, reason: "rate_limited" }, 429);
+    const back = () => Promise.all([giveBack(`gl:dev:${devHash}`), giveBack(`gl:ip:${ipHash}`)]);
     if (await hit("gl:global") > FREE_DAY) {
-      await giveBack(`gl:ip:${ipHash}`);
+      await back();
       return R.json({ ok: false, reason: "busy" }, 429);
     }
     const { business, city, field, site } = val.v;
@@ -343,11 +347,11 @@ Deno.serve(async (req) => {
       out = await runGuestList(business, city, field, site);
     } catch (e) {
       console.error("guestlist failed", (e as Error).message);
-      await giveBack(`gl:ip:${ipHash}`);
+      await back();
       return R.json({ ok: false, reason: "ai_unavailable" }, 502);
     }
     if (out.blocked) {
-      await giveBack(`gl:ip:${ipHash}`);
+      await back();
       return R.json({ ok: false, reason: out.blocked === "dns_failed" ? "dns_failed" : "blocked", field: "website" }, 400);
     }
     const id = crypto.randomUUID(), token = newToken();
