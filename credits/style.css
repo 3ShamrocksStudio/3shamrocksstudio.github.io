@@ -292,3 +292,5 @@ footer .wrap a{display:inline-flex;align-items:center;min-height:44px}
 #next>.err{margin-top:16px}.vr .row{margin-top:14px}.stmt .err{margin:0}.rows .mr{display:block;padding-block:16px}
 [hidden]{display:none!important}
 @media(max-width:430px){.dock .wrap{gap:12px}.dock .txt{font-size:14px;letter-spacing:-.01em}}
+@media(max-width:380px){.dock .cw{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+#next>.err.ask{margin:0 0 28px}
