@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0910">
+<meta name="color-scheme" content="dark">
+<title>בדיקת נגישות לאתר: חינם, תוך 20 שניות | 3Shamrocks</title>
+<meta name="description" content="בדיקת נגישות אוטומטית לאתר לפי WCAG 2.x ברמות A/AA (הבסיס של ת״י 5568): ציון, הסבר פשוט לכל בעיה, זיהוי תוסף נגישות והצהרת נגישות. דוח מלא עם תיקונים וטיוטת הצהרת נגישות בעברית ובאנגלית.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://3shamrocks.com/a11y/">
+<link rel="alternate" hreflang="he" href="https://3shamrocks.com/a11y/">
+<link rel="alternate" hreflang="en" href="https://3shamrocks.com/curb/">
+<link rel="alternate" hreflang="x-default" href="https://3shamrocks.com/curb/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="בדיקת נגישות לאתר: חינם, תוך 20 שניות">
+<meta property="og:description" content="בדיקות אוטומטיות לפי WCAG 2.x ברמות A/AA (הבסיס של ת״י 5568), ציון והסבר פשוט לכל בעיה. בלי הבטחות שווא: מה הבדיקה מוצאת, ומה היא לא יכולה לראות.">
+<meta property="og:url" content="https://3shamrocks.com/a11y/">
+<meta property="og:image" content="https://3shamrocks.com/assets/og/og-home.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Rubik:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://use.typekit.net/clg6guu.css">
+<link rel="preconnect" href="https://otkvebgrdiayjnqrytrn.supabase.co">
+<!-- Paid "full report" Offer removed from JSON-LD while paid_enabled is false; restore it when paid_enabled turns true. -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"בדיקת נגישות לאתר | 3Shamrocks","alternateName":"Website accessibility checker","applicationCategory":"WebApplication","operatingSystem":"Any (web)","url":"https://3shamrocks.com/a11y/","inLanguage":["he","en"],"description":"Automated accessibility check of a single web page, based on WCAG 2.x A/AA (the basis of IS 5568), with a paid full report and accessibility statement draft.","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free scan: score and top issues"}],"publisher":{"@type":"Organization","name":"3Shamrocks Studio","url":"https://3shamrocks.com/"}}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0910;--panel:#14121c;--panel-2:#1b1826;--ink:#f6f4ff;--ink-2:#c9c5da;--ink-3:#a6a2b8;
+  --violet:#8239ea;--violet-2:#b07cff;--violet-3:#d9c4ff;--line:#2c2839;
+  --cf-line:#3d3753;--cf-bg:#0f0d16;--cf-ink:#f6f4ff;--cf-ok:#9fe3a0;
+  --crit:#ff9a9a;--ser:#ffbb7a;--mod:#f3dc78;--min:#a9d6ff;--ok:#9fe3a0;
+  --font-d:'Bricolage Grotesque','Rubik',system-ui,sans-serif;--font-b:'Rubik',system-ui,sans-serif;--rad:10px;
+  color-scheme:dark;
+}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-b);font-size:17px;line-height:1.65;overflow-x:hidden}
+a{color:var(--violet-3);text-underline-offset:3px}
+a:hover{color:#fff}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--violet-2);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;inset-inline-start:-9999px;top:8px;z-index:10;background:#fff;color:#000;padding:10px 16px;border-radius:8px;font-weight:700}
+.skip:focus{inset-inline-start:8px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+@media(max-width:600px){.wrap{padding:0 16px}}
+header.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.logo img{height:26px;width:auto}
+nav ul{display:flex;gap:18px;list-style:none;align-items:center;flex-wrap:wrap}
+nav a{color:var(--ink-2);text-decoration:none;font-size:15px}
+nav a:hover{color:#fff;text-decoration:underline}
+.lang-btn{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:4px 14px;font:500 14px var(--font-b);cursor:pointer;min-height:36px}
+.lang-btn:hover{border-color:var(--violet-2)}
+h1,h2,h3{font-family:var(--font-d);line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(32px,6vw,58px);font-weight:800;max-width:15ch}
+h2{font-size:clamp(26px,4vw,38px);font-weight:800;margin-bottom:16px}
+h3{font-size:20px;font-weight:700}
+.hero{padding:64px 0 40px}
+.lede{color:var(--ink-2);font-size:19px;max-width:60ch;margin-top:14px}
+.scan-form{margin-top:30px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:760px}
+.scan-form label{display:block;font-weight:500;margin-bottom:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input[type=text],input[type=email],input[type=tel],input[type=date],textarea{width:100%;background:#0d0c13;color:var(--ink);border:1px solid #4a4560;border-radius:10px;padding:12px 14px;font:inherit;font-size:17px}
+.row input{flex:1 1 260px;width:auto;min-width:0}
+input::placeholder{color:#8f8aa3}
+textarea{min-height:96px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--violet);color:#fff;border:0;border-radius:10px;padding:12px 22px;font:700 17px var(--font-b);cursor:pointer;text-decoration:none;min-height:48px}
+.btn:hover{background:#6f2bd6;color:#fff}
+.btn[disabled]{opacity:.7;cursor:progress}
+.btn.ghost{background:transparent;border:1px solid #4a4560;color:var(--ink)}
+.btn.ghost:hover{border-color:var(--violet-2)}
+.hint{font-size:14px;color:var(--ink-3);margin-top:10px}
+.msg{margin-top:14px;font-weight:500}
+.msg.bad{color:var(--crit)}
+section.block{padding:48px 0;border-top:1px solid var(--line)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.res-head{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+@media(max-width:640px){.res-head{grid-template-columns:1fr}}
+.score{font-family:var(--font-d);font-weight:800;font-size:64px;line-height:1}
+.score small{font-size:22px;color:var(--ink-3);font-weight:700}
+.bar{height:10px;background:#2a2638;border-radius:99px;overflow:hidden;margin-top:10px;width:180px}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--violet-2))}
+.counts{display:flex;gap:10px;flex-wrap:wrap;list-style:none;margin-top:6px}
+.counts li{background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px}
+.sev{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;color:#000}
+.sev.critical{background:var(--crit)}.sev.serious{background:var(--ser)}.sev.moderate{background:var(--mod)}.sev.minor{background:var(--min)}.sev.adv{background:#d9d4ea}.sev.legal{background:#e7c8ff}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+@media(max-width:640px){.facts{grid-template-columns:1fr}}
+.fact{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+.fact strong{display:block;font-size:16px;margin-bottom:4px}
+.issues{list-style:none;display:grid;gap:14px;margin-top:22px}
+.issue{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.issue h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.meta{font-size:14px;color:var(--ink-3);margin-top:4px}
+.issue p{margin-top:8px;color:var(--ink-2)}
+.ex{margin-top:10px;display:grid;gap:6px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px}
+.ex code{display:block;direction:ltr;text-align:left;background:#0d0c13;border:1px solid var(--line);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere;color:#e4e0f4}
+pre{direction:ltr;text-align:left;background:#0d0c13;border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;margin-top:8px;color:#e4e0f4;white-space:pre-wrap;overflow-wrap:anywhere}
+.fix{margin-top:12px;border-inline-start:3px solid var(--violet-2);padding-inline-start:12px}
+.fix strong{color:var(--violet-3)}
+.cta{margin-top:24px;background:linear-gradient(135deg,#1d1530,#14121c);border:1px solid #4b3a74;border-radius:16px;padding:22px}
+.cta ul{margin:10px 0 16px;padding-inline-start:22px;color:var(--ink-2)}
+.lic{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.offers{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.offers{grid-template-columns:1fr}}
+.offer{border:1px solid #4b3a74;border-radius:12px;padding:16px}
+.offer h4{font-size:17px;color:var(--ink-2)}.offer p{margin:6px 0 12px}
+.hist h4{font-size:17px;margin:18px 0 6px;font-family:var(--font-b)}
+.hist-list{list-style:none;display:grid;gap:8px;margin-top:8px}
+.hist-list li{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;color:var(--ink-2)}
+.mini{display:inline-block;width:56px;height:6px;background:#2a2638;border-radius:99px;overflow:hidden;vertical-align:middle;margin-inline-end:8px}
+.mini span{display:block;height:100%;background:var(--violet-2)}
+.lic label{display:block;font-weight:500;margin-bottom:8px}
+.have-key{max-width:760px}
+.have-key .lic{border-top:0;margin-top:0;padding-top:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.field label{display:block;font-weight:500;margin-bottom:6px;font-size:15px}
+.draft-flag{background:#3a2a05;color:#ffe9a8;border:1px solid #7a5b10;border-radius:10px;padding:10px 14px;font-weight:500;margin-bottom:14px}
+.stmt{background:#fff;color:#111;border-radius:12px;padding:24px;margin-top:16px}
+.stmt h3{font-size:22px;margin-bottom:6px}.stmt h4{font-size:17px;margin:14px 0 4px;font-family:var(--font-b)}
+.stmt p,.stmt li{color:#222;font-size:15.5px}
+.stmt ul{padding-inline-start:20px}
+.stmt a{color:#2a1a8a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.cols ul{padding-inline-start:20px;color:var(--ink-2)}
+.cols li{margin:6px 0}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:10px}
+summary{cursor:pointer;font-weight:700;font-size:17px}
+details p{margin-top:10px;color:var(--ink-2)}
+.src{font-size:14px;color:var(--ink-3)}
+.studio{color:var(--ink-2)}
+.guides-list{padding-inline-start:20px;color:var(--ink-2)}
+.guides-list li{margin:6px 0}
+footer.site{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--ink-3);font-size:14px}
+footer.site .wrap{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}
+footer.site a{color:var(--ink-2)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){.btn,.lang-btn{transition:background .15s,border-color .15s}}
+@media print{
+  body{background:#fff;color:#000;font-size:12pt}
+  header.top,footer.site,.hero,.no-print,#about,#faq,#studio,#guides,.cta,.lic,.skip{display:none!important}
+  section.block{border:0;padding:0}
+  .panel,.issue,.fact{background:#fff;border:1px solid #bbb;color:#000;break-inside:avoid}
+  .issue p,.meta,.fact,.counts li{color:#000}
+  .ex code,pre{background:#f4f4f4;color:#000;border-color:#ccc}
+  .score small{color:#333}
+  :root{--cf-line:#bbb;--cf-bg:#f4f4f4;--cf-ink:#000;--cf-ok:#1b6b1e}
+  .counts li{background:#fff;border-color:#bbb}
+  body.print-stmt #res-title,body.print-stmt #res-body,body.print-stmt #stmt-wrap>section,body.print-stmt .actions{display:none!important}
+  body.print-stmt .stmt{break-before:auto}
+  body.print-stmt .stmt+.stmt{break-before:page}
+  body.print-report #stmt-wrap{display:none!important}
+  .stmt{padding:0}
+  a{color:#000}
+}
+
+@font-face{font-family:"3S Meruba";src:url("/3sds/signs-of-life/3S-Meruba-Black.woff2?v=24") format("woff2");font-weight:900;font-display:swap}
+.hx-top{background:#22398F;border-bottom:0}
+.hx-top nav a{color:#EFE5C8;font:500 16px "forma-djr-text","Rubik",sans-serif}
+.hx-top nav a:hover{color:#E0A02A}
+.hx{background:#22398F;color:#EFE5C8;padding:46px 0 0;position:relative}
+.hx .wrap.hx-grid{max-width:1240px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:center;padding-bottom:64px}
+.hx-h{font:900 clamp(46px,6.4vw,98px)/.95 "3S Meruba",sans-serif;letter-spacing:0;max-width:none;color:#EFE5C8}
+.hx-h span{display:block}
+.hx-h .hx-y{color:#E0A02A;font-size:.56em;margin-top:.32em}
+.hx-lede{font:400 20px/1.55 "forma-djr-text","Rubik",sans-serif;color:#EFE5C8;max-width:34em;margin-top:22px}
+.hx .scan-form{background:none;border:0;padding:0;margin-top:28px;max-width:640px;border-radius:0}
+.hx .scan-form label{color:#EFE5C8;font:500 16px "forma-djr-text","Rubik",sans-serif}
+.hx .scan-form input[type=text]{background:#EFE5C8;color:#151413;border:3px solid #151413;border-radius:0;min-height:60px;font-size:19px}
+.hx .scan-form input::placeholder{color:#6d6656}
+.hx .btn{background:#151413;color:#EFE5C8;border-radius:0;min-height:60px;padding:0 26px 0 30px;font:900 24px/1 "3S Meruba",sans-serif;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);gap:14px}
+.hx .btn::before{content:"";width:12px;height:26px;background:#7381BC;box-shadow:inset 0 0 0 2px #EFE5C8}
+.hx .btn:hover{background:#151413;color:#E0A02A;transform:translateY(2px)}
+.hx .hint,.hx-std{color:#d9d2bb;font:400 15px/1.5 "forma-djr-text","Rubik",sans-serif;margin-top:12px}
+.hx .msg{color:#EFE5C8}
+.hx .have-key{margin-top:16px;color:#EFE5C8;background:none;border:0}
+.hx .have-key summary{color:#EFE5C8;font:500 15px "forma-djr-text","Rubik",sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.hx .have-key input[type=text]{background:#EFE5C8;color:#151413;border:3px solid #151413;border-radius:0}
+.hx-res{margin:0;justify-self:center;width:100%;max-width:440px}
+.hx-card{position:relative;background:#EFE5C8;color:#151413;padding:64px 30px 0;clip-path:polygon(64px 0,calc(100% - 64px) 0,100% 64px,100% 100%,0 100%,0 64px);box-shadow:inset 0 0 0 4px #151413}
+.hx-card::before{content:"";position:absolute;inset:0;border:4px solid #151413;clip-path:inherit;pointer-events:none}
+.hx-hole{position:absolute;top:22px;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#22398F;box-shadow:0 0 0 4px #151413}
+.hx-sc{display:flex;align-items:baseline;gap:12px;justify-content:center;direction:ltr}
+.hx-sc b{font:900 112px/.9 "3S Meruba",sans-serif;color:#AE3320}
+.hx-sc span{font:900 22px/1 "3S Meruba",sans-serif}
+.hx-rows{list-style:none;margin:22px 0 26px;padding:0}
+.hx-rows li{display:flex;align-items:center;gap:12px;padding:11px 0 11px 0;border-top:2px solid #151413;font:500 16px/1.3 "forma-djr-text","Rubik",sans-serif}
+.hx-rows li::before{content:"";width:10px;align-self:stretch;flex:none}
+.hx-rows li.c1::before{background:#AE3320}.hx-rows li.c2::before{background:#E0A02A}.hx-rows li.c4::before{background:#3A9A5C}
+.hx-rows li b{margin-inline-start:auto;font:900 26px/1 "3S Meruba",sans-serif}
+.hx-perf{height:24px;margin:0 -30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='24'%3E%3Cpath d='M0 12H190' stroke='%23151413' stroke-width='2' stroke-dasharray='7 5'/%3E%3Cpath d='M250 12H440' stroke='%23151413' stroke-width='2' stroke-dasharray='7 5'/%3E%3Cpath d='M190 12H200L207 2L216 22L223 7L229 12H250' fill='none' stroke='%23151413' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 24px no-repeat}
+.hx-foot{display:flex;align-items:center;gap:14px;margin:0 -30px;padding:14px 26px;background:#22398F;color:#EFE5C8;font:900 22px/1 "3S Meruba",sans-serif;box-shadow:inset 0 0 0 4px #151413}
+.hx-t{width:30px;height:auto;flex:none}
+.hx-res figcaption{margin-top:14px;font:400 14px/1.45 "forma-djr-text","Rubik",sans-serif;color:#d9d2bb;text-align:center}
+.hx-strip{height:44px;background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='16'%3E%3Cpath d='M0 8H140' stroke='%23151413' stroke-width='2' stroke-dasharray='7 5'/%3E%3Cpath d='M180 8H320' stroke='%23151413' stroke-width='2' stroke-dasharray='7 5'/%3E%3Cpath d='M140 8H148L153 1L160 15L165 4L169 8H180' fill='none' stroke='%23151413' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x 0 0/320px 16px,
+ linear-gradient(#EFE5C8 0 16px,#22398F 16px 22px,#EFE5C8 22px 24px,#AE3320 24px 30px,#EFE5C8 30px 32px,#E0A02A 32px 37px,#EFE5C8 37px 38px,#3A9A5C 38px 44px)}
+@media(max-width:900px){
+ .hx .wrap.hx-grid{grid-template-columns:1fr;gap:40px;padding-bottom:48px}
+ .hx-h{font-size:clamp(44px,12vw,64px)}
+ .hx-lede{font-size:18px}
+ .hx .btn{width:100%}
+ .hx-sc b{font-size:88px}
+ .hx-top nav ul{gap:14px}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://3shamrocks.com/a11y/#faq", "inLanguage": "he", "mainEntity": [{"@type": "Question", "name": "האם העסק שלי חייב אתר נגיש בישראל?", "acceptedAnswer": {"@type": "Answer", "text": "אתר שנותן שירות לציבור נדרש לעמוד בתקנות הנגישות לשירות (תקן ישראלי 5568, שמבוסס על WCAG 2.0 ברמה AA) ולפרסם הצהרת נגישות. יש פטורים מסוימים, למשל לעסקים קטנים מאוד."}}, {"@type": "Question", "name": "מה הסיכון אם האתר לא נגיש?", "acceptedAnswer": {"@type": "Answer", "text": "החוק מאפשר לבית המשפט לפסוק פיצוי של עד 50,000 ₪ (צמוד למדד) בלי הוכחת נזק, ויש גם אכיפה של נציבות שוויון זכויות לאנשים עם מוגבלות."}}, {"@type": "Question", "name": "אני מוכר לאירופה. מה זה ה-EAA?", "acceptedAnswer": {"@type": "Answer", "text": "חוק הנגישות האירופי (European Accessibility Act, Directive 2019/882) חל מ-28 ביוני 2025 על מוצרים ושירותים לצרכנים, כולל מסחר מקוון, גם לעסקים מחוץ לאיחוד שמוכרים לצרכנים בו. מיקרו-עסקים (פחות מ-10 עובדים ומחזור שנתי או מאזן של עד 2 מיליון אירו) פטורים בתחום השירותים."}}, {"@type": "Question", "name": "ובארצות הברית?", "acceptedAnswer": {"@type": "Answer", "text": "בארה\"ב הוגשו ב-2025 כ-5,000 תביעות על נגישות דיגיטלית לפי חוק ה-ADA, רובן נגד אתרי מסחר."}}, {"@type": "Question", "name": "יש לי תוסף נגישות. זה לא מספיק?", "acceptedAnswer": {"@type": "Answer", "text": "לא. תוסף (וידג'ט) משנה את התצוגה, אבל לא מתקן את הקוד שמתחת: תמונה בלי alt או טופס בלי תוויות נשארים כאלה. ב-2025 רשות הסחר הפדרלית בארה\"ב (FTC) חייבה את accessiBe לשלם מיליון דולר על טענות מטעות שהכלי שלה הופך כל אתר לעומד בהנחיות WCAG."}}, {"@type": "Question", "name": "האם הבדיקה הזו היא אישור שהאתר שלי עומד בחוק?", "acceptedAnswer": {"@type": "Answer", "text": "לא. היא מראה מה הבדיקות האוטומטיות מצאו בעמוד אחד, ועוזרת לתעדף תיקונים. היא לא מחליפה בדיקה ידנית מלאה, ולא ייעוץ משפטי."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">דלג לתוכן הראשי</a>
+<header class="top hx-top">
+  <div class="wrap">
+    <a class="logo" href="https://3shamrocks.com/"><img src="../assets/studio/3shamrocks.png" alt="3Shamrocks Studio" width="905" height="133"></a>
+    <nav aria-label="ראשי">
+      <ul>
+        <li><a href="#about">מה הבדיקה יודעת</a></li>
+        <li><a href="#faq">חוק ושאלות</a></li>
+        <li><a href="/curb/" lang="en">English</a></li>
+        <li hidden><button type="button" class="lang-btn" id="lang-btn" lang="en" hidden>English</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero hx" id="check">
+    <div class="wrap hx-grid">
+      <div class="hx-copy">
+        <h1 class="hx-h"><span>בדיקת נגישות</span> <span>לאתר שלכם</span> <span class="hx-y">חינם, תוך 20 שניות</span></h1>
+        <p class="hx-lede">מדביקים כתובת, ומקבלים ציון, את הבעיות החמורות בעמוד והסבר פשוט למה כל אחת מפריעה לאנשים עם מוגבלות.</p>
+        <form class="scan-form" id="scan-form" novalidate>
+        <label for="url" data-i18n="urlLabel">כתובת האתר לבדיקה</label>
+        <div class="row">
+          <input type="text" id="url" name="url" inputmode="url" autocomplete="url" spellcheck="false" dir="ltr" placeholder="example.co.il" aria-describedby="url-hint" required>
+          <button class="btn" type="submit" id="scan-btn" data-i18n="scanBtn">בדקו עכשיו</button>
+        </div>
+        <p class="hint" id="url-hint" data-i18n="urlHint">בודקים עמוד אחד (הכתובת שהזנתם). זה לא ייעוץ משפטי ולא תעודת עמידה בתקן.</p>
+        <p class="msg" id="scan-msg" role="status" aria-live="polite"></p>
+      </form>
+      <details class="have-key" id="have-key">
+        <summary data-i18n="hkTitle">כבר קניתם? פתחו כאן את הדוח</summary>
+        <form id="hk-form" class="lic" novalidate>
+          <label for="hk-url" data-i18n="hkSite">כתובת האתר שהמפתח נקנה בשבילו</label>
+          <div class="row"><input type="text" id="hk-url" inputmode="url" autocomplete="off" spellcheck="false" dir="ltr" placeholder="example.co.il" aria-describedby="hk-msg"></div>
+          <label for="hk-key" data-i18n="hkKey" style="margin-top:12px">המפתח מהמייל של Gumroad</label>
+          <div class="row"><input type="text" id="hk-key" autocomplete="off" spellcheck="false" dir="ltr" aria-describedby="hk-msg"><button class="btn" type="submit" id="hk-btn" data-i18n="licBtn">פתיחת הדוח המלא</button></div>
+          <p class="hint" data-i18n="hkHelp">לא מוצאים את המפתח, או שמשהו לא נפתח? השיבו למייל של Gumroad או כתבו ל-dave@3shamrocks.com. בדרך כלל אני עונה תוך 2 ימי עבודה.</p>
+          <p class="msg" id="hk-msg" role="status" aria-live="polite"></p>
+        </form>
+      </details>
+        <p class="hx-std">בלי הרשמה. בדיקות אוטומטיות לפי WCAG 2.x ברמות A/AA, הבסיס של תקן ישראלי 5568.</p>
+      </div>
+      <figure class="hx-res" aria-label="דוגמה לתוצאה: בדיקה אמיתית של דף בית בחנות אונליין ישראלית, ציון 54 מתוך 100">
+        <div class="hx-card">
+          <span class="hx-hole" aria-hidden="true"></span>
+          <div class="hx-sc"><b>54</b><span>מתוך 100</span></div>
+          <ul class="hx-rows">
+            <li class="c1"><span>תמונות בלי טקסט חלופי</span><b>34</b></li>
+            <li class="c2"><span>המקלדת נוחתת על פריטים מוסתרים</span><b>50</b></li>
+            <li class="c2"><span>אי אפשר להגדיל בצביטה בנייד</span><b>1</b></li>
+            <li class="c4"><span>שפת הדף מוגדרת</span><b aria-label="עבר">✓</b></li>
+          </ul>
+          <div class="hx-perf" aria-hidden="true"></div>
+          <div class="hx-foot"><svg class="hx-t" viewBox="0 0 60 94" aria-hidden="true"><path d="M13 0H47L60 13V94H0V13Z" fill="#EFE5C8" stroke="#151413" stroke-width="4"/><circle cx="30" cy="14" r="5.5" fill="#EFE5C8" stroke="#151413" stroke-width="3"/><text x="30" y="52" text-anchor="middle" font-family="'3S Meruba'" font-weight="900" font-size="23" fill="#151413">3S</text><path d="M0 64.5H19M41 64.5H60" stroke="#151413" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="2" y="67" width="56" height="25" fill="#22398F"/><path d="M13 0H47L60 13V94H0V13Z" fill="none" stroke="#151413" stroke-width="4"/><path d="M19 64.5H23L26.5 54L31 89L34.5 59L37.5 64.5H41" fill="none" stroke="#EFE5C8" stroke-width="5" stroke-linejoin="round"/><path d="M19 64.5H23L26.5 54L31 89L34.5 59L37.5 64.5H41" fill="none" stroke="#151413" stroke-width="2.4" stroke-linejoin="round"/></svg><span>בדיקת נגישות</span></div>
+        </div>
+        <figcaption>בדיקה אמיתית של דף הבית בחנות אונליין ישראלית, 30 בנובמבר 2026. בלי השם.</figcaption>
+      </figure>
+    </div>
+    <div class="hx-strip" aria-hidden="true"></div>
+  </section>
+
+  <section class="block" id="results" hidden aria-labelledby="res-title" tabindex="-1">
+    <div class="wrap">
+      <h2 id="res-title" data-i18n="resTitle">תוצאות הבדיקה</h2>
+      <div id="res-body"></div>
+      <div id="stmt-wrap" hidden></div>
+    </div>
+  </section>
+
+  <section class="block" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <h2 id="about-title" data-i18n="aboutTitle">מה הבדיקה יכולה להגיד לכם, ומה לא</h2>
+      <div class="cols">
+        <div class="panel">
+          <h3 data-i18n="canTitle">מה היא בודקת</h3>
+          <ul>
+            <li data-i18n="can1">את קוד ה-HTML של העמוד: תמונות בלי טקסט חלופי, שדות טופס בלי תווית, כפתורים וקישורים בלי שם, מבנה כותרות, שפה וכיווניות, זום חסום, iframe בלי כותרת, ARIA שגוי ועוד.</li>
+            <li data-i18n="can2">אם יש קישור להצהרת נגישות, ואם מותקן באתר תוסף נגישות (כמו accessiBe, UserWay, EqualWeb, נגיש בקליק).</li>
+            <li data-i18n="can3">ניגודיות צבעים, רק כשהצבעים כתובים ישירות בקוד העמוד.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="cantTitle">מה היא לא יכולה לראות</h3>
+          <ul>
+            <li data-i18n="cant1">בדיקות אוטומטיות מוצאות רק חלק מבעיות הנגישות. לא נבדקים: ניווט מלא במקלדת, חוויה עם קורא מסך, איכות הטקסט החלופי, הבנת התוכן, וידאו ומסמכים.</li>
+            <li data-i18n="cant2">תוכן שנבנה ב-JavaScript אחרי טעינת העמוד, ועיצוב שמגיע מקובצי CSS. באתרים כאלה התוצאה חלקית, ואגיד לכם את זה.</li>
+            <li data-i18n="cant3">ציון גבוה לא אומר שהאתר עומד בתקן, וזו לא חוות דעת משפטית. כדי לדעת באמת צריך גם בדיקה ידנית.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="hint" data-i18n="scoreHow">איך מחושב הציון: מתחילים מ-100. כל בדיקת WCAG (רמות A/AA) שנכשלה מורידה לפי חומרה: קריטי 10, חמור 6, בינוני 3, קל 1 (פי 1.5 אם הבעיה מופיעה 10 פעמים או יותר). המינימום הוא 0. המלצות (best practice ו-AAA) והצהרת הנגישות מוצגות בנפרד ולא משפיעות על הציון.</p>
+    </div>
+  </section>
+
+  <section class="block" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title" data-i18n="faqTitle">חוק נגישות אתרים: שאלות קצרות</h2>
+      <details>
+        <summary data-i18n="q1">האם העסק שלי חייב אתר נגיש בישראל?</summary>
+        <p data-i18n="a1">אתר שנותן שירות לציבור נדרש לעמוד בתקנות הנגישות לשירות (תקן ישראלי 5568, שמבוסס על WCAG 2.0 ברמה AA) ולפרסם הצהרת נגישות. יש פטורים מסוימים, למשל לעסקים קטנים מאוד.</p>
+        <p class="src"><span data-i18n="srcLabel">מקור:</span> <a href="https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%92%D7%A9%D7%AA_%D7%90%D7%AA%D7%A8%D7%99_%D7%90%D7%99%D7%A0%D7%98%D7%A8%D7%A0%D7%98_%D7%95%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%95%D7%AA_%D7%9C%D7%90%D7%A0%D7%A9%D7%99%D7%9D_%D7%A2%D7%9D_%D7%9E%D7%95%D7%92%D7%91%D7%9C%D7%95%D7%AA" target="_blank" rel="noopener">כל זכות: הנגשת אתרי אינטרנט ואפליקציות<span class="sr-only" data-i18n="newTab"> (נפתח בחלון חדש)</span></a></p>
+      </details>
+      <details>
+        <summary data-i18n="q2">מה הסיכון אם האתר לא נגיש?</summary>
+        <p data-i18n="a2">החוק מאפשר לבית המשפט לפסוק פיצוי של עד 50,000 ₪ (צמוד למדד) בלי הוכחת נזק, ויש גם אכיפה של נציבות שוויון זכויות לאנשים עם מוגבלות.</p>
+        <p class="src"><span data-i18n="srcLabel">מקור:</span> <a href="https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%92%D7%A9%D7%AA_%D7%90%D7%AA%D7%A8%D7%99_%D7%90%D7%99%D7%A0%D7%98%D7%A8%D7%A0%D7%98_%D7%95%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%95%D7%AA_%D7%9C%D7%90%D7%A0%D7%A9%D7%99%D7%9D_%D7%A2%D7%9D_%D7%9E%D7%95%D7%92%D7%91%D7%9C%D7%95%D7%AA" target="_blank" rel="noopener">כל זכות<span class="sr-only" data-i18n="newTab"> (נפתח בחלון חדש)</span></a></p>
+      </details>
+      <details>
+        <summary data-i18n="q3">אני מוכר לאירופה. מה זה ה-EAA?</summary>
+        <p data-i18n="a3">חוק הנגישות האירופי (European Accessibility Act, Directive 2019/882) חל מ-28 ביוני 2025 על מוצרים ושירותים לצרכנים, כולל מסחר מקוון, גם לעסקים מחוץ לאיחוד שמוכרים לצרכנים בו. מיקרו-עסקים (פחות מ-10 עובדים ומחזור שנתי או מאזן של עד 2 מיליון אירו) פטורים בתחום השירותים.</p>
+        <p class="src"><span data-i18n="srcLabel">מקור:</span> <a href="https://eur-lex.europa.eu/eli/dir/2019/882/oj" target="_blank" rel="noopener" lang="en">EUR-Lex: Directive (EU) 2019/882<span class="sr-only" data-i18n="newTab"> (נפתח בחלון חדש)</span></a></p>
+      </details>
+      <details>
+        <summary data-i18n="q4">ובארצות הברית?</summary>
+        <p data-i18n="a4">בארה"ב הוגשו ב-2025 כ-5,000 תביעות על נגישות דיגיטלית לפי חוק ה-ADA, רובן נגד אתרי מסחר.</p>
+        <p class="src"><span data-i18n="srcLabel">מקור:</span> <a href="https://info.usablenet.com/2025-year-end-digital-accessibility-lawsuit-report-plain-text" target="_blank" rel="noopener" lang="en">UsableNet 2025 year-end report<span class="sr-only" data-i18n="newTab"> (נפתח בחלון חדש)</span></a></p>
+      </details>
+      <details>
+        <summary data-i18n="q5">יש לי תוסף נגישות. זה לא מספיק?</summary>
+        <p data-i18n="a5">לא. תוסף (וידג'ט) משנה את התצוגה, אבל לא מתקן את הקוד שמתחת: תמונה בלי alt או טופס בלי תוויות נשארים כאלה. ב-2025 רשות הסחר הפדרלית בארה"ב (FTC) חייבה את accessiBe לשלם מיליון דולר על טענות מטעות שהכלי שלה הופך כל אתר לעומד בהנחיות WCAG.</p>
+        <p class="src"><span data-i18n="srcLabel">מקור:</span> <a href="https://techcrunch.com/2025/01/03/ftc-orders-ai-accessibility-startup-accessibe-to-pay-1m-for-misleading-advertising/" target="_blank" rel="noopener" lang="en">TechCrunch, 3 Jan 2025<span class="sr-only" data-i18n="newTab"> (נפתח בחלון חדש)</span></a></p>
+      </details>
+      <details>
+        <summary data-i18n="q6">האם הבדיקה הזו היא אישור שהאתר שלי עומד בחוק?</summary>
+        <p data-i18n="a6">לא. היא מראה מה הבדיקות האוטומטיות מצאו בעמוד אחד, ועוזרת לתעדף תיקונים. היא לא מחליפה בדיקה ידנית מלאה, ולא ייעוץ משפטי.</p>
+        <p class="src"><span data-i18n="srcLabel">מקור:</span> <a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener" lang="en">W3C: WCAG<span class="sr-only" data-i18n="newTab"> (נפתח בחלון חדש)</span></a></p>
+      </details>
+      <h3 data-i18n="afterBuy" style="margin:28px 0 12px">אחרי הקנייה</h3>
+      <details>
+        <summary data-i18n="q7">קניתי, והמפתח לא נמצא או לא נפתח. מה עושים?</summary>
+        <p data-i18n="a7">חפשו "Gumroad" במייל, גם בספאם. המפתח לא שם? אפשר למצוא אותו ב-Gumroad עם המייל שאיתו שילמתם. הדביקו אותו בדיוק כמו שהוא, עם אותו אתר שבשבילו קניתם. עדיין לא נפתח? כתבו לי ל-dave@3shamrocks.com עם כתובת האתר, ואני אסדר את זה.</p>
+        <p class="src"><a href="https://gumroad.com/license-key-lookup" target="_blank" rel="noopener"><span data-i18n="a7l">למצוא את המפתח ב-Gumroad</span><span class="sr-only" data-i18n="newTab"> (נפתח בחלון חדש)</span></a></p>
+      </details>
+      <details>
+        <summary data-i18n="q8">איך מפסיקים את המעקב החודשי?</summary>
+        <p data-i18n="a8">בקבלה של Gumroad לוחצים על "subscription settings" ומבטלים. המעקב ממשיך עד סוף החודש ששילמתם עליו.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="block" id="studio" aria-labelledby="studio-title">
+    <div class="wrap">
+      <h2 id="studio-title" data-i18n="studioTitle">צריכים מישהו שיתקן?</h2>
+      <p class="studio" data-i18n="studioText">ב-3Shamrocks Studio אני מתקן נגישות מהשורש: ברכיבים ובמערכת העיצוב של המוצר, כך שהתיקון לא נשבר בגרסה הבאה.</p>
+      <p class="studio"><a href="mailto:dave@3shamrocks.com?subject=Accessibility%20fixes" data-i18n="studioLink">כתבו לי: dave@3shamrocks.com</a></p>
+    </div>
+  </section>
+
+  <section class="block" id="guides" aria-labelledby="guides-title">
+    <div class="wrap">
+      <h2 id="guides-title" data-i18n="guidesTitle">מדריכים</h2>
+      <ul class="guides-list">
+        <li><a href="accessibility-statement-guide.html" data-href-he="accessibility-statement-guide.html" data-href-en="accessibility-statement-guide-en.html" data-i18n="g1">איך כותבים הצהרת נגישות לאתר</a></li>
+        <li><a href="accessibility-widget.html" data-href-he="accessibility-widget.html" data-href-en="accessibility-widget-en.html" data-i18n="g2">תוסף נגישות לאתר: האם זה מספיק?</a></li>
+        <li><a href="free-accessibility-check.html" data-href-he="free-accessibility-check.html" data-href-en="free-accessibility-check-en.html" data-i18n="g3">מה בדיקת נגישות אוטומטית מוצאת, ומה לא</a></li>
+        <li><a href="website-accessibility-law-israel.html" data-href-he="website-accessibility-law-israel.html" data-href-en="website-accessibility-law-israel-en.html" data-i18n="g4">מי חייב להנגיש אתר בישראל, ומי פטור</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>&copy; 2026 <a href="https://3shamrocks.com/">3Shamrocks Studio</a> (Dave Markovich). All rights reserved. · <span data-i18n="privacy">אני שומר את שם האתר שנבדק והציון. כדי להגביל את מספר הבדיקות אני שומר גם גיבוב (hash) חד-כיווני עם מלח של כתובת ה-IP, לכ-3 ימים. למי שקנה דוח אני שומר גיבוב של מפתח הרישיון ואת האתר שהוא משויך אליו. למנויי המעקב אני שומר גם את כתובות העמודים שבמעקב, ובכל בדיקה רק תאריך, ציון, מספר הבעיות מכל סוג וגרסת הבודק. את מפתח המנוי אני שומר מוצפן, רק כדי לוודא מול Gumroad שהמנוי עדיין פעיל, ומוחק אותו בבדיקה השבועית הראשונה אחרי שהמנוי מסתיים; ההיסטוריה נמחקת 90 יום אחרי סוף המנוי. בלי שמות ובלי כתובות מייל.</span></p>
+    <p><a href="accessibility-statement.html" data-i18n="stmtLink">הצהרת נגישות</a></p>
+  </div>
+</footer>
+
+<script src="/js/curb-full.js?v=4"></script>
+<script>
+(function(){
+"use strict";
+var API="https://otkvebgrdiayjnqrytrn.supabase.co/functions/v1/a11y-scan";
+var T={
+he:{skip:"דלג לתוכן הראשי",navLabel:"ראשי",navCheck:"בדיקה",navAbout:"מה הבדיקה יודעת",navFaq:"חוק ושאלות",h1:"בדיקת נגישות לאתר: עיצוב טוב עובד לכולם",
+lede:"כלי חינמי של 3Shamrocks Studio, סטודיו לעיצוב מותג ומוצר. מדביקים כתובת, ומקבלים ציון, את הבעיות החמורות בעמוד והסבר פשוט למה כל אחת מפריעה לאנשים עם מוגבלות. בדיקות אוטומטיות לפי WCAG 2.x ברמות A/AA (הבסיס של תקן ישראלי 5568), בלי הרשמה.",
+urlLabel:"כתובת האתר לבדיקה",scanBtn:"בדקו עכשיו",urlHint:"בודקים עמוד אחד (הכתובת שהזנתם). זה לא ייעוץ משפטי ולא תעודת עמידה בתקן.",resTitle:"תוצאות הבדיקה",
+aboutTitle:"מה הבדיקה יכולה להגיד לכם, ומה לא",canTitle:"מה היא בודקת",
+can1:"את קוד ה-HTML של העמוד: תמונות בלי טקסט חלופי, שדות טופס בלי תווית, כפתורים וקישורים בלי שם, מבנה כותרות, שפה וכיווניות, זום חסום, iframe בלי כותרת, ARIA שגוי ועוד.",
+can2:"אם יש קישור להצהרת נגישות, ואם מותקן באתר תוסף נגישות (כמו accessiBe, UserWay, EqualWeb, נגיש בקליק).",can3:"ניגודיות צבעים, רק כשהצבעים כתובים ישירות בקוד העמוד.",
+cantTitle:"מה היא לא יכולה לראות",cant1:"בדיקות אוטומטיות מוצאות רק חלק מבעיות הנגישות. לא נבדקים: ניווט מלא במקלדת, חוויה עם קורא מסך, איכות הטקסט החלופי, הבנת התוכן, וידאו ומסמכים.",
+cant2:"תוכן שנבנה ב-JavaScript אחרי טעינת העמוד, ועיצוב שמגיע מקובצי CSS. באתרים כאלה התוצאה חלקית, ואגיד לכם את זה.",cant3:"ציון גבוה לא אומר שהאתר עומד בתקן, וזו לא חוות דעת משפטית. כדי לדעת באמת צריך גם בדיקה ידנית.",
+scoreHow:"איך מחושב הציון: מתחילים מ-100. כל בדיקת WCAG (רמות A/AA) שנכשלה מורידה לפי חומרה: קריטי 10, חמור 6, בינוני 3, קל 1 (פי 1.5 אם הבעיה מופיעה 10 פעמים או יותר). המינימום הוא 0. המלצות (best practice ו-AAA) והצהרת הנגישות מוצגות בנפרד ולא משפיעות על הציון.",
+faqTitle:"חוק נגישות אתרים: שאלות קצרות",q1:"האם העסק שלי חייב אתר נגיש בישראל?",a1:"אתר שנותן שירות לציבור נדרש לעמוד בתקנות הנגישות לשירות (תקן ישראלי 5568, שמבוסס על WCAG 2.0 ברמה AA) ולפרסם הצהרת נגישות. יש פטורים מסוימים, למשל לעסקים קטנים מאוד.",
+q2:"מה הסיכון אם האתר לא נגיש?",a2:"החוק מאפשר לבית המשפט לפסוק פיצוי של עד 50,000 ₪ (צמוד למדד) בלי הוכחת נזק, ויש גם אכיפה של נציבות שוויון זכויות לאנשים עם מוגבלות.",
+q3:"אני מוכר לאירופה. מה זה ה-EAA?",a3:"חוק הנגישות האירופי (European Accessibility Act, Directive 2019/882) חל מ-28 ביוני 2025 על מוצרים ושירותים לצרכנים, כולל מסחר מקוון, גם לעסקים מחוץ לאיחוד שמוכרים לצרכנים בו. מיקרו-עסקים (פחות מ-10 עובדים ומחזור שנתי או מאזן של עד 2 מיליון אירו) פטורים בתחום השירותים.",
+q4:"ובארצות הברית?",a4:"בארה\"ב הוגשו ב-2025 כ-5,000 תביעות על נגישות דיגיטלית לפי חוק ה-ADA, רובן נגד אתרי מסחר.",
+q5:"יש לי תוסף נגישות. זה לא מספיק?",a5:"לא. תוסף (וידג'ט) משנה את התצוגה, אבל לא מתקן את הקוד שמתחת: תמונה בלי alt או טופס בלי תוויות נשארים כאלה. ב-2025 רשות הסחר הפדרלית בארה\"ב (FTC) חייבה את accessiBe לשלם מיליון דולר על טענות מטעות שהכלי שלה הופך כל אתר לעומד בהנחיות WCAG.",
+q6:"האם הבדיקה הזו היא אישור שהאתר שלי עומד בחוק?",a6:"לא. היא מראה מה הבדיקות האוטומטיות מצאו בעמוד אחד, ועוזרת לתעדף תיקונים. היא לא מחליפה בדיקה ידנית מלאה, ולא ייעוץ משפטי.",
+srcLabel:"מקור:",newTab:" (נפתח בחלון חדש)",studioTitle:"צריכים מישהו שיתקן?",studioText:"ב-3Shamrocks Studio אני מתקן נגישות מהשורש: ברכיבים ובמערכת העיצוב של המוצר, כך שהתיקון לא נשבר בגרסה הבאה.",
+studioLink:"כתבו לי: dave@3shamrocks.com",guidesTitle:"מדריכים",g1:"איך כותבים הצהרת נגישות לאתר",g2:"תוסף נגישות לאתר: האם זה מספיק?",g3:"מה בדיקת נגישות אוטומטית מוצאת, ומה לא",g4:"מי חייב להנגיש אתר בישראל, ומי פטור",privacy:"אני שומר את שם האתר שנבדק והציון. כדי להגביל את מספר הבדיקות אני שומר גם גיבוב (hash) חד-כיווני עם מלח של כתובת ה-IP, לכ-3 ימים. למי שקנה דוח אני שומר גיבוב של מפתח הרישיון ואת האתר שהוא משויך אליו. למנויי המעקב אני שומר גם את כתובות העמודים שבמעקב, ובכל בדיקה רק תאריך, ציון, מספר הבעיות מכל סוג וגרסת הבודק. את מפתח המנוי אני שומר מוצפן, רק כדי לוודא מול Gumroad שהמנוי עדיין פעיל, ומוחק אותו בבדיקה השבועית הראשונה אחרי שהמנוי מסתיים; ההיסטוריה נמחקת 90 יום אחרי סוף המנוי. בלי שמות ובלי כתובות מייל. את הביקורים והלחיצות בעמוד אני סופר בלי עוגיות, בלי כתובת IP ובלי מזהה: רק העמוד, שם האתר שממנו הגעתם, נייד או מחשב, והשפה.",stmtLink:"הצהרת נגישות",
+monTitle:"מעקב נגישות חודשי",monPrice:"12 דולר לחודש לאתר אחד. אפשר לבטל בכל זמן.",monL1:"כל מה שיש בדוח המלא, לאותו אתר",monL2:"פעם בשבוע אני בודק שוב עד 6 עמודים באתר שלכם, אוטומטית, מהשרת שלי",monL3:"״האתר שלכם לאורך זמן״: הציון בכל בדיקה, ומה תוקן ומה חדש",monL4:"בלי דוחות במייל: כדי לראות את ההיסטוריה חוזרים לדף הזה ובודקים את האתר עם המפתח",monBtn:"להרשמה למעקב החודשי",
+monHint:"המעקב הוא על עד 6 עמודים באתר (הראשונים שתבדקו עם המפתח), באותן בדיקות אוטומטיות ועם אותן מגבלות. זה לא ייעוץ משפטי ולא אישור עמידה בתקן.",licHintMon:"Gumroad שולח לכם את המפתח במייל אחרי הרכישה, של הדוח או של המעקב. מפתח אחד מתאים לאתר אחד.",
+histTitle:"האתר שלכם לאורך זמן",histWatch:"העמוד שאני עוקב אחריו:",histNext:"הבדיקה האוטומטית הבאה: בסביבות",histNoEmail:"אני לא שולח דוחות במייל: כדי לראות את ההיסטוריה, חזרו לדף הזה ובדקו את האתר עם המפתח.",
+histAutoFail:"הבדיקה השבועית האחרונה לא הצליחה לקרוא את העמוד (למשל כי האתר חסם אותה). אנסה שוב בתוך יום.",histMoved:"בבדיקה השבועית האחרונה העמוד הפנה לכתובת אחרת (למשל לגרסה בשפה אחרת), ולכן לא שמרתי אותה בהיסטוריה. אנסה שוב בתוך יום.",histPayFail:"התשלום החודשי האחרון לא עבר ב-Gumroad, אז הבדיקה השבועית מחכה. עדכנו את הכרטיס דרך המייל של Gumroad והיא תמשיך.",histLicFail:"בבדיקה השבועית האחרונה לא הצלחתי לאמת את המנוי מול Gumroad. אנסה שוב בעוד כמה שעות.",
+histOther:"העמוד הזה לא במעקב, כי כבר יש בו 6 עמודים. כדי לפנות מקום, הסירו עמוד אחר בטבלה למטה.",histNone:"עוד אין בדיקות בהיסטוריה.",histFirst:"זו הבדיקה הראשונה בהיסטוריה. מהבדיקה הבאה תראו כאן מה תוקן ומה חדש.",
+histLatest:"מאז הבדיקה הקודמת",histFixed:"תוקנו",histNew:"חדשות",histFixedNote:"״תוקנו״ הן סוגי בעיות שהבדיקה האוטומטית כבר לא מוצאת בעמוד; ״חדשות״ הן סוגי בעיות שלא היו בבדיקה הקודמת.",histSame:"אין שינוי מאז הבדיקה הקודמת.",histCount:"אותם סוגי בעיות כמו בבדיקה הקודמת, אבל מספר המקומות השתנה. הפירוט בטבלה למטה.",
+histEngine:"הבודק עודכן בין שתי הבדיקות, אז חלק מהשינויים יכולים לנבוע מהעדכון ולא מהאתר.",histAll:"כל הבדיקות",histAuto:"בדיקה שבועית",histYou:"בדיקה שלכם",histErr:"לא הצלחתי לטעון את ההיסטוריה כרגע. הדוח המלא תקין; נסו שוב מאוחר יותר.",
+scanning:"בודקים את העמוד… זה לוקח בדרך כלל 5 עד 20 שניות.",done:"הבדיקה הסתיימה. התוצאות למטה.",needUrl:"הזינו כתובת אתר, למשל example.co.il",
+score:"ציון",of100:"/100",noScore:"אין ציון",noScoreWhy:"העמוד נבנה כמעט כולו ב-JavaScript, ולכן הבדיקה ראתה רק שלד ריק. כדי לא להטעות, לא נתתי ציון.",
+found:"נמצאו",issuesKinds:"סוגי בעיות",checksRun:"בדיקות הורצו",passed:"עברו",sev:{critical:"קריטי",serious:"חמור",moderate:"בינוני",minor:"קל"},
+overlayYes:"זוהה תוסף נגישות: ",overlayNote:"תוסף משנה את התצוגה אבל לא מתקן את הקוד. הבעיות למטה נמצאו בקוד עצמו, גם עם התוסף.",overlayNo:"לא זוהה תוסף נגישות",overlayNoNote:"וזה בסדר: תיקון בקוד עדיף על תוסף.",overlayNoJs:"לא נמצא תפריט נגישות ב-HTML של העמוד",jsCheck:"ייתכן שהוא מתווסף ב-JavaScript. בדקו ידנית.",
+stmtYes:"נמצא קישור להצהרת נגישות",stmtNo:"לא נמצא קישור להצהרת נגישות",stmtNoNote:"בישראל זו דרישה לאתר שנותן שירות לציבור. הדוח המלא כולל טיוטה מוכנה.",stmtNoJs:"לא נמצא קישור להצהרת נגישות ב-HTML של העמוד",
+times:"מופעים בקוד העמוד",times1:"מופע אחד בקוד העמוד",countNote:"המספרים סופרים את מה שיש בקוד ה-HTML שהאתר שולח. בעמוד הזה סקריפטים משנים חלקים אחרי הטעינה, אז בדיקה בדפדפן יכולה לספור יותר או פחות.",wcag:"WCAG",examples:"דוגמאות מהעמוד:",howFix:"איך מתקנים:",noIssues:"הבדיקות האוטומטיות לא מצאו בעיות בעמוד הזה. זה סימן טוב, אבל לא אישור: עדיין כדאי בדיקה ידנית.",
+freeNow:"זו הבדיקה החינמית.",tipsOnly:"מה עוד אפשר לשפר",remind1:"תזכורת בעוד חודש",remindM:"תזכורת כל חודש",remindOk:"פתחו את הקובץ כדי להוסיף ליומן שלכם. אני לא שולח מיילים.",remindT:"לבדוק שוב את הנגישות: ",remindD1:"אתרים משתנים. הבדיקה חינם ולוקחת בערך 20 שניות.",remindDM:"לראות מה תוקן ומה חדש.",afterBuy:"אחרי הקנייה",q7:"קניתי, והמפתח לא נמצא או לא נפתח. מה עושים?",a7:"חפשו \"Gumroad\" במייל, גם בספאם. המפתח לא שם? אפשר למצוא אותו ב-Gumroad עם המייל שאיתו שילמתם. הדביקו אותו בדיוק כמו שהוא, עם אותו אתר שבשבילו קניתם. עדיין לא נפתח? כתבו לי ל-dave@3shamrocks.com עם כתובת האתר, ואני אסדר את זה.",a7l:"למצוא את המפתח ב-Gumroad",q8:"איך מפסיקים את המעקב החודשי?",a8:"בקבלה של Gumroad לוחצים על \"subscription settings\" ומבטלים. המעקב ממשיך עד סוף החודש ששילמתם עליו.",topIssues:"הבעיות החמורות ביותר",allIssues:"כל הבעיות שנמצאו",moreHidden:function(n){return n===1?"ועוד סוג בעיה אחד בדוח המלא.":"ועוד "+n+" סוגי בעיות בדוח המלא.";},
+ctaTitle:"הדוח המלא",nextTitle:"הצעד הבא",devQ:"יש לכם מתכנת/ת?",devText:"הדוח המלא: כל הבעיות, עד 40 מקומות לכל אחת, רוב התיקונים כתובים על הקוד שלכם, בדיקה של עוד עמודים באתר, קובץ תיקונים למתכנת/ת וטיוטת הצהרת נגישות.",fixQ:"אין לכם מתכנת/ת?",fixTitle:"אני מתקן בשבילכם",fixText:"נגיש בשבוע: בדיקה ידנית, תיקונים בקוד של האתר והצהרת נגישות.",fixBtn:"איך זה עובד",monLine:"רוצים שאבדוק עד 6 עמודים באתר שוב כל שבוע? ",monLink:"מעקב חודשי, 12 דולר לחודש",ctaPrice:"29 דולר לאתר, תשלום חד-פעמי",ctaL1:"כל הבעיות שנמצאו, עם עד 40 מקומות לכל אחת",ctaL2:"רוב התיקונים כתובים על הקוד שלכם, מוכנים להעתקה",ctaL3:"טיוטת הצהרת נגישות בעברית ובאנגלית, ממולאת מהבדיקה",ctaL4:"הדפסה או שמירה כ-PDF, ובדיקות חוזרות לאותו אתר (עד 60 עמודים ביום)",
+ctaBtn:"לרכישת הדוח המלא",noBuyJs:"בעמוד הזה הדוח המלא לא ייתן לכם מספיק, אז אני לא מציע לקנות אותו. נסו עמוד אחר באתר.",noBuyClean:"לא נמצאו כאן בעיות, אז אין צורך לקנות דוח.",ctaSoon:"הדוח המלא יהיה זמין לרכישה בקרוב.",hkTitle:"כבר קניתם? פתחו כאן את הדוח",hkSite:"כתובת האתר שהמפתח נקנה בשבילו",hkKey:"המפתח מהמייל של Gumroad",hkHelp:"לא מוצאים את המפתח, או שמשהו לא נפתח? השיבו למייל של Gumroad או כתבו ל-dave@3shamrocks.com. בדרך כלל אני עונה תוך 2 ימי עבודה.",refund:"14 יום להתחרט: כתבו ל-dave@3shamrocks.com ותקבלו את כל הכסף בחזרה. התשלום ב-Gumroad, בדולרים.",licLabel:"כבר קניתם? הדביקו את מפתח הרישיון",licBtn:"פתיחת הדוח המלא",licHint:"המפתח נשלח אליכם במייל מ-Gumroad אחרי הרכישה. מפתח אחד מתאים לאתר אחד.",
+unlocking:"בודקים את הרישיון ומריצים את הבדיקה המלאה…",paidBadge:"דוח מלא",printReport:"הדפסה / שמירה כ-PDF",
+jsNote:"שימו לב: רוב העמוד נבנה ב-JavaScript, ולכן התוצאה חלקית.",langNote:"התוצאות מוצגות בשפה שבה הורצה הבדיקה. כדי לראות אותן בשפה האחרת, הריצו שוב.",
+scanned:"נבדק:",rerun:"בדיקה חדשה",
+stmtTitle:"מחולל הצהרת נגישות",stmtIntro:"מלאו את הפרטים, וקבלו טיוטת הצהרה בעברית ובאנגלית שמבוססת על הבדיקה: מה נמצא תקין ומה עדיין לא. זו טיוטה: עברו עליה ועדכנו לפני פרסום.",
+fBiz:"שם העסק",fContact:"שם האחראי/ת על נגישות",fPhone:"טלפון לפניות נגישות",fEmail:"אימייל לפניות נגישות",fDate:"תאריך עדכון ההצהרה",advisory:"המלצה",legal:"דרישה חוקית",related:"קשור ל-",
+genBtn:"יצירת טיוטה",printStmt:"הדפסה / PDF של ההצהרה",copyStmt:"העתקת ה-HTML",copied:"הועתק",
+draftFlag:"טיוטה לבדיקה. זו לא חוות דעת משפטית ולא אישור עמידה בתקן. עברו על הנוסח ועדכנו אותו לפי המצב באתר לפני פרסום.",
+err:{moved_site:"הכתובת הזו מעבירה לאתר אחר. המפתח לא נוצל. אם זה האתר שלכם, הקלידו אותו:",rate_limited_key:"היו הרבה בדיקות בשעה הזאת. המפתח תקין, ואפשר להמשיך בתחילת השעה הבאה.",rate_limited:"10 הבדיקות החינמיות לשעה הזו נגמרו ברשת שלכם. הן נפתחות שוב בתחילת השעה הבאה.",blocked_host:"זה לא נראה כמו כתובת של אתר. נסו למשל example.co.il",blocked_ip:"אי אפשר לבדוק את הכתובת הזו.",bad_port:"אפשר לבדוק רק אתרים בפורטים הרגילים (80/443).",bad_scheme:"אפשר לבדוק רק כתובות http או https.",bad_url:"הכתובת לא תקינה. נסו למשל example.co.il",dns_failed:"לא מצאתי את האתר. בדקו שהכתובת נכונה.",timeout:"האתר לא ענה תוך 10 שניות. נסו שוב, או בדקו עמוד קל יותר באותו אתר.",fetch_failed:"לא הצלחתי להתחבר לאתר. אולי הוא לא זמין כרגע, או סגור לגולשים מחו״ל. נסו שוב בעוד כמה דקות, או כתבו ל-dave@3shamrocks.com.",http_error:"האתר החזיר שגיאה",not_html:"הכתובת לא מחזירה עמוד אינטרנט (HTML).",too_large:"העמוד כבד מדי לבדיקה (יותר מ-3MB של קוד). נסו עמוד אחר באותו אתר, למשל יצירת קשר.",too_many_redirects:"יותר מדי הפניות (redirects).",blocked_by_site:"האתר הזה חוסם בדיקות אוטומטיות מהשרת שלי (למשל חומת הגנה מפני בוטים). כתבו לי ל-dave@3shamrocks.com ואסתכל עליו בעצמי, בלי תשלום.",empty_page:"העמוד שהתקבל ריק.",js_or_blocked:"לא הצלחתי לראות את התוכן של העמוד. כנראה האתר חוסם בדיקות אוטומטיות, או שהתוכן נבנה ב-JavaScript אחרי הטעינה, ובדיקה סטטית לא רואה אותו.",parse_failed:"לא הצלחתי לקרוא את העמוד.",license_invalid:"מפתח הרישיון לא נמצא. בדקו שהעתקתם אותו במלואו.",payment_failed:"התשלום החודשי האחרון לא עבר ב-Gumroad. עדכנו את הכרטיס דרך המייל של Gumroad ונסו שוב את המפתח. האתר וההיסטוריה שמורים.",license_revoked:"הרישיון הזה בוטל (החזר כספי או מחלוקת).",license_check_failed:"לא הצלחתי לאמת את המפתח כרגע. נסו שוב בעוד כמה דקות.",license_other_domain:"הרישיון הזה כבר משויך לאתר אחר: ",credits_used_up:"נגמרו האתרים במפתח הזה. אתרים שכבר בדקתם אפשר לבדוק שוב.",license_daily_cap:"הגעתם ל-60 בדיקות עמודים היום עם המפתח הזה. נסו שוב מחר.",paid_not_available:"הדוח המלא עוד לא זמין.",unavailable:"השירות לא זמין כרגע. נסו שוב בעוד כמה דקות.",network:"בעיית חיבור. בדקו את האינטרנט ונסו שוב.",generic:"משהו השתבש. נסו שוב."}
+},
+en:{skip:"Skip to main content",navLabel:"Main",navCheck:"Check",navAbout:"What it can tell you",navFaq:"Law & FAQ",h1:"Website accessibility check: good design works for everyone",
+lede:"A free tool from 3Shamrocks Studio, a brand and product design studio. Paste an address and get a score, the most serious issues on the page, and a plain-language reason why each one gets in the way of disabled people. Automated checks based on WCAG 2.x A/AA (the basis of IS 5568), no sign-up.",
+urlLabel:"Website address to check",scanBtn:"Check now",urlHint:"Checks one page (the address you enter). Not legal advice and not a compliance certificate.",resTitle:"Results",
+aboutTitle:"What this check can and can't tell you",canTitle:"What it checks",
+can1:"The page's HTML: images without alt text, form fields without labels, buttons and links without names, heading structure, language and direction, blocked zoom, untitled iframes, broken ARIA and more.",
+can2:"Whether there is a link to an accessibility statement, and whether an overlay widget is installed (e.g. accessiBe, UserWay, EqualWeb, Enable).",can3:"Colour contrast, only where colours are written directly in the page code.",
+cantTitle:"What it can't see",cant1:"Automated checks find only part of accessibility problems. Not covered: full keyboard use, the screen-reader experience, alt-text quality, content clarity, video and documents.",
+cant2:"Content built by JavaScript after the page loads, and styling from CSS files. On such sites the result is partial, and I'll tell you so.",cant3:"A high score doesn't mean the site complies, and this is not a legal opinion. To really know you also need a manual review.",
+scoreHow:"How the score works: start at 100. Each failed WCAG (A/AA) check deducts by severity: critical 10, serious 6, moderate 3, minor 1 (×1.5 if it occurs 10+ times). Minimum 0. Advisory items (best practice and AAA) and the accessibility statement are shown separately and don't affect the score.",
+faqTitle:"Website accessibility law: short answers",q1:"Does my business need an accessible website in Israel?",a1:"Sites that serve the public must meet the service accessibility regulations (Israeli Standard 5568, based on WCAG 2.0 AA) and publish an accessibility statement. Some exemptions exist, e.g. for very small businesses.",
+q2:"What is the risk if it isn't accessible?",a2:"The law lets courts award up to ₪50,000 (index-linked) in compensation without proof of damage, and the Commission for Equal Rights of Persons with Disabilities also enforces it.",
+q3:"I sell into Europe. What is the EAA?",a3:"The European Accessibility Act (Directive 2019/882) applies from 28 June 2025 to consumer products and services, including e-commerce, also for non-EU businesses selling to EU consumers. Microenterprises (under 10 staff and up to €2M turnover) are exempt for services.",
+q4:"And in the US?",a4:"About 5,000 digital accessibility lawsuits were filed under the ADA in 2025, most against e-commerce sites.",
+q5:"I have an accessibility widget. Isn't that enough?",a5:"No. A widget changes the display but doesn't fix the code underneath: an image without alt or a form without labels stays that way. In 2025 the US FTC ordered accessiBe to pay $1M over misleading claims that its tool makes any website WCAG compliant.",
+q6:"Is this check proof that my site complies?",a6:"No. It shows what automated checks found on one page and helps you prioritise fixes. It doesn't replace a full manual review or legal advice.",
+srcLabel:"Source:",newTab:" (opens in a new tab)",studioTitle:"Need someone to fix it?",studioText:"At 3Shamrocks Studio I fix accessibility at the source: in the product's components and design system, so the fix doesn't break in the next release.",
+studioLink:"Email me: dave@3shamrocks.com",guidesTitle:"Guides",g1:"How to write a website accessibility statement",g2:"Is an accessibility widget enough?",g3:"What automated accessibility checks find, and what they miss",g4:"Who must make their website accessible in Israel",privacy:"I store the checked site's host name and score. For rate limiting I also keep a salted, one-way hash of your IP for about 3 days. For buyers I keep a hash of the license key and the site it's tied to. For monitor subscribers I also keep the addresses of the watched pages and, per check, only the date, score, number of issues of each type and the checker version. I keep the subscription key encrypted, only to confirm with Gumroad that the subscription is still active, and delete it at the first weekly check after the subscription ends; the history is deleted 90 days after it ends. No names or emails. Visits and button clicks are counted without cookies, IP or any ID: only the page, the name of the site you came from, phone or computer, and language.",stmtLink:"Accessibility statement",
+monTitle:"Accessibility Monitor",monPrice:"US$12 a month for one site. Cancel any time.",monL1:"Everything in the full report, for the same site",monL2:"Once a week I re-check up to 6 pages of your site automatically, from my server",monL3:"\"Your site over time\": the score of every check, and what got fixed and what's new",monL4:"No reports by email: to see the history, come back to this page and check your site with your key",monBtn:"Start the monthly monitor",
+monHint:"The monitor watches up to 6 pages of your site (the first ones you check with the key), with the same automated checks and the same limits. Not legal advice and not a compliance certificate.",licHintMon:"Gumroad emails you the key after purchase, for the report or the monitor. One key covers one site.",
+histTitle:"Your site over time",histWatch:"The page I watch:",histNext:"Next automatic check: around",histNoEmail:"I don't email reports: to see the history, come back to this page and check your site with your key.",
+histAutoFail:"The last weekly check couldn't read the page (for example because the site blocked it). I'll try again within a day.",histMoved:"In the last weekly check the page redirected to another address (for example a different language version), so I didn't save it in the history. I'll try again within a day.",histPayFail:"The last monthly payment didn't go through on Gumroad, so the weekly check is waiting. Update your card from the Gumroad email and it will continue.",histLicFail:"In the last weekly check I couldn't confirm the subscription with Gumroad. I'll try again in a few hours.",
+histOther:"This page isn't on the watch, because 6 pages are on it already. To make room, remove another page in the table below.",histNone:"No checks in the history yet.",histFirst:"This is the first check in the history. From the next one you'll see what got fixed and what's new here.",
+histLatest:"Since the previous check",histFixed:"Fixed",histNew:"New",histFixedNote:"\"Fixed\" are issue types the automated check no longer finds on the page; \"New\" are issue types that weren't there in the previous check.",histSame:"No change since the previous check.",histCount:"Same issue types as the previous check, but not in the same number of places. The table below shows where.",
+histEngine:"The checker was updated between these two checks, so some changes may come from the update, not from the site.",histAll:"All checks",histAuto:"Weekly check",histYou:"Your check",histErr:"I couldn't load the history right now. The full report is fine; try again later.",
+scanning:"Checking the page… this usually takes 5 to 20 seconds.",done:"Check finished. Results below.",needUrl:"Enter a website address, e.g. example.com",
+score:"Score",of100:"/100",noScore:"No score",noScoreWhy:"The page is built almost entirely by JavaScript, so the check saw only an empty shell. To avoid misleading you, I didn't give a score.",
+found:"Found",issuesKinds:"issue types",checksRun:"checks run",passed:"passed",sev:{critical:"Critical",serious:"Serious",moderate:"Moderate",minor:"Minor"},
+overlayYes:"Overlay widget detected: ",overlayNote:"A widget changes the display but doesn't fix the code. The issues below were found in the code itself, widget or not.",overlayNo:"No overlay widget detected",overlayNoNote:"That's fine: fixing the code beats a widget.",overlayNoJs:"No accessibility menu found in the page's HTML",jsCheck:"It may be added by JavaScript. Check manually.",
+stmtYes:"Accessibility statement link found",stmtNo:"No accessibility statement link found",stmtNoNote:"In Israel it's required for sites serving the public; the EAA requires accessibility information too. The full report includes a ready draft.",stmtNoJs:"Accessibility statement link not found in the page's HTML",
+times:"occurrences in the page's HTML",times1:"1 occurrence in the page's HTML",countNote:"Counts are what's in the HTML the site sends. Scripts on this page change parts of it after it loads, so a browser-based check may count more or fewer.",wcag:"WCAG",examples:"Examples from the page:",howFix:"How to fix:",noIssues:"The automated checks found no issues on this page. That's a good sign, not proof: a manual review is still worth it.",
+freeNow:"This is the free check.",tipsOnly:"What you could still improve",remind1:"Remind me in a month",remindM:"Remind me every month",remindOk:"Open the file to add it to your calendar. No email from me.",remindT:"Check accessibility again: ",remindD1:"Sites change. The check is free and takes about 20 seconds.",remindDM:"See what got fixed and what is new.",afterBuy:"After you buy",q7:"I bought it and can't find the key, or it won't open. What now?",a7:"Search your inbox for \"Gumroad\", spam too. Not there? Look it up on Gumroad with the email you paid with. Paste it exactly as written, with the same site you bought it for. Still stuck? Email dave@3shamrocks.com with your site's address, and I'll sort it out.",a7l:"Find my key on Gumroad",q8:"How do I stop the monthly watch?",a8:"Open the Gumroad receipt and choose \"subscription settings\". It keeps working until the end of the month you paid for.",topIssues:"Most serious issues",allIssues:"All issues found",moreHidden:function(n){return "Plus "+n+" more issue type"+(n===1?"":"s")+" in the full report.";},
+ctaTitle:"The full report",nextTitle:"Your next step",devQ:"Have a developer?",devText:"The full report: every issue, up to 40 places for each, most fixes written on your own code, a check of more pages on your site, a fix list file for your developer and an accessibility statement draft.",fixQ:"No developer?",fixTitle:"I fix it for you",fixText:"Accessible in a week: a manual review, fixes in your site's code, and an accessibility statement.",fixBtn:"See how it works (page in Hebrew)",monLine:"Want me to re-check up to 6 pages of your site every week? ",monLink:"Monthly monitor, US$12 a month",ctaPrice:"US$29 per site, one-time",ctaL1:"Every issue found, with up to 40 places for each",ctaL2:"Most fixes written on your own code, ready to copy",ctaL3:"Accessibility statement draft in Hebrew and English, pre-filled from the check",ctaL4:"Print or save as PDF, and re-checks of the same site (up to 60 pages a day)",
+ctaBtn:"Get the full report",noBuyJs:"The full report wouldn't give you enough on this page, so I'm not offering it. Try another page of the site.",noBuyClean:"Nothing failed here, so there's no need to buy a report.",ctaSoon:"The full report will be available to buy soon.",hkTitle:"Already bought? Open your report here",hkSite:"The site your key is for",hkKey:"The key from your Gumroad email",hkHelp:"Can't find the key, or something won't open? Reply to the Gumroad email or write to dave@3shamrocks.com. I usually answer within 2 working days.",refund:"14-day money-back guarantee: email dave@3shamrocks.com for a full refund. Payment is by Gumroad, in US dollars.",licLabel:"Already bought? Paste your license key",licBtn:"Open the full report",licHint:"Gumroad emails you the key after purchase. One key covers one site.",
+unlocking:"Checking the license and running the full check…",paidBadge:"Full report",printReport:"Print / save as PDF",
+jsNote:"Note: most of the page is built by JavaScript, so the result is partial.",langNote:"Results are shown in the language the check ran in. Run it again to see them in the other language.",
+scanned:"Checked:",rerun:"New check",
+stmtTitle:"Accessibility statement generator",stmtIntro:"Fill in the details to get a Hebrew and English statement draft based on the check: what was found in order and what isn't yet. It is a draft: review and update it before publishing.",
+fBiz:"Business name",fContact:"Accessibility contact person",fPhone:"Phone for accessibility requests",fEmail:"Email for accessibility requests",fDate:"Statement date",advisory:"Advisory",legal:"Legal requirement",related:"related to",
+genBtn:"Create draft",printStmt:"Print / PDF the statement",copyStmt:"Copy the HTML",copied:"Copied",
+draftFlag:"Draft for review. This is not a legal opinion or a compliance certificate. Review the wording and update it to match the site before publishing.",
+err:{moved_site:"This address forwards to another site. Your key was not used. If that is your site, type it instead:",rate_limited_key:"That's a lot of checks in one hour. Your key is fine, and checks open again at the top of the hour.",rate_limited:"The 10 free checks for this hour are used up on your network. They open again at the top of the hour.",blocked_host:"That doesn't look like a public website. Try e.g. example.com",blocked_ip:"This address can't be checked.",bad_port:"Only sites on the standard ports (80/443) can be checked.",bad_scheme:"Only http or https addresses can be checked.",bad_url:"That address isn't valid. Try e.g. example.com",dns_failed:"I couldn't find that site. Check the address.",timeout:"The site didn't respond within 10 seconds. Try again, or check a lighter page of the same site.",fetch_failed:"I couldn't connect to the site. It may be down, or closed to visitors from abroad. Try again in a few minutes, or email dave@3shamrocks.com.",http_error:"The site returned an error",not_html:"The address doesn't return a web page (HTML).",too_large:"This page is too heavy to check (over 3MB of code). Try another page of the same site, like the contact page.",too_many_redirects:"Too many redirects.",blocked_by_site:"This site blocks automated checks from my server (e.g. bot protection or a firewall). Email dave@3shamrocks.com and I'll look at it myself, free.",empty_page:"The page I received was empty.",js_or_blocked:"I couldn't see this page's content. The site likely blocks automated checks, or builds its content with JavaScript after loading, which a static check can't see.",parse_failed:"I couldn't read the page.",license_invalid:"License key not found. Check you copied all of it.",payment_failed:"Your last monthly payment didn't go through on Gumroad. Update your card from the Gumroad email, then try your key again. Your site and history are saved.",license_revoked:"This license was revoked (refund or dispute).",license_check_failed:"I couldn't verify the key right now. Try again in a few minutes.",license_other_domain:"This license is already tied to another site: ",credits_used_up:"All the site credits on this key are used. Sites you already checked can be checked again.",license_daily_cap:"You've used today's 60 page checks for this key. Try again tomorrow.",paid_not_available:"The full report isn't available yet.",unavailable:"The service is unavailable right now. Try again in a few minutes.",network:"Connection problem. Check your internet and try again.",generic:"Something went wrong. Please try again."}
+}};
+var lang="he", last=null, cfg={paid_enabled:false,buy_url:null}, licKey="";
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function t(k){return T[lang][k];}
+var ram={};
+function store(k,v){if(v===null)delete ram[k];else if(v!==undefined)ram[k]=v;try{if(v===undefined)return localStorage.getItem(k)||ram[k]||null;if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){return ram[k]||null;}}
+
+function applyLang(l){
+  lang=l; var d=document.documentElement;
+  d.lang=l; d.dir=l==="he"?"rtl":"ltr";
+  document.querySelectorAll("[data-i18n]").forEach(function(el){var v=T[l][el.getAttribute("data-i18n")]; if(typeof v==="string") el.textContent=v;});
+  document.querySelectorAll("[data-i18n-attr]").forEach(function(el){el.getAttribute("data-i18n-attr").split(";").forEach(function(p){var kv=p.split(":"); el.setAttribute(kv[0],T[l][kv[1]]);});});
+  document.querySelectorAll("[data-href-en]").forEach(function(a){a.setAttribute("href",a.getAttribute("data-href-"+l));});
+  var b=$("lang-btn"); b.textContent=l==="he"?"English":"עברית"; b.lang=l==="he"?"en":"he";
+  document.title=l==="he"?"בדיקת נגישות לאתר: חינם, תוך 20 שניות | 3Shamrocks":"Website accessibility check: free, in 20 seconds | 3Shamrocks";
+  $("url").placeholder=l==="he"?"example.co.il":"example.com";
+  store("a11y-lang",l);
+  if(last) render(last, true);
+}
+$("lang-btn").addEventListener("click",function(){applyLang(lang==="he"?"en":"he");});
+
+fetch(API).then(function(r){return r.json();}).then(function(j){if(j&&j.ok)cfg=j;}).catch(function(){});
+
+function setMsg(text,bad){var m=$("scan-msg"); m.textContent=text; m.className="msg"+(bad?" bad":"");}
+function errText(j){
+  var E=T[lang].err, code=(j&&j.error)||"generic", s=E[code]||E.generic;
+  if(code==="http_error"&&j.http_status) s+=" ("+j.http_status+").";
+  if(code==="license_other_domain"&&j.bound_domain) s+=j.bound_domain;
+  if(code==="moved_site"&&j.moved_to) s+=" "+j.moved_to;
+  return s;
+}
+var turn=0,typedAs={};
+/* one check at a time: only the newest answer is shown, and the buttons wait for it */
+function busy(on){["scan-btn","hk-btn","lic-btn"].forEach(function(i){var b=$(i);if(b)b.disabled=on;});}
+function scan(url,license,cb){
+  var body={url:url,lang:lang},my=++turn; if(license) body.license=license;
+  if(window.s3hit) s3hit("scan");
+  busy(true);
+  post(body,function(j){if(my!==turn)return;busy(false);if(j.ok&&!license)typedAs[hostOf(j.url)]=url;if(j.ok&&license&&typedAs[hostOf(j.url)])store("a11y-lic:"+hostOf(typedAs[hostOf(j.url)]),license);cb(j);});
+}
+function post(body,cb){
+  fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)})
+    .then(function(r){return r.json().catch(function(){return {ok:false,error:"generic"};});})
+    .then(cb).catch(function(){cb({ok:false,error:"network"});});
+}
+
+$("scan-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var u=$("url").value.trim();
+  if(!u){setMsg(t("needUrl"),true); $("url").setAttribute("aria-invalid","true"); $("url").focus(); return;}
+  $("url").removeAttribute("aria-invalid");
+  var btn=$("scan-btn"); btn.disabled=true; setMsg(t("scanning"));
+  var saved=store("a11y-lic:"+hostOf(u));
+  scan(u,saved||"",function(j){
+    // the address forwards to a site this browser already has a key for: open the full report there
+    var k=j.ok&&!saved&&hostOf(j.url)!==hostOf(u)?store("a11y-lic:"+hostOf(j.url)):"";
+    if(k){scan(u,k,function(p){if(p.ok)store("a11y-lic:"+hostOf(u),k);finish(p.ok?p:j);});return;}
+    if(!j.ok && saved && /^(license_|payment_failed|js_or_blocked$|moved_site$)/.test(j.error||"")){
+      if(/^license_(invalid|revoked)$/.test(j.error)) store("a11y-lic:"+hostOf(u),null);
+      var why=errText(j); scan(u,"",function(f){finish(f); if(f.ok) setMsg(why+(/[.!?]$/.test(why)?" ":". ")+t("freeNow"),true);}); return;
+    }
+    finish(j);
+  });
+  function finish(j){
+    btn.disabled=false;
+    if(!j.ok){setMsg(errText(j),true); $("results").hidden=true; last=null; return;}
+    setMsg(t("done")); last=j; render(j); var r=$("results"); r.hidden=false; r.focus();
+  }
+});
+$("hk-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var u=$("hk-url").value.trim()||$("url").value.trim(), k=$("hk-key").value.trim(), m=$("hk-msg");
+  if(!u){m.textContent=t("needUrl");m.className="msg bad";$("hk-url").focus();return;}
+  if(!k){m.textContent=T[lang].err.license_invalid;m.className="msg bad";$("hk-key").focus();return;}
+  $("hk-btn").disabled=true; m.textContent=t("unlocking"); m.className="msg";
+  scan(u,k,function(j){
+    $("hk-btn").disabled=false;
+    if(!j.ok){m.textContent=errText(j);m.className="msg bad";return;}
+    m.textContent=""; store("a11y-lic:"+hostOf(u),k); store("a11y-lic:"+hostOf(j.url),k); last=j; render(j); setMsg(t("done")); var r=$("results"); r.hidden=false; r.focus();
+  });
+});
+function hostOf(u){try{return new URL(/^https?:\/\//i.test(u)?u:"https://"+u).hostname.replace(/^www\./,"");}catch(e){return u;}}
+
+function sevLabel(s){return T[lang].sev[s]||s;}
+function render(j, relang){
+  var L=T[lang], h="";
+  if(relang && j.lang!==lang) h+='<p class="hint">'+esc(L.langNote)+'</p>';
+  h+='<div class="panel"><div class="res-head"><div>';
+  if(j.score===null||j.score===undefined){h+='<p class="score">'+esc(L.noScore)+'</p>';}
+  else{h+='<p class="score" role="img" aria-label="'+esc(L.score+" "+j.score+" "+L.of100)+'">'+j.score+'<small>'+L.of100+'</small></p><div class="bar" aria-hidden="true"><span style="width:'+Math.max(0,Math.min(100,j.score))+'%"></span></div>';}
+  h+='</div><div><p><strong>'+esc(L.scanned)+'</strong> <span dir="ltr" style="overflow-wrap:anywhere">'+esc(j.url)+'</span>'+(j.paid?' · <span class="sev minor">'+esc(L.paidBadge)+'</span>':'')+'</p>';
+  h+='<p><bdi>'+j.checks_run+'</bdi> '+esc(L.checksRun)+' · <bdi>'+(j.passed_count||0)+'</bdi> '+esc(L.passed)+' · '+esc(L.found)+' <bdi>'+Math.max(0,j.total_findings-(j.advisory_count||0))+'</bdi> '+esc(L.issuesKinds)+'</p>';
+  h+='<ul class="counts">';["critical","serious","moderate","minor"].forEach(function(s){h+='<li>'+esc(sevLabel(s))+': <bdi>'+(j.counts[s]||0)+'</bdi></li>';});h+='<li>'+esc(L.advisory)+': <bdi>'+(j.advisory_count||0)+'</bdi></li></ul></div></div>';
+  if(j.score===null||j.score===undefined) h+='<p class="hint">'+esc(L.noScoreWhy)+'</p>'; else if(j.stats&&j.stats.jsRendered) h+='<p class="hint">'+esc(L.jsNote)+'</p>';
+  var jsH=!!(j.stats&&j.stats.jsHeavy), stU=!!(j.statement&&j.statement.unverified);
+  h+='<div class="facts"><div class="fact"><strong>'+(j.overlays&&j.overlays.length?esc(L.overlayYes+j.overlays.join(", ")):esc(jsH?L.overlayNoJs:L.overlayNo))+'</strong>'+esc(j.overlays&&j.overlays.length?L.overlayNote:jsH?L.jsCheck:L.overlayNoNote)+'</div>';
+  h+='<div class="fact"><strong>'+esc(j.statement&&j.statement.found?L.stmtYes:stU?L.stmtNoJs:L.stmtNo)+'</strong>'+(j.statement&&j.statement.found?'<span dir="auto">'+esc(j.statement.text||j.statement.href||"")+'</span>':esc(stU?L.jsCheck:L.stmtNoNote))+'</div></div></div>';
+  if(j.paid&&j.monitor) h+=renderHistory(j.monitor);
+  if(j.paid) h+='<section class="panel cf-site" id="site-box" style="margin-top:28px" aria-labelledby="cf-h" hidden></section>';
+  if(!j.findings.length){if(j.score!=null)h+='<p class="panel" style="margin-top:16px">'+esc(L.noIssues)+'</p>';}
+  else{
+    h+='<h3 style="margin-top:28px">'+esc(j.findings.every(function(f){return f.kind==="advisory";})?L.tipsOnly:j.paid?L.allIssues:L.topIssues)+'</h3>'+(jsH?'<p class="hint">'+esc(L.countNote)+'</p>':'')+'<ol class="issues">';
+    var full=window.s3curb;
+    j.findings.forEach(function(f){
+      var k=f.kind||"wcag", badge=k==="advisory"?'<span class="sev adv">'+esc(L.advisory)+'</span>':k==="legal"?'<span class="sev legal">'+esc(L.legal)+'</span>':'<span class="sev '+esc(f.severity)+'">'+esc(sevLabel(f.severity))+'</span>';
+      var ref=k==="legal"||f.id==="a11y-statement-unverified"?'<bdi dir="ltr">'+esc(f.wcag)+'</bdi>':k==="advisory"?esc(L.related)+' <bdi dir="ltr">WCAG '+esc(f.wcag)+'</bdi>':'<bdi dir="ltr">WCAG '+esc(f.wcag)+' ('+esc(f.level)+')</bdi>';
+      h+='<li class="issue"><h3>'+badge+' <span>'+esc(f.title)+'</span></h3>';
+      h+='<p class="meta">'+ref+' · '+(f.count===1?esc(L.times1):'<bdi>'+f.count+'</bdi> '+esc(L.times))+'</p>';
+      h+='<p>'+esc(f.why)+'</p>';
+      if(j.paid&&full) h+=full.places(f,j.lang);
+      else if(f.gift&&full) h+=full.taste(f,j.lang);
+      else if(f.examples&&f.examples.length){h+='<div class="ex"><p class="meta">'+esc(L.examples)+'</p>';f.examples.forEach(function(x){h+='<code>'+esc(x.snippet)+'</code>';});h+='</div>';}
+      if(f.fix){h+='<div class="fix"><p><strong>'+esc(L.howFix)+'</strong> '+esc(f.fix)+'</p>'+(f.code&&!(full&&full.owned(f))?'<pre><code>'+esc(f.code)+'</code></pre>':'')+'</div>';}
+      h+='</li>';
+    });
+    h+='</ol>';
+  }
+  if(!j.paid){
+    var nS=j.score==null, wT=["critical","serious","moderate","minor"].reduce(function(a,k){return a+(j.counts[k]||0);},0)+(j.legal_count||0), hid=Math.max(0,wT-j.findings.filter(function(f){return f.kind!=="advisory";}).length);
+    var on=!nS&&wT>0&&j.paid_enabled&&j.buy_url, mon=!!(on&&j.monitor_enabled&&j.monitor_buy_url);
+    h+='<div class="cta"><h3>'+esc(L.nextTitle)+'</h3>';
+    if(hid>0) h+='<p>'+esc(L.moreHidden(hid))+'</p>';
+    h+='<div class="offers"><div class="offer"><h4>'+esc(L.devQ)+'</h4><p><strong>'+esc(L.ctaPrice)+'</strong></p><p>'+esc(L.devText)+'</p>';
+    h+=on?'<a class="btn" href="'+esc(j.buy_url)+'" target="_blank" rel="noopener">'+esc(L.ctaBtn)+'<span class="sr-only">'+esc(L.newTab)+'</span></a>':nS||!wT?'<p class="hint">'+esc(nS?L.noBuyJs:L.noBuyClean)+'</p>':'<p class="hint">'+esc(L.ctaSoon)+'</p>';
+    if(on) h+='<p class="hint">'+esc(L.refund)+'</p>';
+    h+='</div><div class="offer"><h4>'+esc(L.fixQ)+'</h4><p><strong>'+esc(L.fixTitle)+'</strong></p><p>'+esc(L.fixText)+'</p><a class="btn ghost" href="/a11y/fix/?site='+encodeURIComponent(hostOf(j.url))+'#contact">'+esc(L.fixBtn)+'</a></div></div>';
+    if(mon) h+='<p class="hint">'+esc(L.monLine)+'<a href="'+esc(j.monitor_buy_url)+'" target="_blank" rel="noopener">'+esc(L.monLink)+'<span class="sr-only">'+esc(L.newTab)+'</span></a></p>';
+    if(j.paid_enabled) h+='<form class="lic" id="lic-form" novalidate><label for="lic">'+esc(L.licLabel)+'</label><div class="row"><input type="text" id="lic" autocomplete="off" spellcheck="false" dir="ltr" aria-describedby="lic-hint lic-msg"><button class="btn ghost" id="lic-btn" type="submit">'+esc(L.licBtn)+'</button></div><p class="hint" id="lic-hint">'+esc(mon?L.licHintMon:L.licHint)+'</p><p class="msg" id="lic-msg" role="status" aria-live="polite"></p></form>';
+    h+='</div>';
+  }else{
+    h+='<div class="actions no-print"><button type="button" class="btn ghost" id="print-report">'+esc(L.printReport)+'</button></div>';
+  }
+  var mo=!!(j.paid&&j.monitor);
+  h+='<div class="actions no-print"><button type="button" class="btn ghost" id="remind">'+esc(mo?L.remindM:L.remind1)+'</button><span class="hint" id="remind-msg" role="status" aria-live="polite"></span></div>';
+  $("res-body").innerHTML=h;
+  var lf=$("lic-form"); if(lf) lf.addEventListener("submit",onLicense);
+  $("remind").addEventListener("click",function(){if(!window.s3cal)return;var H=hostOf(j.url);
+    window.s3cal.save({title:L.remindT+H,text:mo?L.remindDM:L.remindD1,url:"https://3shamrocks.com/a11y/?url="+encodeURIComponent(String(mo&&j.monitor.watched_url||j.url).replace(/^https:\/\//i,"").replace(/\/$/,"")),monthly:mo,file:"a11y-reminder"});$("remind-msg").textContent=L.remindOk;});
+  var pr=$("print-report"); if(pr) pr.addEventListener("click",function(){document.body.className="print-report";window.print();});
+  var fb=$("site-box"); if(fb&&window.s3curb) window.s3curb.mount(j,{box:fb,lang:j.lang||lang,btn:"btn",btn2:"btn ghost",check:function(u){return fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:u,lang:j.lang||lang,license:store("a11y-lic:"+hostOf(j.url))||""})}).then(function(r){return r.json();}).catch(function(){return {ok:false,error:"network"};});},err:errText,watch:$("watch"),unwatch:function(u){return new Promise(function(ok){post({url:j.url,lang:j.lang||lang,license:store("a11y-lic:"+hostOf(j.url))||"",unwatch:u},ok);});},open:function(x){last=x;render(x);$("results").focus();}});
+  if(j.paid&&j.statement_draft) renderStmtForm(j); else {$("stmt-wrap").hidden=true;$("stmt-wrap").innerHTML="";}
+}
+function fmtDate(s){try{return new Date(s).toLocaleDateString(lang==="he"?"he-IL":"en-GB",{day:"numeric",month:"short",year:"numeric"});}catch(e){return String(s);}}
+function renderHistory(m){
+  var L=T[lang], h='<section class="panel hist" style="margin-top:28px" aria-labelledby="hist-title"><h3 id="hist-title">'+esc(L.histTitle)+'</h3>';
+  if(m.error) return h+'<p class="hint">'+esc(L.histErr)+'</p></section>';
+  var name=function(id){var x=m.titles&&m.titles[id];return x?x.title:id;};
+  var list=function(title,ids){return '<div><p><strong>'+esc(title)+' (<bdi>'+ids.length+'</bdi>)</strong></p>'+(ids.length?'<ul>'+ids.map(function(id){return '<li>'+esc(name(id))+'</li>';}).join("")+'</ul>':'<p class="hint">-</p>')+'</div>';};
+  h+='<p><strong>'+esc(L.histWatch)+'</strong> <span dir="ltr">'+esc(m.watched_url)+'</span></p>';
+  h+='<p class="hint">'+esc(L.histNext)+' <bdi>'+esc(fmtDate(m.next_check_at))+'</bdi>. '+esc(L.histNoEmail)+'</p>';
+  var st=m.last_auto_status; if(st&&st!=="ok") h+='<p class="hint">'+esc(st==="license_check_failed"?L.histLicFail:st==="payment_failed"?L.histPayFail:st==="moved"?L.histMoved:L.histAutoFail)+'</p>';
+  if(!m.this_check_saved) h+='<p class="hint">'+esc(L.histOther)+'</p>';
+  var hs=m.history||[];
+  if(!hs.length) return h+'<p>'+esc(L.histNone)+'</p><div class="cf-watch" id="watch"></div></section>';
+  var top=hs[0];
+  if(top.compared){
+    h+='<h4>'+esc(L.histLatest)+'</h4>';
+    if(top.engine_changed) h+='<p class="hint">'+esc(L.histEngine)+'</p>';
+    h+=(!top.fixed.length&&!top.new.length)?'<p>'+esc((top.moved||[]).length?L.histCount:L.histSame)+'</p>':'<div class="cols">'+list(L.histFixed,top.fixed)+list(L.histNew,top.new)+'</div><p class="hint">'+esc(L.histFixedNote)+'</p>';
+  }else h+='<p>'+esc(L.histFirst)+'</p>';
+  h+='<h4>'+esc(L.histAll)+'</h4><ol class="hist-list">';
+  hs.forEach(function(e){
+    var sc=e.score==null?null:Math.max(0,Math.min(100,e.score));
+    h+='<li>'+(sc==null?'':'<span class="mini" aria-hidden="true"><span style="width:'+sc+'%"></span></span>')+'<bdi>'+esc(fmtDate(e.at))+'</bdi> · '+esc(L.score)+' <bdi>'+(sc==null?"-":sc)+'</bdi> · <bdi>'+(e.issues|0)+'</bdi> '+esc(L.issuesKinds);
+    if(e.compared) h+=' · '+esc(L.histFixed)+' <bdi>'+e.fixed.length+'</bdi> · '+esc(L.histNew)+' <bdi>'+e.new.length+'</bdi>';
+    h+=' · '+esc(e.auto?L.histAuto:L.histYou)+'</li>';
+  });
+  return h+'</ol><div class="cf-watch" id="watch"></div></section>';
+}
+function onLicense(e){
+  e.preventDefault();
+  var k=$("lic").value.trim(), m=$("lic-msg");
+  if(!k){m.textContent=T[lang].err.license_invalid;m.className="msg bad";$("lic").focus();return;}
+  m.textContent=T[lang].unlocking; m.className="msg";
+  scan(last.url,k,function(j){
+    if(!j.ok){m.textContent=errText(j);m.className="msg bad";return;}
+    store("a11y-lic:"+hostOf(j.url),k); last=j; render(j); setMsg(T[lang].done); $("res-title").focus&&$("results").focus();
+  });
+}
+
+function renderStmtForm(j){
+  var L=T[lang], w=$("stmt-wrap"), today=new Date().toISOString().slice(0,10);
+  var h='<section class="panel" style="margin-top:28px" aria-labelledby="stmt-title"><h3 id="stmt-title">'+esc(L.stmtTitle)+'</h3><p class="hint">'+esc(L.stmtIntro)+'</p>';
+  h+='<form id="stmt-form" novalidate><div class="grid2" style="margin-top:14px">';
+  function fld(id,label,type,val,ac){return '<div class="field"><label for="'+id+'">'+esc(label)+'</label><input type="'+type+'" id="'+id+'" value="'+esc(val||"")+'"'+(ac?' autocomplete="'+ac+'"':'')+'></div>';}
+  h+=fld("s-biz",L.fBiz,"text","","organization")+fld("s-contact",L.fContact,"text","","name")+fld("s-phone",L.fPhone,"tel","","tel")+fld("s-email",L.fEmail,"email","","email")+fld("s-date",L.fDate,"date",today);
+  h+='</div><div class="actions"><button class="btn" type="submit">'+esc(L.genBtn)+'</button></div></form></section><div id="stmt-out"></div>';
+  w.innerHTML=h; w.hidden=false;
+  $("stmt-form").addEventListener("submit",function(e){e.preventDefault();genStatement(j);});
+}
+function genStatement(j){
+  var L=T[lang], v=function(id){return $(id).value.trim();};
+  var vals={BIZ:v("s-biz"),DATE:v("s-date"),WHO:v("s-contact"),PHONE:v("s-phone"),EMAIL:v("s-email")};
+  function fill(tpl,he){return tpl.replace(/\{\{(BIZ|DATE|WHO|PHONE|EMAIL)\}\}/g,function(m,k){var x=vals[k];return x?(k==="PHONE"||k==="EMAIL"?'<bdi dir="ltr">'+esc(x)+'</bdi>':esc(x)):(he?"[למלא]":"[to fill]");});}
+  var out=$("stmt-out");
+  out.innerHTML='<p class="draft-flag" role="note">'+esc(L.draftFlag)+'</p><div class="actions no-print"><button type="button" class="btn ghost" id="print-stmt">'+esc(L.printStmt)+'</button><button type="button" class="btn ghost" id="copy-stmt">'+esc(L.copyStmt)+'</button><span id="copy-msg" role="status" aria-live="polite"></span></div>'+fill(j.statement_draft.he,true)+fill(j.statement_draft.en,false);
+  $("print-stmt").addEventListener("click",function(){document.body.className="print-stmt";window.print();});
+  $("copy-stmt").addEventListener("click",function(){
+    var html=Array.prototype.map.call(out.querySelectorAll("article.stmt"),function(a){return a.outerHTML.replace(/ class="stmt"/,"");}).join("\n\n");
+    var ok=function(){$("copy-msg").textContent=L.copied;};
+    if(navigator.clipboard) navigator.clipboard.writeText(html).then(ok,function(){});
+  });
+  var a=out.querySelector("article"); a.setAttribute("tabindex","-1"); a.focus();
+}
+window.addEventListener("afterprint",function(){document.body.className="";});
+var pref=store("a11y-lang"); if(pref==="en") applyLang("en");
+var qs=new URLSearchParams(location.search); if(qs.get("lang")==="en") applyLang("en"); if(qs.get("url")){ $("url").value=qs.get("url"); }
+})();
+</script>
+<script src="/js/cal.js?v=1" defer></script>
+<script src="/js/hits.js?v=h2" defer></script>
+</body>
+</html>
