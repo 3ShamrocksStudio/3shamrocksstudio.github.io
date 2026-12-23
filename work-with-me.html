@@ -89,7 +89,7 @@ html[dir="rtl"] #scroll-progress{transform-origin:right}
 
 /* buttons: pixel frames */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 24px;border:4px solid transparent;font:700 16px var(--font-b);letter-spacing:.01em;transition:transform .2s steps(3),color .2s;cursor:pointer}
-.btn-primary{border-image:var(--fr-btn) 4 fill / 4px stretch;color:#000}
+.btn-primary{background:#8be36a content-box;border-image:var(--fr-btn) 4 fill / 4px stretch;color:#000}
 .btn-primary:hover{border-image:var(--fr-btnh) 4 fill / 4px stretch;transform:translateY(-2px)}
 .btn-ghost{border-image:var(--fr-ghost) 4 fill / 4px stretch;color:var(--ink)}
 .btn-ghost:hover{border-image:var(--fr-ghosth) 4 fill / 4px stretch;transform:translateY(-2px)}
@@ -257,6 +257,10 @@ html[lang="he"] .facts dt{letter-spacing:.02em}
 .pk li{display:flex;gap:10px;font-size:14px;line-height:1.45;color:var(--ink)}
 .pk li::before{content:"";flex:none;width:6px;height:6px;margin-top:.55em;background:var(--c)}
 .pk .btn{width:100%;min-height:48px;font-size:15px}
+.pk-go{margin-top:auto}
+.pk-write{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:4px;font-size:15px;color:var(--ink-2);text-decoration:underline;text-underline-offset:4px}
+.pk-write:hover{color:var(--ink)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .pk-note{margin-top:28px;font-size:15px;color:var(--ink-3);max-width:720px}
 
 /* products: each in its own brand, cut with pixel corners */
@@ -457,10 +461,11 @@ footer{position:relative;z-index:2;padding:44px 0 36px;border-top:1px solid var(
 <section class="final" id="final">
   <div class="wrap">
     <h2 class="reveal"><span data-en>Rather just talk it through?</span><span data-he>מעדיפים פשוט לדבר?</span></h2>
-    <p class="lede reveal" data-en>Write to me about your project. Or answer the five questions above and send me the brief they build.</p>
-    <p class="lede reveal" data-he>כתבו לי על הפרויקט. או ענו על חמש השאלות למעלה ושלחו לי את הבריף שנבנה מהן.</p>
+    <p class="lede reveal" data-en>Pick a time that suits you, or write to me about your project. I usually answer within 2 working days.</p>
+    <p class="lede reveal" data-he>בחרו שעה שנוחה לכם, או כתבו לי על הפרויקט. בדרך כלל אני עונה תוך 2 ימי עבודה.</p>
     <div class="final-row reveal">
-      <a href="#quest" class="btn btn-primary" id="final-start"><span data-en>Find your fit</span><span data-he>למצוא את ההתאמה</span></a>
+      <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ082tbTMiwsAj5xoI3Y_H-md2nrQuqJFtpCaqk_5RIBLkznaqUv_up2mvCzU0ah2wFCivR1Beo1" target="_blank" rel="noopener" class="btn btn-primary" id="final-book"><span data-en>Book a call</span><span data-he>לקבוע שיחה</span></a>
+      <a href="#quest" class="btn btn-ghost" id="final-start"><span data-en>Find your fit</span><span data-he>למצוא את ההתאמה</span></a>
       <a href="https://www.linkedin.com/in/davemarkovich/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
     </div>
     <a href="mailto:dave@3shamrocks.com" class="final-mail">dave@3shamrocks.com</a>
@@ -540,6 +545,7 @@ var P={
     li:[['סקירה של המוצר הקיים, עם מה לתקן קודם','A review of your current product, with what to fix first'],['כללי צבע, טיפוגרפיה ומרווחים, ורכיבים מוכנים','Colour, type and spacing rules, and ready-made parts'],['מוכן לשימוש של המפתחים, כך שהם בונים מהר יותר','Ready for your developers, so they build faster'],['מדריך קצר והדרכה לצוות','A short guide and a walkthrough for your team']]}
 };
 var ORDER=['lead','sprint','launch','system'];
+var BOOK='https://calendar.google.com/calendar/appointments/schedules/AcZssZ082tbTMiwsAj5xoI3Y_H-md2nrQuqJFtpCaqk_5RIBLkznaqUv_up2mvCzU0ah2wFCivR1Beo1';
 function mailFor(k){return 'mailto:dave@3shamrocks.com?subject='+encodeURIComponent(L()==='he'?P[k].he:P[k].en)+'&body='+encodeURIComponent(L()==='he'?'היי Dave,\n\nמעניין אותי: '+P[k].he+'\n\nשם העסק:\nמה אנחנו עושים:\nמה הכי בוער:\nמתי רוצים להתחיל:\n':'Hi Dave,\n\nI\'m interested in: '+P[k].en+'\n\nBusiness:\nWhat we do:\nWhat hurts most right now:\nWhen we want to start:\n')}
 var pk=$('#pk-grid');
 pk.innerHTML=ORDER.map(function(k,i){var p=P[k];return '<article class="pk reveal" data-pkg="'+k+'" style="--c:'+p.c+'" data-match="'+(L()==='he'?'ההתאמה שלכם':'Your fit')+'">'+
@@ -547,7 +553,7 @@ pk.innerHTML=ORDER.map(function(k,i){var p=P[k];return '<article class="pk revea
   '<h3>'+t(p.he,p.en)+'</h3><div class="pk-dur">'+t(p.durHe,p.durEn)+'</div>'+
   '<p class="pk-for">'+t('מתאים ל: '+p.forHe,'Best for: '+p.forEn)+'</p>'+
   '<ul>'+p.li.map(function(x){return '<li>'+t(x[0],x[1])+'</li>'}).join('')+'</ul>'+
-  '<a class="btn '+(i===0?'btn-primary':'btn-ghost')+' pk-mail" data-k="'+k+'" href="'+mailFor(k)+'">'+t('אני רוצה את זה','I want this one')+'</a></article>'}).join('');
+  '<div class="pk-go"><a class="btn '+(i===0?'btn-primary':'btn-ghost')+'" target="_blank" rel="noopener" href="'+BOOK+'">'+t('לקבוע שיחה','Book a call')+'<span class="vh"> '+t('על '+p.he+' (נפתח בחלון חדש)','about '+p.en+' (opens in a new window)')+'</span></a><a class="pk-write pk-mail" data-k="'+k+'" href="'+mailFor(k)+'">'+t('או לכתוב לי','or write to me')+'<span class="vh"> '+t('על '+p.he,'about '+p.en)+'</span></a></div></article>'}).join('');
 if(SC)$$('.pk',pk).forEach(function(el){try{el.querySelector('.pk-ic').appendChild(SC.thumb('prop',P[el.getAttribute('data-pkg')].prop,'founder'))}catch(e){}});
 $$('.reveal',pk).forEach(function(el){if(io)io.observe(el);else el.classList.add('visible')});
 pk.insertAdjacentHTML('afterend','<p class="pk-note reveal visible">'+t('לא בטוחים מה מתאים? <a href="#quest" style="color:var(--act-2);text-decoration:underline;text-underline-offset:3px">חמש שאלות קצרות</a> יכוונו אתכם.','Not sure which one? <a href="#quest" style="color:var(--act-2);text-decoration:underline;text-underline-offset:3px">Five quick questions</a> will point you to it.')+'</p>');
@@ -716,7 +722,7 @@ function renderResult(){
   if(res.second)h+='<p class="also">'+t('שווה להכיר גם: ','Also worth a look: ')+'<b>'+t(P[res.second].he,P[res.second].en)+'</b> <button type="button" data-act="pk" data-k="'+res.second+'">'+t('לראות','see it')+'</button></p>';
   h+='<div class="brief"><h4>'+t('הבריף שלכם מוכן','Your brief is ready')+'</h4><p>'+t('הוסיפו שם ומשפט על הפרויקט (לא חובה), והבריף ייפתח באפליקציית המייל שלכם, מוכן לשליחה אליי.','Add a name and a line about the project (optional). The brief opens in your email app, ready to send to me.')+'</p>';
   h+='<div class="fields"><label>'+t('שם','Name')+'<input id="f-name" autocomplete="name" maxlength="80"></label><label>'+t('עסק או מוצר','Business or product')+'<input id="f-proj" autocomplete="organization" maxlength="100"></label><label class="wide">'+t('במשפט אחד: מה אתם בונים?','In one line: what are you building?')+'<textarea id="f-line" maxlength="400"></textarea></label></div>';
-  h+='<div class="res-actions"><a class="btn btn-primary" id="send" href="#">'+t('שליחת הבריף','Send the brief')+'</a><button type="button" class="btn btn-ghost" data-act="copy">'+t('העתקת הבריף','Copy the brief')+'</button></div>';
+  h+='<div class="res-actions"><a class="btn btn-primary" id="send" href="#">'+t('שליחת הבריף','Send the brief')+'</a><button type="button" class="btn btn-ghost" data-act="copy">'+t('העתקת הבריף','Copy the brief')+'</button><a class="btn btn-ghost" target="_blank" rel="noopener" href="'+BOOK+'">'+t('לקבוע שיחה','Book a call')+'</a></div>';
   h+='<p class="sent" id="sent"></p></div>';
   h+='<div class="q-foot"><button type="button" class="q-link" data-act="back">'+t('→ חזרה','← Back')+'</button><button type="button" class="q-link" data-act="restart"><u>'+t('להתחיל מחדש','Start over')+'</u></button></div></div>';
   stage.innerHTML=h;refreshMail();

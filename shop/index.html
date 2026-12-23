@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0E1328">
 <meta name="color-scheme" content="dark">
 <title>3Shamrocks Studio shop</title>
 <meta name="description" content="Tools and templates from my studio's own work: website accessibility checks (Hebrew + English), brand kits for founders, and a design system.">
@@ -22,11 +22,11 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#000;--ink:#f6f4ff;--ink-2:rgba(236,232,255,.78);--ink-3:rgba(236,232,255,.62);
+  --bg:#0E1328;--ink:#f6f4ff;--ink-2:rgba(236,232,255,.78);--ink-3:rgba(236,232,255,.62);
   /* 1 Dec 2026 launch set: violet retired, one action colour (shamrock green) */
   --act:#8be36a;--act-2:#8be36a;--act-3:#c6f0b3;
   --press:none;
-  --line:rgba(255,255,255,.14);--green:#8be36a;--teal:#2fb7c9;--grape:#9b59f7;--rad:3px;--panel:#0b0a10;
+  --line:rgba(255,255,255,.14);--green:#8be36a;--teal:#2fb7c9;--grape:#9b59f7;--rad:3px;--panel:#18204A;
   --font-d:"neutronic-rounded-black","neutronic-rounded","omnes-hebrew",system-ui,sans-serif;
   --font-b:"forma-djr-hebrew-text",system-ui,sans-serif;
   --font-he:"forma-djr-hebrew-text",system-ui,sans-serif;
@@ -45,7 +45,7 @@ img{max-width:100%;display:block}
 [lang="he"]{font-family:var(--font-he)}
 
 /* nav (same as the home page) */
-nav{position:sticky;top:0;z-index:100;background:rgba(0,0,0,.82);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
+nav{position:sticky;top:0;z-index:100;background:rgba(14,19,40,.88);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
 .nav-logo img{height:36px;width:auto}
 .nav-links{display:flex;align-items:center;gap:28px;font:500 15px var(--font-b)}
@@ -99,11 +99,21 @@ h1{font-size:clamp(34px,5.4vw,68px);margin-top:26px;max-width:960px}
 .card:hover .go{background:var(--a);color:var(--on)}
 .alt{position:relative;z-index:2;font:600 15px var(--font-b);color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--at);min-height:44px;display:inline-flex;align-items:center}
 .alt:hover{color:#fff;text-decoration-thickness:2px}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;list-style:none}
+.jump a{display:flex;flex-direction:column;min-height:56px;justify-content:center;padding:10px 18px;border:1px solid rgba(255,255,255,.34);border-radius:var(--rad);font:700 16px/1.35 var(--font-b)}
+.jump a small{font-weight:500;font-size:14px;color:var(--ink-2)}
+.jump a:hover{border-color:var(--act)}
+.in{margin-top:4px}
+.card .in img{aspect-ratio:768/628;border-radius:var(--rad)}
+.in figcaption{font-size:14px;color:var(--ink-2);margin-top:8px}
+.end{font-weight:600;color:var(--ink);font-size:16px;line-height:1.5}
+.free{font-size:15px;color:var(--ink-2);position:relative;z-index:2}
+.free a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .note{color:var(--ink-3);font-size:14px;margin-top:26px;max-width:760px}
 .note a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
 
 /* footer (same as the home page) */
-footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:72px;background:rgba(0,0,0,.6)}
+footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:72px;background:#0a0e20}
 .f-top{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;margin-bottom:40px}
 .f-logo{height:36px;width:auto;margin-bottom:12px}
 .f-tag{font-size:15px;color:var(--ink-2);max-width:300px}
@@ -136,42 +146,47 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:72px;back
     <div class="wrap">
       <span class="press" aria-hidden="true"></span>
       <h1>Tools and templates from my studio’s own work</h1>
-      <p class="lede">Website accessibility checks in Hebrew and English, brand kits for founders, and the design system my products are built on. Each one opens on Gumroad, which handles payment and the download.</p>
+      <p class="lede">Website accessibility checks in Hebrew and English, brand kits for founders, and the design system my products are built on. You pay on Gumroad and the download opens right after.</p>
+      <ul class="jump" aria-label="Pick what you need">
+        <li><a href="#sh-a11y">Check my website <small>Free first, then from US$12 a month</small></a></li>
+        <li><a href="#sh-brand">Fix my brand myself <small>Kits from US$5 to US$39</small></a></li>
+        <li><a href="#sh-more">See if AI recommends me <small>Free check, in Hebrew</small></a></li>
+      </ul>
     </div>
   </header>
 
   <section class="shelf" aria-labelledby="sh-a11y">
     <div class="wrap">
       <div class="shelf-head">
-        <h2 id="sh-a11y">Accessibility / <span lang="he" dir="rtl">נגישות</span></h2>
+        <h2 tabindex="-1" id="sh-a11y">Accessibility / <span lang="he" dir="rtl">נגישות</span></h2>
         <p>For Israeli businesses with a website. Start with the free check at <a href="../a11y/" style="text-decoration:underline;text-underline-offset:3px">3shamrocks.com/a11y</a>.</p>
       </div>
       <div class="grid">
         <article class="card" style="--a:#FFC531;--at:#FFC531;--on:#0b0a10">
           <img src="img/accessibility-report-pro.webp" width="960" height="540" alt="Accessibility Report Pro cover: a report sheet with a magnifier over missing alt text, and a draft accessibility statement in Hebrew." loading="lazy">
           <div class="card-body">
-            <p class="code">No.01 Accessibility report</p>
             <h3><a href="https://markodave.gumroad.com/l/accessibility-report-pro" rel="noopener">Curb Report Pro</a></h3>
+            <p class="code">No.01 Accessibility report</p>
             <p class="he" lang="he" dir="rtl">הדוח המלא, בעברית ובאנגלית</p>
             <p class="sum">The full report for one website: every issue the check finds, most fixes written on your own code, and an accessibility statement draft in Hebrew and English.</p>
             <ul aria-label="Highlights"><li>WCAG 2.1 A/AA + IS 5568 checks</li><li>Statement draft HE + EN</li><li>Up to 60 page checks a day</li></ul>
             <div class="buy">
               <p class="price">US$29 <small>one-time, one site</small></p>
-              <div class="acts"><a class="alt" href="../a11y/">Free check first</a><a class="go" href="https://markodave.gumroad.com/l/accessibility-report-pro" rel="noopener" tabindex="-1" aria-hidden="true">View on Gumroad →</a></div>
+              <div class="acts"><a class="alt" href="../a11y/">Free check first</a><a class="go" href="https://markodave.gumroad.com/l/accessibility-report-pro" rel="noopener" tabindex="-1" aria-hidden="true">Get the full report →</a></div>
             </div>
           </div>
         </article>
         <article class="card" style="--a:#3CC8D2;--at:#3CC8D2;--on:#0b0a10">
           <img src="img/accessibility-monitor.webp" width="960" height="540" alt="Accessibility Monitor cover: a calendar with the same day checked every week." loading="lazy">
           <div class="card-body">
-            <p class="code">No.02 Accessibility monitor</p>
             <h3><a href="https://markodave.gumroad.com/l/accessibility-monitor" rel="noopener">Curb Monitor</a></h3>
+            <p class="code">No.02 Accessibility monitor</p>
             <p class="he" lang="he" dir="rtl">מעקב נגישות חודשי</p>
             <p class="sum">I re-check up to 6 pages of your site every week. You get the full report and a history of what got fixed and what is new.</p>
             <ul aria-label="Highlights"><li>Weekly re-check</li><li>Fixed vs new, over time</li><li>Full report included</li></ul>
             <div class="buy">
               <p class="price">US$12 <small>a month, one site, cancel any time</small></p>
-              <div class="acts"><a class="alt" href="../a11y/">Free check first</a><a class="go" href="https://markodave.gumroad.com/l/accessibility-monitor" rel="noopener" tabindex="-1" aria-hidden="true">View on Gumroad →</a></div>
+              <div class="acts"><a class="alt" href="../a11y/">Free check first</a><a class="go" href="https://markodave.gumroad.com/l/accessibility-monitor" rel="noopener" tabindex="-1" aria-hidden="true">Start the weekly check →</a></div>
             </div>
           </div>
         </article>
@@ -183,52 +198,91 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:72px;back
   <section class="shelf" aria-labelledby="sh-brand">
     <div class="wrap">
       <div class="shelf-head">
-        <h2 id="sh-brand">Brand and design</h2>
+        <h2 tabindex="-1" id="sh-brand">Brand and design</h2>
         <p>For founders who want to check and fix their brand themselves, and for designers and developers.</p>
       </div>
       <div class="grid">
         <article class="card" style="--a:#FF5A36;--at:#FF6A48;--on:#0b0a10">
           <img src="img/5-second-brand-check.webp" width="960" height="540" alt="The 5-Second Brand Check cover: a stopwatch with the first five seconds marked." loading="lazy">
           <div class="card-body">
-            <p class="code">No.03 Brand self-test</p>
             <h3><a href="https://markodave.gumroad.com/l/5-second-brand-check" rel="noopener">The 5-Second Brand Check</a></h3>
+            <p class="code">No.03 Brand self-test</p>
             <p class="sum">Can a stranger tell what you do in five seconds? A 15-minute test with 3 to 5 strangers, a score out of 10 and the fixes.</p>
             <ul aria-label="Highlights"><li>5 questions</li><li>8 common fixes</li><li>8-page PDF</li></ul>
-            <div class="buy"><p class="price">US$5</p><div class="acts"><a class="go" href="https://markodave.gumroad.com/l/5-second-brand-check" rel="noopener" tabindex="-1" aria-hidden="true">View on Gumroad →</a></div></div>
+            <p class="end">You finish with a score out of 10 and the first thing to fix.</p>
+            <figure class="in"><img src="img/inside-5-second-brand-check.webp" width="768" height="628" alt="Two pages of the kit: the five questions you ask each tester, and the score sheet out of 10." loading="lazy"><figcaption>Inside: the five questions, and your score sheet.</figcaption></figure>
+            <div class="buy"><p class="price">US$5</p><div class="acts"><a class="go" href="https://markodave.gumroad.com/l/5-second-brand-check" rel="noopener" tabindex="-1" aria-hidden="true">Get the test →</a></div></div>
           </div>
         </article>
         <article class="card" style="--a:#8239EA;--at:#B07CFF;--on:#fff">
           <img src="img/founder-brand-audit.webp" width="960" height="540" alt="Founder Brand Audit cover: a clipboard with 40 checks in eight areas, from First screen to AI-readiness." loading="lazy">
           <div class="card-body">
-            <p class="code">No.04 Brand workbook</p>
             <h3><a href="https://markodave.gumroad.com/l/founder-brand-audit" rel="noopener">Founder Brand Audit</a></h3>
+            <p class="code">No.04 Brand workbook</p>
             <p class="sum">40 checks, 90 minutes, one page of fixes. The audit I run before any brand work, written so a founder can run it alone.</p>
             <ul aria-label="Highlights"><li>40 checks in 8 areas</li><li>11-page workbook</li><li>Scorecard CSV</li></ul>
-            <div class="buy"><p class="price">US$19</p><div class="acts"><a class="go" href="https://markodave.gumroad.com/l/founder-brand-audit" rel="noopener" tabindex="-1" aria-hidden="true">View on Gumroad →</a></div></div>
+            <p class="end">You finish with a score out of 80 and 3 fixes on one page.</p>
+            <figure class="in"><img src="img/inside-founder-brand-audit.webp" width="768" height="628" alt="Two pages of the workbook: the first ten of the 40 checks, and the page where you write the 3 things you will fix first." loading="lazy"><figcaption>Inside: 10 of the 40 checks, and your page of fixes.</figcaption></figure>
+            <p class="free">The PDF on its own is <a href="../audit/">free here</a>. The US$19 kit adds the file you can edit and the score sheet for Excel.</p>
+            <div class="buy"><p class="price">US$19</p><div class="acts"><a class="go" href="https://markodave.gumroad.com/l/founder-brand-audit" rel="noopener" tabindex="-1" aria-hidden="true">Get the kit →</a></div></div>
           </div>
         </article>
         <article class="card" style="--a:#2F4BFF;--at:#8EA0FF;--on:#fff">
           <img src="img/ai-brand-rulebook-kit.webp" width="960" height="540" alt="AI Brand Rulebook Kit cover: a rulebook, a ruler and a card of rules for machines." loading="lazy">
           <div class="card-body">
-            <p class="code">No.05 Brand AI kit</p>
             <h3><a href="https://markodave.gumroad.com/l/ai-brand-rulebook-kit" rel="noopener">AI Brand Rulebook Kit</a></h3>
+            <p class="code">No.05 Brand AI kit</p>
             <p class="sum">One rulebook that keeps Claude, ChatGPT, Midjourney and Figma on your brand: template, interview prompt, Claude skill and QA checklist.</p>
             <ul aria-label="Highlights"><li>12-section rulebook</li><li>Ready Claude skill</li><li>10-point QA</li></ul>
-            <div class="buy"><p class="price">US$24</p><div class="acts"><a class="go" href="https://markodave.gumroad.com/l/ai-brand-rulebook-kit" rel="noopener" tabindex="-1" aria-hidden="true">View on Gumroad →</a></div></div>
+            <p class="end">Plan 2 to 3 hours. You finish with one rulebook to give every AI tool you use.</p>
+            <figure class="in"><img src="img/inside-ai-brand-rulebook-kit.webp" width="768" height="628" alt="Two pages of the guide: seven steps for one afternoon, and vague brand wishes rewritten as rules a machine can check." loading="lazy"><figcaption>Inside: the seven steps, and wishes turned into rules.</figcaption></figure>
+            <div class="buy"><p class="price">US$24</p><div class="acts"><a class="go" href="https://markodave.gumroad.com/l/ai-brand-rulebook-kit" rel="noopener" tabindex="-1" aria-hidden="true">Get the kit →</a></div></div>
           </div>
         </article>
         <article class="card" style="--a:#8BE36A;--at:#8BE36A;--on:#0b0a10">
           <img src="img/3sds-starter.webp" width="960" height="540" alt="3SDS Starter cover: four stacked layers, primitives, brand, semantic and components, with line icons on top." loading="lazy">
           <div class="card-body">
-            <p class="code">No.06 Design system in CSS and Figma</p>
             <h3><a href="https://markodave.gumroad.com/l/3sds-starter" rel="noopener">3SDS Starter</a></h3>
+            <p class="code">No.06 Design system in CSS and Figma</p>
             <p class="sum">The 4-layer design system my studio builds on. Change one brand block and every component follows, in light and dark.</p>
             <ul aria-label="Highlights"><li>3 brands, light and dark</li><li>53 line icons</li><li>Figma-ready tokens</li></ul>
-            <div class="buy"><p class="price">US$39</p><div class="acts"><a class="go" href="https://markodave.gumroad.com/l/3sds-starter" rel="noopener" tabindex="-1" aria-hidden="true">View on Gumroad →</a></div></div>
+            <p class="end">2 minutes to use it in code, 15 minutes to add your own brand.</p>
+            <figure class="in"><img src="img/inside-3sds-starter.webp" width="768" height="628" alt="Two pages of the guide: the four layers and how to use them in code, and the same tokens on a Figma canvas with the icon set." loading="lazy"><figcaption>Inside: the four layers, and the same tokens in Figma.</figcaption></figure>
+            <div class="buy"><p class="price">US$39</p><div class="acts"><a class="go" href="https://markodave.gumroad.com/l/3sds-starter" rel="noopener" tabindex="-1" aria-hidden="true">Get the starter →</a></div></div>
           </div>
         </article>
       </div>
       <p class="note">Prices in US dollars. Gumroad handles checkout, tax and the download. Questions: <a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a>. Want me to do it with you? See the <a href="../sprint/">Brand Sprint</a>.</p>
+    </div>
+  </section>
+
+  <section class="shelf" aria-labelledby="sh-more">
+    <div class="wrap">
+      <div class="shelf-head">
+        <h2 tabindex="-1" id="sh-more">Two more free starts</h2>
+        <p>No payment and no card details to begin.</p>
+      </div>
+      <div class="grid">
+        <article class="card" style="--a:#FFE500;--at:#FFE500;--on:#0b0a10">
+          <img src="../assets/brand-v3/listd/share-1200x630.png" width="1200" height="630" alt="Listd, the check that shows whether AI recommends your business." loading="lazy">
+          <div class="card-body">
+            <h3><a href="../listd/">Listd</a></h3>
+            <p class="code">AI recommendations, in Hebrew</p>
+            <p class="he" lang="he" dir="rtl">בדקו אם ה-AI ממליץ עליכם</p>
+            <p class="sum">Customers in Israel ask AI who to hire. Listd asks for you, shows whether your business is on the list, and what to fix on your site.</p>
+            <div class="buy"><p class="price">Free check <small>fix pack 490 ₪, one time</small></p><div class="acts"><a class="go" href="../listd/" tabindex="-1" aria-hidden="true">Check my business →</a></div></div>
+          </div>
+        </article>
+        <article class="card" style="--a:#8BE36A;--at:#8BE36A;--on:#0b0a10">
+          <img src="../credits/share-en.png" width="1200" height="630" alt="A punch card with 30 free credits." loading="lazy">
+          <div class="card-body">
+            <h3><a href="../credits/en/">30 free credits</a></h3>
+            <p class="code">Ready fixes for one page</p>
+            <p class="sum">Check a real page on your website, see what is missing, and copy ready fixes into it. No password.</p>
+            <div class="buy"><p class="price">Free</p><div class="acts"><a class="go" href="../credits/en/" tabindex="-1" aria-hidden="true">Open my card →</a></div></div>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 </main>
@@ -244,6 +298,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px;margin-top:72px;back
         <h4>Shop</h4>
         <a href="#sh-a11y">Accessibility</a>
         <a href="#sh-brand">Brand and design</a>
+        <a href="#sh-more">Free starts</a>
         <a href="https://markodave.gumroad.com" rel="noopener">All on Gumroad</a>
       </div>
       <div class="f-col">
