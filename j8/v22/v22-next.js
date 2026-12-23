@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '23.4.5', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '23.4.6', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -893,7 +893,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var O = act.map(function (p) { return onTime(p, moved(p)).c; }), bad = O.filter(function (c) { return c === 'bad'; }).length, ok = O.filter(function (c) { return c === 'ok'; }).length;
     var all = !!S.more['hp:all'], L = all ? act : act.slice(0, 6);
     var h = '<section class="sec projs"><h2>Projects <span class="c">' + act.length + '</span></h2>'
-      + '<p class="sum">' + [ok ? ok + ' on time' : '', bad ? bad + ' behind' : '', act.length - ok - bad ? (act.length - ok - bad) + ' quiet or waiting outside' : ''].filter(Boolean).join(', ') + '. Yours first, then the ones behind.</p>'
+      + '<p class="sum">' + [ok ? ok + ' on time' : '', bad ? bad + ' behind' : '', act.length - ok - bad ? (act.length - ok - bad) + ' quiet or waiting outside' : ''].filter(Boolean).join(', ') + '. Projects with a step of yours come first.</p>'
       + '<div class="phead" aria-hidden="true"><span></span><span>Project and next step</span><span>Stage</span><span>Last thing done</span><span>On time?</span><span></span></div>'
       + (L.length ? '<ul class="plist' + (all ? '' : ' cap3') + '">' + L.map(projLine).join('') + '</ul>' : '<p class="calm">No active projects.</p>');
     if (act.length > 6) h += '<button type="button" class="more" data-x="more" data-id="hp:all">' + (all ? 'Show fewer' : 'Show all ' + act.length) + '</button>';
@@ -964,8 +964,8 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     for (var i = 0; i < L.length; i++) if (!has || has[L[i]]) return L[i];
     return null;
   }
-  function you2(x) { return String(x || '').replace(/\bDave Markovich's\b|\bDave's\b/g, 'your').replace(/\b(?:to|for|by|from|with|without|ask|asks|tell|tells) Dave Markovich\b/g, function (m0) { return m0.replace(/Dave Markovich/, 'you'); }).replace(/\b(to|for|by|from|with|without|ask|asks|tell|tells|ping|pings) Dave\b/g, '$1 you').replace(/^Dave\b/, 'You'); }   /* 23.3.4: he reads it, so "you" */
-  function tShow(k) { return you2(clean(String(k.title || '').replace(/\s*\((?:about\s+|~)?\d+\s*min(?:utes)?\)/ig, '').replace(/,\s*(?:about\s+|~)?\d+\s*min(?:utes)?\b(?!\s*each)/ig, '').replace(/\s*\((?:batch|group)\s+[\w-]+\)/ig, '').replace(/\s+(?:batch|group)\s+[a-z0-9]+(?:-[a-z0-9]+)+\b/ig, ''))); }   /* no internal ids on screen */
+  function you2(x) { return String(x || '').replace(/\bDave Markovich's\b|\bDave's\b/g, 'your').replace(/\b(?:to|for|by|from|with|without|ask|asks|tell|tells) Dave Markovich\b/g, function (m0) { return m0.replace(/Dave Markovich/, 'you'); }).replace(/\b(to|for|by|from|with|without|ask|asks|tell|tells|ping|pings) Dave\b/g, '$1 you').replace(/^Dave\b/, 'You').replace(/\bDave(?: Markovich)?\b/g, 'you'); }   /* 23.3.4: he reads it, so "you" */
+  function tShow(k) { return you2(clean(String(k.title || '').replace(/\s*\u00B7\s*/g, ', ').replace(/\s*\((?:about\s+|~)?\d+\s*min(?:utes)?\)/ig, '').replace(/,\s*(?:about\s+|~)?\d+\s*min(?:utes)?\b(?!\s*each)/ig, '').replace(/\s*\((?:batch|group)\s+[\w-]+\)/ig, '').replace(/\s+(?:batch|group)\s+[a-z0-9]+(?:-[a-z0-9]+)+\b/ig, ''))); }   /* no internal ids on screen */
   function whenTxt(ts) {
     var d0 = day(Date.now()), d1 = day(ts), hm = safe(function () { return new Date(ts).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: TZ }); }, '');
     if (d1 === d0) return 'today ' + hm;

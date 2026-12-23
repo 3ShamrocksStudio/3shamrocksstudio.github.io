@@ -556,5 +556,5 @@ img.plogo{background:#fff;border:1px solid var(--line-2);padding:2px;box-sizing:
 .list .wgh.late{color:var(--red)}.list .wgh.late span{background:var(--red-2);color:var(--red)}
 .list .wgh.today span{background:#FFE6DA;color:#B23A0E}
 .yb.tm{background:#EEF1F8;color:var(--ink-3)}
-.chg{position:relative}.chgx{all:unset;cursor:pointer;float:right;margin-inline-start:12px;font:700 13px/1 "Heebo",sans-serif;color:var(--ink-3);padding:4px 6px;border-radius:6px}.chgx:hover{background:#FFF3C4}
+.chg{position:relative}.chgx{all:unset;cursor:pointer;order:3;margin-inline-start:12px;font:700 13px/1 "Heebo",sans-serif;color:var(--ink-3);padding:4px 6px;border-radius:6px}.chgx:hover{background:#FFF3C4}
 .ttl[dir="auto"]{text-align:start}
