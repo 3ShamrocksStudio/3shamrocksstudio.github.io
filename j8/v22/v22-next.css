@@ -788,3 +788,19 @@ a.more.h2more{justify-content:space-between;padding:14px 16px;margin:8px 0 18px;
 .levelup .medal{animation:qpop .7s var(--std) 2,qglow 1.1s ease-out 3}
 .qpath .qcur .qn{animation:qbreath 2.4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.levelup .medal,.qpath .qcur .qn{animation:none}}
+/* 26.1.0: level = the stage being played; stages done ahead are bonus stars */
+.qch.bon{background:#FFF3CC;color:#5C3F00;border:1px solid #F5C84B}
+.qch.qpz{background:#E4E1EC;color:var(--ink-2)}
+.pz .qch.ok{background:#EEF0F6;color:var(--ink-3)}
+.qtag.bon{background:#FFF3CC;color:#8A6200}
+.qpath .bon .qn{background:#FFF3CC;border-color:#F5C84B;color:#8A6200;font-size:17px}
+.qpath .bon .qb{background:#FFFBEF;border-color:#F3E2A6}
+.qkey{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 0;font:600 12.5px/1.2 "Heebo",sans-serif;color:#D9E0FF}
+.qkey span{display:inline-flex;align-items:center;gap:5px}
+.qkey .k{width:16px;height:16px;border-radius:50%;display:inline-grid;place-items:center;font:900 10px/1 "Heebo",sans-serif;font-style:normal}
+.qkey .k.ok{background:#2AB9FF;color:#0B2A6B}
+.qkey .k.cur{background:#E4532B;box-shadow:0 0 0 3px rgba(228,83,43,.3)}
+.qkey .k.bon{background:#F5C84B;color:#5C3F00}
+.qkey .k.lock{background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.5)}
+.qyou b{color:#F5C84B}
+.qm1.also p b{color:#B23A0E}
