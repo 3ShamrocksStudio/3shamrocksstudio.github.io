@@ -558,3 +558,8 @@ img.plogo{background:#fff;border:1px solid var(--line-2);padding:2px;box-sizing:
 .yb.tm{background:#EEF1F8;color:var(--ink-3)}
 .chg{position:relative}.chgx{all:unset;cursor:pointer;order:3;margin-inline-start:12px;font:700 13px/1 "Heebo",sans-serif;color:var(--ink-3);padding:4px 6px;border-radius:6px}.chgx:hover{background:#FFF3C4}
 .ttl[dir="auto"]{text-align:start}
+/* 23.4.7: Coming up has its own dot; one outline style for lead badges; Today and next lines wrap whole; Now stays in view on desktop */
+.dot.up,.ops .dot.up{background:var(--royal)}
+.chip.by{background:#fff;color:var(--royal);border:1px solid var(--royal)}
+.soonl .tg.none{background:transparent;border:0;padding:0;min-width:0}
+@media (min-width:900px){.ops .now{position:sticky;top:84px}}
