@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '26.1.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '26.1.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -1260,7 +1260,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
   function xpNx(z) { var n = clean(z.next).replace(/^When [^,]+ is unfrozen, /i, '').replace(/^When it is unfrozen, /i, ''); if (z.who === 'team') n = n.replace(/^the team /i, ''); return n.replace(/^./, function (m) { return m.toUpperCase(); }); }
   function xpWho(w) { return '<span class="xpw ' + w + '">' + (w === 'you' ? 'You' : 'Team') + '</span>'; }
   function xpTest(z, i) { return (z.tests && z.tests[i]) || (i === 10 && z.t10) || XPT[i]; }
-  function xpChip(i, c, lab) { return '<span class="qch ' + c + '">' + (c === 'ok' ? '<i aria-hidden="true">&#10003;</i>' : '') + '<span>' + (lab ? '<small>' + lab + '</small>' : '') + esc(XPL[i]) + '</span></span>'; }
+  function xpChip(i, c, lab) { return '<span class="qch ' + c + '">' + (c === 'ok' ? '<i aria-hidden="true">&#10003;</i>' : c === 'bon' ? '<i aria-hidden="true">&#9733;</i>' : '') + '<span>' + (lab ? '<small>' + lab + '</small>' : '') + esc(XPL[i]) + '</span></span>'; }
   function xpTrail(z) {   /* a slice of the path: the last stage cleared before the one to clear now, the one now, the next */
     if (z.lvl > 10) return '<span class="qtrail">' + xpChip(10, 'ok') + '</span>';
     var prev = -1; for (var i = z.lvl - 1; i >= 0; i--) if (z.ok[i]) { prev = i; break; }
