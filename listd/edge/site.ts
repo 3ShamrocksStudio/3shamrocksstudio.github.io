@@ -17,7 +17,7 @@ import { AUDIT_HE, METRIC_HE } from "./site-he.ts";
 import { CHECK_BY_ID } from "https://raw.githubusercontent.com/3ShamrocksStudio/3shamrocksstudio.github.io/bda88d75475a9fe68af5afd60ac2dab49a6e19b5/a11y/engine/engine.ts";
 
 const PER_DEVICE_DAY = 3, PER_IP_DAY = 15; // one person, and everyone behind one address (see guestlist.ts)
-const GLOBAL_DAY = 75; // one counter for every free AI check, see guestlist.ts
+const GLOBAL_DAY = 120; // one counter for every free AI check, see guestlist.ts
 const BUDGET_MS = 62_000;
 const TEXT_CHARS = 8000;
 const PSI = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed";

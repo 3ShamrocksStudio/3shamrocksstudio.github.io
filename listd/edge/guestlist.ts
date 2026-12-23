@@ -26,9 +26,10 @@ async function giveBack(bucket: string): Promise<void> {
 
 const PER_DEVICE_DAY = 3; // one person
 const PER_IP_DAY = 15; // everyone behind one address: an office, or a phone company that puts many people on one
-// The AI plan allows about 100 of these checks a day. All free checks (this one, the website check, the first version)
-// share one counter and stop at 75, so a paying customer always gets a turn.
-const FREE_DAY = 75;
+// One check is about 5 questions to the AI. Two light models with about 500 free questions a day each carry about 200 checks;
+// other tools use the same allowance. All free checks (this one, the website check) share one counter and stop at 120,
+// so a paying customer always gets a turn.
+const FREE_DAY = 120;
 const PAID_DAY = 25;
 const TRIES_PER_IP_DAY = 40; // failed runs give the check back, but still count here
 const UNLOCK_PER_IP_DAY = 10;

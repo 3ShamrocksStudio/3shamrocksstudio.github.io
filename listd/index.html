@@ -180,6 +180,8 @@ input[aria-invalid="true"]{border-bottom-color:var(--out)!important}
 .pay a.opt .pr{grid-column:2;grid-row:1/span 2;font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:800;font-size:38px;line-height:1;white-space:nowrap}
 .pay a.opt .pr small{font-family:"IBM Plex Sans Hebrew",sans-serif;font-size:14px;font-weight:500}
 .pay a.opt:hover{outline:3px solid var(--stamp);outline-offset:0}
+.pay a.opt .act{grid-column:1/-1;margin-top:8px;padding:11px 14px;background:var(--ink);color:#fff;text-align:center;font-weight:700;font-size:17px}
+.pay a.opt .pr small{display:block;text-align:center;margin-top:2px}
 .pay a.opt[aria-disabled="true"]{opacity:.6}
 .keep{margin-top:16px;padding-top:14px;border-top:1px solid #3A3936}
 .keep p{font-size:15px;color:#D9D9D3;margin:0 0 8px}
@@ -569,6 +571,7 @@ bdi{overflow-wrap:anywhere}form>*,.row>*{min-width:0}
           <li>כל התיקונים שהבדיקה מצאה אצלכם, מהחשוב ביותר, עם מה בדיוק לשנות.</li>
         </ul>
         <p class="small">החבילה נוצרת אוטומטית מיד אחרי התשלום, לפי הבדיקה שהרצתם כאן.</p>
+        <p><a href="pack/#sample">ככה נראית חבילה אמיתית: זו שנוצרה לסטודיו שלי</a></p>
         <a class="btn" id="buy-pack" href="https://markodave.gumroad.com/l/listd-fix-pack" target="_blank" rel="noopener">לקנות את חבילת התיקון<span class="sr-only"> (נפתח בחלון חדש)</span></a>
       </div>
       <div class="plan watch">
@@ -601,8 +604,8 @@ bdi{overflow-wrap:anywhere}form>*,.row>*{min-width:0}
     </ul>
 
     <h3 id="privacy" style="margin-top:28px">פרטיות</h3>
-    <p class="small">מה שאתם מקלידים נשלח ל-Gemini API של Google. בשימוש החינמי, Google עשויה להשתמש בזה כדי לשפר את המודלים שלה. אני שומר רק את מה שצריך כדי להציג לכם את התוצאה ואת החבילה: שם העסק, העיר, התחום, כתובת האתר, התוצאה, וגיבוב (hash) של כתובת ה-IP כדי להגביל שימוש לרעה. הכול נמחק 90 יום אחרי השימוש האחרון. בדיקה שנקנתה לה חבילה נשארת כדי שהחבילה תמשיך להיפתח, עד שתבקשו למחוק. מייל נשמר רק אם השארתם אותו וסימנתם הסכמה כדי לפתוח את הדוח המלא. אז אני שומר אותו עם הבדיקה עד שנה, ואפשר לבקש הסרה בכל רגע ב-<a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a> או בתשובה "הסר" לכל מייל. התשלום מתבצע ב-Gumroad. את הביקורים והלחיצות בעמוד אני סופר בלי עוגיות, בלי כתובת IP ובלי מזהה: רק העמוד, שם האתר שממנו הגעתם, נייד או מחשב, והשפה.</p>
-    <p class="small">בבדיקה המלאה לאתר, כתובת האתר נשלחת ל-Google PageSpeed Insights, ו-Google טוענת את הדף ומצלמת אותו. צילום המסך והטקסט הגלוי של הדף נשלחים ל-Gemini API של Google לבדיקת העיצוב והתוכן. אני שומר את הכתובת, את התוצאה (כולל צילום המסך הראשון) וגיבוב של כתובת ה-IP, ומוחק אחרי 90 יום. אל תבדקו כאן דפים עם מידע פרטי.</p>
+    <p class="small">מה שאתם מקלידים נשלח ל-Gemini API של Google. בשימוש החינמי, Google עשויה להשתמש בזה כדי לשפר את המודלים שלה. אני שומר רק את מה שצריך כדי להציג לכם את התוצאה ואת החבילה: שם העסק, העיר, התחום, כתובת האתר, התוצאה, וגיבוב (hash) של כתובת ה-IP וסוג הדפדפן כדי להגביל שימוש לרעה. הכול נמחק 90 יום אחרי השימוש האחרון. בדיקה שנקנתה לה חבילה נשארת כדי שהחבילה תמשיך להיפתח, עד שתבקשו למחוק. מייל נשמר רק אם השארתם אותו וסימנתם הסכמה כדי לפתוח את הדוח המלא. אז אני שומר אותו עם הבדיקה עד שנה, ואפשר לבקש הסרה בכל רגע ב-<a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a> או בתשובה "הסר" לכל מייל. התשלום מתבצע ב-Gumroad. את הביקורים והלחיצות בעמוד אני סופר בלי עוגיות, בלי כתובת IP ובלי מזהה: רק העמוד, שם האתר שממנו הגעתם, נייד או מחשב, והשפה.</p>
+    <p class="small">בבדיקה המלאה לאתר, כתובת האתר נשלחת ל-Google PageSpeed Insights, ו-Google טוענת את הדף ומצלמת אותו. צילום המסך והטקסט הגלוי של הדף נשלחים ל-Gemini API של Google לבדיקת העיצוב והתוכן. אני שומר את הכתובת, את התוצאה (כולל צילום המסך הראשון) וגיבוב של כתובת ה-IP וסוג הדפדפן, ומוחק אחרי 90 יום. אל תבדקו כאן דפים עם מידע פרטי.</p>
 
     <h3 id="a11y" style="margin-top:28px">הצהרת נגישות</h3>
     <p class="small">בניתי את הדף כך שאפשר להשתמש בו במקלדת בלבד, עם ניגודיות צבעים מספקת, תוויות לכל שדה, והודעות שמוקראות בקורא מסך כשהתוצאה מוכנה (aria-live). הדף נבדק בדפדפן Chrome, ברוחב מסך של מחשב ושל נייד, ובבדיקה אוטומטית לפי WCAG 2.1 AA. נתקלתם בבעיה? כתבו לי ל-<a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a>. עדכון אחרון: 1 בדצמבר 2026.</p>
@@ -658,7 +661,9 @@ function validate(v){
   if(!v.website||!/^(https?:\/\/)?[^\s\/]+\.[^\s\/]{2,}(\/\S*)?$/i.test(v.website))bad=bad||"website",showErr("website",FIELDS.website);
   return bad;
 }
-var MSG={not_ready:"הבדיקה נפתחת בקרוב. אפשר לחזור לכאן בעוד כמה ימים.",rate_limited:"הגעתם למגבלת הבדיקות להיום. אפשר לבדוק שוב מחר.",busy:"היום כבר רצו הרבה בדיקות. נסו שוב מחר.",ai_unavailable:"ה-AI לא ענה הפעם. נסו שוב בעוד דקה.",origin:"הבדיקה עובדת רק מהדף הזה.",server_error:"משהו נשבר אצלי. נסו שוב בעוד דקה.",network:"אין חיבור לשרת. בדקו את האינטרנט ונסו שוב."};
+// a full day or a used-up limit still leaves something useful to do
+var MEANWHILE=' בינתיים: <a href="pack/#sample">ככה נראית חבילת תיקון אמיתית</a>, ואפשר לבדוק בחינם <a href="/a11y/">את נגישות האתר</a>.';
+var MSG={not_ready:"הבדיקה נפתחת בקרוב. אפשר לחזור לכאן בעוד כמה ימים.",rate_limited:"הגעתם למגבלת הבדיקות להיום. אפשר לבדוק שוב מחר."+MEANWHILE,busy:"הבדיקות החינמיות להיום נגמרו. הן מתחדשות כל לילה בחצות."+MEANWHILE,ai_unavailable:"ה-AI לא ענה הפעם. נסו שוב בעוד דקה.",origin:"הבדיקה עובדת רק מהדף הזה.",server_error:"משהו נשבר אצלי. נסו שוב בעוד דקה.",network:"אין חיבור לשרת. בדקו את האינטרנט ונסו שוב."};
 
 var timer=null,QUIET=false;
 $("f").addEventListener("submit",function(e){
@@ -684,7 +689,7 @@ $("f").addEventListener("submit",function(e){
   }).catch(function(){fail(MSG.network);})
   .then(function(){clearInterval(timer);clearTimeout(kill);$("loading").hidden=true;if(ready)$("go").disabled=false;});
 });
-function fail(m){$("fail").textContent=m;$("fail").hidden=false;}
+function fail(m){$("fail").innerHTML=m;$("fail").hidden=false;}
 
 // model answers come as markdown: drop the markers, keep plain text (escaped later, never HTML)
 function plain(t){return String(t==null?"":t).replace(/\*\*|__/g,"").replace(/^[ \t]*#{1,6}[ \t]+/gm,"").replace(/^([ \t]*)[*-][ \t]+/gm,"$1• ");}
@@ -743,20 +748,19 @@ function render(j){
   } else h+='<p>על הניסוח הזה ה-AI לא נתן רשימת שמות. שני ניסוחים נוספים בדוח למטה.</p>';
   h+='<p class="score-line"><span class="score-n" dir="ltr">'+esc(j.score)+'<small>/100</small></span> לפי '+esc(j.method||"שיטת רשימת האורחים™")+'. <a href="#method">איך זה מחושב</a></p></div>';
 
-  h+='<div class="panel report" id="report">'+reportHtml(LAST.checks)+"</div>";
-
-  // pay: two options, one tap each
-  var opt=function(url,cls,name,line,price,per){
+  // pay: right after the verdict, two options, one tap each
+  var opt=function(url,cls,name,line,price,per,act){
     var ok=okShop(url);
-    return '<a class="opt'+cls+'" href="'+(ok?esc(url):"#plans")+'"'+(ok?' target="_blank" rel="noopener"':' aria-disabled="true"')+"><b>"+name+"</b><span>"+line+'</span><span class="pr">'+price+(per?" <small>"+per+"</small>":"")+"</span>"+(ok?'<span class="sr-only"> (נפתח בחלון חדש)</span>':"")+"</a>";
+    return '<a class="opt'+cls+'" href="'+(ok?esc(url):"#plans")+'"'+(ok?' target="_blank" rel="noopener"':' aria-disabled="true"')+"><b>"+name+"</b><span>"+line+'</span><span class="pr">'+price+(per?" <small>"+per+"</small>":"")+'</span><span class="act">'+act+"</span>"+(ok?'<span class="sr-only"> (נפתח בחלון חדש)</span>':"")+"</a>";
   };
   h+='<div class="pay"><h3>'+(j.verdict==="in"?"להישאר ברשימה":"להיכנס לרשימה")+"</h3>";
-  h+="<p>מקבלים את התיקונים למה שהבדיקה מצאה, מוכנים להעתקה, לפי הסדר שלמעלה. אף אחד לא יכול להבטיח שה-AI ימליץ עליכם.</p>";
-  h+=opt(SHOP.pack,"","חבילת תיקון","הקוד, הטקסטים ורשימת הבדיקה, לפי הדוח הזה. תשלום אחד.","490 ₪","");
-  h+=opt(SHOP.watch," alt","מעקב חודשי","החבילה, ובדיקה חוזרת מתי שרוצים. ביטול בכל רגע.","149 ₪","לחודש");
+  h+="<p>מקבלים את התיקונים למה שהבדיקה מצאה, מוכנים להעתקה, לפי הסדר שבדוח למטה. אף אחד לא יכול להבטיח שה-AI ימליץ עליכם. <a href=\"pack/#sample\" target=\"_blank\" rel=\"noopener\">ככה נראית חבילה אמיתית<span class=\"sr-only\"> (נפתח בחלון חדש)</span></a>.</p>";
+  h+=opt(SHOP.pack,"","חבילת תיקון","הקוד, הטקסטים ורשימת הבדיקה, לפי הבדיקה הזו. נפתחת מיד אחרי התשלום.","490 ₪","תשלום אחד","לקנות את חבילת התיקון");
+  h+=opt(SHOP.watch," alt","מעקב חודשי","החבילה, ובדיקה חוזרת מתי שרוצים. ביטול בכל רגע.","149 ₪","לחודש","להירשם למעקב החודשי");
   h+='<div class="keep"><p>שמרו את הקישור האישי. דרכו פותחים את החבילה אחרי התשלום, והוא לא מופיע בשום מקום אחר.</p>';
   h+='<div class="link-box"><label class="sr-only" for="mylink">הקישור האישי</label><input id="mylink" type="text" readonly value="'+esc(link)+'"><button class="btn" type="button" id="copy">העתיקו</button></div></div>';
   h+='<p class="stamp-row">נבדק ב-'+esc(new Date(j.checked_at||Date.now()).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"}))+" עם "+esc(j.model||"Gemini")+'. <a href="#plans">מה בדיוק בחבילות</a></p></div>';
+  h+='<div class="panel report" id="report">'+reportHtml(LAST.checks)+"</div>";
 
   var c=j.counts||{};
   $("done-msg").textContent="התוצאה מוכנה: "+v[1]+". ציון "+j.score+" מתוך 100. "+(c.must||0)+" דברים לתקן קודם, "+(c.should||0)+" כדאי לתקן, "+(c.pass||0)+" עברו.";

@@ -7,7 +7,7 @@
 <title>Listd, חבילת התיקון שלכם</title>
 <meta name="description" content="פתיחת חבילת התיקון של Listd עם מפתח הרישיון מ-Gumroad.">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://otkvebgrdiayjnqrytrn.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://otkvebgrdiayjnqrytrn.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#FFE500">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand-v3/listd/favicon-32.png">
@@ -115,8 +115,8 @@ bdi{overflow-wrap:anywhere}form>*,.row>*{min-width:0}
 </header>
 
 <main class="wrap" id="main">
-  <div class="paid"><h1>חבילת התיקון שלכם</h1><span class="stamp" id="paid" hidden>שולם</span></div>
-  <p class="muted">מזינים את מפתח הרישיון מהקבלה של Gumroad, והחבילה נפתחת כאן.</p>
+  <div class="paid"><h1 id="h">חבילת התיקון שלכם</h1><span class="stamp" id="paid" hidden>שולם</span></div>
+  <p class="muted" id="lead">מזינים את מפתח הרישיון מהקבלה של Gumroad, והחבילה נפתחת כאן. עוד לא קניתם? <a href="#sample">ככה נראית חבילה אמיתית</a>.</p>
 
   <div id="who" class="who" hidden></div>
 
@@ -257,10 +257,25 @@ function sid(t){var h=5381;t=String(t);for(var i=0;i<t.length;i++)h=((h<<5)+h+t.
 function cutAt(t,n){t=String(t||"").trim();if(t.length<=n)return t;var c=t.slice(0,n),k=Math.max(c.lastIndexOf(". "),c.lastIndexOf("."));return k>n*0.5?c.slice(0,k+1):c.slice(0,c.lastIndexOf(" "));}
 function saveFile(name,text){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+text.replace(/\r?\n/g,"\r\n")],{type:"text/plain;charset=utf-8"}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);}
 
+/* a real pack to look through before paying: the one made for this studio, from its own check */
+function sample(){
+  token="sample";$("fail").hidden=true;["who","tok-form","key-form","help"].forEach(function(i){$(i).hidden=true;});
+  fetch("sample.json").then(function(r){return r.json();}).then(function(j){
+    $("h").textContent="ככה נראית חבילת תיקון";document.title="Listd | חבילת תיקון לדוגמה";
+    $("lead").innerHTML="זו החבילה האמיתית של הסטודיו שלי, 3Shamrocks Studio. ציון 47 מתוך 100, ולא ברשימה. היא נוצרה מהבדיקה ומדף הבית שלי ב-23.12.2026, ותיקנתי בה רק את האיות של השם שלי. שלכם תיכתב מהבדיקה ומהאתר שלכם.";
+    render(j,null);
+  }).catch(function(){fail(MSG.network);});
+}
+window.addEventListener("hashchange",function(){if(location.hash==="#sample"){sample();window.scrollTo(0,0);}else if(tokenFrom(location.hash))location.reload();});
+var CTA='<div class="card"><h2>רוצים כזאת לעסק שלכם?</h2><p>מתחילים בבדיקה חינם, עד שתי דקות. אם יש מה לתקן, חבילת התיקון עולה 490 ₪, תשלום אחד, ונפתחת כאן מיד אחרי התשלום.</p><a class="btn" href="../#check" style="display:inline-flex;align-items:center;text-decoration:none">לבדוק את העסק שלי, חינם</a></div>';
+
+// code inside a Hebrew fix reads left to right
+function codeLtr(h){return h.replace(/\n*(&lt;script[\s\S]*?&lt;\/script&gt;)\n*/g,'</span><pre tabindex="0" role="region" aria-label="קוד להדבקה">$1</pre><span style="white-space:pre-wrap">');}
 function render(j,key){
-  var p=j.pack||{},h="";loadDid();
+  var p=j.pack||{},h="",demo=j.plan==="sample";loadDid();
+  if(demo)h+=CTA;else
   h+='<p class="small muted">'+(j.plan==="watch"?"מעקב חודשי. החבילה עודכנה ב-"+esc(fmt(j.pack_at))+" ותתעדכן שוב אחרי "+esc(fmt(j.next_refresh))+".":"חבילת תיקון. נוצרה ב-"+esc(fmt(j.pack_at))+" לפי הבדיקה מ-"+esc(fmt(p.based_on))+".")+" שמרו את המפתח כדי לחזור לכאן.</p>";
-  h+='<div class="prog" id="prog"><b role="status"></b><span aria-hidden="true"><i></i></span><p class="small">כל דבר שעשיתם, סמנו. הסימונים נשמרים בדפדפן הזה, ואפשר להמשיך מחר.</p><button class="btn ghost" type="button" id="file">הורידו הכול בקובץ אחד</button><p class="small" style="margin:8px 0 0">קובץ טקסט למי שבנה את האתר: הקוד, הטקסטים ורשימת התיקונים.</p></div>';
+  if(!demo)h+='<div class="prog" id="prog"><b role="status"></b><span aria-hidden="true"><i></i></span><p class="small">כל דבר שעשיתם, סמנו. הסימונים נשמרים בדפדפן הזה, ואפשר להמשיך מחר.</p><button class="btn ghost" type="button" id="file">הורידו הכול בקובץ אחד</button><p class="small" style="margin:8px 0 0">קובץ טקסט למי שבנה את האתר: הקוד, הטקסטים ורשימת התיקונים.</p></div>';
 
   if(j.plan==="watch"){
     h+='<div class="card"><h2>בדיקה חוזרת</h2><p class="small">מריצים שוב את אותה בדיקה ורואים מה השתפר ומה עוד נשאר. עד 5 פעמים ביום.</p><button class="btn" type="button" id="rerun">הריצו את הבדיקה שוב</button><div id="rerun-out"></div><p class="small" style="margin:14px 0 6px">האתר משתנה, וגם ה-AI. תזכורת פעם בחודש ביומן שלכם תחזיר אתכם לכאן. אני לא שולח מיילים.</p><button class="btn ghost" type="button" id="remind">תזכורת כל חודש</button><p class="small" id="remind-msg" role="status" aria-live="polite" style="margin:8px 0 0"></p></div>';
@@ -311,20 +326,20 @@ function render(j,key){
   h+="</ul></div>";
 
   h+='<div class="sec"><h2><span class="sec-n">4</span>מה לתקן, מהחשוב ביותר</h2><p>לפי הבדיקה שלכם:</p><ol class="fixes">';
-  (p.fixes||[]).forEach(function(f){h+="<li>"+tick(sid(f.title),esc(f.title))+"<span style=\"white-space:pre-wrap\">"+esc(plain(f.detail))+"</span></li>";});
-  h+="</ol></div>";
+  (p.fixes||[]).forEach(function(f){h+="<li>"+tick(sid(f.title),esc(f.title))+"<span style=\"white-space:pre-wrap\">"+codeLtr(esc(plain(f.detail)))+"</span></li>";});
+  h+="</ol></div>"+(demo?CTA:"");
 
   var box=$("pack");box.innerHTML=h;box.hidden=false;$("key-form").hidden=true;
   progress();
-  $("file").addEventListener("click",function(){
+  if(!demo)$("file").addEventListener("click",function(){
     var line="\n\n----------------------------------------\n\n";
     saveFile("listd-"+String(token).slice(0,6)+".txt",["חבילת התיקון של "+j.business+", "+j.city+"\nהוכנה ב-Listd, 3shamrocks.com/listd, ב-"+fmt(j.pack_at)+". שאלות: dave@3shamrocks.com\nקראו ותקנו כל פרט לפני שמפרסמים.",
       "מה לתקן, מהחשוב ביותר\n\n"+(p.fixes||[]).map(function(f,i){return (i+1)+". "+f.title+"\n"+plain(f.detail);}).join("\n\n"),
       "קוד נתונים מובנים, לתוך ה-head של דף הבית\n\n"+tagged,"כותרת ותיאור לדף הבית\n\n"+meta,"אודות\n\n"+(p.about||""),"שאלות נפוצות\n\n"+faqTxt,faqLd?"קוד לדף השאלות\n\n"+faqLd:"",
       "תיאור לפרופיל העסק בגוגל\n\n"+gbp,"תיאור קצר לפייסבוק ולאינדקסים\n\n"+fb,"שם, כתובת וטלפון, אותו דבר בכל מקום\n\n"+napTxt+"\n\n"+(n.directories||[]).map(function(d){return d.name+": "+d.url;}).join("\n"),"בקשת ביקורת מלקוחות\n\n"+ask,
       "© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved."].filter(Boolean).join(line));});
-  $("done-msg").textContent="החבילה פתוחה.";$("paid").hidden=false;
-  box.focus();
+  $("done-msg").textContent="החבילה פתוחה.";$("paid").hidden=demo;
+  if(!demo)box.focus();
   var rm=$("remind");if(rm)rm.addEventListener("click",function(){if(!window.s3cal)return;
     window.s3cal.save({title:"להריץ שוב את הבדיקה של Listd: "+j.business,text:"מה השתפר ומה ירד. זה הקישור האישי שלכם.",url:location.origin+location.pathname+"#t="+token,monthly:true,file:"listd-reminder"});$("remind-msg").textContent="פתחו את הקובץ כדי להוסיף ליומן.";});
   var rr=$("rerun");if(rr)rr.addEventListener("click",function(){rerun(key);});
@@ -350,7 +365,7 @@ function rerun(key){
   });
 }
 
-start();
+if(location.hash==="#sample")sample();else start();
 })();
 </script>
 </body>
