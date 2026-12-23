@@ -599,3 +599,4 @@ img.plogo{background:#fff;border:1px solid var(--line-2);padding:2px;box-sizing:
 .hsteps li{counter-increment:hs;position:relative;padding:10px 12px 10px 40px;margin:0 0 6px;background:#F7F9FE;border:1px solid var(--line);border-radius:var(--r);line-height:1.4}
 .hsteps li::before{content:counter(hs);position:absolute;left:10px;top:9px;width:22px;height:22px;border-radius:50%;background:var(--royal);color:#fff;font:800 12px/22px "Heebo",sans-serif;text-align:center}
 .hhead{margin:0 0 8px;color:var(--ink-2)}
+.nxr{background:none;border:0;padding:0;color:var(--ink-3)}

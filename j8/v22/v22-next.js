@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '24.0.4', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '24.0.5', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -1119,7 +1119,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var nx = R.filter(function (r) { return r.enabled && (r.extra || {}).cron; }).map(function (r) { return { r: r, at: nextFire(r.extra.cron, now) }; }).filter(function (x) { return x.at; }).sort(function (a, b) { return a.at - b.at; })[0];
     var L = done.map(function (x) { return '<li><b>' + esc(whenCap(t(x.ended || x.started)).replace(/^Today /, '')) + '</b><span><em>' + esc(AN[x.arm] || 'A helper') + ':</em> ' + esc(plainRun(x.arm || '', x.summary)) + '</span></li>'; });
     var PS = projAll().filter(function (p) { return !p.hidden && grp(p) === 'active' && stg(p); }).map(function (p) { return { p: p, g: stg(p), you: nextStep(p).you }; }).sort(function (a, b) { return (b.g.i / b.g.N) - (a.g.i / a.g.N); }).slice(0, 3);
-    if (PS.length) return '<ul class="dl mov">' + PS.map(function (o) { return '<li><b>' + esc(o.g.ST[o.g.i]) + '<small>' + (o.g.i + 1) + ' of ' + o.g.N + '</small></b><span><em>' + esc(short(o.p.name)) + ':</em> ' + (o.you ? 'your step is next' : 'the team is on the next step') + '</span></li>'; }).join('') + '</ul>' + (nx ? '<p class="calm nxr">Next helper run: ' + esc(whenCap(nx.at)) + ', ' + esc(AN[nx.r.arm] || clean(nx.r.name || 'a helper')) + '</p>' : '');
+    if (PS.length) return '<ul class="dl mov">' + PS.map(function (o) { return '<li><b>' + esc(o.g.ST[o.g.i]) + '<small>' + (o.g.i + 1) + ' of ' + o.g.N + '</small></b><span><em>' + esc(short(o.p.name)) + ':</em> ' + esc(cut((o.you ? 'You next: ' : 'Team next: ') + nextStep(o.p).t, 80)) + '</span></li>'; }).join('') + '</ul>' + (nx ? '<p class="nxr">Next helper run: ' + esc(whenCap(nx.at)) + ', ' + esc(AN[nx.r.arm] || clean(nx.r.name || 'a helper')) + '</p>' : '');
     var PM = projAll().filter(function (p) { return !p.hidden && (grp(p) === 'active' || grp(p) === 'waiting'); }).map(function (p) { return { p: p, m: moved(p) }; }).filter(function (o) { return !isNaN(o.m.ts) && now - o.m.ts < 3 * DAY; }).sort(function (a, b) { return b.m.ts - a.m.ts; }).slice(0, 2);
     L = PM.map(function (o) { return '<li><b>' + esc(dShort(o.m.ts)) + '</b><span><em>' + esc(short(o.p.name)) + ':</em> ' + esc(cut(o.m.label || o.m.what, 90)) + '</span></li>'; }).concat(L).slice(0, 3);
     if (nx) L.push('<li><b>' + esc(whenCap(nx.at)) + '</b><span><em>Next:</em> ' + esc(AN[nx.r.arm] || clean(nx.r.name || 'A helper')) + '</span></li>');
