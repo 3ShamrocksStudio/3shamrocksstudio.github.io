@@ -82,6 +82,7 @@ p{margin:0 0 14px}
 h1{font-family:"Handjet",sans-serif;font-variation-settings:var(--dot);font-weight:800;font-size:clamp(50px,13.5vw,104px);line-height:.86;margin:4px 0 12px;letter-spacing:.005em}
 .lede{font-size:18px;max-width:30em;margin:0 0 18px}
 @media(min-width:960px){.lede{font-size:20px}}
+@media(min-width:960px){h1 .h1l{display:block;white-space:nowrap}.clip-card .fig{height:101px;overflow:visible}}
 
 /* the slip: the AI's list, with your line left blank */
 .slip{background:var(--paper);padding:18px 16px 18px;max-width:600px;position:relative}
@@ -423,7 +424,7 @@ bdi{overflow-wrap:anywhere}form>*,.row>*{min-width:0}
 <section class="door" id="check" aria-labelledby="check-h" tabindex="-1">
   <div class="wrap door-grid">
     <div class="door-main">
-      <h1 id="check-h">בדקו אם ה-AI ממליץ עליכם</h1>
+      <h1 id="check-h"><span class="h1l">בדקו אם ה-AI</span> <span class="h1l">ממליץ עליכם</span></h1>
       <p class="lede">לקוחות שואלים את ChatGPT ואת Gemini את מי להזמין. אני שואל את Gemini בדיוק את אותה שאלה, ומראה לכם אם אתם ברשימה.</p>
       <p id="not-ready" class="notice" hidden>הבדיקה נפתחת בקרוב. אפשר לחזור לכאן בעוד כמה ימים.</p>
       <form id="f" class="slip" novalidate>
