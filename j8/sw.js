@@ -19,8 +19,8 @@
    11.5.0: phone alerts follow Dave's rules (alerts.js): titles only, at most 3 a day bundled into one notification,
    quiet 22:00–08:00 and Shabbat, a seen alert never comes back. Revert: sw-11.4.0.js. */
 importScripts('alerts.js?v=12.0.1');
-var CACHE = 'j8nix-v26.6.1', ASTATE = 'j8alerts-v1';
-var SHELL = ['./', 'index.html', 'v22/', 'v22/index.html', 'v22/v22.css?v=26.6.1', 'v22/timeline.css?v=2.9.4', 'v22/timeline.js?v=2.9.3', 'v22/duealerts.js?v=0.3.1', 'v22/v22.js?v=26.6.1', 'v22/logos/curb.png?v=1', 'v22/logos/listd.png?v=1', 'v22/logos/shomer.png?v=1', 'v22/logos/studio.png?v=1', 'v22/logos/j8nix.png?v=1',
+var CACHE = 'j8nix-v26.7.1', ASTATE = 'j8alerts-v1';
+var SHELL = ['./', 'index.html', 'v22/', 'v22/index.html', 'v22/v22.css?v=26.7.1', 'v22/timeline.css?v=2.9.4', 'v22/timeline.js?v=2.9.3', 'v22/duealerts.js?v=0.3.1', 'v22/v22.js?v=26.7.1', 'v22/logos/curb.png?v=1', 'v22/logos/listd.png?v=1', 'v22/logos/shomer.png?v=1', 'v22/logos/studio.png?v=1', 'v22/logos/j8nix.png?v=1',
   'j8-data.js?v=17.8.1', 'vendor/supabase.js?v=2.45.4', 'update.js?v=1.0.0', 'alerts.js?v=12.0.1', 'vendor/fonts/heebo-latin.woff2', 'vendor/fonts/heebo-hebrew.woff2',
   'manifest.webmanifest', 'privacy.html', 'brand/j8nix-wordmark-2026-11-17.svg', 'brand/j8nix-mark-8-2026-11-17.svg',
   'icons/j8-icon-2026-12-22.svg', 'icons/j8-192-2026-12-22.png', 'icons/j8-touch-180-2026-12-22.png', 'icons/j8-badge-96-2026-12-22.png'];
