@@ -212,12 +212,12 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;background:var(--red)
 
 /* facts */
 .facts{padding:40px 0;border-bottom:2px dashed var(--rule)}
-.facts dl{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 24px}
-@media(min-width:860px){.facts dl{grid-template-columns:repeat(4,1fr)}}
+.facts ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:20px 24px}
+@media(min-width:860px){.facts ul{grid-template-columns:repeat(4,1fr)}}
 .facts .f{display:flex;gap:12px;align-items:flex-start}
 .facts svg{width:36px;height:36px;flex:none}
-.facts dt{font:600 11px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--pencil)}
-.facts dd{font:700 16px/1.35 var(--disp);margin-top:4px}
+.facts .t{display:block;font:600 11px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--pencil)}
+.facts p{font:700 16px/1.35 var(--disp);margin-top:4px}
 
 /* cta */
 .cta{background:var(--red);color:var(--ink);text-align:center;position:relative;overflow:hidden}
@@ -352,12 +352,12 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;background:var(--red)
 </header>
 
 <!-- 2 · FACT STRIP -->
-<section class="facts" aria-label="What I built"><div class="wrap"><dl>
- <div class="f"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#fr-lease"/></svg><div><dt>Role</dt><dd>Founder. Brand and product design</dd></div></div>
- <div class="f"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#fr-source"/></svg><div><dt>Scope</dt><dd>Concept, brand and the CBS baseline</dd></div></div>
- <div class="f"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#fr-city"/></svg><div><dt>Platform</dt><dd>Community app, Hebrew first</dd></div></div>
- <div class="f"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#fr-year"/></svg><div><dt>Status</dt><dd>2026 &middot; new concept, in development</dd></div></div>
-</dl></div></section>
+<section class="facts" aria-label="What I built"><div class="wrap"><ul>
+ <li class="f"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#fr-lease"/></svg><div><b class="t">Role</b><p>Founder. Brand and product design</p></div></li>
+ <li class="f"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#fr-source"/></svg><div><b class="t">Scope</b><p>Concept, brand and the CBS baseline</p></div></li>
+ <li class="f"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#fr-city"/></svg><div><b class="t">Platform</b><p>Community app, Hebrew first</p></div></li>
+ <li class="f"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#fr-year"/></svg><div><b class="t">Status</b><p>2026 &middot; new concept, in development</p></div></li>
+</ul></div></section>
 
 <!-- 3 · THE BRAND -->
 <section class="sec brand" aria-labelledby="b-h">

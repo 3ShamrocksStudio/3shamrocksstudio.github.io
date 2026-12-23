@@ -14,7 +14,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="robots" content="noindex">
+<meta name="robots" content="index, follow">
 <meta name="theme-color" content="#3A1590">
 <link rel="icon" href="../favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -339,7 +339,7 @@ svg.ci{width:28px;height:28px;flex:none;overflow:visible}
 .mem .nm{flex:1;min-width:110px;font:400 15px/1.1 var(--ui)}
 .mem .nm small{display:block;font:800 13px var(--body);color:var(--goldl);margin-top:2px}
 .lv{display:flex;gap:6px;flex-wrap:wrap}
-.lv i{font:400 10px/1 var(--ui);font-style:normal;letter-spacing:.04em;padding:6px 8px;border-radius:999px;border:2px solid rgba(238,246,255,.18);color:rgba(238,246,255,.38)}
+.lv i{font:400 10px/1 var(--ui);font-style:normal;letter-spacing:.04em;padding:6px 8px;border-radius:999px;border:2px solid rgba(238,246,255,.24);color:rgba(238,246,255,.68)}
 .lv i.on{background:var(--teal);border-color:var(--ink);color:var(--ink)}
 .hrule{display:flex;align-items:center;gap:10px;margin-top:12px;font:800 15px/1.35 var(--body);color:var(--tx1)}
 .hrule svg{width:40px;height:40px;flex:none}
@@ -580,7 +580,7 @@ svg.ci{width:28px;height:28px;flex:none;overflow:visible}
    <div class="flash" id="flash"></div>
    <div class="bnrx" id="bnrx"></div>
    <div class="offer" id="offer" role="dialog" aria-label="Zap counters your swap"><div class="who2"><svg aria-hidden="true"><use href="#av-zap"/></svg>ZAP COUNTERS</div><p id="offp">Make it +10, not +5, and it&rsquo;s a deal.</p><div class="btns"><button type="button" class="btn z" id="deal">DEAL</button><button type="button" class="btn w" id="nodeal">NO</button></div></div>
-   <div class="cer" id="cer" aria-hidden="true"><div class="rays"></div><div class="conf" id="conf"></div><div class="in"><div class="cw"><svg class="av" aria-hidden="true"><use id="cerav" href="#av-nova"/></svg><svg class="cd" aria-hidden="true"><use href="#cr-crown"/></svg></div><h3 id="cerh">Nova takes <span class="gold">the crown!</span></h3><p id="cerp">The court bows.</p><button type="button" class="btn z" id="again">Play again</button></div></div>
+   <div class="cer" id="cer" aria-hidden="true" inert><div class="rays"></div><div class="conf" id="conf"></div><div class="in"><div class="cw"><svg class="av" aria-hidden="true"><use id="cerav" href="#av-nova"/></svg><svg class="cd" aria-hidden="true"><use href="#cr-crown"/></svg></div><h3 id="cerh">Nova takes <span class="gold">the crown!</span></h3><p id="cerp">The court bows.</p><button type="button" class="btn z" id="again">Play again</button></div></div>
   </div>
   <p class="shots-h"><svg class="ci" aria-hidden="true"><use href="#cr-proof"/></svg>THE REAL STAGING APP</p>
   <div class="shots">
@@ -850,7 +850,7 @@ svg.ci{width:28px;height:28px;flex:none;overflow:visible}
   function chore(id,icon,t,pts,bty){return {id:id,icon:icon,t:t,pts:pts,bty:bty||0}}
   function wreset(){clearTimeout(zt);G={nova:30,zap:45,xp:160,steal:2,x2:1,armed:false,shield:true,duel:false,lead:'zap',pend:null,done:false,swapped:false,
       hand:{nova:[chore('pet','pet','Feed pet',10)],zap:[chore('bath','bath','Bathroom',30)]},pool:[chore('trash','trash','Trash out',10,10)]};
-    cer.classList.remove('on');cer.setAttribute('aria-hidden','true');offer.classList.remove('on');vs.classList.remove('on');sun.hidden=true;MB.x2.setAttribute('aria-pressed','false');render(true)}
+    cer.classList.remove('on');cer.setAttribute('aria-hidden','true');cer.inert=true;offer.classList.remove('on');vs.classList.remove('on');sun.hidden=true;MB.x2.setAttribute('aria-pressed','false');render(true)}
   function cc(c,who){var v=c.pts+c.bty,h='<div class="cc'+(v>=30?' legend':'')+(G.pend&&G.pend.c===c?' wait':'')+'" data-id="'+c.id+'">'+ic(c.icon)+'<span class="t">'+c.t+'<small>'+(v>=30?'LEGEND':v>=20?'EPIC':v>=10?'RARE':'COMMON')+'</small></span><span class="v">'+ic('crowns')+v+'</span>';
     if(who==='nova')h+='<button type="button" class="do" data-do="'+c.id+'" aria-label="Done: snap the proof for '+c.t+'"'+(G.pend?' disabled':'')+'>'+ic('proof')+'</button>';
     if(who==='pool'&&c.bty)h+='<span class="bty">'+ic('bounty')+'+'+c.bty+'</span>';
@@ -927,7 +927,7 @@ svg.ci{width:28px;height:28px;flex:none;overflow:visible}
     $('cerp').textContent=win==='nova'?(G.duel?'Duel won: +25 XP. The court bows.':'The court bows.'):'Next week, steal smarter.';
     var conf=$('conf'),cols=['#F5B92E','#FFE38A','#22E0C0','#EEF6FF','#FF3B7F'];conf.innerHTML='';
     if(!rm)for(var i=0;i<34;i++){var e=D.createElement('i');e.style.left=(i*29%100)+'%';e.style.background=cols[i%cols.length];e.style.setProperty('--t',(1.6+(i%5)*.3)+'s');e.style.setProperty('--w',((i%7)*.08)+'s');conf.appendChild(e)}
-    cer.classList.add('on');cer.setAttribute('aria-hidden','false');sfx('crown');$('again').focus({preventScroll:true})});
+    cer.inert=false;cer.classList.add('on');cer.setAttribute('aria-hidden','false');sfx('crown');$('again').focus({preventScroll:true})});
   $('again').addEventListener('click',wreset);
   wreset();
 

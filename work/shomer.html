@@ -114,15 +114,15 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.04;margin-bottom:16px}
 
 /* 2 · FACT STRIP */
 .facts{background:linear-gradient(90deg,var(--n2),var(--n3) 50%,var(--n2));border-bottom:1px solid var(--line)}
-.facts dl{display:grid;grid-template-columns:repeat(4,1fr)}
+.facts ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
 .facts .f{display:flex;gap:14px;align-items:flex-start;padding:28px 22px;border-left:1px solid var(--line)}
 .facts .f:first-child{border-left:0;padding-left:0}
 .facts .ic{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(224,168,40,.55);display:grid;place-items:center;color:var(--g3);flex:none}
 .facts .ic svg{width:19px;height:19px}
-.facts dt{font:700 11px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--g3);margin-bottom:4px}
-.facts dd{font-size:15px;line-height:1.45;color:var(--tx0)}
-@media(max-width:900px){.facts dl{grid-template-columns:1fr 1fr}.facts .f{padding:20px 12px 20px 0;border-left:0;border-top:1px solid var(--line)}.facts .f:nth-child(-n+2){border-top:0}}
-@media(max-width:440px){.facts dl{grid-template-columns:1fr}.facts .f:nth-child(2){border-top:1px solid var(--line)}}
+.facts .t{display:block;font:700 11px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--g3);margin-bottom:4px}
+.facts p{font-size:15px;line-height:1.45;color:var(--tx0)}
+@media(max-width:900px){.facts ul{grid-template-columns:1fr 1fr}.facts .f{padding:20px 12px 20px 0;border-left:0;border-top:1px solid var(--line)}.facts .f:nth-child(-n+2){border-top:0}}
+@media(max-width:440px){.facts ul{grid-template-columns:1fr}.facts .f:nth-child(2){border-top:1px solid var(--line)}}
 
 /* 3 · ONE TAP (playable) */
 .tap{background:linear-gradient(180deg,var(--n1),var(--n2));isolation:isolate}
@@ -411,12 +411,12 @@ footer img{height:20px;width:auto}
 </header>
 
 <!-- 2 · FACT STRIP -->
-<section class="facts" aria-label="What I built"><div class="wrap"><dl>
- <div class="f"><span class="ic" aria-hidden="true"><svg><use href="#i-pen"/></svg></span><div><dt>Role</dt><dd>Founder. Brand, product and app design</dd></div></div>
- <div class="f"><span class="ic" aria-hidden="true"><svg><use href="#i-layers"/></svg></span><div><dt>Scope</dt><dd>App, website and a community dashboard</dd></div></div>
- <div class="f"><span class="ic" aria-hidden="true"><svg><use href="#i-phone"/></svg></span><div><dt>Platforms</dt><dd>Android, web app &middot; iPhone in the works</dd></div></div>
- <div class="f"><span class="ic" aria-hidden="true"><svg><use href="#i-clock"/></svg></span><div><dt>Status</dt><dd>2026 &middot; closed beta in Hebrew, Arabic, English</dd></div></div>
-</dl></div></section>
+<section class="facts" aria-label="What I built"><div class="wrap"><ul>
+ <li class="f"><span class="ic" aria-hidden="true"><svg><use href="#i-pen"/></svg></span><div><b class="t">Role</b><p>Founder. Brand, product and app design</p></div></li>
+ <li class="f"><span class="ic" aria-hidden="true"><svg><use href="#i-layers"/></svg></span><div><b class="t">Scope</b><p>App, website and a community dashboard</p></div></li>
+ <li class="f"><span class="ic" aria-hidden="true"><svg><use href="#i-phone"/></svg></span><div><b class="t">Platforms</b><p>Android, web app &middot; iPhone in the works</p></div></li>
+ <li class="f"><span class="ic" aria-hidden="true"><svg><use href="#i-clock"/></svg></span><div><b class="t">Status</b><p>2026 &middot; closed beta in Hebrew, Arabic, English</p></div></li>
+</ul></div></section>
 
 <!-- 3 · SIGNATURE TOY: one tap -->
 <section class="sec tap" id="tap" aria-labelledby="t-h">
@@ -461,11 +461,11 @@ footer img{height:20px;width:auto}
    <div class="eyebrow">Inside the app</div>
    <h2 id="h-h" class="rv">Calm by design. <span class="g">Fast when it counts.</span></h2>
    <ul class="tabs" role="tablist" aria-label="App screens">
-    <li><button class="tab" role="tab" id="tb0" aria-controls="tpanel" aria-selected="true"><span class="ic" aria-hidden="true"><svg><use href="#i-pin"/></svg></span><span><b>Your town, live</b><p>Reported events on the map, the moment they come in.</p></span><i class="prog"></i></button></li>
-    <li><button class="tab" role="tab" id="tb1" aria-controls="tpanel" aria-selected="false"><span class="ic" aria-hidden="true"><svg><use href="#i-bell"/></svg></span><span><b>Around me</b><p>What happened near you and the people you chose.</p></span><i class="prog"></i></button></li>
-    <li><button class="tab" role="tab" id="tb2" aria-controls="tpanel" aria-selected="false"><span class="ic" aria-hidden="true"><svg><use href="#i-circles"/></svg></span><span><b>Your SH&#10017;MERs</b><p><span class="he" lang="he">השומרים שבחרתם</span>: family, friends, neighbours. Invite them on WhatsApp.</p></span><i class="prog"></i></button></li>
-    <li><button class="tab" role="tab" id="tb3" aria-controls="tpanel" aria-selected="false"><span class="ic" aria-hidden="true"><svg><use href="#i-aid"/></svg></span><span><b>First aid</b><p>Cards read aloud. CPR keeps a steady 110 beat.</p></span><i class="prog"></i></button></li>
-    <li><button class="tab" role="tab" id="tb4" aria-controls="tpanel" aria-selected="false"><span class="ic" aria-hidden="true"><svg><use href="#i-route"/></svg></span><span><b>The way there</b><p>A live SOS shows the fastest walking route.</p></span><i class="prog"></i></button></li>
+    <li role="presentation"><button class="tab" role="tab" id="tb0" aria-controls="tpanel" aria-selected="true"><span class="ic" aria-hidden="true"><svg><use href="#i-pin"/></svg></span><span><b>Your town, live</b><p>Reported events on the map, the moment they come in.</p></span><i class="prog"></i></button></li>
+    <li role="presentation"><button class="tab" role="tab" id="tb1" aria-controls="tpanel" aria-selected="false"><span class="ic" aria-hidden="true"><svg><use href="#i-bell"/></svg></span><span><b>Around me</b><p>What happened near you and the people you chose.</p></span><i class="prog"></i></button></li>
+    <li role="presentation"><button class="tab" role="tab" id="tb2" aria-controls="tpanel" aria-selected="false"><span class="ic" aria-hidden="true"><svg><use href="#i-circles"/></svg></span><span><b>Your SH&#10017;MERs</b><p><span class="he" lang="he">השומרים שבחרתם</span>: family, friends, neighbours. Invite them on WhatsApp.</p></span><i class="prog"></i></button></li>
+    <li role="presentation"><button class="tab" role="tab" id="tb3" aria-controls="tpanel" aria-selected="false"><span class="ic" aria-hidden="true"><svg><use href="#i-aid"/></svg></span><span><b>First aid</b><p>Cards read aloud. CPR keeps a steady 110 beat.</p></span><i class="prog"></i></button></li>
+    <li role="presentation"><button class="tab" role="tab" id="tb4" aria-controls="tpanel" aria-selected="false"><span class="ic" aria-hidden="true"><svg><use href="#i-route"/></svg></span><span><b>The way there</b><p>A live SOS shows the fastest walking route.</p></span><i class="prog"></i></button></li>
    </ul>
    <p class="tmob" id="tmob" aria-hidden="true"></p>
   </div>
