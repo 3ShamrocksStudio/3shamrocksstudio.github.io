@@ -875,3 +875,9 @@ a.more.h2more{justify-content:space-between;padding:14px 16px;margin:8px 0 18px;
 .qm2 b{color:var(--indigo);font-weight:800}
 .qc.mine{border-color:#F6C9B6;box-shadow:0 0 0 2px rgba(228,83,43,.12)}
 @media (prefers-reduced-motion:reduce){.qroad .rn.qx .halo{animation:none}}
+/* 26.4.0: you are here on the main road, side quests, grouped cards */
+.qh2{margin:18px 2px 8px;font:900 19px/1.2 "Heebo",sans-serif;color:var(--ink)}
+.qsq{display:inline-block;margin-inline-start:4px;padding:1px 8px;border-radius:999px;background:#FFF4EE;color:#B23A0E;font-weight:700;font-size:12.5px}
+.qline b{color:var(--ink)}
+.qtop{margin:0 14px 10px;padding:10px 12px;border-radius:12px;background:#F2FAFF;border:1px solid #CFEAF9}
+.qsub0{margin:0 0 6px;font:800 13px/1.2 "Heebo",sans-serif;color:#0B5F86}
