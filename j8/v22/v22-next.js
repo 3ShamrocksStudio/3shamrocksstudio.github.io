@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '25.1.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '25.2.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -1269,7 +1269,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
       else if (c === 'cur') body = '<p class="xpt"><b>Passed when:</b> ' + esc(test) + '</p><div class="xpnext">' + xpWho(z.who) + '<p><b>' + (z.paused ? 'When it is unpaused:' : 'Next step:') + '</b> ' + esc(xpNx(z)) + '</p></div>';
       else if (c === 'ah') body = '<p class="xpe"><b>Started:</b> ' + esc(clean(z.ah[i].what)) + '</p><p class="xpt">Passed when: ' + esc(test) + '</p>';
       else body = '<p class="xpt">Passed when: ' + esc(test) + '</p>';
-      h += '<li class="' + c + '"><span class="xpm" aria-hidden="true">' + (c === 'ok' ? '&#10003;' : i + 1) + '</span><div><h3>' + esc(XPL[i]) + (c === 'ok' ? ' <span class="xpx">+100 XP</span>' : c === 'cur' ? ' <span class="xpx xpnow">Next level</span>' : '') + '</h3>' + body + '</div></li>';
+      h += '<li class="' + c + '"><span class="xpm" aria-hidden="true">' + (c === 'ok' ? '&#10003;' : i + 1) + '</span><div><h3>' + esc(XPL[i]) + (c === 'ok' ? ' <span class="xpx">+100 XP</span>' : c === 'cur' ? ' <span class="xpx xpnow">Level now</span>' : '') + '</h3>' + body + '</div></li>';
     }
     return h + '</ol>';
   }
@@ -1277,21 +1277,22 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var id = 'xp:' + p.id, open = !!S.open[id], nx = xpNx(z);
     return '<li class="xpi' + (z.paused ? ' pz' : '') + (open ? ' open' : '') + '"><button type="button" class="xprow" data-x="open" data-id="' + esc(id) + '" aria-expanded="' + open + '">'
       + '<span class="xph"><span class="xpn">' + esc(XPN[p.id] || projName(p.id)) + '</span><span class="xps">' + (z.n * 100).toLocaleString('en-US') + ' XP</span></span>'
-      + '<span class="xpl">' + xpDots(z) + '<span class="xpc">' + z.n + ' of 11</span></span>'
-      + '<span class="xplv">' + (z.lvl > 10 ? 'All 11 levels passed' : (z.paused ? 'Paused. Next level: ' : 'Next level: ') + esc(XPL[z.lvl])) + '</span>'
+      + '<span class="xplv">' + (z.lvl > 10 ? 'All 11 levels passed' : 'Level ' + (z.lvl + 1) + ' of 11: ' + esc(XPL[z.lvl])) + '</span>'
+      + '<span class="xpl">' + xpDots(z) + (z.n > z.lvl ? '<span class="xpc">' + (z.n - z.lvl) + (z.n - z.lvl === 1 ? ' later level' : ' later levels') + ' passed early</span>' : '') + '</span>'
       + (z.hold && !z.paused ? '<span class="xphold">' + esc(z.hold.replace(/^Held at [^:]+:\s*/, '').replace(/^./, function (m) { return m.toUpperCase(); })) + '</span>' : '')
+      + (z.paused ? '<span class="xphold">' + esc(cut(clean(String(p.now || '').replace(/^Parked( on)? \d+ \w+:?\s*/i, '').replace(/^Parked\.?\s*/i, '')) || 'Paused for now.', 90)) + '</span>' : '')
       + (z.paused ? '' : '<span class="xpnx">' + xpWho(z.who) + '<span>' + esc(cut(nx, 150)) + '</span></span>' + (z.also ? '<span class="xpnx">' + xpWho('you') + '<span>' + esc(clean(z.also)) + '</span></span>' : ''))
       + chev() + '</button>' + (open ? xpPath(p, z) : '') + '</li>';
   }
   function vLevels() {
     var all = safe(function () { return J().projects.list(); }, []) || [], A = [], P = [];
     all.forEach(function (p) { var z = xpOf(p); if (!z || p.status === 'done' || p.status === 'killed') return; (z.paused ? P : A).push([p, z]); });
-    var rk = function (p) { return Number((p.extra || {}).moving_rank) || 50 + (Number(p.order) || 50); }; A.sort(function (a, b) { return b[1].n - a[1].n || b[1].lvl - a[1].lvl || rk(a[0]) - rk(b[0]); }); P.sort(function (a, b) { return b[1].n - a[1].n; });
+    var rk = function (p) { return Number((p.extra || {}).moving_rank) || 50 + (Number(p.order) || 50); }; A.sort(function (a, b) { return b[1].lvl - a[1].lvl || b[1].n - a[1].n || rk(a[0]) - rk(b[0]); }); P.sort(function (a, b) { return b[1].lvl - a[1].lvl || b[1].n - a[1].n; });
     var xp = A.reduce(function (n, q) { return n + q[1].n * 100; }, 0), max = A.length * XPL.length * 100;
     var h = '<div class="hello"><h1>Product levels</h1><p>Every product climbs 11 levels, from Start to Sell. Tap one to see its path and the next step.</p></div>';
-    h += '<div class="xptop"><p><b>' + xp.toLocaleString('en-US') + ' XP</b> for ' + A.length + ' active products. Each passed level is 100 XP.</p><span class="xpbar" aria-hidden="true"><i style="width:' + (max ? Math.round(xp / max * 100) : 0) + '%"></i></span></div>';
+    h += '<div class="xptop"><p><b>' + xp.toLocaleString('en-US') + ' XP</b> for ' + A.length + ' active products. Each passed level is 100 XP.</p><span class="xpbar" aria-hidden="true"><i style="width:' + (max ? Math.round(xp / max * 100) : 0) + '%"></i></span>' + '<p class="xpkey"><span><i class="xd ok"></i>Passed</span><span><i class="xd cur"></i>Level now</span><span><i class="xd ah"></i>Started</span><span><i class="xd"></i>To do</span></p>' + '</div>';
     h += '<section class="sec xpsec"><ul class="xplist">' + A.map(function (q) { return xpRow(q[0], q[1]); }).join('') + '</ul>';
-    h += '<p class="xpkey"><span><i class="xd ok"></i>Passed</span><span><i class="xd cur"></i>Next level</span><span><i class="xd ah"></i>Started</span><span><i class="xd"></i>Ahead</span></p></section>';
+    h += '</section>';
     if (P.length) h += '<section class="sec xpsec"><button type="button" class="more2" data-x="more" data-id="xp:paused" aria-expanded="' + !!S.more['xp:paused'] + '">' + (S.more['xp:paused'] ? 'Hide the ' : 'Show the ') + P.length + ' paused products</button>'
       + (S.more['xp:paused'] ? '<ul class="xplist">' + P.map(function (q) { return xpRow(q[0], q[1]); }).join('') + '</ul>' : '') + '</section>';
     h += '<p class="xpfoot">Job search, payments and the grant are not products, so they stay on Home. <a href="#home">Back to Home</a></p>';
