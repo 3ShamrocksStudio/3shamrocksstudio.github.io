@@ -142,3 +142,4 @@ h2{font-size:clamp(33px,4.6vw,60px)}
 #faq details p{font-size:17px;line-height:1.7;color:var(--ink-2);padding-bottom:24px;max-width:600px}
 @media(max-width:900px){#faq .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.st-run i{clip-path:inset(0 0 0 40%)}}
+@media(max-width:700px){.bp-sh .bp-art{direction:rtl}}
