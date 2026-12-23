@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//3Shamrocks Studio//Credits//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:credits-sunday-en@3shamrocks.com
+DTSTAMP:20261222T200000Z
+DTSTART:20261227T100000
+DURATION:PT10M
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:New credits for your website
+DESCRIPTION:Open your card\, get 5 credits and check what changed on y
+ our site: https://3shamrocks.com/credits/en/
+URL:https://3shamrocks.com/credits/en/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:New credits for your website
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
