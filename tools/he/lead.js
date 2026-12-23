@@ -63,12 +63,13 @@ var P={
   system:{c:'#9b59f7',he:'מערכת עיצוב',dur:'4 עד 6 שבועות',why:'המוצר גדל מהר יותר מכללי העיצוב שלו. סט אחד של רכיבים, וכל מסך חדש ירגיש שהוא שייך.',li:['סקירה של הקיים, עם מה לתקן קודם','כללים לצבע ולטיפוגרפיה ורכיבים מוכנים','הדרכה קצרה לצוות']},
   a11y:{c:'#2fb7c9',he:'הנגשת האתר לפי ת״י 5568',dur:'בדרך כלל שבוע מרגע שיש לי גישה לאתר',why:'התיקונים נעשים בקוד של האתר עצמו, בלי תוסף, כדי שכולם באמת יוכלו להשתמש בו.',li:['בדיקה אוטומטית וידנית, גם עם קורא מסך','תיקונים בקוד של האתר','הצהרת נגישות מעודכנת']}
 };
+var RE={c:'#9b59f7',he:'מיתוג מחדש לעסק',dur:'שישה שבועות',why:'העסק כבר מוכר ועובד. עכשיו הוא צריך להיראות כמו העבודה שאתם עושים היום.',li:['לוגו, צבעים, גופנים ומדריך מותג קצר','מסכי האתר או המוצר','הוויז׳ואלים שצריך כדי להציג את המראה החדש']};
 var ROLE=[O('biz','יש לי עסק','מרפאה, חנות, משרד או נותני שירות'),O('founder','יש לי סטארטאפ','אחרי גיוס, או בדרך אליו'),O('pl','אני מוביל/ה מוצר בחברה','עם מוצר שכבר עובד'),O('idea','יש לי רעיון','עוד לא בנוי')];
 var STAGE={biz:[O('new','רק מתחילים','',{launch:3}),O('dated','ותיקים, אבל נראים מיושנים','',{launch:2,system:1}),O('bgrow','גדלים, והעיצוב לא עומד בקצב','',{lead:2,system:1})],
  founder:[O('raised','בדיוק סגרנו סבב גיוס','',{lead:2,launch:1}),O('v1','בונים את הגרסה הראשונה','',{launch:2,sprint:1}),O('users','באוויר, עם משתמשים אמיתיים','',{sprint:1,system:1,lead:1}),O('grow','גדלים מהר יותר מהעיצוב','',{system:2,lead:1})],
  pl:[O('nolead','אין מעצב/ת בכיר/ה בצוות','',{lead:3}),O('messy','כל מסך נראה קצת אחרת','',{system:3}),O('leak','מסלול אחד מאבד אנשים','הרשמה, תשלום או הזמנה',{sprint:3})],
  idea:[O('head','רק בראש','',{launch:2}),O('sketch','סקיצות או מצגת','',{launch:2,sprint:1}),O('proto','אב-טיפוס ראשוני','',{sprint:1,launch:2})]};
-var ALL={brand:O('brand','מותג שזוכרים','לוגו, צבעים, גופנים ומדריך קצר',{launch:3},'launch'),flow:O('flow','לתקן את המקום שבו אנשים נתקעים','הרשמה, תשלום, הזמנה',{sprint:3},'sprint'),all:O('all','כל מה שצריך להשקה','מותג, מסכים ומערכת עיצוב',{launch:3},'launch'),sys:O('sys','מראה אחד בכל מקום','רכיבים משותפים לכל המסכים',{system:3},'system'),lead:O('lead','מעצב בכיר, כל שבוע','חלק מהצוות, לאורך זמן',{lead:3},'lead'),app:O('app','אפליקציה עובדת, לא רק עיצוב','מעוצבת ובנויה מקצה לקצה',{launch:2,sprint:1},'launch'),acc:O('flow','אתר שכולם יכולים להשתמש בו','הנגשה לפי ת״י 5568',{a11y:9},'a11y')};
+var ALL={brand:O('brand','מותג שזוכרים','לוגו, צבעים, גופנים ומדריך קצר',{launch:3},'launch'),flow:O('flow','לתקן את המקום שבו אנשים נתקעים','הרשמה, תשלום, הזמנה',{sprint:3},'sprint'),all:O('all','כל מה שצריך להשקה','מותג, מסכים ומערכת עיצוב',{launch:3},'launch'),sys:O('sys','מראה אחד בכל מקום','רכיבים משותפים לכל המסכים',{system:3},'system'),lead:O('lead','מעצב בכיר, כל שבוע','חלק מהצוות, לאורך זמן',{lead:3},'lead'),app:O('app','אפליקציה עובדת, לא רק עיצוב','מעוצבת ובנויה מקצה לקצה',{launch:2,sprint:1},'launch'),acc:O('sys','אתר שכולם יכולים להשתמש בו','הנגשה לפי ת״י 5568',{a11y:9},'a11y')};
 var NEED={biz:['brand','flow','acc','lead'],founder:['all','app','flow','lead'],pl:['flow','sys','lead','all'],idea:['brand','all','app','flow']};
 var KEYS=['role','stage','need'],Q=['מי אתם?','איפה זה עומד היום?','מה יעשה עכשיו את ההבדל הכי גדול?'];
 var st=$('fx-stage'),bars=[].slice.call(D.querySelectorAll('.fx-bar i')),ans=[],SC=null,touched=false;
@@ -92,7 +93,7 @@ function bk(s,f){var b=txt('button',s);b.type='button';b.className='fx-back';b.a
 function result(){
   var sc={},best=ans[2].k;ans.forEach(function(a){for(var k in a.s)sc[k]=(sc[k]||0)+a.s[k]});
   Object.keys(sc).forEach(function(k){if(sc[k]>(sc[best]||0))best=k});
-  var p=P[best];scene(null,best==='a11y'?'sprint':best);
+  var p=P[best];if(best==='launch'&&(ans[1].id==='dated'||ans[1].id==='bgrow'))p=RE;scene(null,best==='a11y'?'sprint':best);
   var h=head('הכי מתאים לכם: '+p.he);st.appendChild(h);
   var w=txt('p',p.why);w.className='fx-why';st.appendChild(w);
   var ul=D.createElement('ul');ul.className='fx-get';ul.style.setProperty('--c',p.c);p.li.forEach(function(x){ul.appendChild(txt('li',x))});st.appendChild(ul);
