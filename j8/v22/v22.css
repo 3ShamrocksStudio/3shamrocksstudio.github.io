@@ -709,3 +709,204 @@ a.more.h2more{justify-content:space-between;padding:14px 16px;margin:8px 0 18px;
 /* 25.4.0 */
 .xpath .opn .xpm{background:#FFF4EE;border-color:#E4532B;color:#B23A0E}
 .xpath .opn h3{color:var(--ink)}
+/* 26.0.0 product levels as a game path. J8NIX colours: midnight and royal for the frame, sky for cleared, ember for the stage to clear now, 3S gold for XP and rewards. */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.qhero{position:relative;margin:4px 0 16px;padding:18px 18px 16px;border-radius:14px;background:linear-gradient(135deg,#0B1350 0%,#1D2C8F 55%,#2A44C6 100%);color:#fff;overflow:hidden}
+.qhero::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(245,200,75,.35),rgba(245,200,75,0) 70%)}
+.qhero h1{margin:0 0 4px;font:900 26px/1.15 "Heebo",sans-serif;letter-spacing:-.01em;color:#fff}
+.qhero .qhx p{margin:0 0 12px;color:#D9E0FF;font-size:15px;line-height:1.4;max-width:34em}
+.qscore{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.qscore b{font:900 34px/1 "Heebo",sans-serif;color:#F5C84B}
+.qscore span{font:700 15px/1 "Heebo",sans-serif;color:#D9E0FF}
+.qbar{display:block;height:8px;border-radius:4px;background:#EADFD3;overflow:hidden;flex:1;min-width:80px}
+.qbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#F5C84B,#E4532B)}
+.qbar.big{height:12px;border-radius:6px;background:rgba(255,255,255,.18)}
+.qbar.big i{border-radius:6px}
+.qyou{margin:10px 0 0;font:700 14px/1.35 "Heebo",sans-serif;color:#FFE6DA}
+.qlist{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}
+.qc{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.qrow{display:grid;grid-template-columns:56px 1fr;gap:12px;width:100%;text-align:start;background:none;border:0;padding:14px 44px 10px 14px;cursor:pointer;position:relative;align-items:start}
+.qrow .chev{position:absolute;inset-inline-end:14px;top:24px;width:20px;height:20px;color:var(--ink-3);transition:transform .2s var(--std)}
+.qc.open .qrow .chev{transform:rotate(90deg)}
+.medal{width:56px;height:56px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(150deg,#2A44C6,#2AB9FF);box-shadow:0 0 0 3px #F5C84B inset,0 2px 6px rgba(6,8,51,.18);color:#fff}
+.medal small{font:800 9px/1 "Heebo",sans-serif;opacity:.9;margin-bottom:1px}
+.medal b{font:900 24px/1 "Heebo",sans-serif}
+.pz .medal{background:linear-gradient(150deg,#8A93B8,#B9C2DC);box-shadow:0 0 0 3px #D8D2C4 inset}
+.qmain{display:flex;flex-direction:column;gap:6px;min-width:0}
+.qname{font:900 18px/1.2 "Heebo",sans-serif;color:var(--ink)}
+.qxp{display:flex;align-items:center;gap:10px}
+.qxpn{font:800 13px/1 "Heebo",sans-serif;color:#8A4B00;white-space:nowrap}
+.qtrail{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.qch{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border-radius:8px;font:800 13px/1.15 "Heebo",sans-serif;background:#F1EEF7;color:var(--ink-3)}
+.qch small{display:block;font:700 10px/1.1 "Heebo",sans-serif;opacity:.9}
+.qch span{display:flex;flex-direction:column}
+.qch.ok{background:#E3F5FF;color:#0B2A6B}
+.qch.qcur{background:#E4532B;color:#fff;box-shadow:0 0 0 3px rgba(228,83,43,.18);padding:5px 11px}
+.qch.ah{background:#FFF3CC;color:#5C3F00}
+.qch.lock{background:#F1EEF7;color:var(--ink-3)}
+.qar{width:10px;height:2px;background:var(--line-2);display:inline-block;border-radius:1px}
+.qahead{font-size:13px;line-height:1.35;color:var(--ink-2)}
+.qmove{padding:0 16px 14px 82px;display:flex;flex-direction:column;gap:6px}
+.qm1,.qmove.pz{display:flex;gap:8px;align-items:flex-start}
+.qmove.pz{padding:0 16px 14px 82px}
+.qmove p,.qnow p{margin:0;font-size:14px;line-height:1.4;color:var(--ink)}
+.qmove.pz p{color:var(--ink-2)}
+.qgo{align-self:flex-start;min-height:40px;padding:8px 14px;font-size:14px}
+.pz .qrow{opacity:.8}
+/* the opened path */
+.qpath{list-style:none;margin:0;padding:6px 16px 18px 14px}
+.qpath li{position:relative;display:grid;grid-template-columns:48px 1fr;gap:12px;padding-bottom:12px}
+.qpath li:not(:last-child)::before{content:"";position:absolute;left:21px;top:40px;bottom:-4px;width:6px;border-radius:3px;background:#ECE6DC}
+.qpath li.ok:not(:last-child)::before{background:#2AB9FF}
+.qpath li.r .qb{margin-inline-start:14px}
+.qn{width:48px;height:40px;display:grid;place-items:center}
+.qn{border-radius:50%;width:40px;height:40px;margin-left:4px;font:900 15px/1 "Heebo",sans-serif;background:#F1EEF7;color:var(--ink-3);border:2px solid #DCD6EA;position:relative;z-index:1}
+.qpath .ok .qn{background:#2AB9FF;border-color:#2AB9FF;color:#0B2A6B}
+.qpath .qcur .qn{width:48px;height:48px;margin-left:0;margin-top:-4px;background:#E4532B;border-color:#E4532B;color:#fff;font-size:18px;box-shadow:0 0 0 6px rgba(228,83,43,.2)}
+.qpath .opn .qn{background:#FFF4EE;border-color:#E4532B;color:#B23A0E}
+.qpath .ah .qn{background:#F5C84B;border-color:#B8860B;color:#5C3F00}
+.qb{background:#FBF8F3;border:1px solid #EFE7DA;border-radius:10px;padding:9px 12px}
+.qpath .qcur .qb{background:#FFF4EE;border-color:#F6C9B6}
+.qpath .lock .qb{background:none;border-style:dashed}
+.qb h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin:0 0 3px;font:800 15px/1.3 "Heebo",sans-serif;color:var(--ink)}
+.qpath .lock h3{color:var(--ink-3);font-weight:700}
+.qb p{margin:0;font-size:14px;line-height:1.4;color:var(--ink-2)}
+.qb .qt{color:var(--ink-3);font-size:13.5px}
+.qpath .qcur .qt{color:var(--ink-2);font-size:14px}
+.qb .qe b,.qb .qt b{color:var(--ink)}
+.qtag{flex:none;font:800 11px/1 "Heebo",sans-serif;padding:4px 7px;border-radius:10px;white-space:nowrap}
+.qtag.ok{background:#FFF3CC;color:#8A6200}
+.qtag.now{background:#E4532B;color:#fff}
+.qtag.opn{background:#FFE6DA;color:#B23A0E}
+.qtag.ah{background:#FFF3CC;color:#5C3F00}
+.qnow{margin-top:8px;padding-top:8px;border-top:1px solid #F6C9B6;display:flex;flex-direction:column;gap:6px}
+.qmore{margin:2px 2px 10px}
+/* celebration when a stage was cleared since the last look */
+@keyframes qpop{0%{transform:scale(1)}30%{transform:scale(1.18)}60%{transform:scale(.96)}100%{transform:scale(1)}}
+@keyframes qglow{0%{box-shadow:0 0 0 3px #F5C84B inset,0 0 0 0 rgba(245,200,75,.7)}100%{box-shadow:0 0 0 3px #F5C84B inset,0 0 0 18px rgba(245,200,75,0)}}
+@keyframes qbreath{0%,100%{box-shadow:0 0 0 6px rgba(228,83,43,.2)}50%{box-shadow:0 0 0 10px rgba(228,83,43,.08)}}
+.levelup .medal{animation:qpop .7s var(--std) 2,qglow 1.1s ease-out 3}
+.qpath .qcur .qn{animation:qbreath 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.levelup .medal,.qpath .qcur .qn{animation:none}}
+/* 26.1.0: level = the stage being played; stages done ahead are bonus stars */
+.qch.bon{background:#FFF3CC;color:#5C3F00;border:1px solid #F5C84B}
+.qch.qpz{background:#E4E1EC;color:var(--ink-2)}
+.pz .qch.ok{background:#EEF0F6;color:var(--ink-3)}
+.qtag.bon{background:#FFF3CC;color:#8A6200}
+.qpath .bon .qn{background:#FFF3CC;border-color:#F5C84B;color:#8A6200;font-size:17px}
+.qpath .bon .qb{background:#FFFBEF;border-color:#F3E2A6}
+.qkey{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 0;font:600 12.5px/1.2 "Heebo",sans-serif;color:#D9E0FF}
+.qkey span{display:inline-flex;align-items:center;gap:5px}
+.qkey .k{width:16px;height:16px;border-radius:50%;display:inline-grid;place-items:center;font:900 10px/1 "Heebo",sans-serif;font-style:normal}
+.qkey .k.ok{background:#2AB9FF;color:#0B2A6B}
+.qkey .k.cur{background:#E4532B;box-shadow:0 0 0 3px rgba(228,83,43,.3)}
+.qkey .k.bon{background:#F5C84B;color:#5C3F00}
+.qkey .k.lock{background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.5)}
+.qyou b{color:#F5C84B}
+.qm1.also p b{color:#B23A0E}
+/* 26.2.0: XP for every proven stage, missing pieces, an 11-tile trail, path opens at the stage to clear */
+.qrank{display:flex;align-items:center;gap:14px}
+.qrk{flex:none;width:64px;height:64px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(150deg,#F5C84B,#E4532B);color:#2B1500;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.qrk small{font:800 9px/1 "Heebo",sans-serif}
+.qrk b{font:900 28px/1 "Heebo",sans-serif}
+.qrx{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.qrx>b{font:900 24px/1 "Heebo",sans-serif;color:#F5C84B}
+.qrx small{font:600 12.5px/1.2 "Heebo",sans-serif;color:#D9E0FF}
+.qquest{margin:12px 0 0;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.1);font:600 14px/1.4 "Heebo",sans-serif;color:#fff}
+.qquest b{color:#F5C84B}
+.qkey .k.qx{background:#E4532B;box-shadow:0 0 0 3px rgba(228,83,43,.3)}
+.qkey .k.gap{background:#FFE6DA;border:2px solid #E4532B}
+.qkey .k.ah{background:#C9B8F2}
+.qname{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.qst{font:700 13px/1.2 "Heebo",sans-serif;color:#0B5F86}
+.qtr{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;max-width:330px}
+.qtr .t,.qfold .t{height:22px;border-radius:6px;display:grid;place-items:center;font:800 11px/1 "Heebo",sans-serif;font-style:normal;background:#F1EEF7;color:#8A93B8}
+.qtr .t.ok,.qfold .t.ok{background:#2AB9FF;color:#0B2A6B}
+.qtr .t.qx{background:#E4532B;color:#fff;box-shadow:0 0 0 3px rgba(228,83,43,.25);transform:scale(1.12)}
+.qtr .t.gap{background:#FFE6DA;color:#B23A0E;box-shadow:inset 0 0 0 2px #E4532B}
+.qtr .t.ah{background:#EEE8FB;color:#4A2BA6;box-shadow:inset 0 0 0 2px #C9B8F2}
+.pz .qtr .t.ok{background:#C9D3E8;color:#3A4266}
+.pz .qtr .t.qx{background:#B9C2DC;color:#3A4266;box-shadow:none;transform:none}
+.qline{font-size:14px;line-height:1.35;color:var(--ink-2)}
+.qline b{color:#B23A0E;font-weight:800}
+.qfree{margin:0;font-size:13.5px;color:var(--ink-3)}
+.qpw{padding:0 0 14px}
+.qsub{margin:6px 16px 6px 14px;font:800 13px/1.2 "Heebo",sans-serif;color:var(--ink-3)}
+.qpath li.qx .qn{width:48px;height:48px;margin-left:0;margin-top:-4px;background:#E4532B;border-color:#E4532B;color:#fff;font-size:18px;box-shadow:0 0 0 6px rgba(228,83,43,.2);animation:qbreath 2.4s ease-in-out infinite}
+.qpath li.qx .qb{background:#FFF4EE;border-color:#F6C9B6}
+.qpath li.gap .qn{background:#FFF4EE;border-color:#E4532B;color:#B23A0E}
+.qpath li.gap .qb{border-color:#F6C9B6}
+.qpath .ah .qn{background:#EEE8FB;border-color:#C9B8F2;color:#4A2BA6}
+.qtag.ah{background:#EEE8FB;color:#4A2BA6}
+.qtag.lk{background:#F1EEF7;color:#8A93B8}
+.qfold{display:flex;align-items:center;gap:10px;width:calc(100% - 28px);margin:4px 14px 0;padding:10px 12px;border:1px solid #CFEAF9;background:#F2FAFF;border-radius:10px;font:800 14px/1.2 "Heebo",sans-serif;color:#0B2A6B;cursor:pointer;text-align:start;min-height:44px}
+.qfold .t{width:24px;flex:none}
+.qfx{margin-inline-start:auto;color:var(--royal)}
+@media (prefers-reduced-motion:reduce){.qpath li.qx .qn{animation:none}.qtr .t.qx{transform:none}}
+/* 26.3.0: winding road per product, level = stages cleared, your moves today, quieter team cards */
+.medal{width:60px;height:60px}
+.medal small{font-size:8.5px}
+.medal small+b+small{margin:1px 0 0;opacity:.85}
+.qroad{display:block;width:100%;max-width:360px;height:auto;margin:2px 0 0;overflow:visible}
+.qroad .rl{stroke:#D8D2C4;stroke-width:3;stroke-dasharray:4 4;stroke-linecap:round}
+.qroad .rl.on{stroke:#2AB9FF;stroke-dasharray:none}
+.qroad .rn circle{fill:#F1EEF7;stroke:#D8D2C4;stroke-width:1.5}
+.qroad .rn text{font:800 11px "Heebo",sans-serif;text-anchor:middle;fill:#8A93B8}
+.qroad .rn.ok circle{fill:#2AB9FF;stroke:#2AB9FF}
+.qroad .rn.ok text{fill:#0B2A6B}
+.qroad .rn.qx circle{fill:#E4532B;stroke:#fff;stroke-width:2}
+.qroad .rn.qx text{fill:#fff;font-size:13px}
+.qroad .rn.qx .halo{fill:rgba(228,83,43,.22);stroke:none;transform-origin:center;transform-box:fill-box;animation:qhalo 2.2s ease-in-out infinite}
+.qroad .rn.gap circle{fill:#FFF4EE;stroke:#E4532B;stroke-width:2}
+.qroad .rn.gap text{fill:#B23A0E}
+.qroad .rn.ah circle{fill:#EEE8FB;stroke:#C9B8F2;stroke-width:2}
+.qroad .rn.ah text{fill:#4A2BA6}
+.pz .qroad .rn.ok circle{fill:#C9D3E8;stroke:#C9D3E8}
+.pz .qroad .rn.ok text{fill:#3A4266}
+.pz .qroad .rn.qx circle{fill:#B9C2DC}
+.pz .qroad .rl.on{stroke:#C9D3E8}
+@keyframes qhalo{0%,100%{transform:scale(.85);opacity:.6}50%{transform:scale(1.15);opacity:1}}
+.qst.pz{color:var(--ink-3)}
+.qquest ol{margin:6px 0 0;padding:0 0 0 20px;display:grid;gap:4px}
+.qquest li{font-weight:500;color:#fff}
+.qquest li b{color:#fff;font-weight:800}
+.qmove.tm{padding-top:0}
+.qm2{margin:0;font-size:14px;line-height:1.4;color:var(--ink-2)}
+.qm2 b{color:var(--indigo);font-weight:800}
+.qc.mine{border-color:#F6C9B6;box-shadow:0 0 0 2px rgba(228,83,43,.12)}
+@media (prefers-reduced-motion:reduce){.qroad .rn.qx .halo{animation:none}}
+/* 26.4.0: you are here on the main road, side quests, grouped cards */
+.qh2{margin:18px 2px 8px;font:900 19px/1.2 "Heebo",sans-serif;color:var(--ink)}
+.qsq{display:inline-block;margin-inline-start:4px;padding:1px 8px;border-radius:999px;background:#FFF4EE;color:#B23A0E;font-weight:700;font-size:12.5px}
+.qline b{color:var(--ink)}
+.qtop{margin:0 14px 10px;padding:10px 12px;border-radius:12px;background:#F2FAFF;border:1px solid #CFEAF9}
+.qsub0{margin:0 0 6px;font:800 13px/1.2 "Heebo",sans-serif;color:#0B5F86}
+/* 26.5.0: working on = the stage the next move serves, wide road, diamond side quests, cleared count medal */
+.qrow{row-gap:8px}
+.qwide{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.qwide .qroad{max-width:none}
+.qroad .rn text{font-size:12px}
+.medal b{font-size:24px;line-height:1}
+.medal small{font-size:8.5px;line-height:1.05;margin:0}
+.qkey .k.dia{border-radius:3px;transform:rotate(45deg) scale(.85)}
+.qsq{align-self:flex-start;margin:0}
+.pz .qroad .rn.qx text{fill:#3A4266}
+.qc .qmove{padding-left:14px}
+/* 26.6.0: next stage at the front of the road, one side-quest diamond everywhere */
+.qroad .rn.gap rect{fill:#FFF4EE;stroke:#E4532B;stroke-width:2}
+.qroad .rn.ah circle{fill:#D9CCF7;stroke:#7A5CD6;stroke-width:2}
+.qroad .rn.ah text{fill:#3D2391}
+.qkey .k.ah{background:#D9CCF7;border:2px solid #7A5CD6}
+.qkey .k.gap.dia{background:#FFF4EE;border:2px solid #E4532B}
+.qpath li.gap .qn{border-radius:6px;transform:rotate(45deg) scale(.82)}
+.qpath li.gap .qn i{font-style:normal;transform:rotate(-45deg)}
+.qpath .ah .qn{background:#D9CCF7;border-color:#7A5CD6;color:#3D2391}
+/* 26.6.1: stage name on the road, demand flag, grey paused */
+.qroad .rlab{font:800 11px "Heebo",sans-serif;text-anchor:middle;fill:#B23A0E}
+.pz .qroad .rlab{fill:#5B6488}
+.qsq.warn{background:#FFE6DA;color:#8C2A06;border:1px solid #F6C9B6}
+.pz .qroad .rn.ah circle{fill:#E3E6F0;stroke:#B9C2DC}
+.pz .qroad .rn.ah text{fill:#5B6488}
+.pz .qpath li.qx .qn{background:#B9C2DC;border-color:#B9C2DC;color:#3A4266;box-shadow:none;animation:none}
+.pz .qpath li.qx .qb{background:#F4F5F8;border-color:#E3E6F0}
+.pz .qtag.now{background:#E3E6F0;color:#3A4266}
