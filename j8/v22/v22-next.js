@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '26.6.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '26.6.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -1267,12 +1267,14 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
   function xpState(z, i) { return z.ok[i] ? 'ok' : i === z.goal ? 'qx' : i < z.top ? 'gap' : z.ah[i] ? 'ah' : 'lock'; }
   function xpPl(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
   function xpTrail(z) {   /* a winding road of 11 stops; cleared stops are joined by a solid line */
-    var P = [], h = '<svg class="qroad" viewBox="0 0 340 62" aria-hidden="true">';
-    for (var i = 0; i < 11; i++) P.push([16 + i * 30.8, i % 2 ? 42 : 20]);
+    var P = [], h = '<svg class="qroad" viewBox="0 0 340 80" aria-hidden="true">';
+    for (var i = 0; i < 11; i++) P.push([16 + i * 30.8, i % 2 ? 52 : 28]);
     for (i = 0; i < 10; i++) h += '<line class="rl' + (z.ok[i] && z.ok[i + 1] ? ' on' : '') + '" x1="' + P[i][0] + '" y1="' + P[i][1] + '" x2="' + P[i + 1][0] + '" y2="' + P[i + 1][1] + '"/>';
     for (i = 0; i < 11; i++) { var c = xpState(z, i), r = c === 'qx' ? 14 : 11;
       var shape = c === 'gap' ? '<rect x="' + (P[i][0] - 9.5) + '" y="' + (P[i][1] - 9.5) + '" width="19" height="19" rx="3" transform="rotate(45 ' + P[i][0] + ' ' + P[i][1] + ')"/>' : '<circle cx="' + P[i][0] + '" cy="' + P[i][1] + '" r="' + r + '"/>';
       h += '<g class="rn ' + c + '">' + (c === 'qx' && !z.paused ? '<circle class="halo" cx="' + P[i][0] + '" cy="' + P[i][1] + '" r="18"/>' : '') + shape + '<text x="' + P[i][0] + '" y="' + (P[i][1] + 4) + '">' + (c === 'ok' ? '&#10003;' : i + 1) + '</text></g>'; }
+        var SH = ['Start', 'Idea', 'Concept', 'R&D', 'Build', 'Design', 'Brand', 'System', 'Market', 'Launch', 'Sell'];
+    if (z.goal <= 10) { var gx = Math.min(Math.max(P[z.goal][0], 24), 316); h += '<text class="rlab now" x="' + gx + '" y="' + (z.goal % 2 ? 74 : 6) + '">' + SH[z.goal] + '</text>'; }
     return h + '</svg>';
   }
   function xpFor(z) { return z.now > 10 ? 'next' : (z.now !== z.goal ? 'side quest ' : 'for ') + esc(XPL[z.now]); }
@@ -1311,6 +1313,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     return '<li class="qc' + (z.paused ? ' pz' : '') + (z.who === 'you' || z.also ? ' mine' : '') + (open ? ' open' : '') + up + '"><button type="button" class="qrow" data-x="open" data-id="' + esc(id) + '" aria-expanded="' + open + '">'
       + '<span class="medal" aria-hidden="true"><b>' + z.n + '</b><small>of 11</small><small>cleared</small></span>'
       + '<span class="qmain"><span class="qname">' + esc(name) + '</span><span class="qline">' + line + '</span>'
+      + (z.gaps.indexOf(2) >= 0 && !z.paused ? '<span class="qsq warn">Not proven yet: nobody outside the studio has asked for it</span>' : '')
       + (other.length ? '<span class="qsq">' + xpPl(other.length, 'side quest') + ' open, +' + sk + ' XP</span>' : '')
       + '<span class="sr">' + (z.paused ? 'Paused. ' : '') + xpPl(z.n, 'stage') + ' of 11 cleared, ' + z.xp.toLocaleString('en-US') + ' XP.</span></span>'
       + '<span class="qwide">' + xpTrail(z) + '<span class="qxp"><span class="qbar" aria-hidden="true"><i style="width:' + Math.round(z.xp / XPMAX * 100) + '%"></i></span><span class="qxpn">' + z.xp.toLocaleString('en-US') + ' / ' + XPMAX.toLocaleString('en-US') + ' XP</span></span></span>'

@@ -901,3 +901,12 @@ a.more.h2more{justify-content:space-between;padding:14px 16px;margin:8px 0 18px;
 .qpath li.gap .qn{border-radius:6px;transform:rotate(45deg) scale(.82)}
 .qpath li.gap .qn i{font-style:normal;transform:rotate(-45deg)}
 .qpath .ah .qn{background:#D9CCF7;border-color:#7A5CD6;color:#3D2391}
+/* 26.6.1: stage name on the road, demand flag, grey paused */
+.qroad .rlab{font:800 11px "Heebo",sans-serif;text-anchor:middle;fill:#B23A0E}
+.pz .qroad .rlab{fill:#5B6488}
+.qsq.warn{background:#FFE6DA;color:#8C2A06;border:1px solid #F6C9B6}
+.pz .qroad .rn.ah circle{fill:#E3E6F0;stroke:#B9C2DC}
+.pz .qroad .rn.ah text{fill:#5B6488}
+.pz .qpath li.qx .qn{background:#B9C2DC;border-color:#B9C2DC;color:#3A4266;box-shadow:none;animation:none}
+.pz .qpath li.qx .qb{background:#F4F5F8;border-color:#E3E6F0}
+.pz .qtag.now{background:#E3E6F0;color:#3A4266}
