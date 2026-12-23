@@ -741,7 +741,7 @@ a.more.h2more{justify-content:space-between;padding:14px 16px;margin:8px 0 18px;
 .qch small{display:block;font:700 10px/1.1 "Heebo",sans-serif;opacity:.9}
 .qch span{display:flex;flex-direction:column}
 .qch.ok{background:#E3F5FF;color:#0B2A6B}
-.qch.now{background:#E4532B;color:#fff;box-shadow:0 0 0 3px rgba(228,83,43,.18);padding:5px 11px}
+.qch.qcur{background:#E4532B;color:#fff;box-shadow:0 0 0 3px rgba(228,83,43,.18);padding:5px 11px}
 .qch.ah{background:#FFF3CC;color:#5C3F00}
 .qch.lock{background:#F1EEF7;color:var(--ink-3)}
 .qar{width:10px;height:2px;background:var(--line-2);display:inline-block;border-radius:1px}
@@ -762,17 +762,17 @@ a.more.h2more{justify-content:space-between;padding:14px 16px;margin:8px 0 18px;
 .qn{width:48px;height:40px;display:grid;place-items:center}
 .qn{border-radius:50%;width:40px;height:40px;margin-left:4px;font:900 15px/1 "Heebo",sans-serif;background:#F1EEF7;color:var(--ink-3);border:2px solid #DCD6EA;position:relative;z-index:1}
 .qpath .ok .qn{background:#2AB9FF;border-color:#2AB9FF;color:#0B2A6B}
-.qpath .now .qn{width:48px;height:48px;margin-left:0;margin-top:-4px;background:#E4532B;border-color:#E4532B;color:#fff;font-size:18px;box-shadow:0 0 0 6px rgba(228,83,43,.2)}
+.qpath .qcur .qn{width:48px;height:48px;margin-left:0;margin-top:-4px;background:#E4532B;border-color:#E4532B;color:#fff;font-size:18px;box-shadow:0 0 0 6px rgba(228,83,43,.2)}
 .qpath .opn .qn{background:#FFF4EE;border-color:#E4532B;color:#B23A0E}
 .qpath .ah .qn{background:#F5C84B;border-color:#B8860B;color:#5C3F00}
 .qb{background:#FBF8F3;border:1px solid #EFE7DA;border-radius:10px;padding:9px 12px}
-.qpath .now .qb{background:#FFF4EE;border-color:#F6C9B6}
+.qpath .qcur .qb{background:#FFF4EE;border-color:#F6C9B6}
 .qpath .lock .qb{background:none;border-style:dashed}
 .qb h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin:0 0 3px;font:800 15px/1.3 "Heebo",sans-serif;color:var(--ink)}
 .qpath .lock h3{color:var(--ink-3);font-weight:700}
 .qb p{margin:0;font-size:14px;line-height:1.4;color:var(--ink-2)}
 .qb .qt{color:var(--ink-3);font-size:13.5px}
-.qpath .now .qt{color:var(--ink-2);font-size:14px}
+.qpath .qcur .qt{color:var(--ink-2);font-size:14px}
 .qb .qe b,.qb .qt b{color:var(--ink)}
 .qtag{flex:none;font:800 11px/1 "Heebo",sans-serif;padding:4px 7px;border-radius:10px;white-space:nowrap}
 .qtag.ok{background:#FFF3CC;color:#8A6200}
@@ -786,5 +786,5 @@ a.more.h2more{justify-content:space-between;padding:14px 16px;margin:8px 0 18px;
 @keyframes qglow{0%{box-shadow:0 0 0 3px #F5C84B inset,0 0 0 0 rgba(245,200,75,.7)}100%{box-shadow:0 0 0 3px #F5C84B inset,0 0 0 18px rgba(245,200,75,0)}}
 @keyframes qbreath{0%,100%{box-shadow:0 0 0 6px rgba(228,83,43,.2)}50%{box-shadow:0 0 0 10px rgba(228,83,43,.08)}}
 .levelup .medal{animation:qpop .7s var(--std) 2,qglow 1.1s ease-out 3}
-.qpath .now .qn{animation:qbreath 2.4s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.levelup .medal,.qpath .now .qn{animation:none}}
+.qpath .qcur .qn{animation:qbreath 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.levelup .medal,.qpath .qcur .qn{animation:none}}
