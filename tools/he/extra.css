@@ -185,3 +185,5 @@ h2{font-size:clamp(33px,4.6vw,60px)}
 .car-dots{direction:ltr}
 .ba-act>p{font-size:17px;line-height:1.6;color:var(--ink-2);margin-bottom:14px}
 .hw-he{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:center;margin-top:44px;font-size:15.5px;color:var(--ink-2)}
+.ck-own{grid-column:1/-1;font-size:16px;line-height:1.6;color:var(--ink-2);margin-top:6px}
+@media(min-width:981px){#work{padding-bottom:56px}#identity{padding-bottom:72px}}

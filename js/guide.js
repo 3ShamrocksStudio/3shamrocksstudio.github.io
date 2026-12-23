@@ -64,7 +64,7 @@
   setTimeout(achievements, 1200);
 
   /* ---------- sticky mobile CTA ---------- */
-  var bar = el('div', 'gd-bar', HE ? '<span>בדיקת נגישות בחינם</span><a class="gd-bar-cta" href="#check">בדקו את האתר</a>' : '<span>Got something worth building?</span><a class="gd-bar-cta" href="' + MAIL + '">Let\'s talk</a>');
+  var bar = el('div', 'gd-bar', HE ? '<span>יש לכם רעיון או עסק?</span><a class="gd-bar-cta" target="_blank" rel="noopener" aria-label="דברו איתי בוואטסאפ, נפתח בחלון חדש" href="https://wa.me/972524806699?text=' + encodeURIComponent('היי דייב, הגעתי מהאתר. ') + '">דברו איתי</a>' : '<span>Got something worth building?</span><a class="gd-bar-cta" href="' + MAIL + '">Let\'s talk</a>');
   bar.setAttribute('aria-hidden', 'true'); bar.querySelector('a').tabIndex = -1;
   D.body.appendChild(bar);
   var heroOut = false, endIn = false, panelOpen = false, raf = 0;
@@ -107,13 +107,13 @@
       go: [['Browse the work', '#work'], ['See the brands', '#identity']] }
   };
   if (HE) SCRIPT = {
-    start: { say: 'היי, אני מיני-דייב, העוזר הכתוב מראש של דייב (לא דייב עצמו). מה מביא אתכם?',
+    start: { say: 'היי, אני מיני-דייב, מדריך אוטומטי באתר. במה אפשר לעזור?',
       opts: [['העסק שלי צריך מותג או אתר', 'designer'], ['רוצה לדעת מה לא עובד באתר', 'site'], ['עבודות בתחום הבריאות', 'health'], ['רק מסתכלים', 'look']] },
     designer: { say: 'שלוש שאלות קצרות יגידו לכם מה מתאים לעסק. אפשר גם פשוט לכתוב לדייב.',
       go: [['מה מתאים לכם? 3 שאלות', '#fit', 1], ['כתבו לדייב', MAIL]] },
     site: { say: 'מקלידים כתובת, והציון מופיע כאן בעמוד. בלי הרשמה.',
       go: [['בדקו את האתר שלכם', '#check', 1]] },
-    health: { say: 'לדייב יותר מ-10 שנים ב-HealthTech. כדאי להתחיל כאן.',
+    health: { say: 'דייב עיצב 10 שנים בעולם הרפואי. כדאי להתחיל כאן.',
       go: [['VIBRANT ו-AposHealth', '#experience'], ['SH✡MER, ביטחון אישי וקהילתי', '#work']] },
     look: { say: 'תסתובבו חופשי. כל דף מוצר שתפתחו נספר להישג.',
       go: [['לעבודות', '#work'], ['לפני ואחרי', '#before']] }
@@ -126,13 +126,13 @@
   var AV = '<span class="gd-av" aria-hidden="true"></span>';
   var bub = el('div', 'gd-bub',
     '<button type="button" class="gd-open" aria-expanded="false" aria-controls="gd-panel">' + AV +
-    '<span class="gd-bub-tx"><b>' + L('Need a guide?', 'צריכים כיוון?') + '</b><small>' + L('Mini-Dave, a scripted guide', 'מיני-דייב, מדריך כתוב מראש') + '</small></span></button>' +
+    '<span class="gd-bub-tx"><b>' + L('Need a guide?', 'צריכים כיוון?') + '</b><small>' + L('Mini-Dave, a scripted guide', 'מיני-דייב, מדריך אוטומטי') + '</small></span></button>' +
     '<button type="button" class="gd-x gd-bub-x" aria-label="' + L('Dismiss Mini-Dave guide', 'להסתיר את המדריך') + '"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2 2 10"/></svg></button>');
   var panel = el('section', 'gd-panel',
-    '<header class="gd-head">' + AV + '<span class="gd-name"><b>' + L('Mini-Dave', 'מיני-דייב') + '</b><small>' + L('a scripted guide', 'מדריך כתוב מראש') + '</small></span>' +
+    '<header class="gd-head">' + AV + '<span class="gd-name"><b>' + L('Mini-Dave', 'מיני-דייב') + '</b><small>' + L('a scripted guide', 'מדריך אוטומטי') + '</small></span>' +
     '<button type="button" class="gd-x gd-close" aria-label="' + L('Close guide (Esc)', 'לסגור את המדריך (Esc)') + '"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2 2 10"/></svg></button></header>' +
     '<p class="gd-say" aria-live="polite"></p><div class="gd-opts"></div>');
-  panel.id = 'gd-panel'; panel.setAttribute('aria-label', L('Mini-Dave, scripted guide', 'מיני-דייב, מדריך כתוב מראש')); panel.hidden = true;
+  panel.id = 'gd-panel'; panel.setAttribute('aria-label', L('Mini-Dave, scripted guide', 'מיני-דייב, מדריך אוטומטי')); panel.hidden = true;
   var openBtn = bub.querySelector('.gd-open'), say = panel.querySelector('.gd-say'), opts = panel.querySelector('.gd-opts');
 
   function words(s) {

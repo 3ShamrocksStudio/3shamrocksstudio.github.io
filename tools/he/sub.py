@@ -24,6 +24,7 @@ for slug,p in PAGES.items():
     hero=re.sub(r'(<p class="stats[^>]*>).*?</p>',lambda m:m[1]+p['stats']+'</p>',hero,flags=re.S)
     if p.get('shots'): hero=re.sub(r'(<div class="hero-media" id="hero-media">).*?</div>',lambda m:m[1]+p['shots']+'</div>',hero,flags=re.S)
     for x,y in p.get('check',[]): assert x in chk,x; chk=chk.replace(x,y)
+    if slug=='proof': chk=re.sub(r'\s*<p class="ck-own">.*?</p>','',chk,flags=re.S)
     for x,y in p.get('exp',[]): assert x in exp,x; exp=exp.replace(x,y)
     for x,y in p.get('contact',[]): assert x in contact,x; contact=contact.replace(x,y)
     q=p['faq'];fq='\n'.join(f'      <details style="--c:{COL[i%4]}"{" open" if i==0 else ""}><summary><h3>{t}</h3></summary><p>{x}</p></details>' for i,(t,x) in enumerate(q))

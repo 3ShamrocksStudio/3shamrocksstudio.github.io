@@ -13,12 +13,13 @@ X=[('100 - Israel Police','100, משטרה'),('101 - Magen David Adom','101, מ�
 for a,b in X: s=s.replace('"'+a+'"','"'+b+'"').replace('>'+a,'>'+b)
 for e,h in {'Air':'אוויר','Earth':'אדמה','Fire':'אש','Water':'מים','Space':'חלל'}.items():
     s=s.replace(f'"{e} egg"',f'"ביצת {h}"').replace(f'"{e} king"',f'"מלך {h}"').replace(f', {e.lower()} Elemonster"',f', Elemonster של {h}"')
-# the check leads the hero, the work comes second
+# the check leads the hero, a direct talk comes second (the work is the next section and in the menu)
 a='<a href="#work" class="btn btn-primary" >לעבודות שלי</a>'; b='<a href="#check" class="btn btn-ghost">בדיקת נגישות חינם לאתר</a>'
 assert a in s and b in s
-s=s.replace(a,'@@A').replace(b,a.replace('btn-primary" ','btn-ghost"')).replace('@@A',b.replace('btn-ghost','btn-primary'))
+s=s.replace(a,b.replace('btn-ghost','btn-primary')).replace(b,'<a href="#contact" class="btn btn-ghost" id="he-talk">ספרו לי על הפרויקט</a>',1) if s.index(a)>s.index(b) else s.replace(a,'@@A').replace(b,'<a href="#contact" class="btn btn-ghost" id="he-talk">ספרו לי על הפרויקט</a>').replace('@@A',b.replace('btn-ghost','btn-primary'))
 # head
 from data import ld,faq
+for n in ld['@graph'][-1]['mainEntity']: n['acceptedAnswer']['text']=re.sub(r'<[^>]+>','',n['acceptedAnswer']['text'])
 for n in ld['@graph'][0]['hasOfferCatalog']['itemListElement']: n['itemOffered']['url']=n['itemOffered']['url'].replace('#services','#about')
 h0=s.index('<title>'); h1=s.index('<link rel="preconnect" href="https://fonts.googleapis.com">')
 title='סטודיו למיתוג ועיצוב במודיעין | 3Shamrocks Studio, דייב מרקוביץ׳'

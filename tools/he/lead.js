@@ -19,6 +19,7 @@ function txt(tag,s){var e=D.createElement(tag);e.textContent=s;return e}
 
 /* the plain mail buttons follow the same rule on a phone */
 if(PH){[['.contact .btn-primary','היי דייב, הגעתי מהאתר. '],['.fq-ask .btn','היי דייב, יש לי שאלה מהאתר: ']].forEach(function(p){var a=D.querySelector(p[0]);if(a&&/^mailto:/.test(a.getAttribute('href'))){wa(a,p[1]);a.setAttribute('aria-label',a.textContent+' בוואטסאפ, נפתח בחלון חדש')}});
+  var ht=$('he-talk');if(ht){wa(ht,'היי דייב, הגעתי מהאתר ויש לי פרויקט: ');ht.setAttribute('aria-label',ht.textContent+' בוואטסאפ, נפתח בחלון חדש')}
   var bm=$('ba-mail'),bw=bm&&bm.parentNode.querySelector('.lead-alt a');if(bw){var mh=bm.href;bm.href=bw.href;bm.target='_blank';bm.rel='noopener';bm.setAttribute('aria-label',bm.textContent+' בוואטסאפ, נפתח בחלון חדש');bw.href=mh;bw.removeAttribute('target');bw.textContent='או במייל'}}
 
 /* ---------- 1. free check ---------- */
@@ -76,8 +77,9 @@ if($('fit'))(function(){
 function O(id,he,sub,s,k){return{id:id,he:he,sub:sub,s:s||{},k:k}}
 var P={
   lead:{c:'#8be36a',he:'מעצב בכיר לצד העסק, כל חודש',dur:'חודשי, אפשר לעצור בכל חודש',why:'אתם צריכים מעצב בכיר שמלווה אתכם כל שבוע ודואג שהכול ייראה נכון.',li:['עיצוב המוצר, האתר וחומרי המותג','עזרה בהחלטה מה עושים הלאה','דרך עבודה פשוטה, כדי שהעיצוב לא יעכב אתכם']},
-  sprint:{c:'#2fb7c9',he:'עיצוב מחדש בשבועיים',dur:'שבועיים',why:'יש נקודה אחת שבה אנשים נתקעים. הכי נכון לתקן אותה קודם, עד הסוף.',li:['תוכנית בעמוד אחד','כל המסכים של המסלול, מעוצבים עד הסוף','גרסה שאפשר ללחוץ עליה, וקבצים למי שבונה']},
+  sprint:{c:'#2fb7c9',he:'עיצוב מחדש בשבועיים',dur:'שבועיים',why:'יש נקודה אחת שבה אנשים נתקעים. הכי נכון לתקן אותה קודם, עד הסוף.',li:['תוכנית בעמוד אחד','כל המסכים של התהליך, מעוצבים עד הסוף','גרסה שאפשר ללחוץ עליה, וקבצים למי שבונה']},
   launch:{c:'#9b59f7',he:'חבילת השקה',dur:'שישה שבועות',why:'אתם יוצאים עם משהו חדש, והוא צריך להיראות מוכן מהיום הראשון.',li:['לוגו, צבעים, גופנים ומדריך מותג קצר','מסכי האתר או המוצר','עיצובים לפוסטים ולהודעת ההשקה']},
+  app:{c:'#8be36a',he:'עיצוב ובניית אפליקציה',dur:'תלוי בגודל האפליקציה, ונסגר מראש',why:'אתם צריכים מוצר שאנשים באמת משתמשים בו, לא רק מסכים יפים.',li:['המסכים, האייקונים והמותג של האפליקציה','אפליקציה עובדת, עם נתונים אמיתיים','ליווי עד שהאפליקציה באוויר']},
   system:{c:'#9b59f7',he:'מערכת עיצוב',dur:'4 עד 6 שבועות',why:'המוצר גדל מהר יותר מכללי העיצוב שלו. סט אחד של רכיבים, וכל מסך חדש ירגיש שהוא שייך.',li:['סקירה של הקיים, עם מה לתקן קודם','כללים לצבע ולטיפוגרפיה ורכיבים מוכנים','הדרכה קצרה לצוות']},
   a11y:{c:'#2fb7c9',he:'הנגשת האתר לפי ת״י 5568',dur:'בדרך כלל שבוע מרגע שיש לי גישה לאתר',why:'התיקונים נעשים בקוד של האתר עצמו, בלי תוסף, כדי שכולם באמת יוכלו להשתמש בו.',li:['בדיקה אוטומטית וידנית, גם עם קורא מסך','תיקונים בקוד של האתר','הצהרת נגישות מעודכנת']}
 };
@@ -87,8 +89,8 @@ var STAGE={biz:[O('new','רק מתחילים','',{launch:3}),O('dated','ותיק
  founder:[O('raised','בדיוק סגרנו סבב גיוס','',{lead:2,launch:1}),O('v1','בונים את הגרסה הראשונה','',{launch:2,sprint:1}),O('users','באוויר, עם משתמשים אמיתיים','',{sprint:1,system:1,lead:1}),O('grow','גדלים מהר יותר מהעיצוב','',{system:2,lead:1})],
  pl:[O('nolead','חסר לנו מעצב בכיר','',{lead:3}),O('messy','כל מסך נראה קצת אחרת','',{system:3}),O('leak','אנשים נוטשים באמצע','הרשמה, תשלום או הזמנה',{sprint:3})],
  idea:[O('head','בינתיים רק בראש','',{launch:2}),O('sketch','סקיצות או מצגת','',{launch:2,sprint:1}),O('proto','אב-טיפוס ראשוני','',{sprint:1,launch:2})]};
-var ALL={brand:O('brand','מותג שזוכרים','לוגו, צבעים, גופנים ומדריך קצר',{launch:3},'launch'),flow:O('flow','לתקן את המקום שבו אנשים נתקעים','הרשמה, תשלום, הזמנה',{sprint:3},'sprint'),all:O('all','כל מה שצריך להשקה','מותג, מסכים ומערכת עיצוב',{launch:3},'launch'),sys:O('sys','מראה אחד בכל מקום','רכיבים משותפים לכל המסכים',{system:3},'system'),lead:O('lead','מעצב בכיר, כל שבוע','חלק מהצוות, לאורך זמן',{lead:3},'lead'),app:O('app','אפליקציה עובדת, לא רק עיצוב','מעוצבת ובנויה מקצה לקצה',{launch:2,sprint:1},'launch'),acc:O('sys','אתר שכולם יכולים להשתמש בו','הנגשה לפי ת״י 5568',{a11y:9},'a11y')};
-var NEED={biz:['brand','flow','acc','lead'],founder:['all','app','flow','lead'],pl:['flow','sys','lead','all'],idea:['brand','all','app','flow']};
+var ALL={brand:O('brand','מותג שזוכרים','לוגו, צבעים, גופנים ומדריך קצר',{launch:3},'launch'),flow:O('flow','לתקן את המקום שבו אנשים נתקעים','הרשמה, תשלום, הזמנה',{sprint:3},'sprint'),all:O('all','כל מה שצריך להשקה','מותג, מסכים ומערכת עיצוב',{launch:3},'launch'),sys:O('sys','מראה אחד בכל מקום','רכיבים משותפים לכל המסכים',{system:3},'system'),lead:O('lead','מעצב בכיר, כל שבוע','חלק מהצוות, לאורך זמן',{lead:3},'lead'),app:O('app','אפליקציה עובדת, לא רק עיצוב','מעוצבת ובנויה מקצה לקצה',{app:9},'app'),acc:O('sys','אתר שכולם יכולים להשתמש בו','הנגשה לפי ת״י 5568',{a11y:9},'a11y')};
+var NEED={biz:['brand','flow','acc','lead'],founder:['all','app','flow','lead'],pl:['flow','sys','lead','all'],idea:['brand','app','all']};
 var KEYS=['role','stage','need'],Q=['מי אתם?','איפה זה עומד היום?','מה הכי יעזור לכם עכשיו?'];
 var st=$('fx-stage'),bars=[].slice.call(D.querySelectorAll('.fx-bar i')),ans=[],SC=null,touched=false;
 function opts(i){return i===0?ROLE:i===1?STAGE[ans[0].id]:NEED[ans[0].id].map(function(k){return ALL[k]})}
@@ -111,7 +113,7 @@ function bk(s,f){var b=txt('button',s);b.type='button';b.className='fx-back';b.a
 function result(){
   var sc={},best=ans[2].k;ans.forEach(function(a){for(var k in a.s)sc[k]=(sc[k]||0)+a.s[k]});
   Object.keys(sc).forEach(function(k){if(sc[k]>(sc[best]||0))best=k});
-  var p=P[best];if(best==='launch'&&(ans[1].id==='dated'||ans[1].id==='bgrow'))p=RE;scene(null,best==='a11y'?'sprint':best);
+  var p=P[best];if(best==='launch'&&(ans[1].id==='dated'||ans[1].id==='bgrow'))p=RE;scene(null,best==='a11y'?'sprint':best==='app'?'launch':best);
   var h=head('הכי מתאים לכם: '+p.he);st.appendChild(h);
   var w=txt('p',p.why);w.className='fx-why';st.appendChild(w);
   var ul=D.createElement('ul');ul.className='fx-get';ul.style.setProperty('--c',p.c);p.li.forEach(function(x){ul.appendChild(txt('li',x))});st.appendChild(ul);
