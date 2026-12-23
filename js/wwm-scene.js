@@ -90,14 +90,14 @@ function sign(f, x0, y0, dir, txt, col) {
 
 /* ---------- themes (answer 1: who is building) ---------- */
 var TH = {
-  none:    { fa: '#120c28', fb: '#0f0a22', grid: '#3b2a7a', edge: '#0b0718', wl: null },
+  none:    { fa: '#34297f', fb: '#2d2374', grid: '#5443aa', edge: '#1F1856', wl: null },
   founder: { fa: '#2c1e5e', fb: '#261952', grid: '#3d2a80', edge: '#170f36', wl: '#2a1b56', wr: '#1f1443', trim: '#9b59f7', acc: '#9b59f7' },
   biz:     { fa: '#6e4c30', fb: '#62432a', grid: '#4f3520', edge: '#3a2716', wl: '#1d4f5c', wr: '#163e49', trim: '#f0a030', acc: '#f0a030', plank: 1 },
   pl:      { fa: '#24364f', fb: '#1e2e45', grid: '#30496a', edge: '#121c2b', wl: '#2b3a50', wr: '#212e41', trim: '#2fb7c9', acc: '#2fb7c9' },
   idea:    { fa: '#34383f', fb: '#2e3238', grid: '#454a52', edge: '#1c1f24', wl: '#2a2e36', wr: '#22252c', trim: '#8be36a', acc: '#8be36a' }
 };
 var SKY = {
-  none: ['#2a1d55', '#3a2870'], asap: ['#1f1a33', '#3b2f55'], m12: ['#5fb6ff', '#c4ecff'], qtr: ['#6a2be0', '#ff9a3c'], long: ['#05051a', '#151545']
+  none: ['#2a1d55', '#3a2870'], asap: ['#1f1a33', '#3b2f55'], m12: ['#5fb6ff', '#c4ecff'], qtr: ['#6a2be0', '#ff9a3c'], long: ['#14104a', '#2a2575']
 };
 
 /* ---------- state ---------- */
@@ -474,9 +474,9 @@ function drawGem(f, t) {
 /* ---------- frame ---------- */
 var cv, cx, fb, img, last = 0, raf = 0, visible = true;
 function bg(f, t) {
-  var a = C('#0d0822'), b = C('#05040c');
+  var a = C('#2a2170'), b = C('#1F1856');
   for (var y = 0; y < H; y++) { var v = y / H; for (var x = 0; x < W; x++) f.d[y * W + x] = bay(x, y) < v ? b : a; }
-  if (!RM) for (var k = 0; k < 18; k++) { var sx = (k * 53 + Math.floor(t / 90 / (1 + k % 3))) % W, sy = (k * 97) % 70 + 2; if ((k + Math.floor(t / 400)) % 4) f.px(sx, sy, C('#3a2a6e')); }
+  if (!RM) for (var k = 0; k < 18; k++) { var sx = (k * 53 + Math.floor(t / 90 / (1 + k % 3))) % W, sy = (k * 97) % 70 + 2; if ((k + Math.floor(t / 400)) % 4) f.px(sx, sy, C('#6a5ad0')); }
 }
 function slotDrop(key) { var t0 = A[key], p = (performance.now() - t0) / 650; if (RM || p >= 1) return 0; if (p < 0) return 80; var e = 1 - p; return Math.round(Math.abs(Math.cos(p * Math.PI * 1.5)) * e * e * 70); }
 var landed = { stage: true, need: true };

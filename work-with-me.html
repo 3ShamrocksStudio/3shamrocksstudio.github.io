@@ -359,6 +359,7 @@ body{background:#1F1856}
 .hx-me .nw{white-space:nowrap}
 .hx-me p{margin:0;font-size:16px;line-height:1.5;color:#f6f4ff}
 .hx-me b{display:block;font-size:17px;color:#F5C84B;margin-bottom:2px}
+.hx-me{flex-direction:column;align-items:flex-start;gap:6px}.hx-me .hx-src{font-size:13px;line-height:1.45;color:#cfc9f2}.hx-me .hx-src a{color:#8BE36A;text-decoration:underline}
 @media(max-width:700px){.hx-me{margin:6px 0 16px}.hx-me p{font-size:15px}}
 </style>
 </head>
@@ -410,6 +411,7 @@ body{background:#1F1856}
       <div class="hx-me" style="grid-area:proof">
         <p><b><span data-en>Dave Markovich, brand and product designer</span><span data-he>דייב מרקוביץ׳, מעצב מותגים ומוצרים</span></b>
         <span data-en>20+ years of brand and product design. I led the app design and the brand for <bdi>VIBRANT</bdi>, and my design drove 68%+ retention.</span><span data-he>יותר מ-20 שנה של עיצוב מותגים ומוצרים. הובלתי את עיצוב האפליקציה ואת המותג של <bdi dir="ltr">VIBRANT</bdi>, והעיצוב שלי הצליח להביא <span class="nw">ל-<bdi dir="ltr">68%+ retention</bdi></span></span></p>
+        <p class="hx-src"><span data-en>Patients who used the app I designed ordered a first refill twice as often: 68% against 34%.</span><span data-he>מטופלים שהשתמשו באפליקציה שעיצבתי הזמינו מילוי ראשון פי שניים: <bdi dir="ltr">68%</bdi> מול <bdi dir="ltr">34%</bdi>.</span> <a href="https://hcplive.com/view/stool-diary-app-aids-vibrating-capsule-compliance-efficacy-chronic-constipation" target="_blank" rel="noopener">HCPLive</a></p>
       </div>
     <div class="qx-panel" id="qx-panel">
       <div class="meter" id="meter" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span class="meter-n pxl" id="meter-n">0/5</span><span class="meter-bar" id="meter-bar" aria-hidden="true"></span></div>
@@ -505,7 +507,7 @@ body{background:#1F1856}
   </div>
 </footer>
 
-<script src="js/wwm-scene.js?v=1"></script>
+<script src="js/wwm-scene.js?v=2"></script>
 <script>
 (function(){
 'use strict';
