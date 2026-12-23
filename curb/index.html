@@ -225,17 +225,7 @@ h1,h2,h3{font-weight:900;line-height:1.02;letter-spacing:-.025em;text-wrap:balan
 [hidden]{display:none!important}
 .mail h3{font-size:1.15rem;font-weight:800;letter-spacing:-.01em}
 .mail p{font-size:.92rem;color:var(--ink-2);margin-top:6px;text-wrap:pretty}
-.mail-lbl{display:block;font:600 .8rem/1.3 var(--mono);color:var(--muted);margin-bottom:6px}
-.mail-in{display:block;width:100%;border:0;border-radius:6px;box-shadow:inset 0 0 0 2px var(--ink-2);padding:12px;font:600 1rem/1.2 var(--sans);color:var(--ink);background:#fff}
-.mail-in[aria-invalid="true"]{box-shadow:inset 0 0 0 2px var(--crit-ink)}
-.mail-go{margin-top:14px;padding:13px 18px 11px}
-.mail-ok{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:.88rem;line-height:1.45;color:var(--ink-2);cursor:pointer}
-.mail-ok input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--petrol)}
-.mail .mail-msg{font-size:.95rem;font-weight:700;margin-top:10px}
-.mail .mail-msg:empty{margin-top:0}
-.mail-msg.bad{color:var(--crit-ink)}
-.mail-msg.ok{color:var(--pass-ink)}
-.mail-msg:focus{outline:none}
+.mail{display:block}.mail[hidden]{display:none}.rm-t{margin:6px 0 14px}.rm-f label{display:block;font:600 .8rem/1.3 var(--mono);color:var(--muted);margin-bottom:6px}.rm-r{display:flex;gap:10px;flex-wrap:wrap}.rm-r input{flex:1 1 240px;min-width:0;text-align:left}.rm-n{font-size:14px;line-height:1.5;margin-top:10px}.rm-m{font-weight:700}.rm-m:not(:empty){margin-top:12px}.rm-m:focus{outline:none}.rm-r input{border:0;border-radius:6px;box-shadow:inset 0 0 0 2px var(--ink-2);padding:12px;font:600 1rem/1.2 var(--sans);color:var(--ink);background:#fff}.rm-r input[aria-invalid="true"]{box-shadow:inset 0 0 0 2px var(--crit-ink)}.mail .rm-n{font-size:.88rem;margin-top:14px}.mail .rm-m{font-weight:700}.rm-m.bad{color:var(--crit-ink)}.rm-m.ok{color:var(--pass-ink)}
 
 /* sections */
 section.blk{padding-block:84px}
@@ -321,7 +311,7 @@ section.blk{padding-block:84px}
 @media (max-width:560px){
   .scan{flex-direction:column}
   .lic{flex-direction:column}
-  .mail-go{width:100%}
+  .rm-r .btn{width:100%}
   .mini-body{grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px}
   .mini .dial{width:96px;height:96px}
   .mini .dial b{font-size:2rem}
@@ -360,7 +350,7 @@ section.blk{padding-block:84px}
 @media print{.row2>.cell:first-child{position:static}}
 .eg{margin:22px 0 0;padding:20px 22px;background:#fff;border:1px solid var(--line)}.eg figcaption{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://3shamrocks.com/curb/#app", "name": "Curb", "url": "https://3shamrocks.com/curb/", "description": "Paste a URL. In about 20 seconds you get a score, clear charts of what works and what doesn't, and what to fix first. Built for founders who'd rather fix it now than after the first complaint.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "inLanguage": "en", "image": "https://3shamrocks.com/assets/brand-v3/curb/share-1200x630.png", "publisher": {"@type": "Organization", "@id": "https://3shamrocks.com/#studio", "name": "3Shamrocks Studio", "url": "https://3shamrocks.com/"}, "offers": [{"@type": "Offer", "name": "Scan", "description": "The scan is free forever.", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Full report", "description": "Every issue found, with up to 40 places for each, most fixes written on your own code, checks of the other pages of the site, a fix list file and an accessibility statement draft in English and Hebrew. One site, $29.", "price": "29", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/accessibility-report-pro"}, {"@type": "Offer", "name": "Weekly watch", "description": "The full report plus an automatic weekly re-check of up to 6 pages of the site, with a history of what got fixed and what's new. $12 a month.", "price": "12", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/accessibility-monitor", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "12", "priceCurrency": "USD", "unitCode": "MON", "billingDuration": "P1M"}}, {"@type": "Offer", "name": "Studio pack, 10 sites", "description": "One license key, 10 client sites: a full report and statement draft for each.", "price": "149", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/curb-studio-10"}, {"@type": "Offer", "name": "Studio pack, 50 sites", "description": "One license key, 50 client sites: a full report and statement draft for each.", "price": "490", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/curb-studio-50"}]}, {"@type": "FAQPage", "@id": "https://3shamrocks.com/curb/#faq", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Does a passing score mean my site is compliant?", "acceptedAnswer": {"@type": "Answer", "text": "No. Automated checks find part of the problems, not all of them. Curb tells you what a machine can see. A full audit also needs a person to test with a keyboard and a screen reader. This isn't legal advice."}}, {"@type": "Question", "name": "I have an accessibility widget. Am I covered?", "acceptedAnswer": {"@type": "Answer", "text": "Widgets add a menu on top of your site. They don't fix the code underneath, so the issues Curb finds stay there. Curb tells you if it sees a widget."}}, {"@type": "Question", "name": "Which pages do you check?", "acceptedAnswer": {"@type": "Answer", "text": "The free scan checks the address you paste, usually your homepage. The full report also lists other pages linked from it, and checks up to 5 of them at a time. It shows what repeats on every page, so you fix it once."}}, {"@type": "Question", "name": "What happens after I pay?", "acceptedAnswer": {"@type": "Answer", "text": "Gumroad emails you a license key right away. Come back here, type your site and paste the key under \"Already bought?\", and the full report opens on this page. One key covers one site. This browser remembers the key, so next time you only type your site."}}, {"@type": "Question", "name": "What if it isn't what I needed?", "acceptedAnswer": {"@type": "Answer", "text": "Email me within 14 days of buying the report or the weekly watch and you get a full refund."}}, {"@type": "Question", "name": "What do you store?", "acceptedAnswer": {"@type": "Answer", "text": "The site's host name and score. For rate limiting, a salted one-way hash of your IP and browser type for about 3 days. For buyers, a hash of the license key and the site it's tied to. For the weekly watch, also the addresses of the watched pages, their scores and issue counts, and your key, encrypted, only to confirm the subscription is active. No names, and your email only if you leave it for the report: kept with the site and score for up to a year, only to email you about your site's accessibility. Visits and button clicks are counted without cookies, IP or any ID: only the page, the name of the site you came from, phone or computer, and language."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://3shamrocks.com/curb/#app", "name": "Curb", "url": "https://3shamrocks.com/curb/", "description": "Paste a URL. In about 20 seconds you get a score, clear charts of what works and what doesn't, and what to fix first. Built for founders who'd rather fix it now than after the first complaint.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "inLanguage": "en", "image": "https://3shamrocks.com/assets/brand-v3/curb/share-1200x630.png", "publisher": {"@type": "Organization", "@id": "https://3shamrocks.com/#studio", "name": "3Shamrocks Studio", "url": "https://3shamrocks.com/"}, "offers": [{"@type": "Offer", "name": "Scan", "description": "The scan is free forever.", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Full report", "description": "Every issue found, with up to 40 places for each, most fixes written on your own code, checks of the other pages of the site, a fix list file and an accessibility statement draft in English and Hebrew. One site, $29.", "price": "29", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/accessibility-report-pro"}, {"@type": "Offer", "name": "Weekly watch", "description": "The full report plus an automatic weekly re-check of up to 6 pages of the site, with a history of what got fixed and what's new. $12 a month.", "price": "12", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/accessibility-monitor", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "12", "priceCurrency": "USD", "unitCode": "MON", "billingDuration": "P1M"}}, {"@type": "Offer", "name": "Studio pack, 10 sites", "description": "One license key, 10 client sites: a full report and statement draft for each.", "price": "149", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/curb-studio-10"}, {"@type": "Offer", "name": "Studio pack, 50 sites", "description": "One license key, 50 client sites: a full report and statement draft for each.", "price": "490", "priceCurrency": "USD", "url": "https://markodave.gumroad.com/l/curb-studio-50"}]}, {"@type": "FAQPage", "@id": "https://3shamrocks.com/curb/#faq", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Does a passing score mean my site is compliant?", "acceptedAnswer": {"@type": "Answer", "text": "No. Automated checks find part of the problems, not all of them. Curb tells you what a machine can see. A full audit also needs a person to test with a keyboard and a screen reader. This isn't legal advice."}}, {"@type": "Question", "name": "I have an accessibility widget. Am I covered?", "acceptedAnswer": {"@type": "Answer", "text": "Widgets add a menu on top of your site. They don't fix the code underneath, so the issues Curb finds stay there. Curb tells you if it sees a widget."}}, {"@type": "Question", "name": "Which pages do you check?", "acceptedAnswer": {"@type": "Answer", "text": "The free scan checks the address you paste, usually your homepage. The full report also lists other pages linked from it, and checks up to 5 of them at a time. It shows what repeats on every page, so you fix it once."}}, {"@type": "Question", "name": "What happens after I pay?", "acceptedAnswer": {"@type": "Answer", "text": "Gumroad emails you a license key right away. Come back here, type your site and paste the key under \"Already bought?\", and the full report opens on this page. One key covers one site. This browser remembers the key, so next time you only type your site."}}, {"@type": "Question", "name": "What if it isn't what I needed?", "acceptedAnswer": {"@type": "Answer", "text": "Email me within 14 days of buying the report or the weekly watch and you get a full refund."}}, {"@type": "Question", "name": "What do you store?", "acceptedAnswer": {"@type": "Answer", "text": "The site's host name and score. For rate limiting, a salted one-way hash of your IP and browser type for about 3 days. For buyers, a hash of the license key and the site it's tied to. For the weekly watch, also the addresses of the watched pages, their scores and issue counts, and your key, encrypted, only to confirm the subscription is active. No names, and your email only if you leave it for the report: kept with the site and score for up to a year, only to send it to you and to answer if you write back. Visits and button clicks are counted without cookies, IP or any ID: only the page, the name of the site you came from, phone or computer, and language."}}]}]}</script>
 <style>
 .ribbon{background:#005E64}
 .hero .dx-y{font:900 clamp(1.35rem,2.05vw,1.85rem)/1.15 var(--sans);letter-spacing:-.02em;color:var(--yellow);margin-top:24px;white-space:nowrap}
@@ -475,21 +465,7 @@ section.blk{padding-block:84px}
         </section>
       </div>
 
-      <section class="mail" id="mail" aria-labelledby="h-mail" hidden>
-        <div>
-          <h3 id="h-mail">Get this report by email</h3>
-          <p>Leave your email and I'll send you the score and the top issues for <span id="mail-host">your site</span>, so they're in your inbox when you sit down to fix them.</p>
-        </div>
-        <div>
-          <form id="mailform" novalidate>
-            <label class="mail-lbl" for="mail-email">Your email</label>
-            <input class="mail-in" id="mail-email" type="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="you@yourstartup.com" aria-describedby="mail-msg">
-            <label class="mail-ok"><input type="checkbox" id="mail-ok" required aria-describedby="mail-msg"> <span>I agree that Dave Markovich, 3Shamrocks Studio, may email me about my site's accessibility. Unsubscribe anytime.</span></label>
-            <button class="btn p mail-go" type="submit" id="mail-go">Email me the report</button>
-          </form>
-          <p class="mail-msg" id="mail-msg" aria-live="polite" tabindex="-1"></p>
-        </div>
-      </section>
+      <section class="mail" id="mail" hidden></section>
 
       <section class="cell cf-site" id="site" hidden aria-labelledby="cf-h" style="border-right:0;border-bottom:1px solid var(--line)"></section>
 
@@ -596,7 +572,7 @@ section.blk{padding-block:84px}
       <div><dt>I can't find my key, or it won't open</dt><dd>Search your inbox for "Gumroad", spam too. Not there? <a href="https://gumroad.com/license-key-lookup" target="_blank" rel="noopener">Look it up on Gumroad</a> with the email you paid with. Paste it exactly as written, with the same site you bought it for. Still stuck? Email <a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a> with your site's address, and I'll sort it out.</dd></div>
       <div><dt>How do I stop the weekly watch?</dt><dd>Open the Gumroad receipt and choose "subscription settings". It keeps working until the end of the month you paid for.</dd></div>
       <div><dt>What if it isn't what I needed?</dt><dd>Email me within 14 days of buying the report or the weekly watch and you get a full refund.</dd></div>
-      <div><dt>What do you store?</dt><dd>The site's host name and score. For rate limiting, a salted one-way hash of your IP and browser type for about 3 days. For buyers, a hash of the license key and the site it's tied to. For the weekly watch, also the addresses of the watched pages, their scores and issue counts, and your key, encrypted, only to confirm the subscription is active. Your browser also keeps your key, and the full reports for a week, so you don't have to start again. No names, and your email only if you leave it for the report: kept with the site and score for up to a year, only to email you about your site's accessibility. Visits and button clicks are counted without cookies, IP or any ID: only the page, the name of the site you came from, phone or computer, and language.</dd></div>
+      <div><dt>What do you store?</dt><dd>The site's host name and score. For rate limiting, a salted one-way hash of your IP and browser type for about 3 days. For buyers, a hash of the license key and the site it's tied to. For the weekly watch, also the addresses of the watched pages, their scores and issue counts, and your key, encrypted, only to confirm the subscription is active. Your browser also keeps your key, and the full reports for a week, so you don't have to start again. No names, and your email only if you leave it for the report: kept with the site and score for up to a year, only to send it to you and to answer if you write back. Visits and button clicks are counted without cookies, IP or any ID: only the page, the name of the site you came from, phone or computer, and language.</dd></div>
     </dl>
     <p class="after">Guides I wrote for founders: <a href="/curb/european-accessibility-act/">the European Accessibility Act for online stores</a>, <a href="/curb/ada-website-lawsuits/">ADA website lawsuits</a> and <a href="/curb/free-accessibility-check/">what a free scan finds and misses</a>.</p>
   </div>
@@ -721,29 +697,12 @@ section.blk{padding-block:84px}
     /* email me this report: only after a real free scan, never on the sample */
     if(d.credits&&!isSample) $('lic-msg').textContent='Full report open. '+d.credits.left+' of '+d.credits.total+' site credits left.';
     var free=!isSample&&!d.paid&&typeof d.score==='number';
-    mailD=free?{domain:d.host,score:d.score,counts:c,ids:list.slice(0,3).map(function(f){return f.id})}:null;
-    $('mail').hidden=!free;
-    if(free){$('mail-host').textContent=d.host;$('mailform').hidden=false;$('mail-msg').className='mail-msg';$('mail-msg').textContent='';$('mail-go').disabled=false;$('mail-go').textContent='Email me the report';}
+mailD=free?{from:'curb',domain:d.host,page:d.url,score:d.score,counts:c,ids:list.slice(0,5).map(function(f){return f.id})}:null;
+    $('mail').hidden=!free||!window.s3mail;
+    if(free&&window.s3mail) window.s3mail($('mail'),{lang:'en',title:'Get this result by email',text:"I'll send you the score and what I would fix first on "+d.host+', ready to pass on to whoever runs your site.',place:'you@yourstartup.com',btn:'btn p',get:function(){return mailD;}});
   }
 
-  /* lead form: same validation and aria pattern as the check/ page */
-  var MAIL='https://otkvebgrdiayjnqrytrn.supabase.co/functions/v1/curb-lead',mailD=null;
-  var MERR={bad_email:"That email doesn't look right. Try again.",no_consent:'To get the report, tick the box to agree.',no_scan:"I couldn't match this to a scan. Scan the site again, then try once more.",rate_limited:'Too many tries today. Try again tomorrow.',generic:'Something broke on my side. Try again in a minute.'};
-  $('mailform').addEventListener('submit',function(e){e.preventDefault();
-    var inp=$('mail-email'),em=inp.value.trim(),ok=$('mail-ok').checked,msg=$('mail-msg'),btn=$('mail-go');
-    function bad(t){msg.className='mail-msg bad';msg.textContent=t;}
-    msg.className='mail-msg';msg.textContent='';inp.setAttribute('aria-invalid','false');
-    if(!/^[^\s@<>"',;]+@[^\s@]+\.[A-Za-z]{2,}$/.test(em)){bad(MERR.bad_email);inp.setAttribute('aria-invalid','true');inp.focus();return;}
-    if(!ok){bad(MERR.no_consent);$('mail-ok').focus();return;}
-    if(!mailD){bad(MERR.no_scan);return;}
-    btn.disabled=true;btn.textContent='Sending…';
-    fetch(MAIL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,consent:true,domain:mailD.domain,score:mailD.score,counts:mailD.counts,ids:mailD.ids,lang:'en'})}).then(function(r){return r.json()}).then(function(j){
-      btn.disabled=false;btn.textContent='Email me the report';
-      if(!j.ok){bad(MERR[j.error]||MERR.generic);if(j.error==='bad_email'){inp.setAttribute('aria-invalid','true');inp.focus();}return;}
-      $('mailform').hidden=true;msg.className='mail-msg ok';msg.textContent="Thanks. I'll email it to you, usually within 2 working days. This page's link opens a fresh copy any time.";msg.focus();
-    }).catch(function(){btn.disabled=false;btn.textContent='Email me the report';bad(ERR.network);});
-  });
-
+  var mailD=null;
   var draft=null;
   $('stmform').addEventListener('submit',function(e){e.preventDefault();if(!draft)return;
     var fill=function(t,he){return t.replace(/\{\{(BIZ|DATE|WHO|PHONE|EMAIL)\}\}/g,function(m,k){var x=$('st-'+k).value.trim();return x?(k==='PHONE'||k==='EMAIL'?'<bdi dir="ltr">'+esc(x)+'</bdi>':esc(x)):(he?'[למלא]':'[to fill]');});};
@@ -816,6 +775,7 @@ section.blk{padding-block:84px}
   if(q&&/^[^\s\/]+\.[^\s\/]{2,}([\/?]\S*)?$|^https?:\/\//i.test(q)&&q.length<300){$('u').value=q;scan(q,'',true);}
 })();
 </script>
+<script src="/js/result-mail.js?v=1"></script>
 <script src="/js/cal.js?v=1" defer></script>
 <script src="/js/hits.js?v=h2" defer></script>
 </body>

@@ -370,8 +370,7 @@ summary.f-row::-webkit-details-marker{display:none}
 .unlock .link-box input{box-shadow:inset 0 0 0 2px var(--ink)}
 .unlock .link-box .btn{background:var(--ink);color:var(--hi)}
 .unlock .link-box .btn:hover{background:var(--stamp);color:#fff}
-.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;margin-top:12px;cursor:pointer}
-.consent input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--stamp)}
+.rm-t{margin:6px 0 14px}.rm-f label{display:block;font-weight:700;margin-bottom:6px}.rm-r{display:flex;gap:10px;flex-wrap:wrap}.rm-r input{flex:1 1 240px;min-width:0;text-align:left}.rm-n{font-size:14px;line-height:1.5;margin-top:10px}.rm-m{font-weight:700}.rm-m:not(:empty){margin-top:12px}.rm-m:focus{outline:none}.rm .rm-t{font-size:16px}.rm-r input{font:inherit;font-size:15px;min-height:46px;border:0;border-radius:2px;padding:0 12px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.rm-m.bad{color:var(--out)}.unlock .btn{min-height:46px;font-size:16px;padding:0 18px;background:var(--ink);color:var(--hi)}.unlock .btn:hover{background:var(--stamp);color:#fff}
 @media(prefers-reduced-motion:no-preference){
   .result.fresh .mark,.report.fresh .mark{animation:thump .38s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(.25s + var(--i,0) * .07s)}
   .result.fresh .f.pass .f-name,.report.fresh .f.pass .f-name{animation:swipe .5s cubic-bezier(.3,.7,.2,1) both;animation-delay:calc(.45s + var(--i,0) * .07s)}
@@ -440,7 +439,7 @@ bdi{overflow-wrap:anywhere}form>*,.row>*{min-width:0}
         <span class="ask-hint" id="website-hint">אני קורא את האתר כמו שבוט של AI קורא אותו, ובודק אם ה-AI טועה בפרטים שלכם.</span>
         <div class="err" id="website-err" hidden></div>
         <div class="go-row"><button class="btn" id="go" type="submit">בדקו אותי</button></div>
-        <p class="fine">הבדיקה חינם ובלי הרשמה, עד 3 ביום, עד שתי דקות. הציון ומה לתקן קודם מופיעים מיד, ושאר הדוח נפתח עם מייל. מה שתקלידו נשלח ל-Google (<a href="#privacy">פרטים</a>).</p>
+        <p class="fine">הבדיקה חינם ובלי הרשמה, עד 3 ביום, עד שתי דקות. הציון ומה לתקן קודם מופיעים מיד, ושאר הדוח נפתח בלחיצה. מה שתקלידו נשלח ל-Google (<a href="#privacy">פרטים</a>).</p>
       </form>
       <div id="status" role="status" aria-live="polite">
         <div class="loading" id="loading" hidden><span class="spin" aria-hidden="true"></span><span>שואל את Gemini שלוש פעמים, קורא את האתר ומדפיס את הרשימה<span id="secs"></span></span></div>
@@ -607,7 +606,7 @@ bdi{overflow-wrap:anywhere}form>*,.row>*{min-width:0}
     </ul>
 
     <h3 id="privacy" style="margin-top:28px">פרטיות</h3>
-    <p class="small">מה שאתם מקלידים נשלח ל-Gemini API של Google. בשימוש החינמי, Google עשויה להשתמש בזה כדי לשפר את המודלים שלה. אני שומר רק את מה שצריך כדי להציג לכם את התוצאה ואת החבילה: שם העסק, העיר, התחום, כתובת האתר, התוצאה, וגיבוב (hash) של כתובת ה-IP וסוג הדפדפן כדי להגביל שימוש לרעה. הכול נמחק 90 יום אחרי השימוש האחרון. בדיקה שנקנתה לה חבילה נשארת כדי שהחבילה תמשיך להיפתח, עד שתבקשו למחוק. מייל נשמר רק אם השארתם אותו וסימנתם הסכמה כדי לפתוח את הדוח המלא. אז אני שומר אותו עם הבדיקה עד שנה, ואפשר לבקש הסרה בכל רגע ב-<a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a> או בתשובה "הסר" לכל מייל. התשלום מתבצע ב-Gumroad. את הביקורים והלחיצות בעמוד אני סופר בלי עוגיות, בלי כתובת IP ובלי מזהה: רק העמוד, שם האתר שממנו הגעתם, נייד או מחשב, והשפה.</p>
+    <p class="small">מה שאתם מקלידים נשלח ל-Gemini API של Google. בשימוש החינמי, Google עשויה להשתמש בזה כדי לשפר את המודלים שלה. אני שומר רק את מה שצריך כדי להציג לכם את התוצאה ואת החבילה: שם העסק, העיר, התחום, כתובת האתר, התוצאה, וגיבוב (hash) של כתובת ה-IP וסוג הדפדפן כדי להגביל שימוש לרעה. הכול נמחק 90 יום אחרי השימוש האחרון. בדיקה שנקנתה לה חבילה נשארת כדי שהחבילה תמשיך להיפתח, עד שתבקשו למחוק. מייל נשמר רק אם ביקשתם את התוצאה במייל: אני שומר אותו עם הציון ועם התוצאה עד שנה, רק כדי לשלוח אותה ולענות לכם, ואפשר לבקש למחוק בכל רגע ב-<a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a> או בתשובה "הסר" לכל מייל. התשלום מתבצע ב-Gumroad. את הביקורים והלחיצות בעמוד אני סופר בלי עוגיות, בלי כתובת IP ובלי מזהה: רק העמוד, שם האתר שממנו הגעתם, נייד או מחשב, והשפה.</p>
     <p class="small">בבדיקה המלאה לאתר, כתובת האתר נשלחת ל-Google PageSpeed Insights, ו-Google טוענת את הדף ומצלמת אותו. צילום המסך והטקסט הגלוי של הדף נשלחים ל-Gemini API של Google לבדיקת העיצוב והתוכן. אני שומר את הכתובת, את התוצאה (כולל צילום המסך הראשון) וגיבוב של כתובת ה-IP וסוג הדפדפן, ומוחק אחרי 90 יום. אל תבדקו כאן דפים עם מידע פרטי.</p>
 
     <h3 id="a11y" style="margin-top:28px">הצהרת נגישות</h3>
@@ -624,6 +623,7 @@ bdi{overflow-wrap:anywhere}form>*,.row>*{min-width:0}
   </div>
 </footer>
 <script src="/js/region.js?v=1"></script>
+<script src="/js/result-mail.js?v=1"></script>
 <script>
 (function(){
 "use strict";
@@ -730,11 +730,7 @@ function reportHtml(checks){
     h+="</ol></section>";
   });
   if(locked){
-    h+='<form class="unlock" id="unlock" novalidate aria-labelledby="unlock-h"><h3 id="unlock-h">הדוח המלא</h3>';
-    h+="<p>"+(toFix?(toFix===1?"עוד דבר אחד לתקן מחכה":"עוד "+toFix+" דברים לתקן מחכים")+" עם הראיות והתיקון, ועוד מה שנבדק ועבר.":"כאן מחכות הראיות לכל מה שנבדק.")+" השאירו מייל, והדוח המלא נפתח כאן מיד.</p>";
-    h+='<div class="link-box"><label class="sr-only" for="lead-email">המייל שלכם</label><input id="lead-email" type="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="name@business.co.il" aria-describedby="lead-err"><button class="btn" type="submit" id="unlock-go">פתחו לי את הדוח</button></div>';
-    h+='<label class="consent"><input type="checkbox" id="lead-ok" required aria-describedby="lead-err"> <span>אני מסכים/ה לקבל מ-Listd (3Shamrocks Studio, דייב מרקוביץ\', <bdi dir="ltr">dave@3shamrocks.com</bdi>) מיילים עם הדוח, עדכונים והצעות על השירות. אפשר להסיר בכל רגע: בקישור ההסרה שבכל מייל, או בתשובה "הסר".</span></label>';
-    h+='<p class="err" id="lead-err" hidden></p></form>';
+    h+='<div class="unlock" id="unlock"><h3>הדוח המלא</h3><p>'+(toFix?(toFix===1?"עוד דבר אחד לתקן מחכה":"עוד "+toFix+" דברים לתקן מחכים")+" עם הראיות והתיקון, ועוד מה שנבדק ועבר.":"כאן מחכות הראיות לכל מה שנבדק.")+' בחינם, בלי הרשמה.</p><button class="btn" type="button" id="unlock-go">פתחו את הדוח המלא</button><p class="err" id="lead-err" role="alert" hidden></p></div>';
   }
   return h;
 }
@@ -768,7 +764,7 @@ function render(j){
   h+='<div class="keep"><p>שמרו את הקישור האישי. דרכו פותחים את החבילה אחרי התשלום, והוא לא מופיע בשום מקום אחר.</p>';
   h+='<div class="link-box"><label class="sr-only" for="mylink">הקישור האישי</label><input id="mylink" type="text" readonly value="'+esc(link)+'"><button class="btn" type="button" id="copy">העתיקו</button></div></div>';
   h+='<p class="stamp-row">נבדק ב-'+esc(new Date(j.checked_at||Date.now()).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"}))+" עם "+esc(j.model||"Gemini")+'. <a href="#plans">מה בדיוק בחבילות</a></p></div>';
-  h+='<div class="panel report" id="report">'+reportHtml(LAST.checks)+"</div>";
+  h+='<div class="panel report" id="report">'+reportHtml(LAST.checks)+'</div><section class="unlock rm" id="rm"></section>';
 
   var c=j.counts||{};
   $("done-msg").textContent="התוצאה מוכנה: "+v[1]+". ציון "+j.score+" מתוך 100. "+(c.must||0)+" דברים לתקן קודם, "+(c.should||0)+" כדאי לתקן, "+(c.pass||0)+" עברו.";
@@ -782,24 +778,19 @@ function render(j){
 }
 // the result stays when the visitor goes to pay and comes back, or reloads (this browser tab only, one day)
 function keep(j){try{sessionStorage.setItem("sl_result",JSON.stringify({at:Date.now(),j:j}));}catch(e){}}
+function mailBox(){if(LAST&&window.s3mail)window.s3mail($("rm"),{lang:"he",title:"התוצאה במייל",text:"אשלח לכם את הציון, את מה שצריך לתקן ואיך, כדי שאפשר יהיה להעביר למי שמטפל באתר.",place:"name@business.co.il",btn:"btn",get:function(){return {from:"listd",id:LAST.id};}});}
 function wireUnlock(){
-  var f=$("unlock");if(!f)return;
-  f.addEventListener("submit",function(e){
-    e.preventDefault();
-    var em=$("lead-email").value.trim(),ok=$("lead-ok").checked,err=$("lead-err");
-    err.hidden=true;$("lead-email").setAttribute("aria-invalid","false");
-    if(!/^[^\s@<>"',;]+@[^\s@]+\.[A-Za-z]{2,}$/.test(em)){err.textContent="המייל לא נראה תקין. נסו שוב.";err.hidden=false;$("lead-email").setAttribute("aria-invalid","true");$("lead-email").focus();return;}
-    if(!ok){err.textContent="כדי לפתוח את הדוח, סמנו את ההסכמה לקבל מיילים.";err.hidden=false;$("lead-ok").focus();return;}
-    $("unlock-go").disabled=true;$("unlock-go").textContent="פותח…";
-    fetch(GL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"unlock",id:LAST.id,email:em,consent:true})})
-    .then(function(r){return r.json().catch(function(){return {ok:false};});})
-    .then(function(j){
-      if(!j||!j.ok){err.textContent=j&&j.reason==="rate_limited"?"יותר מדי ניסיונות היום. נסו שוב מחר.":j&&j.field==="email"?"המייל לא נראה תקין. נסו שוב.":"משהו נשבר אצלי. נסו שוב בעוד דקה.";err.hidden=false;$("unlock-go").disabled=false;$("unlock-go").textContent="פתחו לי את הדוח";return;}
+  mailBox();var b=$("unlock-go");if(!b)return;
+  b.addEventListener("click",function(){
+    var err=$("lead-err");err.hidden=true;b.disabled=true;b.textContent="פותח…";
+    var fail=function(m){err.textContent=m;err.hidden=false;b.disabled=false;b.textContent="פתחו את הדוח המלא";};
+    window.s3mailCall({from:"listd",do:"open",id:LAST.id}).then(function(j){
+      if(!j||!j.ok){fail(j&&j.error==="rate_limited"?"יותר מדי ניסיונות היום. נסו שוב מחר.":"משהו נשבר אצלי. נסו שוב בעוד דקה.");return;}
       LAST.checks=j.checks;LAST.full.checks=j.checks;keep(LAST.full);var rp=$("report");rp.innerHTML=reportHtml(j.checks);
       rp.classList.remove("fresh");void rp.offsetWidth;rp.classList.add("fresh");
       $("done-msg").textContent="הדוח המלא פתוח.";
       var first=rp.querySelector("h3");if(first){first.setAttribute("tabindex","-1");first.focus();}
-    }).catch(function(){err.textContent="אין חיבור לשרת. נסו שוב.";err.hidden=false;$("unlock-go").disabled=false;$("unlock-go").textContent="פתחו לי את הדוח";});
+    }).catch(function(){fail("אין חיבור לשרת. נסו שוב.");});
   });
 }
 try{var kp=JSON.parse(sessionStorage.getItem("sl_result")||"null");
