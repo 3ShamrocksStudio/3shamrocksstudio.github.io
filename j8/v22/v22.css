@@ -19,7 +19,7 @@ a{color:var(--royal)}
 svg.ic{width:24px;height:24px;flex:none}
 
 /* top bar */
-.bar{position:sticky;top:0;z-index:10;background:rgba(242,245,252,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar{position:sticky;top:0;z-index:10;background:#f2f5fc;backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
 .bar .in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:20px;min-height:60px}
 .brand{display:flex;align-items:center}
 .brand img{height:30px;width:auto;display:block}
@@ -570,3 +570,52 @@ img.plogo{background:#fff;border:1px solid var(--line-2);padding:2px;box-sizing:
 /* 23.4.11: on the phone the first 3 rows show, not counting the group headings; week tags stay on one line */
 @media (max-width:640px){.cap3>li:nth-child(n+4){display:revert}.cap3>li:nth-child(n+4 of :not(.wgh)),.cap3>li:nth-child(3 of :not(.wgh)) ~ li.wgh{display:none}}
 .soonl .tg{white-space:nowrap}
+/* 24.0.0 (23 Dec 2026): one morning screen. Money today, Waits for you (3 at most), Moving; each line names the project and why */
+.h2g{display:grid;gap:18px;margin:0 0 18px}
+@media (min-width:900px){.h2g{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}}
+.h2s{margin:0}
+.h2s h2{margin-bottom:10px}
+.h2s.money .list{border-top:4px solid #E4532B}
+.h2s.waits .list{border-top:4px solid var(--royal)}
+.row .ttl .sub{display:block;margin-top:3px;font-size:13px;font-weight:500;line-height:1.35;color:var(--ink-3)}
+.r2{align-items:flex-start}.r2 .dot{margin-top:7px}.r2 .chip{margin-top:2px}
+.more2{display:inline-block;margin:10px 2px 0;font:700 14px/1.2 "Heebo",sans-serif;color:var(--royal)}
+.h2more{display:flex;align-items:center;gap:8px;margin:6px 0 18px;font-weight:800}
+.h2s.moving .dl li{grid-template-columns:84px 1fr}
+.h2s>h2{font:900 24px/1.1 "Heebo",sans-serif;color:var(--ink);letter-spacing:-.01em;margin:0 0 10px}
+.h2s>h2::after{content:"";display:block;width:36px;height:4px;margin-top:6px;border-radius:2px;background:linear-gradient(90deg,#E4532B,#F6A623)}
+.h2s>h2 .c{font-size:15px;vertical-align:middle}
+.chip.yours{background:#FFE6DA;color:#B23A0E;border:1px solid #F3B9A3}
+.h2more svg,.h2more .chev{width:16px!important;height:16px!important;flex:none}
+.h2s>h2{display:block}.h2s>h2 .c{margin-inline-start:6px}
+.r2 .ttl{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;white-space:normal!important}
+/* 24.0.3: two columns on a computer (money and moving on the left, waits on the right); chevron turns when open; a way back from the full list */
+@media (min-width:900px){.h2g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"money waits" "moving waits"}.h2s.money{grid-area:money}.h2s.waits{grid-area:waits}.h2s.moving{grid-area:moving}}
+.h2more[aria-expanded="true"] svg{transform:rotate(90deg)}
+.back2{margin:0 0 12px}.back2 a{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--royal)}.back2 svg{width:14px;height:14px;transform:rotate(180deg)}
+.dl.mov li b small{display:block;font-weight:600;color:var(--ink-3);font-size:12px}
+.nxr{margin:8px 2px 0;font-size:13px}
+.hsteps{margin:0 0 10px;padding:0;list-style:none;counter-reset:hs}
+.hsteps li{counter-increment:hs;position:relative;padding:10px 12px 10px 40px;margin:0 0 6px;background:#F7F9FE;border:1px solid var(--line);border-radius:var(--r);line-height:1.4}
+.hsteps li::before{content:counter(hs);position:absolute;left:10px;top:9px;width:22px;height:22px;border-radius:50%;background:var(--royal);color:#fff;font:800 12px/22px "Heebo",sans-serif;text-align:center}
+.hhead{margin:0 0 8px;color:var(--ink-2)}
+.nxr{background:none;border:0;padding:0;color:var(--ink-3)}
+.h2cnt{margin:-4px 0 8px;font-size:13px;color:var(--ink-3)}
+.h2why{margin:0 0 10px}
+.dl.mov li.mv1{display:block;padding:10px 14px}.dl.mov li.mv1 em{font-style:normal;font-weight:800;color:var(--ink)}
+@media (min-width:900px){.h2g{grid-template-areas:"money waits" "moving waits";grid-template-rows:auto 1fr}}
+.soonl li.dh{list-style:none}
+@media (max-width:640px){.row.r2{flex-wrap:nowrap}.row.r2 .ttl{flex:1 1 auto;min-width:0}.row.r2 .chip{order:0;margin-inline-start:6px;font-size:12px;padding:5px 7px;white-space:normal;max-width:92px;text-align:center;line-height:1.15}.row.r2 .chev{order:0}.row.r2 .ttl + :not(.chev){margin-inline-start:6px}}
+.list.mov li.mv1{padding:0}
+.row.static{cursor:default}
+.h2s.moving .list{border-top:4px solid var(--sky,#38A6DE)}
+/* 24.0.10: one detail layout on the morning screen */
+.d3 .d3n,.d3 .d3w{margin:0 0 10px}
+.d3 .d3n>b,.d3 .d3w>b{display:block;font:800 14px/1.2 "Heebo",sans-serif;color:var(--ink);margin-bottom:3px}
+.d3 .d3n p{margin:0 0 6px}.d3 .d3s{font-size:13px;color:var(--ink-3)}
+.d3 .d3n .list{margin-top:4px}
+.row.static:hover{background:inherit}
+/* 24.1.0: the waits list opens in place */
+button.more2 { background: none; border: 0; padding: 10px 0 0; font: inherit; font-weight: 700; color: var(--royal); cursor: pointer; min-height: 44px; }
+
+/* 24.1.2 */ a.more.h2more{display:flex;align-items:center;gap:6px;text-decoration:none}
