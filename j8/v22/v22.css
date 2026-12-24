@@ -920,3 +920,24 @@ a.more.h2more{justify-content:space-between;padding:14px 16px;margin:8px 0 18px;
 .qline b{color:#B23A0E}
 .qlvl{margin:12px 0 0;font:600 14px/1.4 "Heebo",sans-serif;color:#D9E0FF}
 .qlvl b{color:#F5C84B;font-weight:800}
+/* 26.9.0: you are here, folded team cards, a real celebration when a stage is cleared */
+.qroad .rn.here .pin{fill:#fff}
+.qroad .rn.here .pind{fill:#E4532B}
+.qroad .rn.here .pind.ok{fill:#2AB9FF}
+.qroad .rn.ok.here circle:not(.halo):not(.pind){fill:#2AB9FF;stroke:#F5C84B;stroke-width:2.5}
+.qroad .rn.qd rect{fill:#E4532B;stroke:#fff;stroke-width:2}
+.qroad .rn.nx2 circle{fill:#fff;stroke:#E4532B;stroke-width:2}
+.qroad .rn.nx2 text{fill:#B23A0E}
+.qkey .k.pinw{display:inline-grid;place-items:center}
+.qh2s{margin:-4px 0 8px;font:500 13px/1.3 "Heebo",sans-serif;color:var(--ink-3)}
+.qmini{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qmini .qbar{height:6px;min-width:60px}
+.qmini .qxpn{font:700 12px/1 "Heebo",sans-serif;color:#7A5A1E;white-space:nowrap}
+.qc .qrow{position:relative}
+.qburst{position:absolute;inset-inline-start:10px;top:4px;padding:3px 8px;border-radius:10px;background:#F5C84B;color:#5C3F00;font:900 12px/1 "Heebo",sans-serif;pointer-events:none;animation:qrise 1.6s var(--std) .3s both}
+.qroad .rn.fresh circle:not(.halo),.qroad .rn.fresh rect{animation:qnode 1s ease-out .4s 2;transform-origin:center;transform-box:fill-box}
+.qwin{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:12px 14px;border-radius:12px;background:linear-gradient(90deg,#F5C84B,#F7A23A);color:#3A2600;font:800 15px/1.3 "Heebo",sans-serif;animation:qpop .7s var(--std)}
+.qwin .qws{font-size:20px;line-height:1}
+@keyframes qrise{0%{opacity:0;transform:translateY(14px) scale(.8)}25%{opacity:1;transform:translateY(0) scale(1.1)}80%{opacity:1;transform:translateY(-6px) scale(1)}100%{opacity:0;transform:translateY(-14px)}}
+@keyframes qnode{0%,100%{transform:scale(1)}40%{transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){.qburst{animation:none}.qroad .rn.fresh circle,.qroad .rn.fresh rect{animation:none}.qwin{animation:none}}
