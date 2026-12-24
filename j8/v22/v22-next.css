@@ -941,3 +941,5 @@ a.more.h2more{justify-content:space-between;padding:14px 16px;margin:8px 0 18px;
 @keyframes qrise{0%{opacity:0;transform:translateY(14px) scale(.8)}25%{opacity:1;transform:translateY(0) scale(1.1)}80%{opacity:1;transform:translateY(-6px) scale(1)}100%{opacity:0;transform:translateY(-14px)}}
 @keyframes qnode{0%,100%{transform:scale(1)}40%{transform:scale(1.35)}}
 @media (prefers-reduced-motion:reduce){.qburst{animation:none}.qroad .rn.fresh circle,.qroad .rn.fresh rect{animation:none}.qwin{animation:none}}
+/* 26.9.2: the team's cards speak in a calm royal blue; orange stays for what needs Dave */
+.qline b.tmq{color:#2A44C6}
