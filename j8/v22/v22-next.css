@@ -910,3 +910,13 @@ a.more.h2more{justify-content:space-between;padding:14px 16px;margin:8px 0 18px;
 .pz .qpath li.qx .qn{background:#B9C2DC;border-color:#B9C2DC;color:#3A4266;box-shadow:none;animation:none}
 .pz .qpath li.qx .qb{background:#F4F5F8;border-color:#E3E6F0}
 .pz .qtag.now{background:#E3E6F0;color:#3A4266}
+/* 26.8.0: a name on every stop, one do-next line, level-up goal */
+.qroad .rlab{font:700 9px "Heebo",sans-serif;text-anchor:middle;fill:#8A93B8}
+.qroad .rlab.ok{fill:#0B5F86}
+.qroad .rlab.gap,.qroad .rlab.nw{fill:#B23A0E;font-weight:800}
+.qroad .rlab.qx{fill:#B23A0E;font-weight:900;font-size:10px}
+.pz .qroad .rlab,.pz .qroad .rlab.qx,.pz .qroad .rlab.ok{fill:#8A93B8;font-weight:700}
+.qline{font-size:14.5px}
+.qline b{color:#B23A0E}
+.qlvl{margin:12px 0 0;font:600 14px/1.4 "Heebo",sans-serif;color:#D9E0FF}
+.qlvl b{color:#F5C84B;font-weight:800}
