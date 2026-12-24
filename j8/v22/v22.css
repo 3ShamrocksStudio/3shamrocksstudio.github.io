@@ -776,7 +776,7 @@ a.more.h2more{justify-content:space-between;padding:14px 16px;margin:8px 0 18px;
 .qb .qe b,.qb .qt b{color:var(--ink)}
 .qtag{flex:none;font:800 11px/1 "Heebo",sans-serif;padding:4px 7px;border-radius:10px;white-space:nowrap}
 .qtag.ok{background:#FFF3CC;color:#8A6200}
-.qtag.now{background:#E4532B;color:#fff}
+.qtag.qnw{background:#E4532B;color:#fff}
 .qtag.opn{background:#FFE6DA;color:#B23A0E}
 .qtag.ah{background:#FFF3CC;color:#5C3F00}
 .qnow{margin-top:8px;padding-top:8px;border-top:1px solid #F6C9B6;display:flex;flex-direction:column;gap:6px}
@@ -909,7 +909,7 @@ a.more.h2more{justify-content:space-between;padding:14px 16px;margin:8px 0 18px;
 .pz .qroad .rn.ah text{fill:#5B6488}
 .pz .qpath li.qx .qn{background:#B9C2DC;border-color:#B9C2DC;color:#3A4266;box-shadow:none;animation:none}
 .pz .qpath li.qx .qb{background:#F4F5F8;border-color:#E3E6F0}
-.pz .qtag.now{background:#E3E6F0;color:#3A4266}
+.pz .qtag.qnw{background:#E3E6F0;color:#3A4266}
 /* 26.8.0: a name on every stop, one do-next line, level-up goal */
 .qroad .rlab{font:700 9px "Heebo",sans-serif;text-anchor:middle;fill:#8A93B8}
 .qroad .rlab.ok{fill:#0B5F86}
@@ -941,3 +941,5 @@ a.more.h2more{justify-content:space-between;padding:14px 16px;margin:8px 0 18px;
 @keyframes qrise{0%{opacity:0;transform:translateY(14px) scale(.8)}25%{opacity:1;transform:translateY(0) scale(1.1)}80%{opacity:1;transform:translateY(-6px) scale(1)}100%{opacity:0;transform:translateY(-14px)}}
 @keyframes qnode{0%,100%{transform:scale(1)}40%{transform:scale(1.35)}}
 @media (prefers-reduced-motion:reduce){.qburst{animation:none}.qroad .rn.fresh circle,.qroad .rn.fresh rect{animation:none}.qwin{animation:none}}
+/* 26.9.2: the team's cards speak in a calm royal blue; orange stays for what needs Dave */
+.qline b.tmq{color:#2A44C6}

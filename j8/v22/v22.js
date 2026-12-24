@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '26.9.1', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '26.9.3', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -1265,7 +1265,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
   function xpWho(w) { return '<span class="xpw ' + w + '">' + (w === 'you' ? 'You' : 'Team') + '</span>'; }
   function xpTest(z, i) { return (z.tests && z.tests[i]) || (i === 10 && z.t10) || XPT[i]; }
   function xpState(z, i) { return z.ok[i] ? 'ok' : i === z.goal ? 'qx' : i < z.top ? 'gap' : z.ah[i] ? 'ah' : 'lock'; }
-  function xpHi(z) { return z.now > 10 ? 10 : z.now > z.goal && z.goal <= 10 ? z.goal : z.now; }   /* you are here: the stop the "Do next" line names */
+  function xpHi(z) { return z.goal <= 10 ? z.goal : -1; }   /* you are here: the first stage on the road that is really open (never a cleared stop, never a skipped one behind cleared stops) */
   function xpPin(x, y, k) { return '<path class="pin" d="M' + x + ' ' + (y + 7.5) + 'c-3.6-4.2-5.6-7.3-5.6-9.8a5.6 5.6 0 0 1 11.2 0c0 2.5-2 5.6-5.6 9.8z"/><circle class="pind' + (k ? ' ' + k : '') + '" cx="' + x + '" cy="' + (y - 2.3) + '" r="2.1"/>'; }
   function xpPl(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
   function xpTrail(z) {   /* a winding road of 11 stops; cleared stops are joined by a solid line */
@@ -1277,11 +1277,11 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
       if (c === 'qx' && xpState(z, i) === 'gap') c = 'qx qd';
       var fr = XPUP[z.pid] && XPUP[z.pid].indexOf(i) >= 0 ? ' fresh' : '';
       var shape = c === 'gap' || c === 'qx qd' ? '<rect x="' + (P[i][0] - 9.5) + '" y="' + (P[i][1] - 9.5) + '" width="19" height="19" rx="3" transform="rotate(45 ' + P[i][0] + ' ' + P[i][1] + ')"/>' : '<circle cx="' + P[i][0] + '" cy="' + P[i][1] + '" r="' + r + '"/>';
-      var here = i === hi && !z.paused;
+      var here = i === hi && !z.paused && hi >= 0;
       h += '<g class="rn ' + c + (here ? ' here' : '') + fr + '">' + (here ? '<circle class="halo" cx="' + P[i][0] + '" cy="' + P[i][1] + '" r="18"/>' : '') + shape + (here ? xpPin(P[i][0], P[i][1], c === 'ok' ? 'ok' : '') : '<text x="' + P[i][0] + '" y="' + (P[i][1] + 4) + '">' + (c === 'ok' ? '&#10003;' : i + 1) + '</text>') + '</g>'; }
     var SH = ['Start', 'Idea', 'Concept', 'R&D', 'Build', 'Design', 'Brand', 'Design set', 'Market', 'Launch', 'Sell'];
     for (i = 0; i < 11; i++) { var st = xpState(z, i), lx = Math.min(Math.max(P[i][0], 16), 324);   /* every stop has its name: even stops above, odd below */
-      var hh = i === hi && !z.paused;
+      var hh = i === hi && !z.paused && hi >= 0;
       h += '<text class="rlab ' + (hh && st !== 'ok' ? 'qx' : st === 'qx' ? 'ah' : st) + '" x="' + lx + '" y="' + (i % 2 ? 82 : 9) + '">' + SH[i] + (hh && st !== 'ok' ? ' +' + XPW[i] : '') + '</text>'; }
     return h + '</svg>';
   }
@@ -1296,7 +1296,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
   }
   function xpStage(z, i) {
     var c = xpState(z, i), body, tag;
-    tag = c === 'ok' ? '<span class="qtag ok">+' + XPW[i] + ' XP</span>' : c === 'qx' ? '<span class="qtag now">' + (z.paused ? 'Paused here' : 'Next stage: +' + XPW[i] + ' XP') + '</span>' : c === 'gap' ? '<span class="qtag opn">' + (i === z.now ? 'Side quest, team on it now' : z.ah[i] ? 'Side quest, started' : 'Side quest') + ': +' + XPW[i] + ' XP</span>' : c === 'ah' ? '<span class="qtag ah">Started</span>' : '<span class="qtag lk">+' + XPW[i] + ' XP</span>';
+    tag = c === 'ok' ? '<span class="qtag ok">+' + XPW[i] + ' XP</span>' : c === 'qx' ? '<span class="qtag qnw">' + (z.paused ? 'Paused here' : 'Next stage: +' + XPW[i] + ' XP') + '</span>' : c === 'gap' ? '<span class="qtag opn">' + (i === z.now ? 'Side quest, team on it now' : z.ah[i] ? 'Side quest, started' : 'Side quest') + ': +' + XPW[i] + ' XP</span>' : c === 'ah' ? '<span class="qtag ah">Started</span>' : '<span class="qtag lk">+' + XPW[i] + ' XP</span>';
     if (c === 'ok') body = '<p>' + esc(clean(z.ok[i].proof)) + '</p>';
     else if (c === 'qx') body = '<p class="qt"><b>Cleared when:</b> ' + esc(xpTest(z, i)) + '</p>' + (z.ah[i] ? '<p class="qe"><b>Started:</b> ' + esc(clean(z.ah[i].what)) + '</p>' : '');
     else body = (z.ah[i] ? '<p class="qe"><b>Started:</b> ' + esc(clean(z.ah[i].what)) + '</p>' : '') + '<p class="qt">Cleared when: ' + esc(xpTest(z, i)) + '</p>';
@@ -1320,12 +1320,15 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var id = 'xp:' + p.id, open = !!S.open[id], name = XPN[p.id] || projName(p.id), up = XPUP[p.id] ? ' levelup' : '';
     var other = z.gaps, sk = other.reduce(function (n, i) { return n + XPW[i]; }, 0);
     var side = z.now < z.top && !z.ok[z.now];   /* one next per card: the stage the next move serves */
-    var line = z.paused ? '<b>Paused before:</b> ' + esc(XPL[Math.min(z.goal, 10)]) : z.now > 10 ? '<b>Do next:</b> win the next paying client. Sell is cleared' + (other.length ? ', and ' + other.map(function (i) { return esc(XPL[i]) + ' (+' + XPW[i] + ' XP)'; }).join(' and ') + (other.length === 1 ? ' is' : ' are') + ' still open.' : '.') : z.now > z.goal && z.goal <= 10 ? '<b>Do next:</b> ' + esc(XPL[z.goal]) + ', +' + XPW[z.goal] + ' XP. The team is also starting on ' + esc(XPL[z.now]) + '.' : '<b>Do next:</b> ' + (side ? 'side quest ' : '') + esc(XPL[z.now]) + ', +' + XPW[z.now] + ' XP' + (side && z.goal <= 10 ? '. Then ' + esc(XPL[z.goal]) + ', +' + XPW[z.goal] + ' XP.' : '.');
-    return '<li class="qc' + (z.paused ? ' pz' : '') + (z.who === 'you' || z.also ? ' mine' : '') + (open ? ' open' : '') + up + '"><button type="button" class="qrow" data-x="open" data-id="' + esc(id) + '" aria-expanded="' + open + '">'
+    var mineQ = z.who === 'you' || !!z.also, lab = mineQ ? '<b>Do next:</b> ' : '<b class="tmq">Team is on:</b> ';
+    var line = z.paused ? '<b>Paused before:</b> ' + esc(XPL[Math.min(z.goal, 10)])
+      : z.goal > 10 ? lab + (mineQ ? 'win the next paying client' : 'winning the next paying client') + '. Sell is cleared' + (other.length ? ', and ' + other.map(function (i) { return esc(XPL[i]) + ' (+' + XPW[i] + ' XP)'; }).join(' and ') + (other.length === 1 ? ' is' : ' are') + ' still open.' : '.')
+      : lab + esc(XPL[z.goal]) + ', +' + XPW[z.goal] + ' XP.' + (side ? ' First the side quest ' + esc(XPL[z.now]) + '.' : z.now > z.goal && z.now <= 10 ? ' The team is also starting on ' + esc(XPL[z.now]) + '.' : '');
+    return '<li class="qc' + (z.paused ? ' pz' : '') + (z.who === 'you' || z.also ? '' : ' tq') + (z.who === 'you' || z.also ? ' mine' : '') + (open ? ' open' : '') + up + '"><button type="button" class="qrow" data-x="open" data-id="' + esc(id) + '" aria-expanded="' + open + '">'
       + '<span class="medal" aria-hidden="true"><b>' + z.n + '</b><small>of 11</small><small>cleared</small></span>'
       + '<span class="qmain"><span class="qname">' + esc(name) + '</span><span class="qline">' + line + '</span>'
-      + (other.length && z.now <= 10 ? '<span class="qsq">' + xpPl(other.length, 'side quest') + ' open, +' + sk + ' XP</span>' : '')
-      + '<span class="sr">' + (z.paused ? 'Paused. ' : '') + xpPl(z.n, 'stage') + ' of 11 cleared, ' + z.xp.toLocaleString('en-US') + ' XP.' + (z.paused ? '' : ' You are here: ' + esc(XPL[xpHi(z)]) + '.') + '</span>' + (compact && !open ? '' : '</span>')
+      + (other.length && z.goal <= 10 ? '<span class="qsq">' + xpPl(other.length, 'side quest') + ' open, +' + sk + ' XP</span>' : '')
+      + '<span class="sr">' + (z.paused ? 'Paused. ' : '') + xpPl(z.n, 'stage') + ' of 11 cleared, ' + z.xp.toLocaleString('en-US') + ' XP.' + (z.paused ? '' : (xpHi(z) >= 0 ? ' You are here: ' + esc(XPL[xpHi(z)]) + '.' : '')) + '</span>' + (compact && !open ? '' : '</span>')
       + (compact && !open ? '<span class="qmini"><span class="qbar" aria-hidden="true"><i style="width:' + Math.round(z.xp / XPMAX * 100) + '%"></i></span><span class="qxpn">' + z.xp.toLocaleString('en-US') + ' / ' + XPMAX.toLocaleString('en-US') + ' XP</span></span></span>' : '')
       + (XPUP[p.id] ? '<span class="qburst" aria-hidden="true">+' + XPUP[p.id].reduce(function (n, i) { return n + XPW[i]; }, 0) + ' XP</span>' : '')
       + (compact && !open ? '' : '<span class="qwide">' + xpTrail(z) + '<span class="qxp"><span class="qbar" aria-hidden="true"><i style="width:' + Math.round(z.xp / XPMAX * 100) + '%"></i></span><span class="qxpn">' + z.xp.toLocaleString('en-US') + ' / ' + XPMAX.toLocaleString('en-US') + ' XP</span></span></span>')
@@ -1353,7 +1356,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var mv = []; A.forEach(function (q) { var nm = esc(XPN[q[0].id] || projName(q[0].id)); if (q[1].also) mv.push('<li><b>' + nm + ':</b> ' + esc(q[1].alsoShort || cut(clean(q[1].also), 150)) + '</li>'); if (q[1].who === 'you') mv.push('<li><b>' + nm + ':</b> ' + esc(q[1].short || cut(xpNx(q[1]), 150)) + '</li>'); });
     var h = (S.xpWin ? '<p class="qwin" role="status"><span class="qws" aria-hidden="true">&#9733;</span>' + esc(S.xpWin) + '</p>' : '') + '<div class="qhero"><div class="qhx"><h1>Product levels</h1><p>11 stages from Start to Sell. Every proven stage earns XP.</p></div>'
       + '<div class="qrank"><span class="qrk"><small>Studio level</small><b>' + rank + '</b></span><span class="qrx"><b>' + xp.toLocaleString('en-US') + ' XP</b><span class="qbar big" aria-hidden="true"><i style="width:' + Math.round(into / 10) + '%"></i></span><small>' + (1000 - into).toLocaleString('en-US') + ' XP to studio level ' + (rank + 1) + '. Paused products are not counted.</small></span></div>'
-      + (function () { var need = rank * 1000 - xp, C = A.filter(function (q) { return q[1].now <= 10; }).map(function (q) { return [XPN[q[0].id] || projName(q[0].id), XPL[q[1].now], XPW[q[1].now], q[1].who === 'you' || q[1].also ? 0 : 1]; }).sort(function (a, b) { return a[3] - b[3] || b[2] - a[2]; }), pick = [], sum = 0;
+      + (function () { var need = rank * 1000 - xp, C = A.filter(function (q) { return q[1].goal <= 10; }).map(function (q) { return [XPN[q[0].id] || projName(q[0].id), XPL[q[1].goal], XPW[q[1].goal], q[1].who === 'you' || q[1].also ? 0 : 1]; }).sort(function (a, b) { return a[3] - b[3] || b[2] - a[2]; }), pick = [], sum = 0;
           C.forEach(function (c) { if (sum < need) { pick.push(c); sum += c[2]; } });
           return sum >= need && pick.length ? '<p class="qlvl"><b>Studio level ' + (rank + 1) + ' is ' + need.toLocaleString('en-US') + ' XP away.</b> Clear ' + (function (L) { return L.length > 1 ? L.slice(0, -1).join(', ') + ' and ' + L[L.length - 1] : L[0]; })(pick.map(function (c) { return esc(c[0]) + ' ' + esc(c[1]) + ' (+' + c[2] + ')'; })) + ' to get there.</p>' : ''; })()
       + (mv.length ? '<div class="qquest"><b>Your moves today</b><ol>' + mv.join('') + '</ol></div>' : '<p class="qquest"><b>Nothing waits on you.</b> The team is moving every product.</p>')
