@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '26.9.2', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '26.9.3', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -1296,7 +1296,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
   }
   function xpStage(z, i) {
     var c = xpState(z, i), body, tag;
-    tag = c === 'ok' ? '<span class="qtag ok">+' + XPW[i] + ' XP</span>' : c === 'qx' ? '<span class="qtag now">' + (z.paused ? 'Paused here' : 'Next stage: +' + XPW[i] + ' XP') + '</span>' : c === 'gap' ? '<span class="qtag opn">' + (i === z.now ? 'Side quest, team on it now' : z.ah[i] ? 'Side quest, started' : 'Side quest') + ': +' + XPW[i] + ' XP</span>' : c === 'ah' ? '<span class="qtag ah">Started</span>' : '<span class="qtag lk">+' + XPW[i] + ' XP</span>';
+    tag = c === 'ok' ? '<span class="qtag ok">+' + XPW[i] + ' XP</span>' : c === 'qx' ? '<span class="qtag qnw">' + (z.paused ? 'Paused here' : 'Next stage: +' + XPW[i] + ' XP') + '</span>' : c === 'gap' ? '<span class="qtag opn">' + (i === z.now ? 'Side quest, team on it now' : z.ah[i] ? 'Side quest, started' : 'Side quest') + ': +' + XPW[i] + ' XP</span>' : c === 'ah' ? '<span class="qtag ah">Started</span>' : '<span class="qtag lk">+' + XPW[i] + ' XP</span>';
     if (c === 'ok') body = '<p>' + esc(clean(z.ok[i].proof)) + '</p>';
     else if (c === 'qx') body = '<p class="qt"><b>Cleared when:</b> ' + esc(xpTest(z, i)) + '</p>' + (z.ah[i] ? '<p class="qe"><b>Started:</b> ' + esc(clean(z.ah[i].what)) + '</p>' : '');
     else body = (z.ah[i] ? '<p class="qe"><b>Started:</b> ' + esc(clean(z.ah[i].what)) + '</p>' : '') + '<p class="qt">Cleared when: ' + esc(xpTest(z, i)) + '</p>';
