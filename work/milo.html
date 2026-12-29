@@ -21,7 +21,7 @@
      Source object: the level itself. The page starts at the game, then goes down through the ice and under the water to the sea floor.
      Words: Dave's own brief, 29 Dec 2026 ("fun, cool, and unorthodox", "interactive, fun, challenging, and educating").
      Everything that moves here is the real game engine playing back a recorded run, not a video. -->
-<link rel="stylesheet" href="../assets/work/milo-game/game.css?v=9">
+<link rel="stylesheet" href="../assets/work/milo-game/game.css?v=10">
 <style>
 @font-face{font-family:"Milo Blocks";src:url(../assets/work/milo-game/fonts/milo-blocks.woff2) format("woff2");font-weight:900;font-display:swap}
 @font-face{font-family:"Rubik";src:url(../assets/work/milo-game/fonts/rubik-la.woff2) format("woff2");font-weight:400 900;font-display:swap}
@@ -100,7 +100,7 @@ footer{background:var(--ink);padding:26px 0 38px;font-size:15px}footer .w{displa
 <div class="ledge" aria-hidden="true"></div>
 <section class="ice"><div class="w intro">
  <h1>Learn Hebrew the fun, cool, unorthodox way</h1>
- <div class="ivr"><div class="blk" aria-hidden="true"><i style="--i:40% 100%"></i><i style="--i:10% 0"></i><i style="--i:80% 100%"></i><i style="--i:90% 0"></i><i style="--i:100% 100%"></i></div><p class="cap"><b>ivrit</b> means Hebrew</p></div>
+ <div class="ivr"><div class="blk" aria-hidden="true"><i style="--i:40% 100%"></i><i style="--i:10% 0"></i><i style="--i:80% 100%"></i><i style="--i:90% 0"></i><i style="--i:100% 100%"></i></div><p class="cap"><b>ivrit</b> means Hebrew, read from right to left</p></div>
  <div class="go"><p class="lede">Every letter is a block of ice. Milo runs, jumps and smashes them in the right order, and the word he spells opens the way.</p><a class="btn" href="#game" data-play>Play level 1</a></div>
 </div></section>
 <div class="sea">
@@ -123,17 +123,17 @@ footer{background:var(--ink);padding:26px 0 38px;font-size:15px}footer .w{displa
 </main>
 <nav class="more" aria-labelledby="mh"><div class="w"><h2 id="mh">More work</h2><ul><li><a href="shomer.html">SH&#10017;MER</a></li><li><a href="healthtech.html">HealthTech</a></li><li><a href="lickpick.html">LickPick</a></li><li><a href="trashure-hunters.html">Trashure Hunters</a></li><li><a href="chore-royale.html">Chore Royale</a></li><li><a href="fairent.html">FaiRent</a></li><li><a href="milo.html" aria-current="page">Milo</a></li><li><a href="rk.html">R&amp;K</a></li><li><a href="../#work">All work</a></li></ul></div></nav>
 <footer><div class="w"><img src="../assets/studio/3shamrocks.png" alt="3Shamrocks Studio" width="905" height="133" loading="lazy"><span>&copy; 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</span><span><a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a><a href="https://www.linkedin.com/in/davemarkovich/" target="_blank" rel="noopener">LinkedIn</a><a href="../a11y/accessibility-statement.html">Accessibility statement</a></span></div></footer>
-<script src="../assets/work/milo-game/assets/data.js?v=9"></script>
-<script src="../assets/work/milo-game/routes.js?v=9"></script>
-<script src="../assets/work/milo-game/game.js?v=9"></script>
-<script src="../assets/work/milo-game/audio.js?v=9"></script>
-<script src="../assets/work/milo-game/shell.js?v=9"></script>
+<script src="../assets/work/milo-game/assets/data.js?v=10"></script>
+<script src="../assets/work/milo-game/routes.js?v=10"></script>
+<script src="../assets/work/milo-game/game.js?v=10"></script>
+<script src="../assets/work/milo-game/audio.js?v=10"></script>
+<script src="../assets/work/milo-game/shell.js?v=10"></script>
 <script>
 (function(){'use strict';
 var B='../assets/work/milo-game/',host=document.getElementById('game'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 MiloMount(host,B).then(function(){
  document.querySelector('[data-play]').addEventListener('click',function(e){e.preventDefault();host.scrollIntoView({behavior:calm?'auto':'smooth'});host.querySelector('canvas').focus({preventScroll:true})});
- return MiloReplay.load(B,'png','?v=9');
+ return MiloReplay.load(B,'png','?v=10');
 }).then(function(A){
  /* the demo screens: the same engine replaying a recorded run, only while they are on screen */
  var list=[];function fit(cv){var r=cv.getBoundingClientRect(),w=r.width<520?Math.max(300,Math.round(r.width)):Math.max(400,Math.round(r.width/Math.max(1,Math.round(r.width/420)))),h;w=Math.min(r.width/r.height>2?660:520,Math.max(w,r.width/r.height>2&&r.width>700?620:0));h=Math.round(w*r.height/r.width);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}return[w,h]}
