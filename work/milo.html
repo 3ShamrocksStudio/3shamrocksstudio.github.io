@@ -79,6 +79,7 @@ h2{font-size:clamp(34px,4.6vw,60px)}
 .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 56px;align-items:start;padding-top:clamp(20px,4.6vh,48px)}
 .top h1{font-size:clamp(37px,5.9vw,80px);line-height:1.06}
 .top .lede{margin-top:16px}
+.top .wm{height:clamp(30px,4.4vw,58px);width:auto;margin-bottom:clamp(10px,1.6vw,20px)}
 .sign{position:relative;width:310px;padding:18px 22px 20px;background:linear-gradient(#fff 0 0) 0 0/100% 10px no-repeat,var(--ice);color:var(--night);clip-path:var(--notch);display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 14px}
 .sign .n{font-size:58px;line-height:1.25;grid-column:1/-1;text-align:center;min-height:72px}
 .sign.hide .n{color:var(--ice3)}
@@ -141,7 +142,7 @@ h2{font-size:clamp(34px,4.6vw,60px)}
   .hear{grid-column:3;grid-row:1/3}
   .stars{position:absolute;top:0;right:14px;display:none}
   .scene{min-height:calc(var(--b)*4.15);flex:none;margin-top:10px}
-  .milo{width:calc(var(--b)*2.35);left:-8px}
+  .milo{width:calc(var(--b)*2.35);left:-8px;bottom:calc(var(--b)*.2 + var(--b)*.92 - 3px)}
   .dave{right:8px;width:calc(var(--b)*.72)}
   .say,.scene.met .say{left:20px;right:20px;top:0;bottom:auto;max-width:none;font-size:16px;line-height:1.35;padding:10px 14px 12px;min-height:66px}
   .row{gap:3px}.slots{gap:3px}
@@ -179,8 +180,9 @@ input[type=range]:focus-visible{outline-color:var(--night)}
 .coin{display:inline-block;width:20px;height:20px;vertical-align:-3px;margin-right:6px;background:linear-gradient(#FFF 0 0) 8px 4px/4px 12px no-repeat,var(--heart-ink);clip-path:polygon(20% 0,80% 0,80% 20%,100% 20%,100% 80%,80% 80%,80% 100%,20% 100%,20% 80%,0 80%,0 20%,20% 20%)}
 .slip .btn{width:100%}
 .slip small{display:block;margin-top:14px;font-size:15px;color:#57427F}
-.stamp{position:absolute;right:18px;top:92px;padding:8px 14px 10px;font:900 28px/1 var(--disp);color:var(--heart-ink);border:5px solid var(--heart-ink);background:var(--snow);rotate:-8deg;opacity:0}
-.slip.yes .stamp{opacity:1;animation:stamp .35s var(--out)}
+.slip dd span{display:inline-block}
+.slip dt,.slip dd{min-height:46px;display:flex;align-items:center}
+.slip.yes dd span{padding:7px 12px 9px;font:900 22px/1 var(--disp);color:var(--heart-ink);border:4px solid var(--heart-ink);rotate:-3deg;animation:stamp .35s var(--out)}
 @keyframes stamp{0%{scale:2.2;opacity:0}}
 @media(max-width:860px){.win .wrap{grid-template-columns:1fr}}
 
@@ -193,13 +195,13 @@ input[type=range]:focus-visible{outline-color:var(--night)}
 .who img{position:absolute;left:0;top:0;width:100%;opacity:0}
 .who img.on{opacity:1}
 .who:focus-visible{outline-color:var(--night)}
-.spec{font:900 clamp(40px,6vw,80px)/1.1 var(--disp);color:var(--heart-ink)}
+.spec{font:900 clamp(33px,6vw,80px)/1.1 var(--disp);color:var(--heart-ink);padding-bottom:20px}
 .spec span{display:block}
 .spec span+span{direction:rtl;text-align:left;color:var(--violet)}
 .floes{display:grid;grid-template-columns:1.5fr 1fr 1.2fr 1fr 1.3fr;list-style:none}
 .floes li{padding:26px 20px 30px;min-height:150px;font-weight:700;display:flex;flex-direction:column;justify-content:flex-end;line-height:1.3}
 .floes small{font-size:15px;font-weight:500}
-@media(max-width:760px){.kit{grid-template-columns:1fr}.who{max-width:280px}.floes{grid-template-columns:1fr 1fr}.floes li:first-child{grid-column:1/-1}.floes li{min-height:104px;padding:18px 20px}}
+@media(max-width:760px){.kit{grid-template-columns:1fr;gap:20px}.who{max-width:280px;order:2}.spec{padding-bottom:0}.floes{grid-template-columns:1fr 1fr}.floes li:first-child{grid-column:1/-1}.floes li{min-height:104px;padding:18px 20px}}
 
 /* ── close ── */
 .cta{background:var(--night);padding:clamp(64px,9vw,104px) 0 0}
@@ -248,8 +250,9 @@ input[type=range]:focus-visible{outline-color:var(--night)}
  <canvas id="sky" aria-hidden="true"></canvas>
  <div class="wrap top">
   <div>
+   <img class="wm" src="../assets/work/milo/milo-wordmark-clear.webp" alt="Milo" width="498" height="197" fetchpriority="high">
    <h1>Learning Hebrew is cool</h1>
-   <p class="lede">Milo is a polar bear who makes learning Hebrew a game, for kids and grown-ups. Build a word out of ice, letter by letter, and cross over to him.</p>
+   <p class="lede">Milo is a polar bear who makes learning Hebrew a game, for kids and grown-ups. Build a word out of ice and cross over to him.</p>
   </div>
   <div class="sign" id="sign">
    <span class="n he" lang="he" id="wn">שָׁלוֹם</span>
@@ -288,8 +291,7 @@ input[type=range]:focus-visible{outline-color:var(--night)}
    <p class="lede">Milo sets goals and challenges and pays for them in coins. At home, a parent decides what the coins are worth, and a reward only counts once they say yes.</p></div>
   <div class="slip" id="slip">
    <p class="ask">Ice cream after school</p>
-   <span class="stamp" aria-hidden="true">Approved</span>
-   <dl><dt>Costs</dt><dd><i class="coin" aria-hidden="true"></i>120 coins</dd><dt>Status</dt><dd id="st" role="status">Waiting for a parent</dd></dl>
+   <dl><dt>Costs</dt><dd><i class="coin" aria-hidden="true"></i>120 coins</dd><dt>Status</dt><dd role="status"><span id="st">Waiting for a parent</span></dd></dl>
    <button type="button" class="btn go" id="yes">Say yes</button>
    <small>An example reward. Go on, be the parent.</small>
   </div>
@@ -410,7 +412,7 @@ input[type=range]:focus-visible{outline-color:var(--night)}
 
   /* the reward slip */
   var slip=$('slip'),yes=$('yes');
-  yes.addEventListener('click',function(){var on=slip.classList.toggle('yes');$('st').textContent=on?'Parent said yes':'Waiting for a parent';yes.textContent=on?'Ask again':'Say yes'});
+  yes.addEventListener('click',function(){var on=slip.classList.toggle('yes');$('st').textContent=on?'Approved':'Waiting for a parent';yes.textContent=on?'Ask again':'Say yes'});
 
   /* tap Milo */
   var who=$('who'),wi=who.querySelectorAll('img'),pr=false;
