@@ -72,7 +72,7 @@ h2{font-size:clamp(34px,4.4vw,64px);margin-bottom:22px}.mo p,.txt{color:var(--pa
 /* the letters */
 .abc{padding:20px 0 120px}
 .shelf{list-style:none;direction:rtl;display:grid;grid-template-columns:repeat(11,1fr);gap:22px 10px;margin:40px 0 0;justify-items:center}
-.shelf button{background:none;border:0;cursor:pointer;width:100%;max-width:98px;display:block}.shelf span{display:block;width:100%;aspect-ratio:48/54;background:url(../assets/work/milo-game/letters.png) no-repeat;background-size:1100% 200%;image-rendering:pixelated;transition:transform .12s steps(3)}
+.shelf li{width:100%;max-width:98px}.shelf button{background:none;border:0;cursor:pointer;width:100%;max-width:98px;display:block}.shelf span{display:block;width:100%;aspect-ratio:48/54;background:url(../assets/work/milo-game/letters.png) no-repeat;background-size:1100% 200%;image-rendering:pixelated;transition:transform .12s steps(3)}
 .shelf button:hover span{transform:translateY(-8px)}.shelf button.hit span{animation:hit .42s steps(8)}
 @keyframes hit{0%{transform:none}25%{transform:translateY(-26px) rotate(-5deg)}55%{transform:translateY(4px) rotate(3deg)}100%{transform:none}}
 .say{min-height:92px;margin-top:34px;display:flex;align-items:center;gap:20px;font:900 clamp(24px,3vw,40px)/1.1 "Milo Blocks",Rubik,Arial,sans-serif}.say small{font:500 19px/1.4 Rubik,Arial,sans-serif;color:var(--pale)}
@@ -130,7 +130,7 @@ MiloMount(host,B).then(function(){
  return MiloReplay.load(B,'png','?v=1');
 }).then(function(A){
  /* the demo screens: the same engine replaying a recorded run, only while they are on screen */
- var list=[];function fit(cv){var r=cv.getBoundingClientRect(),s=Math.max(1,Math.round(r.width/360)),w=Math.round(r.width/s),h=Math.round(r.height/s);w=Math.max(300,Math.min(430,w));h=Math.round(w*r.height/r.width);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}return[w,h]}
+ var list=[];function fit(cv){var r=cv.getBoundingClientRect(),w=r.width<520?Math.max(300,Math.round(r.width)):Math.max(400,Math.round(r.width/Math.max(1,Math.round(r.width/420)))),h;w=Math.min(520,w);h=Math.round(w*r.height/r.width);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}return[w,h]}
  function add(cv,mode,from,to){var o={cv:cv,x:cv.getContext('2d',{alpha:false}),on:false,mode:mode,from:from,to:to,r:null};list.push(o);new IntersectionObserver(function(e){o.on=e[0].isIntersecting},{rootMargin:'80px'}).observe(cv);return o}
  document.querySelectorAll('[data-demo]').forEach(function(cv){add(cv,cv.dataset.demo,+cv.dataset.from,+cv.dataset.to)});
  var way=add(document.getElementById('waycv'),'new',2.6,2.7),W={new:['Milo shows you the letter','The next letter sits in its slot like a shadow, with its name and its sound. Match the shape, hear the word, and it starts to stick.'],some:['You sound it out','You get the word in English and how it sounds. The slots are empty, so which letters it takes is up to you.'],fluent:['Spelling, at speed','A clue in Hebrew, no slots filled in, and letters that sound the same standing side by side: kaf or kof, tet or tav. The ice sinks under you too.']};

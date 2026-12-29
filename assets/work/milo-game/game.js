@@ -348,7 +348,7 @@ function create(o) {
   function titleProps(c, vis) { }
   function titleScreen(c, W, H) {
     G.hits = {}; const n = W < 400, mid = n ? W / 2 : Math.max(136, Math.round(W * .29)), ly = n ? 18 : 2, b = Math.round(Math.sin(G.t * 1.3) * 2);
-    if (!n) { const s = c.createLinearGradient(0, 0, mid + 200, 0); s.addColorStop(0, 'rgba(20,4,58,.86)'); s.addColorStop(.62, 'rgba(26,2,59,.66)'); s.addColorStop(1, 'rgba(26,2,59,0)'); c.fillStyle = s; c.fillRect(0, 0, mid + 200, H); }
+    if (!n) { const s = c.createLinearGradient(0, 0, mid + 150, 0); s.addColorStop(0, 'rgba(20,4,58,.86)'); s.addColorStop(.62, 'rgba(26,2,59,.66)'); s.addColorStop(1, 'rgba(26,2,59,0)'); c.fillStyle = s; c.fillRect(0, 0, mid + 150, H); }
     lit(c, mid, ly + 62, 110, '#8a3bff', .55); spr(c, 'logo', mid - 124, ly + b);
     text(c, 'Learn Hebrew. Break the ice.', mid, ly + 116, 's', '#ffffff', 'c');
     const ids = ['new', 'some', 'fluent'], bw = 150, y0 = ly + 138; ids.forEach((k, i) => button(c, k, mid - bw / 2, y0 + i * 30, bw, 26, MODES[k].name, G.sel === i));
