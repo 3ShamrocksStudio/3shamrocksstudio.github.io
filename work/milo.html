@@ -59,7 +59,7 @@ h1{font-size:clamp(42px,6.2vw,92px)}.lede{font-size:clamp(19px,1.6vw,23px);line-
 .btn:hover{background:#ee2f8d}.btn:active{transform:translateY(4px)}
 /* under water: three moments of play, on their own shelves */
 .sea{background:#0b1f7a;position:relative;padding:24px 0 0}.sea::after{content:"";position:absolute;inset:0;background:url(../assets/work/milo-game/wall.png) 50% 0/1536px auto;image-rendering:pixelated;opacity:.13;pointer-events:none}.sea .w,.sea .ground{position:relative;z-index:1}.sea .rew{z-index:2}
-.play{display:grid;gap:104px;padding:48px 0 120px}
+.play{display:grid;gap:104px;padding:48px 24px 120px}
 .mo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .mo:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.mo:nth-child(even) .scr{order:2}
 .scr{position:relative;box-shadow:0 0 0 4px var(--pale),0 0 0 12px #2c7deb,0 0 0 16px var(--ink);background:var(--night);aspect-ratio:16/10}
@@ -88,7 +88,7 @@ h2{font-size:clamp(34px,4.4vw,64px);margin-bottom:22px}.mo p,.txt{color:var(--pa
 .more{background:#120430;padding:52px 0 44px}.more h2{font-size:28px;text-shadow:none}.more ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 28px}.more a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration-color:var(--ice);text-decoration-thickness:3px;text-underline-offset:6px}.more a[aria-current]{color:var(--blush)}
 footer{background:var(--ink);padding:26px 0 38px;font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between}footer img{height:20px;width:auto}footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:20px}
 @media(max-width:860px){.intro,.mo,.mo:nth-child(even),.rew{grid-template-columns:minmax(0,1fr)}.mo:nth-child(even) .scr{order:0}.intro{padding:34px 24px 64px;gap:26px}.intro h1{grid-row:auto}.blk{justify-content:flex-start}.cap{text-align:left}.play{gap:88px;padding-bottom:88px}.shelf{grid-template-columns:repeat(6,1fr)}.rew .txt{padding-bottom:0}.rew .art{min-height:330px}.ways,.abc{padding-bottom:88px}}
-@media(max-width:560px){.bar .l img{height:16px}.bar nav{gap:14px;font-size:15px}.w{padding:0 18px}.scr{margin:0 14px}.shelf{grid-template-columns:repeat(5,1fr);gap:14px 8px}.tab{width:100%}}
+@media(max-width:560px){.bar .l img{height:16px}.bar nav{gap:14px;font-size:15px}.w{padding:0 18px}.play{padding-left:18px;padding-right:18px}.intro{padding-left:18px;padding-right:18px}.scr{margin:0 2px}.shelf{grid-template-columns:repeat(5,1fr);gap:14px 8px}.tab{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shelf span{transition:none}.shelf button.hit span{animation:none}}
 </style>
 </head>
@@ -99,7 +99,7 @@ footer{background:var(--ink);padding:26px 0 38px;font-size:15px}footer .w{displa
 <div class="ledge" aria-hidden="true"></div>
 <section class="ice"><div class="w intro">
  <h1>Learn Hebrew the fun, cool, unorthodox way</h1>
- <div class="ivr"><div class="blk" aria-hidden="true"><i style="--i:40% 100%"></i><i style="--i:10% 0"></i><i style="--i:80% 100%"></i><i style="--i:90% 0"></i><i style="--i:100% 100%"></i></div><p class="cap"><b lang="he" dir="rtl">עברית</b> ivrit, Hebrew</p></div>
+ <div class="ivr"><div class="blk" aria-hidden="true"><i style="--i:40% 100%"></i><i style="--i:10% 0"></i><i style="--i:80% 100%"></i><i style="--i:90% 0"></i><i style="--i:100% 100%"></i></div><p class="cap"><b>ivrit</b> means Hebrew</p></div>
  <div class="go"><p class="lede">Every letter is a block of ice. Milo runs, jumps and smashes them in the right order, and the word he spells opens the way.</p><a class="btn" href="#game" data-play>Play level 1</a></div>
 </div></section>
 <div class="sea">
@@ -141,7 +141,7 @@ MiloMount(host,B).then(function(){
  var way=add(document.getElementById('waycv'),'new',2.6,2.7),W={new:['Milo shows you the letter','The next letter sits in its slot like a shadow, with its name and its sound. Match the shape, hear the word, and it starts to stick.'],some:['You sound it out','You get the word in English and how it sounds. The slots are empty, so which letters it takes is up to you.'],fluent:['Spelling, at speed','A clue in Hebrew, no slots filled in, and letters that sound the same standing side by side: kaf or kof, tet or tav. The ice sinks under you too.']};
  function pick(m){way.mode=m;way.r=null;document.getElementById('wayh').textContent=W[m][0];document.getElementById('wayp').textContent=W[m][1];document.querySelectorAll('.tab').forEach(function(t){var s=t.dataset.m===m;t.setAttribute('aria-selected',s);t.tabIndex=s?0:-1;if(s)document.getElementById('way').setAttribute('aria-labelledby',t.id)})}
  var tabs=[].slice.call(document.querySelectorAll('.tab'));tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(t.dataset.m)});t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?2:0;if(d){var n=tabs[(i+d)%3];n.focus();pick(n.dataset.m)}})});pick('new');
- var last=0;(function loop(t){var dt=Math.min(.05,(t-last)/1000||0);last=t;list.forEach(function(o){if(!o.on)return;var s=fit(o.cv);if(!o.r||o.w!==s[0]||o.h!==s[1]){o.r=MiloReplay.replay(A,o.mode,o.from,o===way?o.from+1.6:o.to,s[0],s[1]);o.w=s[0];o.h=s[1];o.drawn=false}if(calm){if(!o.drawn){o.r.g.draw(o.x);o.drawn=true}return}o.r.step(dt);o.r.g.draw(o.x)});requestAnimationFrame(loop)})(0);
+ var last=0;(function loop(t){var dt=Math.min(.05,(t-last)/1000||0);last=t;list.forEach(function(o,i){if(!o.on&&(o.first||t<900+i*500))return;o.first=true;var s=fit(o.cv);if(!o.r||o.w!==s[0]||o.h!==s[1]){o.r=MiloReplay.replay(A,o.mode,o.from,o===way?o.from+1.6:o.to,s[0],s[1]);o.w=s[0];o.h=s[1];o.drawn=false}if(calm){if(!o.drawn){o.r.g.draw(o.x);o.drawn=true}return}o.r.step(dt);o.r.g.draw(o.x)});requestAnimationFrame(loop)})(0);
 });
 /* the letter shelf */
 var HE='אבגדהוזחטיכלמנסעפצקרשת',N='Alef,Bet,Gimel,Dalet,He,Vav,Zayin,Het,Tet,Yod,Kaf,Lamed,Mem,Nun,Samekh,Ayin,Pe,Tsadi,Kof,Resh,Shin,Tav'.split(','),S='silent, it carries a vowel|b or v|g, as in go|d|h|v, o or u|z|kh, from the throat|t|y or i|k or kh|l|m|n|s|silent, it carries a vowel|p or f|ts, as in pizza|k|r|sh or s|t'.split('|'),H=['אָלֶף','בֵּית','גִּימֶל','דָּלֶת','הֵא','וָו','זַיִן','חֵית','טֵית','יוֹד','כַּף','לָמֶד','מֵם','נוּן','סָמֶךְ','עַיִן','פֵּא','צָדִי','קוֹף','רֵישׁ','שִׁין','תָּו'],ul=document.getElementById('shelf'),say=document.getElementById('say');
