@@ -13,7 +13,7 @@
 ## The world
 - **Ice letters:** white carved letters in a deep blue face, frosted edge, snow on top. A letter must be readable at 38 px, and must never look like a Latin letter.
 - **Popsicles** are the reward. **Burnt popsicle sticks** with their heads on fire are the trouble. **Golden fish** are the secrets.
-- Aurora night above, pink sunset at the horizon, crystals in ice blue and pink, hills like frozen popsicles.
+- Four skies, one for each word: pink sunset, blue hour over the water, violet under the ice, orange sunrise. Aurora above, crystals in ice blue and pink, hills like frozen popsicles.
 - Light comes from the upper left, cool on top, violet in the shade. One dark outline, `#0E0820`.
 
 ## Colour
@@ -31,7 +31,7 @@
 
 ## Type
 - Headlines: **Milo Blocks** (Rubik Black cut on a pixel grid). Text: **Rubik**, English and Hebrew.
-- Ice letters and Hebrew in the game: **Secular One** (OFL), with dalet and zayin redrawn for clarity.
+- Ice letters and Hebrew in the game: **Secular One** (OFL), with dalet, zayin, tet, gimel and pe redrawn for clarity.
 
 ## Teaching rules
 1. The word is the way through: a gate, a crossing, a tunnel. Never a quiz on top of a game.

@@ -10,30 +10,30 @@ const isHe = s => /[\u0590-\u05ff]/.test(s);
 /* ---------- the language side ---------- */
 const LET = { // letter: English name, sound, Hebrew name for speech
   'א': ['Alef', 'silent', 'אָלֶף'], 'ב': ['Bet', 'b or v', 'בֵּית'], 'ג': ['Gimel', 'g', 'גִּימֶל'], 'ד': ['Dalet', 'd', 'דָּלֶת'], 'ה': ['He', 'h', 'הֵא'],
-  'ו': ['Vav', 'v, o or u', 'וָו'], 'ז': ['Zayin', 'z', 'זַיִן'], 'ח': ['Het', 'kh', 'חֵית'], 'ט': ['Tet', 't', 'טֵית'], 'י': ['Yod', 'y or i', 'יוֹד'],
+  'ו': ['Vav', 'v, o or u', 'וָו'], 'ז': ['Zayin', 'z', 'זַיִן'], 'ח': ['Khet', 'kh', 'חֵית'], 'ט': ['Tet', 't', 'טֵית'], 'י': ['Yod', 'y or i', 'יוֹד'],
   'כ': ['Kaf', 'k or kh', 'כַּף'], 'ל': ['Lamed', 'l', 'לָמֶד'], 'מ': ['Mem', 'm', 'מֵם'], 'נ': ['Nun', 'n', 'נוּן'], 'ס': ['Samekh', 's', 'סָמֶךְ'],
   'ע': ['Ayin', 'silent', 'עַיִן'], 'פ': ['Pe', 'p or f', 'פֵּא'], 'צ': ['Tsadi', 'ts', 'צָדִי'], 'ק': ['Kof', 'k', 'קוֹף'], 'ר': ['Resh', 'r', 'רֵישׁ'],
-  'ש': ['Shin', 'sh', 'שִׁין'], 'ת': ['Tav', 't', 'תָּו'] };
+  'ש': ['Shin', 'sh or s', 'שִׁין'], 'ת': ['Tav', 't', 'תָּו'] };
 /* cubes are listed in the order of the places in the level; "word" is what opens the way */
 const MODES = {
   new: { name: 'New to Hebrew', ui: 'en', ghost: true, hearts: 5, ember: .8, sink: 0, stages: [
-    { word: 'דוב', snd: ['d', 'o', 'v'], tr: 'dov', en: 'bear', cubes: 'רדזוכנב' }, { word: 'שלג', snd: ['sh', 'l', 'g'], tr: 'sheleg', en: 'snow', opts: ['שס', 'לכ', 'גנ'] },
-    { word: 'קרח', snd: ['k', 'r', 'kh'], tr: 'kerakh', en: 'ice', cubes: 'קכדרחה' }, { word: 'ארטיק', snd: ['a', 'r', 't', 'i', 'k'], tr: 'artik', en: 'popsicle', cubes: 'טאתקירכע' }] },
+    { word: 'דוב', say: 'דֹּב', snd: ['d', 'o', 'v'], tr: 'dov', en: 'bear', cubes: 'רדזוכנב' }, { word: 'שלג', say: 'שֶׁלֶג', snd: ['sh', 'l', 'g'], tr: 'sheleg', en: 'snow', opts: ['שס', 'לכ', 'גנ'] },
+    { word: 'קרח', say: 'קֶרַח', snd: ['k', 'r', 'kh'], tr: 'kerakh', en: 'ice', cubes: 'קכדרחה' }, { word: 'ארטיק', say: 'אַרְטִיק', snd: ['a', 'r', 't', 'i', 'k'], tr: 'artik', en: 'popsicle', cubes: 'טאתקירכע' }] },
   some: { name: 'I read a little', ui: 'en', ghost: false, hearts: 4, ember: 1, sink: 0, stages: [
-    { word: 'דוב', snd: ['d', 'o', 'v'], tr: 'dov', en: 'bear', cubes: 'דרוזנכב' }, { word: 'שלג', snd: ['sh', 'l', 'g'], tr: 'sheleg', en: 'snow', opts: ['סש', 'לכ', 'נג'] },
-    { word: 'קרח', snd: ['k', 'r', 'kh'], tr: 'kerakh', en: 'ice', cubes: 'כקדרהח' }, { word: 'ארטיק', snd: ['a', 'r', 't', 'i', 'k'], tr: 'artik', en: 'popsicle', cubes: 'טעתקארכי' }] },
+    { word: 'דוב', say: 'דֹּב', snd: ['d', 'o', 'v'], tr: 'dov', en: 'bear', cubes: 'דרוזנכב' }, { word: 'שלג', say: 'שֶׁלֶג', snd: ['sh', 'l', 'g'], tr: 'sheleg', en: 'snow', opts: ['סש', 'לכ', 'נג'] },
+    { word: 'קרח', say: 'קֶרַח', snd: ['k', 'r', 'kh'], tr: 'kerakh', en: 'ice', cubes: 'כקדרהח' }, { word: 'ארטיק', say: 'אַרְטִיק', snd: ['a', 'r', 't', 'i', 'k'], tr: 'artik', en: 'popsicle', cubes: 'טעתקארכי' }] },
   fluent: { name: 'עברית שוטפת', ui: 'he', ghost: false, hearts: 3, ember: 1.35, sink: 2.2, stages: [
-    { word: 'קוטב', he: 'קצה העולם, הכי קר שיש', cubes: 'כקתוטעב' }, { word: 'קרח', he: 'מים שקפאו', opts: ['כק', 'רע', 'כח'] },
-    { word: 'כפור', he: 'מכסה את הדשא בבוקר קר', cubes: 'קכבפור' }, { word: 'ארטיק', he: 'קר, מתוק ועל מקל', cubes: 'תאטכירקע' }] }
+    { word: 'קוטב', say: 'קוֹטֶב', he: 'קצה העולם, הכי קר שיש', cubes: 'כקתוטעב' }, { word: 'קרח', say: 'קֶרַח', he: 'מים שקפאו', opts: ['כק', 'רע', 'כח'] },
+    { word: 'כפור', say: 'כְּפוֹר', he: 'מכסה את הדשא בבוקר קר', cubes: 'קכבפור' }, { word: 'ארטיק', say: 'אַרְטִיק', he: 'קר, מתוק ועל מקל', cubes: 'תאטכירקע' }] }
 };
 const T = { en: { next: 'Next', say: 'say', opens: 'The gate is open', find: 'Break the ice letters in order', bump: 'Jump up into the letters, in order', step: 'Step on the right letters', order: 'Good letter, but not its turn yet', wrong: 'Not this one', back: 'Back you go', done: 'Level 1 cleared', time: 'Time', pops: 'Popsicles', fish: 'Golden fish', slips: 'Wrong letters', again: 'Play again', pause: 'Paused', go: 'Press to go on', smash: 'Jump, then press down to smash the ice' },
-  he: { next: 'הבאה', say: '', opens: 'השער נפתח', find: 'שוברים את האותיות לפי הסדר', bump: 'קופצים ושוברים את האותיות, לפי הסדר', step: 'קופצים על האותיות הנכונות', order: 'אות נכונה, אבל לא עכשיו', wrong: 'זאת לא האות', back: 'שוב מהנקודה האחרונה', done: 'סיימת את שלב 1', time: 'זמן', pops: 'ארטיקים', fish: 'דגי זהב', slips: 'טעויות', again: 'עוד סיבוב', pause: 'הפסקה', go: 'לחצו כדי להמשיך', smash: 'קופצים ואז למטה כדי לשבור' } };
+  he: { next: 'הבאה', say: '', opens: 'השער נפתח', find: 'שוברים את האותיות לפי הסדר', bump: 'קופצים ושוברים את האותיות, לפי הסדר', step: 'קופצים על האותיות הנכונות', order: 'אות נכונה, אבל לא עכשיו', wrong: 'זאת לא האות', back: 'שוב מהנקודה האחרונה', done: 'סיימת את שלב 1', time: 'זמן', pops: 'ארטיקים', fish: 'דגי זהב', slips: 'טעויות', again: 'עוד סיבוב', pause: 'הפסקה', go: 'לחצו כדי להמשיך', smash: 'קופצים ולוחצים למטה כדי לשבור' } };
 
 /* ---------- the level ---------- */
 const PLACES = {
   s0: [[7.4, 5.5], [10.6, 5.5], [15.9, 7.0], [18.2, 7.0], [27, 9.0], [31.3, 5.5], [39.4, 5.9]],
   s2: [[80.6, 3], [89, 3], [94.6, 6.8], [100, 9.3], [106, 8.6], [109.4, 6.4]],
-  s3: [[130, 5.4], [133, 8.6], [137, 5.4], [141, 10.5], [145, 5.4], [149, 8.6], [152.6, 5.4], [155.4, 3]]
+  s3: [[131.2, 5.4], [133.6, 8.6], [137, 5.4], [141, 10.5], [145, 5.4], [149, 8.6], [152.6, 5.4], [155.4, 3]]
 };
 const GATES = [[43.4, 4, 0], [127.4, 3, 2], [158.6, 4.2, 3]];
 const BRIDGE = { at: 1, cols: [56.6, 61, 65.4], tops: [[2.5, 5.4], [5.9, 3.0], [2.7, 5.6]], end: 69.4 };
@@ -79,7 +79,7 @@ function create(o) {
   }
   const stage = () => G.M.stages[G.stage], helping = () => G.mode === 'new' && (G.stage === 0 || G.help > 0 || G.stuck > 9);
   const snd = (w, i) => (w.snd && w.snd[i]) || LET[w.word[i]][1];
-  function prompt() { const s = stage(); if (!s) return; say(s.opts ? G.L.step : G.stage === 0 ? G.L.bump : G.L.find, G.stage === 0 ? 5 : 3.2); if (G.M.ui === 'he') speak(s.he, 'he'); else speak(s.word, 'he'); }
+  function prompt() { const s = stage(); if (!s) return; if (G.mode === 'some') G.peek = 2.6; say(s.opts ? G.L.step : G.stage === 0 ? G.L.bump : G.L.find, G.stage === 0 ? 5 : 3.2); if (G.M.ui === 'he') speak(s.he, 'he'); else speak(s.say, 'he'); }
   function say(txt, t, col) { G.note = { txt, t: t || 1.8, col: col || '#fff' }; if (o.announce) o.announce(txt); }
 
   /* ---------- effects ---------- */
@@ -92,11 +92,11 @@ function create(o) {
     if (G.need >= s.word.length) { G.doneT = .9; }
   }
   function finishWord() {
-    const s = stage(), g = G.gates.find(g => g.st === G.stage); G.last = { s, t: 3.2 }; speak(s.word, 'he'); sfx('word'); if (g) { g.open = .001; say(G.L.opens, 2.4, '#ffd0f0'); } G.stage++; G.need = 0; G.nextPrompt = 3.3;
+    const s = stage(), g = G.gates.find(g => g.st === G.stage); G.last = { s, t: 3.2 }; speak(s.say, 'he'); sfx('word'); if (g) { g.open = .001; say(G.L.opens, 2.4, '#ffd0f0'); } G.stage++; G.need = 0; G.nextPrompt = 3.3;
   }
   function bad(c, kind) {
     if (kind === 'order') { say(G.L.order, 1.6, '#bff3ff'); sfx('soft'); return; }
-    G.slips++; G.help = 5; c.bad = .6; G.shake = 5; say(G.L.wrong + (G.M.ui === 'en' && LET[c.ch] ? ': ' + LET[c.ch][0] : ''), 1.6, '#ffb4ec'); sfx('wrong');
+    G.slips++; G.help = 5; if (G.mode === 'some') G.peek = 1.8; c.bad = .6; G.shake = 5; say(G.L.wrong + (G.M.ui === 'en' && LET[c.ch] ? ': ' + LET[c.ch][0] : ''), 1.6, '#ffb4ec'); sfx('wrong');
     if (G.mode === 'fluent') hurt(0, true); else dropPops(3);
   }
   function dropPops(n) { n = Math.min(n, G.pops); G.pops -= n; for (let i = 0; i < n; i++) G.parts.push({ x: G.m.x + 15, y: G.m.y + 10, vx: RR(-120, 120), vy: RR(-280, -160), t: 0, l: .9, c: 'pop', g: 700, s: 1 }); }
@@ -191,7 +191,7 @@ function create(o) {
     for (const g of G.gates) if (g.open) { const a = g.open; g.open += dt; if (a < .35 && g.open >= .35) { burst(g.x, g.y - 60, 80, PINK.concat(ICE), 300, 60, 520, 7); G.shake = 10; sfx('gate'); } }
     if (G.doneT > 0) { G.doneT -= dt; if (G.doneT <= 0) finishWord(); }
     if (G.nextPrompt > 0 && G.stage < 4) { G.nextPrompt -= dt; if (G.nextPrompt <= 0) prompt(); }
-    G.stuck = (G.stuck || 0) + dt; if (G.help > 0) G.help -= dt;
+    G.stuck = (G.stuck || 0) + dt; if (G.help > 0) G.help -= dt; if (G.peek > 0) G.peek -= dt;
     if (!G.hinted && G.stage === 2 && m.x > X(78)) { G.hinted = 1; say(G.L.smash, 4); }
     if (G.stage === 4 && !G.goal.got && Math.abs(G.goal.x - m.x - 15) < 30) { G.goal.got = 1; G.state = 'win'; G.winT = 0; m.slam = 0; sfx('win'); burst(G.goal.x, G.goal.y - 70, 90, PINK.concat(ICE), 280, 120, 260, 6); }
     for (const p of G.parts) { p.t += dt; p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; } G.parts = G.parts.filter(p => p.t < p.l);
@@ -210,12 +210,18 @@ function create(o) {
   }
   let inpUp = false;
   function camera(dt) {
-    const m = G.m, c = G.cam; if (G.state === 'win' && G.W >= 420) G.at = .76; c.la = lerp(c.la || 0, m.dir * G.W * (G.W < 330 ? .17 : .10) + m.vx * .16, 1 - Math.pow(.12, dt)); const tx = clamp(m.x + 15 - G.W * (G.at || .5) + c.la, 0, W0 - G.W), by = LH * TS - G.H, lo = Math.min(0, by) - (G.at ? (G.W < 400 ? 70 : 0) : G.W < 330 ? 130 : 90);
-    const pk = G.W < 330 && G.H < 460; let ty = m.y + 40 - G.H * (G.aty || (pk ? .74 : .64)); if (!m.gr && !G.at) { const top = m.y - (G.W < 330 ? 140 : 100), low = m.y + 40 - G.H * (pk ? .80 : .70); ty = top < c.y ? top : low > c.y ? low : c.y; } ty = clamp(ty, lo, by); if (inpUp && m.gr) ty = clamp(ty - 50, lo, by); c.x = lerp(c.x, tx, 1 - Math.pow(.0008, dt)); c.y = lerp(c.y, ty, 1 - Math.pow(m.gr || m.vy > 300 || m.y - c.y < 98 ? .0015 : .06, dt)); if (!G.at) c.y = Math.min(c.y, m.y - (G.W < 330 ? 118 : 74)); c.y = clamp(c.y, lo, by);
+    const m = G.m, c = G.cam; if (G.state === 'win' && G.W >= 420) G.at = .76; c.la = lerp(c.la || 0, m.dir * G.W * (G.W < 330 ? .23 : .10) + m.vx * .16, 1 - Math.pow(.12, dt)); const tx = clamp(m.x + 15 - G.W * (G.at || .5) + c.la, 0, W0 - G.W), by = LH * TS - G.H, lo = Math.min(0, by) - (G.at ? (G.W < 400 ? 70 : 0) : G.W < 330 ? 130 : 90);
+    const pk = G.W < 330 && G.H < 460; let ty = m.y + 40 - G.H * (G.aty || (pk ? .74 : .64)); if (!m.gr && !G.at) { const top = m.y - (G.W < 330 ? 150 : 106), low = m.y + 40 - G.H * (pk ? .80 : .70); ty = top < c.y ? top : low > c.y ? low : c.y; } ty = clamp(ty, lo, by); if (inpUp && m.gr) ty = clamp(ty - 50, lo, by); c.x = lerp(c.x, tx, 1 - Math.pow(.0008, dt)); c.y = lerp(c.y, ty, 1 - Math.pow(m.gr || m.vy > 300 || m.y - c.y < 98 ? .0015 : .06, dt)); if (!G.at) c.y = Math.min(c.y, m.y - (G.W < 330 ? 132 : 86)); c.y = clamp(c.y, lo, by);
   }
 
   /* ---------- drawing ---------- */
-  let sky = null, skyK = '', aur = [], tint = {}, glows = {}, fogs = null;
+  let zones = null, skyK = '', tint = {}, glows = {}, water0 = null, veil = null;
+  const SKIES = [ // sunset, blue hour over the water, under the ice, sunrise
+    { sky: [[0, '#14022f'], [.30, '#2a0a63'], [.56, '#5a1fa8'], [.76, '#b02fb4'], [.90, '#ff5fae'], [1, '#ffa58c']], aur: [['#5dffd8', '#35a8ff', '#7a3bff'], ['#ff7ad8', '#b04bff', '#4b3a9e']], fog: ['#ff6fc4', '#ff8fc8'], low: ['#7a3bff', '#5a2fd0'], moon: '#8a5cff' },
+    { sky: [[0, '#050a35'], [.30, '#0c2476'], [.56, '#1553b4'], [.76, '#1f93cc'], [.90, '#5fdcd8'], [1, '#c9fbe4']], aur: [['#7dffc0', '#22d3c5', '#1d6fe0'], ['#8fe9ff', '#3f8bff', '#2a3fb0']], fog: ['#4fd3d8', '#8ff0e4'], low: ['#2a7be0', '#1f55c4'], moon: '#4aa8ff', col: '#0d63b8', a: .46 },
+    { sky: [[0, '#080322'], [.35, '#160b52'], [.62, '#261d8c'], [.84, '#4340c8'], [1, '#7f6cf5']], aur: [['#7fd4ff', '#5a6cff', '#3b22a8'], ['#c58bff', '#6b3dff', '#2a1a80']], fog: ['#4a46d0', '#7a70ee'], low: ['#3b2fc0', '#2c22a0'], moon: '#5c5cff', col: '#241a94', a: .50 },
+    { sky: [[0, '#260a52'], [.28, '#5e1784'], [.52, '#b32f8c'], [.72, '#f2607a'], [.88, '#ffa565'], [1, '#ffe2a0']], aur: [['#ffd6a0', '#ff8ac0', '#a03bc8'], ['#ff9ad8', '#d04bd0', '#6b2a9e']], fog: ['#ff9a7a', '#ffc98c'], low: ['#a02fb0', '#8a2fa8'], moon: '#ff9ad0', col: '#a82a86', a: .36 }];
+  const EDGES = [46, 74, 124];
   const hx = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16));
   const BAY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
   function ramp(w, h, stops, alpha) { // dithered vertical ramp in a few flat steps, the way a 32-bit console did it
@@ -225,20 +231,23 @@ function create(o) {
   }
   function glow(r, col) { const k = r + col; if (glows[k]) return glows[k]; const c = mk(r * 2, r * 2), x = c.getContext('2d'), im = x.createImageData(r * 2, r * 2), q = hx(col); for (let j = 0; j < r * 2; j++) for (let i = 0; i < r * 2; i++) { let d = 1 - Math.hypot(i - r + .5, j - r + .5) / r; d = clamp(d, 0, 1); d = d * d + (BAY[(j & 3) * 4 + (i & 3)] / 16 - .5) * .10 * d; d = Math.round(d * 12) / 12; const p = (j * r * 2 + i) * 4; im.data[p] = q[0]; im.data[p + 1] = q[1]; im.data[p + 2] = q[2]; im.data[p + 3] = clamp(d, 0, 1) * 255; } x.putImageData(im, 0, 0); return glows[k] = c; }
   function build() {
-    const k = G.W + 'x' + G.H; if (skyK === k) return; skyK = k; sky = mk(G.W, G.H); const x = sky.getContext('2d'); x.drawImage(ramp(G.W, G.H, [[0, '#14022f'], [.30, '#2a0a63'], [.56, '#5a1fa8'], [.76, '#b02fb4'], [.90, '#ff5fae'], [1, '#ffa58c']]), 0, 0);
-    let s = 7; const q = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < G.W * .34; i++) { const a = q(); x.fillStyle = a > .82 ? '#bff3ff' : a > .7 ? '#ffb4ec' : '#fff'; x.globalAlpha = .35 + q() * .65; const px = q() * G.W | 0, py = Math.pow(q(), 1.5) * G.H * .62 | 0; x.fillRect(px, py, 1, 1); if (a > .95) { x.fillRect(px - 1, py, 3, 1); x.fillRect(px, py - 1, 1, 3); } } x.globalAlpha = 1;
-    aur = [['#5dffd8', '#35a8ff', '#7a3bff'], ['#ff7ad8', '#b04bff', '#4b3a9e']].map(c => ramp(4, 96, [[0, c[2], 0], [.35, c[1], .30], [.82, c[0], .78], [.93, c[0], .95], [1, c[0], 0]]));
-    fogs = [ramp(G.W, 90, [[0, '#ff6fc4', 0], [1, '#ff8fc8', .85]]), ramp(G.W, 80, [[0, '#7a3bff', 0], [1, '#5a2fd0', .42]]), ramp(4, 60, [[0, '#0d2f9e', .80], [1, '#08124a', .97]])];
+    const k = G.W + 'x' + G.H; if (skyK === k) return; skyK = k; veil = mk(G.W, G.H); water0 = ramp(4, 60, [[0, '#0d2f9e', .80], [1, '#08124a', .97]]);
+    zones = SKIES.map((Z, zi) => { const sky = mk(G.W, G.H), x = sky.getContext('2d'); x.drawImage(ramp(G.W, G.H, Z.sky), 0, 0);
+      let s = 7; const q = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < G.W * .34; i++) { const a = q(); x.fillStyle = a > .82 ? '#bff3ff' : a > .7 ? '#ffb4ec' : '#fff'; x.globalAlpha = (.35 + q() * .65) * (zi === 3 ? .55 : 1); const px = q() * G.W | 0, py = Math.pow(q(), 1.5) * G.H * .62 | 0; x.fillRect(px, py, 1, 1); if (a > .95) { x.fillRect(px - 1, py, 3, 1); x.fillRect(px, py - 1, 1, 3); } } x.globalAlpha = 1;
+      const wash = im => { if (!Z.col) return im; const c = mk(im.width, im.height), y = c.getContext('2d'); y.drawImage(im, 0, 0); y.globalCompositeOperation = 'source-atop'; y.globalAlpha = Z.a; y.fillStyle = Z.col; y.fillRect(0, 0, im.width, im.height); return c; };
+      return { sky, moon: Z.moon, fogc: Z.fog[1], lowc: Z.low[1], far: (A.wash = A.wash || {})['f' + zi] || (A.wash['f' + zi] = wash(A.far)), mid: A.wash['m' + zi] || (A.wash['m' + zi] = wash(A.mid)),
+        aur: Z.aur.map(c => ramp(4, 96, [[0, c[2], 0], [.35, c[1], .30], [.82, c[0], .78], [.93, c[0], .95], [1, c[0], 0]])),
+        fogs: [ramp(G.W, 90, [[0, Z.fog[0], 0], [1, Z.fog[1], .85]]), ramp(G.W, 80, [[0, Z.low[0], 0], [1, Z.low[1], .42]])] }; });
   }
   const spr = (c, n, x, y, flip, al) => { const s = S[n]; if (!s) return; x = Math.round(x); y = Math.round(y); if (al !== undefined) c.globalAlpha = al; if (flip) { c.save(); c.translate(x + s[6], y); c.scale(-1, 1); c.drawImage(A.atlasImg, s[0], s[1], s[2], s[3], s[4], s[5], s[2], s[3]); c.restore(); } else c.drawImage(A.atlasImg, s[0], s[1], s[2], s[3], x + s[4], y + s[5], s[2], s[3]); if (al !== undefined) c.globalAlpha = 1; };
   function tinted(n, col) { const k = n + col; if (tint[k]) return tint[k]; const s = S[n], c = mk(s[6], s[7]), x = c.getContext('2d'); spr(x, n, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = col; x.fillRect(0, 0, s[6], s[7]); return tint[k] = c; }
   /* bitmap text, right to left where the words are Hebrew */
   function order(str) { if (!isHe(str)) return str; const t = str.match(/[\u0590-\u05ff׳״'"]+|[A-Za-z0-9:.%\/]+|\s+|[^\s]/g) || []; return t.reverse().map(w => isHe(w) ? w.split('').reverse().join('') : w).join(''); }
   function fontOf(f, col) { const k = 'f' + f + col; if (tint[k]) return tint[k]; const im = A.fonts[f], c = mk(im.width, im.height), x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, im.width, im.height); return tint[k] = c; }
-  function width(str, f) { const F = A.atlas.f[f]; let w = 0; for (const ch of str) w += F.g[ch] ? F.g[ch][2] + 1 : F.sp; return w - 1; }
+  function width(str, f) { const F = A.atlas.f[f]; let w = 0; const e = f !== 's' && isHe(str) ? 2 : 1; for (const ch of str) w += F.g[ch] ? F.g[ch][2] + e : F.sp; return w - e; }
   function text(c, str, x, y, f, col, al, out) {
-    const F = A.atlas.f[f], v = order(str), w = width(v, f); x = Math.round(al === 'c' ? x - w / 2 : al === 'r' ? x - w : x); y = Math.round(y);
-    const pass = (img, dx, dy) => { let p = x + dx; for (const ch of v) { const g = F.g[ch]; if (g) { c.drawImage(img, g[0], g[1], g[2], F.h, p, y + dy, g[2], F.h); p += g[2] + 1; } else p += F.sp; } };
+    const F = A.atlas.f[f], v = order(str), w = width(v, f), gap = f !== 's' && isHe(str) ? 2 : 1; x = Math.round(al === 'c' ? x - w / 2 : al === 'r' ? x - w : x); y = Math.round(y);
+    const pass = (img, dx, dy) => { let p = x + dx; for (const ch of v) { const g = F.g[ch]; if (g) { c.drawImage(img, g[0], g[1], g[2], F.h, p, y + dy, g[2], F.h); p += g[2] + gap; } else p += F.sp; } };
     if (out !== null) { const oimg = fontOf(f, out || '#1a023b'); for (const [a, b] of [[-1, 0], [1, 0], [0, -1], [0, 1], [1, 1], [-1, 1], [1, 2], [-1, 2], [0, 2]]) pass(oimg, a, b); } pass(fontOf(f, col || '#ffffff'), 0, 0); return w;
   }
   function panel(c, x, y, w, h, col, edge) { x |= 0; y |= 0; w |= 0; h |= 0; c.fillStyle = '#0e0820'; c.fillRect(x + 2, y, w - 4, h); c.fillRect(x, y + 2, w, h - 4); c.fillRect(x + 1, y + 1, w - 2, h - 2); c.fillStyle = edge || '#5cc8ff'; c.fillRect(x + 2, y + 1, w - 4, h - 2); c.fillRect(x + 1, y + 2, w - 2, h - 4); c.fillStyle = col || '#2a0f6e'; c.fillRect(x + 3, y + 3, w - 6, h - 6); c.fillStyle = 'rgba(255,255,255,.20)'; c.fillRect(x + 3, y + 3, w - 6, 2); c.fillStyle = 'rgba(14,8,32,.28)'; c.fillRect(x + 3, y + h - 6, w - 6, 3); }
@@ -247,13 +256,8 @@ function create(o) {
     opt = opt || {}; if (opt.over) { titleScreen(c, G.W, G.H); return; }
     build(); c.imageSmoothingEnabled = false; const W = G.W, H = G.H, title = G.state === 'title', cx0 = title ? (G.demoX || X(8)) + Math.sin(G.t * .12) * 60 : G.cam.x, cy0 = title ? LH * TS - H : G.cam.y;
     const sh = G.shake > 0 ? G.shake : 0, cx = Math.round(clamp(cx0 + (sh ? Math.sin(G.t * 90) * sh * .5 : 0), 0, W0 - W)), cy = Math.round(cy0 + (sh ? Math.cos(G.t * 77) * sh * .5 : 0)), dy = (LH * TS - H) - cy;
-    c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.drawImage(sky, 0, 0);
-    // moon
-    const mx = Math.round(W * (G.at && W < 400 ? .13 : .80) - cx * .012), my = 46 + Math.round(dy * .05); c.globalCompositeOperation = 'lighter'; c.drawImage(glow(64, '#8a5cff'), mx - 64, my - 64); c.globalCompositeOperation = 'source-over'; moon(c, mx, my);
-    // northern lights
-    c.globalCompositeOperation = 'lighter'; for (let a = 0; a < 2; a++) for (let i = 0; i < W; i += 2) { const u = (i + cx * (.03 + a * .02)) * .011, v = Math.sin(u * 1.3 + G.t * .16 + a * 2) * 20 + Math.sin(u * 2.9 - G.t * .23 + a) * 8, k = .5 + .5 * Math.sin(u * 3.1 + G.t * .5 + a * 1.7), hh = 58 + 26 * Math.sin(u * 1.7 + a) + 16 * k; c.globalAlpha = (.24 + .50 * k) * (a ? .75 : .95) * (.72 + .28 * Math.sin(u * 23 + G.t * .9)); c.drawImage(aur[a], (i >> 1) & 3, 0, 1, 96, i, Math.round(58 + a * 26 + v - hh + dy * .06), 2, Math.round(hh)); } c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
-    // far popsicle spires, then ice hills
-    const base = H - 34; layer(c, A.far, cx * .16, base - 206 + dy * .14, W); { const fy = base - 78 + Math.round(dy * .14); c.drawImage(fogs[0], 0, fy); c.fillStyle = 'rgba(255,143,200,.85)'; if (fy + 90 < H) c.fillRect(0, fy + 90, W, H - fy - 90); } layer(c, A.mid, cx * .40, base - 214 + dy * .36, W); c.drawImage(fogs[1], 0, H - 74 + Math.round(dy * .36)); if (dy > 0) { c.fillStyle = 'rgba(90,47,208,.42)'; c.fillRect(0, H - 74 + 80 + Math.round(dy * .36), W, H); }
+    { const zx = (cx + W / 2) / TS; let a = 0, k = 0; for (let e = 0; e < 3; e++) { const q = clamp((zx - EDGES[e]) / 9 + .5, 0, 1); if (q >= 1) a = e + 1; else if (q > 0) { a = e; k = q; } }
+      backdrop(c, zones[a], cx, dy, W, H); if (k > 0) { backdrop(veil.getContext('2d'), zones[a + 1], cx, dy, W, H); c.globalAlpha = k; c.drawImage(veil, 0, 0); c.globalAlpha = 1; } }
     snow(c, cx, cy, W, H, 0);
     c.save(); c.translate(-cx, -cy);
     const vis = (x, w) => x < cx + W + 20 && x + w > cx - 20;
@@ -268,10 +272,19 @@ function create(o) {
     c.restore(); water(c, cx, cy, W, H); snow(c, cx, cy, W, H, 1);
     if (opt.bare) return; if (title) titleScreen(c, W, H); else hud(c, W, H, cx, cy);
   }
+  function backdrop(c, Z, cx, dy, W, H) {
+    c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.drawImage(Z.sky, 0, 0);
+    // moon
+    const mx = Math.round(W * (G.at && W < 400 ? .13 : .80) - cx * .012), my = 46 + Math.round(dy * .05); c.globalCompositeOperation = 'lighter'; c.drawImage(glow(64, Z.moon), mx - 64, my - 64); c.globalCompositeOperation = 'source-over'; moon(c, mx, my);
+    // northern lights
+    c.globalCompositeOperation = 'lighter'; for (let a = 0; a < 2; a++) for (let i = 0; i < W; i += 2) { const u = (i + cx * (.03 + a * .02)) * .011, v = Math.sin(u * 1.3 + G.t * .16 + a * 2) * 20 + Math.sin(u * 2.9 - G.t * .23 + a) * 8, k = .5 + .5 * Math.sin(u * 3.1 + G.t * .5 + a * 1.7), hh = 58 + 26 * Math.sin(u * 1.7 + a) + 16 * k; c.globalAlpha = (.24 + .50 * k) * (a ? .75 : .95) * (.72 + .28 * Math.sin(u * 23 + G.t * .9)); c.drawImage(Z.aur[a], (i >> 1) & 3, 0, 1, 96, i, Math.round(58 + a * 26 + v - hh + dy * .06), 2, Math.round(hh)); } c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+    // far popsicle spires, then ice hills
+    const base = H - 34; layer(c, Z.far, cx * .16, base - 206 + dy * .14, W); { const fy = base - 78 + Math.round(dy * .14); c.drawImage(Z.fogs[0], 0, fy); c.fillStyle = Z.fogc; if (fy + 90 < H) { c.globalAlpha = .85; c.fillRect(0, fy + 90, W, H - fy - 90); c.globalAlpha = 1; } } layer(c, Z.mid, cx * .40, base - 214 + dy * .36, W); c.drawImage(Z.fogs[1], 0, H - 74 + Math.round(dy * .36)); if (dy > 0) { c.fillStyle = Z.lowc; c.globalAlpha = .42; c.fillRect(0, H - 74 + 80 + Math.round(dy * .36), W, H); c.globalAlpha = 1; }
+  }
   function moon(c, x, y) { const r = 17; c.fillStyle = '#f4efeb'; for (let j = -r; j <= r; j++) { const w = Math.floor(Math.sqrt(r * r - j * j)); c.fillRect(x - w, y + j, w * 2, 1); } c.fillStyle = '#cdc6ea'; for (let j = -r + 2; j <= r; j++) { const w = Math.floor(Math.sqrt(r * r - j * j)), q = Math.floor(Math.sqrt(Math.max(0, r * r - (j - 5) * (j - 5)))) - 6; if (q < w) { const s = Math.max(-w, q); c.fillRect(x + s, y + j, w - s, 1); } } c.fillStyle = '#d9d2ee'; for (const [a, b, q] of [[-6, -5, 4], [3, 2, 3], [-3, 8, 2], [-11, 4, 2], [5, -9, 2]]) { for (let j = -q; j <= q; j++) { const w = Math.floor(Math.sqrt(q * q - j * j)); c.fillRect(x + a - w, y + b + j, w * 2, 1); } } }
   function layer(c, im, off, y, W) { off = Math.round(off) % im.width; y = Math.round(y); const w = Math.min(W, im.width - off); c.drawImage(im, off, 0, w, im.height, 0, y, w, im.height); if (w < W) c.drawImage(im, 0, 0, W - w, im.height, w, y, W - w, im.height); }
   function lit(c, x, y, r, col, a) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = clamp(a, 0, 1); c.drawImage(glow(r, col), Math.round(x - r), Math.round(y - r)); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }
-  const li = ch => { const i = HE.indexOf(ch); return i < 0 ? '99' : (i < 10 ? '0' : '') + i; };
+  const li = ch => { const i = ch ? HE.indexOf(ch) : -1; return i < 0 ? '99' : (i < 10 ? '0' : '') + i; };
   function popsicle(c, p) { const y = p.y + Math.sin(G.t * 2.6 + p.s * .7) * 2.5; lit(c, p.x, y - 3, 22, '#ff39be', .26); spr(c, 'p' + (Math.floor(G.t * 8 + p.s) & 7), p.x - 15, y - 23); const k = (G.t * .9 + p.s * .37) % 2.2; if (k < .28) star(c, p.x + 5, y - 15, k / .28); }
   function star(c, x, y, k) { const r = Math.round(5 * Math.sin(k * 3.14)); c.fillStyle = '#fff'; c.fillRect((x | 0) - r, y | 0, r * 2 + 1, 1); c.fillRect(x | 0, (y | 0) - r, 1, r * 2 + 1); if (r > 2) c.fillRect((x | 0) - 1, (y | 0) - 1, 3, 3); }
   function entities(c, vis, cy) {
@@ -307,7 +320,7 @@ function create(o) {
   function water(c, cx, cy, W, H) {
     const y0 = Math.round(WY - cy); if (y0 > H) return; const src = c.canvas, solid = [];
     for (let j = 0; j < H - y0; j += 2) { const sy = y0 - 2 - j * 1.5, off = Math.round(Math.sin(j * .5 + G.t * 2.6) * (1 + j * .10)); if (sy < 0) break; c.globalAlpha = 1; c.drawImage(src, 0, sy | 0, W, 2, off, y0 + j, W, 2); if (off > 0) c.drawImage(src, 0, sy | 0, off, 2, 0, y0 + j, off, 2); else if (off < 0) c.drawImage(src, W + off, sy | 0, -off, 2, W + off, y0 + j, -off, 2); }
-    c.globalAlpha = .66; c.drawImage(fogs[2], 0, 0, 4, 60, 0, y0, W, Math.max(60, H - y0)); c.globalAlpha = 1;
+    c.globalAlpha = .66; c.drawImage(water0, 0, 0, 4, 60, 0, y0, W, Math.max(60, H - y0)); c.globalAlpha = 1;
     // the land that stands in the water shows through the surface
     c.save(); c.beginPath(); c.rect(0, y0, W, H); c.clip(); c.globalAlpha = .34; for (let k = 0; k < 2; k++) { const sx = Math.max(0, cx - k * 2656), w = Math.min(W, 2656 - sx); if (w > 0 && k * 2656 + sx - cx < W) c.drawImage(A.terr[k], sx, cy + y0, w, H - y0, k * 2656 + sx - cx, y0, w, H - y0); } c.restore(); c.globalAlpha = 1;
     for (let i = 0; i < W; i += 2) {
@@ -332,8 +345,8 @@ function create(o) {
     const pxo = 10; c.save(); c.translate(pxo + 1, 28); const ic = S['p1']; c.drawImage(A.atlasImg, ic[0], ic[1], ic[2], ic[3], 3, 0 - (G.popFx > 0 ? 2 : 0), Math.round(ic[2] * .42), Math.round(ic[3] * .42)); c.restore(); text(c, String(G.pops), pxo + 18, 25 - (G.popFx > 0 ? 2 : 0), 'm', '#ffffff', 'l'); for (let i = 0; i < 3; i++) { if (i < (G.nf || 0)) { const q = S['f0']; c.drawImage(A.atlasImg, q[0], q[1], q[2], q[3], pxo + 43 + i * 14, 31, 13, 9); } else { const q = tinted('f0', '#6a62c8'); c.drawImage(q, 0, 0, q.width, q.height, pxo + 42 + i * 14, 28, 15, 15 * q.height / q.width); } } c.globalAlpha = 1; c.restore();
     const ps = G.last ? G.last.s : s, need = G.last ? 99 : G.need - (G.fly.length ? 1 : 0), idx = G.last ? G.stage - 1 : G.stage;
     if (ps && !(G.state === 'win')) {
-      const hint = !G.key && G.M.ghost && !G.last && LET[ps.word[need]] ? LET[ps.word[need]][0] + ', here it says ' + snd(ps, need) : '', ph = hint ? 74 : 60, n = ps.word.length, sub = he ? ps.he : G.last || G.M.ghost ? ps.tr + ' = ' + ps.en : ps.en + ', ' + ps.tr, pw = Math.max(n * 30 + (he ? 26 : 74), width(sub, 's') + 30, hint ? width(hint, 's') + 24 : 0) > 164 ? 220 : 164, px = narrow ? W - Math.max(pw, 164) - 3 : Math.round(W / 2 - pw / 2), py = narrow ? 56 : G.key ? 2 : 5;
-      const mx = G.m.x - cx, my = G.m.y - cy, under = mx + 40 > px && mx - 14 < px + pw && my < py + ph || behind(px, py, pw, ph, cx, cy); G.hudA = lerp(G.hudA === undefined ? 1 : G.hudA, under ? .5 : 1, .2); if (G.hudA < .98) c.globalAlpha = G.hudA; const fw = pw > 164 ? 220 : 164; spr(c, 'w' + fw + '_' + ph, px + Math.round((pw - fw) / 2) - 2, py - 5); c.globalAlpha = 1; if (hint) text(c, hint, px + pw / 2, py + 54, 's', '#ffb4ec', 'c', null); G.panelR = px + pw; G.panelB = py + ph; const row = n * 30 + (he ? 0 : 50), rx = px + Math.round((pw - row) / 2); if (!he) picture(c, ps, rx, py + 8, idx); slots(c, rx + row, py + 12, ps, need, G.M.ghost && !G.last); text(c, sub, px + pw / 2, py + (hint ? 42 : 40), 's', G.last ? '#ffd0f0' : '#cdefff', 'c', null); G.slotX = rx + row; G.slotY = py + 12;
+      const hint = !G.key && G.M.ghost && !G.last && LET[ps.word[need]] ? LET[ps.word[need]][0] + ', here it says ' + snd(ps, need) : '', ph = hint ? 74 : 60, n = ps.word.length, sub = he ? ps.he : G.last || G.M.ghost ? ps.tr + ' = ' + ps.en : ps.en + ', ' + ps.tr, pw = Math.max(n * 30 + (he ? 26 : 74), width(sub, he ? 'm' : 's') + 26, hint ? width(hint, 's') + 24 : 0) > 164 ? 220 : 164, px = narrow ? W - Math.max(pw, 164) - 3 : Math.round(W / 2 - pw / 2), py = narrow ? 56 : G.key ? 2 : 5;
+      const mx = G.m.x - cx, my = G.m.y - cy, under = mx + 40 > px && mx - 14 < px + pw && my < py + ph || behind(px, py, pw, ph, cx, cy); G.hudA = lerp(G.hudA === undefined ? 1 : G.hudA, under ? .5 : 1, .2); if (G.hudA < .98) c.globalAlpha = G.hudA; const fw = pw > 164 ? 220 : 164; spr(c, 'w' + fw + '_' + ph, px + Math.round((pw - fw) / 2) - 2, py - 5); c.globalAlpha = 1; if (hint) text(c, hint, px + pw / 2, py + 54, 's', '#ffb4ec', 'c', null); G.panelR = px + pw; G.panelB = py + ph; const row = n * 30 + (he ? 0 : 50), rx = px + Math.round((pw - row) / 2); if (!he) picture(c, ps, rx, py + 8, idx); slots(c, rx + row, py + 12, ps, need, (G.M.ghost || G.peek > 0) && !G.last); text(c, sub, px + pw / 2, py + (hint ? 42 : he ? 37 : 40), he ? 'm' : 's', G.last ? '#ffd0f0' : '#cdefff', 'c', null); G.slotX = rx + row; G.slotY = py + 12;
     }
     for (const f of G.fly) { const k = f.t * f.t * (3 - 2 * f.t), x = lerp(f.x - cx, G.slotX - f.i * 30 - 15, k), y = lerp(f.y - cy, G.slotY + 15, k) - Math.sin(k * 3.14) * 30; lit(c, x, y, 34, '#5cf0ff', .7); spr(c, 'S' + li(f.ch), x - 16, y - 16); }
     const pb = G.panelB || 60;

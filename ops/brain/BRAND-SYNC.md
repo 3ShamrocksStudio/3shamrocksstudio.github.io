@@ -213,7 +213,7 @@ Status marks: ✅ matches (checked, date) · ⚠️ mismatch (see the note) · �
 - **Source of truth:** `assets/brand-v3/milo/BRAND.md`, the game in `assets/work/milo-game/`, the page `work/milo.html`.
 - **Character:** the original white pixel bear with the violet chain, sculpted in 3D and drawn as pixels. No sunglasses.
 - **Logo:** Milo in pink popsicle ice with snow on top and an ice cube for the i dot: `assets/brand-v3/milo/library/milo-086.png` (night), `milo-087.png` (sunset).
-- **Colour / type:** night `#1A023B`, deep `#1D0A56`, violet `#8A3BFF`, pink `#FF4FA3`, pink deep `#C2186F`, ice `#5CC8FF`, frost `#EAFDFF`, sunset `#FF8FC8`. Headlines Milo Blocks, text Rubik, Hebrew letters in the ice Secular One (OFL, dalet and zayin redrawn so they never read as a T).
+- **Colour / type:** night `#1A023B`, deep `#1D0A56`, violet `#8A3BFF`, pink `#FF4FA3`, pink deep `#C2186F`, ice `#5CC8FF`, frost `#EAFDFF`, sunset `#FF8FC8`. Headlines Milo Blocks, text Rubik, Hebrew letters in the ice Secular One (OFL, dalet, zayin, tet, gimel and pe redrawn for clarity).
 
 | Surface | Where | Status |
 |---|---|---|
