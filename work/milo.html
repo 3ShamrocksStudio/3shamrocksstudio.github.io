@@ -352,6 +352,7 @@ input[type=range]:focus-visible{outline-color:var(--night)}
   var N={'ש':'Shin','ל':'Lamed','ו':'Vav','ם':'Final Mem','ס':'Samech','ן':'Final Nun','ג':'Gimel','נ':'Nun','כ':'Kaf','ק':'Kuf','ר':'Resh','ח':'Het','ה':'Hey','ד':'Dalet','ב':'Bet'};
   /* look-alikes, and how to tell them apart */
   var TIP={'ס':'It is round, and Final Mem has square corners.','ן':'It drops below the line, and Vav stays short.','נ':'Gimel stands on two feet.','ה':'Its left leg hangs free, and Het is closed at the top.','ד':'Its corner is sharp, and Resh is rounded.','כ':'It is rounded, and Bet has a heel at the bottom.'};
+  var TWIN={'ס':'ם','ן':'ו','נ':'ג','ה':'ח','ד':'ר','כ':'ב'};
   var SH={n:'שָׁלוֹם',p:'שלום',t:'shalom',e:'hello, and also peace',x:'סן'};
   var WORDS=[
     {n:SH.n,p:SH.p,t:SH.t,e:SH.e,x:SH.x,ghost:1},
@@ -379,7 +380,7 @@ input[type=range]:focus-visible{outline-color:var(--night)}
   function tap(t,c){if(busy)return;var w=WORDS[i],want=w.p[k];
     if(c!==want){t.classList.remove('no');void t.offsetWidth;t.classList.add('no');
       if(w.p.indexOf(c)>-1)talk('That is '+b(N[c])+'. It is in this word, a little later.'+(w.memory?'':' First comes '+b(N[want])+'.'));
-      else talk('That is '+b(N[c])+'. '+(TIP[c]&&!w.memory?TIP[c]:'It is not in this word.'));
+      else talk('That is '+b(N[c])+'. '+(TWIN[c]&&w.p.indexOf(TWIN[c])>-1&&!w.memory?TIP[c]:'It is not in this word.'));
       return}
     t.classList.add('used');k++;drawSlots();
     if(k<w.p.length){talk(b(N[c])+', yes.'+(w.memory?' What comes next?':' Now '+b(N[w.p[k]])+', to its left.'));
