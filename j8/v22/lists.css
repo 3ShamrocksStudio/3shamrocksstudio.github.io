@@ -1,0 +1,92 @@
+/* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
+   J8NIX Lists 1.0.0: a Work Order on the Mist page. Royal = your move, Red = stuck, Sky = done part of the road, Ink = text and the one main button. */
+.lists{max-width:760px;margin:0 auto}
+.lseg{display:grid;grid-template-columns:repeat(5,1fr);margin:0 0 18px;border-bottom:2px solid var(--line-2)}
+.lseg a{display:flex;align-items:center;justify-content:center;gap:5px;min-height:48px;margin-bottom:-2px;border-bottom:4px solid transparent;text-decoration:none;color:var(--ink-3);font-weight:600;font-size:15px}
+.lseg a[aria-current]{color:var(--ink);border-color:var(--ink);font-weight:800}
+.lseg .n{min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--royal);color:#fff;font-size:12px;font-weight:700;display:inline-grid;place-items:center}
+.lhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 14px}
+.lhead h1{margin:0;font-size:28px;line-height:1.15;font-weight:900;letter-spacing:-.01em}
+.lists .btn{white-space:normal;text-align:center}
+.loff{margin:0 0 14px;padding:12px 14px;border-radius:var(--r);background:var(--royal-2);font-weight:600}
+.lq{width:100%;min-height:48px;padding:0 14px;margin:0 0 6px;border:1px solid #7A84A3;border-radius:var(--r);background:#fff;font-size:16px}
+/* groups */
+.lg{margin:18px 0 0}
+.lg h2{margin:0 0 8px;font-size:18px;font-weight:800;line-height:1.25}
+.lg h2 button{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;width:100%}
+.lg h2 button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.lg h2 svg{width:18px;height:18px;transition:transform .2s var(--std)}
+.lg h2 button[aria-expanded="true"] svg{transform:rotate(90deg)}
+.lg h2 span{color:var(--ink-3);font-weight:600}
+.ll{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.lr+.lr{border-top:1px solid var(--line)}
+.lh{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:13px 14px;text-align:start}
+.lh:focus-visible{outline:3px solid var(--sky);outline-offset:-3px}
+.lh:hover{background:#F8FAFE}
+.lh b{font-weight:700;font-size:16px;line-height:1.3;unicode-bidi:plaintext;text-align:start}
+.ln{grid-column:1/-1;color:var(--ink-2);font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lr.on .lh .ln{display:none}
+.lm{grid-column:1/-1;color:var(--ink-3);font-size:13px}
+.lt{font-style:normal;font-size:13px;font-weight:600;color:var(--ink-3);align-self:start;padding:2px 0;max-width:46vw;text-align:end}
+.lt.yours{color:#fff;background:var(--royal);padding:2px 8px;border-radius:4px;font-weight:700}
+.lists .lt.late{color:var(--red);font-weight:700;background:none;border:0}
+.lr.on{border-inline-start:4px solid var(--ink)}
+/* one open item */
+.ld{padding:2px 14px 18px}
+.ld h3{margin:18px 0 6px;font-size:15px;font-weight:800}
+.lnext{margin:14px 0 0;font-size:18px;line-height:1.4;font-weight:600;unicode-bidi:plaintext}
+.lnext small{display:block;font-size:13px;font-weight:600;color:var(--ink-3)}
+.lnote{margin:8px 0 0;color:var(--ink-2);font-size:15px}
+.lwhy{margin:10px 0 0;font-weight:600;color:var(--ink-2)}
+.lacts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.ltext{margin:16px 0 0;padding:12px 14px;background:var(--page);border-radius:var(--r)}
+.ltext>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ltext p{margin:8px 0 0;white-space:pre-wrap;font-size:15px;line-height:1.5;unicode-bidi:plaintext;overflow-wrap:anywhere}
+.lfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px 16px;margin:16px 0 0}
+.lfacts dt{font-size:13px;color:var(--ink-3)}
+.lfacts dd{margin:0;font-size:15px;overflow-wrap:anywhere}
+.lhist{list-style:none;margin:0;padding:0;font-size:15px}
+.lhist li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;padding:5px 0}
+.lhist time{color:var(--ink-3);font-size:14px}
+.lhist i{font-style:normal;color:var(--ink-3)}
+/* the road: one line, a stop per stage */
+.lroad{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);margin:12px 0 0;padding:0}
+.lroad li{position:relative;text-align:center;font-size:12px;line-height:1.2;color:var(--ink-3)}
+.lroad li+li::before{content:"";position:absolute;top:8px;inset-inline-end:50%;width:100%;height:3px;background:var(--line-2)}
+.lroad li.past+li::before{background:var(--sky)}
+.lroad i{position:relative;z-index:1;display:grid;place-items:center;width:19px;height:19px;margin:0 auto 5px;border-radius:50%;background:#fff;border:3px solid var(--line-2);font-style:normal}
+.lroad li.past i{border-color:var(--sky);background:var(--sky)}
+.lroad li.here i{border-color:var(--ink);background:var(--ink)}
+.lroad li.here{color:var(--ink);font-weight:700}
+.lroad.big{margin:0 0 16px}
+.lroad.big li+li::before{top:21px}
+.lroad.big button{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;padding-bottom:6px}
+.lroad.big button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.lroad.big i{width:44px;height:44px;border-radius:22px;font-size:16px;font-weight:800;color:var(--ink-3)}
+.lroad.big li.has i{border-color:var(--indigo);color:var(--ink)}
+.lroad.big li.sel i{background:var(--ink);border-color:var(--ink);color:#fff}
+.lroad.big li.sel{color:var(--ink);font-weight:700}
+.lroad.big span{font-size:13px}
+/* forms */
+.lf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 0}
+.lf.card{background:var(--card);border:1px solid var(--line-2);border-radius:var(--r);padding:16px;margin:0 0 18px}
+.lf h2{margin:0;font-size:20px;font-weight:800}
+.lf label{display:block;min-width:0}
+.lf label span{display:block;margin:0 0 4px;font-size:14px;font-weight:600}
+.lf .w{grid-column:1/-1}
+.lf input,.lf select,.lf textarea{width:100%;min-height:46px;padding:9px 11px;border:1px solid #7A84A3;border-radius:var(--r);background:#fff;font-size:16px}
+.lf textarea{resize:vertical;line-height:1.4}
+/* the day without Claude */
+.lplan{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);counter-reset:p}
+.lplan li{counter-increment:p;display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 10px;padding:14px;align-items:center}
+.lplan li+li{border-top:1px solid var(--line)}
+.lplan li::before{content:counter(p);grid-row:1/4;align-self:start;font-size:26px;line-height:1;font-weight:900;color:var(--royal)}
+.lplan b{font-size:16px}
+.lplan span{font-size:15px;color:var(--ink-2)}
+.lplan .btn{grid-column:2;justify-self:start;margin-top:8px}
+.lplan .btn span{color:inherit}
+.lfiles .lh{grid-template-columns:24px minmax(0,1fr);align-items:center;text-decoration:none;color:var(--ink);gap:0 12px;min-height:48px}
+.lfiles .ln{grid-column:2;font-size:14px;color:var(--ink-3)}
+.lg h2.pl{padding:10px 0 0}
+@media (max-width:600px){.lhead h1{font-size:26px}.lf{grid-template-columns:1fr}.lroad.big span{font-size:11px}.lroad{font-size:11px}.lroad.big i{width:40px;height:40px}.lroad.big li+li::before{top:19px}.lseg a{font-size:14px}.lacts .btn{flex:1 1 auto}}
+@media (prefers-reduced-motion:reduce){.lg h2 svg{transition:none}}

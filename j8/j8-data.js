@@ -386,6 +386,77 @@ var J8 = (function () {
       list: function () { return Object.keys(data.deals || {}).map(function (k) { return Object.assign({ id: k }, data.deals[k]); }); },
       set: function (id, patch) { var ok = {}; ['stage', 'next_step', 'next_due_at', 'proof'].forEach(function (k) { if (k in patch) ok[k] = patch[k]; }); return update('deals', id, ok); }
     },
+    /* 17.9 Lists (29 Dec 2026, Dave Markovich: run leads, CVs and projects by hand when Claude is out): one record per lead or
+       application, j8_leads.extra.crm. Kept outside COLS (only loaded when Lists opens). Existing rights only (members write j8_leads).
+       Every change he makes is stamped by:'you' in h and in ed, so Claude reads it first when it is back. */
+    crm: {
+      _d: {}, _at: '', _subs: [], _busy: null,
+      on: function (f) { api.crm._subs.push(f); },
+      _emit: function () { api.crm._subs.forEach(function (f) { try { f(); } catch (e) { console.error(e); } }); },
+      _key: function () { return 'j8crm:cache:' + state.org; },
+      list: function () { var o = api.crm._d; return Object.keys(o).map(function (k) { return o[k]; }); },
+      get: function (id) { return api.crm._d[id] || null; },
+      stamp: function () { return api.crm._at; },
+      _take: function (rows) { rows.forEach(function (r) { if (r.crm) api.crm._d[r.id] = r; else delete api.crm._d[r.id]; if (String(r.updated_at) > api.crm._at) api.crm._at = String(r.updated_at); }); },
+      warm: function () { if (Object.keys(api.crm._d).length || !state.org) return; try { var c = JSON.parse(store(api.crm._key()) || 'null'); if (c) { api.crm._d = c; api.crm._saved = true; } } catch (e) { /* ignore */ } },
+      load: function (full) {
+        if (api.crm._busy) return api.crm._busy;
+        var run = async function () {
+          if (!state.org) return rej('offline');
+          var SEL = 'id,contact,product,channel,updated_at,version,crm:extra->crm', since = !full && !api.crm._saved && api.crm._at, all = [], from = 0;
+          for (;;) {
+            var q = sb.from('j8_leads').select(SEL).eq('org_id', state.org);
+            q = since ? q.gt('updated_at', since) : q.not('extra->crm', 'is', null);
+            var r = await q.order('id').range(from, from + 999);
+            if (r.error) return rej('offline', { message: r.error.message });
+            all = all.concat(r.data || []); if ((r.data || []).length < 1000) break; from += 1000;
+          }
+          if (!since) { api.crm._d = {}; api.crm._at = ''; api.crm._saved = false; }
+          api.crm._take(all); store(api.crm._key(), JSON.stringify(api.crm._d)); if (all.length || !since) api.crm._emit(); return true;
+        };
+        api.crm._busy = run().then(function (v) { api.crm._busy = null; return v; }, function (e) { api.crm._busy = null; throw e; });
+        return api.crm._busy;
+      },
+      /* patch: fields to change (null removes one). say: one line for the history. Reads the row fresh, so nothing Claude wrote is lost. */
+      set: async function (id, patch, say, noStamp) {
+        if (!state.org) return rej('offline');
+        for (var n = 0; n < 3; n++) {
+          var r = await sb.from('j8_leads').select('extra,version').eq('org_id', state.org).eq('id', String(id)).maybeSingle();
+          if (r.error) return rej('offline', { message: r.error.message }); if (!r.data) return rej('not_found');
+          var ex = Object.assign({}, r.data.extra || {}), c = Object.assign({}, ex.crm || {});
+          Object.keys(patch).forEach(function (k) { if (patch[k] === null || patch[k] === '') delete c[k]; else c[k] = patch[k]; });
+          var d = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jerusalem' });
+          if (!noStamp) { c.ed = now(); if (say) { c.h = [{ at: d, t: String(say).slice(0, 300), by: 'you' }].concat(c.h || []); c.at = d; } }
+          ex.crm = c;
+          var u = await sb.from('j8_leads').update({ extra: ex }).eq('org_id', state.org).eq('id', String(id)).eq('version', r.data.version).select('id,contact,product,channel,updated_at,version,crm:extra->crm');
+          if (u.error) return rej('denied', { message: u.error.message });
+          if (u.data && u.data.length) { api.crm._take(u.data); store(api.crm._key(), JSON.stringify(api.crm._d)); api.crm._emit(); api.crm._deal(id, c); return true; }
+        }
+        return rej('conflict');
+      },
+      /* the older deal room follows the same record */
+      _deal: function (id, c) {
+        var ST = { ans: 'reply', meet: 'demo_booked', offer: 'proposal', won: 'procurement', closed: 'lost' }, st = ST[c.st]; if (!st || c.k !== 'lead') return;
+        var d = Object.keys(data.deals || {}).filter(function (k) { return data.deals[k].lead_id === id; })[0]; if (!d || data.deals[d].stage === 'paid') return;
+        api.deals.set(d, { stage: st, next_step: String(c.next || c.why || data.deals[d].next_step || '').slice(0, 200), next_due_at: c.due && st !== 'lost' ? c.due + 'T09:00:00+02:00' : null }).catch(function () {});
+      },
+      add: async function (doc) {
+        if (!state.org) return rej('offline');
+        var id = 'h-' + uuid(), d = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jerusalem' }), ct = String(doc.contact || '').trim(), job = doc.k === 'job';
+        var c = Object.assign({}, doc, { at: d, ed: now(), src: 'Added by you', h: [{ at: d, t: 'Added by you', by: 'you' }] }); delete c.contact; delete c.product;
+        Object.keys(c).forEach(function (k) { if (c[k] === '' || c[k] == null) delete c[k]; });
+        var key = job || !ct ? 'hand|' + id : ct.toLowerCase();
+        var r = await sb.from('j8_leads').insert({ org_id: state.org, id: id, key: key, product: job ? 'p-jobs' : doc.product || 'p-services', company: doc.nm, contact: ct || null, channel: doc.how || null, extra: { crm: c } }).select('id,contact,product,channel,updated_at,version,crm:extra->crm');
+        if (r.error && r.error.code === '23505') {   /* this address is already known: use that row instead of making a second one */
+          var q = await sb.from('j8_leads').select('id,extra').eq('org_id', state.org).eq('key', key).maybeSingle();
+          if (q.data && q.data.extra && q.data.extra.crm) return rej('exists', { id: q.data.id });
+          if (q.data) { await api.crm.set(q.data.id, c, null, true); return q.data.id; }
+        }
+        if (r.error) return rej('denied', { message: r.error.message });
+        api.crm._take(r.data); store(api.crm._key(), JSON.stringify(api.crm._d)); api.crm._emit(); return id;
+      },
+      sentText: async function (ap) { var r = await sb.from('j8_approvals').select('subject,body,edited_body').eq('org_id', state.org).eq('id', String(ap)).maybeSingle(); if (r.error || !r.data) return rej('not_found'); return (r.data.subject ? r.data.subject + '\n\n' : '') + (r.data.edited_body || r.data.body || ''); }
+    },
     plans: {
       list: function () { return Object.keys(data.plans || {}).map(function (k) { return Object.assign({ id: k }, data.plans[k]); }); },
       choose: function (id, key) { return update('plans', id, { chosen: String(key), chosen_at: new Date().toISOString(), chosen_by: byLine(), status: 'go' }); }
@@ -595,6 +666,27 @@ var J8 = (function () {
         if (u.error) return rej('denied', { message: u.error.message });
         if (!u.data || !u.data.length) { loadCol('projects').catch(function () {}); return rej('conflict'); }
         await loadCol('projects').catch(function () {}); return true;
+      },
+      /* 17.9 Lists: his own record of a project, extra.hand (stage, next step, whose move, date, folder, history). Now and next follow it. */
+      setHand: async function (id, patch, say, top) {
+        if (!state.org) return rej('offline');
+        for (var n = 0; n < 3; n++) {
+          var r = await sb.from('j8_projects').select('extra,version').eq('org_id', state.org).eq('id', String(id)).maybeSingle();
+          if (r.error) return rej('offline', { message: r.error.message }); if (!r.data) return rej('not_found');
+          var ex = Object.assign({}, r.data.extra || {}), h = Object.assign({}, ex.hand || {}), d = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jerusalem' });
+          Object.keys(patch).forEach(function (k) { if (patch[k] === null || patch[k] === '') delete h[k]; else h[k] = patch[k]; });
+          h.ed = now(); if (say) { h.h = [{ at: d, t: String(say).slice(0, 300), by: 'you' }].concat(h.h || []); h.at = d; } ex.hand = h;
+          var up = { extra: ex }; if (top !== false && ('next' in patch || 'st' in patch)) { up.now = h.st || null; up.next = h.next || null; up.you = h.who === 'you' ? h.next || null : 'Nothing now.'; }
+          var u = await sb.from('j8_projects').update(up).eq('org_id', state.org).eq('id', String(id)).eq('version', r.data.version).select('id');
+          if (u.error) return rej('denied', { message: u.error.message });
+          if (u.data && u.data.length) { await loadCol('projects').catch(function () {}); return true; }
+        }
+        return rej('conflict');
+      },
+      setFiles: async function (files) {
+        var r = await sb.from('j8_projects').select('extra,version').eq('org_id', state.org).eq('id', 'p-files').maybeSingle(); if (r.error || !r.data) return rej('offline');
+        var u = await sb.from('j8_projects').update({ extra: Object.assign({}, r.data.extra || {}, { files: files }) }).eq('org_id', state.org).eq('id', 'p-files').eq('version', r.data.version).select('id');
+        if (u.error || !u.data || !u.data.length) return rej('conflict'); await loadCol('projects').catch(function () {}); return true;
       },
       edit: function (id, patch) { var p = {}; ['name', 'milestone', 'milestone_at', 'now', 'hidden'].forEach(function (k) { if (k in patch) p[k] = patch[k]; }); if (p.name != null && !String(p.name).trim()) return rej('empty'); return update('projects', id, p); }
     },

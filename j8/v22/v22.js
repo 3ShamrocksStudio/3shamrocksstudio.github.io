@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '26.9.3', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '27.0.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -1221,8 +1221,8 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
   }
 
   /* ---------- nav ---------- */
-  var TABS = [['home', 'Home', 'today'], ['timeline', 'Levels', 'route'], ['talk', 'Talk', 'talk']];   /* 24.2.3: no Approve tab while approvals are asked in the chat; the review page still opens by link */
-  var ROUTES = ['home', 'full', 'today', 'projects', 'talk', 'team', 'timeline', 'progress'];   /* 22.0.0: older screens still open by link */
+  var TABS = [['home', 'Home', 'today'], ['lists', 'Lists', 'proj'], ['timeline', 'Levels', 'route'], ['talk', 'Talk', 'talk']];   /* 24.2.3: no Approve tab while approvals are asked in the chat; the review page still opens by link */
+  var ROUTES = ['home', 'full', 'today', 'projects', 'talk', 'team', 'timeline', 'progress', 'lists'];   /* 22.0.0: older screens still open by link */
   function nav() {
     var q = S.ready ? queue().mine + (qAsk() ? 1 : 0) : 0;
     var a = function (cls) { return TABS.map(function (x) { var ap = x[0] === 'approvals'; return '<a class="' + cls + '" href="' + (ap ? '../review/?embed=1" data-x="pop" data-t="Your approvals' : '#' + x[0]) + '"' + (S.tab === x[0] || (x[0] === 'home' && S.tab === 'full') ? ' aria-current="page"' : '') + '>' + icon(x[2]) + '<span>' + x[1] + '</span>' + '' + '</a>'; }).join(''); };
@@ -1233,6 +1233,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
   var last = '';
   function render(force) {
     if (!S.ready) return;
+    if (S.tab === 'lists') { nav(); last = ''; if (window.J8LISTS) J8LISTS.mount(pg, S.sub || ''); return; }   /* 27.0.0: Lists draws itself (lists.js): leads, jobs, projects and files, run by hand */
     var a = document.activeElement; if (!force && a && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) return;
     if (!force && [].some.call(pg.querySelectorAll('textarea'), function (x) { return x.value.trim(); })) return;   /* 21.0.3: never wipe unsent words */
     MEMO = {}; MASKW = null; var h; try { h = S.tab === 'projects' ? vProjects() : S.tab === 'talk' ? vTalk() : S.tab === 'team' ? vTeam() : S.tab === 'today' ? vToday() : S.tab === 'timeline' ? vLevels() : S.tab === 'progress' ? vProgress() : S.tab === 'full' ? vHome() : vHome2(); } finally { MEMO = null; }
@@ -1401,7 +1402,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     if (e.target.value.trim()) S.typed[k] = e.target.value; else delete S.typed[k];
     saveTyped();
   });
-  function route() { var h = (location.hash || '#home').slice(1), sid = (/^today\/([\w-]{1,80})$/.exec(h) || [])[1]; if (sid) { h = 'today'; S.open['s:' + sid] = true; S.more.steps = true; }
+  function route() { var h = (location.hash || '#home').slice(1), ls = /^lists(?:\/([a-z]+))?$/.exec(h); if (ls) { h = 'lists'; S.sub = ls[1] || 'today'; } var sid = (/^today\/([\w-]{1,80})$/.exec(h) || [])[1]; if (sid) { h = 'today'; S.open['s:' + sid] = true; S.more.steps = true; }
     if (h === 'home' || ROUTES.indexOf(h) < 0) { Object.keys(S.open).forEach(function (q) { if (/^(h2|ml|mo|mv|h):/.test(q)) delete S.open[q]; }); delete S.more['h2:more']; }
     S.tab = ROUTES.indexOf(h) >= 0 ? h : 'home'; last = ''; var to = document.getElementById('toast'); if (to) to.className = 'toast'; render(true); var el = sid && document.querySelector('[data-id="s:' + sid + '"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' }); else window.scrollTo(0, 0); }
 
@@ -1501,6 +1502,6 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
       S.ready = true; route();
     }, function () { gate('email', 'Could not connect. Try again.'); });
   }
-  window.J8V22 = { VER: VER, start: start };
+  window.J8V22 = { VER: VER, start: start, toast: toast };
   if (!window.J8V22_NO_AUTOSTART) start();
 })();
