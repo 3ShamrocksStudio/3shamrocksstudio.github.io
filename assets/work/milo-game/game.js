@@ -211,7 +211,7 @@ function create(o) {
   let inpUp = false;
   function camera(dt) {
     const m = G.m, c = G.cam; if (G.state === 'win' && G.W >= 420) G.at = .76; c.la = lerp(c.la || 0, m.dir * G.W * (G.W < 330 ? .17 : .10) + m.vx * .16, 1 - Math.pow(.12, dt)); const tx = clamp(m.x + 15 - G.W * (G.at || .5) + c.la, 0, W0 - G.W), by = LH * TS - G.H, lo = Math.min(0, by) - (G.at ? (G.W < 400 ? 70 : 0) : G.W < 330 ? 130 : 90);
-    let ty = m.y + 40 - G.H * (G.aty || .64); if (!m.gr && !G.at) { const top = m.y - (G.W < 330 ? 140 : 100), low = m.y + 40 - G.H * .70; ty = top < c.y ? top : low > c.y ? low : c.y; } ty = clamp(ty, lo, by); if (inpUp && m.gr) ty = clamp(ty - 50, lo, by); c.x = lerp(c.x, tx, 1 - Math.pow(.0008, dt)); c.y = lerp(c.y, ty, 1 - Math.pow(m.gr || m.vy > 300 || m.y - c.y < 98 ? .0015 : .06, dt)); if (!G.at) c.y = Math.min(c.y, m.y - (G.W < 330 ? 118 : 74)); c.y = clamp(c.y, lo, by);
+    const pk = G.W < 330 && G.H < 460; let ty = m.y + 40 - G.H * (G.aty || (pk ? .74 : .64)); if (!m.gr && !G.at) { const top = m.y - (G.W < 330 ? 140 : 100), low = m.y + 40 - G.H * (pk ? .80 : .70); ty = top < c.y ? top : low > c.y ? low : c.y; } ty = clamp(ty, lo, by); if (inpUp && m.gr) ty = clamp(ty - 50, lo, by); c.x = lerp(c.x, tx, 1 - Math.pow(.0008, dt)); c.y = lerp(c.y, ty, 1 - Math.pow(m.gr || m.vy > 300 || m.y - c.y < 98 ? .0015 : .06, dt)); if (!G.at) c.y = Math.min(c.y, m.y - (G.W < 330 ? 118 : 74)); c.y = clamp(c.y, lo, by);
   }
 
   /* ---------- drawing ---------- */
@@ -337,8 +337,8 @@ function create(o) {
     }
     for (const f of G.fly) { const k = f.t * f.t * (3 - 2 * f.t), x = lerp(f.x - cx, G.slotX - f.i * 30 - 15, k), y = lerp(f.y - cy, G.slotY + 15, k) - Math.sin(k * 3.14) * 30; lit(c, x, y, 34, '#5cf0ff', .7); spr(c, 'S' + li(f.ch), x - 16, y - 16); }
     const pb = G.panelB || 60;
-    if (G.card && !G.last && !he) { const t = G.card.a + ': ' + G.card.b, w = width(t, 'm') + 18, bx = narrow || G.panelR + w + 12 > W - 4 ? W / 2 - w / 2 : G.panelR + 8, by = bx > G.panelR ? 10 : pb + 5, k = clamp((1.7 - G.card.t) * 9, 0, 1); panel(c, bx, by - (1 - k) * 8, w, 24, '#c2186f', '#ffb4ec'); text(c, t, bx + w / 2, by + 1 - (1 - k) * 8, 'm', '#ffffff', 'c'); }
-    if (G.note) { const w = width(G.note.txt, 's') + 20, y = W < 400 ? pb + 8 + (G.card ? 26 : 0) : H - 27; c.globalAlpha = behind(W / 2 - w / 2, y, w, 24, cx, cy) ? .35 : 1; panel(c, W / 2 - w / 2, y, w, 20, '#1d0a56', '#5cc8ff'); text(c, G.note.txt, W / 2, y + 2, 's', G.note.col, 'c', null); c.globalAlpha = 1; }
+    if (G.card && !G.last && !he) { const t = G.card.a + ': ' + G.card.b, w = width(t, 'm') + 18, bx = narrow || G.panelR + w + 12 > W - 4 ? W / 2 - w / 2 : G.panelR + 8, by = bx > G.panelR ? 10 : narrow && H < 460 ? H - (G.note ? 56 : 34) : pb + 5, k = clamp((1.7 - G.card.t) * 9, 0, 1); panel(c, bx, by - (1 - k) * 8, w, 24, '#c2186f', '#ffb4ec'); text(c, t, bx + w / 2, by + 1 - (1 - k) * 8, 'm', '#ffffff', 'c'); }
+    if (G.note) { const w = width(G.note.txt, 's') + 20, y = W < 400 && H > 460 ? pb + 8 + (G.card ? 26 : 0) : H - 27; c.globalAlpha = behind(W / 2 - w / 2, y, w, 24, cx, cy) ? .35 : 1; panel(c, W / 2 - w / 2, y, w, 20, '#1d0a56', '#5cc8ff'); text(c, G.note.txt, W / 2, y + 2, 's', G.note.col, 'c', null); c.globalAlpha = 1; }
     if (G.state === 'pause') { c.fillStyle = 'rgba(26,2,59,.66)'; c.fillRect(0, 0, W, H); text(c, G.L.pause, W / 2, H / 2 - 30, 'l', '#ffffff', 'c'); text(c, G.L.go, W / 2, H / 2 + 8, 's', '#cdefff', 'c'); }
     if (G.state === 'win' && G.winT > 1.1) result(c, W, H);
   }
