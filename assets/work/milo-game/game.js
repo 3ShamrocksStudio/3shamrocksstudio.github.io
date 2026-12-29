@@ -274,7 +274,7 @@ function create(o) {
     // particles
     for (const p of G.parts || []) { if (p.c === 'pop') { spr(c, 'p' + (Math.floor(p.t * 14) & 7), p.x - 15, p.y - 23, 0, 1 - p.t / p.l); continue; } c.globalAlpha = clamp((1 - p.t / p.l) * 1.8, 0, 1); c.fillStyle = p.c; c.fillRect(p.x | 0, p.y | 0, p.s, p.s); } c.globalAlpha = 1;
     c.restore(); water(c, cx, cy, W, H); snow(c, cx, cy, W, H, 1);
-    if (opt.bare) return; if (title) titleScreen(c, W, H); else hud(c, W, H, cx, cy);
+    if (opt.bare) return; if (title) titleScreen(c, W, H); else { c.save(); c.translate(0, G.top || 0); hud(c, W, H - (G.top || 0), cx, cy); c.restore(); }
   }
   function backdrop(c, Z, cx, dy, W, H) {
     c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.drawImage(Z.sky, 0, 0);
