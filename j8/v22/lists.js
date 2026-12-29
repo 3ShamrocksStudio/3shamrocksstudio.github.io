@@ -8,8 +8,8 @@
    Revert: git revert, or drop 'lists' from TABS and ROUTES in v22.js. */
 (function () {
   'use strict';
-  var VER = '1.1.0', TZ = 'Asia/Jerusalem', MAIL = 'https://mail.google.com/mail/?authuser=dave@3shamrocks.com';
-  var S = { seg: 'today', open: null, form: null, q: '', all: {}, box: null, state: 'idle', undo: null, pend: false, texts: {} };
+  var VER = '1.2.0', TZ = 'Asia/Jerusalem', MAIL = 'https://mail.google.com/mail/?authuser=dave@3shamrocks.com';
+  var S = { seg: 'today', open: null, form: null, q: '', all: {}, box: null, state: 'idle', texts: {}, draft: safe(function () { return JSON.parse(localStorage.getItem('j8lists:draft')); }, {}) };
   function J() { return window.J8; }
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"'`]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;' }[c]; }); }
   function safe(f, d) { try { var v = f(); return v == null ? d : v; } catch (e) { return d; } }
@@ -44,12 +44,12 @@
       if (x.st === 'todo') { x.st = 'sent'; x.next = 'Was set to go out by itself ' + nice(c.auto.slice(0, 10)) + '. Wait for an answer.'; }
       x.who = 'them'; if (x.due <= c.auto.slice(0, 10)) x.due = '';
     }
-    if (x.st === 'closed' || x.st === 'won' || x.st === 'unk') return x;
+    if (x.st === 'closed' || x.st === 'unk') return x;
     var late = x.due && x.due < today();
     if (x.who === 'you') { x.mine = !x.due || x.due <= today(); if (late) x.stuck = 'Was due ' + nice(x.due); }
     else if (late) { x.mine = true; x.stuck = 'No answer by ' + nice(x.due); }
     else if (WARM[x.st] && !x.due && days(c.at) >= 5) { x.stuck = 'Quiet for ' + days(c.at) + ' days'; }
-    x.tag = x.mine ? 'Your move' : x.who === 'you' ? 'Your move ' + nice(x.due) : x.who === 'claude' ? 'Claude' : 'Their move';
+    x.tag = x.mine ? 'Your move' : x.who === 'you' ? 'Your move ' + nice(x.due) : x.who === 'claude' ? 'Claude' : x.who === 'none' ? '' : 'Their move';
     return x;
   }
   function crm(k) { return safe(function () { return J().crm.list(); }, []).filter(function (r) { return r.crm && (r.crm.k || 'lead') === k; }).map(look); }
@@ -125,7 +125,7 @@
   function area(n, v, ph) { return '<textarea name="' + n + '" rows="2" dir="auto" placeholder="' + esc(ph || '') + '">' + esc(v || '') + '</textarea>'; }
   function editor(x) {
     var c = x.c, k = c.k || 'lead';
-    return '<form class="lf" data-f="set" data-id="' + esc(x.id) + '">' + fld('Stage', '<select name="st">' + stOpts(k, x.st) + '</select>') + fld('Whose move', '<select name="who">' + opts(WHO, x.who === 'auto' ? 'them' : x.who) + '</select>')
+    return '<form class="lf" data-f="set" data-id="' + esc(x.id) + '">' + fld('Stage', '<select name="st">' + stOpts(k, x.st) + '</select>') + fld('Whose move', '<select name="who">' + opts(x.who === 'auto' ? [['auto', 'It goes by itself']].concat(WHO) : WHO, x.who) + '</select>')
       + fld('Next step', area('next', x.next || c.next, 'What to do next'), 1) + fld('By when', inp('due', x.due, 'date')) + fld('What happened', inp('say', '', 'text', 'One line for the history')) + fld('Notes', area('note', c.note, 'Anything to remember'), 1)
       + fld('Name', inp('nm', c.nm)) + fld('Link', inp('link', c.link, 'url', 'https://')) + save('Save') + '</form>';
   }
@@ -141,7 +141,7 @@
 
   /* ---------- the five lists ---------- */
   function group(key, title, L, open, lim) {
-    if (!L.length) return ''; var isOpen = S.all[key] == null ? open : S.all[key], n = S.all[key + ':n'] || lim || 12;
+    if (!L.length) return ''; var isOpen = (S.all[key] == null ? open : S.all[key]) || L.some(function (x) { return x.id === S.open; }), n = S.all[key + ':n'] || lim || 12;
     if (S.open && L.some(function (x, i) { return x.id === S.open && i >= n; })) n = L.length;
     return '<section class="lg"><h2><button type="button" data-l="fold" data-id="' + key + '" data-v="' + (isOpen ? 0 : 1) + '" aria-expanded="' + !!isOpen + '">' + ic('chev') + esc(title) + ' <span>' + L.length + '</span></button></h2>'
       + (isOpen ? '<ul class="ll">' + L.slice(0, n).map(row).join('') + '</ul>' + (L.length > n ? '<button type="button" class="more" data-l="moren" data-id="' + key + '" data-v="' + (n + 40) + '">Show more (' + (L.length - n) + ')</button>' : '') : '') + '</section>';
@@ -177,7 +177,7 @@
   }
   function pdetail(x) {
     var c = x.c, h;
-    if (S.form === x.id) h = '<form class="lf" data-f="proj" data-id="' + esc(x.id) + '">' + fld('Where it stands', inp('st', c.st), 1) + fld('Next step', area('next', c.next), 1) + fld('Whose move', '<select name="who">' + opts(WHO, x.who === 'auto' ? 'them' : x.who) + '</select>') + fld('By when', inp('due', x.due, 'date')) + fld('List', '<select name="g">' + opts(GRP, c.g) + '</select>') + fld('What happened', inp('say', '', 'text', 'One line for the history')) + fld('Notes', area('note', c.note), 1) + fld('Folder link', inp('dir', c.dir, 'url'), 1) + save('Save') + '</form>';
+    if (S.form === x.id) h = '<form class="lf" data-f="proj" data-id="' + esc(x.id) + '">' + fld('Where it stands', inp('st', c.st), 1) + fld('Next step', area('next', c.next), 1) + fld('Whose move', '<select name="who">' + opts(x.who === 'auto' ? [['auto', 'It goes by itself']].concat(WHO) : WHO, x.who) + '</select>') + fld('By when', inp('due', x.due, 'date')) + fld('List', '<select name="g">' + opts(GRP, c.g) + '</select>') + fld('What happened', inp('say', '', 'text', 'One line for the history')) + fld('Notes', area('note', c.note), 1) + fld('Folder link', inp('dir', c.dir, 'url'), 1) + save('Save') + '</form>';
     else h = '<p class="lnext"><small>Next step' + (x.due ? ', ' + esc(nice(x.due)) : '') + '</small>' + esc(c.next || 'Nothing now.') + '</p>' + (c.note ? '<p class="lnote">' + esc(c.note) + '</p>' : '') + '<div class="lacts">' + btn('pdid', x.id, 'I did it', 'pri') + out(c.dir, 'Open its files', 'ghost') + btn('edit', x.id, 'Change') + '</div>' + hist(c.h);
     return '<div class="ld">' + h + '</div>';
   }
@@ -240,29 +240,40 @@
   }
   var last = '';
   function typing() { var a = document.activeElement; return !!(el && el.querySelector('form.lf')) || !!(a && el && el.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)); }
-  function draw(force) { if (!el || !document.body.contains(el)) return; if (!force && typing()) { S.pend = true; return; } S.pend = false; var h = html(); if (h !== last || force) { last = h; el.innerHTML = h; } }
+  /* what he typed and has not saved: kept per form, on this device, until he saves or presses Cancel. Only the fields he touched. */
+  function fkey(f) { return f.getAttribute('data-f') + ':' + (f.getAttribute('data-id') || ''); }
+  function keep() { safe(function () { localStorage.setItem('j8lists:draft', JSON.stringify(S.draft)); }, null); }
+  function drop(k) { delete S.draft[k]; keep(); }
+  function touched(e) { var f = e.target.closest && e.target.closest('form[data-f]'); if (!f || !el || !el.contains(f) || !e.target.name) return; var k = fkey(f); (S.draft[k] = S.draft[k] || {})[e.target.name] = e.target.value; keep(); }
+  document.addEventListener('input', touched); document.addEventListener('change', touched);
+  function draw(force) {
+    if (!el || !document.body.contains(el)) return; if (!force && typing()) return; var h = html(); if (h === last && !force) return; last = h;
+    var a = document.activeElement, was = a && el.contains(a) ? { l: a.getAttribute('data-l'), id: a.getAttribute('data-id'), n: a.name } : null; el.innerHTML = h;
+    [].forEach.call(el.querySelectorAll('form[data-f]'), function (f) { var d = S.draft[fkey(f)]; if (d) Object.keys(d).forEach(function (n) { if (f.elements[n]) f.elements[n].value = d[n]; }); });
+    if (was) { var to = [].filter.call(el.querySelectorAll(was.l ? '[data-l]' : 'form [name]'), function (z) { return was.l ? z.getAttribute('data-l') === was.l && z.getAttribute('data-id') === was.id : z.name === was.n; })[0] || (S.open && el.querySelector('.lr.on .lh')); if (to) to.focus({ preventScroll: true }); }
+  }
   function load() { return J().crm.load().then(function () { S.state = 'ok'; draw(false); }, function () { S.state = 'err'; draw(false); }); }
   function mount(pg, sub) {
     var seg = SEG.some(function (s) { return s[0] === sub; }) ? sub : 'today';
-    if (seg !== S.seg) { S.seg = seg; S.open = null; S.form = null; S.q = ''; S.box = null; }
+    if (seg !== S.seg) { S.jump = S.jump || 'top'; S.seg = seg; S.open = null; S.form = null; S.q = ''; S.box = null; }
     if (!el || !pg.contains(el)) { pg.innerHTML = '<div class="lists" id="lists"></div>'; el = pg.firstChild; last = ''; J().crm.warm(); draw(true); load(); }
     else draw(!!S.jump);
-    if (S.jump) { S.jump = false; setTimeout(function () { var o = el.querySelector('.lr.on'); if (o) o.scrollIntoView({ block: 'center' }); }, 60); }
+    if (S.jump) { var top = S.jump === 'top'; S.jump = false; if (!top) setTimeout(function () { var o = el.querySelector('.lr.on'); if (o) o.scrollIntoView({ block: 'center' }); }, 60); }
   }
-  function redraw(seg) { S.seg = seg; S.open = null; S.form = null; S.q = ''; S.box = null; draw(true); window.scrollTo(0, 0); }
 
   /* ---------- saving ---------- */
   function say(m, undo, err) { window.J8V22.toast(m, undo, err, err ? 7000 : undo ? 8000 : 3000); }
   function bad(e) { say(e && e.code === 'conflict' ? 'Someone else changed it at the same moment. Try again.' : e && e.code === 'denied' ? 'J8NIX did not allow this change. Nothing was saved.' : 'Not saved. Check the internet and try again.', null, true); }
   function put(id, patch, text, msg) {
-    var before = Object.assign({}, safe(function () { return J().crm.get(id).crm; }, {})), back = {}; Object.keys(patch).forEach(function (k) { back[k] = before[k] == null ? null : before[k]; });
-    back.h = before.h || null; back.at = before.at || null; back.ed = before.ed || null;
-    return J().crm.set(id, patch, text).then(function () { S.form = null; draw(true); say(msg || 'Saved.', function () { J().crm.set(id, back, null, true).then(function () { draw(true); say('Put back as it was.'); }, bad); }); }, function (e) { bad(e); throw e; });
+    return J().crm.set(id, patch, text).then(function (did) { if (S.form === id) S.form = null; draw(true); say(msg || 'Saved.', function () { J().crm.undo(id, did).then(function () { draw(true); say('Put back as it was.'); }, bad); }); }, function (e) { bad(e); throw e; });
+  }
+  function putP(id, patch, text, msg, form) {
+    return J().projects.setHand(id, patch, text).then(function (did) { if (form) S.form = id; else if (S.form === id) S.form = null; draw(true); say(msg || 'Saved.', function () { J().projects.undoHand(id, did).then(function () { if (form) S.form = null; draw(true); say('Put back as it was.'); }, bad); }); }, function (e) { bad(e); throw e; });
   }
   function act(a, id, b) {
     var r = safe(function () { return J().crm.get(id); }, null), x = r && look(r), k = x && (x.c.k || 'lead');
     if (a === 'open') { S.open = S.open === id ? null : id; S.form = null; S.all.h = false; draw(true); var o = el.querySelector('.lr.on'); if (o && o.getBoundingClientRect().top < 60) o.scrollIntoView({ block: 'start' }); return; }
-    if (a === 'edit') { S.form = id; draw(true); return; } if (a === 'cancel') { S.form = null; draw(true); return; }
+    if (a === 'edit') { S.form = id; draw(true); return; } if (a === 'cancel') { var cf = b.closest('form'); if (cf) drop(fkey(cf)); S.form = null; draw(true); return; }
     if (a === 'new') { S.form = 'new'; draw(true); var f = el.querySelector('form.lf input'); if (f) f.focus(); return; } if (a === 'newfile') { S.form = 'file'; draw(true); return; }
     if (a === 'fold') { S.all[id] = b.getAttribute('data-v') === '1'; draw(true); return; } if (a === 'moren') { S.all[id + ':n'] = +b.getAttribute('data-v'); draw(true); return; }
     if (a === 'all') { S.all[id] = true; draw(true); return; } if (a === 'stage') { S.box = S.box === id ? null : id; S.open = null; draw(true); return; } if (a === 'retry') { S.state = 'idle'; draw(true); load(); return; }
@@ -275,7 +286,7 @@
     }
     if (a === 'ans') put(id, { st: WARM[x.st] ? x.st : 'ans', who: 'you', due: today(), auto: null, next: 'Read the answer and reply today.' }, 'They answered', 'Saved. Now it is your move.').catch(on);
     if (a === 'no') put(id, { st: 'closed', who: 'none', due: null, auto: null, next: null, why: 'They said no' }, 'They said no', 'Closed. It stays in the list.').catch(on);
-    if (a === 'pdid') { var h = J().raw('projects')[id].hand; J().projects.setHand(id, { who: 'you', due: null, next: 'Decide the next step.' }, 'You did it: ' + (h.next || 'the next step')).then(function () { S.form = id; draw(true); say('Saved. What is the next step?'); }, function (e) { on(); bad(e); }); }
+    if (a === 'pdid') { var h = J().raw('projects')[id].hand; putP(id, { who: 'you', due: null, next: 'Decide the next step.' }, 'You did it: ' + (h.next || 'the next step'), 'Saved. What is the next step?', true).catch(on); }
   }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-l]'); if (!b || !el || !el.contains(b) || b.getAttribute('data-l') === 'q') return; act(b.getAttribute('data-l'), b.getAttribute('data-id'), b); });
   document.addEventListener('input', function (e) { if (!el || !el.contains(e.target) || e.target.getAttribute('data-l') !== 'q') return; S.q = e.target.value; S.box = null; var d = document.getElementById('lbody'); if (d) d.innerHTML = S.seg === 'files' ? fbody() : body(kind(), crm(kind()).filter(hit)); });
@@ -283,27 +294,31 @@
     var f = e.target; if (!el || !el.contains(f) || !f.getAttribute('data-f')) return; e.preventDefault(); e.stopPropagation();
     var t = f.getAttribute('data-f'), id = f.getAttribute('data-id'), v = {}, bt = f.querySelector('[type=submit]'); [].forEach.call(f.elements, function (i) { if (i.name) v[i.name] = i.value.trim(); }); bt.disabled = true;
     function on() { bt.disabled = false; } if (v.link && !link(v.link)) { on(); say('The link must start with https://', null, true); return; }
+    var fk = fkey(f), D = S.draft[fk] || {}, T = function (k) { return k in D; };   /* only what he touched is saved, so nothing another session wrote meanwhile goes back */
     if (t === 'set') {
-      var x = look(J().crm.get(id)), c = x.c, p = {}, ch = []; ['st', 'who', 'next', 'due', 'note', 'nm', 'link'].forEach(function (k) { var was = k === 'st' ? x.st : k === 'who' ? x.who : k === 'due' ? x.due : k === 'next' ? (x.next || c.next || '') : (c[k] || ''); if (v[k] !== was) p[k] = v[k] || null; });
-      if (p.st) ch.push('Stage: ' + ST[c.k || 'lead'][v.st]); if ('next' in p && v.next) ch.push('Next step: ' + v.next); if ('due' in p) ch.push(v.due ? 'Date: ' + nice(v.due) : 'No date'); if ('note' in p) ch.push('Notes changed');
-      if (p.st === 'closed') { p.who = 'none'; p.due = null; p.why = v.say || 'Closed by you'; } else if (p.st) { p.why = null; if (v.who === 'none') p.who = 'you'; }
-      if (!Object.keys(p).length && !v.say) { on(); S.form = null; draw(true); return; } if (c.auto && Object.keys(p).length) p.auto = null;
-      put(id, p, v.say || ch.join('. ') || 'Changed').catch(on);
+      var x = look(J().crm.get(id)), c = x.c, p = {}, ch = [], move = false; ['st', 'who', 'next', 'due', 'note', 'nm', 'link'].forEach(function (k) { if (T(k)) { p[k] = v[k] || null; if (/^(st|who|next|due)$/.test(k)) move = true; } });
+      if (p.nm === null) delete p.nm; if (p.st) ch.push('Stage: ' + ST[c.k || 'lead'][v.st]); if (p.next) ch.push('Next step: ' + v.next); if ('due' in p) ch.push(v.due ? 'Date: ' + nice(v.due) : 'No date'); if ('note' in p) ch.push('Notes changed');
+      if (p.st === 'closed') { p.who = 'none'; p.due = null; p.why = v.say || 'Closed by you'; } else if (p.st) { p.why = null; if (v.who === 'none' && c.st === 'closed') p.who = 'you'; }
+      if (!Object.keys(p).length && !v.say) { on(); drop(fk); S.form = null; draw(true); return; }
+      if (c.auto && (p.st || (move && !x.auto))) { p.auto = null; if (!p.st) p.st = x.st; if (!p.who || p.who === 'auto') p.who = /todo|ans|meet/.test(p.st) ? 'you' : 'them'; }   /* an email that is still going to go out stays marked so, or he could send it twice */
+      put(id, p, v.say || ch.join('. ') || 'Changed').then(function () { drop(fk); }).catch(on);
     }
     if (t === 'add') {
+      if (!T('due') && !/todo|ans|meet/.test(v.st)) v.due = '';
       var d = { k: id, nm: v.nm, role: v.role, contact: v.contact, how: v.how, cv: v.cv, product: v.product, st: v.st, next: v.next, due: v.due, link: v.link, who: /todo|ans|meet/.test(v.st) ? 'you' : v.st === 'closed' || v.st === 'won' ? 'none' : 'them' };
-      J().crm.add(d).then(function (nid) { S.form = null; S.open = nid; S.q = ''; S.box = null; draw(true); var o = el.querySelector('.lr.on'); if (o) o.scrollIntoView({ block: 'center' }); say('Added.'); },
-        function (e2) { on(); if (e2 && e2.code === 'exists') { S.form = null; S.open = e2.id; var y = look(J().crm.get(e2.id)); S.box = y.st === 'closed' || y.st === 'unk' ? null : y.st; if (!S.box) S.q = y.c.nm; draw(true); say('This one is already in your list. Here it is.'); } else bad(e2); });
+      J().crm.add(d).then(function (nid) { drop(fk); if (S.form === 'new') S.form = null; S.open = nid; S.q = ''; S.box = null; draw(true); var o = el.querySelector('.lr.on'); if (o) o.scrollIntoView({ block: 'center' }); say('Added.'); },
+        function (e2) { on(); if (e2 && e2.code === 'exists' && J().crm.get(e2.id)) { S.form = null; S.open = e2.id; S.box = null; S.q = ''; draw(true); var o2 = el.querySelector('.lr.on'); if (o2) o2.scrollIntoView({ block: 'center' }); say('This address is already in your list. Here it is. Your words are kept under Add.'); } else bad(e2); });
     }
     if (t === 'proj') {
-      var h = J().raw('projects')[id].hand, q = {}; ['st', 'next', 'who', 'due', 'g', 'note', 'dir'].forEach(function (k) { if (v[k] !== (h[k] || '')) q[k] = v[k] || null; });
-      J().projects.setHand(id, q, v.say || (q.next ? 'Next step: ' + v.next : q.st ? v.st : 'Changed')).then(function () { S.form = null; draw(true); say('Saved.'); }, function (e3) { on(); bad(e3); });
+      var q = {}; ['st', 'next', 'who', 'due', 'g', 'note', 'dir'].forEach(function (k) { if (T(k)) q[k] = v[k] || null; });
+      if (!Object.keys(q).length && !v.say) { on(); drop(fk); S.form = null; draw(true); return; }
+      putP(id, q, v.say || (q.next ? 'Next step: ' + v.next : q.st ? v.st : 'Changed')).then(function () { drop(fk); }).catch(on);
     }
-    if (t === 'file') J().projects.setFiles(files().concat([{ g: 'Mine', n: v.nm, u: v.link, at: today() }])).then(function () { S.form = null; draw(true); say('Added.'); }, function (e4) { on(); bad(e4); });
+    if (t === 'file') J().projects.addFile({ g: 'Mine', n: v.nm, u: v.link, at: today() }).then(function () { drop(fk); S.form = null; draw(true); say('Added.'); }, function (e4) { on(); bad(e4); });
   }, true);
   /* fresh every minute while the screen is open, and when he comes back to it */
-  setInterval(function () { if (el && document.body.contains(el) && !document.hidden) load(); }, 60000);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden && el && document.body.contains(el)) load(); });
+  setInterval(function () { if (!document.hidden && safe(function () { return J().status().connected; }, false)) load(); }, 60000);   /* Home shows the same records, so it stays fresh too */
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && safe(function () { return J().status().connected; }, false)) load(); });
   /* Home's short version: the first 3 moves that are his, and the way in */
   function home(chev) {
     var A = crm('lead').concat(crm('job')); if (!A.length) return ''; var M = moves(A), w = A.filter(function (x) { return x.c.k !== 'job' && WARM[x.st]; }).length;
@@ -313,5 +328,5 @@
   }
   function moves(A) { return A.filter(function (x) { return x.mine; }).sort(function (a, b) { return rank(a) - rank(b) || String(a.due || '9').localeCompare(String(b.due || '9')); }); }
   function show(seg, id) { S.seg = seg; S.open = id; S.form = null; S.q = ''; S.box = null; S.jump = true; }
-  window.J8LISTS = { VER: VER, home: home, show: show, mount: mount, redraw: redraw, seg: function () { return S.seg; }, data: function () { draw(false); }, mine: function () { return safe(function () { return count('lead') + count('job'); }, 0); } };
+  window.J8LISTS = { VER: VER, home: home, show: show, mount: mount, seg: function () { return S.seg; }, data: function () { draw(false); }, mine: function () { return safe(function () { return count('lead') + count('job'); }, 0); } };
 })();

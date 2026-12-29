@@ -67,6 +67,7 @@
 .lroad.big li.sel i{background:var(--ink);border-color:var(--ink);color:#fff}
 .lroad.big li.sel{color:var(--ink);font-weight:700}
 .lroad.big span{font-size:13px}
+.ln,.lnext,.lnote,.lwhy,.lhist,.lh b{overflow-wrap:anywhere}
 /* forms */
 .lf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 0}
 .lf.card{background:var(--card);border:1px solid var(--line-2);border-radius:var(--r);padding:16px;margin:0 0 18px}
