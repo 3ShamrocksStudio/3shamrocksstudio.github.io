@@ -66,7 +66,7 @@ function create(o) {
     G.birds = L.birds.map(u => ({ u0: u, u, y: 0, vy: 0, st: 0, t: 0 })); G.frost = L.frost.map(f => ({ u: f[0], y: f[1], got: 0 })); G.bridge = L.W.map(() => 0); G.gate = 0;
     G.cam = 0; G.cy = 0; say(G.L.go, 4); sfx('start'); if (M.words[0].he) speak(M.words[0].he);
   }
-  const W = () => L.W[G.wi], met = i => G.wi > 1 && G.M.words.slice(0, G.wi).some(q => q.word.includes(word().word[i])), ghost = i => G.mode === 'new' ? !met(i) || i === G.need && (G.help > 0 || G.stuck > 8) : G.peek > 0, word = () => G.M && G.M.words[G.wi], helping = () => G.mode === 'new' && (G.wi === 0 || G.help > 0 || G.stuck > 9) || G.help > 0 && G.mode === 'some';
+  const W = () => L.W[G.wi], met = i => G.wi > 1 && G.M.words.slice(0, G.wi).some(q => q.word.includes(word().word[i])), ghost = i => G.mode === 'new' ? !met(i) || i === G.need && (G.help > 0 || G.stuck > 8)   : G.mode === 'some' && G.peek > 0, word = () => G.M && G.M.words[G.wi], helping = () => G.mode === 'new' && (G.wi === 0 || G.help > 0 || G.stuck > 9) || G.help > 0 && G.mode === 'some';
   function say(txt, t, col) { G.note = { txt, t: t || 1.8, col: col || '#ffffff' }; if (o.announce) o.announce(txt); }
   const ICE = ['#ffffff', '#bff3ff', '#7cc8f8', '#3a86e8'], PINK = ['#ffffff', '#ffb4ec', '#ff5fc4', '#c832d0'], SNOW = ['#ffffff', '#dde4ff', '#a9b4ff'], PARTY = ['#ffffff', '#a6e6ff', '#ff5fc4', '#ffd65c'];
   function burst(u, y, n, col, sp, up, g, sz) { for (let i = 0; i < n && G.parts.length < 380; i++) { const a = RR(0, 6.28), v = RR(.25, 1) * sp; G.parts.push({ u, y, vu: Math.cos(a) * v, vy: Math.sin(a) * v - (up || 0), t: 0, l: RR(.35, .9), c: col[i % col.length], g: g === undefined ? 500 : g, s: Math.ceil(R() * (sz || 3)) }); } }
@@ -167,7 +167,7 @@ function create(o) {
     camera(dt);
   }
   const base = () => G.H > G.W ? Math.round(G.H * (G.demo ? .80 : .76)) : G.H - 68;
-  function camera(dt) { const m = G.m, W_ = G.W, at = G.state === 'win' && W_ >= 420 ? .22 : G.at || (W_ < G.H ? .27 : .40), hi = L.len - W_; G.la = lerp(G.la || 0, m.dir < 0 ? W_ * (W_ < G.H ? .3 : .16) : 0, 1 - Math.pow(.25, dt)); const t = clamp(m.u + 13 - W_ * at - G.la, 0, hi); G.cam = clamp(lerp(G.cam, t, 1 - Math.pow(.0006, dt)), 0, Math.max(0, Math.min(hi, m.u + 13 - 58))); const q = W(), wd = G.W > G.H; const ty = Math.max(clamp(-(m.y) - (base() - 128), 0, 150), q && wd && m.u > q.near - 60 ? q.up : 0); G.cy = lerp(G.cy, m.gr || ty > G.cy ? ty : G.cy, 1 - Math.pow(.05, dt)); }
+  function camera(dt) { const m = G.m, W_ = G.W, at = G.state === 'win' && W_ >= 420 ? .22 : G.at || (W_ < G.H ? .34 : .40), hi = L.len - W_; G.la = lerp(G.la || 0, m.dir < 0 ? W_ * (W_ < G.H ? .3 : .16) : 0, 1 - Math.pow(.25, dt)); const t = clamp(m.u + 13 - W_ * at - G.la, 0, hi); G.cam = clamp(lerp(G.cam, t, 1 - Math.pow(.0006, dt)), 0, Math.max(0, Math.min(hi, m.u + 13 - 58))); const q = W(), wd = G.W > G.H; const ty = Math.max(clamp(-(m.y) - (base() - 128), 0, 150), q && wd && m.u > q.near - 60 ? q.up : 0); G.cy = lerp(G.cy, m.gr || ty > G.cy ? ty : G.cy, 1 - Math.pow(.05, dt)); }
 
   /* ================= drawing ================= */
   const X = u => Math.round(G.W - (u - G.cam)); // left on screen is forward
