@@ -87,7 +87,7 @@ function create(o) {
 
   /* ---------- learning events ---------- */
   function good(ch, x, y) {
-    const s = stage(), i = G.need; G.need++; G.fly.push({ ch, x, y, t: 0, i }); const l = LET[ch]; G.card = { ch, t: 1.7, a: l[0], b: l[1] }; speak(l[2], 'he'); sfx('letter', i); if (o.announce) o.announce(l[0]);
+    const s = stage(), i = G.need; G.need++; G.note = null; G.fly.push({ ch, x, y, t: 0, i }); const l = LET[ch]; G.card = { ch, t: 1.7, a: l[0], b: l[1] }; speak(l[2], 'he'); sfx('letter', i); if (o.announce) o.announce(l[0]);
     if (G.need >= s.word.length) { G.doneT = .9; }
   }
   function finishWord() {
@@ -208,8 +208,8 @@ function create(o) {
   }
   let inpUp = false;
   function camera(dt) {
-    const m = G.m, c = G.cam; if (G.state === 'win' && G.W >= 420) G.at = .76; c.la = lerp(c.la || 0, m.dir * G.W * .10 + m.vx * .16, 1 - Math.pow(.12, dt)); const tx = clamp(m.x + 15 - G.W * (G.at || .5) + c.la, 0, W0 - G.W), by = LH * TS - G.H, lo = Math.min(0, by) - (G.at && G.W < 400 ? 70 : 0);
-    let ty = m.y + 40 - G.H * (G.aty || .64); if (!m.gr && !G.at) { const top = m.y - (G.W < 330 ? G.H * .34 : 86), low = m.y + 40 - G.H * .70; ty = top < c.y ? top : low > c.y ? low : c.y; } ty = clamp(ty, lo, by); if (inpUp && m.gr) ty = clamp(ty - 50, 0, by); c.x = lerp(c.x, tx, 1 - Math.pow(.0008, dt)); c.y = lerp(c.y, ty, 1 - Math.pow(m.gr || m.vy > 300 ? .004 : .06, dt)); c.y = clamp(c.y, lo, by);
+    const m = G.m, c = G.cam; if (G.state === 'win' && G.W >= 420) G.at = .76; c.la = lerp(c.la || 0, m.dir * G.W * .10 + m.vx * .16, 1 - Math.pow(.12, dt)); const tx = clamp(m.x + 15 - G.W * (G.at || .5) + c.la, 0, W0 - G.W), by = LH * TS - G.H, lo = Math.min(0, by) - (G.at ? (G.W < 400 ? 70 : 0) : 46);
+    let ty = m.y + 40 - G.H * (G.aty || .64); if (!m.gr && !G.at) { const top = m.y - (G.W < 330 ? G.H * .34 : 100), low = m.y + 40 - G.H * .70; ty = top < c.y ? top : low > c.y ? low : c.y; } ty = clamp(ty, lo, by); if (inpUp && m.gr) ty = clamp(ty - 50, lo, by); c.x = lerp(c.x, tx, 1 - Math.pow(.0008, dt)); c.y = lerp(c.y, ty, 1 - Math.pow(m.gr || m.vy > 300 || m.y - c.y < 98 ? .0015 : .06, dt)); c.y = clamp(c.y, lo, by);
   }
 
   /* ---------- drawing ---------- */
@@ -258,6 +258,7 @@ function create(o) {
     for (const p of (G.planks || [])) if (vis(p.x, 96)) spout(c, p.x + 45, p.y + 10, 52, p.x);
     if (!title) for (const g of G.gates) if (vis(g.x - 90, 180) && !(g.open > .35)) { spr(c, 'slab', g.x - 81, g.y - 164); const k = .5 + .5 * Math.sin(G.t * 2); lit(c, g.x, g.y - 60, 60, '#ff4fc0', .18 + .12 * k + (g.open ? .5 : 0)); }
     for (let k = 0; k < 2; k++) if (vis(k * 2656, 2656)) { const im = A.terr[k], sx = Math.max(0, cx - k * 2656), w = Math.min(W + 2, 2656 - sx); if (w > 0) c.drawImage(im, sx, Math.max(0, cy - 4), w, Math.min(H + 6, 416 - Math.max(0, cy - 4)), k * 2656 + sx, Math.max(0, cy - 4) + 4, w, Math.min(H + 6, 416 - Math.max(0, cy - 4))); }
+    if (cy < 6) for (const s of solids) if (s.ceil && vis(s.x - 20, s.w + 40)) for (let k = 0; k < 2; k++) { const x0 = Math.max(s.x - 12, k * 2656), x1 = Math.min(s.x + s.w + 12, (k + 1) * 2656), n = Math.min(150, 14 - cy); if (x1 <= x0) continue; c.save(); c.translate(0, 14); c.scale(1, -1); c.drawImage(A.terr[k], x0 - k * 2656, 10, x1 - x0, n, x0, 0, x1 - x0, n); c.restore(); }
     for (const d of LV.deco) if (vis(X(d.x) - 60, 120)) lit(c, X(d.x), Y(d.y) - 16, 70, d.c ? '#22a4ff' : '#ff2fb6', .20 + .07 * Math.sin(G.t * 1.7 + d.x));
     if (!title) entities(c, vis, cy); else titleProps(c, vis);
     // particles

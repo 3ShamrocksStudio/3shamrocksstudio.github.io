@@ -56,7 +56,7 @@ T=[
 ('alt="Trashure-Hunters logo: the monster above the game name"','alt="הלוגו של Trashure-Hunters: המפלצת מעל שם המשחק"'),
 ('alt="Chore Royale logo"','alt="הלוגו של Chore Royale"'),
 ('alt="FaiRent logo on its Highlighter yellow"','alt="הלוגו של FaiRent על צהוב מרקר"'),
-('alt="Milo, the soft white pixel-art polar bear, with a calm smile"','alt="Milo, דוב קוטב לבן ורך בפיקסלים, עם חיוך רגוע"'),
+('alt="Milo, the white pixel bear with his violet chain"','alt="Milo, הדוב הלבן בפיקסלים עם השרשרת הסגולה"'),
 ('alt="Rookie &amp; King logo"','alt="הלוגו של Rookie &amp; King"'),
 # identity
 ('<h2 class="reveal">Marks, icons and characters</h2>','<h2 class="reveal">סמלים, אייקונים ודמויות</h2>'),
