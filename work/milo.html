@@ -145,7 +145,7 @@ h2{font-size:clamp(34px,4.6vw,60px)}
   .dave{right:8px;width:calc(var(--b)*.72)}
   .say,.scene.met .say{left:20px;right:20px;top:0;bottom:auto;max-width:none;font-size:16px;line-height:1.35;padding:10px 14px 12px;min-height:66px}
   .row{gap:3px}.slots{gap:3px}
-  .tray{padding:4px 0 24px}.tray .wrap{gap:10px;padding:0 12px}
+  .tray{padding:4px 0 24px}.tray .wrap{gap:10px;padding:0;max-width:calc(var(--b)*3 + 40px)}
 }
 
 /* ── vowel marks melt ── */
@@ -374,7 +374,7 @@ input[type=range]:focus-visible{outline-color:var(--night)}
     tray.innerHTML='';shuffle((w.p+w.x).split('')).forEach(function(c){var t=document.createElement('button');t.type='button';t.className='tile';t.lang='he';t.textContent=c;t.setAttribute('aria-label',N[c]);t.addEventListener('click',function(){tap(t,c)});tray.appendChild(t)});
     if(i===0)talk('Hebrew runs '+b('right to left')+'. Start next to Mini-me and tap '+b('Shin')+', the first letter.');
     else if(w.memory)talk('One last bridge, '+b('from memory')+'. How do you spell shalom?');
-    else talk('Next word: '+b(w.t)+', '+w.e+'. The first letter goes on the right.');
+    else talk('Word '+(i+1)+' of 5 is '+b(w.t)+', '+w.e+'. The first letter goes on the right.');
     if(focus&&tray.firstChild)tray.firstChild.focus({preventScroll:true})}
   function tap(t,c){if(busy)return;var w=WORDS[i],want=w.p[k];
     if(c!==want){t.classList.remove('no');void t.offsetWidth;t.classList.add('no');
