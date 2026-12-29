@@ -4,10 +4,14 @@
 <meta name="description" content="Milo is now a playful way to learn Hebrew. A concept in development by 3Shamrocks Studio.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><link rel="canonical" href="https://3shamrocks.com/work/milo.html">
-<meta http-equiv="refresh" content="0; url=https://3shamrocks.com/work/milo.html">
+<noscript><meta http-equiv="refresh" content="0; url=https://3shamrocks.com/work/milo.html"></noscript>
 <script>
-/* the earlier prototype kept itself on people's devices: remove that copy, then open Milo's page */
-(function(){function go(){location.replace('https://3shamrocks.com/work/milo.html')}
-try{if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.filter(function(x){return x.scope===new URL('./',location.href).href}).map(function(x){return x.unregister()}))}).then(go,go);else go()}catch(e){go()}})();
+/* the earlier prototype kept itself on people's devices: remove that copy and what it saved, then open Milo's page */
+(function(){var S=new URL('./',location.href).href,left=false;
+function go(){if(!left){left=true;location.replace('https://3shamrocks.com/work/milo.html')}}
+setTimeout(go,2500);
+try{localStorage.removeItem('milo.v1')}catch(e){}
+function caches_(){return 'caches' in window?caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('milo-cache:'+S+':')===0}).map(function(k){return caches.delete(k)}))}):0}
+try{if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.filter(function(x){return x.scope===S}).map(function(x){return x.unregister()}))}).then(caches_).then(go,go);else go()}catch(e){go()}})();
 </script></head>
 <body><p><a href="https://3shamrocks.com/work/milo.html">Milo has a new page. Continue</a></p></body></html>

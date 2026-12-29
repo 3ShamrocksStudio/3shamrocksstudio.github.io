@@ -220,7 +220,7 @@ Status marks: ✅ matches (checked, date) · ⚠️ mismatch (see the note) · �
 | Home card, EN and HE | `index.html`, `he/index.html` (`milo-v3-panel-*.webp`) | ✅ 29 Dec |
 | Find your fit card | `work-with-me.html` | ✅ 29 Dec |
 | Concept Lab card | `work/concepts.html` | ✅ 29 Dec |
-| Portrait picture library | `assets/studio/mosaic/lib/085*`, `088*` | ✅ 29 Dec |
+| Portrait picture library | `assets/studio/mosaic/lib/083*` to `088*`, sources in `assets/brand-v3/milo/library/` | ✅ 29 Dec |
 | OG image | `assets/og/og-milo-v4.jpg` | ✅ 29 Dec |
 | Old prototypes | `milo-reset-preview/`, repo `milo-app` | ✅ 29 Dec, both lead to the Milo page |
 | J8NIX badge | `j8/brand/milo.png` | ✅ 14 Nov (v2 face) |
