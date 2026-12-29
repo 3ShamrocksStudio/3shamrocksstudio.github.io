@@ -208,8 +208,8 @@ function create(o) {
   }
   let inpUp = false;
   function camera(dt) {
-    const m = G.m, c = G.cam; if (G.state === 'win' && G.W >= 420) G.at = .76; c.la = lerp(c.la || 0, m.dir * G.W * .10 + m.vx * .16, 1 - Math.pow(.12, dt)); const tx = clamp(m.x + 15 - G.W * (G.at || .5) + c.la, 0, W0 - G.W), by = LH * TS - G.H, lo = Math.min(0, by) - (G.at ? (G.W < 400 ? 70 : 0) : 46);
-    let ty = m.y + 40 - G.H * (G.aty || .64); if (!m.gr && !G.at) { const top = m.y - (G.W < 330 ? G.H * .34 : 100), low = m.y + 40 - G.H * .70; ty = top < c.y ? top : low > c.y ? low : c.y; } ty = clamp(ty, lo, by); if (inpUp && m.gr) ty = clamp(ty - 50, lo, by); c.x = lerp(c.x, tx, 1 - Math.pow(.0008, dt)); c.y = lerp(c.y, ty, 1 - Math.pow(m.gr || m.vy > 300 || m.y - c.y < 98 ? .0015 : .06, dt)); c.y = clamp(c.y, lo, by);
+    const m = G.m, c = G.cam; if (G.state === 'win' && G.W >= 420) G.at = .76; c.la = lerp(c.la || 0, m.dir * G.W * .10 + m.vx * .16, 1 - Math.pow(.12, dt)); const tx = clamp(m.x + 15 - G.W * (G.at || .5) + c.la, 0, W0 - G.W), by = LH * TS - G.H, lo = Math.min(0, by) - (G.at ? (G.W < 400 ? 70 : 0) : 90);
+    let ty = m.y + 40 - G.H * (G.aty || .64); if (!m.gr && !G.at) { const top = m.y - (G.W < 330 ? G.H * .34 : 100), low = m.y + 40 - G.H * .70; ty = top < c.y ? top : low > c.y ? low : c.y; } ty = clamp(ty, lo, by); if (inpUp && m.gr) ty = clamp(ty - 50, lo, by); c.x = lerp(c.x, tx, 1 - Math.pow(.0008, dt)); c.y = lerp(c.y, ty, 1 - Math.pow(m.gr || m.vy > 300 || m.y - c.y < 98 ? .0015 : .06, dt)); if (!G.at && G.W >= 330) c.y = Math.min(c.y, m.y - 74); c.y = clamp(c.y, lo, by);
   }
 
   /* ---------- drawing ---------- */
