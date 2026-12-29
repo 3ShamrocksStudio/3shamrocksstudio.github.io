@@ -1,42 +1,45 @@
-# Milo · Brand v5 (29 December 2026)
+# Milo · Brand v6 (29 December 2026)
 
-**What it is:** a platform game that teaches Hebrew. Every letter is a block of ice. Milo runs, jumps and smashes the letters in the right order, and the word he spells opens the way.
+**Concept:** the Milo scene in the studio video of 29 December, chosen by Dave as the winning one. Same world, now playable.
+
+**What it is:** a platform game that teaches Hebrew. Milo and Mini-me run from right to left, the way Hebrew reads. Every letter is a block of ice, and the word they spell builds the way through.
 
 **For whom:** English speakers learning Hebrew and Hebrew speakers who want to play with it, from a first letter to fluent.
 
-## Milo
-- The original white pixel bear with his violet chain, sculpted once in 3D and drawn as 32-bit pixels. Every pose comes from that one model.
-- Big dark eyes with a white glint, black nose, open smile, four toes on every paw.
-- No sunglasses, no phone, no weapons, no money in his paws.
-- Scale at whole steps only. Never blur the pixels.
+## The two of them
+- **Milo:** the white polar bear with the violet knitted scarf and a pink and blue popsicle in his paw. Pixels taken from the studio video. No sunglasses, no phone, no weapons, no money in his paws.
+- **Mini-me:** always the real studio asset (`assets/studio/minime_nobg.png`), turned into pixels. Never drawn.
+- They act together: Mini-me follows in Milo's steps, points at letters, cheers, falls when a word goes wrong and comes back by balloon.
+- Scale at whole or half steps only. Never blur the pixels.
 
 ## The world
-- **Ice letters:** white carved letters in a deep blue face, frosted edge, snow on top. A letter must be readable at 38 px, and must never look like a Latin letter.
-- **Popsicles** are the reward. **Burnt popsicle sticks** with their heads on fire are the trouble. **Golden fish** are the secrets.
-- Four skies, one for each word: pink sunset, blue hour over the water, violet under the ice, orange sunrise. Aurora above, crystals in ice blue and pink, hills like frozen popsicles.
-- Light comes from the upper left, cool on top, violet in the shade. One dark outline, `#0E0820`.
+- Violet and blue aurora, ice castle on the horizon, snow on blocks of violet stone, igloo, snowy pines, striped balloon.
+- **Ice letters:** a pale ice cube seen from the side, violet frame, deep violet letter with a pink edge. A letter must be readable at 24 px. Latin sounds are never written so that they can pass for a Hebrew letter.
+- **Words do the work:** letters become the ground of a bridge, open an ice gate, or light the arch at the end.
+- **Striped popsicle:** frost shield for both, five seconds, straight through walls of ice.
+- **Trouble:** angry penguins, falling icicles, spikes of ice, a floating island that cracks on a wrong letter.
 
 ## Colour
 | Name | Hex | Use |
 |---|---|---|
-| Night | `#1A023B` | Sky, page ground |
-| Deep | `#1D0A56` | Boards and panels |
-| Violet | `#8A3BFF` | Glow, chain |
-| Pink | `#FF4FA3` | Logo, main button, hearts |
-| Pink deep | `#C2186F` | Pressed, letter name card |
-| Ice | `#5CC8FF` | Edges, second buttons |
-| Frost | `#EAFDFF` | Letters, light text |
-| Sunset | `#FF8FC8` | Horizon |
-| Ember | `#FF8A1E` | Fire and gold only |
+| Night | `#0F0A3C` | Sky, page ground |
+| Panel | `#1B1148` | Boards and cards |
+| Hill | `#3C2C8A` | Hills, stone |
+| Aurora violet | `#9A5CFF` | Glow, frames |
+| Aurora pink | `#FF5FC4` | Edges, next letter |
+| Button pink | `#D81F7C` | Main button |
+| Ice | `#5CD6FF` | Done letters, shield, second edge |
+| Frost | `#EAF6FF` | Snow, light text |
 
 ## Type
 - Headlines: **Milo Blocks** (Rubik Black cut on a pixel grid). Text: **Rubik**, English and Hebrew.
-- Ice letters and Hebrew in the game: **Secular One** (OFL), with dalet, zayin, tet, gimel and pe redrawn for clarity.
+- Letters on the ice and in the game: **Secular One** (OFL), with dalet, zayin, tet, gimel and pe redrawn for clarity.
 
 ## Teaching rules
-1. The word is the way through: a gate, a crossing, a tunnel. Never a quiz on top of a game.
-2. New players see the letter as a shadow, its name and its sound. Readers see the word in Latin letters. Fluent players get a riddle in Hebrew and look-alike letters.
-3. A wrong letter costs little and says which letter it was.
-4. Nothing is written that a Hebrew speaker would correct.
+1. The word is the way through. Never a quiz on top of a game.
+2. New players see a new letter as a shadow with its name and sound. When it returns, they get only the sound. Readers see the word once, then spell it. Fluent players get a clue in Hebrew and letters that sound or look alike.
+3. A finished word is shown large, with vowel marks, syllables, picture and meaning.
+4. The right sound in the wrong shape (a regular mem at the end of a word) is a lesson, never a mistake.
+5. Nothing is written that a Hebrew speaker would correct.
 
 © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.

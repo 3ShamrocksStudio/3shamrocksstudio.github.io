@@ -211,18 +211,18 @@ Status marks: ✅ matches (checked, date) · ⚠️ mismatch (see the note) · �
 - **Owner seat:** CPO (Products lab) · **Last synced:** 29 Dec 2026
 - **What it is:** an interactive platform game that teaches Hebrew, for English speakers and for Hebrew speakers, beginners to fluent (Dave, 29 Dec). Never emotional support, breathing, crisis help or therapy.
 - **Source of truth:** `assets/brand-v3/milo/BRAND.md`, the game in `assets/work/milo-game/`, the page `work/milo.html`.
-- **Character:** the original white pixel bear with the violet chain, sculpted in 3D and drawn as pixels. No sunglasses.
+- **Characters:** the white polar bear with the violet scarf and popsicle, from the studio video of 29 Dec that Dave chose, and Mini-me from the real studio asset, never drawn. No sunglasses.
 - **Logo:** Milo in pink popsicle ice with snow on top and an ice cube for the i dot: `assets/brand-v3/milo/library/milo-086.png` (night), `milo-087.png` (sunset).
-- **Colour / type:** night `#1A023B`, deep `#1D0A56`, violet `#8A3BFF`, pink `#FF4FA3`, pink deep `#C2186F`, ice `#5CC8FF`, frost `#EAFDFF`, sunset `#FF8FC8`. Headlines Milo Blocks, text Rubik, Hebrew letters in the ice Secular One (OFL, dalet, zayin, tet, gimel and pe redrawn for clarity).
+- **Colour / type:** night `#0F0A3C`, panel `#1B1148`, hill `#3C2C8A`, aurora violet `#9A5CFF`, aurora pink `#FF5FC4`, button pink `#D81F7C`, ice `#5CD6FF`, frost `#EAF6FF`. Headlines Milo Blocks, text Rubik, Hebrew letters in the ice Secular One (OFL, dalet, zayin, tet, gimel and pe redrawn for clarity).
 
 | Surface | Where | Status |
 |---|---|---|
 | Portfolio page with the game | `work/milo.html` | 29 Dec, waits for Dave |
-| Home card, EN and HE | `index.html`, `he/index.html` (`milo-v4-panel-*.webp`) | 29 Dec, waits for Dave |
+| Home card, EN and HE | `index.html`, `he/index.html` (`milo-v6-panel-*.webp`) | 29 Dec, waits for Dave |
 | Find your fit card | `work-with-me.html` | 29 Dec, waits for Dave |
 | Concept Lab card | `work/concepts.html`, `assets/studio/concepts/milo.webp` | 29 Dec, waits for Dave |
 | Portrait picture library | `assets/studio/mosaic/lib/083*` to `088*`, sources in `assets/brand-v3/milo/library/` | 29 Dec, waits for Dave |
-| OG image | `assets/og/og-milo-v5.jpg` | 29 Dec, waits for Dave |
+| OG image | `assets/og/og-milo-v6.jpg` | 29 Dec, waits for Dave |
 | Old prototypes | `milo-reset-preview/` leads to the Milo page; repo `milo-app` follows on the go-live day | 29 Dec, waits for Dave |
 | J8NIX badge | `j8/brand/milo.png` | 14 Nov (v2 face), update after go-live |
 | Brand file | `assets/brand-v3/milo/BRAND.md` | 29 Dec |

@@ -5,7 +5,7 @@ const img=s=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror
 /* a recorded run, played back through the real engine */
 let shared=null;const mkc=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
 function load(base,ext,q,tick){if(shared)return shared;const t=tick||(x=>x);return shared=Promise.all(['atlas','far','ground','font_s','font_m','font_l'].map(n=>t(img(base+'assets/'+n+'.png'+q)))).then(([ai,far,ground,s,m,l])=>({atlas:MILO_DATA.atlas,atlasImg:ai,far,ground,fonts:{s,m,l}}));}
-function replay(A,mode,from,to,W,H,at){const g=MiloGame.create({assets:A,makeCanvas:mkc}),G=g.G,seq=[];for(const[a,n]of MILO_ROUTES[mode])for(let i=0;i<n;i++)seq.push(a);g.resize(W,H);g.start(mode);if(at)G.at=at;let i=0;const one=()=>{const a=seq[i++]||[0,0];g.raw(1/120,{left:a[0]>0,right:a[0]<0,jump:a[1]===1});};const end=Math.min(to*120,seq.length+240);while(i<from*120)one();const s0=g.snap(),i0=i;let acc=0;return{g,step(dt){acc+=dt;while(acc>1/120){one();acc-=1/120;if(i>=end){g.restore(s0);g.resize(W,H);i=i0;}}},size(w,h){W=w;H=h;g.resize(w,h);}};}
+function replay(A,mode,from,to,W,H,at){const g=MiloGame.create({assets:A,makeCanvas:mkc}),G=g.G,seq=[];for(const[a,n]of MILO_ROUTES[mode])for(let i=0;i<n;i++)seq.push(a);g.resize(W,H);g.start(mode);if(at){G.at=at;G.demo=1;}let i=0;const one=()=>{const a=seq[i++]||[0,0];g.raw(1/120,{left:a[0]>0,right:a[0]<0,jump:a[1]===1});};const end=Math.min(to*120,seq.length+240);while(i<from*120)one();const s0=g.snap(),i0=i;let acc=0;return{g,step(dt){acc+=dt;while(acc>1/120){one();acc-=1/120;if(i>=end){g.restore(s0);g.resize(W,H);i=i0;}}},size(w,h){W=w;H=h;g.resize(w,h);}};}
 window.MiloReplay={load,replay};
 window.MiloMount=async function(host,base){
  base=base||'';const ext=host.dataset.ext||'png';
@@ -17,7 +17,7 @@ window.MiloMount=async function(host,base){
  const A=await load(base,ext,q,ld),g=MiloGame.create({assets:A,makeCanvas:mkc,audio:window.MiloAudio,announce:t=>{live.textContent=t;}}),G=g.G;let demo=null;
  host.game=g;host.classList.add('mg-ready');
  const inp={left:false,right:false,jump:false,down:false,up:false};let scale=1,dpr=1;
- function size(){const r=cv.getBoundingClientRect();dpr=window.devicePixelRatio||1;const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(!w||!h)return;const wide=w>h*1.1;scale=Math.max(1,wide?Math.round(h/272):Math.round(w/272));if(h/scale>(wide?410:640))scale=Math.ceil(h/(wide?410:640));const W=Math.ceil(w/scale),H=Math.ceil(h/scale);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;g.resize(W,H);if(G.state==='title'){ctx.fillStyle='#0a0636';ctx.fillRect(0,0,W,H);}g.draw(ctx);}}
+ function size(){const r=cv.getBoundingClientRect();dpr=window.devicePixelRatio||1;const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(!w||!h)return;const wide=w>h*1.1;scale=Math.max(1,wide?Math.round(h/272):dpr>=2?Math.round(w/330*2)/2:Math.round(w/272));if(h/scale>(wide?410:640))scale=Math.ceil(h/(wide?410:640));const W=Math.ceil(w/scale),H=Math.ceil(h/scale);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;g.resize(W,H);if(G.state==='title'){ctx.fillStyle='#0a0636';ctx.fillRect(0,0,W,H);}g.draw(ctx);}}
  size();new ResizeObserver(size).observe(cv);
  const ids=['new','some','fluent'];
  function go(id){MiloAudio.init();if(id==='again'){g.title();ui();return;}g.start(id);ui();const b=host.getBoundingClientRect();if(b.bottom>innerHeight+2||b.top<0)host.scrollIntoView({block:b.height>innerHeight-70?'start':'end',behavior:'instant'});cv.focus({preventScroll:true});}
