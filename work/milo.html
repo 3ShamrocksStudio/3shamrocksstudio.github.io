@@ -44,6 +44,7 @@ h1,h2{text-shadow:0 .035em 0 #d9e9ff,0 .07em 0 #8fbcff,0 .105em 0 #3a55d8,0 .14e
 /* the game */
 #game{height:calc(100vh - 60px);height:calc(100svh - 60px);min-height:420px}
 @media(max-width:700px) and (orientation:portrait){#game{height:calc(100svh - 60px);max-height:900px}}
+@media(max-height:520px) and (orientation:landscape){#game{height:100vh;height:100svh;min-height:0}}
 /* down through the ice */
 .ledge{height:128px;margin-top:-4px;background:url(../assets/work/milo-game/ledge.png) 50% 0/auto 128px repeat-x;image-rendering:pixelated;position:relative;z-index:2}
 .ice{background:#14309c url(../assets/work/milo-game/wall.png) 50% 0/1536px auto repeat-x;image-rendering:pixelated;position:relative}

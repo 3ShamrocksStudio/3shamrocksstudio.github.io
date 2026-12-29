@@ -11,7 +11,7 @@ window.MiloMount=async function(host,base){
  base=base||'';const ext=host.dataset.ext||'png';
  host.innerHTML='<canvas class="mg-c" tabindex="0" role="application" aria-label="Milo, a Hebrew platform game. Arrow keys move, Space jumps, Down smashes ice, P pauses, M mutes."></canvas><div class="mg-load"><i></i></div><p class="mg-sr" aria-live="polite"></p>'+
  '<div class="mg-top"><button type="button" class="mg-b" data-a="mute" aria-label="Sound on or off"></button><button type="button" class="mg-b" data-a="pause" aria-label="Pause"></button><button type="button" class="mg-b" data-a="full" aria-label="Full screen"></button></div>'+
- '<div class="mg-pad" aria-hidden="true"><div class="mg-lr"><b data-k="left"></b><b data-k="right"></b></div><div class="mg-ab"><b data-k="down"></b><b data-k="jump"></b></div></div>';
+ '<div class="mg-pad"'+(location.hash==='#touch'?'':' aria-hidden="true"')+'><div class="mg-lr"><b data-k="left" role="button" aria-label="Left"></b><b data-k="right" role="button" aria-label="Right"></b></div><div class="mg-ab"><b data-k="down" role="button" aria-label="Smash"></b><b data-k="jump" role="button" aria-label="Jump"></b></div></div>';
  const cv=host.querySelector('.mg-c'),live=host.querySelector('.mg-sr'),ctx=cv.getContext('2d',{alpha:false}),bar=host.querySelector('.mg-load i');let n=0;const ld=async p=>{const r=await p;bar.style.width=(++n/8*100)+'%';return r;};
  const q='?v='+(host.dataset.v||V);
  const A=await load(base,ext,q,ld),g=MiloGame.create({assets:A,level:MILO_DATA.level,makeCanvas:mkc,audio:window.MiloAudio,announce:t=>{live.textContent=t;}}),G=g.G;let demo=null;
@@ -20,7 +20,7 @@ window.MiloMount=async function(host,base){
  function size(){const r=cv.getBoundingClientRect();dpr=window.devicePixelRatio||1;const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(!w||!h)return;const wide=w>h*1.1;scale=Math.max(1,wide?Math.round(h/272):Math.round(w/272));if(h/scale>(wide?410:640))scale=Math.ceil(h/(wide?410:640));const W=Math.ceil(w/scale),H=Math.ceil(h/scale);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;g.resize(W,H);}}
  size();new ResizeObserver(size).observe(cv);
  const ids=['new','some','fluent'];
- function go(id){MiloAudio.init();if(id==='again'){g.title();ui();return;}g.start(id);ui();cv.focus({preventScroll:true});}
+ function go(id){MiloAudio.init();if(id==='again'){g.title();ui();return;}g.start(id);ui();const b=host.getBoundingClientRect();if(b.bottom>innerHeight+2||b.top<0)host.scrollIntoView({block:b.height>innerHeight-70?'start':'end',behavior:'instant'});cv.focus({preventScroll:true});}
  function ui(){host.dataset.state=G.state;host.querySelector('[data-a=pause]').classList.toggle('on',G.state==='pause');host.querySelector('[data-a=mute]').classList.toggle('on',!MiloAudio.on);}
  const K={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'jump',ArrowUp:'jump',KeyW:'jump',KeyZ:'jump',ArrowDown:'down',KeyS:'down',KeyE:'up',ShiftLeft:'up'};
  cv.addEventListener('keydown',e=>{MiloAudio.init();const k=K[e.code];if(G.state==='title'){if(e.code==='ArrowDown'||e.code==='ArrowUp'){G.sel=(G.sel+(e.code==='ArrowDown'?1:2))%3;MiloAudio.sfx('soft');e.preventDefault();return;}if(e.code==='Enter'||e.code==='Space'){go(ids[G.sel]);inp.jump=false;e.preventDefault();return;}if(/^Digit[123]$/.test(e.code)){go(ids[+e.code[5]-1]);return;}}

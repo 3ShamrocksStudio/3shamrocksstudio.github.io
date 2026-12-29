@@ -352,7 +352,7 @@ function create(o) {
     lit(c, mid, ly + 62, 110, '#8a3bff', .55); spr(c, 'logo', mid - 124, ly + b);
     text(c, 'Learn Hebrew. Break the ice.', mid, ly + 116, 's', '#ffffff', 'c');
     const ids = ['new', 'some', 'fluent'], bw = 150, y0 = ly + 138; ids.forEach((k, i) => button(c, k, mid - bw / 2, y0 + i * 30, bw, 26, MODES[k].name, G.sel === i));
-    if (!n || H > 330) text(c, G.touch ? 'Pick your level' : 'Arrows and Enter, or tap', mid, Math.min(H - 18, y0 + 92), 's', '#cdefff', 'c');
+    if (!n) text(c, G.touch ? 'Pick your level' : 'Arrows and Enter, or tap', mid, Math.min(H - 18, y0 + 92), 's', '#cdefff', 'c');
   }
 
   /* ---------- what the page calls ---------- */
