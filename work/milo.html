@@ -76,10 +76,10 @@ h2{font-size:clamp(34px,4.6vw,60px)}
 /* ── the bridge ── */
 .play{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,var(--night2),var(--night) 45%,#33106E 78%);display:flex;flex-direction:column;min-height:min(calc(100svh - 56px),900px);--b:clamp(56px,7.6vw,104px)}
 .play canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 56px;align-items:start;padding-top:clamp(20px,4.6vh,48px)}
-.top h1{font-size:clamp(37px,5.9vw,80px);line-height:1.06}
-.top .lede{margin-top:16px}
-.top .wm{height:clamp(30px,4.4vw,58px);width:auto;margin-bottom:clamp(10px,1.6vw,20px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 56px;align-items:start;padding-top:clamp(20px,3.6vh,48px)}
+.top h1{font-size:clamp(37px,min(5.6vw,8vh),80px);line-height:1.06}
+.top .lede{margin-top:14px;max-width:660px}
+.top .wm{height:clamp(30px,min(3.6vw,5.6vh),56px);width:auto;margin-bottom:clamp(10px,1.3vw,18px)}
 .sign{position:relative;width:310px;padding:18px 22px 20px;background:linear-gradient(#fff 0 0) 0 0/100% 10px no-repeat,var(--ice);color:var(--night);clip-path:var(--notch);display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 14px}
 .sign .n{font-size:58px;line-height:1.25;grid-column:1/-1;text-align:center;min-height:72px}
 .sign.hide .n{color:var(--ice3)}
@@ -122,7 +122,7 @@ h2{font-size:clamp(34px,4.6vw,60px)}
 .say b{font-weight:800}
 .scene.go .say{opacity:0}
 .scene.met .say{left:calc(max(-6px,50% - 640px) + var(--b)*4.15 + 10px)}
-.tray{position:relative;background:var(--sea);padding:6px 0 30px}
+.tray{position:relative;background:var(--sea);padding:4px 0 24px}
 .tray .wrap{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;min-height:calc(var(--b) + 6px)}
 .tile{width:var(--b);height:var(--b);display:grid;place-items:center;font:900 calc(var(--b)*.62)/1 var(--disp);color:var(--night);clip-path:var(--notch);transition:translate .2s var(--out);animation:float 4s ease-in-out infinite}
 .tile:nth-child(even){animation-delay:-2s}
@@ -252,7 +252,7 @@ input[type=range]:focus-visible{outline-color:var(--night)}
   <div>
    <img class="wm" src="../assets/work/milo/milo-wordmark-clear.webp" alt="Milo" width="498" height="197" fetchpriority="high">
    <h1>Learning Hebrew is cool</h1>
-   <p class="lede">Milo is a polar bear who makes learning Hebrew a game, for kids and grown-ups. Build a word out of ice and cross over to him.</p>
+   <p class="lede">Milo is a polar bear who makes learning Hebrew a game, for kids and grown-ups. Build a word out of ice and cross over.</p>
   </div>
   <div class="sign" id="sign">
    <span class="n he" lang="he" id="wn">שָׁלוֹם</span>
