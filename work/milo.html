@@ -21,7 +21,7 @@
      Source object: the level itself. The page starts at the game, then goes down through the ice and under the water to the sea floor.
      Words: Dave's own brief, 29 Dec 2026 ("fun, cool, and unorthodox", "interactive, fun, challenging, and educating").
      Everything that moves here is the real game engine playing back a recorded run, not a video. -->
-<link rel="stylesheet" href="../assets/work/milo-game/game.css?v=5">
+<link rel="stylesheet" href="../assets/work/milo-game/game.css?v=6">
 <style>
 @font-face{font-family:"Milo Blocks";src:url(../assets/work/milo-game/fonts/milo-blocks.woff2) format("woff2");font-weight:900;font-display:swap}
 @font-face{font-family:"Rubik";src:url(../assets/work/milo-game/fonts/rubik-la.woff2) format("woff2");font-weight:400 900;font-display:swap}
@@ -115,7 +115,7 @@ footer{background:var(--ink);padding:26px 0 38px;font-size:15px}footer .w{displa
  <div class="mo" id="way" role="tabpanel" aria-labelledby="t0"><div class="scr"><canvas id="waycv" aria-label="The same place in the level, with the help each player gets"></canvas></div><div aria-live="polite"><h3 id="wayh"></h3><p id="wayp"></p></div></div>
 </div></section>
 <div class="band b3" style="--c:#171f8c" aria-hidden="true"></div>
-<section class="abc"><div class="w"><h2>All 22 letters are in the ice</h2><p class="txt">Press one to see its name and the sound it makes.</p><ul class="shelf" id="shelf"></ul><p class="say" id="say" aria-live="polite"></p></div></section>
+<section class="abc"><div class="w"><h2>All 22 letters are in the ice</h2><p class="txt">Press one to see its name and the sound it makes. Five of them take another shape at the end of a word, and level 1 leaves those for later.</p><ul class="shelf" id="shelf"></ul><p class="say" id="say" aria-live="polite"></p></div></section>
 <div class="band b4" style="--c:#231272" aria-hidden="true"></div>
 <section class="floor"><div class="w rew"><div class="txt"><h2>Next up, real rewards</h2><p>Milo collects popsicles inside the game. The next step in the works lets a parent turn them into something real: they choose the reward, set how many popsicles it takes, and approve it when their child gets there.</p><p>Level 1 is playable today. The rest of Milo is a concept in development.</p></div>
  <div class="art" aria-hidden="true"><img class="pix" src="../assets/work/milo-game/trophy.png" alt="" style="right:4%;width:min(44%,250px)"><img class="pix" src="../assets/work/milo-game/milo-win.png" alt="" style="left:2%;width:min(58%,330px)"></div></div><div class="ground" aria-hidden="true"></div></section>
@@ -123,23 +123,23 @@ footer{background:var(--ink);padding:26px 0 38px;font-size:15px}footer .w{displa
 </main>
 <nav class="more" aria-labelledby="mh"><div class="w"><h2 id="mh">More work</h2><ul><li><a href="shomer.html">SH&#10017;MER</a></li><li><a href="healthtech.html">HealthTech</a></li><li><a href="lickpick.html">LickPick</a></li><li><a href="trashure-hunters.html">Trashure Hunters</a></li><li><a href="chore-royale.html">Chore Royale</a></li><li><a href="fairent.html">FaiRent</a></li><li><a href="milo.html" aria-current="page">Milo</a></li><li><a href="rk.html">R&amp;K</a></li><li><a href="../#work">All work</a></li></ul></div></nav>
 <footer><div class="w"><img src="../assets/studio/3shamrocks.png" alt="3Shamrocks Studio" width="905" height="133" loading="lazy"><span>&copy; 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</span><span><a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a><a href="https://www.linkedin.com/in/davemarkovich/" target="_blank" rel="noopener">LinkedIn</a><a href="../a11y/accessibility-statement.html">Accessibility statement</a></span></div></footer>
-<script src="../assets/work/milo-game/assets/data.js?v=5"></script>
-<script src="../assets/work/milo-game/routes.js?v=5"></script>
-<script src="../assets/work/milo-game/game.js?v=5"></script>
-<script src="../assets/work/milo-game/audio.js?v=5"></script>
-<script src="../assets/work/milo-game/shell.js?v=5"></script>
+<script src="../assets/work/milo-game/assets/data.js?v=6"></script>
+<script src="../assets/work/milo-game/routes.js?v=6"></script>
+<script src="../assets/work/milo-game/game.js?v=6"></script>
+<script src="../assets/work/milo-game/audio.js?v=6"></script>
+<script src="../assets/work/milo-game/shell.js?v=6"></script>
 <script>
 (function(){'use strict';
 var B='../assets/work/milo-game/',host=document.getElementById('game'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 MiloMount(host,B).then(function(){
  document.querySelector('[data-play]').addEventListener('click',function(e){e.preventDefault();host.scrollIntoView({behavior:calm?'auto':'smooth'});host.querySelector('canvas').focus({preventScroll:true})});
- return MiloReplay.load(B,'png','?v=5');
+ return MiloReplay.load(B,'png','?v=6');
 }).then(function(A){
  /* the demo screens: the same engine replaying a recorded run, only while they are on screen */
  var list=[];function fit(cv){var r=cv.getBoundingClientRect(),w=r.width<520?Math.max(300,Math.round(r.width)):Math.max(400,Math.round(r.width/Math.max(1,Math.round(r.width/420)))),h;w=Math.min(r.width/r.height>2?660:520,Math.max(w,r.width/r.height>2&&r.width>700?620:0));h=Math.round(w*r.height/r.width);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}return[w,h]}
  function add(cv,mode,from,to){var o={cv:cv,x:cv.getContext('2d'),on:false,mode:mode,from:from,to:to,r:null};list.push(o);new IntersectionObserver(function(e){o.on=e[0].isIntersecting},{rootMargin:'80px'}).observe(cv);return o}
  document.querySelectorAll('[data-demo]').forEach(function(cv){add(cv,cv.dataset.demo,+cv.dataset.from,+cv.dataset.to)});
- var way=add(document.getElementById('waycv'),'new',2.6,2.7),W={new:['Milo shows you the letter','The next letter sits in its slot like a shadow, with its name and its sound. Match the shape, hear the word, and it starts to stick.'],some:['You sound it out','You get the word in English and how it sounds. The slots are empty, so which letters it takes is up to you.'],fluent:['Spelling, at speed','A clue in Hebrew, no slots filled in, and letters that sound the same standing side by side: kaf or kof, tet or tav. The ice sinks under you too.']};
+ var way=add(document.getElementById('waycv'),'new',2.6,2.7),W={new:['Milo shows you the letter','The next letter sits in its slot like a shadow, with its name and its sound. Match the shape, hear the word, and it starts to stick.'],some:['You sound it out','You get the word in English and how it sounds. The spelling flashes past once, then the slots go empty and the letters are up to you.'],fluent:['Spelling, at speed','A clue in Hebrew, no slots filled in, and letters that sound the same standing side by side: kaf or kof, tet or tav. The ice sinks under you too.']};
  function pick(m){way.mode=m;way.r=null;document.getElementById('wayh').textContent=W[m][0];document.getElementById('wayp').textContent=W[m][1];document.querySelectorAll('.tab').forEach(function(t){var s=t.dataset.m===m;t.setAttribute('aria-selected',s);t.tabIndex=s?0:-1;if(s)document.getElementById('way').setAttribute('aria-labelledby',t.id)})}
  var tabs=[].slice.call(document.querySelectorAll('.tab'));tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(t.dataset.m)});t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?2:0;if(d){var n=tabs[(i+d)%3];n.focus();pick(n.dataset.m)}})});pick('new');
  var last=0;(function loop(t){var dt=Math.min(.05,(t-last)/1000||0);last=t;list.forEach(function(o,i){if(!o.on&&(o.first||t<900+i*500))return;o.first=true;var s=fit(o.cv);if(!o.r||o.w!==s[0]||o.h!==s[1]){o.r=MiloReplay.replay(A,o.mode,o.from,o===way?o.from+1.6:o.to,s[0],s[1]);o.w=s[0];o.h=s[1];o.drawn=false}if(calm){if(!o.drawn){o.r.g.draw(o.x);o.drawn=true}return}o.r.step(dt);o.r.g.draw(o.x)});requestAnimationFrame(loop)})(0);

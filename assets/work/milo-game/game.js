@@ -26,9 +26,10 @@ const MODES = {
     { word: 'קוטב', say: 'קוֹטֶב', he: 'קצה העולם, הכי קר שיש', cubes: 'כקתוטעב' }, { word: 'קרח', say: 'קֶרַח', he: 'מים שקפאו', opts: ['כק', 'רע', 'כח'] },
     { word: 'כפור', say: 'כְּפוֹר', he: 'מכסה את הדשא בבוקר קר', cubes: 'קכבפור' }, { word: 'ארטיק', say: 'אַרְטִיק', he: 'קר, מתוק ועל מקל', cubes: 'תאטכירקע' }] }
 };
-const T = { en: { next: 'Next', say: 'say', opens: 'The gate is open', find: 'Break the ice letters in order', bump: 'Jump up into the letters, in order', step: 'Step on the right letters', order: 'Good letter, but not its turn yet', wrong: 'Not this one', back: 'Back you go', done: 'Level 1 cleared', time: 'Time', pops: 'Popsicles', fish: 'Golden fish', slips: 'Wrong letters', again: 'Play again', pause: 'Paused', go: 'Press to go on', smash: 'Jump, then press down to smash the ice' },
-  he: { next: 'הבאה', say: '', opens: 'השער נפתח', find: 'שוברים את האותיות לפי הסדר', bump: 'קופצים ושוברים את האותיות, לפי הסדר', step: 'קופצים על האותיות הנכונות', order: 'אות נכונה, אבל לא עכשיו', wrong: 'זאת לא האות', back: 'שוב מהנקודה האחרונה', done: 'סיימת את שלב 1', time: 'זמן', pops: 'ארטיקים', fish: 'דגי זהב', slips: 'טעויות', again: 'עוד סיבוב', pause: 'הפסקה', go: 'לחצו כדי להמשיך', smash: 'קופצים ולוחצים למטה כדי לשבור' } };
+const T = { en: { opens: 'The gate is open', find: 'Break the ice letters in order', bump: 'Jump up into the letters, in order', step: 'Step on the right letters', order: 'Good letter, but not its turn yet', wrong: 'Not this one', first: 'Finish the word before this one first', back: 'Back you go', done: 'Level 1 cleared', time: 'Time', pops: 'Popsicles', fish: 'Golden fish', slips: 'Wrong letters', again: 'Play again', pause: 'Paused', go: 'Press to go on', smash: 'Jump, then press down to smash the ice' },
+  he: { opens: 'השער נפתח', find: 'שוברים את האותיות לפי הסדר', bump: 'קופצים ושוברים את האותיות, לפי הסדר', step: 'קופצים על האותיות הנכונות', order: 'אות נכונה, אבל לא עכשיו', wrong: 'זאת לא האות הנכונה', first: 'קודם מסיימים את המילה הקודמת', back: 'ממשיכים מהנקודה האחרונה', done: 'סיימת את שלב 1', time: 'זמן', pops: 'ארטיקים', fish: 'דגי זהב', slips: 'טעויות', again: 'עוד סיבוב', pause: 'הפסקה', go: 'לחיצה אחת וממשיכים', smash: 'קופצים ולוחצים למטה כדי לשבור' } };
 
+const NEXT = { new: 'some', some: 'fluent' };
 /* ---------- the level ---------- */
 const PLACES = {
   s0: [[7.4, 5.5], [10.6, 5.5], [15.9, 7.0], [18.2, 7.0], [27, 9.0], [31.3, 5.5], [39.4, 5.9]],
@@ -62,13 +63,13 @@ function create(o) {
 
   /* ---------- set up a run ---------- */
   function start(mode) {
-    const M = MODES[mode]; G.mode = mode; G.at = 0; G.M = M; G.L = T[M.ui]; G.state = 'play'; G.time = 0; G.slips = 0; G.pops = 0; G.stage = 0; G.need = 0; G.maxH = M.hearts; G.hearts = M.hearts; G.parts = []; G.fly = []; G.card = null; G.note = null; G.freeze = 0; G.wait = 0;
+    const M = MODES[mode]; G.mode = mode; G.at = 0; G.M = M; G.L = T[M.ui]; G.state = 'play'; G.hits = {}; G.time = 0; G.slips = 0; G.pops = 0; G.stage = 0; G.need = 0; G.maxH = M.hearts; G.hearts = M.hearts; G.parts = []; G.fly = []; G.card = null; G.note = null; G.freeze = 0; G.wait = 0;
     G.m = { x: X(2.2), y: Y(3) - 72, w: 30, h: 72, vx: 0, vy: 0, dir: 1, gr: true, coy: 0, buf: 0, an: 'idle', ft: 0, inv: 0, hurt: 0, slam: 0, safe: [X(2.2), Y(3)], ck: [X(2.2), Y(3)], land: 0, look: 0, ride: null, jumpHeld: false, squash: 0 };
     G.cubes = [];
     ['s0', null, 's2', 's3'].forEach((k, st) => { if (k) PLACES[k].forEach((p, i) => G.cubes.push({ x: X(p[0]) - 19, y: Y(p[1]) - 38, w: 38, h: 38, ch: M.stages[st].cubes[i], st, hit: 0, bad: 0, cd: 0, seed: i * 1.7, gone: false })); });
     G.floes = []; const B = BRIDGE, bs = M.stages[1];
     B.cols.forEach((c, i) => [0, 1].forEach(j => G.floes.push({ col: i, x: X(c) - 32, y0: Y(B.tops[i][j]), y: Y(B.tops[i][j]), w: 65, h: 39, ch: bs.opts[i][j], ok: bs.opts[i][j] === bs.word[i], crack: 0, gone: 0, sink: 0, low: B.tops[i][j] < 2.8, hang: B.tops[i][j] > 4, lit: false, seed: i + j * 2 })));
-    G.floes.push({ col: 3, x: X(B.end) - 32, y0: Y(2.5), y: Y(2.5), w: 65, h: 39, ch: '', ok: true, crack: 0, gone: 0, sink: 0, low: true, safe: true, lit: true, seed: 5 });
+    G.floes.push({ col: 3, x: X(B.end) - 32, y0: Y(2.5), y: Y(2.5), w: 65, h: 39, ch: '', ok: true, crack: 0, gone: 0, sink: 0, low: true, safe: true, lit: false, seed: 5 });
     G.gates = GATES.map(g => ({ x: X(g[0]), y: Y(g[1]), st: g[2], open: 0 }));
     G.embers = EMBERS.concat(mode === 'fluent' ? EMBERS_HARD : []).map((e, i) => ({ x: X((e[0] + e[1]) / 2), y: Y(e[2]), a: X(e[0]), b: X(e[1]), d: i % 2 ? 1 : -1, v: (30 + (i % 3) * 8) * M.ember, dead: 0, t: i * .3 }));
     G.icicles = ICICLES.map(x => ({ x: X(x), y0: Y(8.6), y: Y(8.6), vy: 0, st: 0, t: 0 }));
@@ -102,7 +103,7 @@ function create(o) {
   function dropPops(n) { n = Math.min(n, G.pops); G.pops -= n; for (let i = 0; i < n; i++) G.parts.push({ x: G.m.x + 15, y: G.m.y + 10, vx: RR(-120, 120), vy: RR(-280, -160), t: 0, l: .9, c: 'pop', g: 700, s: 1 }); }
   function hitCube(c) {
     if (c.cd > 0 || c.gone) return; c.cd = .35; c.hit = .22; const s = stage();
-    if (!s || c.st !== G.stage || G.need >= s.word.length) { sfx('bonk'); return; }
+    if (!s || c.st !== G.stage || G.need >= s.word.length) { if (s && c.st > G.stage) say(G.L.first, 2, '#bff3ff'); sfx('bonk'); return; }
     if (c.ch === s.word[G.need]) { c.gone = true; burst(c.x + 19, c.y + 19, 34, ICE, 230, 90, 700, 5); G.shake = 6; G.freeze = .06; sfx('smash'); good(c.ch, c.x + 19, c.y + 19); }
     else if (s.word.indexOf(c.ch, G.need) >= 0) bad(c, 'order'); else { bad(c); }
   }
@@ -131,7 +132,7 @@ function create(o) {
     if (m.ride) { m.x += m.ride.dx || 0; m.y += m.ride.dy || 0; }
     const B = boxes(); m.x += m.vx * dt; m.x = clamp(m.x, 4, W0 - m.w - 4);
     for (const b of B) if (!b.one && over(m, b)) { if (m.y + m.h - b.y < 9 && m.vy >= 0) { m.y = b.y - m.h; continue; } if (m.x + m.w / 2 < b.x + b.w / 2) m.x = b.x - m.w; else m.x = b.x + b.w; m.vx = 0; }
-    const py = m.y + m.h, was = m.gr; m.y += m.vy * dt; m.gr = false; m.ride = null;
+    let back = false; const py = m.y + m.h, was = m.gr; m.y += m.vy * dt; m.gr = false; m.ride = null;
     for (const b of B) {
       if (!over(m, b) && !(m.vy >= 0 && m.x < b.x + b.w && m.x + m.w > b.x && Math.abs(m.y + m.h - b.y) < .01)) continue;
       if (b.one) { if (m.vy >= 0 && py <= b.y + 6 + Math.max(0, -(b.dy || 0)) + Math.abs(b.dy || 0)) landOn(b); }
@@ -139,21 +140,24 @@ function create(o) {
       else if (m.vy < 0 && m.y > b.y) { m.y = b.y + b.h; m.vy = 40; if (b.ch) { hitCube(b); m.bump = .16; } else sfx('bonk'); }
     }
     if (m.gr && !was) { m.land = .10; if (Math.abs(m.x - m.lx) > 0) burst(m.x + 15, m.y + m.h, 5, SNOW, 70, 14, 260, 3); sfx('land'); }
-    m.lx = m.x; m.bump = (m.bump || 0) - dt;
+    m.lx = m.x; m.bump = (m.bump || 0) - dt; if (back) { respawn(false); say(G.L.first, 2.4, '#ffd0f0'); }
     function landOn(b) {
       m.y = b.y - m.h; const sl = m.slam === -1; m.vy = 0; m.gr = true; m.ride = b.p || b.col !== undefined ? b : null;
       if (sl) { m.slam = 0; m.slamT = .22; G.shake = 6; sfx('slam'); burst(m.x + 15, m.y + m.h, 16, SNOW, 170, 60, 500, 4); if (b.st !== undefined && b.ch) hitCube(b); }
-      if (b.col !== undefined && !b.safe) stepFloe(b);
-      if (!b.p && b.col === undefined && b.st === undefined && !b.gate && b.x + 14 < m.x && m.x + m.w < b.x + b.w - 14) m.safe = [m.x, b.y];
-      if (b.col !== undefined && b.lit) m.safe = [b.x + 20, b.y0];
+      if (b.col !== undefined && !(b.safe && G.stage !== 1)) stepFloe(b);
+      if (G.stage === 1 && G.need < 3 && b.col === undefined && m.x > X(BRIDGE.end)) back = true; // over the water with the word unfinished: back to the last good letter
+      if (!b.p && b.col === undefined && b.st === undefined && !b.gate && b.x + 14 < m.x && m.x + m.w < b.x + b.w - 14 && !back) m.safe = [m.x, b.y];
+      if (b.col !== undefined && (b.lit || b.safe && G.stage > 1)) m.safe = [b.x + 20, b.y0];
     }
     m.slamT = (m.slamT || 0) - dt;
     if (m.y + m.h > WY + 26 && !m.sunk) { m.sunk = .6; sfx('splash'); burst(m.x + 15, WY, 30, ICE, 200, 170, 800, 4); m.vy = 60; }
     if (m.sunk) { m.sunk -= dt; m.vy = 70; m.vx = 0; if (m.sunk <= 0) { m.sunk = 0; m.inv = 0; hurt(0, true); if (G.state === 'play') respawn(false); } }
   }
   function stepFloe(f) {
-    if (f.lit || f.crack > 0) return; const s = stage(); if (G.stage !== 1) { return; }
-    if (f.col !== G.need) return;
+    if (f.lit || f.crack > 0 || G.stage !== 1 || G.need >= stage().word.length) return;
+    if (f.col !== G.need) { // a letter out of turn never carries him on: it gives way almost at once
+      f.crack = .40; if (f.col > G.need) { say(f.ok ? G.L.order : G.L.wrong, 1.6, '#bff3ff'); G.help = 5; } sfx('soft'); return;
+    }
     if (f.ok) { f.lit = true; f.glow = 1; burst(f.x + 32, f.y, 18, ICE, 140, 80, 400, 3); sfx('letterstep'); good(f.ch, f.x + 32, f.y + 18); } else { f.crack = .001; bad(f); }
   }
 
@@ -187,7 +191,7 @@ function create(o) {
     }
     for (const p of G.popsicles) if (!p.got && Math.abs(p.x - m.x - 15) < 27 && Math.abs(p.y - m.y - 36) < 48) { p.got = true; G.pops++; G.popFx = .2; sfx('pop'); burst(p.x, p.y, 9, PINK, 110, 20, 120, 3); if (G.pops % 25 === 0 && G.hearts < G.maxH) { G.hearts++; sfx('heart'); } }
     for (const p of G.fish) if (!p.got && Math.abs(p.x - m.x - 15) < 28 && Math.abs(p.y - m.y - 36) < 48) { p.got = true; G.nf++; sfx('heart'); burst(p.x, p.y, 26, ['#fff', '#ffe27a', '#ff8a1e'], 170, 40, 160, 4); }
-    for (const c of G.checks) if (!c.on && Math.abs(c.x - m.x - 15) < 30 && m.y + m.h > c.y - 80 && m.y < c.y) { c.on = true; m.ck = [c.x - 15, c.y]; sfx('check'); burst(c.x, c.y - 50, 26, PINK, 150, 60, 200, 4); }
+    for (const c of G.checks) if (!c.on && !(G.stage === 1 && c.x > X(BRIDGE.end)) && Math.abs(c.x - m.x - 15) < 30 && m.y + m.h > c.y - 80 && m.y < c.y) { c.on = true; m.ck = [c.x - 15, c.y]; sfx('check'); burst(c.x, c.y - 50, 26, PINK, 150, 60, 200, 4); }
     for (const g of G.gates) if (g.open) { const a = g.open; g.open += dt; if (a < .35 && g.open >= .35) { burst(g.x, g.y - 60, 80, PINK.concat(ICE), 300, 60, 520, 7); G.shake = 10; sfx('gate'); } }
     if (G.doneT > 0) { G.doneT -= dt; if (G.doneT <= 0) finishWord(); }
     if (G.nextPrompt > 0 && G.stage < 4) { G.nextPrompt -= dt; if (G.nextPrompt <= 0) prompt(); }
@@ -210,8 +214,8 @@ function create(o) {
   }
   let inpUp = false;
   function camera(dt) {
-    const m = G.m, c = G.cam; if (G.state === 'win' && G.W >= 420) G.at = .76; c.la = lerp(c.la || 0, m.dir * G.W * (G.W < 330 ? .23 : .10) + m.vx * .16, 1 - Math.pow(.12, dt)); const tx = clamp(m.x + 15 - G.W * (G.at || .5) + c.la, 0, W0 - G.W), by = LH * TS - G.H, lo = Math.min(0, by) - (G.at ? (G.W < 400 ? 70 : 0) : G.W < 330 ? 130 : 90);
-    const pk = G.W < 330 && G.H < 460; let ty = m.y + 40 - G.H * (G.aty || (pk ? .74 : .64)); if (!m.gr && !G.at) { const top = m.y - (G.W < 330 ? 150 : 106), low = m.y + 40 - G.H * (pk ? .80 : .70); ty = top < c.y ? top : low > c.y ? low : c.y; } ty = clamp(ty, lo, by); if (inpUp && m.gr) ty = clamp(ty - 50, lo, by); c.x = lerp(c.x, tx, 1 - Math.pow(.0008, dt)); c.y = lerp(c.y, ty, 1 - Math.pow(m.gr || m.vy > 300 || m.y - c.y < 98 ? .0015 : .06, dt)); if (!G.at) c.y = Math.min(c.y, m.y - (G.W < 330 ? 132 : 86)); c.y = clamp(c.y, lo, by);
+    const m = G.m, c = G.cam; if (G.state === 'win' && G.W >= 420) G.at = .76; c.la = lerp(c.la || 0, m.dir * G.W * (G.W < 330 ? .23 : .10) + m.vx * .16, 1 - Math.pow(.12, dt)); const tx = clamp(m.x + 15 - G.W * (G.at || .5) + c.la, 0, W0 - G.W), by = LH * TS - G.H, lo = Math.min(0, by) - (G.at ? (G.W < 400 ? 70 : 0) : G.nar ? 130 : 90);
+    const pk = G.W < 330 && G.H < 460; let ty = m.y + 40 - G.H * (G.aty || (pk ? .74 : .64)); if (!m.gr && !G.at) { const top = m.y - (G.nar ? 150 : 106), low = m.y + 40 - G.H * (pk ? .80 : .70); ty = top < c.y ? top : low > c.y ? low : c.y; } ty = clamp(ty, lo, by); if (inpUp && m.gr) ty = clamp(ty - 50, lo, by); c.x = lerp(c.x, tx, 1 - Math.pow(.0008, dt)); c.y = lerp(c.y, ty, 1 - Math.pow(m.gr || m.vy > 300 || m.y - c.y < 98 ? .0015 : .06, dt)); if (!G.at) c.y = Math.min(c.y, m.y - (G.nar ? 132 : 86)); c.y = clamp(c.y, lo, by);
   }
 
   /* ---------- drawing ---------- */
@@ -298,7 +302,7 @@ function create(o) {
     for (const f of G.floes) if (f.hang && !f.gone && vis(f.x, 70)) spout(c, f.x + 32, f.y + 24, 42, f.x); for (const f of G.floes) if (!f.gone && vis(f.x, 70)) { const j = f.crack > 0 ? Math.sin(G.t * 80) * 1.6 : 0; if (f.lit && !f.safe) lit(c, f.x + 32, f.y + 16, 54, '#5cf0ff', .42); if (f.glow > 0) lit(c, f.x + 32, f.y + 16, 80, '#bff3ff', f.glow);  spr(c, 'F' + li(f.ch), f.x - 5 + j, f.y - 8); if (f.crack > 0) cracks(c, f.x + j, f.y, 65, 39, f.crack / .62); else if (f.lit && !f.safe && s && G.M.sink) { } if (nx && G.stage === 1 && f.col === G.need && helping() && f.ok) ringHint(c, f.x + 32, f.y - 14); }
     for (const p of G.planks) if (vis(p.x, 96)) spr(c, 'plank', p.x - 3, p.y - 9);
     for (const i of G.icicles) if (i.st < 3 && vis(i.x - 12, 24)) spr(c, 'icicle', i.x - 11 + (i.st === 1 ? Math.sin(G.t * 70) * 1.5 : 0), i.y - 4);
-    for (const q of G.cubes) if (!q.gone && vis(q.x, 40)) { const live = q.st === G.stage, k = q.hit > 0 ? Math.sin(q.hit / .22 * 3.14) * -7 : 0, jx = q.bad > 0 ? Math.sin(q.bad * 50) * 2.4 : 0; if (live) lit(c, q.x + 19, q.y + 19, 40, '#35c6ff', .22 + .08 * Math.sin(G.t * 2 + q.seed)); spr(c, 'L' + li(q.ch), q.x - 5 + jx, q.y - 9 + k); if (q.bad > 0) { c.globalAlpha = clamp(q.bad * 1.4, 0, .75); c.drawImage(tinted('L' + li(q.ch), '#ff2f8f'), Math.round(q.x - 5 + jx), Math.round(q.y - 9 + k)); c.globalAlpha = 1; } if (live && !G.key && helping() && q.ch === nx) ringHint(c, q.x + 19, q.y - 18); const g = (G.t * .5 + q.seed) % 3; if (live && g < .3) star(c, q.x + 31, q.y + 4, g / .3); }
+    const menu = G.state === 'title' && G.W < 400; for (const q of G.cubes) if (!q.gone && vis(q.x, 40) && !(menu && q.y - cy > 100 && q.y - cy < 246)) { const live = q.st === G.stage, k = q.hit > 0 ? Math.sin(q.hit / .22 * 3.14) * -7 : 0, jx = q.bad > 0 ? Math.sin(q.bad * 50) * 2.4 : 0; if (live) lit(c, q.x + 19, q.y + 19, 40, '#35c6ff', .22 + .08 * Math.sin(G.t * 2 + q.seed)); spr(c, 'L' + li(q.ch), q.x - 5 + jx, q.y - 9 + k); if (q.bad > 0) { c.globalAlpha = clamp(q.bad * 1.4, 0, .75); c.drawImage(tinted('L' + li(q.ch), '#ff2f8f'), Math.round(q.x - 5 + jx), Math.round(q.y - 9 + k)); c.globalAlpha = 1; } if (live && !G.key && helping() && q.ch === nx) ringHint(c, q.x + 19, q.y - 18); const g = (G.t * .5 + q.seed) % 3; if (live && g < .3) star(c, q.x + 31, q.y + 4, g / .3); }
     for (const e of G.embers) if (!e.dead && vis(e.x - 24, 48)) { c.fillStyle = 'rgba(38,16,110,.42)'; c.fillRect(e.x - 13, e.y - 1, 27, 3); c.fillRect(e.x - 10, e.y - 2, 21, 5); lit(c, e.x, e.y - 48, 40, '#ff6a2e', .42 + .08 * Math.sin(G.t * 13 + e.x)); spr(c, 'e' + (Math.floor(e.t * 10) % 6), e.x - 23, e.y - 63, e.d < 0); }
     if (m && !(m.inv > 0 && m.hurt <= 0 && Math.floor(G.t * 16) % 2) || G.state === 'win') milo(c, m);
   }
@@ -337,16 +341,16 @@ function create(o) {
   }
   function hole(c, x, y) { spr(c, 'sock', x - 1, y - 1); }
   function picture(c, st, x, y, i) { if (i === 0) spr(c, 'head', x + 6, y + 3); else if (i === 1) spr(c, 'flake', x + 3, y - 4); else if (i === 2) spr(c, 'S99', x + 8, y + 4); else spr(c, 'p1', x + 9, y - 3); }
-  const behind = (x, y, w, h, cx, cy) => G.cubes.some(q => !q.gone && q.st === G.stage && q.x - cx + 34 > x && q.x - cx + 4 < x + w && q.y - cy < y + h - 6 && q.y - cy + 34 > y);
+  const behind = (x, y, w, h, cx, cy) => G.cubes.some(q => !q.gone && q.st === G.stage && q.x - cx + 40 > x && q.x - cx - 2 < x + w && q.y - cy < y + h + 4 && q.y - cy + 40 > y);
   function hud(c, W, H, cx, cy) {
-    const narrow = W < 330, s = stage(), he = G.M.ui === 'he';
+    let narrow = W < 330; const s = stage(), he = G.M.ui === 'he';
     if (G.key) { lit(c, 78, 40, 80, '#1a023b', 0); spr(c, 'logos', 4, 0); }
-    if (G.state === 'win' && G.winT > 1.1) return result(c, W, H); c.save(); if (G.key) c.translate(3, 73); const hu = !G.key && (behind(0, 0, 98, 54, cx, cy) || G.m.x - cx < 88 && G.m.y - cy < 50); G.hudB = lerp(G.hudB === undefined ? 1 : G.hudB, hu ? .4 : 1, .2); const ha = G.hudB > .98 ? 1 : G.hudB; c.globalAlpha = ha; spr(c, 'hudp', 1, -4); c.translate(1, 6); const hxo = 13; for (let i = 0; i < G.maxH; i++) { if (i < G.hearts) spr(c, 'heart', hxo + i * 16 - 1, 8); else { c.globalAlpha = .55; c.drawImage(tinted('heart', '#6a62c8'), hxo + i * 16 - 1, 8); c.globalAlpha = 1; } }
+    if (G.state === 'win' && G.winT > 1.1) return result(c, W, H); c.save(); if (G.key) c.translate(3, 73); const hu = !G.key && (behind(0, 0, 102, 58, cx, cy) || G.m.x - cx < 88 && G.m.y - cy < 50); G.hudB = lerp(G.hudB === undefined ? 1 : G.hudB, hu ? .4 : 1, .2); const ha = G.hudB > .98 ? 1 : G.hudB; c.globalAlpha = ha; spr(c, 'hudp', 1, -4); c.translate(1, 6); const hxo = 13; for (let i = 0; i < G.maxH; i++) { if (i < G.hearts) spr(c, 'heart', hxo + i * 16 - 1, 8); else { c.globalAlpha = .55; c.drawImage(tinted('heart', '#6a62c8'), hxo + i * 16 - 1, 8); c.globalAlpha = 1; } }
     const pxo = 10; c.save(); c.translate(pxo + 1, 28); const ic = S['p1']; c.drawImage(A.atlasImg, ic[0], ic[1], ic[2], ic[3], 3, 0 - (G.popFx > 0 ? 2 : 0), Math.round(ic[2] * .42), Math.round(ic[3] * .42)); c.restore(); text(c, String(G.pops), pxo + 18, 25 - (G.popFx > 0 ? 2 : 0), 'm', '#ffffff', 'l'); for (let i = 0; i < 3; i++) { if (i < (G.nf || 0)) { const q = S['f0']; c.drawImage(A.atlasImg, q[0], q[1], q[2], q[3], pxo + 43 + i * 14, 31, 13, 9); } else { const q = tinted('f0', '#6a62c8'); c.drawImage(q, 0, 0, q.width, q.height, pxo + 42 + i * 14, 28, 15, 15 * q.height / q.width); } } c.globalAlpha = 1; c.restore();
     const ps = G.last ? G.last.s : s, need = G.last ? 99 : G.need - (G.fly.length ? 1 : 0), idx = G.last ? G.stage - 1 : G.stage;
     if (ps && !(G.state === 'win')) {
-      const hint = !G.key && G.M.ghost && !G.last && LET[ps.word[need]] ? LET[ps.word[need]][0] + ', here it says ' + snd(ps, need) : '', ph = hint ? 74 : 60, n = ps.word.length, sub = he ? ps.he : G.last || G.M.ghost ? ps.tr + ' = ' + ps.en : ps.en + ', ' + ps.tr, pw = Math.max(n * 30 + (he ? 26 : 74), width(sub, he ? 'm' : 's') + 26, hint ? width(hint, 's') + 24 : 0) > 164 ? 220 : 164, px = narrow ? W - Math.max(pw, 164) - 3 : Math.round(W / 2 - pw / 2), py = narrow ? 56 : G.key ? 2 : 5;
-      const mx = G.m.x - cx, my = G.m.y - cy, under = mx + 40 > px && mx - 14 < px + pw && my < py + ph || behind(px, py, pw, ph, cx, cy); G.hudA = lerp(G.hudA === undefined ? 1 : G.hudA, under ? .5 : 1, .2); if (G.hudA < .98) c.globalAlpha = G.hudA; const fw = pw > 164 ? 220 : 164; spr(c, 'w' + fw + '_' + ph, px + Math.round((pw - fw) / 2) - 2, py - 5); c.globalAlpha = 1; if (hint) text(c, hint, px + pw / 2, py + 54, 's', '#ffb4ec', 'c', null); G.panelR = px + pw; G.panelB = py + ph; const row = n * 30 + (he ? 0 : 50), rx = px + Math.round((pw - row) / 2); if (!he) picture(c, ps, rx, py + 8, idx); slots(c, rx + row, py + 12, ps, need, (G.M.ghost || G.peek > 0) && !G.last); text(c, sub, px + pw / 2, py + (hint ? 42 : he ? 37 : 40), he ? 'm' : 's', G.last ? '#ffd0f0' : '#cdefff', 'c', null); G.slotX = rx + row; G.slotY = py + 12;
+      const hint = !G.key && G.M.ghost && !G.last && LET[ps.word[need]] ? LET[ps.word[need]][0] + ', here it says ' + snd(ps, need) : '', ph = hint || he ? 74 : 60, n = ps.word.length, sub = he ? ps.he : G.last || G.M.ghost ? ps.tr + ' = ' + ps.en : ps.en + ', ' + ps.tr, pw = Math.max(n * 30 + (he ? 26 : 74), width(sub, he ? 'm' : 's') + 26, hint ? width(hint, 's') + 24 : 0) > 164 ? 220 : 164, fw = pw > 164 ? 220 : 164; narrow = !G.key && W / 2 - fw / 2 < 100; G.nar = narrow; const px = narrow ? W - Math.max(pw, 164) - 3 : Math.round(W / 2 - pw / 2), py = narrow ? 56 : G.key ? 2 : 5;
+      const mx = G.m.x - cx, my = G.m.y - cy, under = mx + 40 > px && mx - 14 < px + pw && my < py + ph || behind(px, py, pw, ph, cx, cy); G.hudA = lerp(G.hudA === undefined ? 1 : G.hudA, under ? .4 : 1, .2); if (G.hudA < .98) c.globalAlpha = G.hudA; spr(c, 'w' + fw + '_' + ph, px + Math.round((pw - fw) / 2) - 2, py - 5); c.globalAlpha = 1; if (hint) text(c, hint, px + pw / 2, py + 54, 's', '#ffb4ec', 'c', null); G.panelR = px + pw; G.panelB = py + ph; const row = n * 30 + (he ? 0 : 50), rx = px + Math.round((pw - row) / 2); if (!he) picture(c, ps, rx, py + 8, idx); slots(c, rx + row, py + 12, ps, need, (G.M.ghost || G.peek > 0) && !G.last); text(c, sub, px + pw / 2, py + (hint ? 42 : he ? 44 : 40), he ? 'm' : 's', G.last ? '#ffd0f0' : '#cdefff', 'c', null); G.slotX = rx + row; G.slotY = py + 12;
     }
     for (const f of G.fly) { const k = f.t * f.t * (3 - 2 * f.t), x = lerp(f.x - cx, G.slotX - f.i * 30 - 15, k), y = lerp(f.y - cy, G.slotY + 15, k) - Math.sin(k * 3.14) * 30; lit(c, x, y, 34, '#5cf0ff', .7); spr(c, 'S' + li(f.ch), x - 16, y - 16); }
     const pb = G.panelB || 60;
@@ -356,11 +360,14 @@ function create(o) {
     if (G.state === 'win' && G.winT > 1.1) result(c, W, H);
   }
   function result(c, W, H) {
-    const k = clamp((G.winT - 1.1) * 3, 0, 1), he0 = G.M.ui === 'he', w = Math.min(W - 16, 250), h = he0 ? 156 : 196, cx = W >= 420 ? 24 + w / 2 : W / 2, x = cx - w / 2, y = lerp(-h, Math.max(8, H * (W >= 420 ? (he0 ? .16 : .11) : .10)), k * (2 - k)), L = G.L, mm = Math.floor(G.time / 60), ss = String(Math.floor(G.time % 60)).padStart(2, '0'), he = G.M.ui === 'he';
+    const k = clamp((G.winT - 1.1) * 3, 0, 1), he0 = G.M.ui === 'he', w = Math.min(W - 16, 250), tall = NEXT[G.mode] && w < 240, h = (he0 ? 156 : 196) + (tall ? 29 : 0), cx = W >= 420 ? 24 + w / 2 : W / 2, x = cx - w / 2, y = lerp(-h, Math.max(8, H * (W >= 420 ? (he0 ? .16 : .11) : .10)), k * (2 - k)), L = G.L, mm = Math.floor(G.time / 60), ss = String(Math.floor(G.time % 60)).padStart(2, '0'), he = G.M.ui === 'he';
     panel(c, x, y, w, h, '#2a0f6e', '#ff4fa3'); text(c, L.done, cx, y + 6, 'm', '#ffffff', 'c'); const rows = [[L.pops, G.pops + '/' + G.total], [L.fish, G.nf + '/3'], [L.time, mm + ':' + ss], [L.slips, String(G.slips)]]; rows.forEach((r, i) => { const yy = y + 30 + i * 16; text(c, r[0], he ? x + w - 18 : x + 18, yy, 's', '#cdefff', he ? 'r' : 'l', null); text(c, r[1], he ? x + 18 : x + w - 18, yy - 3, 'm', '#ffffff', he ? 'l' : 'r', null); });
     if (he) { const words = G.M.stages.map(s => s.word); let tw = words.reduce((a, b) => a + width(b, 'm') + 12, -12), px = cx + tw / 2; for (const q of words) { text(c, q, px, y + 93, 'm', '#ffb4ec', 'r', null); px -= width(q, 'm') + 12; } }
     else { c.fillStyle = '#1a0a4e'; c.fillRect(x + 10, y + 96, w - 20, 62); G.M.stages.forEach((q, i) => { const xx = x + (i % 2 ? w / 2 + 4 : 16), yy = y + 98 + (i >> 1) * 30, ww = width(q.word, 'm'); text(c, q.word, xx, yy, 'm', '#ffb4ec', 'l', null); text(c, q.tr, xx + ww + 7, yy - 1, 's', '#ffffff', 'l', null); text(c, q.en, xx + ww + 7, yy + 11, 's', '#9fe4ff', 'l', null); }); }
-    button(c, 'again', cx - 62, y + h - 33, 124, 25, L.again, true);
+    G.hits = {}; const nx = NEXT[G.mode], yb = y + h - 33 - (tall ? 29 : 0);
+    if (!nx) button(c, 'again', cx - 62, yb, 124, 25, L.again, true);
+    else if (tall) { button(c, nx, cx - 75, yb, 150, 25, MODES[nx].name, true); button(c, 'again', cx - 75, yb + 29, 150, 25, L.again, false); }
+    else { const lab = MODES[nx].name, wn = width(lab, 'm') + 22, wa = width(L.again, 'm') + 18, x0 = Math.round(cx - (wn + wa + 8) / 2); button(c, 'again', x0, yb, wa, 25, L.again, false); button(c, nx, x0 + wa + 8, yb, wn, 25, lab, true); }
   }
   function button(c, id, x, y, w, h, label, on) { x |= 0; y |= 0; panel(c, x, y, w, h, on ? '#d81f7c' : '#2456c8', on ? '#ffd0f0' : '#9fe4ff'); text(c, label, x + w / 2, y + h / 2 - 11, 'm', '#ffffff', 'c'); (G.hits = G.hits || {})[id] = [x, y, w, h]; }
   function titleProps(c, vis) { }
@@ -378,7 +385,7 @@ function create(o) {
   return {
     G, start, draw, MODES, LET, step(dt, inp) { inpUp = !!inp.up; acc += Math.min(dt, .1); const h = 1 / 120; while (acc >= h) { step(h, inp); acc -= h; } },
     resize(w, h) { G.W = w; G.H = h; if (G.m) { G.cam.y = clamp(G.cam.y, 0, LH * TS - h); } }, hit(x, y) { for (const k in G.hits || {}) { const r = G.hits[k]; if (x >= r[0] && x <= r[0] + r[2] && y >= r[1] && y <= r[1] + r[3]) return k; } return null; },
-    pause(on) { if (on && G.state === 'play') G.state = 'pause'; else if (!on && G.state === 'pause') G.state = 'play'; }, title() { G.state = 'title'; }, snap() { return structuredClone(G); }, restore(q) { for (const k in G) delete G[k]; Object.assign(G, structuredClone(q)); }, raw: step, consts: { TS, LH, X, Y, WY, PLACES, BRIDGE }
+    pause(on) { if (on && G.state === 'play') G.state = 'pause'; else if (!on && G.state === 'pause') G.state = 'play'; }, title() { G.state = 'title'; }, up: () => NEXT[G.mode] || 'again', snap() { return structuredClone(G); }, restore(q) { for (const k in G) delete G[k]; Object.assign(G, structuredClone(q)); }, raw: step, consts: { TS, LH, X, Y, WY, PLACES, BRIDGE }
   };
 }
 return { create, MODES };
