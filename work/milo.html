@@ -5,29 +5,30 @@
 <meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Milo, the Hebrew platform game | 3Shamrocks Studio</title>
-<meta name="description" content="Milo is a platform game that teaches Hebrew. Run, jump and smash ice letters in the right order to open the way. For beginners and for Hebrew speakers. A concept by 3Shamrocks Studio.">
+<meta name="description" content="Milo is a platform game that teaches Hebrew. Run from right to left, jump into the ice letters, and the word you spell builds the bridge. For beginners and for Hebrew speakers. A concept by 3Shamrocks Studio.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Milo, the Hebrew platform game">
-<meta property="og:description" content="Run, jump and smash ice letters in the right order to open the way. A platform game that teaches Hebrew, by 3Shamrocks Studio.">
+<meta property="og:description" content="Run from right to left, jump into the ice letters, and the word you spell builds the bridge. A platform game that teaches Hebrew, by 3Shamrocks Studio.">
 <meta property="og:url" content="https://3shamrocks.com/work/milo.html">
-<meta property="og:image" content="https://3shamrocks.com/assets/og/og-milo-v5.jpg">
+<meta property="og:image" content="https://3shamrocks.com/assets/og/og-milo-v6.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1A023B">
+<meta name="theme-color" content="#0F0A3C">
 <link rel="icon" href="../favicon.png">
 <!-- Goal line: Milo, a Hebrew platform game for kids and grown-ups, beginners and speakers. One action: play level 1. Money: a monthly plan later; today it shows what the studio can build ("Start a project").
-     Source object: the level itself. The page starts at the game, then goes down through the ice and under the water to the sea floor.
+     Source object: the level itself. The page starts at the game, then goes down through the blocks the level stands on.
+     Look: the Milo scene in the studio video of 29 Dec 2026, which Dave chose as the concept: aurora sky, ice castle, block ground, right to left.
      Words: Dave's own brief, 29 Dec 2026 ("fun, cool, and unorthodox", "interactive, fun, challenging, and educating").
      Everything that moves here is the real game engine playing back a recorded run, not a video. -->
-<link rel="stylesheet" href="../assets/work/milo-game/game.css?v=10">
+<link rel="stylesheet" href="../assets/work/milo-game/game.css?v=20">
 <style>
 @font-face{font-family:"Milo Blocks";src:url(../assets/work/milo-game/fonts/milo-blocks.woff2) format("woff2");font-weight:900;font-display:swap}
 @font-face{font-family:"Rubik";src:url(../assets/work/milo-game/fonts/rubik-la.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:"Rubik";src:url(../assets/work/milo-game/fonts/rubik-he.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0590-05FF}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--night:#1a023b;--ink:#0e0820;--violet:#2a0f6e;--royal:#5a2fd0;--ice:#5cc8ff;--pale:#cdefff;--pink:#ff4fa3;--deep:#c2186f;--blush:#ffb4ec;--fur:#f4efeb;--sea:#0b1f7a;--sea2:#0a1460;--px:4px;color-scheme:dark}
+:root{--night:#0f0a3c;--ink:#0b0628;--violet:#2a1d68;--royal:#5a2fd0;--ice:#5cc8ff;--pale:#cdefff;--pink:#ff4fa3;--deep:#c2186f;--blush:#ffb4ec;--fur:#f4efeb;--sea:#0b1f7a;--sea2:#0a1460;--px:4px;color-scheme:dark}
 html{overflow-x:clip;scroll-behavior:smooth}
 body{background:var(--night);color:#fff;font:500 18px/1.6 Rubik,"Arial Hebrew",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}img{display:block;max-width:100%}button{font:inherit;color:inherit}
@@ -47,8 +48,8 @@ h1,h2{text-shadow:0 .035em 0 #d9e9ff,0 .07em 0 #8fbcff,0 .105em 0 #3a55d8,0 .14e
 @media(max-height:520px) and (orientation:landscape){#game{height:100vh;height:100svh;min-height:0}}
 /* down through the ice */
 .ledge{height:128px;margin-top:-4px;background:url(../assets/work/milo-game/ledge.png) 50% 0/auto 128px repeat-x;image-rendering:pixelated;position:relative;z-index:2}
-.ice{background:#14309c url(../assets/work/milo-game/wall.png) 50% 0/1536px auto repeat-x;image-rendering:pixelated;position:relative}
-.ice::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,10,90,.52),rgba(12,14,96,.86) 60%,#0b1f7a)}
+.ice{background:#33257a url(../assets/work/milo-game/wall.png) 50% 0/1227px auto;image-rendering:pixelated;position:relative}
+.ice::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,14,80,.62),rgba(36,24,104,.9) 60%,#33257a)}
 .ice>*{position:relative;z-index:1}
 .intro{padding:56px 24px 96px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:30px 56px;align-items:end}.intro h1{grid-row:span 2;align-self:center}
 .blk{display:flex;direction:rtl;justify-content:center}.blk i{display:block;flex:0 1 112px;aspect-ratio:48/54;margin:0 -4px;background:url(../assets/work/milo-game/letters.png) no-repeat;background-size:1100% 200%;background-position:var(--i);image-rendering:pixelated}
@@ -58,18 +59,18 @@ h1{font-size:clamp(42px,6.2vw,92px)}.lede{font-size:clamp(19px,1.6vw,23px);line-
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;margin-top:26px;border:0;cursor:pointer;text-decoration:none;font:900 20px/1 "Milo Blocks",Rubik,Arial,sans-serif;color:#fff;background:#d81f7c;box-shadow:0 0 0 4px #ffd0f0,0 0 0 8px var(--ink),inset 0 6px 0 rgba(255,255,255,.28),inset 0 -8px 0 rgba(14,8,32,.28)}
 .btn:hover{background:#ee2f8d}.btn:active{transform:translateY(4px)}
 /* under water: three moments of play, on their own shelves */
-.sea{background:#0b1f7a;position:relative;padding:24px 0 0}.sea::after{content:"";position:absolute;inset:0;background:url(../assets/work/milo-game/wall.png) 50% 0/1536px auto;image-rendering:pixelated;opacity:.13;pointer-events:none}.sea .w,.sea .ground{position:relative;z-index:1}.sea .rew{z-index:2}
+.sea{background:#33257a;position:relative;padding:24px 0 0}.sea::after{content:"";position:absolute;inset:0;background:url(../assets/work/milo-game/wall.png) 50% 0/1227px auto;image-rendering:pixelated;opacity:.12;pointer-events:none}.sea .w,.sea .ground{position:relative;z-index:1}.sea .rew{z-index:2}
 .play{display:grid;gap:104px;padding:48px 24px 120px}
 .mo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .mo:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.mo:nth-child(even) .scr{order:2}
-.scr{position:relative;box-shadow:0 0 0 4px var(--pale),0 0 0 12px #2c7deb,0 0 0 16px var(--ink);background:var(--night);aspect-ratio:16/10}
+.scr{position:relative;box-shadow:0 0 0 4px var(--pale),0 0 0 12px #9a5cff,0 0 0 16px var(--ink);background:var(--night);aspect-ratio:16/10}
 .scr canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
 .scr::before{content:"";position:absolute;left:-14px;right:-14px;top:-34px;height:44px;background:url(../assets/work/milo-game/snow.png) 50% 0/auto 100% repeat-x;image-rendering:pixelated;z-index:1;pointer-events:none}
 h2{font-size:clamp(34px,4.4vw,64px);margin-bottom:22px}.mo p,.txt{color:var(--pale);max-width:40ch;font-size:clamp(18px,1.65vw,23px)}
 .mo.big{grid-template-columns:minmax(0,1fr);gap:36px}.mo.big .scr{aspect-ratio:21/9}.mo.big>div:last-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}.mo.big p{max-width:52ch}
 /* three ways in */
-.band{height:64px;image-rendering:pixelated;position:relative}.band::before{content:"";position:absolute;inset:0;background:var(--c);-webkit-mask:url(../assets/work/milo-game/dither.png) 0 0/64px 64px repeat-x;mask:url(../assets/work/milo-game/dither.png) 0 0/64px 64px repeat-x}.b2{background-color:#171f8c}.b3{background-color:#231272}.b4{background-color:#1a023b}
-.ways{padding:40px 0 88px;background:#171f8c}.abc{background:#231272}.floor{background:#1a023b}.ways .w>h2{max-width:16ch}
+.band{height:64px;image-rendering:pixelated;position:relative}.band::before{content:"";position:absolute;inset:0;background:var(--c);-webkit-mask:url(../assets/work/milo-game/dither.png) 0 0/64px 64px repeat-x;mask:url(../assets/work/milo-game/dither.png) 0 0/64px 64px repeat-x}.b2{background-color:#2a1d68}.b3{background-color:#221657}.b4{background-color:#191046}
+.ways{padding:40px 0 88px;background:#2a1d68}.abc{background:#221657}.floor{background:#191046}.ways .w>h2{max-width:16ch}
 .tabs{display:flex;flex-wrap:wrap;gap:18px;margin:34px 0 40px}
 .tab{min-height:56px;padding:0 20px;border:0;cursor:pointer;font:900 18px/1.1 "Milo Blocks",Rubik,Arial,sans-serif;background:#2456c8;box-shadow:0 0 0 4px #9fe4ff,0 0 0 8px var(--ink),inset 0 6px 0 rgba(255,255,255,.22),inset 0 -8px 0 rgba(14,8,32,.25)}
 .tab[aria-selected=true]{background:#d81f7c;box-shadow:0 0 0 4px #ffd0f0,0 0 0 8px var(--ink),inset 0 6px 0 rgba(255,255,255,.28),inset 0 -8px 0 rgba(14,8,32,.28)}
@@ -86,7 +87,7 @@ h2{font-size:clamp(34px,4.4vw,64px);margin-bottom:22px}.mo p,.txt{color:var(--pa
 .rew .art{position:relative;min-height:420px}.rew .art img{position:absolute;bottom:0;height:auto}.rew .txt{padding-bottom:88px}.rew p+p{margin-top:16px}
 .ground{height:128px;margin-top:-22px;background:url(../assets/work/milo-game/ledge.png) 30% 0/auto 128px repeat-x;image-rendering:pixelated}
 /* foot */
-.more{background:#120430;padding:52px 0 44px}.more h2{font-size:28px;text-shadow:none}.more ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 28px}.more a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration-color:var(--ice);text-decoration-thickness:3px;text-underline-offset:6px}.more a[aria-current]{color:var(--blush)}
+.more{background:#120b38;padding:52px 0 44px}.more h2{font-size:28px;text-shadow:none}.more ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 28px}.more a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration-color:var(--ice);text-decoration-thickness:3px;text-underline-offset:6px}.more a[aria-current]{color:var(--blush)}
 footer{background:var(--ink);padding:26px 0 38px;font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between}footer img{height:20px;width:auto}footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:20px}
 @media(max-width:860px){.mo.big .scr{aspect-ratio:16/10}.mo.big>div:last-child{grid-template-columns:minmax(0,1fr);gap:0}.intro,.mo,.mo:nth-child(even),.ways .mo,.rew{grid-template-columns:minmax(0,1fr)}.mo:nth-child(even) .scr{order:0}.intro{padding:34px 24px 64px;gap:26px}.intro h1{grid-row:auto}.blk{justify-content:flex-start}.cap{text-align:left}.play{gap:88px;padding-bottom:88px}.shelf{grid-template-columns:repeat(6,1fr)}.rew .txt{padding-bottom:0}.rew .art{min-height:min(112vw,520px)}.ways,.abc{padding-bottom:88px}}
 @media(max-width:560px){.bar .l img{height:16px}.bar nav{gap:14px;font-size:15px}.w{padding-left:18px;padding-right:18px}.play{padding-left:18px;padding-right:18px}.intro{padding-left:18px;padding-right:18px}.scr{margin:0 2px}.shelf{grid-template-columns:repeat(5,1fr);gap:14px 8px}.tab{width:100%}}
@@ -96,50 +97,50 @@ footer{background:var(--ink);padding:26px 0 38px;font-size:15px}footer .w{displa
 <body>
 <header class="bar"><div class="w"><div class="l"><a href="../" aria-label="3Shamrocks Studio, home"><img src="../assets/studio/3shamrocks.png" alt="3Shamrocks Studio" width="905" height="133"></a></div><nav aria-label="Studio"><a href="../work-with-me.html?lang=en">Start a project</a><a href="../#work">All work</a></nav></div></header>
 <main>
-<div id="game" class="mg" data-ext="png" data-v="3"></div>
+<div id="game" class="mg" data-ext="png" data-v="20"></div>
 <div class="ledge" aria-hidden="true"></div>
 <section class="ice"><div class="w intro">
  <h1>Learn Hebrew the fun, cool, unorthodox way</h1>
  <div class="ivr"><div class="blk" aria-hidden="true"><i style="--i:40% 100%"></i><i style="--i:10% 0"></i><i style="--i:80% 100%"></i><i style="--i:90% 0"></i><i style="--i:100% 100%"></i></div><p class="cap"><b>ivrit</b> means Hebrew, read from right to left</p></div>
- <div class="go"><p class="lede">Every letter is a block of ice. Milo runs, jumps and smashes them in the right order, and the word he spells opens the way.</p><a class="btn" href="#game" data-play>Play level 1</a></div>
+ <div class="go"><p class="lede">Every letter is a block of ice. Milo and Mini-me run from right to left, the way Hebrew reads, and the word they spell builds the bridge under their feet.</p><a class="btn" href="#game" data-play>Play level 1</a></div>
 </div></section>
 <div class="sea">
 <section class="w play" aria-label="How Milo plays">
- <article class="mo big"><div class="scr"><canvas data-demo="new" data-from="1.2" data-to="7.4" aria-label="Milo breaks the ice letters of dov, the Hebrew word for bear"></canvas></div><div><h2>Break the right letter</h2><p>The word at the top needs a Dalet, and there are two that look almost the same. Pick the right one, jump into it from below or smash it from above, and it flies into the word.</p></div></article>
- <article class="mo"><div class="scr"><canvas data-demo="new" data-from="10.7" data-to="14.4" aria-label="Milo crosses the water on the letters of sheleg, the Hebrew word for snow"></canvas></div><div><h2>Cross on the word</h2><p>Out on the water only the letters of <b>sheleg</b>, snow, hold his weight. Step on a wrong one and it cracks under his feet.</p></div></article>
- <article class="mo"><div class="scr"><canvas data-demo="new" data-from="14.8" data-to="22.8" aria-label="Milo runs under falling icicles past a burning popsicle stick"></canvas></div><div><h2>Mind the heat</h2><p>Burnt popsicle sticks patrol the ice with their heads on fire, and icicles let go when he runs under them. Jump on a stick to put it out. Three golden fish are hidden along the way.</p></div></article>
+ <article class="mo big"><div class="scr"><canvas data-demo="new" data-from="4.6" data-to="10.6" aria-label="Milo and Mini-me spell gesher, the Hebrew word for bridge, and the letters become the bridge they cross"></canvas></div><div><h2>Spell the bridge, then cross it</h2><p>There is a gap in the ice and the word is <b>gesher</b>, bridge. Jump into the right letters, first one first, and each block drops into its place until the two of them can run across.</p></div></article>
+ <article class="mo"><div class="scr"><canvas data-demo="new" data-from="10.9" data-to="16.6" aria-label="A striped popsicle gives Milo and Mini-me a frost shield and they run through walls of ice"></canvas></div><div><h2>Eat the popsicle, run through walls</h2><p>The striped popsicle puts a frost shield around both of them for five seconds. Walls of ice shatter, icicles bounce off, and nothing slows them down.</p></div></article>
+ <article class="mo"><div class="scr"><canvas data-demo="new" data-from="16.9" data-to="23.4" aria-label="An angry penguin, then an ice island with a picture of a fish and a locked gate"></canvas></div><div><h2>See the fish, spell the fish</h2><p>Past the angry penguin there is only a picture and a locked gate. Spell what you see and the gate bursts open. Get it wrong and the ice cracks, Mini-me falls in, and a balloon has to bring him back.</p></div></article>
 </section>
-<div class="band b2" style="--c:#0b1f7a" aria-hidden="true"></div>
+<div class="band b2" style="--c:#33257a" aria-hidden="true"></div>
 <section class="ways"><div class="w"><h2>Start where your Hebrew is</h2>
  <div class="tabs" role="tablist" aria-label="Choose how much Hebrew you know"><button class="tab" role="tab" aria-selected="true" data-m="new" id="t0" aria-controls="way">New to Hebrew</button><button class="tab" role="tab" aria-selected="false" data-m="some" id="t1" aria-controls="way" tabindex="-1">I read a little</button><button class="tab" role="tab" aria-selected="false" data-m="fluent" id="t2" aria-controls="way" tabindex="-1">Fluent Hebrew</button></div>
  <div class="mo" id="way" role="tabpanel" aria-labelledby="t0"><div class="scr"><canvas id="waycv" aria-label="The same place in the level, with the help each player gets"></canvas></div><div aria-live="polite"><h3 id="wayh"></h3><p id="wayp"></p></div></div>
 </div></section>
-<div class="band b3" style="--c:#171f8c" aria-hidden="true"></div>
-<section class="abc"><div class="w"><h2>Meet all 22 letters</h2><p class="txt">Press one to see its name and the sound it makes. Five of them take another shape at the end of a word, and level 1 leaves those for later.</p><ul class="shelf" id="shelf"></ul><p class="say" id="say" aria-live="polite"></p></div></section>
-<div class="band b4" style="--c:#231272" aria-hidden="true"></div>
+<div class="band b3" style="--c:#2a1d68" aria-hidden="true"></div>
+<section class="abc"><div class="w"><h2>Meet all 22 letters</h2><p class="txt">Press one to see its name and the sound it makes. Five of them take another shape at the end of a word. You meet the first of those in level 1, at the end of <b>shalom</b>.</p><ul class="shelf" id="shelf"></ul><p class="say" id="say" aria-live="polite"></p></div></section>
+<div class="band b4" style="--c:#221657" aria-hidden="true"></div>
 <section class="floor"><div class="w rew"><div class="txt"><h2>Next up, real rewards</h2><p>Milo collects popsicles inside the game. The next step in the works lets a parent turn them into something real: they choose the reward, set how many popsicles it takes, and approve it when their child gets there.</p><p>Level 1 is playable today. The rest of Milo is a concept in development.</p></div>
- <div class="art" aria-hidden="true"><img class="pix" src="../assets/work/milo-game/trophy.png" alt="" style="right:4%;width:min(44%,250px)"><img class="pix" src="../assets/work/milo-game/milo-win.png" alt="" style="left:2%;width:min(58%,330px)"></div></div><div class="ground" aria-hidden="true"></div></section>
+ <div class="art" aria-hidden="true"><img class="pix" src="../assets/work/milo-game/trophy.png" alt="" style="right:8%;width:min(24%,130px);bottom:26%"><img class="pix" src="../assets/work/milo-game/milo-win.png" alt="" style="left:2%;width:min(58%,330px)"></div></div><div class="ground" aria-hidden="true"></div></section>
 </div>
 </main>
 <nav class="more" aria-labelledby="mh"><div class="w"><h2 id="mh">More work</h2><ul><li><a href="shomer.html">SH&#10017;MER</a></li><li><a href="healthtech.html">HealthTech</a></li><li><a href="lickpick.html">LickPick</a></li><li><a href="trashure-hunters.html">Trashure Hunters</a></li><li><a href="chore-royale.html">Chore Royale</a></li><li><a href="fairent.html">FaiRent</a></li><li><a href="milo.html" aria-current="page">Milo</a></li><li><a href="rk.html">R&amp;K</a></li><li><a href="../#work">All work</a></li></ul></div></nav>
 <footer><div class="w"><img src="../assets/studio/3shamrocks.png" alt="3Shamrocks Studio" width="905" height="133" loading="lazy"><span>&copy; 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.</span><span><a href="mailto:dave@3shamrocks.com">dave@3shamrocks.com</a><a href="https://www.linkedin.com/in/davemarkovich/" target="_blank" rel="noopener">LinkedIn</a><a href="../a11y/accessibility-statement.html">Accessibility statement</a></span></div></footer>
-<script src="../assets/work/milo-game/assets/data.js?v=10"></script>
-<script src="../assets/work/milo-game/routes.js?v=10"></script>
-<script src="../assets/work/milo-game/game.js?v=10"></script>
-<script src="../assets/work/milo-game/audio.js?v=10"></script>
-<script src="../assets/work/milo-game/shell.js?v=10"></script>
+<script src="../assets/work/milo-game/assets/data.js?v=20"></script>
+<script src="../assets/work/milo-game/routes.js?v=20"></script>
+<script src="../assets/work/milo-game/game.js?v=20"></script>
+<script src="../assets/work/milo-game/audio.js?v=20"></script>
+<script src="../assets/work/milo-game/shell.js?v=20"></script>
 <script>
 (function(){'use strict';
 var B='../assets/work/milo-game/',host=document.getElementById('game'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 MiloMount(host,B).then(function(){
  document.querySelector('[data-play]').addEventListener('click',function(e){e.preventDefault();host.scrollIntoView({behavior:calm?'auto':'smooth'});host.querySelector('canvas').focus({preventScroll:true})});
- return MiloReplay.load(B,'png','?v=10');
+ return MiloReplay.load(B,'png','?v=20');
 }).then(function(A){
  /* the demo screens: the same engine replaying a recorded run, only while they are on screen */
  var list=[];function fit(cv){var r=cv.getBoundingClientRect(),w=r.width<520?Math.max(300,Math.round(r.width)):Math.max(400,Math.round(r.width/Math.max(1,Math.round(r.width/420)))),h;w=Math.min(r.width/r.height>2?660:520,Math.max(w,r.width/r.height>2&&r.width>700?620:0));h=Math.round(w*r.height/r.width);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}return[w,h]}
  function add(cv,mode,from,to){var o={cv:cv,x:cv.getContext('2d'),on:false,mode:mode,from:from,to:to,r:null};list.push(o);new IntersectionObserver(function(e){o.on=e[0].isIntersecting},{rootMargin:'80px'}).observe(cv);return o}
  document.querySelectorAll('[data-demo]').forEach(function(cv){add(cv,cv.dataset.demo,+cv.dataset.from,+cv.dataset.to)});
- var way=add(document.getElementById('waycv'),'new',2.6,2.7),W={new:['Milo shows you the letter','The next letter sits in its slot like a shadow, with its name and its sound. Match the shape, hear the word, and it starts to stick.'],some:['You sound it out','You get the word in English and how it sounds. The spelling flashes past once, then the slots go empty and the letters are up to you.'],fluent:['Spelling, at speed','A clue in Hebrew, no slots filled in, and letters that sound the same standing side by side: kaf or kof, tet or tav. The ice sinks under you too.']};
+ var way=add(document.getElementById('waycv'),'new',5.2,5.3),W={new:['Milo shows you the letter','The next letter sits in its slot like a shadow, with its name and its sound. Match the shape, hear the word, and it starts to stick.'],some:['You sound it out','You get the word in English and how it sounds. The spelling flashes past once, then the bridge stays empty and the letters are up to you.'],fluent:['Spelling, at speed','A clue in Hebrew, longer words, and letters that sound the same side by side: kaf or kof, khet or he. The penguins run faster too.']};
  function pick(m){way.mode=m;way.r=null;document.getElementById('wayh').textContent=W[m][0];document.getElementById('wayp').textContent=W[m][1];document.querySelectorAll('.tab').forEach(function(t){var s=t.dataset.m===m;t.setAttribute('aria-selected',s);t.tabIndex=s?0:-1;if(s)document.getElementById('way').setAttribute('aria-labelledby',t.id)})}
  var tabs=[].slice.call(document.querySelectorAll('.tab'));tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(t.dataset.m)});t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?2:0;if(d){var n=tabs[(i+d)%3];n.focus();pick(n.dataset.m)}})});pick('new');
  var last=0;(function loop(t){var dt=Math.min(.05,(t-last)/1000||0);last=t;list.forEach(function(o,i){if(!o.on&&(o.first||t<900+i*500))return;o.first=true;var s=fit(o.cv);if(!o.r||o.w!==s[0]||o.h!==s[1]){o.r=MiloReplay.replay(A,o.mode,o.from,o===way?o.from+1.6:o.to,s[0],s[1]);o.w=s[0];o.h=s[1];o.drawn=false}if(calm){if(!o.drawn){o.r.g.draw(o.x);o.drawn=true}return}o.r.step(dt);o.r.g.draw(o.x)});requestAnimationFrame(loop)})(0);
