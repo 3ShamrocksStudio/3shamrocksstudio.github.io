@@ -27,3 +27,9 @@
 .mg[data-state=title] .mg-pad,.mg[data-state=win] .mg-pad{visibility:hidden}
 .mg-fill{position:fixed!important;inset:0;z-index:9999;height:100dvh!important;width:100vw!important;max-width:none!important;max-height:none!important}
 .mg:fullscreen{width:100vw;height:100vh;max-width:none;max-height:none}
+/* phone held upright: the screen above, a frozen deck with the buttons below */
+@media(orientation:portrait) and (max-width:820px){.mg-touch:not([data-state=title]):not([data-state=win]) .mg-c{height:calc(100% - var(--deck))}
+.mg{--deck:clamp(170px,34%,280px)}
+.mg-touch:not([data-state=title]):not([data-state=win]) .mg-pad{height:var(--deck);align-items:center;padding-top:26px;padding-bottom:max(10px,env(safe-area-inset-bottom));background:url(ledge.png) 50% 0/auto 64px repeat-x,linear-gradient(rgba(18,10,90,.42),rgba(26,2,59,.72)),url(wall.png) 50% 40px/768px auto #14309c;image-rendering:pixelated}
+.mg-pad b{width:84px;height:84px;background:rgba(42,15,110,.9)}.mg-pad b[data-k=jump]{width:100px;height:100px;background:#d81f7c}.mg-pad b[data-k=down]{width:68px;height:68px}}
+@media(orientation:portrait) and (max-width:380px){.mg-pad b{width:70px;height:70px}.mg-pad b[data-k=jump]{width:86px;height:86px}.mg-pad b[data-k=down]{width:58px;height:58px}}
