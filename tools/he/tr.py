@@ -34,11 +34,9 @@ T=[
 ('<b>Now</b>7 products</li>','<b>היום</b>7 מוצרים</li>'),
 ('alt="SH&#10017;MER app, live map with events"','alt="אפליקציית SH&#10017;MER, מפה עם אירועים"'),
 ('alt="LickPick app: your best lick, found"','alt="אפליקציית LickPick, מסך הפתיחה"'),
-('alt="Chore Royale app, weekly leaderboard and duel"','alt="אפליקציית Chore Royale, טבלת השבוע ודו-קרב"'),
 ('alt="Trashure-Hunters app splash"','alt="אפליקציית Trashure-Hunters, מסך הפתיחה"'),
 ('alt="FaiRent, average rent home screen"','alt="FaiRent, מסך הבית עם שכר הדירה הממוצע"'),
 ('alt="SH&#10017;MER app, route to an SOS event on the map"','alt="אפליקציית SH&#10017;MER, מסלול על המפה אל קריאת SOS"'),
-('aria-hidden="true">Sample data</span>','aria-hidden="true">נתוני דוגמה</span>'),
 ('alt="Mini Dave, the 3Shamrocks Studio avatar"','alt="הדמות של דייב מרקוביץ׳"'),
 # work
 ('<h2 class="reveal">Things I build</h2>','<h2 class="reveal">המוצרים שאני בונה</h2>'),

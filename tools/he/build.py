@@ -13,17 +13,18 @@ X=[('100 - Israel Police','100, משטרה'),('101 - Magen David Adom','101, מ�
 for a,b in X: s=s.replace('"'+a+'"','"'+b+'"').replace('>'+a,'>'+b)
 for e,h in {'Air':'אוויר','Earth':'אדמה','Fire':'אש','Water':'מים','Space':'חלל'}.items():
     s=s.replace(f'"{e} egg"',f'"ביצת {h}"').replace(f'"{e} king"',f'"מלך {h}"').replace(f', {e.lower()} Elemonster"',f', Elemonster של {h}"')
-# the check leads the hero, a direct talk comes second (the work is the next section and in the menu)
+# a booked call leads the hero, a direct word comes second; the free check sits low on the page
+CTA='<a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ082tbTMiwsAj5xoI3Y_H-md2nrQuqJFtpCaqk_5RIBLkznaqUv_up2mvCzU0ah2wFCivR1Beo1" target="_blank" rel="noopener" class="btn btn-primary">קבעו שיחה של 30 דקות<span class="sr-only"> (נפתח בחלון חדש)</span></a>'
 a='<a href="#work" class="btn btn-primary" >לעבודות שלי</a>'; b='<a href="#check" class="btn btn-ghost">בדיקת נגישות חינם לאתר</a>'
-assert a in s and b in s
-s=s.replace(a,b.replace('btn-ghost','btn-primary')).replace(b,'<a href="#contact" class="btn btn-ghost" id="he-talk">ספרו לי על הפרויקט</a>',1) if s.index(a)>s.index(b) else s.replace(a,'@@A').replace(b,'<a href="#contact" class="btn btn-ghost" id="he-talk">ספרו לי על הפרויקט</a>').replace('@@A',b.replace('btn-ghost','btn-primary'))
+assert s.count(a)==1 and s.count(b)==1
+s=s.replace(a,CTA).replace(b,'<a href="#contact" class="btn btn-ghost" id="he-talk">ספרו לי על הפרויקט</a>')
 # head
 from data import ld,faq
 for n in ld['@graph'][-1]['mainEntity']: n['acceptedAnswer']['text']=re.sub(r'<[^>]+>','',n['acceptedAnswer']['text'])
 for n in ld['@graph'][0]['hasOfferCatalog']['itemListElement']: n['itemOffered']['url']=n['itemOffered']['url'].replace('#services','#about')
 h0=s.index('<title>'); h1=s.index('<link rel="preconnect" href="https://fonts.googleapis.com">')
 title='סטודיו למיתוג ועיצוב במודיעין | 3Shamrocks Studio, דייב מרקוביץ׳'
-desc='3Shamrocks Studio, סטודיו למיתוג ועיצוב במודיעין. אני דייב מרקוביץ׳, מעצב מותגים, אתרים ואפליקציות לעסקים כבר יותר מ-20 שנה. בודקים את האתר שלכם כאן בעמוד, בלי הרשמה.'
+desc='3Shamrocks Studio, סטודיו למיתוג ועיצוב במודיעין. אני דייב מרקוביץ׳, מעצב מותגים, אתרים ואפליקציות לעסקים כבר יותר מ-20 שנה. קובעים שיחה של 30 דקות ישר מהעמוד.'
 ROB=sys.argv[2]
 head=f'''<title>{title}</title>
 <meta name="description" content="{desc}">
@@ -35,7 +36,7 @@ head=f'''<title>{title}</title>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:title" content="סטודיו למיתוג ועיצוב במודיעין | 3Shamrocks Studio">
-<meta property="og:description" content="אני דייב מרקוביץ׳. מרעיון ראשוני למותג, לאתר ולאפליקציה שאנשים אוהבים. בודקים את האתר שלכם כאן בעמוד.">
+<meta property="og:description" content="אני דייב מרקוביץ׳. מרעיון ראשוני למותג, לאתר ולאפליקציה שאנשים אוהבים. קובעים שיחה של 30 דקות ישר מהעמוד.">
 <meta property="og:url" content="https://3shamrocks.com/he/">
 <meta property="og:image" content="https://3shamrocks.com/assets/og/og-home.jpg">
 <meta property="og:image:width" content="1200">
@@ -59,9 +60,9 @@ P=dict(re.findall(r'<!--@(\w+)-->\n(.*?)<!--/@-->',sec,re.S))
 def before(mark,html):
     global s
     assert s.count(mark)==1,(mark,s.count(mark)); s=s.replace(mark,html+'\n'+mark)
-before('<!-- WORK: one section, floating devices -->',P['check'])
 before('<!-- IDENTITY: marks, icons, characters -->',P['before'])
 before('<!-- ABOUT -->',P['fit'])
+before('<!-- CONTACT -->',P['check'])
 before('<!-- CONTACT -->',P['faq'])
 js=open(H+'lead.js',encoding='utf8').read()
 s=s.replace('</body>','<script>\n'+js+'</script>\n</body>',1)
@@ -84,6 +85,9 @@ s=s.replace('href="/work/','hreflang="en" href="/work/')
 s,k=re.subn(r'<a href="mailto:[^"]*" class="nav-cta">','<a href="#contact" class="nav-cta">',s);assert k==1
 # health leads have a Hebrew page of their own
 k='</div>\n</section>';i=s.index('<!-- IN-HOUSE');j=s.index(k,i);s=s[:j]+'  <p class="hw-he reveal"><a class="btn btn-ghost" href="/he/health/">מיתוג למרפאות ולחברות רפואיות</a><span>הדפים המלאים על <bdi>VIBRANT</bdi> ועל <bdi>AposHealth</bdi> באנגלית.</span></p>\n'+s[j:]
+# the last button books a call too; mail stays in the row under it
+s,k=re.subn(r'<a href="mailto:[^"]*" class="btn btn-primary reveal">[^<]*</a>',CTA.replace('btn-primary"','btn-primary reveal"'),s);assert k==1
+s,k=re.subn(r'\n\s*<a href="https://calendar[^"]*" target="_blank" rel="noopener"><svg.*?</a>','',s);assert k==1
 s=re.sub(r'mailto:dave@3shamrocks\.com"','mailto:dave@3shamrocks.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%5Bhe%5D"',s)
 open(sys.argv[1],'w',encoding='utf8').write(s)
 # report leftovers

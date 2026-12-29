@@ -1,5 +1,6 @@
 # Words and numbers of the Hebrew buyer pages. Every number has its source beside it on the page.
 from urllib.parse import quote
+CTA='<a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ082tbTMiwsAj5xoI3Y_H-md2nrQuqJFtpCaqk_5RIBLkznaqUv_up2mvCzU0ah2wFCivR1Beo1" target="_blank" rel="noopener" class="btn btn-primary">קבעו שיחה של 30 דקות<span class="sr-only"> (נפתח בחלון חדש)</span></a>'
 HCP='https://www.hcplive.com/view/stool-diary-app-aids-vibrating-capsule-compliance-efficacy-chronic-constipation'
 PSI='https://pagespeed.web.dev/analysis/'
 HOL=('<b>TIME 2023</b>המצאות השנה','<b>TIME 2023</b>המצאות השנה')
@@ -73,13 +74,13 @@ GET='''<!-- WHAT A CLINIC GETS -->
   </div>
 </section>'''
 PAGES={
-'health':dict(tag='health',date='2026-12-23',crumb='מיתוג לעולם הרפואי',
+'health':dict(tag='health',date='2026-12-29',crumb='מיתוג לעולם הרפואי',
  title='מיתוג ועיצוב למרפאות ולחברות רפואיות | 3Shamrocks Studio',
- desc='מיתוג, אתרים ואפליקציות למרפאות, לרופאים ולחברות מכשור רפואי. אני דייב מרקוביץ׳, עיצבתי את האפליקציה והמותג של VIBRANT והובלתי את המותג של AposHealth. בדיקת אתר בחינם.',
+ desc='מיתוג, אתרים ואפליקציות למרפאות, לרופאים ולחברות מכשור רפואי. אני דייב מרקוביץ׳, עיצבתי את האפליקציה והמותג של VIBRANT והובלתי את המותג של AposHealth. קובעים שיחה של 30 דקות ישר מהעמוד.',
  h1=['מיתוג ועיצוב','למרפאות ולחברות','רפואיות'],
  sub='אני דייב מרקוביץ׳. 10 שנים עיצבתי בעולם הרפואי, מתוך החברות עצמן: האפליקציה והמותג של <bdi>VIBRANT</bdi>, והמותג ושיווק המוצר של <bdi>AposHealth</bdi>. היום אני עושה את זה גם למרפאות ולרופאים.',
  offer='<b>למי זה מתאים:</b> מרפאות פרטיות, רופאים, חברות מכשור רפואי וסטארטאפים בתחום הבריאות.',
- act='\n        <a href="#check" class="btn btn-primary">בדיקת נגישות חינם לאתר</a>\n        <a href="#experience" class="btn btn-ghost">לעבודות הרפואיות</a>\n        <a href="/he/#fit" class="hero-fit">מה מתאים לכם? 3 שאלות</a>\n      ',
+ act='\n        '+CTA+'\n        <a href="#experience" class="btn btn-ghost">לעבודות הרפואיות</a>\n        <a href="/he/#fit" class="hero-fit">מה מתאים לכם? 3 שאלות</a>\n      ',
  stats='במסך: אפליקציית <bdi>VIBRANT</bdi>, מתוך <bdi>Google Play</bdi>. הקפסולה עצמה נבחרה לאחת מהמצאות השנה של <bdi>TIME</bdi> ל-2023.',
  shots=VB_SHOTS,hero=[HOL],
  exp=[('מותג ומוצר בעולם הרפואי','העבודה שלי בתוך שתי חברות רפואיות')],
@@ -95,13 +96,13 @@ PAGES={
  ('אתר של מרפאה חייב להיות נגיש?','אתר שמציג שירות לציבור צריך בדרך כלל לעמוד בת״י 5568 ברמה <bdi>AA</bdi>, ויש פטורים, למשל לעוסק פטור. ריכזתי את הכללים עם מקורות ב<a class="lk" href="/a11y/website-accessibility-law-israel.html">מדריך על חוק הנגישות</a>. זה מידע כללי ולא ייעוץ משפטי.'),
  ('כמה זה עולה?','המחיר קבוע ונסגר בכתב לפני שמתחילים, לפי מה שהמרפאה צריכה. הבדיקה הראשונה של האתר בחינם.')],
  ld=[{"@type":"Service","name":"מיתוג ועיצוב למרפאות ולחברות רפואיות","serviceType":"מיתוג, עיצוב אתרים ועיצוב אפליקציות לתחום הבריאות","provider":{"@id":"https://3shamrocks.com/#studio"},"areaServed":"IL","audience":{"@type":"BusinessAudience","audienceType":"מרפאות, רופאים וחברות מכשור רפואי"},"url":"https://3shamrocks.com/he/health/"}]),
-'proof':dict(tag='proof',date='2026-12-23',crumb='הוכחות',
+'proof':dict(tag='proof',date='2026-12-29',crumb='הוכחות',
  title='לפני ואחרי: מה תיקנתי באתרים שלי | 3Shamrocks Studio',
  desc='לפני שאני מציע לכם תיקון, הוא עובד אצלי. תוצאות Google PageSpeed לפני ואחרי, עם תאריך וקישור לכל דוח, והנתון של אפליקציית VIBRANT עם המקור.',
  h1=['קודם בדקתי','את האתרים','שלי'],
  sub='אני דייב מרקוביץ׳, מ-<bdi>3Shamrocks Studio</bdi>. לפני שאני מציע לכם תיקון, הוא עובד אצלי. כאן יש תוצאות מבדיקות של אחרים, עם תאריך, מקור ודרך לבדוק אותי.',
  offer='<b>הכלל שלי:</b> רק מספרים שאפשר לבדוק לבד, וכתוב לידם מה הם לא מוכיחים.',
- act='\n        <a href="#sites" class="btn btn-primary">ראו מה השתנה</a>\n        <a href="#check" class="btn btn-ghost">בדיקת נגישות חינם לאתר</a>\n        <a href="#how" class="hero-fit">איך בודקים אותי</a>\n      ',
+ act='\n        '+CTA+'\n        <a href="#sites" class="btn btn-ghost">ראו מה השתנה</a>\n        <a href="#how" class="hero-fit">איך בודקים אותי</a>\n      ',
  stats='10 שנים בעולם הרפואי, 7 מוצרים בסטודיו, ובדיקה אחת שכל אחד יכול להריץ: <bdi>Google PageSpeed</bdi>.',
  hero=[HOL],proof=vib(''),own={'sites':SITES,'how':HOW},order=['proof','sites','how','check','faq'],
  contact=[('יש לכם משהו ששווה לבנות?','רוצים ״אחרי״ משלכם?'),('ספרו לי על הרעיון או על העסק. אגיד לכם בכנות אם זה יכול לעבוד, כמה זמן זה ייקח ואיך הייתי בונה את זה.','שלחו לי את כתובת האתר. אגיד לכם מה הייתי מתקן קודם, ומה זה דורש.')],

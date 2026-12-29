@@ -49,7 +49,7 @@ function show(j,u){
   var real=(j.findings||[]).filter(function(f){return f.kind!=='advisory'}),tips=(j.findings||[]).filter(function(f){return f.kind==='advisory'});
   var c=j.counts||{},total=(c.critical||0)+(c.serious||0)+(c.moderate||0)+(c.minor||0);
   scr.style.setProperty('--sc',n>=90?'#8be36a':n>=70?'#ffd12e':'#ff8a5c');
-  $('ck-host').textContent=host;scr.dataset.s='done';
+  $('ck-host').textContent=host;$('ck-of').textContent='מתוך 100 בנגישות';scr.dataset.s='done';
   var out=$('ck-num'),t0=performance.now();
   if(RM)out.textContent=n;else(function f(){var k=Math.min(1,(performance.now()-t0)/1100);out.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})();
   msg.textContent=host+' קיבל '+n+' מתוך 100.';

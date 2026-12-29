@@ -17,7 +17,7 @@ for slug,p in PAGES.items():
     K={re.match(r'<!-- (\w+)',x)[1]:x for x in B[1:]};hero=B[0];chk=K['FREE'];exp=re.sub(r'  <p class="hw-he.*?</p>\n','',K['IN'],flags=re.S);contact=K['CONTACT']
     for x,y in p['hero']:
         assert x in hero,(slug,x[:60]);hero=hero.replace(x,y)
-    hero=re.sub(r'<h1>.*?</h1>','<h1>'+''.join(f'<span class="ln"><span style="--d:{.1+.12*n:.2f}s">{t}</span></span>' for n,t in enumerate(p['h1']))+'</h1>',hero,flags=re.S)
+    hero=re.sub(r'<h1>.*?</h1>','<h1>'+' '.join(f'<span class="ln"><span style="--d:{.1+.12*n:.2f}s">{t}</span></span>' for n,t in enumerate(p['h1']))+'</h1>',hero,flags=re.S)
     hero=re.sub(r'(<p class="hero-sub[^>]*>).*?</p>',lambda m:m[1]+p['sub']+'</p>',hero,flags=re.S)
     hero=re.sub(r'(<p class="hero-offer[^>]*>).*?</p>',lambda m:m[1]+p['offer']+'</p>',hero,flags=re.S)
     hero=re.sub(r'(<div class="hero-actions[^>]*>).*?</div>',lambda m:m[1]+p['act']+'</div>',hero,flags=re.S)
