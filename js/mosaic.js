@@ -18,7 +18,7 @@
   var img = vis.querySelector('img');
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var HOVER = matchMedia('(hover:hover) and (pointer:fine)').matches;
-  var BASE = '/assets/studio/mosaic/', VER = 'm11';
+  var BASE = '/assets/studio/mosaic/', VER = 'm12';
   var HE = /^he/i.test(document.documentElement.lang); /* the Hebrew studio page uses the same mosaic with Hebrew controls */
   function abs(u) { return /^(?:[a-z]+:|\/|#)/i.test(u || '#') ? u : '/' + u; }
   var NF = 21; /* floats per tile */

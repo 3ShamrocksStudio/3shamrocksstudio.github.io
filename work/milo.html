@@ -119,6 +119,8 @@ h2{font-size:clamp(34px,4.6vw,60px)}
 .dave{position:absolute;right:max(16px,calc(50% - 560px));bottom:calc(var(--b)*.2 + var(--b)*.92 - 10px);width:calc(var(--b)*.86);image-rendering:pixelated;z-index:2}
 .say{position:absolute;left:calc(max(-6px,50% - 640px) + var(--b)*3.05 + 10px);bottom:calc(var(--b)*2.2);max-width:min(400px,calc(100% - var(--b)*5));padding:14px 18px 16px;background:#fff;color:var(--night);font:500 17px/1.4 var(--body);clip-path:var(--notch);z-index:3}
 .say b{font-weight:800}
+.scene.go .say{opacity:0}
+.scene.met .say{left:calc(max(-6px,50% - 640px) + var(--b)*4.15 + 10px)}
 .tray{position:relative;background:var(--sea);padding:6px 0 30px}
 .tray .wrap{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;min-height:calc(var(--b) + 6px)}
 .tile{width:var(--b);height:var(--b);display:grid;place-items:center;font:900 calc(var(--b)*.62)/1 var(--disp);color:var(--night);clip-path:var(--notch);transition:translate .2s var(--out);animation:float 4s ease-in-out infinite}
@@ -138,17 +140,17 @@ h2{font-size:clamp(34px,4.6vw,60px)}
   .sign .t{grid-column:2;grid-row:1;align-self:end}.sign .e{grid-column:2;grid-row:2;align-self:start;line-height:1.25}
   .hear{grid-column:3;grid-row:1/3}
   .stars{position:absolute;top:0;right:14px;display:none}
-  .scene{min-height:calc(var(--b)*3.95);flex:none;margin-top:10px}
+  .scene{min-height:calc(var(--b)*4.15);flex:none;margin-top:10px}
   .milo{width:calc(var(--b)*2.35);left:-8px}
   .dave{right:8px;width:calc(var(--b)*.72)}
-  .say{left:20px;right:20px;top:0;bottom:auto;max-width:none;font-size:16px;line-height:1.35;padding:10px 14px 12px;min-height:66px}
+  .say,.scene.met .say{left:20px;right:20px;top:0;bottom:auto;max-width:none;font-size:16px;line-height:1.35;padding:10px 14px 12px;min-height:66px}
   .row{gap:3px}.slots{gap:3px}
   .tray{padding:4px 0 24px}.tray .wrap{gap:10px;padding:0 12px}
 }
 
 /* ── vowel marks melt ── */
 .melt{background:var(--dive);padding:clamp(64px,9vw,112px) 0 0;position:relative}
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;align-items:end}
+.duo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px 56px;align-items:end}
 .melt .lede{color:#E4F6FF}
 .berg{margin-top:44px;padding:44px 0 56px;background:linear-gradient(#fff 0 0) 0 0/100% 14px no-repeat,var(--ice);color:var(--night)}
 .words{display:flex;direction:rtl;flex-wrap:wrap;justify-content:center;gap:18px 54px;--m:0}
@@ -191,7 +193,7 @@ input[type=range]:focus-visible{outline-color:var(--night)}
 .who img{position:absolute;left:0;top:0;width:100%;opacity:0}
 .who img.on{opacity:1}
 .who:focus-visible{outline-color:var(--night)}
-.spec{font:900 clamp(44px,7.4vw,96px)/1.06 var(--disp);color:var(--heart-ink)}
+.spec{font:900 clamp(40px,6vw,80px)/1.1 var(--disp);color:var(--heart-ink)}
 .spec span{display:block}
 .spec span+span{direction:rtl;text-align:left;color:var(--violet)}
 .floes{display:grid;grid-template-columns:1.5fr 1fr 1.2fr 1fr 1.3fr;list-style:none}
@@ -200,10 +202,12 @@ input[type=range]:focus-visible{outline-color:var(--night)}
 @media(max-width:760px){.kit{grid-template-columns:1fr}.who{max-width:280px}.floes{grid-template-columns:1fr 1fr}.floes li:first-child{grid-column:1/-1}.floes li{min-height:104px;padding:18px 20px}}
 
 /* ── close ── */
-.cta{background:var(--night);padding:clamp(64px,9vw,104px) 0}
-.cta .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:36px 64px;align-items:center}
+.cta{background:var(--night);padding:clamp(64px,9vw,104px) 0 0}
+.cta .txt{padding-bottom:clamp(48px,7vw,88px)}
+.ledge{height:64px;background:linear-gradient(#fff 0 0) 0 0/100% 12px no-repeat,linear-gradient(var(--ice) 0 0) 0 0/100% 55% no-repeat,var(--ice2)}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 64px;align-items:end}
 .cta .lede{margin:18px 0 30px;max-width:48ch}
-.cta .bear{width:clamp(220px,28vw,360px);aspect-ratio:468/325;object-fit:cover;object-position:top}
+.cta .bear{width:clamp(230px,30vw,380px);aspect-ratio:468/325;object-fit:cover;object-position:top}
 @media(max-width:760px){.cta .wrap{grid-template-columns:1fr}}
 
 /* shared · More work + footer (same block on every inner page; colours come from the page's --mw-* tokens) */
@@ -307,11 +311,12 @@ input[type=range]:focus-visible{outline-color:var(--night)}
 
 <section class="cta" aria-labelledby="c-h">
  <div class="wrap">
-  <div><h2 id="c-h">Got an idea that should feel this playful?</h2>
+  <div class="txt"><h2 id="c-h">Got an idea that should feel this playful?</h2>
    <p class="lede">Milo is a concept in development and isn&rsquo;t open to the public yet. The character, the brand and the game are by 3Shamrocks Studio.</p>
    <div class="btns"><a class="btn go" href="../work-with-me.html?lang=en">Start a project</a><a class="btn ln" href="#play">Build another word</a></div></div>
   <img class="bear" src="../assets/work/milo/milo-head-proud.webp" alt="Milo, smiling with his eyes closed" width="468" height="372" loading="lazy">
  </div>
+ <div class="ledge" aria-hidden="true"></div>
 </section>
 </main>
 <nav class="mw3" aria-labelledby="mw3-h"><p class="mw3-h" id="mw3-h">More work</p><ul class="mw3-list">
@@ -325,15 +330,17 @@ input[type=range]:focus-visible{outline-color:var(--night)}
 
   /* the sky: aurora curtains and stars made of the same square pixels as Milo's fur */
   (function(){
-    var cv=$('sky'),cx=cv.getContext('2d'),host=cv.parentNode,C=8,W=0,H=0,vis=true,last=0,S=[];
+    var cv=$('sky'),cx=cv.getContext('2d'),host=cv.parentNode,C=8,W=0,H=0,vis=true,last=0,S=[],B=[0,0,0,0],txt=host.querySelector('.top>div');
     var A=[[.30,.10,'255,45,149',0],[.20,.13,'108,49,181',2.1],[.26,.09,'28,188,245',4.2]];
     function size(){W=Math.ceil(host.clientWidth/C);H=Math.ceil(host.clientHeight/C);cv.width=W;cv.height=H;cv.style.imageRendering='pixelated';
+      var h=host.getBoundingClientRect(),q=txt.getBoundingClientRect();B=[(q.left-h.left)/C-2,(q.top-h.top)/C-1,(q.right-h.left)/C+1,(q.bottom-h.top)/C+1]; /* keep the words clear */
       S=[];var s=7;function r(){s=(s*9301+49297)%233280;return s/233280}
-      for(var i=0;i<W*H/190;i++)S.push([Math.floor(r()*W),Math.floor(r()*H*.72),r()*6.28]);draw(0)}
+      for(var i=0;i<W*H/170;i++){var sx=Math.floor(r()*W),sy=Math.floor(r()*H*.72),so=r()*6.28;if(sx<B[0]||sx>B[2]||sy<B[1]||sy>B[3])S.push([sx,sy,so])}draw(0)}
+    function dim(x,y){var d=Math.max(B[0]-x,x-B[2],B[1]-y,y-B[3],0);return d>14?1:.4+.6*d/14}
     function draw(t){cx.clearRect(0,0,W,H);
       A.forEach(function(a){for(var x=0;x<W;x++){
         var y=H*(a[0]+a[1]*Math.sin(x/W*5+a[3]+t/9000)+.03*Math.sin(x*.7+t/1700+a[3])),h=H*(.16+.08*Math.sin(x*.31+a[3]+t/2600));
-        for(var k=0;k<4;k++){cx.fillStyle='rgba('+a[2]+','+(.30-.07*k).toFixed(2)+')';cx.fillRect(x,Math.round(y-h*k/4),1,Math.ceil(h/4))}}});
+        for(var k=0;k<4;k++){var yy=Math.round(y-h*k/4);cx.fillStyle='rgba('+a[2]+','+((.32-.07*k)*dim(x,yy)).toFixed(2)+')';cx.fillRect(x,yy,1,Math.ceil(h/4))}}});
       S.forEach(function(s){cx.fillStyle='rgba(244,241,250,'+(rm?.6:(.35+.4*Math.abs(Math.sin(t/1400+s[2])))).toFixed(2)+')';cx.fillRect(s[0],s[1],1,1)})}
     size();window.addEventListener('resize',size);
     if(rm)return;
@@ -353,7 +360,7 @@ input[type=range]:focus-visible{outline-color:var(--night)}
     {n:'גֶּשֶׁר',p:'גשר',t:'gesher',e:'bridge',x:'נד'},
     {n:'חָבֵר',p:'חבר',t:'chaver',e:'friend',x:'הכ'},
     {n:SH.n,p:SH.p,t:SH.t,e:SH.e,x:SH.x,memory:1}];
-  var i=0,k=0,busy=false,voice=null,slots=$('slots'),tray=$('tray'),say=$('say'),sign=$('sign'),milo=$('milo'),dave=$('dave'),row=$('row'),faces=milo.querySelectorAll('img'),stars=$('stars').children;
+  var i=0,k=0,busy=false,voice=null,slots=$('slots'),tray=$('tray'),say=$('say'),sign=$('sign'),milo=$('milo'),dave=$('dave'),row=$('row'),scene=$('scene'),faces=milo.querySelectorAll('img'),stars=$('stars').children;
   function talk(h){say.innerHTML=h}
   function b(s){return '<b>'+s+'</b>'}
   function face(p){faces[0].classList.toggle('on',!p);faces[1].classList.toggle('on',p)}
@@ -363,7 +370,7 @@ input[type=range]:focus-visible{outline-color:var(--night)}
   function drawSlots(){var w=WORDS[i],L=w.p.split('');slots.innerHTML='';
     L.forEach(function(c,j){var s=document.createElement('i');s.className='blk '+(j<k?'set':'gap')+(j===k?' next':'');s.textContent=j<k||w.ghost?c:'';if(j<k-1)s.style.animation='none';slots.appendChild(s)})}
   function card(){var w=WORDS[i],hid=w.memory&&k<w.p.length;$('wn').textContent=hid?'? ? ? ?':w.n;$('wt').textContent=w.t;$('we').textContent=w.e;sign.classList.toggle('hide',!!hid);voices()}
-  function load(focus){var w=WORDS[i];k=0;busy=false;face(false);row.classList.remove('off');drawSlots();card();
+  function load(focus){var w=WORDS[i];k=0;busy=false;face(false);scene.classList.remove('go','met');row.classList.remove('off');drawSlots();card();
     tray.innerHTML='';shuffle((w.p+w.x).split('')).forEach(function(c){var t=document.createElement('button');t.type='button';t.className='tile';t.lang='he';t.textContent=c;t.setAttribute('aria-label',N[c]);t.addEventListener('click',function(){tap(t,c)});tray.appendChild(t)});
     if(i===0)talk('Hebrew runs '+b('right to left')+'. Start next to Mini-me and tap '+b('Shin')+', the first letter.');
     else if(w.memory)talk('One last bridge, '+b('from memory')+'. How do you spell shalom?');
@@ -378,17 +385,18 @@ input[type=range]:focus-visible{outline-color:var(--night)}
     if(k<w.p.length){talk(b(N[c])+', yes.'+(w.memory?' What comes next?':' Now '+b(N[w.p[k]])+', to its left.'));
       var f=tray.querySelector('.tile:not(.used)');if(document.activeElement===document.body||document.activeElement===t)f.focus({preventScroll:true});return}
     done()}
-  function done(){var w=WORDS[i];busy=true;card();stars[i].classList.add('on');cross();speak();
-    talk(w.memory?b('You remembered it.')+' Five Hebrew words built, and one of them from memory.':'You built '+b(w.t)+'. It means '+w.e+'.');
+  function done(){var w=WORDS[i];busy=true;card();stars[i].classList.add('on');speak();cross(w.memory?b('You remembered it.')+' Five Hebrew words built, and one of them from memory.':'You built '+b(w.t)+'. It means '+w.e+'.');
     tray.innerHTML='';var n=document.createElement('button');n.type='button';n.className='btn go';n.textContent=w.memory?'Play again':'Next word';
     n.addEventListener('click',function(){if(w.memory){i=0;[].forEach.call(stars,function(s){s.classList.remove('on')})}else i++;
-      row.classList.add('off');dave.getAnimations&&dave.getAnimations().forEach(function(a){a.cancel()});setTimeout(function(){load(true)},rm?0:420)});
+      row.classList.add('off');dave.getAnimations&&dave.getAnimations().forEach(function(a){a.cancel()});dave.style.transform='';setTimeout(function(){load(true)},rm?0:420)});
     tray.appendChild(n);n.focus({preventScroll:true})}
   /* Mini-me hops over the finished bridge to Milo */
-  function cross(){var m=milo.getBoundingClientRect(),d=dave.getBoundingClientRect(),dx=m.right-d.left+(innerWidth<900?2:10),n=WORDS[i].p.length+2,K=[{transform:'none'}];
-    if(rm||!dave.animate){face(true);return}
+  function cross(msg){var m=milo.getBoundingClientRect(),d=dave.getBoundingClientRect(),dx=m.right-d.left+(innerWidth<900?2:10),n=WORDS[i].p.length+2,K=[{transform:'none'}];
+    function meet(){scene.classList.remove('go');scene.classList.add('met');talk(msg);face(true)}
+    if(rm||!dave.animate){dave.style.transform='translateX('+dx+'px)';meet();return}
+    scene.classList.add('go');
     for(var j=1;j<=n;j++){K.push({transform:'translate('+(dx*(j-.5)/n)+'px,-'+(d.height*.16)+'px)',easing:'ease-in'});K.push({transform:'translate('+(dx*j/n)+'px,0)',easing:'ease-out'})}
-    dave.animate(K,{duration:260*n,fill:'forwards'}).onfinish=function(){face(true);milo.classList.remove('hop');void milo.offsetWidth;milo.classList.add('hop')}}
+    dave.animate(K,{duration:260*n,fill:'forwards'}).onfinish=function(){if(!busy)return;meet();milo.classList.remove('hop');void milo.offsetWidth;milo.classList.add('hop')}}
   $('hear').addEventListener('click',speak);
   if('speechSynthesis' in window){try{speechSynthesis.onvoiceschanged=voices}catch(e){}}
   load(false);

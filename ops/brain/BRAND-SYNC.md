@@ -208,19 +208,23 @@ Status marks: ✅ matches (checked, date) · ⚠️ mismatch (see the note) · �
 | Portfolio | must not appear (Dave) | `products/media-network.html` redirects home | ✅ |
 
 ## 11 · Milo (concept)
-- **Owner seat:** CPO (Products lab) · **Last synced:** 14 Nov 2026
-- **Source of truth:** `work/milo.html` (rebuilt 12 Nov; its header comment is the current rule: white pixel-art polar bear, no sunglasses, no popsicle) + art `assets/work/milo/milo-v2-*.webp`, faces `milo-face-*.webp`. ⚠️ `assets/brand-v3/milo/BRAND.md` + `palette.json` (v4 caramel bear with sunglasses) and `assets/studio/logos/milo.png` are **outdated**.
-- **Logo:** `assets/work/milo/milo-wordmark.png`, faces `milo-face-calm.webp` (badge/OG source).
-- **Colour / type:** night `#12012B` / `#1A033D`, pink `#FF2D95`, magenta `#E527C8`, violet `#6C31B5`, cyan `#1CBCF5`, fur `#F4F1FA`. Poppins.
+- **Owner seat:** CPO (Products lab) · **Last synced:** 29 Dec 2026
+- **Concept:** an interactive, playful tool for learning Hebrew, for kids and adults (Dave, 22 and 23 Nov, 28 Dec). Never emotional support, breathing, crisis help or therapy.
+- **Source of truth:** `work/milo.html` (rebuilt 29 Dec; its header comment is the current rule: the approved white pixel polar bear, never redrawn, no sunglasses, chain or popsicle). Art: `assets/work/milo/milo-head-calm.webp`, `milo-head-proud.webp`, cropped from `assets/brand-proposals/milo-v2/character/`.
+- **Logo:** `assets/work/milo/milo-wordmark.png`.
+- **Colour / type:** night `#1A033D`, heart `#FF2D95`, violet `#6C31B5`, aurora `#1CBCF5`, snow `#F4F1FA`, ice `#CFEFFF`. Headlines Milo Blocks (`assets/work/milo/fonts/`, Rubik Black cut on a pixel grid, EN and HE), text Rubik.
 
 | Surface | Where | Status |
 |---|---|---|
-| Portfolio case page | `work/milo.html` | ✅ |
-| Home card | `index.html` (`#work`, row 2) | ⚠️ the hover screens (`milo-v2-panel-*.webp`) still show the popsicle; replacing home screens needs Dave's OK |
-| OG image | `assets/og/og-milo-v3.jpg` | ✅ 14 Nov (new; v2 had popsicle and said "In development") |
+| Portfolio case page | `work/milo.html` | ✅ 29 Dec |
+| Home card, EN and HE | `index.html`, `he/index.html` (`milo-v3-panel-*.webp`) | ✅ 29 Dec |
+| Find your fit card | `work-with-me.html` | ✅ 29 Dec |
+| Concept Lab card | `work/concepts.html` | ✅ 29 Dec |
+| Portrait picture library | `assets/studio/mosaic/lib/085*`, `088*` | ✅ 29 Dec |
+| OG image | `assets/og/og-milo-v4.jpg` | ✅ 29 Dec |
+| Old prototypes | `milo-reset-preview/`, repo `milo-app` | ✅ 29 Dec, both lead to the Milo page |
 | J8NIX badge | `j8/brand/milo.png` | ✅ 14 Nov (v2 face) |
-| Brand file | `assets/brand-v3/milo/BRAND.md` | ⚠️ rewrite to v2 when Milo is next touched |
-| OT review pack | `/mnt/user-data/outputs/milo/OT-REVIEW-PACK.md` | 🔍 art version |
+| Brand file | `assets/brand-v3/milo/BRAND.md` | ✅ 29 Dec |
 
 ## 12 · R&K (Rookie & King, concept)
 - **Owner seat:** CPO (Products lab) · **Last synced:** 14 Nov 2026

@@ -47,7 +47,7 @@ T=[
 ("<small>Kids' eco game</small>",'<small>משחק סביבתי לילדים</small>'),
 ('<small>Family game</small>','<small>משחק משפחתי</small>'),
 ('<small>Renters for renters</small>','<small>שוכרים למען שוכרים</small>'),
-('<small>Feelings friend for kids</small>','<small>חבר שעוזר לילדים להבין מה הם מרגישים</small>'),
+('<small>Learn Hebrew by playing</small>','<small>כלי משחקי ללימוד עברית</small>'),
 ('<small>Networking game, concept</small>','<small>משחק קשרים עסקיים, קונספט</small>'),
 ('<span class="go">Open &rsaquo;</span>','<span class="go">לדף המוצר &rsaquo;</span>'),
 ('aria-hidden="true">Concept</i>','aria-hidden="true">קונספט</i>'),
