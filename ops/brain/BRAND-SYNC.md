@@ -212,7 +212,7 @@ Status marks: ✅ matches (checked, date) · ⚠️ mismatch (see the note) · �
 - **What it is:** an interactive platform game that teaches Hebrew, for English speakers and for Hebrew speakers, beginners to fluent (Dave, 29 Dec). Never emotional support, breathing, crisis help or therapy.
 - **Source of truth:** `assets/brand-v3/milo/BRAND.md`, the game in `assets/work/milo-game/`, the page `work/milo.html`.
 - **Characters:** the white polar bear with the violet scarf and popsicle, from the studio video of 29 Dec that Dave chose, and Mini-me from the real studio asset, never drawn. No sunglasses.
-- **Logo:** Milo in pink popsicle ice with snow on top and an ice cube for the i dot: `assets/brand-v3/milo/library/milo-086.png` (night), `milo-087.png` (sunset).
+- **Logo:** Milo in pink popsicle ice with snow on top and an ice cube for the i dot: `assets/brand-v3/milo/library/milo-086.png` (aurora), `milo-087.png` (castle).
 - **Colour / type:** night `#0F0A3C`, panel `#1B1148`, hill `#3C2C8A`, aurora violet `#9A5CFF`, aurora pink `#FF5FC4`, button pink `#D81F7C`, ice `#5CD6FF`, frost `#EAF6FF`. Headlines Milo Blocks, text Rubik, Hebrew letters in the ice Secular One (OFL, dalet, zayin, tet, gimel and pe redrawn for clarity).
 
 | Surface | Where | Status |
