@@ -2756,20 +2756,20 @@ function openAccount(){
  if(document.getElementById('acct-ov'))return;
  /* same offer as ../index.html#plans: change both together */
  var rows=[
-  ['מחיר, לפני מע"מ','₪2,500 לכל 90 הימים','מ־₪890 לחודש'],
-  ['לוח הבקרה ומפת ה־SOS','✓','✓'],
-  ['טיפול באירוע ודוח להדפסה','✓','✓'],
+  ['מחיר, לפני מע"מ','₪2,500, לכל 90 הימים','ליישוב: מ־₪890 לחודש'],
+  ['לוח הבקרה: מפת SOS, בלי שמות','✓','✓'],
+  ['יומן תגובה ודוח להנהלה','✓','✓'],
   ['אזור','עד 18 ק"מ ממרכז היישוב','עד 18 ק"מ ממרכז היישוב'],
   ['תרגיל SOS מתואם','אחד','אחד בשנה'],
-  ['דוח כל שבועיים ופגישת סיכום','✓','לא כלול']
+  ['דוח כל שבועיים, פגישת סיכום ביום ה־90','✓','לא כלול']
  ];
  var body=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td class="pro">'+r[1]+'</td><td class="pro">'+r[2]+'</td></tr>';}).join('');
  var ov=document.createElement('div'); ov.id='acct-ov'; ov.className='acct-ov';
  ov.innerHTML='<div class="acct-card">'
   +'<div class="acct-head"><h3>חשבון ותוכנית</h3><button class="acct-x" onclick="closeAccount()">✕</button></div>'
   +'<div class="acct-sub">'+((CLIENT&&CLIENT.org)||'עיריית הדגמה')+', סטטוס: <b style="color:#F5C840">גרסת בטא</b></div>'
-  +'<table class="tier-tbl"><thead><tr><th>מה כלול</th><th><span class="tier-pill f">פיילוט</span></th><th><span class="tier-pill p">רישיון</span></th></tr></thead><tbody>'+body+'</tbody></table>'
-  +'<div class="acct-note">ממשיכים אחרי הפיילוט? ה־₪2,500 מקוזזים מהרישיון. האפליקציה חינם לתושבים. <a href="https://3shamrocks.com/shomer-command/#plans" target="_top" style="color:#F5C840">לתוכניות ומחירים</a><br>הדוחות נשמרים במחשב שבו טיפלתם באירוע. נתוני הפשיעה: משטרת ישראל 2025. נתוני הרשת מוצגים מצטבר וללא זיהוי אישי.</div>'
+  +'<table class="tier-tbl"><thead><tr><th>מה כלול</th><th><span class="tier-pill f">פיילוט</span></th><th><span class="tier-pill p">רישיון חודשי</span></th></tr></thead><tbody>'+body+'</tbody></table>'
+  +'<div class="acct-note"><b style="color:#F5C840">מועצות אזוריות ורשויות: רישיון מועצה, ₪2 לתושב לשנה, מינימום ₪40,000 לשנה.</b> <a href="https://3shamrocks.com/shomer-command/#plans" target="_top" style="color:#F5C840">לתוכניות ומחירים</a><br>ממשיכים אחרי הפיילוט? ה־₪2,500 מקוזזים מהרישיון. האפליקציה חינם לכל תושב.<br>יומן התגובה והדוח נשמרים במחשב שבו טיפלתם באירוע. נתוני הפשיעה: משטרת ישראל 2025. נתוני הרשת מוצגים מצטבר וללא זיהוי אישי.</div>'
   +'</div>';
  document.body.appendChild(ov);
  ov.addEventListener('click',function(ev){ if(ev.target===ov)closeAccount(); });
