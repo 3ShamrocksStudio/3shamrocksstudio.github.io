@@ -60,7 +60,7 @@ h2{font-size:clamp(34px,4.6vw,60px)}
 .studio .pair .wm{order:2}
 .studio .start{font:700 15px var(--body);min-height:44px;display:inline-flex;align-items:center;padding:0 14px;color:#fff;text-decoration:underline;text-decoration-color:var(--heart);text-decoration-thickness:3px;text-underline-offset:6px}
 .studio .start:hover{text-decoration-color:#fff}
-@media(max-width:760px){.studio .start,.studio .ar{display:none}.studio .back{white-space:nowrap}.studio .s-logo img{height:19px}.studio .wm{height:19px;margin-left:10px}.studio .pair::before{height:20px;margin-left:10px}}
+@media(max-width:760px){.studio .back{display:none}.studio .start{white-space:nowrap;padding:0 4px;order:2}.studio .s-logo img{height:19px}.studio .wm{height:19px;margin-left:10px}.studio .pair::before{height:20px;margin-left:10px}}
 .studio .back{font:600 15px var(--body);color:#E9E0FA;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px}
 .studio .back:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
 
@@ -71,6 +71,8 @@ h2{font-size:clamp(34px,4.6vw,60px)}
 .btn.go:active{translate:0 2px}
 .btn.ln{background:linear-gradient(#2E0F5E 0 0) 0 0/100% calc(100% - 6px) no-repeat,#12012B;color:#fff}
 .btn.ln:hover{translate:0 -3px}
+.btn.ice{background:linear-gradient(#fff 0 0) 0 0/100% 8px no-repeat,linear-gradient(var(--ice) 0 0) 0 0/100% calc(100% - 6px) no-repeat,var(--ice2);color:var(--night)}
+.btn.ice:hover{translate:0 -3px}
 .btns{display:flex;flex-wrap:wrap;gap:16px}
 .btn:focus-visible{outline:0;background-color:#fff;box-shadow:inset 0 0 0 4px #fff}
 
@@ -120,10 +122,10 @@ h2{font-size:clamp(34px,4.6vw,60px)}
 .milo.hop{animation:hop .7s var(--pop)}
 @keyframes hop{40%{translate:0 -10px}}
 .dave{position:absolute;right:max(16px,calc(50% - 560px));bottom:calc(var(--b)*.2 + var(--b)*.92 - 10px);width:calc(var(--b)*.86);image-rendering:pixelated;z-index:2}
-.say{position:absolute;left:calc(max(-6px,50% - 640px) + var(--b)*3.05 + 10px);bottom:calc(var(--b)*2.2);max-width:min(430px,calc(100% - var(--b)*5));padding:14px 20px 16px 32px;background:#fff;color:var(--night);font:500 17px/1.45 var(--body);z-index:3;
+.say{position:absolute;left:calc(max(-6px,50% - 640px) + var(--b)*3.05 + 10px);bottom:calc(var(--b)*2.2);max-width:min(520px,calc(100% - var(--b)*5));padding:14px 20px 16px 32px;background:#fff;color:var(--night);font:500 17px/1.45 var(--body);z-index:3;
   clip-path:polygon(22px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,22px 100%,22px calc(100% - 4px),18px calc(100% - 4px),18px calc(100% - 8px),14px calc(100% - 8px),14px calc(100% - 14px),7px calc(100% - 14px),7px calc(100% - 21px),0 calc(100% - 21px),0 calc(100% - 28px),14px calc(100% - 28px),14px 8px,18px 8px,18px 4px,22px 4px)}
 .say{text-wrap:pretty}.say b{font-weight:800}
-.say bdi{font:900 1.85em/1 var(--disp);vertical-align:-.08em;color:var(--heart-ink);margin-right:.1em}
+.say bdi{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 4px 5px;margin:1px 5px 1px 1px;font:900 30px/1 var(--disp);vertical-align:middle;background:linear-gradient(var(--ice) 0 0) 0 0/100% 28px no-repeat,var(--ice2)}
 .scene.go .say{opacity:0}
 .scene.met .say{left:calc(max(-6px,50% - 640px) + var(--b)*4.15 + 10px)}
 .tray{position:relative;background:var(--sea);padding:4px 0 24px}
@@ -144,14 +146,13 @@ h2{font-size:clamp(34px,4.6vw,60px)}
   .sign .t{grid-column:2;grid-row:1;align-self:end}.sign .e{grid-column:2;grid-row:2;align-self:start;line-height:1.25}
   .hear{position:static;grid-column:3;grid-row:1/3;width:48px;height:48px}
   .stars{left:62%;bottom:calc(var(--b)*1.12 + 14px);gap:6px}.stars li{width:15px;height:15px}
-  .scene{min-height:calc(var(--b)*2.8 + 82px);flex:none;margin-top:-1px}
+  .scene{min-height:calc(var(--b)*2.8 + 96px);flex:none;margin-top:-1px}
   .milo{width:calc(var(--b)*2.35);left:-8px;bottom:calc(var(--b)*.2 + var(--b)*.92 - 3px)}
   .dave{right:8px;width:calc(var(--b)*.72)}
   .say,.scene.met .say{left:20px;right:20px;top:0;bottom:auto;max-width:none;font-size:16px;line-height:1.35;padding:8px 14px 20px;min-height:74px;
     clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 4px) calc(100% - 20px),calc(100% - 4px) calc(100% - 16px),calc(100% - 8px) calc(100% - 16px),calc(100% - 8px) calc(100% - 12px),74px calc(100% - 12px),74px calc(100% - 6px),68px calc(100% - 6px),68px 100%,62px 100%,62px calc(100% - 12px),8px calc(100% - 12px),8px calc(100% - 16px),4px calc(100% - 16px),4px calc(100% - 20px),0 calc(100% - 20px))}
   .row{gap:3px}.slots{gap:3px}
   .tray{padding:4px 0 24px}.tray .wrap{gap:10px;padding:0;max-width:calc(var(--b)*3 + 40px);min-height:max(126px,calc(var(--b)*2 + 10px));align-content:center}.tray .btn{padding-inline:18px;white-space:nowrap}
-  .say bdi{font-size:1.75em}
 }
 
 /* ── vowel marks melt ── */
@@ -190,6 +191,10 @@ input[type=range]:focus-visible{outline-color:var(--night)}
 .six{display:flex;gap:3px;margin-right:12px}.six .coin{width:18px;height:18px;margin:0;background:#8F74CC;transition:background .1s}
 .slip.yes .coin{background:var(--heart-ink)}.six .coin:nth-child(2){transition-delay:.07s}.six .coin:nth-child(3){transition-delay:.14s}.six .coin:nth-child(4){transition-delay:.21s}.six .coin:nth-child(5){transition-delay:.28s}.six .coin:nth-child(6){transition-delay:.35s}
 .slip dt,.slip dd{min-height:46px;display:flex;align-items:center}
+.slip .cheer{position:absolute;right:28px;bottom:14px;width:136px;opacity:0}
+.slip.yes .cheer{opacity:1;animation:pop .45s var(--out)}
+@keyframes pop{0%{translate:0 40px;opacity:0}}
+.slip.yes .btn{width:auto;min-height:44px;margin-bottom:12px;padding:0;background:none;clip-path:none;font:600 17px/1 var(--body);text-decoration:underline;text-underline-offset:5px}.slip.yes .btn:hover{translate:none}.slip.yes .btn:focus-visible{outline:4px solid var(--night);outline-offset:4px;box-shadow:none}
 .slip.yes #st{padding:7px 12px 9px;font:900 22px/1 var(--disp);color:var(--heart-ink);border:4px solid var(--heart-ink);rotate:-3deg;animation:stamp .35s var(--out)}
 @keyframes stamp{0%{scale:2.2;opacity:0}}
 @media(max-width:860px){.win .wrap{grid-template-columns:1fr}}
@@ -204,15 +209,17 @@ input[type=range]:focus-visible{outline-color:var(--night)}
 .who img{position:absolute;left:0;top:0;width:100%;opacity:0}
 .who img.on{opacity:1}
 .who:focus-visible{outline-color:var(--night)}
-.spec{display:flex;justify-content:space-between;gap:16px;list-style:none;font:900 clamp(28px,5.2vw,68px)/1.12 var(--disp);color:var(--heart-ink);padding-bottom:40px}
-.spec span{display:block;font-size:1.15em;line-height:1.1;color:var(--violet)}
+.spec{--s:clamp(48px,5.1vw,68px);display:flex;justify-content:space-between;gap:16px;list-style:none;font:900 clamp(28px,3.4vw,46px)/1.12 var(--disp);color:var(--violet);padding-bottom:40px}
+.ic{display:flex;direction:rtl;margin-top:14px}
+.ic i{width:var(--s);height:var(--s);padding-bottom:calc(var(--s)*.1);display:grid;place-items:center;font:900 calc(var(--s)*.9)/1 var(--disp);color:var(--night);background:linear-gradient(#fff 0 0) 0 0/100% 8px no-repeat,linear-gradient(#BFE6FB 0 0) 0 0/100% 84% no-repeat,var(--ice3)}
+.ic i+i{box-shadow:inset -2px 0 var(--ice3)}
 .floes{display:grid;grid-template-columns:320px repeat(5,1fr);gap:4px;list-style:none}
 .floes li{--c:var(--night);--t:rgba(255,255,255,.5);padding:40px 16px 26px;min-height:168px;font-weight:700;display:flex;flex-direction:column;justify-content:flex-end;line-height:1.3;clip-path:var(--notch);background:linear-gradient(var(--t) 0 0) 0 0/100% 12px no-repeat,linear-gradient(rgba(26,3,61,.28) 0 0) 0 100%/100% 14px no-repeat,var(--c)}
 .floes li:first-child{flex-direction:row;align-items:flex-end;justify-content:space-between}
 .floes li:first-child img{height:62px;width:auto}
 .floes small{display:block;font-size:15px;font-weight:500}
 @media(max-width:1000px){.floes{grid-template-columns:repeat(5,1fr)}.floes li:first-child{grid-column:1/-1}}
-@media(max-width:760px){.brand{background-size:100% 400px,auto}.kit{grid-template-columns:1fr;gap:20px}.who{max-width:260px;order:2}.spec{padding-bottom:0}.floes{grid-template-columns:repeat(6,1fr)}.floes li{grid-column:span 2;padding:30px 12px 24px;min-height:112px}.floes li:nth-child(5),.floes li:nth-child(6){grid-column:span 3}}
+@media(max-width:760px){.brand{background-size:100% 400px,auto}.kit{grid-template-columns:1fr;gap:20px}.who{max-width:260px;order:2}.spec{--s:56px;flex-direction:column;gap:12px;padding-bottom:0}.spec li{display:flex;justify-content:space-between;align-items:center}.ic{margin:0}.floes{grid-template-columns:repeat(6,1fr)}.floes li{grid-column:span 2;padding:30px 12px 24px;min-height:112px}.floes li:nth-child(5),.floes li:nth-child(6){grid-column:span 3}}
 
 /* ── close ── */
 .cta{background:var(--night);padding:clamp(64px,9vw,104px) 0 0}
@@ -275,7 +282,7 @@ input[type=range]:focus-visible{outline-color:var(--night)}
   <div class="water" aria-hidden="true"></div>
   <ul class="stars" id="stars" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ul>
   <div class="milo" id="milo"><img class="on" src="../assets/work/milo/milo-head-calm.webp" alt="Milo, the white pixel polar bear, looking out from behind the ice" width="468" height="372" fetchpriority="high"><img src="../assets/work/milo/milo-head-proud.webp" alt="" width="468" height="372"></div>
-  <p class="say" id="say" role="status" aria-live="polite">Hebrew runs <b>right to left</b>. Start on the right: tap <b><bdi lang="he">ש</bdi> Shin</b> (&ldquo;sh&rdquo;).</p>
+  <p class="say" id="say" role="status" aria-live="polite">Help Mini-me cross: build <b>shalom</b>. Hebrew runs right to left, so tap <b><bdi lang="he">ש</bdi> Shin</b> (&ldquo;sh&rdquo;) first.</p>
   <img class="dave" id="dave" src="../assets/studio/pixel/minime-px@4x.webp" alt="Mini-me, the studio's pixel character, waiting on the other side" width="320" height="704">
   <div class="row" id="row" aria-hidden="true"><i class="shelf r"></i><div class="slots" id="slots" lang="he"><i class="blk gap next">ש</i><i class="blk gap">ל</i><i class="blk gap">ו</i><i class="blk gap">ם</i></div><i class="shelf l"></i></div>
  </div>
@@ -303,6 +310,7 @@ input[type=range]:focus-visible{outline-color:var(--night)}
    <p class="ask">Ice cream after school</p>
    <dl><dt>Costs</dt><dd><span class="six" aria-hidden="true"><i class="coin"></i><i class="coin"></i><i class="coin"></i><i class="coin"></i><i class="coin"></i><i class="coin"></i></span>6 stars</dd><dt>Status</dt><dd><span id="st" role="status">Waiting for a parent</span></dd></dl>
    <button type="button" class="btn go" id="yes">Say yes</button>
+   <img class="cheer" src="../assets/work/milo/milo-head-proud.webp" alt="" width="468" height="372" loading="lazy">
    <small id="sn">An example reward. Go on, be the parent.</small>
   </div>
  </div>
@@ -313,7 +321,7 @@ input[type=range]:focus-visible{outline-color:var(--night)}
   <div class="duo"><h2 id="g-h">Every letter is cut from Milo&rsquo;s ice</h2><p class="lede">The headline letters sit on a pixel grid, like Milo&rsquo;s fur, in English and in Hebrew, so both languages carry the same weight.</p></div>
   <div class="kit">
    <button type="button" class="who" id="who" aria-label="Milo, calm. Tap to make him proud"><img class="on" src="../assets/work/milo/milo-head-calm.webp" alt="" width="468" height="372" loading="lazy"><img src="../assets/work/milo/milo-head-proud.webp" alt="" width="468" height="372" loading="lazy"></button>
-   <ul class="spec"><li>Snow<span lang="he">שלג</span></li><li>Ice<span lang="he">קרח</span></li><li>Bridge<span lang="he">גשר</span></li></ul>
+   <ul class="spec"><li>Snow<span class="ic" lang="he" role="img" aria-label="שלג"><i>ש</i><i>ל</i><i>ג</i></span></li><li>Ice<span class="ic" lang="he" role="img" aria-label="קרח"><i>ק</i><i>ר</i><i>ח</i></span></li><li>Bridge<span class="ic" lang="he" role="img" aria-label="גשר"><i>ג</i><i>ש</i><i>ר</i></span></li></ul>
   </div>
   <ul class="floes" aria-label="Milo's name and colours">
    <li style="color:#fff;--t:#4A2A86"><span>Night<small>#1A033D</small></span><img src="../assets/work/milo/milo-wordmark-clear.webp" alt="Milo wordmark" width="498" height="197" loading="lazy"></li><li style="--c:#FF2D95;color:#23002B">Heart<small>#FF2D95</small></li><li style="--c:#6C31B5;color:#fff">Violet<small>#6C31B5</small></li><li style="--c:#1CBCF5;color:#1A033D">Aurora<small>#1CBCF5</small></li><li style="--c:#CFEFFF;color:#1A033D">Ice<small>#CFEFFF</small></li><li style="--c:#F4F1FA;color:#1A033D">Snow<small>#F4F1FA</small></li>
@@ -369,7 +377,7 @@ input[type=range]:focus-visible{outline-color:var(--night)}
   var TWIN={'ס':'ם','ן':'ו','נ':'ג','ה':'ח','ד':'ר','כ':'ב'};
   var SH={n:'שָׁלוֹם',p:'שלום',t:'shalom',e:'hello, and also peace',x:'סן',s:['sh','l','o','m']};
   var WORDS=[
-    {n:SH.n,p:SH.p,t:SH.t,e:SH.e,x:SH.x,s:SH.s,ghost:1},
+    {n:SH.n,p:SH.p,t:SH.t,e:SH.e,x:'ןג',s:SH.s,ghost:1},
     {n:'שֶׁלֶג',p:'שלג',t:'sheleg',e:'snow',x:'נס',s:['sh','l','g']},
     {n:'קֶרַח',p:'קרח',t:'kerach',e:'ice (ch as in Bach)',x:'הד',s:['k','r','ch']},
     {n:'גֶּשֶׁר',p:'גשר',t:'gesher',e:'bridge',x:'נד',s:['g','sh','r']},
@@ -389,7 +397,7 @@ input[type=range]:focus-visible{outline-color:var(--night)}
   function card(){var w=WORDS[i],hid=w.memory&&k<w.p.length;$('wn').textContent=hid?'? ? ? ?':w.n;$('wt').textContent=w.t;$('we').textContent=w.e;sign.classList.toggle('hide',!!hid);voices()}
   function load(focus){var w=WORDS[i];k=0;busy=false;face(false);scene.classList.remove('go','met');row.classList.remove('off','done');drawSlots();card();
     tray.innerHTML='';shuffle((w.p+w.x).split('')).forEach(function(c){var t=document.createElement('button');t.type='button';t.className='tile';t.innerHTML='<span lang="he">'+c+'</span>';t.setAttribute('aria-label',N[c]);t.addEventListener('click',function(){tap(t,c)});tray.appendChild(t)});
-    if(i===0)talk('Hebrew runs '+b('right to left')+'. Start on the right: tap '+L('ש')+S(w,0)+'.');
+    if(i===0)talk('Help Mini-me cross: build '+b('shalom')+'. Hebrew runs right to left, so tap '+L('ש')+S(w,0)+' first.');
     else if(w.memory)talk('Last bridge, '+b('from memory')+'. How do you spell shalom?');
     else talk('Bridge '+(i+1)+' of 6 spells '+b(w.t)+'. Start on the right with '+b('\u201c'+w.s[0]+'\u201d')+'.');
     if(focus&&tray.firstChild)tray.firstChild.focus({preventScroll:true})}
@@ -409,7 +417,7 @@ input[type=range]:focus-visible{outline-color:var(--night)}
     var born=Date.now();
     n.addEventListener('click',function(){if(n.disabled||Date.now()-born<300)return;n.disabled=true;if(w.memory){i=0;[].forEach.call(stars,function(s){s.classList.remove('on')})}else i++;
       row.classList.add('off');dave.getAnimations&&dave.getAnimations().forEach(function(a){a.cancel()});dave.style.transform='';setTimeout(function(){load(true)},rm?0:420)});
-    tray.appendChild(n);var a=document.createElement('a');a.className='btn ln';a.href='../work-with-me.html?lang=en';a.textContent='Start a project';tray.appendChild(a);n.focus({preventScroll:true})}
+    tray.appendChild(n);var a=document.createElement('a');a.className='btn ice';a.href='../work-with-me.html?lang=en';a.textContent='Start a project';tray.appendChild(a);n.focus({preventScroll:true})}
   /* Mini-me hops over the finished bridge to Milo */
   function cross(msg){var m=milo.getBoundingClientRect(),d=dave.getBoundingClientRect(),dx=m.right-d.left+(innerWidth<900?2:10),n=WORDS[i].p.length+2,K=[{transform:'none'}];
     function meet(){scene.classList.remove('go');scene.classList.add('met');talk(msg);face(true)}
