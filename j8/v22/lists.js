@@ -8,7 +8,7 @@
    Revert: git revert, or drop 'lists' from TABS and ROUTES in v22.js. */
 (function () {
   'use strict';
-  var VER = '1.0.0', TZ = 'Asia/Jerusalem', MAIL = 'https://mail.google.com/mail/?authuser=dave@3shamrocks.com';
+  var VER = '1.1.0', TZ = 'Asia/Jerusalem', MAIL = 'https://mail.google.com/mail/?authuser=dave@3shamrocks.com';
   var S = { seg: 'today', open: null, form: null, q: '', all: {}, box: null, state: 'idle', undo: null, pend: false, texts: {} };
   function J() { return window.J8; }
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"'`]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;' }[c]; }); }
@@ -206,7 +206,7 @@
   function offNow() { var m = lastClaude(); return m && Date.now() - m > 26 * 36e5; }
   function count(k) { var L = k === 'proj' ? projs() : crm(k); return L.filter(function (x) { return x.mine; }).length; }
   function vToday() {
-    var A = crm('lead').concat(crm('job')), mine = A.filter(function (x) { return x.mine; }).sort(function (a, b) { return rank(a) - rank(b) || String(a.due || '9').localeCompare(String(b.due || '9')); });
+    var A = crm('lead').concat(crm('job')), mine = moves(A);
     var P = projs().filter(function (x) { return x.mine && x.due; }), stuck = A.filter(function (x) { return x.stuck && !x.mine; }), tom = A.filter(function (x) { return !x.mine && !x.auto && x.due && x.due > today() && x.due <= today(7) && (x.who === 'you' || WARM[x.st]); }).sort(function (a, b) { return a.due.localeCompare(b.due); });
     var lc = lastClaude(), off = offNow(), ro = S.all.off == null ? off : S.all.off;
     var h = head(mine.length ? (mine.length === 1 ? '1 move is yours' : mine.length + ' moves are yours') : 'Nothing waits for you', '<p class="asof">The ones closest to money are on top.</p>');
@@ -246,7 +246,8 @@
     var seg = SEG.some(function (s) { return s[0] === sub; }) ? sub : 'today';
     if (seg !== S.seg) { S.seg = seg; S.open = null; S.form = null; S.q = ''; S.box = null; }
     if (!el || !pg.contains(el)) { pg.innerHTML = '<div class="lists" id="lists"></div>'; el = pg.firstChild; last = ''; J().crm.warm(); draw(true); load(); }
-    else draw(false);
+    else draw(!!S.jump);
+    if (S.jump) { S.jump = false; setTimeout(function () { var o = el.querySelector('.lr.on'); if (o) o.scrollIntoView({ block: 'center' }); }, 60); }
   }
   function redraw(seg) { S.seg = seg; S.open = null; S.form = null; S.q = ''; S.box = null; draw(true); window.scrollTo(0, 0); }
 
@@ -303,5 +304,14 @@
   /* fresh every minute while the screen is open, and when he comes back to it */
   setInterval(function () { if (el && document.body.contains(el) && !document.hidden) load(); }, 60000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden && el && document.body.contains(el)) load(); });
-  window.J8LISTS = { VER: VER, mount: mount, redraw: redraw, seg: function () { return S.seg; }, data: function () { draw(false); }, mine: function () { return safe(function () { return count('lead') + count('job'); }, 0); } };
+  /* Home's short version: the first 3 moves that are his, and the way in */
+  function home(chev) {
+    var A = crm('lead').concat(crm('job')); if (!A.length) return ''; var M = moves(A), w = A.filter(function (x) { return x.c.k !== 'job' && WARM[x.st]; }).length;
+    return '<p class="h2cnt">' + (M.length ? M.length + (M.length === 1 ? ' move is yours, ' : ' moves are yours, ') : 'Nothing waits for you, ') + w + ' warm leads.</p><ul class="list">' + M.slice(0, 3).map(function (x) {
+      return '<li><a class="row r2" style="text-decoration:none;color:inherit" href="#lists/' + (x.c.k === 'job' ? 'jobs' : 'leads') + '/' + esc(x.id) + '"><span class="dot you"></span><span class="ttl" dir="auto"><bdi dir="auto">' + esc(x.c.nm) + '</bdi><span class="sub" dir="auto">' + esc(x.next || x.c.next || '') + '</span></span><span class="chip you">Yours</span>' + chev() + '</a></li>'; }).join('')
+      + '<li><a class="row r2" style="text-decoration:none;color:inherit" href="#lists"><span class="dot up"></span><span class="ttl">Open all your lists<span class="sub">Leads, jobs, projects and files</span></span>' + chev() + '</a></li></ul>';
+  }
+  function moves(A) { return A.filter(function (x) { return x.mine; }).sort(function (a, b) { return rank(a) - rank(b) || String(a.due || '9').localeCompare(String(b.due || '9')); }); }
+  function show(seg, id) { S.seg = seg; S.open = id; S.form = null; S.q = ''; S.box = null; S.jump = true; }
+  window.J8LISTS = { VER: VER, home: home, show: show, mount: mount, redraw: redraw, seg: function () { return S.seg; }, data: function () { draw(false); }, mine: function () { return safe(function () { return count('lead') + count('job'); }, 0); } };
 })();

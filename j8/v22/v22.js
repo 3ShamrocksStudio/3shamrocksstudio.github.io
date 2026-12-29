@@ -38,7 +38,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var VER = '27.0.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
+  var VER = '27.1.0', TZ = 'Asia/Jerusalem', GOAL = 100000, MILES = [10000, 25000, 50000, 100000], TOP = 3;
   var S = { tab: 'home', open: {}, more: {}, undo: null, ready: false, typed: {} };
   /* 22.3.1 (22 Dec 2026): unsent words are kept on this device until sent, so a refresh, a crash or a new visit never loses them */
   try { var ty0 = JSON.parse(localStorage.getItem('j8v22:typed') || '{}'); if (ty0 && typeof ty0 === 'object') S.typed = ty0; } catch (e0) { }
@@ -1209,7 +1209,9 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     var h = '<div class="hello"><h1>' + (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + ', Dave</h1><p>' + esc(d) + '</p></div>';
     if (PUSHBTN) h += pushLine();
     h += '<div class="h2g">';
-    h += '<section class="sec h2s money"><h2>Clients and leads</h2>' + (you.length ? '' : '<p class="h2cnt">No client waits on your answer right now.</p>') + (you.length || L.off.length || L.ans.length ? '<ul class="list">' + you.map(h2Lead).join('') + h2Offers(L) + h2Ans(L) + '</ul>' : '') + '</section>';
+    var LH = safe(function () { return window.J8LISTS.home(chev); }, '');   /* 27.1.0: Home and Lists say the same thing: the same records, one tap to the lead */
+    if (LH) h += '<section class="sec h2s money"><h2>Leads and jobs</h2>' + LH + '</section>';
+    else h += '<section class="sec h2s money"><h2>Clients and leads</h2>' + (you.length ? '' : '<p class="h2cnt">No client waits on your answer right now.</p>') + (you.length || L.off.length || L.ans.length ? '<ul class="list">' + you.map(h2Lead).join('') + h2Offers(L) + h2Ans(L) + '</ul>' : '') + '</section>';
     h += '<section class="sec h2s waits"><h2>Waits for you</h2>' + (W.length > 5 ? '<p class="h2cnt">' + (S.more['h2:wall'] ? 'All ' + W.length : 'The first 3 of ' + W.length) + '</p>' : '') + (w3.length ? '<ul class="list">' + (S.more['h2:wall'] ? W : w3).map(h2Wait).join('') + '</ul>' : '<p class="calm">Nothing waits on you.</p>')
       + (restN > 0 ? '<button type="button" class="more2" data-x="more" data-id="h2:wall">' + (S.more['h2:wall'] ? 'Show the first 3' : 'Show the other ' + restN) + '</button>' : '') + '</section>';
     h += '<section class="sec h2s moving"><h2>Moving</h2>' + h2Moving() + '</section>';
@@ -1402,7 +1404,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
     if (e.target.value.trim()) S.typed[k] = e.target.value; else delete S.typed[k];
     saveTyped();
   });
-  function route() { var h = (location.hash || '#home').slice(1), ls = /^lists(?:\/([a-z]+))?$/.exec(h); if (ls) { h = 'lists'; S.sub = ls[1] || 'today'; } var sid = (/^today\/([\w-]{1,80})$/.exec(h) || [])[1]; if (sid) { h = 'today'; S.open['s:' + sid] = true; S.more.steps = true; }
+  function route() { var h = (location.hash || '#home').slice(1), ls = /^lists(?:\/([a-z]+)(?:\/([\w-]{1,80}))?)?$/.exec(h); if (ls) { h = 'lists'; S.sub = ls[1] || 'today'; if (ls[2] && window.J8LISTS) J8LISTS.show(ls[1], ls[2]); } var sid = (/^today\/([\w-]{1,80})$/.exec(h) || [])[1]; if (sid) { h = 'today'; S.open['s:' + sid] = true; S.more.steps = true; }
     if (h === 'home' || ROUTES.indexOf(h) < 0) { Object.keys(S.open).forEach(function (q) { if (/^(h2|ml|mo|mv|h):/.test(q)) delete S.open[q]; }); delete S.more['h2:more']; }
     S.tab = ROUTES.indexOf(h) >= 0 ? h : 'home'; last = ''; var to = document.getElementById('toast'); if (to) to.className = 'toast'; render(true); var el = sid && document.querySelector('[data-id="s:' + sid + '"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' }); else window.scrollTo(0, 0); }
 
@@ -1499,7 +1501,7 @@ function leadRow(d) {   /* 23.1.0: shared by the old Leads list and Leads moving
       var st = J().status();
       if (!ok && st.error === 'signed_out') { gate('email'); return; }
       if (!ok && st.error === 'no_org') { pg.innerHTML = '<div class="gate"><h1>No workspace</h1><p>This account is not in the 3Shamrocks workspace.</p></div>'; return; }
-      S.ready = true; route();
+      S.ready = true; route(); safe(function () { J().crm.warm(); J().crm.on(function () { if (S.tab === 'home') render(false); }); J().crm.load().catch(function () { }); }, null);
     }, function () { gate('email', 'Could not connect. Try again.'); });
   }
   window.J8V22 = { VER: VER, start: start, toast: toast };
