@@ -2532,7 +2532,7 @@ function buildReportHtml(){
    +'<tr><td>מכשירים עד 18 ק״מ ממרכז העיר, מחוברים כעת / פעילים היום</td><td class="num">'+v(S.onlineTerr)+' / '+v(S.territoryActive)+'</td></tr>'
    +'<tr><td>מכשירים פעילים היום מעבר ל-18 ק״מ ממרכז העיר</td><td class="num">'+v(S.outTerr24)+'</td></tr>'
    +'<tr><td>אירועים חיים עד 18 ק״מ ממרכז העיר (24 ש׳)'+(demo?' — בדמו: אירועי הדגמה':'')+'</td><td class="num">'+v(demo?window._demoLiveCount:S.activeEvents)+'</td></tr>'
-   +'</tbody></table><p class="note">מקור: רשת SH✡MER (dashfeed, ללא פרטים מזהים, מיקום מעוגל לכ-1 ק״מ). נספרים רק מכשירים מאומתים (גרסה v279 ומעלה, ללא דפדפנים אוטומטיים) — מאז 22.10.2026, נכון ל-'+netAt+'.</p>')
+   +'</tbody></table><p class="note">מקור: רשת SH✡MER (dashfeed, ללא פרטים מזהים, מיקום מכשירים מעוגל לכ-10 ק״מ). נספרים רק מכשירים מאומתים (גרסה v279 ומעלה, ללא דפדפנים אוטומטיים) — מאז 22.10.2026, נכון ל-'+netAt+'.</p>')
    :'<p>נתוני הרשת לא היו זמינים בעת היצוא — לא מוצגים מספרים.</p>';
  /* ---------- actions ---------- */
  var recs=recItems(idx,null,true); /* report excludes example events */
@@ -2549,7 +2549,7 @@ function buildReportHtml(){
  var lim=['נתוני המשטרה הם עבירות <b>שנרשמו</b> ברמת העיר לשנת 2025 בלבד; אין בהם נתוני שנה קודמת, פילוח לשכונות או עבירות שלא דווחו.',
   'הדירוג והממוצע הארצי מחושבים בין '+ncit+' הערים שבמאגר בלבד, לא בין כל הרשויות בישראל.',
   'נתוני אוכלוסייה ("ל-1,000 תושבים") הם נתוני הלמ״ס לסוף 2024 (קובץ היישובים), וקיימים ל-'+M.n+' מתוך '+ncit+' הערים.',
-  'נתוני הרשת משקפים רק מכשירי SH✡MER מאומתים (גרסה v279 ומעלה, נספרים מאז 22.10.2026), אינם מדגם מייצג של התושבים, והמיקום מעוגל לכ-1 ק״מ. "מחובר" = דיווח מיקום ב-90 השניות האחרונות.',
+  'נתוני הרשת משקפים רק מכשירי SH✡MER מאומתים (גרסה v279 ומעלה, נספרים מאז 22.10.2026), אינם מדגם מייצג של התושבים, ומיקום המכשירים מעוגל לכ-10 ק״מ. "מחובר" = דיווח מיקום ב-90 השניות האחרונות.',
   'מצב האירועים והערות התוצאה נשמרים בדפדפן שממנו הופק הדוח בלבד ואינם מסונכרנים בין מחשבים.',
   'אירועי דוגמה הוחרגו מהדוח'+(demo?'; בדוח הדגמה, אירועים המסומנים "הדגמה" הם מדומים':'')+'.',
   'ההמלצות הן פרקטיקות כלליות מבוססות-מחקר ואינן המלצה משפטית או מבצעית מחייבת; יש ליישמן בתיאום עם המשטרה והרשות.'];
@@ -2754,21 +2754,22 @@ function openRoster(){
 function closeAccount(){ var o=document.getElementById('acct-ov'); if(o)o.remove(); }
 function openAccount(){
  if(document.getElementById('acct-ov'))return;
+ /* same offer as ../index.html#plans: change both together */
  var rows=[
-  ['טריטוריות','הטריטוריה שלך','כל 60 הערים, השוואה'],
-  ['ניהול אירוע ושיגור','—','✓'],
-  ['רדיוס התראה','עד 2 ק"מ','ללא הגבלה'],
-  ['תובנות ומענים מוכחים','בסיסי','מלא, חוצה-טריטוריות'],
-  ['ייצוא דוחות','—','✓ PDF'],
-  ['שמירת נתונים','30 יום','12 חודשים']
+  ['מחיר, לפני מע"מ','₪2,500 לכל 90 הימים','מ־₪890 לחודש'],
+  ['לוח הבקרה ומפת ה־SOS','✓','✓'],
+  ['טיפול באירוע ודוח להדפסה','✓','✓'],
+  ['אזור','עד 18 ק"מ ממרכז היישוב','עד 18 ק"מ ממרכז היישוב'],
+  ['תרגיל SOS מתואם','אחד','אחד בשנה'],
+  ['דוח כל שבועיים ופגישת סיכום','✓','לא כלול']
  ];
- var body=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td class="free">'+r[1]+'</td><td class="pro">'+r[2]+'</td></tr>';}).join('');
+ var body=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td class="pro">'+r[1]+'</td><td class="pro">'+r[2]+'</td></tr>';}).join('');
  var ov=document.createElement('div'); ov.id='acct-ov'; ov.className='acct-ov';
  ov.innerHTML='<div class="acct-card">'
   +'<div class="acct-head"><h3>חשבון ותוכנית</h3><button class="acct-x" onclick="closeAccount()">✕</button></div>'
   +'<div class="acct-sub">'+((CLIENT&&CLIENT.org)||'עיריית הדגמה')+', סטטוס: <b style="color:#F5C840">גרסת בטא</b></div>'
-  +'<table class="tier-tbl"><thead><tr><th>יכולת</th><th><span class="tier-pill f">Pilot</span></th><th><span class="tier-pill p">Pro</span></th></tr></thead><tbody>'+body+'</tbody></table>'
-  +'<div class="acct-note">Pilot = התנסות חינם (90 יום, אזור אחד). Pro = שליטה מלאה לכל הרשות. כרגע: גרסת בטא — אין תוכנית מנוי פעילה.<br>כל הנתונים הציבוריים ממשטרת ישראל 2025; נתוני הרשת מוצגים מצטבר וללא זיהוי אישי.</div>'
+  +'<table class="tier-tbl"><thead><tr><th>מה כלול</th><th><span class="tier-pill f">פיילוט</span></th><th><span class="tier-pill p">רישיון</span></th></tr></thead><tbody>'+body+'</tbody></table>'
+  +'<div class="acct-note">ממשיכים אחרי הפיילוט? ה־₪2,500 מקוזזים מהרישיון. האפליקציה חינם לתושבים. <a href="https://3shamrocks.com/shomer-command/#plans" target="_top" style="color:#F5C840">לתוכניות ומחירים</a><br>הדוחות נשמרים במחשב שבו טיפלתם באירוע. נתוני הפשיעה: משטרת ישראל 2025. נתוני הרשת מוצגים מצטבר וללא זיהוי אישי.</div>'
   +'</div>';
  document.body.appendChild(ov);
  ov.addEventListener('click',function(ev){ if(ev.target===ov)closeAccount(); });
@@ -2942,11 +2943,11 @@ function renderPresenceLayer(list, fitList){
       var fnd=g.filter(function(p){return p.founder;}), oth=g.filter(function(p){return !p.founder;}), on=oth.filter(function(p){return p._online;}).length;
       if(oth.length===1){
         _lgAdd('pres',on?'#2bc47e':'#7c869c',on?'מכשיר מחובר':'מכשיר, נראה ב-30 הדק׳ האחרונות');
-        var _am=Math.max(1,Math.round((Date.now()-(+oth[0].ts||Date.now()))/60000)); L.circleMarker(ll,{radius:on?6.5:5,color:on?'#E0A828':'#8A7A4E',weight:2.5,fill:false}).bindTooltip(on?'מכשיר, מחובר כעת':('מכשיר, מיקום אחרון לפני '+_am+' דק׳'),{direction:'top'}).bindPopup('<b>מכשיר SH✡MER</b><br>'+(on?'מחובר כעת':'מיקום אחרון לפני '+_am+' דק׳')+'<br>עדכון: '+ilHM(+oth[0].ts||Date.now())+'<br><span style="color:#8aa;font-size:11px">מיקום משוער (~1 ק״מ), ללא פרטים מזהים</span>').addTo(presLayer);
+        var _am=Math.max(1,Math.round((Date.now()-(+oth[0].ts||Date.now()))/60000)); L.circleMarker(ll,{radius:on?6.5:5,color:on?'#E0A828':'#8A7A4E',weight:2.5,fill:false}).bindTooltip(on?'מכשיר, מחובר כעת':('מכשיר, מיקום אחרון לפני '+_am+' דק׳'),{direction:'top'}).bindPopup('<b>מכשיר SH✡MER</b><br>'+(on?'מחובר כעת':'מיקום אחרון לפני '+_am+' דק׳')+'<br>עדכון: '+ilHM(+oth[0].ts||Date.now())+'<br><span style="color:#8aa;font-size:11px">מיקום משוער (~10 ק״מ), ללא פרטים מזהים</span>').addTo(presLayer);
       } else if(oth.length>1){
         _lgAdd('pres',on?'#2bc47e':'#7c869c',on?'מכשירים (מספר באזור)':'מכשירים (מספר באזור), לא מחוברים כעת');
         L.marker(ll,{icon:L.divIcon({className:'pres-div',html:'<div class="pres-grp'+(on?'':' stale')+'">'+oth.length+'</div>',iconSize:[24,24],iconAnchor:[12,12]}),zIndexOffset:500})
-          .bindTooltip(oth.length+' מכשירים באותו אזור (~1 ק״מ), '+on+' מחוברים',{direction:'top'}).bindPopup('<b>'+oth.length+' מכשירים באזור</b><br>'+on+' מחוברים כעת<br>עדכון אחרון: '+ilHM(Math.max.apply(null,oth.map(function(p){return +p.ts||0;}))||Date.now())+'<br><span style="color:#8aa;font-size:11px">מיקום משוער (~1 ק״מ), ללא פרטים מזהים</span>').addTo(presLayer);
+          .bindTooltip(oth.length+' מכשירים באותו אזור (~10 ק״מ), '+on+' מחוברים',{direction:'top'}).bindPopup('<b>'+oth.length+' מכשירים באזור</b><br>'+on+' מחוברים כעת<br>עדכון אחרון: '+ilHM(Math.max.apply(null,oth.map(function(p){return +p.ts||0;}))||Date.now())+'<br><span style="color:#8aa;font-size:11px">מיקום משוער (~10 ק״מ), ללא פרטים מזהים</span>').addTo(presLayer);
       }
       fnd.forEach(function(){ _lgAdd('pres','#E0A828','מייסד'); L.marker(ll,{icon:_founderStar(oth.length>0),zIndexOffset:900,title:'SH✡MER, מייסד/מנהל'}).addTo(presLayer); });
     });
@@ -3647,6 +3648,6 @@ function _perfCsv(mode){
 demoBoot();
 </script>
 <script src="shomer-pins.js?v=1"></script>
-<script src="shomer-cmd-map.js?v=5"></script>
+<script src="shomer-cmd-map.js?v=6"></script>
 </body>
 </html>

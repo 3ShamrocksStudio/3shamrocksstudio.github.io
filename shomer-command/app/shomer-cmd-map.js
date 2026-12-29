@@ -161,7 +161,7 @@ window.renderLegend=function(){
      else if(/לא מחוברים|נראה ב-30/.test(lb)) add('r','<span class="pr dim" aria-hidden="true"></span>','מכשיר, נראה ב-30 הדק׳ האחרונות');
      else add('o','<span class="pr" aria-hidden="true"></span>','מכשיר מחובר עכשיו'); });
    if(vis('spread')&&Object.keys(LG('spread')).length) add('s','<span class="pr" aria-hidden="true"></span>','פיזור הדגמה, לא אמיתי');
-   out.push(sec('מכשירי SH✡MER',pr,pr.length?'מיקום משוער (~1 ק״מ), ללא פרטים מזהים. מספר = כמה מכשירים באזור':'')); }
+   out.push(sec('מכשירי SH✡MER',pr,pr.length?'מיקום משוער (~10 ק״מ), ללא פרטים מזהים. מספר = כמה מכשירים באזור':'')); }
  /* 4. crime statistics, exactly the app's key (its three families always shown, as in the app) */
  if(vis('cat')&&Object.keys(LG('cat')).length){ var used={}; Object.keys(LG('cat')).forEach(function(k){ used[k]=1; });
    var sk=ST_FAM.filter(function(f){ return f.k!=='other'||used.other; }).map(function(f){ return item('<span class="sa" style="background:'+f.c+'26;border-color:'+f.c+'" aria-hidden="true"></span>',f.l); });
