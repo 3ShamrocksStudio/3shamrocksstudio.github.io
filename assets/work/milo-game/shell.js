@@ -17,7 +17,7 @@ window.MiloMount=async function(host,base){
  const A=await load(base,ext,q,ld),g=MiloGame.create({assets:A,level:MILO_DATA.level,makeCanvas:mkc,audio:window.MiloAudio,announce:t=>{live.textContent=t;}}),G=g.G;let demo=null;
  host.game=g;host.classList.add('mg-ready');
  const inp={left:false,right:false,jump:false,down:false,up:false};let scale=1,dpr=1;
- function size(){const r=cv.getBoundingClientRect();dpr=window.devicePixelRatio||1;const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(!w||!h)return;const wide=w>h*1.1;scale=Math.max(1,wide?Math.round(h/272):Math.round(w/272));if(h/scale>(wide?410:640))scale=Math.ceil(h/(wide?410:640));const W=Math.ceil(w/scale),H=Math.ceil(h/scale);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;g.resize(W,H);}}
+ function size(){const r=cv.getBoundingClientRect();dpr=window.devicePixelRatio||1;const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(!w||!h)return;const wide=w>h*1.1;scale=Math.max(1,wide?Math.round(h/272):Math.round(w/272));if(h/scale>(wide?410:640))scale=Math.ceil(h/(wide?410:640));const W=Math.ceil(w/scale),H=Math.ceil(h/scale);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;g.resize(W,H);if(G.state==='title'){ctx.fillStyle='#1a023b';ctx.fillRect(0,0,W,H);}g.draw(ctx);}}
  size();new ResizeObserver(size).observe(cv);
  const ids=['new','some','fluent'];
  function go(id){MiloAudio.init();if(id==='again'){g.title();ui();return;}g.start(id);ui();const b=host.getBoundingClientRect();if(b.bottom>innerHeight+2||b.top<0)host.scrollIntoView({block:b.height>innerHeight-70?'start':'end',behavior:'instant'});cv.focus({preventScroll:true});}

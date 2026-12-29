@@ -343,10 +343,11 @@ function create(o) {
     if (G.state === 'win' && G.winT > 1.1) result(c, W, H);
   }
   function result(c, W, H) {
-    const k = clamp((G.winT - 1.1) * 3, 0, 1), w = Math.min(W - 16, 250), h = 156, cx = W >= 420 ? 24 + w / 2 : W / 2, x = cx - w / 2, y = lerp(-h, Math.max(8, H * (W >= 420 ? .16 : .10)), k * (2 - k)), L = G.L, mm = Math.floor(G.time / 60), ss = String(Math.floor(G.time % 60)).padStart(2, '0'), he = G.M.ui === 'he';
+    const k = clamp((G.winT - 1.1) * 3, 0, 1), he0 = G.M.ui === 'he', w = Math.min(W - 16, 250), h = he0 ? 156 : 196, cx = W >= 420 ? 24 + w / 2 : W / 2, x = cx - w / 2, y = lerp(-h, Math.max(8, H * (W >= 420 ? (he0 ? .16 : .11) : .10)), k * (2 - k)), L = G.L, mm = Math.floor(G.time / 60), ss = String(Math.floor(G.time % 60)).padStart(2, '0'), he = G.M.ui === 'he';
     panel(c, x, y, w, h, '#2a0f6e', '#ff4fa3'); text(c, L.done, cx, y + 6, 'm', '#ffffff', 'c'); const rows = [[L.pops, G.pops + '/' + G.total], [L.fish, G.nf + '/3'], [L.time, mm + ':' + ss], [L.slips, String(G.slips)]]; rows.forEach((r, i) => { const yy = y + 30 + i * 16; text(c, r[0], he ? x + w - 18 : x + 18, yy, 's', '#cdefff', he ? 'r' : 'l', null); text(c, r[1], he ? x + 18 : x + w - 18, yy - 3, 'm', '#ffffff', he ? 'l' : 'r', null); });
-    const words = G.M.stages.map(s => s.word); let tw = words.reduce((a, b) => a + width(b, 'm') + 12, -12), px = cx + tw / 2; for (const q of words) { text(c, q, px, y + 93, 'm', '#ffb4ec', 'r', null); px -= width(q, 'm') + 12; }
-    button(c, 'again', cx - 62, y + 122, 124, 25, L.again, true);
+    if (he) { const words = G.M.stages.map(s => s.word); let tw = words.reduce((a, b) => a + width(b, 'm') + 12, -12), px = cx + tw / 2; for (const q of words) { text(c, q, px, y + 93, 'm', '#ffb4ec', 'r', null); px -= width(q, 'm') + 12; } }
+    else { c.fillStyle = '#1a0a4e'; c.fillRect(x + 10, y + 96, w - 20, 62); G.M.stages.forEach((q, i) => { const xx = x + (i % 2 ? w / 2 + 4 : 16), yy = y + 98 + (i >> 1) * 30, ww = width(q.word, 'm'); text(c, q.word, xx, yy, 'm', '#ffb4ec', 'l', null); text(c, q.tr, xx + ww + 7, yy - 1, 's', '#ffffff', 'l', null); text(c, q.en, xx + ww + 7, yy + 11, 's', '#9fe4ff', 'l', null); }); }
+    button(c, 'again', cx - 62, y + h - 33, 124, 25, L.again, true);
   }
   function button(c, id, x, y, w, h, label, on) { x |= 0; y |= 0; panel(c, x, y, w, h, on ? '#d81f7c' : '#2456c8', on ? '#ffd0f0' : '#9fe4ff'); text(c, label, x + w / 2, y + h / 2 - 11, 'm', '#ffffff', 'c'); (G.hits = G.hits || {})[id] = [x, y, w, h]; }
   function titleProps(c, vis) { }
