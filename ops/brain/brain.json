@@ -2362,54 +2362,15 @@
       "stage": 1,
       "where": "https://3shamrocks.com/work/milo.html",
       "owner": "CPO",
-      "status_1229": "Concept is learning Hebrew by playing (Dave, 22 and 23 Nov, 28 Dec). The steps below that mention crisis numbers, chain or dot belong to the old concept and are closed",
+      "status_1229": "Concept is learning Hebrew by playing (Dave, 22 and 23 Nov, 28 Dec). Every step from the earlier concept is closed",
       "dave_move": "Say yes to the new Milo page",
       "next_steps": [
         {
-          "step": "Confirm hours for 118 and *6552 ext 5 in a browser shift; then one-tap item for Dave to send the list to the reviewer",
-          "seat": "CLO",
-          "due": "12 Nov",
-          "done_when": "0 not-confirmed rows",
-          "added": "2026-11-09"
-        },
-        {
-          "step": "Milo crisis list: fill the 2 'not confirmed' rows (118, Education counselling) from gov.il via a browser shift; then a one-tap item for Dave to send the list to the professional reviewer",
-          "seat": "CLO",
-          "due": "11 Nov",
-          "done_when": "0 not-confirmed rows + to-do item",
-          "added": "2026-11-08",
-          "done": "2026-11-09",
-          "evidence": "https://github.com/3ShamrocksStudio/3shamrocksstudio.github.io/blob/main/ops/brain/milo-crisis-numbers.md (numbers confirmed; hours open)"
-        },
-        {
-          "step": "Apply chain/dot picks to the brand kit",
-          "seat": "CDO",
-          "due": "on Dave",
-          "done_when": "kit updated",
-          "added": "2026-11-08"
-        },
-        {
-          "step": "List every crisis number with its official source for professional review",
-          "seat": "CLO",
-          "due": "11 Nov",
-          "done_when": "list ready",
-          "added": "2026-11-08",
-          "done": "2026-11-08",
-          "evidence": "Draft ops/brain/milo-crisis-numbers.md (15 rows, official sources, 2 rows not confirmed; not served publicly). Verifier PASS on 5 sampled rows"
-        },
-        {
-          "step": "Prep the 3 free tests (paper deck, parent page, scripts)",
+          "step": "Put the new Milo page and the milo-app redirect live",
           "seat": "CPO",
-          "due": "12 Nov",
-          "done_when": "kit ready",
-          "added": "2026-11-08"
-        },
-        {
-          "step": "Ask the professional reviewer to confirm 118 hours (24/7 per Maariv 28 Feb 2026, not on gov.il) and *6552 ext 5 weekday phone hours; include in the one-tap send item",
-          "seat": "CLO",
-          "due": "12 Nov",
-          "done_when": "reviewer item in to-do",
-          "added": "2026-11-10"
+          "due": "on Dave",
+          "done_when": "3shamrocks.com/work/milo.html shows the Hebrew game",
+          "added": "2026-12-29"
         }
       ]
     },
@@ -6417,48 +6378,48 @@
       "product": "milo",
       "pod": "Products lab",
       "title": "Milo brand v2: chain and ice-cube dot decisions",
-      "status": "blocked_dave",
-      "next_action": "Apply Dave's picks to the brand kit the same shift",
+      "status": "done",
+      "next_action": "Closed 29 Dec: it belonged to the earlier concept. Milo is now a playful way to learn Hebrew",
       "owner_seat": "CDO",
-      "blocker": "Dave picks chain keep/drop, dot keep/drop",
+      "blocker": null,
       "evidence": "https://3shamrocksstudio.github.io/assets/brand-proposals/milo-v2/ · https://github.com/3ShamrocksStudio/3shamrocksstudio.github.io/commit/d4b96a1",
-      "updated": "2026-11-08"
+      "updated": "2026-12-29"
     },
     {
       "id": "milo-reset-merge",
       "product": "milo",
       "pod": "Products lab",
       "title": "Milo app reset (grok-reset branch): merge to the public app",
-      "status": "blocked_dave",
-      "next_action": "Keep the preview current; merge only on Dave's GO",
+      "status": "done",
+      "next_action": "Closed 29 Dec: it belonged to the earlier concept. Milo is now a playful way to learn Hebrew",
       "owner_seat": "CTO",
-      "blocker": "Dave GO",
+      "blocker": null,
       "evidence": "https://3shamrocksstudio.github.io/milo-reset-preview/ · https://github.com/3ShamrocksStudio/3shamrocksstudio.github.io/commit/b890841",
-      "updated": "2026-11-08"
+      "updated": "2026-12-29"
     },
     {
       "id": "milo-crisis-numbers",
       "product": "milo",
       "pod": "Grants and legal",
       "title": "Milo crisis numbers need a professional check",
-      "status": "in_progress",
-      "next_action": "118: 24/7 per Maariv 28 Feb 2026 + Kol Zchut (not on gov.il); *6552 ext 5 confirmed on pop.education.gov.il with chat Sun–Thu and Fri 08:00–14:00, weekday phone hours not stated → reviewer confirms both in the one-tap item",
+      "status": "done",
+      "next_action": "Closed 29 Dec: it belonged to the earlier concept. Milo is now a playful way to learn Hebrew",
       "owner_seat": "CLO",
-      "blocker": "Needs a professional reviewer",
+      "blocker": null,
       "evidence": "https://pop.education.gov.il/sherutey-tiksuv-bachinuch/emotional-support-students-teachers-parents/ · https://www.maariv.co.il/news/israel/article-1290261",
-      "updated": "2026-11-10T12:45+02:00"
+      "updated": "2026-12-29"
     },
     {
       "id": "milo-ot-pack",
       "product": "milo",
       "pod": "Products lab",
       "title": "OT advisor review pack: Dave to send",
-      "status": "blocked_dave",
-      "next_action": "Pack is ready (summary + 10 questions + Hebrew message); log feedback when it comes",
+      "status": "done",
+      "next_action": "Closed 29 Dec: it belonged to the earlier concept. Milo is now a playful way to learn Hebrew",
       "owner_seat": "CPO",
-      "blocker": "Dave sends it",
+      "blocker": null,
       "evidence": "to-do milo-1108",
-      "updated": "2026-11-08"
+      "updated": "2026-12-29"
     },
     {
       "id": "milo-vp-memo",
@@ -6466,11 +6427,11 @@
       "pod": "Products lab",
       "title": "Milo value-proposition memo",
       "status": "done",
-      "next_action": "Use it for the 3 free tests (paper deck, parent page, scripts)",
+      "next_action": "Closed 29 Dec: it belonged to the earlier concept. Milo is now a playful way to learn Hebrew",
       "owner_seat": "CPO",
       "blocker": null,
       "evidence": "to-do milo-1108 (research-backed, 2 citation fixes)",
-      "updated": "2026-11-08"
+      "updated": "2026-12-29"
     },
     {
       "id": "cr-cleanup",

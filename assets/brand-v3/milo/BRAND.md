@@ -15,6 +15,8 @@
 | Snow | `#F4F1FA` | light ground |
 | Ice | `#CFEFFF` | blocks |
 
+**Name:** the plain pink Milo wordmark (`assets/work/milo/milo-wordmark-clear.webp`), beside the studio logo in the top bar, never stacked on a headline.
+
 **Type:** Milo Blocks for headlines in English and Hebrew, Rubik for text and for words with vowel marks (`assets/work/milo/fonts/`, SIL OFL).
 
-The other files in this folder show an older caramel bear with sunglasses. Don't use them.
+`library/` holds the current brand card, app icon, lockups and moods. The other files in this folder show an older caramel bear with sunglasses. Don't use them.
