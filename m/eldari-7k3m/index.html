@@ -1,0 +1,378 @@
+<!doctype html>
+<!-- © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved. -->
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
+<meta name="description" content="הצעת עיצוב לחנות של המרכז לריפוי טבעי, ד״ר יצחק אלדרי, מודיעין.">
+<meta name="theme-color" content="#F3F7EE">
+<title>הצעת עיצוב למרכז לריפוי טבעי, חנות ומסלול הזמנה | 3Shamrocks Studio</title>
+<meta name="claude:search" content="Clickable Hebrew phone-first design proposal of an online shop for a natural medicine center: five supplement bottles on an apothecary shelf, order with delivery or pickup, and a refill reminder. A second page shows the brand language. All forms are switched off.">
+<link rel="preload" href="kit/fonts/google-sans-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+@font-face{font-family:GSans;font-weight:400 700;font-display:swap;src:url(kit/fonts/google-sans-hebrew-wght-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:GSans;font-weight:400 700;font-display:swap;src:url(kit/fonts/google-sans-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2018-201D,U+2026}
+@font-face{font-family:Heebo;font-weight:100 900;font-display:swap;src:url(kit/fonts/heebo-hebrew-wght-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+20AA}
+@font-face{font-family:Heebo;font-weight:100 900;font-display:swap;src:url(kit/fonts/heebo-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2018-201D}
+/* colours: the logo's leaf green, the label's ink and gold, and each label's own field */
+:root{--ink:#10211F;--air:#F3F7EE;--white:#fff;--leaf:#1F6B3B;--sprout:#CFE6B4;--gold:#E3BE72;--goldd:#8A6420;--line:#C9D3C2;
+ --c:#A71530;--t:#FFF7E8;--b:#F1D08A;--bt:#10211F;
+ --pad:clamp(18px,5vw,84px);--ease:cubic-bezier(.2,.8,.2,1)}
+[data-p=memo]{--c:#A71530;--t:#FFF7E8;--b:#F1D08A;--bt:#10211F}
+[data-p=mag]{--c:#9CC2CD;--t:#0B2328;--b:#10211F;--bt:#fff}
+[data-p=gaba]{--c:#DDB548;--t:#1C1604;--b:#10211F;--bt:#fff}
+[data-p=mega]{--c:#B2156B;--t:#FFF3F9;--b:#FFE3A8;--bt:#10211F}
+[data-p=phyto]{--c:#2F6B45;--t:#F4FBEF;--b:#F1D08A;--bt:#10211F}
+*{box-sizing:border-box}
+p,li span,summary{text-wrap:pretty}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--air);color:var(--ink);font:400 17px/1.5 GSans,Heebo,Arial,sans-serif;overflow-x:clip}
+img,svg{display:block}img{max-width:100%;height:auto}
+h1,h2,h3,p,ul,dl,dd,fieldset{margin:0;padding:0;border:0}ul{list-style:none}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+h1,h2,h3,.x{font-weight:700;letter-spacing:-.022em;-webkit-text-stroke:.018em currentColor;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(40px,10.8vw,76px)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.in{max-width:1240px;margin-inline:auto;position:relative}
+.nw{white-space:nowrap}[hidden]{display:none!important}
+.act{display:flex;align-items:center;justify-content:center;text-align:center;min-height:62px;padding:8px 26px;border:0;border-radius:14px;background:var(--b);color:var(--bt);font-weight:700;font-size:22px;line-height:1.15;letter-spacing:-.01em;-webkit-text-stroke:.012em currentColor;text-decoration:none;transition:transform .15s var(--ease),filter .15s}
+.act:hover{filter:brightness(1.06)}.act:active{transform:scale(.98)}
+.act.k{background:var(--ink);color:#fff}
+.go .act.o{min-height:56px;font-size:19px}.act.o{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.ln{min-height:44px;display:inline-flex;align-items:center;background:none;border:0;padding:0;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+@media (max-width:759px){.k3-ribbon .rb{display:none!important}}
+
+/* first screen */
+.hero{position:relative;overflow:hidden;color:var(--ink);--w:min(47vw,206px)}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{padding:12px var(--pad) 20px;display:grid;grid-template-columns:1fr var(--w);column-gap:16px}
+.brand{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px;position:relative;z-index:3}
+.brand a{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:74px}.brand b{display:block;font-size:18px;line-height:1.2}.brand span span{display:block;font-size:15px;line-height:1.3}
+.brand nav{display:none}
+.hero h1{grid-column:1/-1;font-size:min(14.9vw,68px);line-height:.95;margin-top:8px;position:relative;z-index:3;white-space:nowrap}
+.hero h1 span{display:block}
+.lead{font-size:18px;line-height:1.38;margin-top:14px;position:relative;z-index:2;text-wrap:balance;font-weight:500}
+.stage{grid-column:2;grid-row:3/5;margin-top:-54px;position:relative;z-index:2}
+.stage img{width:var(--w);filter:drop-shadow(0 20px 16px rgba(30,0,6,.42))}
+.buy{align-self:end;position:relative;z-index:3;color:#FFF7E8;padding-bottom:4px}
+.buy .x{font-size:min(6.6vw,28px);white-space:nowrap}.buy p{font-size:16px;line-height:1.35;margin-top:4px}
+.pr{display:block;font-weight:700;font-size:58px;line-height:1;letter-spacing:-.03em;-webkit-text-stroke:.018em currentColor;margin-top:8px;white-space:nowrap}
+.pr small{font-size:.6em;margin-inline-start:.14em;display:inline-block;unicode-bidi:isolate}
+.dl{display:block;text-wrap:balance;font-size:15px;line-height:1.3;margin-top:4px}
+.go{grid-column:1/-1;z-index:3;margin-top:12px;display:grid;gap:8px;position:relative;color:#FFF7E8}
+.go .l2{display:none}
+
+/* one line for whoever already bought */
+.old{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;border:0;background:var(--sprout);color:var(--ink);padding:12px var(--pad);min-height:72px;text-align:start;font-size:18px;font-weight:500}
+.old b{flex:none;background:var(--leaf);color:#fff;border-radius:12px;padding:12px 18px;font-size:18px;line-height:1.1}.old:hover b{filter:brightness(1.1)}
+
+/* choose by need */
+.needs{padding:58px 0 0;background:var(--white)}
+.needs .h{padding:0 var(--pad) 22px}.needs .h p{font-size:19px;margin-top:12px;max-width:36ch}
+.rows{display:block}
+.cv{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}.rw[aria-expanded=true] .cv{transform:rotate(180deg)}
+.rw{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;width:100%;border:0;background:var(--c);color:var(--t);text-align:start;padding:0 var(--pad);height:150px;position:relative;border-radius:0}
+.rw .x{font-size:30px;display:block}.rw span span{display:block;font-size:17px;margin-top:5px;font-weight:500}
+.rw img{height:136px;width:auto;align-self:end;margin-bottom:6px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));transition:transform .35s var(--ease);transform-origin:50% 100%}
+.rw:hover img{transform:scale(1.05)}
+.rw:focus-visible{outline-offset:-6px;outline-color:var(--t)}
+.det{background:var(--c);color:var(--t);padding:0 var(--pad) 34px;display:grid;gap:22px}
+.det .say{font-size:20px;line-height:1.42;font-weight:500;text-wrap:pretty}
+.fx{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:10px;border-block:2px solid currentColor;padding:14px 0 12px}
+.fx b{display:block;font-size:34px;line-height:1;letter-spacing:-.02em;-webkit-text-stroke:.018em currentColor}.fx span{font-size:16px;line-height:1.25;display:block;margin-top:5px}
+.how{font-size:20px;font-weight:700;line-height:1.3}
+.ing li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid color-mix(in srgb,currentColor 32%,transparent);font-size:18px;line-height:1.3}
+.ing b{white-space:nowrap}.det h3{font-size:24px;margin-bottom:4px}
+.note{font-size:16px;line-height:1.5}
+.bts{display:grid;gap:10px}
+.det .bigb{display:none}.det .c1{display:grid;gap:20px}
+
+/* the first step for whoever isn't ready to buy */
+.check{background:var(--leaf);color:#fff;padding:64px var(--pad) 60px;scroll-margin-top:0}
+.check .p1{font-size:20px;line-height:1.45;margin-top:16px;max-width:34ch;font-weight:500}
+.who{display:flex;gap:16px;align-items:center;margin-top:26px}
+.who img{width:112px;height:124px;object-fit:cover;object-position:50% 20%;border-radius:18px}
+.who b{display:block;font-size:22px;line-height:1.15}.who span{font-size:16px;line-height:1.4;display:block;margin-top:5px}
+.form{background:#fff;color:var(--ink);border-radius:22px;padding:22px 18px 20px;margin-top:26px;--b:var(--leaf);--bt:#fff}
+.form h3{font-size:26px}
+label.f{display:block;font-weight:600;margin-top:14px;font-size:17px}
+label.f input,label.f select{display:block;width:100%;height:56px;margin-top:6px;border:2px solid #7E8F80;border-radius:12px;background:#fff;padding:0 14px;font-size:18px;appearance:none}
+label.f select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310211F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") no-repeat left 14px center/20px}
+.form .bts{margin-top:18px}.form .note{margin-top:12px}
+.lead2{margin-top:16px;background:var(--sprout);color:var(--ink);border-radius:18px;padding:18px}
+.lead2 h3{font-size:21px;margin-bottom:10px}
+.lead2 dl div{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid #9DBB81;font-size:17px}.lead2 dt{font-weight:500}.lead2 dd{font-weight:700;text-align:left}
+
+/* order */
+.order{background:var(--white);padding:60px var(--pad) 56px;scroll-margin-top:0;--b:var(--ink);--bt:#fff}
+.scr[hidden]{display:none}.scr h2:focus{outline:0}
+.scene{background:var(--c);border-radius:22px;height:232px;margin-top:22px;display:flex;align-items:flex-end;justify-content:center;gap:12px;padding:0 0 16px;transition:background-color .4s;overflow:hidden}
+.scene img{height:200px;width:auto;filter:drop-shadow(0 12px 9px rgba(0,0,0,.36))}
+.scene img.pop{animation:pop .45s var(--ease)}@keyframes pop{from{transform:translateY(30px);opacity:0}}
+.q{margin-top:26px}.q legend{font-weight:700;font-size:24px;letter-spacing:-.015em;padding:0;margin-bottom:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:var(--air);border:0;border-radius:16px;padding:15px 16px 14px;text-align:start;box-shadow:inset 0 0 0 2px #93A295;min-height:104px;display:block;width:100%;transition:background-color .2s}
+.opt b{display:block;font-size:22px;line-height:1.15}.opt span{display:block;font-size:16px;line-height:1.35;margin-top:4px}
+.opt[aria-checked=true]{background:var(--ink);color:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
+.pick{margin-top:14px}.pick p{font-weight:600}
+.pick .r{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.pick .r button{background:var(--c);border:0;border-radius:12px;padding:8px 4px 6px;box-shadow:0 0 0 0 var(--ink)}
+.pick .r img{height:84px;width:auto;margin-inline:auto}
+.pick .r button[aria-checked=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.pick .nm{font-weight:700;font-size:19px;margin-top:12px;text-align:center}
+.slip{margin-top:24px}.ord{display:flex;flex-direction:column}.ord .sm{order:3}
+.slip div.l{display:flex;justify-content:space-between;gap:14px;font-size:18px;padding:10px 0;border-bottom:1px solid var(--line)}.slip div.l b{white-space:nowrap}
+.slip .sum{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px;font-weight:700;font-size:24px}
+.slip .sum b{font-size:50px;line-height:1;letter-spacing:-.03em;-webkit-text-stroke:.018em currentColor;white-space:nowrap}
+.slip .til{background:var(--sprout);border-radius:12px;padding:11px 14px;margin-top:14px;font-weight:600;font-size:17px;line-height:1.35}
+.order .act{width:100%;margin-top:16px}
+.fine{font-size:16px;line-height:1.45;margin-top:12px}
+
+.done{font-size:19px;line-height:1.4;margin-top:14px;font-weight:500}
+/* coming back */
+.tl{margin-top:20px;border-radius:22px;background:var(--c);color:var(--t);padding:20px 18px 20px;transition:background-color .4s}
+.tl .top{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:end}
+.tl .top img{height:168px;width:auto;filter:drop-shadow(0 10px 8px rgba(0,0,0,.35))}
+.tl .top b{display:block;font-size:46px;line-height:.95;letter-spacing:-.03em;-webkit-text-stroke:.018em currentColor}.tl .top span{font-size:18px;line-height:1.3;display:block;font-weight:500;margin-bottom:4px}
+.bar2{height:18px;border-radius:9px;background:color-mix(in srgb,currentColor 26%,transparent);position:relative;margin:26px 0 12px}
+.bar2 i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:9px;background:currentColor}
+.bar2 u{position:absolute;top:-9px;width:36px;height:36px;border-radius:50%;background:var(--b);color:var(--bt);margin-inline-start:-18px;display:grid;place-items:center;box-shadow:0 0 0 4px var(--c)}
+.bar2 u svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.lb{display:flex;justify-content:space-between;gap:10px;font-size:16px;line-height:1.3}.lb b{display:block;font-size:18px}@media (max-width:999px){.lb div:last-child{display:none}}.lb{position:relative}.lb div:nth-child(2){position:absolute;transform:translateX(50%);text-align:center;white-space:nowrap}.lb div:last-child{text-align:left}
+.date{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;font-weight:600;margin-top:18px}
+.date input{height:50px;border:2px solid #7E8F80;border-radius:12px;background:#fff;padding:0 12px;font-size:18px;min-width:170px}
+.yes{display:flex;gap:14px;align-items:center;background:var(--sprout);border-radius:16px;padding:16px;margin-top:16px;font-weight:700;font-size:21px;line-height:1.25;cursor:pointer;min-height:78px}
+.yes input{flex:none;appearance:none;width:36px;height:36px;border:3px solid var(--leaf);border-radius:10px;margin:0;background:#fff;cursor:pointer}
+.yes input:checked{background:var(--leaf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l5 5L19 6'/%3E%3C/svg%3E") center/24px no-repeat}
+#after .two{margin-top:12px}#after .opt{min-height:58px}
+.msg{margin-top:18px}.msg>p{font-weight:600;margin-bottom:8px}
+.bub{background:var(--air);border-radius:22px;overflow:hidden;box-shadow:0 10px 28px rgba(16,33,31,.16)}
+.bub .t{background:var(--c);color:var(--t);height:150px;display:flex;align-items:flex-end;gap:14px;padding:0 18px 12px}
+.bub .t img{height:132px;width:auto;filter:drop-shadow(0 8px 6px rgba(0,0,0,.35))}.bub .t b{font-size:23px;line-height:1.1;align-self:center}
+.sb{font-weight:700;font-size:20px;line-height:1.25;margin-bottom:6px}.bub .b{padding:16px 18px 18px;font-size:18px}.bub .act{margin-top:14px}.bub .ln{font-size:16px;font-weight:500}
+.again{background:var(--c);color:var(--t);border-radius:22px;padding:20px 18px;margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.pics{display:flex}.again .pics img:nth-last-child(2),.again .pics img:nth-child(2){height:140px}.pics img+img{margin-inline-start:-14px}.again img{height:190px;width:auto;filter:drop-shadow(0 12px 9px rgba(0,0,0,.36))}.again .x{font-size:min(6.6vw,27px);display:block}.again span{display:block;font-size:17px;margin-top:8px;line-height:1.4}
+
+/* clinic and answers */
+.clinic{padding:60px var(--pad) 56px;background:var(--air)}
+.clinic ul{margin-top:22px;border-top:2px solid var(--ink)}.clinic li{padding:15px 0;border-bottom:1px solid var(--line);font-size:19px;line-height:1.4;display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:baseline}
+.clinic li b{font-size:20px}
+.fq{margin-top:34px}.fq h3{font-size:28px;margin-bottom:8px}
+details{border-bottom:1px solid var(--line)}summary{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;font-size:19px;line-height:1.3;cursor:pointer;list-style:none;padding:8px 0}
+summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none;width:11px;height:11px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+details p{padding:0 0 18px;font-size:18px}
+.tobr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;background:var(--ink);color:#fff;text-decoration:none;padding:26px var(--pad);min-height:120px}
+.tobr .x{font-size:30px;display:block;color:var(--gold)}.tobr svg{width:44px;height:44px;fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sf{background:var(--air);padding:30px var(--pad) 40px;font-size:16px;line-height:1.55}.sf .in{display:grid;gap:18px}.sf img{width:110px}
+
+.bar{position:fixed;inset:auto 0 0;z-index:50;background:#fff;box-shadow:0 -6px 24px rgba(16,33,31,.18);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);visibility:hidden;transition:transform .28s var(--ease),visibility 0s .28s;--b:var(--ink);--bt:#fff}
+.bar.on{transform:none;visibility:visible;transition:transform .28s var(--ease)}
+.bar b{font-size:28px;line-height:1;display:block;white-space:nowrap}.bar span{white-space:nowrap;font-size:15px;line-height:1.3;display:block}
+.bar .act{min-height:54px;padding:4px 26px;font-size:20px}
+
+@media (max-width:759px) and (max-height:790px){.hero{--w:min(40vw,156px)}.hero h1{font-size:min(13.4vw,54px);margin-top:10px}.brand img{width:62px}.lead{font-size:16px;margin-top:10px}.stage{margin-top:-42px}.pr{font-size:46px}.go{margin-top:12px;gap:8px}.act{min-height:56px}}
+@media (max-width:380px){.again .pics img:nth-last-child(2),.again .pics img:nth-child(2){height:120px}.again{padding-inline:14px}.again .pr{font-size:46px}}
+@media (max-width:759px) and (max-height:700px){.hero{--w:122px}.brand img{width:52px}.brand b{font-size:16px}.brand span span{font-size:14px}.hero h1{font-size:min(12vw,46px);margin-top:4px}.stage{margin-top:-46px}.pr{font-size:38px;margin-top:4px}.buy p{font-size:15px;margin-top:2px}.go{margin-top:8px;gap:6px}.go .act{min-height:50px;font-size:20px}.go .act.o{min-height:44px;font-size:17px}.hero .in{padding-bottom:12px}}
+@media (min-width:760px){.hero{--w:250px}.hero h1{font-size:88px}.stage{margin-top:-86px}}
+@media (min-width:1000px){
+ .hero{--w:min(326px,calc((100vh - 200px)*.438))}
+ .hero .in{max-width:1360px;grid-template-columns:minmax(0,1fr) var(--w) 236px;column-gap:44px;min-height:min(860px,calc(100vh - 62px));grid-template-rows:auto auto 1fr auto;padding:16px var(--pad) 32px}
+ .brand img{width:104px}.brand b{font-size:21px}.brand span span{font-size:17px}
+ .brand nav{display:flex;gap:30px;font-weight:600}.brand nav a{min-height:44px}.brand nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+ .hero h1{grid-column:1;font-size:min(6.5vw,10.6vh,100px);line-height:.93;margin-top:6px}
+ .lead{display:none}.go .l2{display:block;font-size:24px;font-weight:500;margin-bottom:6px}
+ .stage{grid-column:2;grid-row:2/5;margin:0;align-self:end}
+ .buy{grid-column:3;grid-row:3/5;padding-bottom:6px}.buy .x{font-size:32px}.buy p{font-size:16px;margin-top:2px}.pr{font-size:62px;margin-top:4px}.old{padding-inline:max(var(--pad),calc((100vw - 1240px)/2));justify-content:flex-start;gap:24px;font-size:21px}
+ .go{grid-column:1;grid-row:4;align-self:end;max-width:430px}.go .act{min-height:72px;font-size:27px}.go .act.o{min-height:58px;font-size:19px}
+ .needs{padding-top:72px}.needs .h p{max-width:70ch}.needs .h{max-width:1408px;margin-inline:auto;padding-bottom:34px}
+ .rows{display:flex;height:470px;max-width:none}
+ .cv{display:none}.rw{flex:1;height:100%;grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:26px 22px 0;align-items:start;transition:flex .45s var(--ease)}
+ .rw[aria-expanded=true]{flex:1.35}
+ .rw .x{font-size:min(2.6vw,34px)}.rw img{height:296px;margin:0 auto 18px;align-self:end}
+ .det{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:26px 64px;padding:44px max(var(--pad),calc((100vw - 1240px)/2)) 60px;align-items:start}
+ .det .bigb{display:block;height:470px;width:auto;grid-row:1/3;filter:drop-shadow(0 24px 18px rgba(0,0,0,.4))}
+ .det .say{font-size:25px}.fx b{font-size:46px}.fx{justify-content:start;gap:44px}
+.det .bts{grid-template-columns:auto auto;justify-content:start}
+ .check{padding-block:92px}.check .in{display:grid;grid-template-columns:1.1fr 1fr;gap:0 84px;align-items:center}
+ .check .p1{font-size:24px}.who img{width:210px;height:236px}.who b{font-size:30px}.who span{font-size:19px}.form{margin:0;padding:34px 32px}.form h3{font-size:32px}
+ .order{padding-block:88px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:start;margin-top:26px}
+ .ord{display:grid;grid-template-rows:auto 1fr}.ord .scene{grid-column:1;grid-row:1}.ord .sm{grid-column:1;grid-row:2}.ord .ch{grid-column:2;grid-row:1/3}.scene{height:380px;margin-top:0}.scene img{height:336px}.cols .q:first-child{margin-top:0}.opt{min-height:124px;padding:20px}.opt b{font-size:27px}.opt span{font-size:18px}
+ .pick .r img{height:112px}.tl{margin-top:0}.tl .top img{height:240px}.tl .top b{font-size:68px}.yes{margin-top:0}
+ .again{max-width:720px;padding:34px}.again img{height:300px}.again .pics img:nth-last-child(2),.again .pics img:nth-child(2){height:250px}.again .x{font-size:42px}
+ #sR .act{max-width:720px}
+ .clinic{padding-block:88px}.clinic .in{display:grid;grid-template-columns:1fr 1fr;gap:0 84px}.fq{margin-top:0}
+ .tobr{padding-inline:max(var(--pad),calc((100vw - 1240px)/2));min-height:150px}.tobr .x{font-size:44px}
+ .sf .in{grid-template-columns:auto 1fr 1.5fr;gap:48px;align-items:center}.bar{display:none}
+}
+@media (min-width:1000px) and (max-height:830px){.buy .x{font-size:25px}.buy p{font-size:15px;line-height:1.25}.pr{font-size:42px;margin-top:2px}.dl{margin-top:2px}.go .act{min-height:60px;font-size:23px}.go .act.o{min-height:50px}.go .l2{font-size:20px}.rows{height:420px}.rw img{height:250px}}
+</style>
+</head>
+<body data-p="memo">
+<header class="hero" id="hero">
+ <svg aria-hidden="true"><defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#C99A4A"/><stop offset=".45" stop-color="#F0D190"/><stop offset="1" stop-color="#D2A655"/></linearGradient></defs><path id="bf" fill="#A71530"/><path id="bg" fill="url(#fg)"/></svg>
+ <div class="in">
+  <div class="brand"><a href="#hero"><img src="img/logo-clean.png" width="441" height="407" alt="הלוגו של המרכז לריפוי טבעי, בריאות באטמוספירה חדשה"><span><b>המרכז לריפוי טבעי</b><span>ד״ר יצחק אלדרי N.D, מודיעין</span></span></a>
+  <nav aria-label="ראשי"><a href="#needs">הפורמולות</a><a href="#check">בדיקה ראשונית</a><a href="#order">הזמנה</a><a href="#clinic">המרכז</a></nav></div>
+  <h1><span>בריאות</span> <span>באטמוספירה</span> <span>חדשה</span></h1>
+  <p class="lead">חמש פורמולות של הקליניקה, עד הבית.</p>
+  <div class="stage"><img id="hb" src="img/memo.webp" width="560" height="1279" alt="בקבוק ממו-V-פלוס, 60 כמוסות"></div>
+  <div class="buy" id="heroBuy"><b class="x">ממו-V-פלוס</b><p>לזיכרון ולריכוז.<br>מספיק ל-30 יום</p><b class="pr">150<small>₪</small></b><span class="dl">משלוח 55 ₪ או איסוף חינם</span></div>
+  <div class="go" data-p="memo"><p class="l2">חמש פורמולות של הקליניקה, עד הבית.</p><a class="act" id="heroGo" href="#order">להזמין ממו-V-פלוס</a><a class="act o" id="heroAsk" href="#check">לא בטוחים? בודקים קודם</a></div>
+ </div>
+</header>
+
+<main>
+<button type="button" class="old" id="old"><span>כבר הזמנתם פעם?</span><b>להזמין שוב</b></button>
+<section class="needs" id="needs" aria-labelledby="hn">
+ <div class="h"><h2 id="hn">מה חשוב לכם עכשיו?</h2><p>בוחרים, ורואים מה יש בפנים, איך לוקחים ולכמה זמן זה מספיק.</p></div>
+ <div class="rows" id="rows"></div><div id="slot"></div>
+</section>
+
+<section class="check" id="check" aria-labelledby="hk"><div class="in">
+ <div><h2 id="hk">לא בטוחים מה מתאים? קודם בודקים</h2>
+ <p class="p1">שולחים צילום של הלשון, וד״ר אלדרי חוזר עם כיוון ראשוני והמלצה להמשך. ללא עלות וללא התחייבות.</p>
+ <div class="who"><img src="img/doctor.webp" width="800" height="880" alt="ד״ר יצחק אלדרי" loading="lazy"><div><b>ד״ר יצחק אלדרי N.D</b><span>נטורופת, עם למעלה מ-20 שנות ניסיון קליני</span></div></div></div>
+ <div class="form" id="form"><form autocomplete="off"><h3>לבדיקה ראשונית, חינם</h3>
+  <label class="f">מה חשוב לכם?<select id="lq"></select></label>
+  <label class="f">שם<input id="ln" type="text"></label>
+  <label class="f">טלפון<input id="lp" type="tel" inputmode="tel" dir="ltr" style="text-align:right"></label>
+  <div class="bts"><button type="button" class="act" id="lw">להמשיך לצילום בוואטסאפ</button><button type="button" class="act o" id="lc">שיחזרו אליי</button></div>
+  <p class="note">כיוון ראשוני אינו אבחון רפואי ואינו מחליף רופא.</p></form>
+  <div class="lead2" id="lead2" hidden aria-live="polite"><h3>ככה הפנייה מגיעה לד״ר אלדרי</h3><dl><div><dt>שם</dt><dd id="d1"></dd></div><div><dt>טלפון</dt><dd id="d5" dir="ltr"></dd></div><div><dt>מחפשים</dt><dd id="d2"></dd></div><div><dt>הבקבוק שראו</dt><dd id="d3"></dd></div><div><dt>רוצים</dt><dd id="d4"></dd></div></dl><p class="note" style="margin-top:10px">זו הצעה למסך חדש. בהדמיה שום פרט לא נשמר ולא נשלח.</p></div>
+ </div>
+</div></section>
+
+<section class="order" id="order" aria-labelledby="ho"><div class="in">
+ <div class="scr" id="sA"><h2 id="ho" tabindex="-1">ההזמנה שלכם</h2>
+  <div class="cols ord"><div class="scene" id="scene" aria-hidden="true"></div>
+  <div class="sm"><div class="slip" id="slip" aria-live="polite"></div><button type="button" class="act" id="toB">להמשיך להזמנה</button><p class="fine"><button type="button" class="ln" id="chg">להחליף בקבוק</button></p></div>
+  <div class="ch"><fieldset class="q"><legend>כמה בקבוקים?</legend><div class="two" id="qty" role="radiogroup" aria-label="כמה בקבוקים"><button type="button" class="opt" role="radio" data-q="1"><b>אחד</b><span>150 ₪</span></button><button type="button" class="opt" role="radio" data-q="2"><b>שניים</b><span>280 ₪ ביחד</span></button></div>
+   <div class="pick" id="pick" hidden><p>הבקבוק השני יכול להיות כל אחד מהחמישה:</p><div class="r" id="pr" role="radiogroup" aria-label="הבקבוק השני"></div><p class="nm" id="pn"></p></div></fieldset>
+  <fieldset class="q"><legend>איך זה מגיע אליכם?</legend><div class="two" id="way" role="radiogroup" aria-label="משלוח או איסוף"><button type="button" class="opt" role="radio" data-w="ship"><b>משלוח</b><span>55 ₪ לכל הארץ, עד 7 ימי עסקים</span></button><button type="button" class="opt" role="radio" data-w="self"><b>איסוף</b><span>חינם מהמרכז במודיעין, בתיאום מראש</span></button></div></fieldset></div></div>
+ </div>
+ <div class="scr" id="sB" hidden><h2 tabindex="-1" id="hb2"></h2><div class="cols"><div class="slip" id="slip2"></div><form autocomplete="off"><label class="f">שם מלא<input type="text"></label><label class="f">טלפון<input type="tel" inputmode="tel" dir="ltr" style="text-align:right"></label><label class="f" id="adr">כתובת למשלוח<input type="text"></label>
+  <p class="fine">כאן יתחבר התשלום של החנות. בהדמיה אין צורך למלא, ושום פרט לא נשמר ולא נשלח.</p><button type="button" class="act" id="toC">לסיום ההזמנה</button><button type="button" class="ln" id="backA">חזרה לשינוי ההזמנה</button></form></div></div>
+ <div class="scr" id="sC" hidden><h2 tabindex="-1">תודה! שלא ייגמר לכם באמצע</h2><p class="done" id="dn"></p><div class="cols"><div>
+  <div class="tl" id="tl"></div><div class="date"><label for="st">מתחילים ביום אחר?</label><input type="date" id="st"></div></div>
+  <div id="refill"><label class="yes"><input type="checkbox" id="opt"><span id="optT"></span></label>
+  <div id="after" hidden><div class="two" id="chn" role="radiogroup" aria-label="איך להזכיר"><button type="button" class="opt" role="radio" data-ch="wa"><b>וואטסאפ</b></button><button type="button" class="opt" role="radio" data-ch="mail"><b>מייל</b></button></div>
+  <label class="f" id="eml" hidden>לאיזה מייל?<input type="email" inputmode="email" dir="ltr" style="text-align:right"></label>
+  <div class="msg"><p id="mc"></p><div class="bub" id="bub"><div class="t"><img id="mi" alt=""><b>המרכז לריפוי טבעי</b></div><div class="b"><p id="ms" class="sb" hidden></p><p id="mt"></p><button type="button" class="act" id="again">להזמין שוב</button><button type="button" class="ln" data-off="כאן הלקוח מפסיק את התזכורות בלחיצה אחת. בהדמיה זה כבוי.">להפסיק תזכורות</button></div></div></div></div></div></div></div>
+ <div class="scr" id="sR" hidden><h2 tabindex="-1">להזמין שוב, בלחיצה אחת</h2><p class="done">דוגמה: ככה תיראה ההזמנה הקודמת של לקוח שחוזר.</p><div class="again" id="ra"></div><button type="button" class="act o" id="plus" hidden></button><button type="button" class="act" data-off="כאן ההזמנה החוזרת נשלחת. בהדמיה היא כבויה.">לאשר ולהזמין שוב</button><p class="fine"><button type="button" class="ln" id="rc">לשנות משהו בהזמנה</button></p></div>
+</div></section>
+
+<section class="clinic" id="clinic" aria-labelledby="hc"><div class="in"><div>
+ <h2 id="hc">הקליניקה שמאחורי הבקבוק</h2>
+ <ul><li><b>אישור</b><span>כל המוצרים בחנות מאושרים ומסומנים בהתאם לדרישות משרד הבריאות</span></li><li><b>כתובת</b><span>שד׳ הרכס 13, רביעית פלטינום, בניין D, מודיעין</span></li><li><b>א׳ עד ה׳</b><span>09:00 עד 19:00</span></li><li><b>ו׳</b><span>09:00 עד 13:00</span></li><li><b>טלפון</b><a class="ln" style="justify-self:start" href="tel:0504564334" dir="ltr">050-4564334</a></li></ul></div>
+ <div class="fq"><h3>לפני שמזמינים</h3><details><summary>אפשר לקחת עם תרופות קבועות?</summary><p>קודם מתייעצים עם רופא. ג׳ינקו, ג׳ינסנג והרפגו עלולים להגיב עם תרופות לדילול דם, וגאבא-קומפרסט לא משלבים עם תרופות הרגעה ושינה.</p></details><details><summary>תוך כמה זמן זה מגיע?</summary><p>עד 7 ימי עסקים, לכל מקום בארץ. המשלוח עולה 55 ₪.</p></details><details><summary>אפשר לאסוף מהמרכז?</summary><p>כן, בלי תשלום ובתיאום מראש. המרכז במודיעין.</p></details><details><summary>שני הבקבוקים חייבים להיות אותו דבר?</summary><p>לא. כל שני מוצרים ביחד עולים 280 ₪.</p></details></div>
+</div></section>
+</main>
+
+<a class="tobr" id="tobr" href="brand.html"><span><b class="x">שפת המותג</b>הקופסה, הסטורי, התזכורת והכרטיס באותה שפה</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg></a>
+<div class="sf"><div class="in"><img src="img/logo-clean.png" width="441" height="407" alt="המרכז לריפוי טבעי" loading="lazy"><p>ד״ר אלדרי הוא נטורופת ואינו רופא. הטיפול במרכז אינו מחליף אבחון, בדיקות או טיפול רפואי.</p><p>תוסף תזונה אינו תרופה ואינו מיועד לאבחן, לטפל או לרפא מחלה. בהיריון, בהנקה, במחלה או בנטילת תרופות יש להתייעץ עם רופא.</p></div></div>
+<div class="bar" id="bar"><div><b id="bt"></b><span id="bs"></span></div><a class="act" id="barGo" href="#order">להזמנה</a></div>
+
+<script>
+(function(){
+var d=document,$=function(i){return d.getElementById(i)},all=function(s,r){return[].slice.call((r||d).querySelectorAll(s))};
+var P={
+memo:{h:"ממו-V-פלוס",n:"זיכרון וריכוז",c:60,k:"כמוסות",D:30,s:"לזיכרון ולריכוז בתקופות של עומס. רעמת האריה, ג׳ינקו, ג׳ינסנג ובקופה בפורמולה אחת של הקליניקה.",u:"2 כמוסות בבוקר, עם הארוחה",i:[["רעמת האריה, רייש וקורדיספס"],["אצטיל-ל-קרניטין","146 מ״ג ליום"],["פוספטידיל סרין","69 מ״ג ליום"],["ג׳ינקו, ג׳ינסנג קוריאני ובקופה"],["פלפל שחור"]],w:"מכיל סויה. ג׳ינקו וג׳ינסנג עלולים להגיב עם תרופות לדילול דם."},
+mag:{h:"מגנזיום-P-3",n:"עייפות ותשישות",c:60,k:"כמוסות",D:30,s:"להפחתת עייפות ותשישות ולתפקוד תקין של השרירים ומערכת העצבים. שלוש צורות מגנזיום עם טאורין ו-B6.",u:"2 כמוסות לפני השינה, עם כוס מים",i:[["מגנזיום בשלוש צורות","204 מ״ג ליום"],["טאורין","120 מ״ג"],["ויטמין B6","24 מ״ג"]],w:""},
+phyto:{h:"פיטו-פרוביוטיק+",n:"מערכת העיכול",c:40,k:"כמוסות",D:40,s:"פרוביוטיקה, ל-גלוטמין וצמחים למערכת העיכול, בכמוסה בשחרור מושהה.",u:"כמוסה אחת ביום",i:[["10 זנים של חיידקים","30 מיליארד"],["ל-גלוטמין","491 מ״ג"],["סיבים פרה-ביוטיים"],["שומר, אניס ומליסה"]],w:""},
+gaba:{h:"גאבא-קומפרסט",n:"ערב ושינה רגועה",c:50,k:"כמוסות",D:50,s:"לשעות הערב ולשינה רגועה. ולריאן, כשות, סקוטלריה וגאבא בכמוסה אחת.",u:"כמוסה אחת לפני השינה, עם כוס מים",i:[["ולריאן אדוליס"],["סקוטלריה סינית"],["כשות"],["גאבא","50 מ״ג"]],w:"עלול לגרום לישנוניות: אין לנהוג או להפעיל מכונות לאחר הנטילה, ואין לשלב עם אלכוהול או עם תרופות הרגעה ושינה."},
+mega:{h:"מגפלקס",n:"מפרקים ותנועה",c:60,k:"קפסולות",D:20,s:"לתמיכה בבריאות המפרקים ובחופש התנועה. MSM, גלוקוזמין והרפגו לצד לבונה.",u:"קפסולה אחת, 3 פעמים ביום, עם כוס מים",i:[["MSM","265 מ״ג"],["גלוקוזמין","75 מ״ג"],["הרפגו ולבונה"],["שוש קירח DGL"]],w:"הרפגו אינו מומלץ למי שסובל מכיב קיבה או מאבני מרה, או נוטל תרופות לדילול דם, ללא אישור רופא."}},K=Object.keys(P);
+var wide=matchMedia("(min-width:1000px)"),S={first:"memo",second:"memo",q:1,w:"ship",ch:"wa",start:null,view:"memo"};
+var esc=function(t){var e=d.createElement("i");e.textContent=t;return e.innerHTML};
+function im(k,c){return'<img src="img/'+k+'.webp" width="560" height="1279" alt=""'+(c?' class="'+c+'"':"")+">"}
+function nm(k){return'<bdi class="nw">'+P[k].h+"</bdi>"}
+function vav(k){return" ו"+(/^[A-Za-z]/.test(P[k].h)?"-":"")+'<bdi class="nw">'+P[k].h+"</bdi>"}
+function radios(g,cb){var b=all("[role=radio]",g);b.forEach(function(x){x.onclick=function(){cb(x)};x.onkeydown=function(e){var k={ArrowLeft:1,ArrowDown:1,ArrowRight:-1,ArrowUp:-1}[e.key];if(k){e.preventDefault();var n=b[(b.indexOf(x)+k+b.length)%b.length];cb(n);n.focus()}}})}
+function mark(g,sel){all("[role=radio]",g).forEach(function(x,i){var on=x.matches(sel);x.setAttribute("aria-checked",on);x.tabIndex=on?0:-1})}
+
+/* the gold band leaves the page, turns around the bottle where the printed one does, and goes on */
+function band(){var H=$("hero").getBoundingClientRect(),r=$("hb").getBoundingClientRect(),W=H.width,h=r.height,x1=r.left-H.left,x2=r.right-H.left,t=r.top-H.top,yR=t+h*.505,yL=t+h*.655,m=(yL-yR)/(x1-x2),k=h*.036;
+ function pt(o,z){return[[W,yR-(W<1000?Math.min(70,(W-x2)*.17):14)+o*z],[x2-3,yR+o],[x1+3,yL+o],[0,yL+Math.min(46,x1*.14)+o*z]]}
+ var sl=[.02*m,m*.8,m*.6,0];
+ function seg(p,rev){var q=p.slice(),s=sl.slice();if(rev){q.reverse();s.reverse()}var o="";for(var i=1;i<4;i++){var a=q[i-1],b=q[i],dx=b[0]-a[0];o+="C"+[a[0]+dx/3,a[1]+s[i-1]*dx/3,b[0]-dx/3,b[1]-s[i]*dx/3,b[0],b[1]].map(function(n){return n.toFixed(1)}).join(" ")}return o}
+ var up=pt(0,1),lo=pt(k,.75);$("bf").setAttribute("d","M"+up[0]+seg(up)+"L0 "+(H.height+2)+"L"+W+" "+(H.height+2)+"Z");$("bg").setAttribute("d","M"+up[0]+seg(up)+"L"+lo[3]+seg(lo,1)+"Z")}
+band();addEventListener("resize",band);addEventListener("load",band);if(d.fonts)d.fonts.ready.then(band);
+
+/* choose by need: the answer opens right under the row that was tapped */
+$("rows").innerHTML=K.map(function(k){return'<button type="button" class="rw" data-p="'+k+'" aria-expanded="false" aria-controls="det"><span><b class="x">'+P[k].n+'</b><span>'+nm(k)+", 150 ₪</span></span><svg class=\"cv\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 9l7 7 7-7\"/></svg>"+im(k)+"</button>"}).join("");
+var det=d.createElement("div");det.className="det";det.id="det";
+function view(k,quiet){S.view=k;if(!quiet&&S.on&&k!=S.first)S.on=0;all(".rw").forEach(function(b){b.setAttribute("aria-expanded",b.dataset.p==k)});var p=P[k];det.dataset.p=k;
+ det.innerHTML=im(k,"bigb")+'<div class="c1"><p class="say">'+p.s+'</p><div class="fx"><div><b>150 ₪</b><span>לבקבוק</span></div><div><b>'+p.c+"</b><span>"+p.k+"</span></div><div><b>"+p.D+"</b><span>ימים בבקבוק</span></div></div><p class=\"how\">"+p.u+'</p><p class="note" style="margin-top:-12px">משלוח 55 ₪ או איסוף חינם מהמרכז</p><div class="bts"><button type="button" class="act" id="detGo"><span>להזמין '+nm(k)+'</span></button><button type="button" class="act o" id="detAsk">לבדוק קודם אם מתאים</button></div></div><div><h3>מה יש בפנים</h3><ul class="ing">'+p.i.map(function(x){return"<li><span>"+x[0]+"</span>"+(x[1]?"<b>"+x[1]+"</b>":"")+"</li>"}).join("")+'</ul><p class="note" style="margin-top:14px">'+(p.w?"<b>חשוב לדעת:</b> "+p.w+" ":"")+"בהיריון, בהנקה או בנטילת תרופות מתייעצים קודם עם רופא.</p></div>";
+ var row=d.querySelector('.rw[data-p="'+k+'"]');if(wide.matches)$("slot").appendChild(det);else row.after(det);
+ $("detGo").onclick=function(){order(k)};$("detAsk").onclick=function(){$("lq").value=k;$("check").scrollIntoView()};if(!quiet){$("lq").value=k;S.seen=k}watch();
+ if(!quiet&&!wide.matches){var y=row.getBoundingClientRect().top+scrollY;scrollTo({top:y,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}}
+function shut(){det.remove();all(".rw").forEach(function(b){b.setAttribute("aria-expanded",false)});watch()}
+all(".rw").forEach(function(b){b.onclick=function(){if(!wide.matches&&b.getAttribute("aria-expanded")=="true")shut();else view(b.dataset.p)}});
+
+/* the lead */
+$("lq").innerHTML=K.map(function(k){return'<option value="'+k+'">'+P[k].n+"</option>"}).join("");$("lq").innerHTML='<option value="">עוד לא יודעים</option>'+$("lq").innerHTML;$("lq").value="";
+function lead(w){var k=$("lq").value;$("d1").textContent=$("ln").value.trim()||"השם שיכתבו";$("d5").textContent=$("lp").value.trim()||"המספר שיכתבו";$("d2").textContent=k?P[k].n:"עוד לא יודעים";$("d3").innerHTML=S.seen?nm(S.seen):"עוד לא פתחו בקבוק";$("d4").textContent=w;$("lead2").hidden=false;$("lead2").scrollIntoView({block:"center"})}
+$("lw").onclick=function(){lead("בדיקה לפי צילום, בוואטסאפ")};$("lc").onclick=function(){lead("שיחזרו אליהם")};
+
+/* order */
+function total(){return(S.q==2?280:150)+(S.w=="ship"?55:0)}
+function same(){return S.q==2&&S.first==S.second}
+/* whichever bottle ends first sets the date */
+function span(){if(S.q==1)return{k:S.first,D:P[S.first].D};if(same())return{k:S.first,D:P[S.first].D*2};var k=P[S.first].D<=P[S.second].D?S.first:S.second;return{k:k,D:P[k].D}}
+function add(a,n){return new Date(a.getFullYear(),a.getMonth(),a.getDate()+n)}
+function iso(a){return a.getFullYear()+"-"+("0"+(a.getMonth()+1)).slice(-2)+"-"+("0"+a.getDate()).slice(-2)}
+function say(a){return a.toLocaleDateString("he-IL",{day:"numeric",month:"long"})}
+/* delivery takes up to 7 business days, Sunday to Thursday */
+function biz(a,n){while(n){a=add(a,1);if(a.getDay()<5)n--}return a}
+function start(){return S.start||(S.w=="ship"?biz(new Date(),7):add(new Date(),0))}
+function lines(){return'<div class="l"><span>'+nm(S.first)+(S.q==1?"":same()?", שני בקבוקים":vav(S.second))+"</span><b>"+(S.q==2?280:150)+' ₪</b></div><div class="l"><span>'+(S.w=="ship"?"משלוח עד אליכם":"איסוף מהמרכז")+"</span><b>"+(S.w=="ship"?"55 ₪":"חינם")+'</b></div><div class="sum"><span>סה״כ</span><b>'+total()+" ₪</b></div>"}
+function draw(pop){mark($("qty"),'[data-q="'+S.q+'"]');mark($("way"),'[data-w="'+S.w+'"]');$("pick").hidden=S.q==1;mark($("pr"),'[data-k="'+S.second+'"]');$("pn").innerHTML=nm(S.second);
+ var c=span();$("scene").dataset.p=S.first;$("scene").innerHTML=im(S.first)+(S.q==2?im(S.second,pop?"pop":""):"");
+ $("slip").innerHTML=lines()+'<p class="til">'+(S.q==2&&!same()?nm(c.k)+" נגמר ראשון, אחרי ":"מספיק ל-")+c.D+" יום. בסיום אפשר לבקש תזכורת לפני שנגמר.</p>";$("slip2").innerHTML=lines();$("hb2").textContent=S.w=="ship"?"לאן שולחים?":"על שם מי ההזמנה?";$("adr").style.display=S.w=="ship"?"":"none";bar()}
+$("pr").innerHTML=K.map(function(k){return'<button type="button" role="radio" data-p="'+k+'" data-k="'+k+'" aria-label="'+P[k].h+'">'+im(k)+"</button>"}).join("");
+radios($("qty"),function(b){S.q=+b.dataset.q;draw(1)});radios($("way"),function(b){S.w=b.dataset.w;S.start=null;draw()});radios($("pr"),function(b){S.second=b.dataset.k;draw(1)});
+function go(id,quiet){["sA","sB","sC","sR"].forEach(function(s){$(s).hidden=s!=id});if(id=="sC")refill();if(id=="sR")both=false,redo();
+ if(!quiet){$("order").scrollIntoView();$(id).querySelector("h2").focus({preventScroll:true})}}
+var both=false;function redo(){var k=span().k,mix=S.q==2&&!same(),two=same()||both,o=k==S.first?S.second:S.first;$("ra").dataset.p=k;
+ $("ra").innerHTML='<div class="pics">'+im(k)+(two?im(same()?k:o):"")+'</div><div><b class="x">'+nm(k)+(two?(same()?", שניים":vav(o)):"")+"</b><span>"+(S.w=="ship"?"משלוח לאותה כתובת":"איסוף מהמרכז")+'</span><b class="pr">'+((two?280:150)+(S.w=="ship"?55:0))+"<small>₪</small></b></div>";
+ $("plus").hidden=!mix;$("plus").innerHTML="<span>"+(both?"רק "+nm(k):"להוסיף גם "+nm(o)+",<br>280\u00a0₪ ביחד לפני משלוח").replace(S.w=="ship"?"":" לפני משלוח","")+"</span>"}
+$("plus").onclick=function(){both=!both;redo()};
+function order(k){S.on=1;S.first=k;if(S.q==1)S.second=k;draw();go("sA")}
+$("heroGo").onclick=function(e){e.preventDefault();order("memo")};$("barGo").onclick=function(e){e.preventDefault();if(on($("sA"))){go("sB")}else if(S.on)go("sA");else order(S.view)};
+$("old").onclick=function(){go("sR")};$("toB").onclick=function(){go("sB")};$("backA").onclick=$("rc").onclick=function(){go("sA")};$("toC").onclick=function(){$("opt").checked=false;go("sC")};$("chg").onclick=function(){$("needs").scrollIntoView()};$("again").onclick=function(){go("sR")};
+function on(e){var r=e.getBoundingClientRect();return !e.hidden&&r.top<innerHeight*.5&&r.bottom>innerHeight*.5}
+
+/* coming back: real dates, counted from the day the customer starts */
+var bell='<svg viewBox="0 0 24 24"><path d="M5 17C7 15 6 11 7 8C8 5 10 4 12 4C14 4 16 5 17 8C18 11 17 15 19 17ZM10 20H14"/></svg>';
+function refill(){var c=span(),D=c.D,s=start();$("st").value=iso(s);$("st").min=iso(new Date());var end=add(s,D-1),off=D-1;/* early enough for the next parcel to arrive before the last capsule, never on Saturday */
+ if(S.w=="ship"){while(off>1&&biz(add(s,off),7)>=end)off--}else off=D-6;while(add(s,off).getDay()==6)off--;var R=say(add(s,off)),E=say(end),pc=(off/(D-1)*100).toFixed(1);
+ $("dn").innerHTML="הזמנתם "+nm(S.first)+(S.q==1?"":same()?", שני בקבוקים":vav(S.second))+", "+total()+"\u00a0₪. "+(S.w=="ship"?"יגיע עד ה-"+say(biz(new Date(),7))+".":"נתאם איתכם את האיסוף.");$("tl").dataset.p=c.k;$("tl").innerHTML='<div class="top">'+im(c.k)+'<div><span>'+nm(c.k)+" מספיק עד</span><b>"+E+'</b></div></div><div class="bar2" aria-hidden="true"><i style="width:'+pc+'%"></i><u style="inset-inline-start:'+pc+'%">'+bell+'</u></div><div class="lb"><div><b>'+say(s)+"</b>מתחילים</div><div style=\"inset-inline-start:"+pc+'%"><b>'+R+"</b>תזכורת</div><div"+(pc>66?' style="visibility:hidden"':"")+"><b>"+E+"</b>נגמר</div></div>";
+ $("optT").textContent="כן, להזכיר לי ב-"+R;$("after").hidden=!$("opt").checked;mark($("chn"),'[data-ch="'+S.ch+'"]');$("mc").textContent=S.ch=="wa"?"זו ההודעה שתגיע בוואטסאפ ב-"+R:"זה המייל שיגיע ב-"+R;$("mi").src="img/"+c.k+".webp";$("bub").dataset.p=c.k;
+ $("mt").innerHTML="שלום, "+(same()?"הבקבוקים של "+nm(c.k)+" אצלכם עומדים להיגמר":nm(c.k)+" שלכם עומד להיגמר")+" ב-"+E+". "+(S.w=="ship"?"הזמנה שיוצאת היום תגיע בזמן.":"אפשר להכין לכם את הבקבוק הבא לאיסוף.");$("ms").hidden=$("eml").hidden=S.ch!="mail";$("ms").innerHTML=nm(c.k)+" עומד להיגמר"}
+$("st").onchange=function(){var v=this.value.split("-");if(v.length==3){S.start=new Date(+v[0],v[1]-1,+v[2]);refill()}};$("opt").onchange=refill;radios($("chn"),function(b){S.ch=b.dataset.ch;refill()});
+
+/* the bar shows only where no other button is in view */
+function bar(){var o=on($("sA"));$("bt").textContent=(o||S.on?total():150)+" ₪";var y=o||S.on,w=S.w=="ship"?"כולל משלוח":"באיסוף";$("bs").innerHTML=y?(S.q==2?"2 בקבוקים, "+w:(o?w:nm(S.first)+", "+w)):nm(S.view)}
+var seen={},io;function watch(){if(!("IntersectionObserver"in window))return;if(io)io.disconnect();seen={};io=new IntersectionObserver(function(e){e.forEach(function(x){seen[x.target.id]=x.isIntersecting});upd()},{rootMargin:"-12px 0px -70px"});["hero","detGo","check","toB","sB","sC","sR","tobr"].forEach(function(i){if($(i))io.observe($(i))})}
+function upd(){var h=false;for(var i in seen)h=h||seen[i];bar();$("bar").classList.toggle("on",!h)}addEventListener("scroll",function(){if($("bar").classList.contains("on"))bar()},{passive:true});
+if(location.hash=="#again")setTimeout(function(){go("sR")},60);
+if(wide.matches)view("memo",1);else shut();wide.addEventListener("change",function(){view(S.view,1)});draw();
+window.ELD={S:S,go:go,draw:draw,view:view,shut:function(){if(wide.matches)view("memo",1);else shut()},refill:refill,lead:lead,set:function(o){for(var k in o)S[k]=o[k];S.start=null;draw()},opt:function(v){$("opt").checked=v;refill()}};
+})();
+window.K3={who:"המרכז לריפוי טבעי",tour:[
+{sel:"#heroBuy",h:"מי אתה, מה זה וכמה זה עולה",p:"המחיר נקי ובמקום אחד. היום בטלפון, כפתור הוואטסאפ צף מעל שם המוצר והמחיר. את התמונה בניתי מחדש מתוך הבקבוק והתווית שלך."},
+{sel:"#rows",h:"הלקוח בוחר לפי מה שחשוב לו",p:"לא כולם מכירים את שמות המוצרים. כאן בוחרים צורך, ומיד רואים מה יש בפנים, איך לוקחים ולכמה ימים זה מספיק.",before:function(){ELD.shut()}},
+{sel:"#form",h:"מי שלא מוכן לקנות משאיר לך פרטים",p:"הבדיקה הראשונית החינמית שלך כבר קיימת באתר. כאן היא הופכת לצעד הראשון, ואתה מקבל שם, טלפון ומה הם מחפשים."},
+{sel:"#way",h:"בלי הפתעות בסוף",p:"היום מחיר המשלוח מופיע רק בסל, והאיסוף החינמי לא מופיע בחנות. כאן שניהם מופיעים לפני שממשיכים.",before:function(){ELD.go("sA",1);ELD.set({first:"memo",second:"gaba",q:2,w:"self"})}},
+{sel:"#refill",h:"והם חוזרים בזמן",p:"כל בקבוק יודע לכמה ימים הוא מספיק. התזכורת יוצאת מספיק מוקדם כדי שגם המשלוח יגיע בזמן, ובלחיצה אחת אותה הזמנה מוכנה שוב. זה מסך חדש שאני מציע לך.",before:function(){ELD.set({first:"memo",second:"memo",q:1,w:"ship"});ELD.go("sC",1);ELD.opt(true)}}
+]};
+</script>
+<script src="kit/kit.js"></script>
+<script>(function(){var r=document.querySelector(".k3-ribbon"),a=document.createElement("a");a.href="brand.html";a.textContent="שפת המותג";a.className="rb";a.style.cssText="flex:none;margin-inline-start:auto;min-height:44px;display:inline-flex;align-items:center;font-weight:700;font-size:15px;color:#fff;text-underline-offset:4px;white-space:nowrap";r.insertBefore(a,r.lastChild)})()</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+/* © 2026 3Shamrocks Studio (Dave Markovich). Shared proposal frame: ribbon, walk-through, "switched off" note, footer. */
+.k3-ribbon{position:relative;z-index:60;background:#18204A;color:#F6F4FF;font:500 13px/1.45 Heebo,Arial,sans-serif;padding:8px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;direction:rtl}
+.k3-ribbon b{font-weight:700}
+.k3-ribbon button{flex:none;background:#8BE36A;color:#0E1328;border:0;border-radius:3px;font:700 14px/1 Heebo,Arial,sans-serif;padding:12px 14px;min-height:44px;cursor:pointer}
+.k3-spot{position:absolute;z-index:80;border-radius:12px;box-shadow:0 0 0 9999px rgba(14,19,40,.66);outline:3px solid #F5C84B;pointer-events:none;transition:all .3s cubic-bezier(.2,.8,.2,1)}
+.k3-tip{position:fixed;z-index:90;inset-inline:12px;bottom:12px;max-width:420px;margin-inline:auto;background:#fff;color:#0E1328;border-radius:14px 3px 14px 3px;padding:16px 18px 14px;font:400 16px/1.5 Heebo,Arial,sans-serif;direction:rtl;box-shadow:0 8px 30px rgba(14,19,40,.35)}
+.k3-tip.top{bottom:auto;top:12px}
+.k3-tip h3{font:800 19px/1.25 Heebo,Arial,sans-serif;margin:0 0 4px;color:#0E1328}
+.k3-tip p{margin:0 0 12px}
+.k3-tip .k3-row{display:flex;gap:8px;align-items:center}
+.k3-tip button{font:700 15px/1 Heebo,Arial,sans-serif;min-height:44px;padding:0 18px;border-radius:3px;border:0;cursor:pointer;background:#18204A;color:#fff}
+.k3-tip button.k3-x{background:none;color:#3b4266;padding:0 8px;font-weight:500}
+.k3-tip .k3-n{margin-inline-start:auto;font-size:14px;color:#3b4266}
+.k3-toast{position:fixed;z-index:95;inset-inline:16px;bottom:18px;max-width:380px;margin-inline:auto;background:#0E1328;color:#fff;border-radius:3px;padding:13px 16px;font:500 15px/1.45 Heebo,Arial,sans-serif;direction:rtl;text-align:center;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none}
+.k3-toast.on{opacity:1;transform:none}
+.k3-foot{background:#18204A;color:#F6F4FF;font:400 14px/1.6 Heebo,Arial,sans-serif;padding:22px 18px 28px;direction:rtl;text-align:center}
+.k3-foot img{height:34px;width:auto;display:block;margin:0 auto 10px}
+.k3-foot p{margin:0 auto;max-width:60ch}.k3-foot p+p{margin-top:6px}
+.k3-tip :focus-visible,.k3-ribbon :focus-visible{outline:3px solid #F5C84B;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.k3-spot,.k3-toast{transition:none}}
+html{overflow-x:clip}

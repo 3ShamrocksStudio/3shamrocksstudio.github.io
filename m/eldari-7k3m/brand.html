@@ -1,0 +1,161 @@
+<!doctype html>
+<!-- © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved. -->
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
+<meta name="description" content="הצעת שפת מותג למרכז לריפוי טבעי, ד״ר יצחק אלדרי.">
+<meta name="theme-color" content="#F3F7EE">
+<title>הצעת עיצוב למרכז לריפוי טבעי, שפת המותג | 3Shamrocks Studio</title>
+<meta name="claude:search" content="Clickable Hebrew phone-first design proposal of an online shop for a natural medicine center: five supplement bottles on an apothecary shelf, order with delivery or pickup, and a refill reminder. A second page shows the brand language. All forms are switched off.">
+<link rel="preload" href="kit/fonts/google-sans-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+@font-face{font-family:GSans;font-weight:400 700;font-display:swap;src:url(kit/fonts/google-sans-hebrew-wght-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:GSans;font-weight:400 700;font-display:swap;src:url(kit/fonts/google-sans-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2018-201D,U+2026}
+@font-face{font-family:Heebo;font-weight:100 900;font-display:swap;src:url(kit/fonts/heebo-hebrew-wght-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+20AA}
+@font-face{font-family:Heebo;font-weight:100 900;font-display:swap;src:url(kit/fonts/heebo-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2018-201D}
+/* colours: the logo's leaf green, the label's ink and gold, and each label's own field */
+:root{--ink:#10211F;--air:#F3F7EE;--white:#fff;--leaf:#1F6B3B;--sprout:#CFE6B4;--gold:#E3BE72;--goldd:#8A6420;--line:#C9D3C2;
+ --c:#A71530;--t:#FFF7E8;--b:#F1D08A;--bt:#10211F;
+ --pad:clamp(18px,5vw,84px);--ease:cubic-bezier(.2,.8,.2,1)}
+[data-p=memo]{--c:#A71530;--t:#FFF7E8;--b:#F1D08A;--bt:#10211F}
+[data-p=mag]{--c:#9CC2CD;--t:#0B2328;--b:#10211F;--bt:#fff}
+[data-p=gaba]{--c:#DDB548;--t:#1C1604;--b:#10211F;--bt:#fff}
+[data-p=mega]{--c:#B2156B;--t:#FFF3F9;--b:#FFE3A8;--bt:#10211F}
+[data-p=phyto]{--c:#2F6B45;--t:#F4FBEF;--b:#F1D08A;--bt:#10211F}
+*{box-sizing:border-box}
+p,li span,summary{text-wrap:pretty}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--air);color:var(--ink);font:400 17px/1.5 GSans,Heebo,Arial,sans-serif;overflow-x:clip}
+img,svg{display:block}img{max-width:100%;height:auto}
+h1,h2,h3,p,ul,dl,dd,fieldset{margin:0;padding:0;border:0}ul{list-style:none}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+h1,h2,h3,.x{font-weight:700;letter-spacing:-.022em;-webkit-text-stroke:.018em currentColor;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(40px,10.8vw,76px)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.in{max-width:1240px;margin-inline:auto;position:relative}
+.nw{white-space:nowrap}[hidden]{display:none!important}
+.act{display:flex;align-items:center;justify-content:center;text-align:center;min-height:62px;padding:8px 26px;border:0;border-radius:14px;background:var(--b);color:var(--bt);font-weight:700;font-size:22px;line-height:1.15;letter-spacing:-.01em;-webkit-text-stroke:.012em currentColor;text-decoration:none;transition:transform .15s var(--ease),filter .15s}
+.act:hover{filter:brightness(1.06)}.act:active{transform:scale(.98)}
+.act.k{background:var(--ink);color:#fff}
+.go .act.o{min-height:56px;font-size:19px}.act.o{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.ln{min-height:44px;display:inline-flex;align-items:center;background:none;border:0;padding:0;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+@media (max-width:759px){.k3-ribbon .rb{display:none!important}}
+
+
+section{padding:60px var(--pad)}
+.p1{font-size:20px;line-height:1.45;margin-top:14px;max-width:44ch;font-weight:500;text-wrap:pretty}
+.tag{display:block;font-size:16px;font-weight:600;line-height:1.35;margin-top:14px}
+/* the shelf: five label colours, one gold band through all of them */
+.top{padding:16px 0 0;background:var(--air)}
+.top .in{padding:0 var(--pad)}.top img.lg{width:92px}
+.top h1{font-size:min(11vw,58px);line-height:.98;margin-top:16px}.top h1 span{display:block;white-space:nowrap}
+.shelf{position:relative;margin-top:26px;height:min(74vw,330px);overflow:hidden}
+.shelf ul{padding-top:4px;display:grid;grid-template-columns:repeat(5,1fr);height:100%}
+.shelf li{background:var(--c);display:grid;align-items:end;justify-items:center}
+.shelf svg{position:absolute;inset:-2px 0 0;width:100%;height:calc(100% + 2px);pointer-events:none}
+.shelf li img{position:relative;z-index:2;width:88%;margin-bottom:9%;filter:drop-shadow(0 10px 9px rgba(0,0,0,.42))}
+/* the picture */
+.pic{background:var(--white)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.ba figure{margin:0;border-radius:20px;background:#EFE9DB;padding:20px 8px 16px;text-align:center}
+.ba .new{background:var(--c);color:var(--t)}
+.ba img{height:min(78vw,340px);width:auto;max-width:none;margin:0 auto}.ba .new img{filter:drop-shadow(0 14px 11px rgba(0,0,0,.42))}
+.ba figcaption{font-weight:700;font-size:20px;margin-top:14px}
+.zoom{margin-top:10px;border-radius:20px;overflow:hidden;background:#14191B}
+.zoom img{width:100%}
+/* three moments */
+.mom{display:grid;gap:26px}
+.meet{background:var(--leaf);color:#fff}
+.sts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.st{aspect-ratio:9/16;border-radius:18px;overflow:hidden;position:relative;background:var(--air);color:var(--ink);box-shadow:0 14px 26px rgba(0,20,8,.34);container-type:inline-size}
+.st>svg{position:absolute;inset:0;width:100%;height:100%}
+.st .x{position:absolute;right:7cqw;top:9cqw;font-size:15.6cqw;line-height:.98}
+.st.a{background:#E9EFE2}.st.a .face{position:absolute;inset:auto 0 0;height:62%;width:100%;object-fit:cover;object-position:50% 0}
+.st .cta{position:absolute;right:7cqw;left:7cqw;bottom:7cqw;text-align:center;background:#F1D08A;color:var(--ink);font-weight:700;font-size:8.6cqw;line-height:1.15;padding:4cqw 3cqw;border-radius:4cqw}
+.st.a .cta{background:var(--leaf);color:#fff}
+.st.b .x{font-size:18.5cqw}
+.st.b .bt{position:absolute;left:6cqw;bottom:28cqw;width:44cqw;filter:drop-shadow(0 4cqw 3cqw rgba(0,0,0,.42))}
+.st.b .r{position:absolute;right:7cqw;bottom:31cqw;color:var(--t)}.st.b .r b{display:block;font-size:20cqw;line-height:.95;letter-spacing:-.02em}.st.b .r span{font-size:8cqw;font-weight:700;line-height:1.2;display:block}
+#sf{fill:var(--c);transition:fill .4s}
+.pks{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:20px;max-width:420px}
+.pks button{background:var(--c);border:2px solid rgba(255,255,255,.55);border-radius:12px;padding:7px 2px 6px}.pks img{height:76px;width:auto;margin-inline:auto}
+.pks [aria-checked=true]{box-shadow:0 0 0 3px var(--leaf),0 0 0 6px #fff}
+.box{background:#DDE8D0;padding-bottom:26px;overflow:hidden}
+.box .sc{width:calc(100% + 2*var(--pad));max-width:none;margin:10px calc(-1*var(--pad)) 0}
+.back{background:var(--white)}
+.bub{background:var(--air);border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(16,33,31,.18);width:100%;max-width:440px}
+.bub .t{background:var(--c);color:var(--t);height:170px;display:flex;align-items:flex-end;gap:16px;padding:0 18px 12px}
+.bub .t img{height:152px;width:auto;filter:drop-shadow(0 8px 6px rgba(0,0,0,.35))}.bub .t b{font-size:26px;line-height:1.1;align-self:center}
+.bub .b{padding:18px 18px 20px;font-size:19px}.bub .act{margin-top:14px}
+.why{display:grid;margin-top:20px;border-top:2px solid var(--ink)}.why li{padding:14px 0;border-bottom:1px solid var(--line);font-size:19px;line-height:1.4}.why b{display:block;font-size:22px;line-height:1.25}
+/* the parts */
+.parts{background:var(--air)}
+.lgs{display:grid;gap:12px;margin-top:22px}
+.duo{border-radius:20px;background:#DDE8D0;text-align:center;padding:22px 14px 18px}.duo.a{background:#fff;box-shadow:inset 0 0 0 2px var(--line)}
+.duo div{display:flex;justify-content:center;gap:14px}.duo img{height:min(82vw,330px);width:auto;filter:drop-shadow(0 12px 10px rgba(0,0,0,.36))}.duo b{display:block;font-size:22px;margin-top:16px}
+.pal{display:grid;margin-top:34px;border-radius:20px;overflow:hidden}
+.pal li{background:var(--c);color:var(--t);display:flex;justify-content:space-between;align-items:center;padding:0 20px;height:74px;gap:10px}.pal b{font-size:23px;line-height:1.1}.pal bdi{font-size:16px;font-weight:600}
+.base{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;border-radius:20px;overflow:hidden}.base li{height:104px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:700;font-size:18px;line-height:1.15}.base li{align-items:flex-start}.base bdi{font-size:15px;font-weight:600}
+.ty{margin-top:44px}.ty .x{font-size:min(15.4vw,150px);line-height:.95;display:block}.ty .x span{display:block;white-space:nowrap}.ty p{font-size:19px;margin-top:16px;max-width:46ch}
+.end{background:#A71530;color:#FFF7E8}.end .act{margin-top:22px}
+@media (min-width:760px){.sts{gap:24px;max-width:640px}}
+@media (min-width:1000px){
+ section{padding-block:88px}.p1{font-size:23px}
+ .top .in{display:grid;grid-template-columns:1fr auto;align-items:center;max-width:1408px}.top img.lg{width:150px;grid-column:2;grid-row:1}.top h1{font-size:min(6.9vw,104px);margin:6px 0 0}
+ .shelf{--sh:clamp(420px,calc(100vh - 62px - 16vw),640px);height:var(--sh)}.shelf li img{width:min(15.4vw,calc(var(--sh)*.4));margin-bottom:16px}
+ .pic .in{display:grid;grid-template-columns:.85fr 1.15fr;gap:0 80px;align-items:center}.ba{margin:0;gap:18px;grid-column:2;grid-row:1}.ba img{height:470px}.ba figcaption{font-size:24px}.zoom{margin-top:28px}
+ .meet .in{display:grid;grid-template-columns:1fr 600px;gap:80px;align-items:center}.pks{max-width:460px;gap:12px}.pks img{height:104px}
+ .box{padding-bottom:88px}.box .in{max-width:1360px;display:grid;grid-template-columns:400px 1fr;align-items:center}.box .sc{width:112%;margin:0 0 0 -14%;grid-column:2;justify-self:start}
+ .back .in{display:grid;grid-template-columns:1fr 440px;gap:90px;align-items:center}.bub .t{height:230px}.bub .t img{height:208px}.bub .t b{font-size:34px}
+ .lgs{grid-template-columns:1fr 1fr;gap:20px}.duo{padding:34px 20px 26px}.duo div{gap:26px}.duo img{height:460px}.duo b{font-size:28px}
+ .pal{grid-template-columns:repeat(5,1fr)}.pal li{height:220px;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:20px;gap:4px}.pal b{font-size:25px}
+ .end .in{display:flex;justify-content:space-between;align-items:center;gap:40px}.end .act{margin:0;min-height:76px;font-size:28px;padding-inline:54px}
+}
+</style>
+</head>
+<body data-p="memo">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#C99A4A"/><stop offset=".45" stop-color="#F0D190"/><stop offset="1" stop-color="#D2A655"/></linearGradient></defs></svg>
+<header class="top" id="top"><div class="in"><img class="lg" src="img/logo-clean.png" width="441" height="407" alt="הלוגו של המרכז לריפוי טבעי"><h1><span>מהסטורי הראשון</span> <span>ועד ההזמנה הבאה</span></h1></div>
+<div class="shelf" id="shelf"><ul><li data-p="memo"><img src="img/memo.webp" width="560" height="1279" alt="בקבוק ממו-V-פלוס"></li><li data-p="mag"><img src="img/mag.webp" width="560" height="1279" alt="בקבוק מגנזיום-P-3"></li><li data-p="phyto"><img src="img/phyto.webp" width="560" height="1279" alt="בקבוק פיטו-פרוביוטיק+"></li><li data-p="gaba"><img src="img/gaba.webp" width="560" height="1279" alt="בקבוק גאבא-קומפרסט"></li><li data-p="mega"><img src="img/mega.webp" width="560" height="1279" alt="בקבוק מגפלקס"></li></ul><svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--air)" d="M0 0H1000V52C700 20 380 150 0 124Z"/><path fill="url(#fg)" d="M0 124C380 150 700 20 1000 52V76C700 46 380 174 0 150Z"/></svg></div></header>
+<main>
+<section class="pic" id="pic" aria-labelledby="h1"><div class="in"><div><h2 id="h1">אותו בקבוק,<br>תמונה שמוכרת</h2><p class="p1">ד״ר אלדרי, בניתי את הבקבוקים שלך מחדש מתוך התווית שלך. את המילים הקטנות תאשר אתה לפני שימוש.</p><div class="zoom"><img src="img/label.webp" width="1000" height="448" alt="התווית של ממו-V-פלוס מקרוב"></div></div>
+<div class="ba"><figure><img src="img/memo-today.webp" width="464" height="957" alt="התמונה שבאתר היום"><figcaption>באתר היום</figcaption></figure><figure class="new" data-p="memo"><img src="img/memo.webp" width="560" height="1279" alt="התמונה החדשה"><figcaption>התמונה החדשה</figcaption></figure></div></div></section>
+
+<section class="meet" id="meet" aria-labelledby="h2"><div class="in mom"><div><h2 id="h2">מי שעוד לא מכיר, מתחיל בחינם</h2><p class="p1">סטורי אחד מזמין לבדיקה הראשונית שכבר יש לך באתר. השני מראה בקבוק אחד לצורך אחד. מקישים, והסטורי מתחלף עם המוצר.</p><div class="pks" id="pks" role="radiogroup" aria-label="המוצר שבסטורי"><button type="button" role="radio" data-p="memo" data-k="memo" data-n="ממו-V-פלוס" data-c="60 כמוסות" aria-checked="true" aria-label="ממו-V-פלוס"><img src="img/memo.webp" width="560" height="1279" alt=""></button><button type="button" role="radio" data-p="mag" data-k="mag" data-n="מגנזיום-P-3" data-c="60 כמוסות" aria-checked="false" aria-label="מגנזיום-P-3"><img src="img/mag.webp" width="560" height="1279" alt=""></button><button type="button" role="radio" data-p="phyto" data-k="phyto" data-n="פיטו-פרוביוטיק+" data-c="40 כמוסות" aria-checked="false" aria-label="פיטו-פרוביוטיק+"><img src="img/phyto.webp" width="560" height="1279" alt=""></button><button type="button" role="radio" data-p="gaba" data-k="gaba" data-n="גאבא-קומפרסט" data-c="50 כמוסות" aria-checked="false" aria-label="גאבא-קומפרסט"><img src="img/gaba.webp" width="560" height="1279" alt=""></button><button type="button" role="radio" data-p="mega" data-k="mega" data-n="מגפלקס" data-c="60 קפסולות" aria-checked="false" aria-label="מגפלקס"><img src="img/mega.webp" width="560" height="1279" alt=""></button></div><span class="tag">שני הסטוריז הם הצעה.</span></div>
+<div class="sts" id="sts"><div class="st a"><img class="face" src="img/doctor.webp" width="800" height="880" alt="ד״ר יצחק אלדרי"><b class="x">לא<br>בטוחים<br>מה מתאים?</b><span class="cta">בדיקה ראשונית, חינם</span></div>
+<div class="st b" id="stb" data-p="memo"><svg viewBox="0 0 90 160" preserveAspectRatio="none" aria-hidden="true"><path id="sf" d="M0 84C30 84 58 66 90 64V160H0Z"/><path fill="url(#fg)" d="M0 84C30 84 58 66 90 64V68C58 70 30 89 0 89Z"/></svg><b class="x" id="sth">זיכרון<br>וריכוז</b><img class="bt" id="sti" src="img/memo.webp" width="560" height="1279" alt=""><div class="r"><b id="stn">60</b><span id="stc">כמוסות</span></div><span class="cta">להזמנה</span></div></div></div></section>
+
+<section class="box" id="box" aria-labelledby="h3"><div class="in"><div><h2 id="h3">מי שהזמין, מקבל גם דרך חזרה</h2><p class="p1">הקופסה ממשיכה את פס הזהב של הבקבוק. בפנים מחכה כרטיס אחד: כשהבקבוק נגמר סורקים, ומזמינים שוב.</p><span class="tag">הקופסה והכרטיס הם הצעה. הקוד שעל הכרטיס פותח כרגע את האתר שלך.</span></div><img class="sc" src="img/scene.webp" width="2000" height="1200" alt="קופסת משלוח לבנה ואדומה עם הלוגו, שני בקבוקים וכרטיס להזמנה חוזרת"></div></section>
+
+<section class="back" id="back" aria-labelledby="h4"><div class="in mom"><div><h2 id="h4">ומי שקנה, חוזר לפני שנגמר</h2><ul class="why"><li><b>הבקבוק קובע מתי</b>ממו-V-פלוס מספיק ל-30 יום, גאבא-קומפרסט ל-50. התזכורת יוצאת מוקדם, כדי שגם המשלוח יגיע בזמן.</li><li><b>לחיצה אחת במקום חיפוש</b>אותו מוצר לאותה כתובת.</li><li><b>רק למי שביקש</b>ואפשר להפסיק את התזכורות בכל רגע.</li></ul><span class="tag">התזכורת היא הצעה.</span></div>
+<div class="bub" id="bub" data-p="memo"><div class="t"><img src="img/memo.webp" width="560" height="1279" alt=""><b>המרכז לריפוי טבעי</b></div><div class="b"><p>שלום, <span class="nw">ממו-V-פלוס</span> שלכם עומד להיגמר ב-4 בפברואר. הזמנה שיוצאת היום תגיע בזמן.</p><a class="act" href="index.html#again">להזמין שוב</a></div></div></div></section>
+
+<section class="parts" id="parts" aria-labelledby="h5"><div class="in"><h2 id="h5">שווה לבחור לוגו אחד לבקבוקים</h2><p class="p1">על ממו-V-פלוס ועל מגפלקס מודפסים היום שני לוגואים שונים. השארתי את שניהם בדיוק כמו שהם. ככה נראה מגפלקס עם אותו לוגו כמו האחרים.</p>
+<div class="lgs" id="lgs"><div class="duo a" data-p="mega"><div><img src="img/memo.webp" width="560" height="1279" alt="ממו-V-פלוס"><img src="img/mega.webp" width="560" height="1279" alt="מגפלקס עם הלוגו שמודפס היום"></div><b>היום, שני לוגואים</b></div><div class="duo" data-p="memo"><div><img src="img/memo.webp" width="560" height="1279" alt="ממו-V-פלוס"><img src="img/mega-one.webp" width="560" height="1279" alt="הצעה: מגפלקס עם הלוגו של ממו-V-פלוס"></div><b>הצעה, לוגו אחד</b></div></div>
+<ul class="pal" id="pal"><li data-p="memo"><b>ממו-V-פלוס</b><bdi dir="ltr">#A71530</bdi></li><li data-p="mag"><b>מגנזיום-P-3</b><bdi dir="ltr">#9CC2CD</bdi></li><li data-p="phyto"><b>פיטו-פרוביוטיק+</b><bdi dir="ltr">#2F6B45</bdi></li><li data-p="gaba"><b>גאבא-קומפרסט</b><bdi dir="ltr">#DDB548</bdi></li><li data-p="mega"><b>מגפלקס</b><bdi dir="ltr">#B2156B</bdi></li></ul><ul class="base"><li style="background:#1F6B3B;color:#fff">ירוק הלוגו<bdi dir="ltr">#1F6B3B</bdi></li><li style="background:#10211F;color:#fff">ראש התווית<bdi dir="ltr">#10211F</bdi></li><li style="background:#E3BE72;color:#10211F">פס הזהב<bdi dir="ltr">#E3BE72</bdi></li></ul>
+<div class="ty"><b class="x"><span>בריאות</span> <span>באטמוספירה</span> <span>חדשה</span></b><p>Google Sans, אות עברית מודרנית ועבה. היא נקראת מיד גם בטלפון קטן, ויושבת טוב ליד השמות באנגלית שעל הבקבוקים.</p></div></div></section>
+<section class="end"><div class="in"><h2>וככה זה נראה בחנות</h2><a class="act" href="index.html">לחנות</a></div></section>
+</main>
+<script>
+(function(){var d=document,B=[].slice.call(d.querySelectorAll("#pks button")),$=function(i){return d.getElementById(i)},N={memo:"זיכרון<br>וריכוז",mag:"עייפות<br>ותשישות",phyto:"מערכת<br>העיכול",gaba:"שינה<br>רגועה",mega:"מפרקים<br>ותנועה"};
+function pick(b){B.forEach(function(x){var on=x==b;x.setAttribute("aria-checked",on);x.tabIndex=on?0:-1});$("stb").dataset.p=b.dataset.k;$("sti").src="img/"+b.dataset.k+".webp";var c=b.dataset.c.split(" ");$("stn").textContent=c[0];$("stc").textContent=c[1];$("sth").innerHTML=N[b.dataset.k]}
+B.forEach(function(b,i){b.tabIndex=i?-1:0;b.onclick=function(){pick(b)};b.onkeydown=function(e){var k={ArrowLeft:1,ArrowDown:1,ArrowRight:-1,ArrowUp:-1}[e.key];if(k){e.preventDefault();var n=B[(i+k+5)%5];pick(n);n.focus()}}});
+window.BR=function(k){pick(B.filter(function(b){return b.dataset.k==k})[0])};
+})();
+window.K3={who:"המרכז לריפוי טבעי",tour:[
+{sel:"#pic .ba",h:"התמונה עושה חלק גדול מהמכירה",p:"אותו בקבוק ואותה תווית, באור נקי ובלי השתקפויות. ככה אפשר להכין גם כל מוצר חדש."},
+{sel:"#sts",h:"הצעד הראשון לא עולה כסף",p:"מי שרואה אותך בפעם הראשונה עוד לא בטוח. הבדיקה הראשונית שלך נותנת לו סיבה להשאיר פרטים."},
+{sel:"#box .sc",h:"המשלוח מביא את ההזמנה הבאה",p:"הכרטיס נשאר בארון ליד הבקבוק. ביום שהוא נגמר, הקוד כבר שם."},
+{sel:"#bub",h:"תזכורת שמכבדת את הלקוח",p:"הודעה אחת, רק למי שביקש, בזמן שהיא עוזרת."}
+]};
+</script>
+<script src="kit/kit.js"></script>
+<script>(function(){var r=document.querySelector(".k3-ribbon"),a=document.createElement("a");a.href="index.html";a.textContent="לחנות";a.style.cssText="flex:none;margin-inline-start:auto;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#fff;text-underline-offset:4px;white-space:nowrap";r.insertBefore(a,r.lastChild)})()</script>
+</body>
+</html>
