@@ -126,6 +126,12 @@
 .ask .hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
 .ask .msg{margin-top:12px;font-size:15.5px;color:var(--ink2)}
 .ask .msg.bad{color:var(--r3)}
+.ask .kept{margin-top:10px;font-size:15px;line-height:1.6;color:var(--ink2)}
+.ask .kept summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;color:var(--g1);list-style:none}
+.ask .kept summary::-webkit-details-marker{display:none}
+.ask .kept summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.ask .kept[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.ask .kept p+p{margin-top:8px}
 @media(max-width:640px){.ask{padding:24px 18px}.ask .g{grid-template-columns:1fr}}
 
 /* ══ TRUST ══ */
@@ -588,6 +594,12 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
         <button class="btn full" type="submit" id="a-go">לתיאום הדגמה</button>
       </div>
       <p class="msg" id="a-msg" role="status">הפרטים משמשים רק כדי לחזור אליכם, ולעדכונים אם סימנתם. <a class="link" href="https://www.shomer-app.co.il/privacy.html" rel="noopener">מדיניות הפרטיות</a></p>
+      <details class="kept" id="privacy-note">
+        <summary>מה נשמר כאן, ולכמה זמן?</summary>
+        <p><b>בקשה ששלחתם:</b> השם, היישוב, התפקיד, האימייל, אם סימנתם עדכונים, ואם הגעתם מההדגמה. בבקשה להצעת מחיר גם הטלפון, הגוף המשלם, מספר התושבים והתוכנית. רק 3Shamrocks Studio רואה את זה. נמחק אחרי 12 חודשים, או קודם אם תבקשו במייל.</p>
+        <p><b>ספירה אנונימית בעמוד, בטופס ההזמנה ובהדגמה:</b> שעה, אילו שלבים נפתחו וכמה זמן, על אילו כפתורים לחצו, טלפון או מחשב, והתשובה לשאלה בסוף ההדגמה. בלי שם, אימייל, כתובת IP, עוגיות או מזהה קבוע. נמחק אחרי 90 יום. ביקשתם מהדפדפן לא לעקוב? אין ספירה, ונשמרת רק תשובה שבחרתם לשלוח.</p>
+        <p>חברות האחסון שמפעילות את האתר ואת מסד הנתונים רואות את כתובת ה־IP שלכם, כמו בכל אתר. אצלי היא לא נשמרת.</p>
+      </details>
     </form>
     <div class="contact">
       <strong>דייב מרקוביץ' · 3Shamrocks Studio</strong>
@@ -605,10 +617,11 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
   </div>
 </footer>
 
-<script src="assets/sc.js?v=1223"></script>
+<script src="assets/sc.js?v=1231"></script>
 <script>
 (function(){
-  SC.track('view_landing');
+  SC.track('view_landing'); SC.count('page');
+  function kept(){ if(location.hash==='#privacy-note'){ var k=document.getElementById('privacy-note'); k.open=true; k.scrollIntoView({block:'center'}); } } kept(); window.addEventListener('hashchange',kept);
   var seg=document.getElementById('seg'), price=document.getElementById('lic-price'), sub=document.getElementById('lic-sub'), cta=document.getElementById('lic-cta');
   var credit=document.getElementById('lic-credit'), per=document.getElementById('per'), tier='s', period='month';
   function sub_(t){ var p=SC.PLANS[t]; return period==='month'?'חיוב חודשי בהוראת קבע · ביטול בכל עת':'תשלום שנתי מראש · חוסכים <bdi>'+SC.ils(SC.saving(t))+'</bdi> בשנה לעומת חודשי'; }
@@ -639,7 +652,7 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
   /* email mode (REQ_MODE in assets/sc.js): the button opens a ready mail, nothing is saved */
   if(SC.EMAIL_ONLY){
     G('a-email-f').hidden=G('a-upd-f').hidden=true; G('a-email-f').style.display=G('a-upd-f').style.display='none';
-    G('a-go').textContent='לפתיחת מייל מוכן'; G('a-msg').textContent='ייפתח מייל אל דייב מרקוביץ׳ עם הפרטים שמילאתם. שום דבר לא נשמר בעמוד.';
+    G('privacy-note').hidden=true; G('a-go').textContent='לפתיחת מייל מוכן'; G('a-msg').textContent='ייפתח מייל אל דייב מרקוביץ׳ עם הפרטים שמילאתם. שום דבר לא נשמר בעמוד.';
   }
   function askMail(d){ return 'שלום דייב,\nאשמח לתאם הדגמה של SH✡MER Command.\n\nשם: '+d.name+'\nיישוב: '+d.org+'\nתפקיד: '+d.role+(d.email?'\nאימייל: '+d.email:'')+'\n'; }
   ask.addEventListener('input',function(e){ e.target.removeAttribute('aria-invalid'); });
@@ -647,7 +660,7 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
     e.preventDefault(); var bad=null, m=G('a-msg');
     (SC.EMAIL_ONLY?['a-name','a-org']:['a-name','a-org','a-email']).forEach(function(i){ var el=G(i), v=el.value.trim(), ok=i==='a-email'?/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v):v.length>1; el.setAttribute('aria-invalid',ok?'false':'true'); if(!ok&&!bad) bad=el; });
     if(bad){ m.className='msg bad'; m.textContent='נא למלא את השדות המסומנים'; bad.focus(); return; }
-    var d={kind:'demo',name:G('a-name').value.trim(),org:G('a-org').value.trim(),role:G('a-role').value,email:G('a-email').value.trim(),updates:G('a-upd').checked,hp:G('a-web').value};
+    var d={kind:'demo',name:G('a-name').value.trim(),org:G('a-org').value.trim(),role:G('a-role').value,email:G('a-email').value.trim(),updates:G('a-upd').checked,notes:/[?&]from=demo\b/.test(location.search)?'הגיעו מההדגמה':'',hp:G('a-web').value};
     if(SC.EMAIL_ONLY){
       var url=SC.mailto('הדגמה של SH✡MER Command · '+d.org,askMail(d)), cp=document.createElement('button');
       m.className='msg'; m.innerHTML='<b>עוד צעד אחד: שלחו את המייל שנפתח.</b> אחזור אליכם בתוך יום עסקים.<br>לא נפתח מייל? כתבו ל־<bdi>'+SC.CONTACT+'</bdi> ';

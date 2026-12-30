@@ -137,6 +137,17 @@ body.touring #block{display:block}
 .price-line span{font-size:15px;color:var(--ink2)}
 .more{margin-top:10px;display:flex;flex-wrap:wrap;gap:0 18px}
 .more .plain{font-size:14.5px;color:var(--ink3)}
+.q4{margin-top:20px;padding-top:16px;border-top:1px solid var(--hair)}
+.q4 b{display:block;font-size:16px;color:var(--ink)}
+.q4 .a{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+.q4 .a button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--hair2);background:#fff;color:var(--ink);font-weight:700;font-size:15px}
+.q4 .a button:hover{background:rgba(22,32,46,.04)}
+.q4 .a button[aria-pressed="true"]{background:#FBF0D6;border-color:var(--g3)}
+.q4 form{margin-top:10px;display:flex;gap:8px}
+.q4 form .input{flex:1;min-width:0;min-height:46px}
+.q4 form button{min-height:46px;padding:0 18px;border-radius:999px;background:var(--n1);color:#fff;font-weight:700;font-size:15px}
+.q4 .r{margin-top:10px;font-size:15px;color:var(--ink2);min-height:1.5em}
+.q4 [hidden]{display:none!important}
 
 /* ── explore pill ── */
 #pill{position:absolute;z-index:22;bottom:20px;left:50%;transform:translateX(-50%);display:none;gap:10px;padding:8px;border-radius:999px;background:rgba(12,27,58,.92);box-shadow:0 16px 40px -12px rgba(0,0,0,.6);border:1px solid rgba(245,200,64,.3)}
@@ -230,7 +241,7 @@ html.offer-open #pill{display:none}
         <li>סיכום: דוח אירוע והיסטוריה</li>
       </ol>
     </div>
-    <p class="note">האירועים ומספרי הרשת בהדגמה הם נתוני דוגמה. נתוני הפשיעה מבוססים על נתונים רשמיים של משטרת ישראל.</p>
+    <p class="note">האירועים ומספרי הרשת בהדגמה הם נתוני דוגמה. נתוני הפשיעה מבוססים על נתונים רשמיים של משטרת ישראל. הספירה כאן אנונימית: שלבים, זמן ולחיצות, <a class="link" href="../#privacy-note" target="_blank" rel="noopener">בלי שמות</a>.</p>
     <div class="acts">
       <button type="button" class="btn" id="go">מתחילים ←</button>
       <a class="plain" href="../#plans" data-track="view_plans" data-track-x="demo-intro">לדלג ישר לתוכניות</a>
@@ -271,7 +282,13 @@ html.offer-open #pill{display:none}
     <div class="price-line"><b><bdi>₪2,500</bdi></b><span>פיילוט "קהילה שומרת" · 90 יום לקהילה, לפני מע"מ. מקוזז מהשנה הראשונה אם ממשיכים. חינם לתושבים, תמיד.</span></div>
     <div class="acts">
       <a class="btn" href="../#plans" id="end-plans" data-track="view_plans" data-track-x="demo-end">לבחירת תוכנית ←</a>
-      <a class="plain btnlike" id="end-call" href="mailto:dave@3shamrocks.com?subject=%D7%A4%D7%99%D7%99%D7%9C%D7%95%D7%98%20SH%E2%9C%A1MER" data-track="contact_click" data-track-x="demo-end">לדבר איתנו</a>
+      <a class="plain btnlike" id="end-call" href="../?from=demo#ask" data-track="ask_live" data-track-x="demo-end">אשמח לראות את זה חי</a>
+    </div>
+    <div class="q4" id="q4">
+      <b id="q4-t">מה הכי עניין אתכם?</b>
+      <div class="a" id="q4-a" role="group" aria-labelledby="q4-t"><button type="button" data-q="1" aria-pressed="false">המפה והמקום</button><button type="button" data-q="2" aria-pressed="false">הטיפול צעד אחר צעד</button><button type="button" data-q="3" aria-pressed="false">הדוח וההיסטוריה</button><button type="button" data-q="4" aria-pressed="false">לא מצאתי מה שחיפשתי</button></div>
+      <form id="q4-f" hidden novalidate><input class="input" id="q4-x" maxlength="200" autocomplete="off" aria-label="מה חיפשתם, או מה חסר? בלי שמות ובלי פרטים אישיים" placeholder="מה חיפשתם? (לא חובה)"><button type="submit">שליחה</button></form>
+      <p class="r" id="q4-r" role="status"></p>
     </div>
     <div class="more">
       <button type="button" class="plain" id="end-explore">לחקור את הלוח בעצמי</button>
@@ -283,7 +300,7 @@ html.offer-open #pill{display:none}
 </div>
 </div>
 
-<script src="../assets/sc.js?v=1223"></script>
+<script src="../assets/sc.js?v=1231"></script>
 <script>
 (function(){
   'use strict';
@@ -448,9 +465,9 @@ html.offer-open #pill{display:none}
     if(m==='explore'){ spot.classList.remove('on'); }
     progress();
   }
-  function showIntro(){ cur=-1; setMode('intro'); setTimeout(function(){ try{ $('go').focus({preventScroll:true}); }catch(e){} },60); }
+  function showIntro(){ cur=-1; setMode('intro'); SC.countStep(0); setTimeout(function(){ try{ $('go').focus({preventScroll:true}); }catch(e){} },60); }
   function showEnd(){
-    cur=N; setMode('end'); act('close');
+    cur=N; setMode('end'); act('close'); SC.countStep(TOTAL,true);
     SC.track('demo_complete',{mode:sheet()?'sheet':'popover'});
     setTimeout(function(){ try{ $('end-plans').focus({preventScroll:true}); }catch(e){} },60);
   }
@@ -458,7 +475,7 @@ html.offer-open #pill{display:none}
     if(i<0){ showIntro(); return; }
     if(i>=N){ showEnd(); return; }
     cur=i; scrolledFor=-1;
-    var st=STEPS[cur];
+    var st=STEPS[cur]; SC.countStep(cur+1);
     $('t-kick').textContent=st.k;
     $('t-num').textContent='שלב '+(cur+1)+' מתוך '+TOTAL;
     $('t-ic').setAttribute('href','#i-'+st.ic); tip.classList.toggle('sos',!!st.sos);
@@ -477,7 +494,7 @@ html.offer-open #pill{display:none}
   }
   function next(){ if(mode==='intro') show(0); else if(mode==='step') show(cur+1); }
   function prev(){ if(mode==='step') show(cur-1); else if(mode==='end') show(N-1); }
-  function explore(){ setMode('explore'); act('close'); autoFire(); SC.track('demo_explore'); }
+  function explore(){ setMode('explore'); SC.countStep(null); SC.countButton('explore'); act('close'); autoFire(); SC.track('demo_explore'); }
 
   $('go').addEventListener('click',function(){ show(0); });
   $('t-next').addEventListener('click',next);
@@ -487,12 +504,23 @@ html.offer-open #pill{display:none}
   $('end-explore').addEventListener('click',explore);
   $('end-again').addEventListener('click',function(){ done={}; show(0); });
   $('pill-tour').addEventListener('click',function(){ if(cur>=0&&cur<N) show(cur); else show(0); });
-  $('end-call').href=SC.mailto('פיילוט SH✡MER','שלום דייב,\nראיתי את ההדגמה של SH✡MER Command ונשמח לדבר.\n\nשם הקהילה:\nמספר תושבים (בערך):\nשם ותפקיד:\nטלפון:\n');
+  /* closing question: one tap, saved without a name. Thanks only after it was really saved. */
+  (function(){
+    var pick=0;
+    function say(ok,thanks){ var r=$('q4-r'); if(ok){ r.textContent=thanks; return; }
+      r.textContent='התשובה לא נשמרה. אפשר לכתוב לי: '; var a=document.createElement('a'); a.className='link'; a.href=SC.mailto('ההדגמה של SH✡MER Command','שלום דייב,\nראיתי את ההדגמה. '); a.textContent=SC.CONTACT; r.appendChild(a); }
+    $('q4-a').addEventListener('click',function(e){ var b=e.target.closest('button[data-q]'); if(!b) return;
+      pick=+b.getAttribute('data-q'); $('q4-a').querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); });
+      $('q4-f').hidden=false; $('q4-x').placeholder=pick===4?'מה חיפשתם? (לא חובה)':'רוצים להוסיף משהו? (לא חובה)';
+      SC.countAnswer('demo',pick).then(function(ok){ say(ok,'תודה, זה עוזר לי לשפר.'); }); });
+    $('q4-f').addEventListener('submit',function(e){ e.preventDefault(); var t=$('q4-x').value.trim(); if(!t) return;
+      SC.countAnswer('demo',pick,t).then(function(ok){ if(ok) $('q4-f').hidden=true; say(ok,'תודה, קיבלתי.'); }); });
+  })();
 
   /* keyboard: RTL, so ← is forward */
   document.addEventListener('keydown',function(e){
     if(e.altKey||e.ctrlKey||e.metaKey) return;
-    var tag=(e.target&&e.target.tagName)||'';
+    var tag=(e.target&&e.target.tagName)||''; if(tag==='INPUT') return;
     if(e.key==='ArrowLeft'||(e.key==='Enter'&&tag!=='A'&&tag!=='BUTTON'&&tag!=='SUMMARY')){ if(mode==='intro'||mode==='step'){ e.preventDefault(); next(); } }
     else if(e.key==='ArrowRight'){ if(mode==='step'||mode==='end'){ e.preventDefault(); prev(); } }
     else if(e.key==='Escape'){ if(mode==='step'||mode==='intro'||mode==='end') explore(); }
@@ -508,6 +536,7 @@ html.offer-open #pill{display:none}
   window.addEventListener('resize',function(){ scrolledFor=-1; place(); });
   try{ mqSheet.addEventListener('change',function(){ scrolledFor=-1; place(); }); }catch(e){}
 
+  SC.count('demo');
   frame.src='../app/dashboard.html?demo=1&tour=1';
   var t0=Date.now();
   (function poll(){

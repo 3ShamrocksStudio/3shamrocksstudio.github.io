@@ -11,11 +11,11 @@
   /* PASTE MORNING LINKS HERE ↓ pilot = one-time · s_m/m_m/l_m = monthly "הוראת קבע" links · s_y/m_y/l_y = annual prepay — then set mode: 'link' */
   var PAY = { mode: 'placeholder', links: { pilot: '', s_m: '', m_m: '', l_m: '', s_y: '', m_y: '', l_y: '' }, endpoint: '' };
 
-  /* ═══ 1b. REQUESTS: demo requests and orders are saved in the studio's own database, and a card opens in J8NIX.
+  /* ═══ 1b. REQUESTS: demo requests and orders are saved in the studio's own database (table command_requests).
      If the save fails for any reason the caller gets false and falls back to email, so no buyer is lost. */
   var REQ = { url: 'https://otkvebgrdiayjnqrytrn.supabase.co/rest/v1/rpc/command_intake_submit', key: 'sb_publishable_ZSMgkwuVwKwqrMgEIlG4Nw_-CmQ_Yct' };
   /* 'save' = saved to the database, email as fallback · 'email' = the buttons open a ready mail to CONTACT and nothing is saved */
-  var REQ_MODE = 'email';
+  var REQ_MODE = 'save';
   var EMAIL_ONLY = REQ_MODE === 'email';
   function sendRequest(d) {
     if (EMAIL_ONLY || !REQ.url || !W.fetch) return Promise.resolve(false);
@@ -87,6 +87,33 @@
     try { if (W.clarity && ANALYTICS.clarity) W.clarity('event', name); } catch (e) {}
   }
 
+  /* ═══ ANONYMOUS COUNTS: how far people get in the page and the demo. One random number per page load, kept only in this
+     page's memory. No name, email, cookie or lasting id. Off for our own visits (?own=1 once), for test robots, and for browsers
+     that ask not to be tracked. If the save fails, nothing changes for the visitor. Table command_visits, kept 90 days. */
+  var CNT = { on: true, url: 'https://otkvebgrdiayjnqrytrn.supabase.co/rest/v1/rpc/command_visit' };
+  var V = null, own = (function () { try { var o = /[?&]own=([01])/.exec(W.location.search); if (o) { if (o[1] === '1') W.localStorage.setItem('s3own', '1'); else W.localStorage.removeItem('s3own'); } return W.localStorage.getItem('s3own') === '1'; } catch (e) { return false; } })();
+  function cntOff() { return !CNT.on || !W.fetch || own || navigator.webdriver || /^(localhost|127\.)|-preview/.test(W.location.hostname + W.location.pathname); }
+  function noTrack() { return navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true; }
+  function rid() { var c = W.crypto, a; if (c && c.randomUUID) return c.randomUUID(); a = c.getRandomValues(new Uint8Array(16)); a[6] = a[6] & 15 | 64; a[8] = a[8] & 63 | 128;
+    return Array.prototype.map.call(a, function (x, i) { return (i === 4 || i === 6 || i === 8 || i === 10 ? '-' : '') + ('0' + x.toString(16)).slice(-2); }).join(''); }
+  function vNew(page) { return { id: rid(), page: page, dev: W.innerWidth < 768 ? 'phone' : 'computer', f: 0, l: 0, s: [0], e: 0, b: [], cur: 0, at: D.hidden ? 0 : Date.now(), h: 0 }; }
+  function vTime() { if (!V) return; var n = Date.now(); if (V.at && V.cur !== null) V.s[V.cur] = (V.s[V.cur] || 0) + (n - V.at) / 1000; V.at = D.hidden ? 0 : n; }
+  function vSend() {
+    if (!V) return Promise.resolve(false); clearTimeout(V.h); V.h = 0; vTime();
+    var s = [], i; for (i = 0; i < V.s.length; i++) s.push(Math.min(1800, Math.round(V.s[i] || 0)));
+    var d = { f: V.f, l: V.l, s: s, e: V.e, b: V.b.slice(0, 20) }; if (V.q) d.q = V.q; if (V.t) d.t = V.t;
+    try { return fetch(CNT.url, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', apikey: REQ.key }, body: JSON.stringify({ p_v: V.id, p_page: V.page, p_dev: V.dev, p_d: d }) })
+      .then(function (r) { return r.ok; }, function () { return false; }); } catch (e) { return Promise.resolve(false); }
+  }
+  function vSoon() { if (V && !V.h) V.h = setTimeout(vSend, 1500); }
+  function count(page) { try { if (V || cntOff() || noTrack()) return; V = vNew(page); vSoon(); } catch (e) { V = null; } }
+  function countStep(n, finished) { try { if (!V || V.only) return; vTime(); V.cur = n; if (n === null) return; V.l = n; if (n > V.f) V.f = n; if (finished) V.e = 1; vSoon(); } catch (e) {} }
+  function countButton(x) { try { x = String(x).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24); if (!V || V.only || !x || V.b.indexOf(x) >= 0) return; V.b.push(x); vSoon(); } catch (e) {} }
+  /* the closing question: the visitor chose to answer, so it is saved also when counting is off for them (then only the answer) */
+  function countAnswer(page, q, text) { try { if (own) return Promise.resolve(true); if (cntOff()) return Promise.resolve(false); if (!V) { V = vNew(page); V.cur = null; V.only = V.e = 1; } if (q) V.q = q; if (text) V.t = String(text).slice(0, 200); return vSend(); } catch (e) { return Promise.resolve(false); } }
+  D.addEventListener('visibilitychange', function () { if (D.hidden) vSend(); else if (V) V.at = Date.now(); });
+  W.addEventListener('pagehide', function () { if (V && !D.hidden) vSend(); });
+
   /* ═══ A/B: sticky assignment, arm 0 when disabled ═══ */
   function variant(test) {
     var arms = AB.tests[test]; if (!arms) return null;
@@ -110,7 +137,7 @@
   /* click tracking: data-track="event" data-track-x="value" */
   D.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('[data-track]');
-    if (el) track(el.getAttribute('data-track'), { x: el.getAttribute('data-track-x') || '' });
+    if (el) { track(el.getAttribute('data-track'), { x: el.getAttribute('data-track-x') || '' }); countButton(el.getAttribute('data-track-x') ? el.getAttribute('data-track') + '-' + el.getAttribute('data-track-x') : el.getAttribute('data-track')); }
   });
 
   /* ═══ payment hand-off (checkout calls this) ═══ */
@@ -149,7 +176,7 @@
   function openMail(url) { W.location.href = url; }
 
   W.SC = { EMAIL_ONLY: EMAIL_ONLY, openMail: openMail, PAY: PAY, PLANS: PLANS, COUNCIL: COUNCIL, PILOT_CREDIT: PILOT_CREDIT, monthly: monthly, saving: saving, VAT: VAT, CONTACT: CONTACT, ils: ils, withVat: withVat,
-    councilPrice: councilPrice, track: track, variant: variant, startPayment: startPayment, sendRequest: sendRequest, toast: toast,
+    councilPrice: councilPrice, track: track, variant: variant, startPayment: startPayment, sendRequest: sendRequest, toast: toast, count: count, countStep: countStep, countButton: countButton, countAnswer: countAnswer,
     copy: copy, mailto: mailto, sget: sget, sset: sset, _buffer: buffer };
 
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', applyAB); else applyAB();
