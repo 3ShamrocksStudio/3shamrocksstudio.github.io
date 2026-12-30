@@ -217,6 +217,80 @@ details p{padding:0 0 18px;font-size:18px}
 }
 @media (min-width:1000px) and (max-height:830px){.buy .x{font-size:25px}.buy p{font-size:15px;line-height:1.25}.pr{font-size:42px;margin-top:2px}.dl{margin-top:2px}.go .act{min-height:60px;font-size:23px}.go .act.o{min-height:50px}.go .l2{font-size:20px}.rw img{height:210px}.rows::before{top:222px}.det .bigb{height:340px}}
 
+/* ===== full-screen round: pressable tiles, sharp portrait, one-screen order ===== */
+.needs .in,.ck,.order .in{max-width:1240px}
+.tapme{display:flex;align-items:center;gap:12px;font-weight:600;max-width:none!important}.tapme svg{flex:none;width:44px;height:44px;fill:none;stroke:var(--act,#BE1030);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.tapme .ry{stroke:#D69A2D}
+.wave .tapme svg{animation:tapp 1s var(--ease) .3s 2}@keyframes tapp{40%{transform:translateY(7px) scale(.92)}}
+.tk0{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--bd,#7E8F80);background:#fff;flex:none;transition:background-color .2s}
+.tk0 svg{width:18px;height:18px;fill:none;stroke:transparent;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.rows{gap:7px;margin-top:22px}.rows::before{content:none}
+.rw{background:#fff;border-radius:16px;padding:10px 3px 11px;box-shadow:0 0 0 1.5px var(--line),0 7px 14px -6px rgba(7,48,59,.22);transition:transform .22s var(--ease),box-shadow .22s,background-color .22s}
+.rw img{height:104px;margin:0 auto}.rw span{margin-top:0;padding:9px 0 8px;min-height:66px;font-size:14.5px;display:flex;align-items:center;justify-content:center;border-top:4px solid var(--gold);width:100%;padding-top:8px}
+.rw::after,.rw[aria-pressed=true]::after{content:none}
+.rw:hover{transform:translateY(-5px);box-shadow:0 0 0 2.5px var(--c),0 16px 24px -8px rgba(7,48,59,.32)}.rw:hover img{transform:scale(1.05)}.rw:active{transform:translateY(0) scale(.97)}
+.rw[aria-checked=true]{background:color-mix(in srgb,var(--c) 15%,#fff);box-shadow:0 0 0 3px var(--c)}.rw[aria-checked=true] span{font-weight:700}.rw[aria-checked=true] img{transform:scale(1.06)}
+.rw:hover .tk0{box-shadow:inset 0 0 0 3px var(--c)}.rw[aria-checked=true] .tk0{background:var(--c);box-shadow:none}.rw[aria-checked=true] .tk0 svg{stroke:var(--t)}
+.wave .rw img{animation:hop .6s var(--ease) both}.wave .rw:nth-child(2) img{animation-delay:.1s}.wave .rw:nth-child(3) img{animation-delay:.2s}.wave .rw:nth-child(4) img{animation-delay:.3s}.wave .rw:nth-child(5) img{animation-delay:.4s}
+@keyframes hop{0%,100%{translate:0 0}45%{translate:0 -13px}75%{translate:0 2px}}
+#slot{position:relative;margin-top:20px}#slot::before{content:"";position:absolute;z-index:2;top:-13px;right:calc((var(--at)*2 + 1)*10%);width:26px;height:26px;margin-right:-13px;transform:rotate(45deg);border-radius:7px 0 0 0;background:var(--pt);box-shadow:-3px -3px 0 0 var(--pc);transition:right .35s var(--ease)}
+.det{margin-top:0;background:var(--pt);box-shadow:0 0 0 3px var(--pc)}
+.det .bigb{animation:none}.det.hit .bigb{animation:drop .55s cubic-bezier(.3,1.5,.5,1)}@keyframes drop{from{transform:translateY(-70px) rotate(-7deg);opacity:.2}}
+.det.hit .c1>*{animation:inn .4s var(--ease) both}.det.hit .c1>:nth-child(2){animation-delay:.05s}.det.hit .c1>:nth-child(3){animation-delay:.1s}.det.hit .c1>:nth-child(4){animation-delay:.15s}@keyframes inn{from{transform:translateX(24px);opacity:0}}
+
+.check{padding:52px var(--pad) 58px}.ck{display:grid;gap:26px}.ckb{padding:0}.form{margin-top:0}
+.doc{background:#fff;color:var(--ink);border-radius:26px;overflow:hidden;box-shadow:0 18px 40px -14px rgba(7,48,59,.34)}
+.doc img{position:static;width:100%;height:auto;aspect-ratio:1/.86;object-fit:cover;object-position:50% 12%}
+.doc figcaption{position:static;background:none;color:inherit;padding:20px 20px 22px;border-top:6px solid var(--gold)}
+.doc .nm2{font-size:min(8.6vw,38px)}.doc .nm2 small{unicode-bidi:isolate}.doc p{max-width:none}.doc ul{border-top:1.5px solid var(--line)}
+
+.oh p{font-size:20px;line-height:1.4;font-weight:600;margin-top:10px}
+.tkt{display:grid;gap:30px;margin-top:22px}
+.order .scene{height:auto;margin-top:0;color:var(--t);display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:18px 18px 16px;border-radius:26px;min-height:262px}
+.sx .x{display:block;font-size:27px;line-height:1.08}.sx span{display:block;font-size:17px;line-height:1.35;font-weight:500;margin-top:8px}.sx .pr{font-size:48px;margin-top:10px}.sx .ln{margin-top:4px;font-size:17px}
+.sb2{display:flex;align-items:flex-end}.scene .sb2 img{height:226px}.sb2 img+img{margin-inline-start:-30px}.scene .sb2 img:first-child:not(:last-child),.scene .sb2 img+img{height:188px}
+.q{margin-top:30px}.q legend{margin-bottom:4px}.hint{font-size:17px;line-height:1.4;font-weight:500;min-height:2.8em}
+.r5{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:10px}
+.r5 button{border:0;background:#fff;border-radius:14px;padding:9px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;box-shadow:0 0 0 1.5px var(--line),0 6px 12px -6px rgba(7,48,59,.22);transition:transform .2s var(--ease),box-shadow .2s,background-color .2s;min-width:0}
+.r5 img{height:78px;width:auto}.r5 span{font-size:13.5px;line-height:1.15;font-weight:600;min-height:32px;display:flex;align-items:center;text-align:center;width:100%;justify-content:center}.r5 .nw{white-space:normal}
+.r5 button:hover{transform:translateY(-4px);box-shadow:0 0 0 2.5px var(--c),0 12px 18px -6px rgba(7,48,59,.3)}.r5 button:active{transform:scale(.97)}
+.pl0{box-shadow:none;background:var(--sel,#07707E)}.pl0 svg{stroke:#fff}.pl0 .v{display:none}.r5 [aria-pressed=true]{background:color-mix(in srgb,var(--c) 15%,#fff);box-shadow:0 0 0 3px var(--c)}.r5 [aria-pressed=true] .pl0{background:var(--c)}.r5 [aria-pressed=true] svg{stroke:var(--t)}.r5 [aria-pressed=true] .p{display:none}.r5 [aria-pressed=true] .v{display:inline}
+#way{margin-top:10px}#way .opt{position:relative;min-height:0;padding:16px 16px 15px}#way .opt .tk0{position:absolute;top:14px;left:14px}#way .opt b{padding-left:34px;font-size:20px}#way .opt[aria-checked=true] .tk0{background:#fff;box-shadow:none}#way .opt[aria-checked=true] .tk0 svg{stroke:var(--sel,#07303B)}
+.slipc{background:var(--air);border-radius:26px;padding:24px 20px 22px;border-top:6px solid var(--gold);scroll-margin-top:12px}.slipc h3{font-size:28px}.slipc .slip{margin-top:20px}.slipc .slip div.l:first-child{border-top:1px solid var(--line)}.slipc .act{min-height:66px;font-size:23px}
+@media (max-width:380px){.rw span{font-size:13px}.r5{gap:5px}.r5 span{font-size:12px}#way .opt b{font-size:18px;padding-left:28px}#way .opt{padding-inline:12px}#way .opt .tk0{left:10px}.scene .sb2 img{height:196px}.sx .x{font-size:24px}}
+@media (min-width:600px) and (max-width:999px){.rw img{height:170px}.rw span{font-size:18px;min-height:62px}.doc{display:grid;grid-template-columns:1fr 1fr}.doc img{height:100%;aspect-ratio:auto}.doc figcaption{border-top:0;border-inline-start:6px solid var(--gold);align-self:stretch;display:flex;flex-direction:column;justify-content:center}.r5 img{height:120px}.r5 span{font-size:16px}.order .scene{padding:28px 34px}.scene .sb2 img{height:300px}.scene .sb2 img:first-child:not(:last-child),.scene .sb2 img+img{height:260px}.sx .x{font-size:38px}.sx .pr{font-size:64px}}
+@media (min-width:1000px){
+ .needs .in{display:block}.needs .h{display:grid;grid-template-columns:auto 1fr;gap:20px 44px;align-items:end}.needs .h p{margin:0 0 8px;font-size:22px}.tapme svg{width:52px;height:52px}
+ .rows{gap:18px;margin-top:30px}.rw{border-radius:24px;padding:20px 10px 16px;cursor:pointer}.rw img{height:196px;margin:0 auto}.rw span{font-size:20px;min-height:0;height:62px;padding:12px 6px;margin-top:0;border-top-width:6px}.tk0{width:30px;height:30px}
+ #slot{margin-top:28px}.det{height:auto;grid-template-columns:auto minmax(250px,.72fr) minmax(0,1fr);padding:26px 44px 26px 40px;gap:0 44px;align-items:center;border-radius:30px}
+ .det .bigb{grid-column:1;grid-row:1;height:340px}.det .c1{grid-column:2}.det .c2{grid-column:3;grid-row:1;margin:0}.det h3{font-size:42px}.det .say{font-size:20px}.det .act{font-size:21px;min-height:64px}.det .act.o{font-size:18px;min-height:64px}
+ .check{display:block;padding:84px var(--pad)}.ck{grid-template-columns:minmax(0,500px) minmax(0,1fr);grid-template-rows:auto 1fr;gap:30px 72px;align-items:start}
+ .doc{min-height:0;grid-column:1;grid-row:1/3}.ckh{grid-column:2;grid-row:1}.ckb{grid-column:2;grid-row:2;padding:0}
+ .doc figcaption{padding:26px 30px 28px}.doc .nm2{font-size:44px}.doc p{font-size:19px;margin-top:12px}.doc ul{margin-top:18px;padding-top:16px;gap:8px 34px}.doc li{font-size:18px}
+ .check h2{font-size:min(4.6vw,64px)}.check .p1{font-size:22px;max-width:46ch;margin-top:18px}
+ .order{padding-block:84px 90px}.oh{display:grid;grid-template-columns:auto 1fr;gap:20px 40px;align-items:end}.oh p{margin:0 0 9px;font-size:22px}
+ .tkt{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:44px 56px;align-items:start;margin-top:34px}
+ .order .scene{padding:26px 44px 22px 36px;min-height:330px;border-radius:30px}.scene .sb2 img{height:300px}.scene .sb2 img:first-child:not(:last-child),.scene .sb2 img+img{height:282px}.sb2 img+img{margin-inline-start:-18px}.sx .x{font-size:44px}.sx span{font-size:20px}.sx .pr{font-size:70px;margin-top:16px}.sx .ln{font-size:18px}
+ .q{margin-top:34px}.q legend{font-size:27px}.hint{font-size:19px;min-height:0}.r5{gap:14px;margin-top:14px}.r5 button{padding:14px 6px 13px;border-radius:20px}.r5 img{height:118px}.r5 span{font-size:17px;min-height:40px}
+ #way .opt{padding:20px 20px 18px}#way .opt b{font-size:24px}#way .opt .tk0{top:18px;left:18px}
+ .slipc{padding:32px 34px 28px;border-radius:30px;position:sticky;top:24px}.slipc h3{font-size:36px}
+}
+@media (min-width:1700px){.needs .in,.ck,.order .in{max-width:1360px}.ck{grid-template-columns:minmax(0,530px) minmax(0,1fr);gap:34px 90px}}
+@media (min-width:1000px) and (max-height:830px){.rw img{height:150px}.rows{margin-top:20px}.needs{padding-block:44px}.det .bigb{height:290px}.det{padding-block:18px}#slot{margin-top:22px}}
+
+#way .opt em{font-style:normal;display:inline-block;white-space:nowrap}.slipc #way{margin-top:14px}
+.order .scene{grid-template-columns:auto 1fr}.sb2{justify-content:center}
+.doc ul{gap:7px 14px}.doc li{font-size:15px}
+@media (max-width:599px){.scene .sb2 img:first-child:not(:last-child),.scene .sb2 img+img{height:158px}.sb2 img+img{margin-inline-start:-22px}.order .scene{padding-inline:18px 12px}}
+@media (min-width:1000px){.doc ul{gap:8px 34px}.doc li{font-size:18px}.ckb{align-self:end}.order .scene{min-height:440px}.scene .sb2 img{height:384px}.scene .sb2 img:first-child:not(:last-child),.scene .sb2 img+img{height:340px}.sx .x{font-size:46px}.sx .pr{font-size:84px}#way .opt b{font-size:22px}#way .opt{padding:16px 18px 15px}#way .opt .tk0{top:15px;left:15px}#way .opt span{font-size:17px}}
+@media (min-width:1000px) and (max-width:1250px){.sx .x{font-size:36px}.scene .sb2 img{height:320px}.scene .sb2 img:first-child:not(:last-child),.scene .sb2 img+img{height:250px}.r5 span{font-size:15px}.det .c2{grid-column:2/4;grid-row:2;margin-top:14px}.det{align-content:center}.det .bigb{grid-row:1/3}}
+
+@media (max-width:380px){.scene .sb2 img:first-child:not(:last-child),.scene .sb2 img+img{height:136px}.order .scene{padding-inline:16px 14px;gap:6px}.sx span{font-size:15.5px}}
+@media (min-width:1000px){.hero h1{font-size:min(6.2vw,10.2vh,94px)}
+ #sR:not([hidden]){display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto auto 1fr;gap:0 56px}#sR>h2,#sR>.done{grid-column:1/-1}#sR .again{grid-column:1;grid-row:3/8;max-width:none;margin-top:30px;padding:36px 44px}#sR>.act{grid-column:2;margin-top:0}#sR>#plus{grid-row:4;margin-bottom:12px}#sR>#plus+.act{grid-row:5}#sR>.fine{grid-column:2;grid-row:6}}
+@media (min-width:1251px) and (max-width:1699px){.sx .x{font-size:40px}.sx .pr{font-size:76px}.order .scene{padding-inline:38px 24px}.scene .sb2 img:first-child:not(:last-child),.scene .sb2 img+img{height:300px}.sb2 img+img{margin-inline-start:-34px}}
+@media (min-width:1000px) and (max-width:1250px){.sx .x{font-size:29px}.sx .pr{font-size:60px}.order .scene{padding-inline:26px 14px;min-height:380px}.scene .sb2 img{height:300px}.scene .sb2 img:first-child:not(:last-child),.scene .sb2 img+img{height:222px}.sb2 img+img{margin-inline-start:-28px}.tkt{gap:36px 32px}.slipc{padding-inline:24px}#way .opt b{padding-left:26px}}
+.order .scene{background:radial-gradient(46% 80% at 27% 52%,var(--hi),transparent),linear-gradient(180deg,var(--c),var(--lo))}
+#slot{--pc:var(--c);--pt:color-mix(in srgb,var(--c) 12%,#fff)}
 /* colour version 1 */
 :root{--ink:#07303B;--air:#EEF9F7;--sprout:#DDF3B6;--leaf:#2C8445;--line:#BFDDD9;--gold:#F3CB78;--act:#BE1030;--actt:#fff;--sel:#07707E;--bd:#5F8E93;--hc:#07303B;--lt:#FFF7E8;}
 [data-p=memo]{--c:#C1112F;--hi:#EC4152;--lo:#980A28;--t:#FFF7E8;--b:#FFD27A;--bt:#3B0710}
@@ -254,15 +328,16 @@ label.f input,label.f select,.date input{border-color:var(--bd)}.lead2 dl div{bo
 <main>
 <button type="button" class="old" id="old"><span>כבר הזמנתם פעם?</span><b>להזמין שוב</b></button>
 <section class="needs" id="needs" aria-labelledby="hn">
- <div class="in"><div class="h"><h2 id="hn">מה חשוב לכם עכשיו?</h2><p>בוחרים, ורואים מה יש בפנים, איך לוקחים ולכמה זמן זה מספיק.</p></div>
- <div class="rows" id="rows" role="group" aria-labelledby="hn"></div><div id="slot" aria-live="polite"></div></div>
+ <div class="in"><div class="h"><h2 id="hn">מה חשוב לכם עכשיו?</h2><p class="tapme"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="ry" d="M20 4v5M8.700 8.700l3.500 3.500M4 20h5M31.300 8.700l-3.500 3.500"/><path d="M17 25V17.500a3.500 3.500 0 0 1 7 0V27l11 2.200c3 .6 5 3 4.700 6L38.500 44H21.500L12 33.500c-1.500-1.700-1.300-3.700.1-4.900 1.400-1.200 3-.9 4.900.9z"/></svg><span>לחצו על מה שחשוב לכם, והבקבוק ייפתח כאן למטה.</span></p></div>
+ <div class="rows" id="rows" role="radiogroup" aria-labelledby="hn"></div><div id="slot" aria-live="polite"></div></div>
 </section>
 
-<section class="check" id="check" aria-labelledby="hk">
- <figure class="doc"><img src="img/doctor.webp" width="800" height="880" alt="ד״ר יצחק אלדרי, מחייך, בחליפה כחולה" loading="lazy"><figcaption><b class="x nm2">ד״ר יצחק אלדרי <small>N.D</small></b><p>שיטת האבחון שפיתח משלבת קריאת לשון, ועל בסיסה הוא רוקח פורמולות צמחים בהתאמה אישית.</p><ul><li>מעל 20 שנות ניסיון קליני</li><li>נטורופת מוסמך N.D</li><li>אבחון לשון קליני</li><li>דיקור סיני</li></ul></figcaption></figure>
- <div class="ckb"><h2 id="hk">לא בטוחים מה מתאים? קודם בודקים</h2>
- <p class="p1">שולחים צילום של הלשון, וד״ר אלדרי חוזר עם כיוון ראשוני והמלצה להמשך. ללא עלות וללא התחייבות.</p>
- <div class="form" id="form"><form autocomplete="off"><h3>לבדיקה ראשונית, חינם</h3>
+<section class="check" id="check" aria-labelledby="hk"><div class="in ck">
+ 
+ <div class="ckh"><h2 id="hk">לא בטוחים מה מתאים? קודם בודקים</h2>
+ <p class="p1">שולחים צילום של הלשון, וד״ר אלדרי חוזר עם כיוון ראשוני והמלצה להמשך. ללא עלות וללא התחייבות.</p></div>
+ <figure class="doc"><img src="img/doctor-full.webp" width="1071" height="1071" alt="ד״ר יצחק אלדרי, מחייך, בחליפה כחולה, ליד חלון עם עציץ" loading="lazy"><figcaption><b class="x nm2">ד״ר יצחק אלדרי <small dir="ltr">N.D</small></b><p>שיטת האבחון שפיתח משלבת קריאת לשון, ועל בסיסה הוא רוקח פורמולות צמחים בהתאמה אישית.</p><ul><li>מעל 20 שנות ניסיון קליני</li><li>דיקור סיני</li><li>נטורופת מוסמך N.D</li><li>אבחון לשון קליני</li></ul></figcaption></figure>
+ <div class="ckb"><div class="form" id="form"><form autocomplete="off"><h3>לבדיקה ראשונית, חינם</h3>
   <div class="fg"><label class="f">מה חשוב לכם?<select id="lq"></select></label>
   <label class="f">שם<input id="ln" type="text"></label>
   <label class="f">טלפון<input id="lp" type="tel" inputmode="tel" dir="ltr" style="text-align:right"></label></div>
@@ -273,15 +348,15 @@ label.f input,label.f select,.date input{border-color:var(--bd)}.lead2 dl div{bo
 </section>
 
 <section class="order" id="order" aria-labelledby="ho"><div class="in">
- <div class="scr" id="sA"><h2 id="ho" tabindex="-1">ההזמנה שלכם</h2>
-  <div class="cols ord"><div class="scene" id="scene" aria-hidden="true"></div>
-  <div class="sm"><div class="slip" id="slip" aria-live="polite"></div><button type="button" class="act" id="toB">להמשיך להזמנה</button><p class="fine"><button type="button" class="ln" id="chg">להחליף בקבוק</button></p></div>
-  <div class="ch"><fieldset class="q"><legend>כמה בקבוקים?</legend><div class="two" id="qty" role="radiogroup" aria-label="כמה בקבוקים"><button type="button" class="opt" role="radio" data-q="1"><b>אחד</b><span>150 ₪</span></button><button type="button" class="opt" role="radio" data-q="2"><b>שניים</b><span>280 ₪ ביחד</span></button></div>
-   <div class="pick" id="pick" hidden><p>הבקבוק השני יכול להיות כל אחד מהחמישה:</p><div class="r" id="pr" role="radiogroup" aria-label="הבקבוק השני"></div><p class="nm" id="pn"></p></div></fieldset>
-  <fieldset class="q"><legend>איך זה מגיע אליכם?</legend><div class="two" id="way" role="radiogroup" aria-label="משלוח או איסוף"><button type="button" class="opt" role="radio" data-w="ship"><b>משלוח</b><span>55 ₪ לכל הארץ, עד 7 ימי עסקים</span></button><button type="button" class="opt" role="radio" data-w="self"><b>איסוף</b><span>חינם מהמרכז במודיעין, בתיאום מראש</span></button></div></fieldset></div></div>
+ <div class="scr" id="sA"><div class="oh"><h2 id="ho" tabindex="-1">ההזמנה שלכם</h2><p id="prom" aria-live="polite"></p></div>
+  <div class="tkt"><div class="what">
+   <div class="scene" id="scene"></div>
+   <fieldset class="q"><legend>להוסיף בקבוק שני ב-130 ₪?</legend><p class="hint" id="pn"></p><div class="r5" id="pr"></div></fieldset>
+  </div>
+  <form class="slipc" id="fields" autocomplete="off"><h3 id="hb2">איך זה מגיע אליכם?</h3><div class="two" id="way" role="radiogroup" aria-labelledby="hb2"><button type="button" class="opt" role="radio" data-w="ship"><i class="tk0" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l5 5L19 6"/></svg></i><b>משלוח <em>55 ₪</em></b><span>עד 7 ימי עסקים</span></button><button type="button" class="opt" role="radio" data-w="self"><i class="tk0" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l5 5L19 6"/></svg></i><b>איסוף <em>חינם</em></b><span>מהמרכז, בתיאום</span></button></div><label class="f">שם מלא<input type="text"></label><label class="f">טלפון<input type="tel" inputmode="tel" dir="ltr" style="text-align:right"></label><label class="f" id="adr">כתובת למשלוח<input type="text"></label>
+   <div class="slip" id="slip"></div><button type="button" class="act" id="toC"></button>
+   <p class="fine">כאן יתחבר התשלום של החנות. בהדמיה אין צורך למלא, ושום פרט לא נשמר ולא נשלח.</p></form></div>
  </div>
- <div class="scr" id="sB" hidden><h2 tabindex="-1" id="hb2"></h2><div class="cols"><div class="slip" id="slip2"></div><form autocomplete="off"><label class="f">שם מלא<input type="text"></label><label class="f">טלפון<input type="tel" inputmode="tel" dir="ltr" style="text-align:right"></label><label class="f" id="adr">כתובת למשלוח<input type="text"></label>
-  <p class="fine">כאן יתחבר התשלום של החנות. בהדמיה אין צורך למלא, ושום פרט לא נשמר ולא נשלח.</p><button type="button" class="act" id="toC">לסיום ההזמנה</button><button type="button" class="ln" id="backA">חזרה לשינוי ההזמנה</button></form></div></div>
  <div class="scr" id="sC" hidden><h2 tabindex="-1">תודה! שלא ייגמר לכם באמצע</h2><p class="done" id="dn"></p><div class="cols"><div>
   <div class="tl" id="tl"></div><div class="date"><label for="st">מתחילים ביום אחר?</label><input type="date" id="st"></div></div>
   <div id="refill"><label class="yes"><input type="checkbox" id="opt"><span id="optT"></span></label>
@@ -328,13 +403,15 @@ function band(){var H=$("hero").getBoundingClientRect(),r=$("hb").getBoundingCli
 band();addEventListener("resize",band);addEventListener("load",band);if(d.fonts)d.fonts.ready.then(band);
 
 /* choose by need: the answer opens right under the row that was tapped */
-$("rows").innerHTML=K.map(function(k){return'<button type="button" class="rw" data-p="'+k+'" aria-pressed="false">'+im(k)+"<span>"+P[k].n+"</span></button>"}).join("");
+$("rows").innerHTML=K.map(function(k){return'<button type="button" class="rw" role="radio" data-p="'+k+'" aria-checked="false">'+im(k)+"<span>"+P[k].n+'</span><i class="tk0" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l5 5L19 6"/></svg></i></button>'}).join("");
 var det=d.createElement("div");det.className="det";det.id="det";$("slot").appendChild(det);
-function view(k,quiet){S.view=k;if(!quiet&&S.on&&k!=S.first)S.on=0;all(".rw").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.p==k)});var p=P[k];det.dataset.p=k;
+function view(k,quiet){S.view=k;if(!quiet&&S.on&&k!=S.first)S.on=0;mark($("rows"),'[data-p="'+k+'"]');var sl=$("slot");sl.style.setProperty("--at",K.indexOf(k));sl.dataset.p=k;var p=P[k];det.dataset.p=k;
  det.innerHTML='<div class="c1"><h3>'+p.n+'</h3><p class="pn">'+nm(k)+'</p><b class="pr">150<small>₪</small></b><p class="fx">'+p.c+" "+p.k+", ל-"+p.D+' יום.<br>משלוח 55 ₪ או איסוף חינם</p></div>'+im(k,"bigb")+'<div class="c2"><p class="say">'+p.s+'</p><p class="how">'+p.u+'</p><div class="bts"><button type="button" class="act" id="detGo"><span>להזמין '+nm(k)+'</span></button><button type="button" class="act o" id="detAsk">לבדוק קודם אם מתאים</button></div><p class="note">'+(p.w?"<b>חשוב לדעת:</b> "+p.w+" ":"")+'בהיריון, בהנקה או בנטילת תרופות מתייעצים קודם עם רופא.</p><details><summary>מה יש בפנים</summary><ul class="ing">'+p.i.map(function(x){return"<li><span>"+x[0]+"</span>"+(x[1]?"<b>"+x[1]+"</b>":"")+"</li>"}).join("")+"</ul></details></div>";
  $("detGo").onclick=function(){order(k)};$("detAsk").onclick=function(){$("lq").value=k;$("form").scrollIntoView({block:"center"})};if(!quiet){$("lq").value=k;S.seen=k;if(!$("sA").hidden&&k!=S.first){S.first=k;if(S.q==1)S.second=k;draw()}}watch();
- if(!quiet&&!wide.matches){var y=$("rows").getBoundingClientRect().top;if(y>90||y<-20)scrollTo({top:scrollY+y-14,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}}
-all(".rw").forEach(function(b){b.onclick=function(){view(b.dataset.p)}});
+ if(!quiet){var y=$("rows").getBoundingClientRect().top,z=det.getBoundingClientRect().bottom-innerHeight+18,by=wide.matches?Math.min(y-16,z):(y>90||y<-20?y-14:0);if(wide.matches?by>8:by)scrollTo({top:scrollY+by,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}}
+radios($("rows"),function(b){view(b.dataset.p);det.classList.remove("hit");void det.offsetWidth;det.classList.add("hit")});
+/* the first time the shelf comes into view the bottles hop once, right to left */
+if("IntersectionObserver"in window){var wv=new IntersectionObserver(function(e){if(e[0].isIntersecting){$("needs").classList.add("wave");wv.disconnect()}},{threshold:.6});wv.observe($("rows"))}
 
 /* the lead */
 $("lq").innerHTML=K.map(function(k){return'<option value="'+k+'">'+P[k].n+"</option>"}).join("");$("lq").innerHTML='<option value="">עוד לא יודעים</option>'+$("lq").innerHTML;$("lq").value="";
@@ -353,20 +430,23 @@ function say(a){return a.toLocaleDateString("he-IL",{day:"numeric",month:"long"}
 function biz(a,n){while(n){a=add(a,1);if(a.getDay()<5)n--}return a}
 function start(){return S.start||(S.w=="ship"?biz(new Date(),7):add(new Date(),0))}
 function lines(){return'<div class="l"><span>'+nm(S.first)+(S.q==1?"":same()?", שני בקבוקים":vav(S.second))+"</span><b>"+(S.q==2?280:150)+' ₪</b></div><div class="l"><span>'+(S.w=="ship"?"משלוח עד אליכם":"איסוף מהמרכז")+"</span><b>"+(S.w=="ship"?"55 ₪":"חינם")+'</b></div><div class="sum"><span>סה״כ</span><b>'+total()+" ₪</b></div>"}
-function draw(pop){mark($("qty"),'[data-q="'+S.q+'"]');mark($("way"),'[data-w="'+S.w+'"]');$("pick").hidden=S.q==1;mark($("pr"),'[data-k="'+S.second+'"]');$("pn").innerHTML=nm(S.second);
- var c=span();$("scene").dataset.p=S.first;$("scene").innerHTML=im(S.first)+(S.q==2?im(S.second,pop?"pop":""):"");
- $("slip").innerHTML=lines()+'<p class="til">'+(S.q==2&&!same()?nm(c.k)+" נגמר ראשון, אחרי ":"מספיק ל-")+c.D+" יום. בסיום אפשר לבקש תזכורת לפני שנגמר.</p>";$("slip2").innerHTML=lines();$("hb2").textContent=S.w=="ship"?"לאן שולחים?":"על שם מי ההזמנה?";$("adr").style.display=S.w=="ship"?"":"none";bar()}
-$("pr").innerHTML=K.map(function(k){return'<button type="button" role="radio" data-p="'+k+'" data-k="'+k+'" aria-label="'+P[k].h+'">'+im(k)+"</button>"}).join("");
-radios($("qty"),function(b){S.q=+b.dataset.q;draw(1)});radios($("way"),function(b){S.w=b.dataset.w;S.start=null;draw()});radios($("pr"),function(b){S.second=b.dataset.k;draw(1)});
-function go(id,quiet){["sA","sB","sC","sR"].forEach(function(s){$(s).hidden=s!=id});if(id=="sC")refill();if(id=="sR")both=false,redo();
+function draw(pop){mark($("way"),'[data-w="'+S.w+'"]');var two=S.q==2,c=span();all("#pr button").forEach(function(b){b.setAttribute("aria-pressed",two&&b.dataset.k==S.second)});
+ $("scene").dataset.p=S.first;$("scene").innerHTML='<div class="sx"><b class="x">'+(two?(same()?nm(S.first)+"<br>שני בקבוקים":nm(S.first)+"<br>"+vav(S.second)):nm(S.first))+"</b><span>"+(two?(same()?P[S.first].n:"שני בקבוקים, 20 ₪ פחות"):P[S.first].n+"<br>"+P[S.first].c+" "+P[S.first].k)+'</span><b class="pr">'+(two?280:150)+'<small>₪</small></b><button type="button" class="ln" id="chg">להחליף בקבוק</button></div><div class="sb2">'+im(S.first)+(two?im(S.second,pop?"pop":""):"")+"</div>";
+ $("chg").onclick=function(){$("needs").scrollIntoView()};
+ $("prom").innerHTML=(S.w=="ship"?"מגיע עד ה-"+say(biz(new Date(),7)):"מחכה לכם במרכז במודיעין")+(two&&!same()?". "+nm(c.k)+" נגמר ראשון, אחרי "+c.D+" יום.":", ומספיק ל-"+c.D+" יום.");
+ $("pn").innerHTML=two?"הוספתם "+nm(S.second)+" וחסכתם 20 ₪. לחיצה נוספת מסירה אותו.":"במקום 150 ₪. לחצו על אחד מהחמישה והוא נכנס להזמנה.";
+ $("slip").innerHTML=lines();$("adr").style.display=S.w=="ship"?"":"none";$("toC").textContent="לסיים את ההזמנה";bar()}
+$("pr").innerHTML=K.map(function(k){return'<button type="button" data-p="'+k+'" data-k="'+k+'" aria-pressed="false">'+im(k)+"<span>"+nm(k).replace("P-3",'<b style="font-weight:inherit;white-space:nowrap">P-3</b>')+'</span><i class="tk0 pl0" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="p" d="M12 5v14M5 12h14"/><path class="v" d="M5 13l5 5L19 6"/></svg></i></button>'}).join("");
+all("#pr button").forEach(function(b){b.onclick=function(){var k=b.dataset.k;if(S.q==2&&S.second==k){S.q=1;S.second=S.first}else{S.q=2;S.second=k}draw(1)}});radios($("way"),function(b){S.w=b.dataset.w;S.start=null;draw()});
+function go(id,quiet){["sA","sC","sR"].forEach(function(s){$(s).hidden=s!=id});if(id=="sC")refill();if(id=="sR")both=false,redo();
  if(!quiet){$("order").scrollIntoView();$(id).querySelector("h2").focus({preventScroll:true})}}
 var both=false;function redo(){var k=span().k,mix=S.q==2&&!same(),two=same()||both,o=k==S.first?S.second:S.first;$("ra").dataset.p=k;
  $("ra").innerHTML='<div class="pics">'+im(k)+(two?im(same()?k:o):"")+'</div><div><b class="x">'+nm(k)+(two?(same()?", שניים":vav(o)):"")+"</b><span>"+(S.w=="ship"?"משלוח לאותה כתובת":"איסוף מהמרכז")+'</span><b class="pr">'+((two?280:150)+(S.w=="ship"?55:0))+"<small>₪</small></b></div>";
  $("plus").hidden=!mix;$("plus").innerHTML="<span>"+(both?"רק "+nm(k):"להוסיף גם "+nm(o)+",<br>280\u00a0₪ ביחד לפני משלוח").replace(S.w=="ship"?"":" לפני משלוח","")+"</span>"}
 $("plus").onclick=function(){both=!both;redo()};
 function order(k){S.on=1;S.first=k;if(S.q==1)S.second=k;draw();go("sA")}
-$("heroGo").onclick=function(e){e.preventDefault();order("memo")};$("barGo").onclick=function(e){e.preventDefault();if(on($("sA"))){go("sB")}else if(S.on)go("sA");else order(S.view)};
-$("old").onclick=function(){go("sR")};$("toB").onclick=function(){go("sB")};$("backA").onclick=$("rc").onclick=function(){go("sA")};$("toC").onclick=function(){$("opt").checked=false;go("sC")};$("chg").onclick=function(){$("needs").scrollIntoView()};$("again").onclick=function(){go("sR")};
+$("heroGo").onclick=function(e){e.preventDefault();order("memo")};$("barGo").onclick=function(e){e.preventDefault();if(on($("sA"))){$("fields").scrollIntoView({block:"start"})}else if(S.on)go("sA");else order(S.view)};
+$("old").onclick=function(){go("sR")};$("rc").onclick=function(){go("sA")};$("toC").onclick=function(){$("opt").checked=false;go("sC")};$("again").onclick=function(){go("sR")};
 function on(e){var r=e.getBoundingClientRect();return !e.hidden&&r.top<innerHeight*.5&&r.bottom>innerHeight*.5}
 
 /* coming back: real dates, counted from the day the customer starts */
@@ -380,7 +460,7 @@ $("st").onchange=function(){var v=this.value.split("-");if(v.length==3){S.start=
 
 /* the bar shows only where no other button is in view */
 function bar(){var o=on($("sA"));$("bt").textContent=(o||S.on?total():150)+" ₪";var y=o||S.on,w=S.w=="ship"?"כולל משלוח":"באיסוף";$("bs").innerHTML=y?(S.q==2?"2 בקבוקים, "+w:(o?w:nm(S.first)+", "+w)):nm(S.view)}
-var seen={},io;function watch(){if(!("IntersectionObserver"in window))return;if(io)io.disconnect();seen={};io=new IntersectionObserver(function(e){e.forEach(function(x){seen[x.target.id]=x.isIntersecting});upd()},{rootMargin:"-12px 0px -70px"});["hero","detGo","check","toB","sB","sC","sR","tobr"].forEach(function(i){if($(i))io.observe($(i))})}
+var seen={},io;function watch(){if(!("IntersectionObserver"in window))return;if(io)io.disconnect();seen={};io=new IntersectionObserver(function(e){e.forEach(function(x){seen[x.target.id]=x.isIntersecting});upd()},{rootMargin:"-12px 0px -70px"});["hero","detGo","check","fields","sC","sR","tobr"].forEach(function(i){if($(i))io.observe($(i))})}
 function upd(){var h=false;for(var i in seen)h=h||seen[i];bar();$("bar").classList.toggle("on",!h)}addEventListener("scroll",function(){if($("bar").classList.contains("on"))bar()},{passive:true});
 if(location.hash=="#again")setTimeout(function(){go("sR")},60);
 view("memo",1);draw();
@@ -390,7 +470,7 @@ window.K3={who:"המרכז לריפוי טבעי",tour:[
 {sel:"#heroBuy",h:"מי אתה, מה זה וכמה זה עולה",p:"המחיר נקי ובמקום אחד. היום בטלפון, כפתור הוואטסאפ צף מעל שם המוצר והמחיר. את התמונה בניתי מחדש מתוך הבקבוק והתווית שלך."},
 {sel:"#needs .in",h:"הלקוח בוחר לפי מה שחשוב לו",p:"לא כולם מכירים את שמות המוצרים. כאן בוחרים צורך, ומיד רואים מה יש בפנים, איך לוקחים ולכמה ימים זה מספיק.",before:function(){ELD.shut()}},
 {sel:"#form",h:"מי שלא מוכן לקנות משאיר לך פרטים",p:"הבדיקה הראשונית החינמית שלך כבר קיימת באתר. כאן היא הופכת לצעד הראשון, ואתה מקבל שם, טלפון ומה הם מחפשים."},
-{sel:"#way",h:"בלי הפתעות בסוף",p:"היום מחיר המשלוח מופיע רק בסל, והאיסוף החינמי לא מופיע בחנות. כאן שניהם מופיעים לפני שממשיכים.",before:function(){ELD.go("sA",1);ELD.set({first:"memo",second:"gaba",q:2,w:"self"})}},
+{sel:"#fields",h:"כל ההזמנה במסך אחד",p:"היום מחיר המשלוח מופיע רק בסל, והאיסוף החינמי לא מופיע בחנות. כאן רואים את שניהם, מוסיפים בקבוק שני בלחיצה, ומסיימים בלי לעבור עמוד.",before:function(){ELD.go("sA",1);ELD.set({first:"memo",second:"gaba",q:2,w:"self"})}},
 {sel:"#refill",h:"והם חוזרים בזמן",p:"כל בקבוק יודע לכמה ימים הוא מספיק. התזכורת יוצאת מספיק מוקדם כדי שגם המשלוח יגיע בזמן, ובלחיצה אחת אותה הזמנה מוכנה שוב. זה מסך חדש שאני מציע לך.",before:function(){ELD.set({first:"memo",second:"memo",q:1,w:"ship"});ELD.go("sC",1);ELD.opt(true)}}
 ]};
 </script>
