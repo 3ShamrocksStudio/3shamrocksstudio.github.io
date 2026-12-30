@@ -1667,13 +1667,16 @@ function _liveMeta(e){
  if(e.type==='missing'||e.k==='missing') return {i:_liveSvg(_LIVE_IC.missing),t:(e.nm||'אדם נעדר'),c:'#6D4AFF'};
  var cc=CAT_META[e.t||e.type]; var ic=cc?_liveSvg(cc.i):_liveSvg(_LIVE_IC.missing); return {i:ic,t:(e.nm||catShort(e.t||e.type)||'דיווח'),c:(cc?cc.c:'#f2b705')};
 }
+/* 30 Dec 2026: the area an event can be in, drawn at its real size */
+function _approxDraw(lat,lng){ try{ if(window._approxC) MAP.removeLayer(window._approxC); window._approxC=L.circle([+lat,+lng],{radius:750,color:'#E0A828',weight:2,fillColor:'#E0A828',fillOpacity:.14,interactive:false}).addTo(MAP); }catch(e){} }
 function flyToLive(lat,lng,id){ try{ if(!MAP)return;
   if(window._autoFocus===false) return;
   try{ MAP.invalidateSize(false); }catch(_s){}
   /* open on a close ~0.3 km-radius view centred exactly on the event (fixed zoom is
      reliable here — the map panel is wide and short, so fitBounds of a square box
      under-zooms). zoom 16 ≈ 0.3 km radius vertically. */
-  try{ MAP.setView([+lat,+lng],16,{animate:true}); }catch(_e){ try{MAP.setView([+lat,+lng],16);}catch(_e2){} }
+  _approxDraw(lat,lng);
+  try{ MAP.setView([+lat,+lng],14,{animate:true}); }catch(_e){ try{MAP.setView([+lat,+lng],14);}catch(_e2){} }
   var mk=liveLayer&&liveLayer._byId&&liveLayer._byId[id]; if(mk){ setTimeout(function(){ try{mk.openPopup();}catch(e){} },850); }
   var it=document.querySelector('.feed .item[data-id="'+id+'"]'); if(it){ it.classList.remove('flash'); void it.offsetWidth; it.classList.add('flash'); }
  }catch(e){} }
@@ -1862,7 +1865,7 @@ function closeResponse(abandonOk){
     }
   }catch(e){}
   _respOpenId=null;
-  try{ emgLeave(); stripCalm(); }catch(_){} var p=document.getElementById('resp'); if(p){ p.classList.remove('on'); setTimeout(function(){try{p.remove();}catch(e){}},460); } try{ if(_respCircle){MAP.removeLayer(_respCircle);_respCircle=null;} }catch(e){} try{ var _rc=document.getElementById('rad-chip'); if(_rc)_rc.remove(); }catch(e){} }
+  try{ emgLeave(); stripCalm(); }catch(_){} var p=document.getElementById('resp'); if(p){ p.classList.remove('on'); setTimeout(function(){try{p.remove();}catch(e){}},460); } try{ if(_respCircle){MAP.removeLayer(_respCircle);_respCircle=null;} if(window._approxC){MAP.removeLayer(window._approxC);window._approxC=null;} }catch(e){} try{ var _rc=document.getElementById('rad-chip'); if(_rc)_rc.remove(); }catch(e){} }
 function stripGeocode(lat,lng){
  var box=document.getElementById('ls-addr-txt'); if(!box)return;
  if(CLIENT&&CLIENT.demo){ box.textContent='אזור לדוגמה, כקילומטר'; return; }   /* demo: no outside geocoder call */
@@ -1998,7 +2001,7 @@ function openResponse(id){
   var hh=ilHM(e.ts||now);
   var groups=_respGroups(e);
   var gHtml=groups.map(function(g){return '<b onclick="respToggle(\''+g.k+'\',this)">'+g.i+' '+g.t+'</b>';}).join('');
-  var coord=lat.toFixed(4)+', '+lng.toFixed(4);
+  var coord=lat.toFixed(2)+', '+lng.toFixed(2);
   var accTxt=o.demo?'מיקום מקורב, נתוני הדגמה':'מיקום מרשת שומרים, קואורדינטות מעובדות';
   var p=document.createElement('div'); p.id='resp'; p.className='resp';
   var natBtns = isIntl(curC())
@@ -2009,13 +2012,13 @@ function openResponse(id){
    +'<div class="resp-b">'
    /* the one fact that must never scroll away */
    +'  <div class="rkey"><div class="rkey-l">מקום האירוע</div>'
-   +'    <div class="rkey-a" id="resp-addr"><span class="rloc-sp"></span>מאתר כתובת מדויקת…</div>'
+   +'    <div class="rkey-a" id="resp-addr"><span class="rloc-sp"></span>מאתר אזור…</div>'
    +'    <div class="rkey-m">נרשם ב־<bdi dir="ltr">'+hh+'</bdi>. '+accTxt+'.<br><bdi dir="ltr">'+coord+'</bdi></div></div>'
 
    /* ── STEP 1, WHERE ─────────────────────────────── */
    +'  <div class="rstep on" id="rstep1"><div class="rstep-h" onclick="respStep(1)"><span class="rstep-n">1</span>אימות מקום וקריאה לשירותי חירום</div>'
    +'    <div class="rstep-b"><div class="rstep-why rw-top">מוודאים איפה בדיוק האירוע, מתקשרים לשירותי החירום אם צריך, ומעבירים את המיקום לצוות שיוצא.</div>'
-   +'      <div class="rloc-btns"><button class="rlb rlb-p" onclick="flyToLive('+lat+','+lng+',\''+id+'\')">זום לרחוב</button><button class="rlb" onclick="respShareLoc('+lat+','+lng+',\''+id+'\')" aria-haspopup="dialog">חלון שליחה לצוות</button></div>'
+   +'      <div class="rloc-btns"><button class="rlb rlb-p" onclick="flyToLive('+lat+','+lng+',\''+id+'\')">האזור במפה</button><button class="rlb" onclick="respShareLoc('+lat+','+lng+',\''+id+'\')" aria-haspopup="dialog">חלון שליחה לצוות</button></div>'
    +'      <div class="rstep-why">"חלון שליחה לצוות" נשאר בתוך SH✡MER Command: בוחרים נמענים ורדיוס, והבקשה נרשמת ביומן האירוע. שליחה לטלפונים של השומרים עוד לא חוברה.</div>'
    +'      '+natBtns
    +'      <div class="rsec-hint" style="margin:9px 0 0">אין שיגור אוטומטי — ההעברה לשירותי החירום ידנית.</div>'
@@ -2112,9 +2115,9 @@ function _respMenim(e,m){
   return '<div class="rloc" style="border-color:rgba(79,195,232,.25)"><div class="rloc-a" style="color:#cfe8ff">'+men.d+'</div><div class="rloc-acc"><a href="'+men.u+'" target="_blank" rel="noopener" style="color:#7fd0f0">מקור: '+men.s+' ↗</a></div></div>';
 }
 var _shareSel={};
-function _locText(lat,lng){ var b=document.getElementById('resp-addr'), parts=[]; if(b){ var h=b.querySelector('b'); if(h){ var t0=(h.textContent||'').replace('📍','').trim(); if(t0&&!/לדוגמה/.test(t0)) parts.push(t0); } [].forEach.call(b.querySelectorAll('.rloc-sub'),function(s){ var t=(s.textContent||'').trim(); if(t&&!/הדגמה|מקורבת|\d+\.\d+,\s*\d/.test(t)) parts.push(t); }); } return (parts.length?parts.join(', ')+' · ':'')+(+lat).toFixed(5)+', '+(+lng).toFixed(5); }
+function _locText(lat,lng){ return 'אזור לדוגמה, כקילומטר: '+(+lat).toFixed(2)+', '+(+lng).toFixed(2); }
 function _copyLoc(btn,id){ var t=btn.getAttribute('data-t')||'', lv=document.getElementById('share-live');
-  var done=function(ok){ btn.textContent=ok?'✓ הועתק':'לא הועתק. הכתובת מופיעה למעלה לסימון ידני'; if(lv) lv.textContent=ok?'הכתובת והקואורדינטות הועתקו':'ההעתקה לא הצליחה'; if(ok){ try{ respLog(id,'📋 כתובת וקואורדינטות הועתקו'); }catch(e){} } };
+  var done=function(ok){ btn.textContent=ok?'✓ הועתק':'לא הועתק. האזור מופיע למעלה לסימון ידני'; if(lv) lv.textContent=ok?'האזור הועתק':'ההעתקה לא הצליחה'; if(ok){ try{ respLog(id,'📋 האזור הועתק'); }catch(e){} } };
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ done(true); },function(){ done(false); }); } else { done(false); } }catch(e){ done(false); } }
 function closeShare(){ var o=document.getElementById('share-ov'); if(o)o.remove(); var r=window._shareRet; window._shareRet=null; try{ if(r&&r.focus&&document.body.contains(r)) r.focus(); }catch(e){} }
 function _shareToggle(k,el){ _shareSel[k]=!_shareSel[k]; if(el){ el.classList.toggle('on'); el.setAttribute('aria-pressed',_shareSel[k]?'true':'false'); } _shareUpdateCount(); }
@@ -2150,7 +2153,7 @@ function respShareLoc(lat,lng,id){
       +'<div style="margin:14px 0 4px;font-size:12px;color:#9aa6bd;font-weight:700">רדיוס התראה <span id="share-radv" style="color:#f0c75a">'+window._shareRad.toFixed(1)+' ק"מ</span></div>'
       +'<input class="resp-slider" type="range" min="0.2" max="5" step="0.1" value="'+window._shareRad+'" oninput="_shareRad(this.value)">'
       +'<button class="resp-send" style="margin-top:12px" onclick="respSendAlert(\''+id+'\')">📣 שליחה מהדשבורד טרם חוברה, תיעוד ביומן</button>'
-      +'<div class="resp-two" style="margin-top:9px"><button type="button" class="resp-bc" data-t="'+ESC(locTxt)+'" onclick="_copyLoc(this,\''+id+'\')">📋 העתקת כתובת וקואורדינטות</button>'+'</div>'
+      +'<div class="resp-two" style="margin-top:9px"><button type="button" class="resp-bc" data-t="'+ESC(locTxt)+'" onclick="_copyLoc(this,\''+id+'\')">📋 העתקת האזור</button>'+'</div>'
       +'<div class="acct-note">השליחה וההעתקה נרשמות ביומן האירוע ובדוח.</div>'
       +'</div>';
     document.body.appendChild(ov);
@@ -2170,7 +2173,7 @@ function incidentReport(id){
   try{
     var o=_liveEvents[id]; if(!o) return; var e=o.e||{}, h=o._handoff||{}, demo=!!o.demo;
     var addrEl=document.getElementById('resp-addr'), addr=addrEl?(addrEl.textContent||'').split('בהדגמה')[0].replace('📍','').trim():'';
-    var log=(o._log||[]).slice(), ll=(+e.lat).toFixed(5)+', '+(+e.lng).toFixed(5);
+    var log=(o._log||[]).slice(), ll=(+e.lat).toFixed(2)+', '+(+e.lng).toFixed(2);
     var org=(typeof CLIENT!=='undefined'&&CLIENT&&CLIENT.org)?CLIENT.org:'';
     var css='@page{size:A4;margin:14mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:Heebo,Arial,sans-serif;color:#1a2232;margin:0;background:#fff;line-height:1.6;font-size:13px}.wrap{max-width:780px;margin:0 auto;padding:26px}.hd{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #E0A828;padding-bottom:12px}.brand{font-size:20px;font-weight:700;color:#0c1b39}h1{font-size:22px;margin:16px 0 4px;color:#0c1b39}h2{font-size:14px;color:#0c1b39;margin:18px 0 6px;border-bottom:1px solid #e3e7ef;padding-bottom:4px}table{width:100%;border-collapse:collapse}td{padding:6px 8px;border-bottom:1px solid #eef1f6;vertical-align:top}td:first-child{width:150px;color:#6a7488;font-weight:700}ol{margin:0;padding-inline-start:20px}li{margin:3px 0}.badge{display:inline-block;font-size:11px;font-weight:700;color:#8a5a00;background:#fff3d6;border:1px solid #efd08a;border-radius:6px;padding:4px 10px;margin:8px 0}.sig{margin-top:26px;display:flex;gap:30px}.sig div{flex:1;border-top:1px solid #9aa3b5;padding-top:6px;font-size:11px;color:#6a7488}.ft{margin-top:24px;border-top:2px solid #0c1b39;padding-top:8px;font-size:10px;color:#6a7488;display:flex;justify-content:space-between}.noprint{display:block;margin:0 0 14px auto;background:#0c1b39;color:#E0A828;border:none;border-radius:9px;padding:10px 18px;font:700 14px Heebo,sans-serif;cursor:pointer}@media print{.noprint{display:none}.wrap{padding:0}}';
     log.unshift(ilFull(e.ts||Date.now())+' · התקבלה קריאה: '+((o.m&&o.m.t)||'אירוע'));
@@ -2192,7 +2195,7 @@ function incidentReport(id){
 }
 function respGeocode(lat,lng,demo){
  var box=document.getElementById('resp-addr'); if(!box) return;
- if(demo){ box.innerHTML='<b>📍 כתובת לדוגמה</b><span class="rloc-sub" style="display:block;color:#6d7893">בהדגמה לא נשלחת בקשה לשירות כתובות.</span><span class="rloc-sub" style="display:block;color:#6d7893"><bdi dir="ltr">'+lat.toFixed(3)+', '+lng.toFixed(3)+'</bdi></span>'; return; }
+ if(demo){ box.innerHTML='<b>📍 אזור לדוגמה</b><span class="rloc-sub" style="display:block;color:#6d7893">בלוח מוצג אזור של כקילומטר, לא כתובת.</span>'; return; }
  try{
   fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat+'&lon='+lng+'&zoom=17&addressdetails=1&accept-language=he',{headers:{'Accept':'application/json'}})
    .then(function(r){ return r.ok?r.json():null; })
@@ -2273,7 +2276,7 @@ function openEvEdit(id){
    +'<div><label>מועד</label><input id="ev-dt" type="datetime-local" dir="ltr" value="'+dtv+'"></div></div>')
    :('<div style="font-size:13px;color:var(--tx2);margin-top:6px"><b style="color:var(--tx)">'+ESC(r.m.t)+'</b>, '+_ago(e.ts)+(r.demo?', הדגמה':', רשת שומרים')+'</div>'
      +'<div class="ev-rec"><div><span>נרשם</span><b dir="ltr">'+ilFull(e.ts||Date.now())+'</b> שעון ישראל</div>'
-     +((e.lat!=null&&e.lng!=null)?'<div><span>מיקום</span><b dir="ltr">'+(+e.lat).toFixed(4)+', '+(+e.lng).toFixed(4)+'</b></div>':'')
+     +((e.lat!=null&&e.lng!=null)?'<div><span>אזור משוער</span><b dir="ltr">'+(+e.lat).toFixed(2)+', '+(+e.lng).toFixed(2)+'</b></div>':'')
      +'<div><span>מזהה</span><b dir="ltr" style="font-size:11px">'+ESC(id)+'</b></div>'
      +((function(){ var lg=((_boardLoad().reviews||{})[id]||{}).log||[]; return lg.length?('<div class="ev-hist"><span>היסטוריית עדכונים</span>'+lg.map(function(x){ return '<i><b dir="ltr">'+ilFull(x.ts)+'</b>, '+ESC(ST_LBL[x.st]||x.st)+(x.note?', '+ESC(x.note):'')+'</i>'; }).join('')+'</div>'):''; })())
      +'</div>');
@@ -2362,7 +2365,7 @@ function renderLive(c,list,opts){
          +'<div class="ls-beacon"><span class="ls-live">● אירוע חי</span></div>'
          +'<div class="ls-main">'
          +'<div class="ls-t">'+m0.i+' '+ESC(m0.t)+'</div>'
-         +'<div class="ls-addr"><span id="ls-addr-txt">מאתר כתובת…</span></div>'
+         +'<div class="ls-addr"><span id="ls-addr-txt">מאתר אזור…</span></div>'
          /* v430: these two counts sat here AND in the facts grid 200px below, labelled better there.
             The strip is the identity of the event (what/where); the counts are facts, so they live
             in one place only - the grid. */
@@ -2382,7 +2385,7 @@ function renderLive(c,list,opts){
          fx.innerHTML=_f('נפתח',_op)
            +_f('סוג',ESC(m0.t))
            +_f('מקור',demo?'נתוני הדגמה':'רשת SH✡MER')
-           +_f('נ.צ.','<bdi dir="ltr">'+(+e0.lat).toFixed(4)+', '+(+e0.lng).toFixed(4)+'</bdi>')
+           +_f('אזור משוער','<bdi dir="ltr">'+(+e0.lat).toFixed(2)+', '+(+e0.lng).toFixed(2)+'</bdi>')
            +_f('שומרים ברדיוס',g)
            +_f('מתנדבי חירום',(demo?(pol+med+fire):'—'));
        }catch(e){}
@@ -2411,7 +2414,7 @@ function renderLive(c,list,opts){
        _sosFocusLock=true;
        if((id0+'@'+(e0.ts||0))!==_alarmId){ _alarmId=id0+'@'+(e0.ts||0); _alarmSilenced=false; strip.style.animation=''; strip.style.background=''; strip.style.boxShadow=''; strip.classList.remove('attended'); startAlarm(); try{ flyToLive(+e0.lat,+e0.lng,id0); }catch(_f){} }
        else if(!_alarmSilenced){ startAlarm(); }
-     } else { strip.style.display='none'; strip.innerHTML=''; try{var _fx=document.getElementById('emg-facts'); if(_fx) _fx.remove(); var _ot=document.getElementById('emg-others'); if(_ot) _ot.remove(); var _t2=document.getElementById('recs-ttl'); if(_t2) _t2.textContent='המלצות לפעולה';}catch(e){} stopAlarm(); _alarmId=null; }
+     } else { strip.style.display='none'; strip.innerHTML=''; try{ if(window._approxC){ MAP.removeLayer(window._approxC); window._approxC=null; } }catch(e){} try{var _fx=document.getElementById('emg-facts'); if(_fx) _fx.remove(); var _ot=document.getElementById('emg-others'); if(_ot) _ot.remove(); var _t2=document.getElementById('recs-ttl'); if(_t2) _t2.textContent='המלצות לפעולה';}catch(e){} stopAlarm(); _alarmId=null; }
    }
  }catch(e){}
  if(newSos){ _liveBeep(); flyToLive(newSos.lat,newSos.lng,newSos.id); bigSosAlert(newSos.id); }
@@ -3472,7 +3475,7 @@ function render(idx){
    events exactly as before and makes no network call. Progress and reports stay in this browser. */
 var SC_STEPS=[
  {k:'ack',     t:'אישור קבלה',       d:'אשרו שראיתם את הקריאה. האזעקה תושתק, והאישור יירשם ביומן.', b:'קיבלתי ✓', log:'התקבל ואושר ע״י המוקדן'},
- {k:'locate',  t:'איתור על המפה',    d:'הציגו את מיקום האירוע על המפה, ברמת הרחוב.', b:'הצגה על המפה', log:'אותר על המפה'},
+ {k:'locate',  t:'איתור על המפה',    d:'הציגו את אזור האירוע על המפה, בקירוב של כקילומטר.', b:'הצגה על המפה', log:'אותר על המפה'},
  {k:'contact', t:'יצירת קשר ושיגור', d:'פנו לכוחות המתאימים: שיטור, ביטחון, מד״א 101 או משטרה 100. כל פרטי האירוע נמצאים בניהול האירוע.', b:'יצרנו קשר ✓', alt:'ניהול האירוע', log:'נוצר קשר עם הכוחות'},
  {k:'resolve', t:'סגירת האירוע',     d:'כשהמצב בשליטה, סמנו שהאירוע טופל. הלוח יחזור למצב רגיל.', b:'האירוע טופל ✓', log:'סומן כטופל'},
  {k:'file',    t:'תיעוד ודוח',        d:'מלאו דוח אירוע קצר. רוב השדות כבר ממולאים מהיומן.', b:'מילוי דוח אירוע', log:'דוח אירוע נשמר'}
@@ -3552,7 +3555,7 @@ function scReportOpen(sample){
  var e=o.e, cur=_scStore[id]||{at:{}}, R=_scReports()[id];
  if(!R){
   var addr=((document.getElementById('ls-addr-txt')||{}).textContent||'').trim(), ll=(+e.lat).toFixed(4)+', '+(+e.lng).toFixed(4);
-  R={dt:_scLocal(e.ts||Date.now()), loc:o.demo?('כתובת לדוגמה, \u2066'+ll+'\u2069'):((addr&&!/מאתר/.test(addr))?(addr+', \u2066'+ll+'\u2069'):'\u2066'+ll+'\u2069'), type:o.m.t,
+  R={dt:_scLocal(e.ts||Date.now()), loc:o.demo?'אזור לדוגמה, כקילומטר':((addr&&!/מאתר/.test(addr))?(addr+', \u2066'+ll+'\u2069'):'\u2066'+ll+'\u2069'), type:o.m.t,
      acts:SC_STEPS.filter(function(s){ return s.k!=='file'&&cur.at[s.k]; }).map(function(s){ return ilHM(cur.at[s.k])+'  '+s.t; }).join('\n'), out:'', notes:''};
   if(sample&&o.demo){ R.out='טופל במקום'; R.notes='שומר הגיע תוך 4 דק׳. לא נדרש פינוי. (נתוני דוגמה)'; }
  }
