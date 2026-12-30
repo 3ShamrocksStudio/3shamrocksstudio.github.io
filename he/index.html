@@ -1944,7 +1944,7 @@ function mark(a){a.setAttribute('aria-label',a.textContent.trim()+' בוואטס
 function send(a,box,href,words){if(PH){wa(a,words);mark(a)}else{a.href=href;a.removeAttribute('target');a.removeAttribute('aria-label')}alt(box,words,PH?href:'')}
 /* no mail app? the same words go by WhatsApp, or to the clipboard */
 function alt(box,words,ml){box.textContent='';
-  var w=txt('a',ml?'או במייל':'או בוואטסאפ');if(ml)w.href=ml;else{wa(w,words);w.setAttribute('aria-label','או בוואטסאפ, נפתח בחלון חדש')}w.addEventListener('click',function(){ev('cta_click')});box.appendChild(w);
+  var w=txt('a',ml?'או במייל':'או בוואטסאפ');if(ml)w.href=ml;else{wa(w,words);w.setAttribute('aria-label','או בוואטסאפ, נפתח בחלון חדש')}box.appendChild(w);
   if(navigator.clipboard){var c=txt('button','העתיקו את ההודעה');c.type='button';c.setAttribute('aria-live','polite');c.addEventListener('click',function(){navigator.clipboard.writeText(words).then(function(){c.textContent='ההודעה הועתקה'},function(){c.textContent='לא הצלחתי להעתיק'})});box.appendChild(c)}}
 function txt(tag,s){var e=D.createElement(tag);e.textContent=s;return e}
 

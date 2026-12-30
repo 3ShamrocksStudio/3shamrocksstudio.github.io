@@ -691,6 +691,9 @@ html.mzf-lock{overflow:hidden}
 .g-quotes figcaption{font:500 13px var(--font-b);color:var(--ink-3)}
 .g-quotes figcaption a:hover{color:#fff}
 @media(max-width:700px){.g-proof{order:4;justify-self:start;margin:14px 0 6px}}
+/* phone: what I do and the buttons come right after the headline, same order as the Hebrew page */
+@media(max-width:700px){.hero-sub{order:3}.hero-actions{order:4;margin-top:22px}.lvl,.hero-dev,.minime-stand{order:5}.stats{order:6}.hero-offer{order:7}.hero .hero-offer{margin-top:22px}}
+.contact-inner>.btn{margin:0 5px 12px}
 .contact-links{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:26px;font:500 15px var(--font-b)}
 .contact-links a{color:var(--ink-2);display:inline-flex;align-items:center;gap:8px;transition:color .2s}
 .contact-links a:hover{color:#fff}
@@ -842,7 +845,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:56px
       <a href="work-with-me.html?lang=en" class="hm nav-fit">Find your fit</a>
       <a href="he/" class="hm" lang="he" hreflang="he">עברית</a>
       <button type="button" class="snd" id="snd" aria-pressed="false" aria-label="Sound off" title="Sound off"><span class="snd-eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
-      <a href="mailto:dave@3shamrocks.com" class="nav-cta">Let's talk</a>
+      <a href="#contact" class="nav-cta">Let's talk</a>
     </div>
   </div>
 </nav>
@@ -1194,6 +1197,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:56px
         <h2 class="reveal">Got something worth building?</h2>
         <p class="contact-sub reveal">Tell me the idea. You get an honest read on whether it can work, how long it would take, and how I would build it.</p>
         <a href="work-with-me.html?lang=en" class="btn btn-primary reveal">Start a project</a>
+        <a href="sprint/?lang=en" class="btn btn-ghost reveal">AI-Ready Brand Sprint, 7 days</a>
         <div class="contact-links reveal">
           <a href="mailto:dave@3shamrocks.com"><svg aria-hidden="true"><use href="#s-mail"/></svg>dave@3shamrocks.com</a>
           <a href="tel:+972524806699"><svg aria-hidden="true"><use href="#s-phone"/></svg>052-480-6699</a>
