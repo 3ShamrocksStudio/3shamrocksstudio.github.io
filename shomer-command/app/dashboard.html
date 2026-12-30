@@ -448,8 +448,8 @@ body.emg .c-map{animation:emgIn .22s cubic-bezier(.2,.8,.3,1)}
 .ofr-chat time{font-size:13px;color:#5a6474}
 .ofr-chat p.cry{background:#fff;color:#a30f1f;font-weight:800}
 .ofr-chat p.late{background:#fff;color:#141d30;font-weight:800}
-.ofr-scene .ph{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.ofr-scene .bd{position:absolute;left:10px;bottom:10px;width:53%;height:auto;border-radius:3px;border:2px solid #fff}
+.ofr-scene .ph{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:62% 20%}
+.ofr-scene .bd{position:absolute;left:10px;bottom:10px;width:64%;height:auto;border-radius:3px;border:2px solid #fff}
 .ofr-scene .ap{position:absolute;left:18px;bottom:18px;padding:3px 8px;border-radius:2px;background:var(--navy-0);color:#fff;font-size:13px;font-weight:700;line-height:1.3}
 /* 90 days on one line */
 
@@ -469,20 +469,18 @@ body.emg .c-map{animation:emgIn .22s cubic-bezier(.2,.8,.3,1)}
 .ofr-tk .back{margin-top:9px!important;padding:8px 11px!important;border-inline-start:4px solid #0b7a45;background:#e3e9d8;font-size:15.5px;font-weight:800;line-height:1.35}
 .ofr-tk .back small{display:block;font-size:13px;font-weight:500;color:#3b465c}
 .ofr-get{margin-top:12px!important;font-size:16px;font-weight:900}
-.ofr-ok{margin-top:6px!important;display:grid;gap:4px}
-.ofr-ok li{position:relative;padding-inline-start:25px;font-size:15px;line-height:1.4}
+.ofr-ok{margin-top:7px!important;display:grid;gap:6px}
+.ofr-ok li{position:relative;padding-inline-start:25px;font-size:16px;line-height:1.35}
 .ofr-ok li::before{content:"";position:absolute;inset-inline-start:3px;top:4px;width:6px;height:11px;border:solid #0b7a45;border-width:0 3px 3px 0;transform:rotate(42deg)}
 .ofr-go{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:13px;border-radius:3px;background:var(--gold);color:#111a2e;font-size:19px;font-weight:900;text-decoration:none;transition:background .2s}
 .ofr-go:hover{background:#F5C840}
-.ofr-tk .calm{margin-top:8px!important;font-size:14.5px;line-height:1.45;color:#3b465c}
+.ofr-tk .calm{margin-top:8px!important;font-size:15px;line-height:1.45;color:#3b465c}
 .ofr-next{margin-top:13px;padding-top:11px;border-top:2px dashed #b9b09a}
-.ofr-next h3{font-size:16px;font-weight:900}
-.ofr-next table{width:100%;margin-top:4px;border-collapse:collapse;font-size:14.5px;line-height:1.35}
-.ofr-next th{padding:4px 0;text-align:start;font-weight:500;color:#3b465c}
-.ofr-next td{padding:4px 0;text-align:end;font-weight:800;white-space:nowrap}
-.ofr-next td small{display:block;font-size:13px;font-weight:500;color:#3b465c}
+.ofr-next h3{font-size:17px;font-weight:900}
+.ofr-next p{margin-top:5px!important;font-size:16px;line-height:1.4;color:#3b465c}
+.ofr-next p b{color:#141d30}
 .ofr-tk a.ln{color:#141d30;font-weight:800;text-decoration:underline;text-decoration-color:#b67f0c;text-decoration-thickness:2px;text-underline-offset:4px}
-.ofr-tk p.all{margin-top:auto!important;padding-top:8px;font-size:14.5px}
+.ofr-tk p.all{margin-top:auto!important;padding-top:8px;font-size:16px}
 .ofr .ofr-know{flex:none;padding:11px 26px 13px;background:var(--navy-0);border-top:1px solid var(--line-2);font-size:14px;line-height:1.5;color:#b9c6de}
 .ofr-know b{color:#fff}
 .ofr-bar{display:none}
@@ -508,7 +506,7 @@ body.emg .c-map{animation:emgIn .22s cubic-bezier(.2,.8,.3,1)}
  .ofr-bar b{display:block;font-size:19px;font-weight:900;color:#fff}
  .ofr-bar .ofr-go{flex:1;margin:0;min-height:52px;font-size:18px}
 }
-@media(max-width:520px){.ofr-vs{grid-template-columns:1fr;gap:16px}.ofr-vs .pic{height:226px}.ofr-vs .ofr-chat{height:auto;padding-bottom:1px}.ofr-chat p.x{display:none}.ofr-chat p{margin-bottom:7px!important}}
+@media(max-width:520px){.ofr-vs{grid-template-columns:1fr;gap:16px}.ofr-vs .pic{height:272px}.ofr-vs .ofr-chat{height:auto;padding-bottom:1px}.ofr-chat p.x{display:none}.ofr-chat p{margin-bottom:7px!important}}
 @media(prefers-reduced-motion:reduce){.ofr-go{transition:none}}
 </style>
 <style id="acct-css">
@@ -2856,8 +2854,8 @@ function openAccount(){
  ov.innerHTML='<div class="ofr" role="dialog" aria-modal="true" aria-labelledby="ofr-t" tabindex="-1">'
   +'<button type="button" class="ofr-x" aria-label="סגירה" onclick="closeAccount()">✕</button>'
   +'<div class="ofr-in" role="region" aria-label="הצעת הפיילוט" tabindex="0"><div class="ofr-top">'
-  +'<h2 id="ofr-t">כשתושב צריך עזרה, אל תהיו האחרונים לדעת</h2>'
-  +'<p class="ofr-lede">תושב לוחץ SOS. השומרים שבחר מקבלים את המיקום החי שלו, והלוח שפתוח אצלכם מראה סוג, שעה ואזור, בלי שמות.</p>'
+  +'<h2 id="ofr-t">תושב לוחץ SOS, ואתם יודעים שצריך אתכם</h2>'
+  +'<p class="ofr-lede">השומרים שבחר מקבלים את המיקום החי שלו. בלוח שפתוח אצלכם מופיעים סוג, שעה ואזור מקורב, בלי שמות.</p>'
   +'<div class="ofr-vs">'
   +'<figure><div class="pic ofr-chat" aria-hidden="true"><em>קבוצת היישוב</em><p class="cry"><span>אבא נפל, צריך עזרה</span><time>21:14</time></p><p><span>מי מביא עוגה לשישי?</span><time>21:15</time></p><p><span>אני! להביא גם שתייה?</span><time>21:17</time></p><p><span>מישהו ראה חתול אפור?</span><time>21:22</time></p><p class="x"><span>הוא אצלי, אפשר לקחת</span><time>21:26</time></p><p class="late"><span>רק עכשיו ראיתי. הכול בסדר?</span><time>21:31</time></p></div>'
   +'<figcaption><b>היום</b> קריאה לעזרה עלולה להיבלע בקבוצת הוואטסאפ. <i>שיחה לדוגמה</i></figcaption></figure>'
@@ -2867,18 +2865,16 @@ function openAccount(){
   +'<div class="ofr-tk">'
   +'<h3 class="nm">פיילוט "קהילה שומרת"</h3>'
   +'<p class="ofr-pr"><b><bdi>₪2,500</bdi></b><span>+ מע"מ</span></p>'
-  +'<p class="once">תשלום אחד ל־90 יום, לכל היישוב. <bdi>₪2,950</bdi> כולל מע"מ, פחות מ־<bdi>₪33</bdi> ליום.</p>'
-  +'<p class="back">ממשיכים? כל ה־<bdi>₪2,500</bdi> מקוזזים מהרישיון<small>ברישיון חודשי או שנתי, עד 60 יום מסיום הפיילוט</small></p>'
+  +'<p class="once">תשלום אחד ל־90 יום, וכל התושבים מצטרפים בחינם. <bdi>₪2,950</bdi> כולל מע"מ, פחות מ־<bdi>₪33</bdi> ליום.</p>'
+  +'<p class="back">ממשיכים? כל ה־<bdi>₪2,500</bdi> מקוזזים ממחיר הרישיון<small>ברישיון חודשי או שנתי, עד 60 יום מסיום הפיילוט</small></p>'
   +'<h4 class="ofr-get">מה מקבלים</h4>'
-  +'<ul class="ofr-ok"><li>לוח בקרה לרבש"צ, ואפליקציה חינם לכל תושב</li><li>הדרכה לרבש"צ ולשומרים הראשונים</li><li>הודעה לתושבים, פוסטר ומדריך קצר</li><li>תרגיל SOS מתואם</li><li>דוח כל שבועיים, ופגישת סיכום</li><li>תמיכה ישירה במייל מדייב מרקוביץ׳</li></ul>'
+  +'<ul class="ofr-ok"><li>רואים קריאות SOS על מפה אחת</li><li>יודעים מה פתוח ומה כבר טופל</li><li>הדרכה ותרגיל SOS עם השומרים הראשונים</li><li>הודעה לתושבים, פוסטר ומדריך קצר</li><li>דוח כל שבועיים, ופגישת סיכום</li><li>תמיכה ישירה במייל מדייב מרקוביץ׳</li></ul>'
   +'<a class="ofr-go" href="'+base+'checkout/?plan=pilot" target="_top">לבקשת פיילוט</a>'
   +'<p class="calm"><b>הבקשה לא מחייבת, ובלי תשלום.</b> הצעה מסודרת עם כל התנאים מגיעה במייל בתוך יום עסקים, ורק אז מחליטים.</p>'
   +'<p class="calm"><b>לא ממשיכים?</b> הפיילוט מסתיים מעצמו, בלי התחייבות.</p>'
-  +'<div class="ofr-next"><h3>אחרי הפיילוט, לפני מע"מ</h3><table>'
-  +'<tr><th scope="row">יישוב עד <bdi>1,000</bdi> תושבים</th><td><bdi>₪890</bdi> לחודש</td></tr>'
-  +'<tr><th scope="row">עד <bdi>5,000</bdi> תושבים</th><td><bdi>₪1,590</bdi> לחודש</td></tr>'
-  +'<tr><th scope="row">עד <bdi>10,000</bdi> תושבים</th><td><bdi>₪2,190</bdi> לחודש</td></tr>'
-  +'<tr><th scope="row">מועצה אזורית או רשות</th><td><bdi>₪2</bdi> לתושב לשנה<small>מינימום <bdi>₪40,000</bdi> לשנה</small></td></tr></table></div>'
+  +'<div class="ofr-next"><h3>ואחרי הפיילוט, לפני מע"מ</h3>'
+  +'<p><b>יישוב:</b> מ־<bdi>₪890</bdi> לחודש, לפי מספר התושבים</p>'
+  +'<p><b>מועצה:</b> <bdi>₪2</bdi> לתושב לשנה, מינימום <bdi>₪40,000</bdi></p></div>'
   +'<p class="all"><a class="ln" href="'+base+'#plans" target="_top">לכל התוכניות והמחירים</a></p>'
   +'</div>'
   +'<div class="ofr-more">'
