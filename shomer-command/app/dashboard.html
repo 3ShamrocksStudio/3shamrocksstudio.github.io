@@ -435,16 +435,17 @@ body.emg .c-map{animation:emgIn .22s cubic-bezier(.2,.8,.3,1)}
 .ofr-in:focus-visible{outline-offset:-3px}
 .ofr-tk a:focus-visible{outline-color:var(--navy)}
 /* before and after: the group chat today, the board tomorrow */
-.ofr-vs{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;margin-top:18px}
+.ofr-vs{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;margin-top:16px;flex:1 1 auto}
 .ofr-vs figure{display:flex;flex-direction:column}
-.ofr-vs .pic{position:relative;height:156px;overflow:hidden;border-radius:3px}
+.ofr-vs .pic{position:relative;flex:1 1 auto;min-height:172px;overflow:hidden;border-radius:3px}
 .ofr-vs figcaption{margin-top:8px;font-size:15px;line-height:1.4;color:#cfd9ee}
 .ofr-vs figcaption b{color:#fff;font-weight:800}
 .ofr-chat{background:#cfd4dd;padding:9px 10px;display:flex;flex-direction:column;gap:5px;justify-content:flex-end}
 .ofr-chat span{align-self:flex-start;max-width:92%;background:#eef0f4;color:#5a6373;border-radius:2px 9px 9px 9px;padding:3px 9px;font-size:13.5px;line-height:1.35}
 .ofr-chat em{position:absolute;top:0;inset-inline:0;height:24px;padding:0 10px;background:#5b6a7d;color:#fff;font:700 13px/24px var(--font)}
 .ofr-chat span.cry{color:#1c2433;background:#fff;font-weight:700}
-.ofr-map{background:#24385f url(../assets/shots/dash-sos.webp) no-repeat;background-size:1080px auto;background-position:-652px -312px}
+.ofr-map{background:#1d3a6d}
+.ofr-map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ofr-map span.ev{position:absolute;inset-inline:10px;top:10px;display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:3px;background:var(--navy-0);border-inline-start:4px solid var(--bad);color:#fff;font-size:15px;font-weight:800;line-height:1.2}
 .ofr-map .ev small{font-size:13px;font-weight:500;color:#cfd9ee}
 .ofr-tag{position:absolute;bottom:8px;inset-inline-end:8px;background:#B01220;color:#fff;font-size:13px;font-weight:800;line-height:1;padding:5px 8px;border-radius:2px}
@@ -506,7 +507,7 @@ body.emg .c-map{animation:emgIn .22s cubic-bezier(.2,.8,.3,1)}
  .ofr-bar b{display:block;font-size:19px;font-weight:900;color:#fff}
  .ofr-bar .ofr-go{flex:1;margin:0;min-height:52px;font-size:18px}
 }
-@media(max-width:520px){.ofr-vs{grid-template-columns:1fr;gap:16px}.ofr-vs .pic{height:152px}}
+@media(max-width:520px){.ofr-vs{grid-template-columns:1fr;gap:16px}.ofr-vs .pic{min-height:164px}}
 @media(prefers-reduced-motion:reduce){.ofr-go{transition:none}}
 </style>
 <style id="acct-css">
@@ -2858,11 +2859,11 @@ function openAccount(){
   +'<p class="ofr-lede">השומרים שהוא בחר מקבלים את המיקום החי שלו. בלוח שפתוח אצלכם רואים סוג, שעה ואזור, בלי שמות.</p>'
   +'<div class="ofr-vs">'
   +'<figure><div class="pic ofr-chat" aria-hidden="true"><em>קבוצת היישוב</em><span>מי לוקח מחר לחוג?</span><span>מישהו מכיר אינסטלטור?</span><span class="cry">אבא נפל, צריך עזרה</span><span>האסיפה מחר ב־20:00</span><span class="ofr-tag">דוגמה</span></div>'
-  +'<figcaption><b>היום</b> הקריאה נבלעת בקבוצת הוואטסאפ, ולרבש"צ אין תמונה אחת ברורה.</figcaption></figure>'
-  +'<figure><div class="pic ofr-map" aria-hidden="true"><span class="ev">קריאת SOS <small>לפני 3 דקות</small></span><span class="ofr-tag">הדגמה</span></div>'
-  +'<figcaption><b>עם הלוח</b> הקריאה מופיעה על מפה אחת, ומטפלים בה עד שמסמנים "טופל".</figcaption></figure>'
+  +'<figcaption><b>היום</b> קריאה לעזרה עלולה להיבלע בקבוצת הוואטסאפ, ולרבש"צ אין תמונה אחת ברורה.</figcaption></figure>'
+  +'<figure><div class="pic ofr-map" aria-hidden="true"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice"><rect width="400" height="220" fill="#1d3a6d"/><g fill="#2f6a5e"><path d="M0 0h118L74 62 0 84z"/><path d="M322 0h78v96l-52-18z"/><path d="M0 150l62-10 34 80H0z"/><path d="M300 220l44-58 56-14v72z"/></g><g fill="#3b7d6c"><path d="M10 6h38L30 58 4 66z"/><path d="M352 6h20l14 78-24-8z"/><path d="M12 158l20-3 26 60H28z"/></g><g transform="translate(0 16)"><g fill="none" stroke="#9db4dd" stroke-linejoin="round"><ellipse cx="205" cy="112" rx="89" ry="46" stroke-width="7"/><path d="M116 112H-5M294 112c40 0 60-40 110-44M205 66V-22M205 158v66M150 76l28 18M262 148l-30-18" stroke-width="6"/><ellipse cx="205" cy="112" rx="36" ry="17" stroke-width="5"/></g><g fill="#dfe8f8"><rect x="305" y="109" width="9" height="7" transform="rotate(90 309 112)"/><rect x="301" y="124" width="9" height="7" transform="rotate(116 305 127)"/><rect x="291" y="138" width="9" height="7" transform="rotate(136 295 141)"/><rect x="275" y="150" width="9" height="7" transform="rotate(151 279 153)"/><rect x="253" y="159" width="9" height="7" transform="rotate(162 257 162)"/><rect x="228" y="165" width="9" height="7" transform="rotate(172 232 168)"/><rect x="201" y="167" width="9" height="7" transform="rotate(180 205 170)"/><rect x="174" y="165" width="9" height="7" transform="rotate(-172 178 168)"/><rect x="149" y="159" width="9" height="7" transform="rotate(-162 153 162)"/><rect x="127" y="150" width="9" height="7" transform="rotate(-151 131 153)"/><rect x="111" y="138" width="9" height="7" transform="rotate(-136 115 141)"/><rect x="101" y="124" width="9" height="7" transform="rotate(-116 105 127)"/><rect x="97" y="109" width="9" height="7" transform="rotate(-90 101 112)"/><rect x="101" y="94" width="9" height="7" transform="rotate(-64 105 97)"/><rect x="111" y="80" width="9" height="7" transform="rotate(-44 115 83)"/><rect x="127" y="68" width="9" height="7" transform="rotate(-29 131 71)"/><rect x="149" y="59" width="9" height="7" transform="rotate(-18 153 62)"/><rect x="174" y="53" width="9" height="7" transform="rotate(-8 178 56)"/><rect x="201" y="51" width="9" height="7" transform="rotate(0 205 54)"/><rect x="228" y="53" width="9" height="7" transform="rotate(8 232 56)"/><rect x="253" y="59" width="9" height="7" transform="rotate(18 257 62)"/><rect x="275" y="68" width="9" height="7" transform="rotate(29 279 71)"/><rect x="291" y="80" width="9" height="7" transform="rotate(44 295 83)"/><rect x="301" y="94" width="9" height="7" transform="rotate(64 305 97)"/><rect x="275" y="109" width="9" height="7" transform="rotate(90 279 112)"/><rect x="269" y="123" width="9" height="7" transform="rotate(134 273 126)"/><rect x="251" y="134" width="9" height="7" transform="rotate(158 255 137)"/><rect x="224" y="141" width="9" height="7" transform="rotate(172 228 144)"/><rect x="193" y="143" width="9" height="7" transform="rotate(-177 197 146)"/><rect x="164" y="138" width="9" height="7" transform="rotate(-165 168 141)"/><rect x="141" y="129" width="9" height="7" transform="rotate(-148 145 132)"/><rect x="129" y="116" width="9" height="7" transform="rotate(-115 133 119)"/><rect x="129" y="102" width="9" height="7" transform="rotate(-65 133 105)"/><rect x="141" y="89" width="9" height="7" transform="rotate(-32 145 92)"/><rect x="164" y="80" width="9" height="7" transform="rotate(-15 168 83)"/><rect x="193" y="75" width="9" height="7" transform="rotate(-3 197 78)"/><rect x="224" y="77" width="9" height="7" transform="rotate(8 228 80)"/><rect x="251" y="84" width="9" height="7" transform="rotate(22 255 87)"/><rect x="269" y="95" width="9" height="7" transform="rotate(46 273 98)"/><rect x="223" y="109" width="9" height="7" transform="rotate(90 227 112)"/><rect x="201" y="117" width="9" height="7" transform="rotate(180 205 120)"/><rect x="179" y="109" width="9" height="7" transform="rotate(-90 183 112)"/><rect x="201" y="101" width="9" height="7" transform="rotate(0 205 104)"/></g><circle cx="152" cy="118" r="50" fill="#ef4853" fill-opacity=".2" stroke="#ff7a84" stroke-width="2.5" stroke-dasharray="7 5"/><circle cx="152" cy="118" r="17" fill="#ef4853" fill-opacity=".45"/><circle cx="152" cy="118" r="9" fill="#ff2f3f" stroke="#fff" stroke-width="3"/></g></svg><span class="ev">קריאת SOS <small>לפני 3 דקות</small></span><span class="ofr-tag">הדגמה</span></div>'
+  +'<figcaption><b>עם הלוח</b> קריאת SOS מהאפליקציה מופיעה על מפה אחת, ומטפלים בה עד שמסמנים "טופל".</figcaption></figure>'
   +'</div>'
-  +'<ul class="ofr-fit"><li><b>כל תושב מצטרף לבד</b>מתקינים בחינם, בעברית, בערבית או באנגלית.</li><li><b>הוא בוחר את השומרים שלו</b>מי יקבל ממנו SOS, באישור הדדי בלבד.</li><li><b>הפרטיות נשמרת</b>הלוח מציג אירועים, ולא עוקב אחרי תושבים.</li></ul>'
+  +'<ul class="ofr-fit"><li><b>כל תושב מצטרף לבד</b>מתקינים בחינם, בעברית, בערבית או באנגלית.</li><li><b>הוא בוחר את השומרים שלו</b>מי יקבל ממנו SOS, באישור הדדי בלבד.</li><li><b>הלוח בלי שמות</b>רואים אירועים, ואף תושב לא נמצא במעקב.</li></ul>'
   +'<h3 class="ofr-h3">עדיף להתארגן עכשיו, לפני שמישהו צריך עזרה</h3>'
   +'<ol class="ofr-way">'
   +stop('<path d="M11 24v-3a6 6 0 0 1 12 0v3"/><circle cx="17" cy="12" r="3" fill="#0c1b39"/>','מצרפים שומרים','10 עד 20 תושבים מהיישוב, להתחלה.')
@@ -2875,14 +2876,15 @@ function openAccount(){
   +'<p class="ofr-pr"><b><bdi>₪2,500</bdi></b><span>+ מע"מ</span></p>'
   +'<p class="once">תשלום אחד ל־90 יום, לכל היישוב. <bdi>₪2,950</bdi> כולל מע"מ, פחות מ־<bdi>₪33</bdi> ליום.</p>'
   +'<h4 class="ofr-get">מה מקבלים</h4>'
-  +'<ul class="ofr-ok"><li>לוח בקרה לרבש"צ, לכל התקופה</li><li>הדרכה לרבש"צ ולשומרים הראשונים</li><li>הודעה לתושבים, פוסטר ומדריך קצר</li><li>תרגיל SOS מתואם</li><li>דוח כל שבועיים, ופגישת סיכום</li><li>תמיכה ישירה מדייב</li></ul>'
+  +'<ul class="ofr-ok"><li>לוח בקרה לרבש"צ, לכל התקופה</li><li>הדרכה לרבש"צ ולשומרים הראשונים</li><li>הודעה לתושבים, פוסטר ומדריך קצר</li><li>תרגיל SOS מתואם</li><li>דוח כל שבועיים, ופגישת סיכום</li><li>תמיכה ישירה במייל מדייב מרקוביץ׳</li></ul>'
   +'<a class="ofr-go" href="'+base+'checkout/?plan=pilot" target="_top">לבקשת פיילוט</a>'
   +'<p class="calm"><b>הבקשה לא מחייבת, ובלי תשלום.</b> הצעת מחיר מגיעה במייל בתוך יום עסקים, ורק אז מחליטים.</p>'
+  +'<p class="calm"><b>הפיילוט מסתיים מעצמו.</b> ממשיכים לרישיון חודשי או שנתי תוך 60 יום מהסיום? ה־<bdi>₪2,500</bdi> מקוזזים.</p>'
   +'<div class="ofr-next"><h3>אחרי הפיילוט, לפני מע"מ</h3><table>'
   +'<tr><th scope="row">יישוב עד <bdi>1,000</bdi> תושבים</th><td><bdi>₪890</bdi> לחודש</td></tr>'
   +'<tr><th scope="row">עד <bdi>5,000</bdi> תושבים</th><td><bdi>₪1,590</bdi> לחודש</td></tr>'
+  +'<tr><th scope="row">עד <bdi>10,000</bdi> תושבים</th><td><bdi>₪2,190</bdi> לחודש</td></tr>'
   +'<tr><th scope="row">מועצה אזורית או רשות</th><td><bdi>₪2</bdi> לתושב לשנה<small>מינימום <bdi>₪40,000</bdi> לשנה</small></td></tr></table></div>'
-  +'<p class="calm">ממשיכים לרישיון חודשי או שנתי תוך 60 יום? ה־<bdi>₪2,500</bdi> מקוזזים. לא ממשיכים? אין התחייבות.</p>'
   +'<p class="all"><a class="ln" href="'+base+'#plans" target="_top">לכל התוכניות והמחירים</a></p>'
   +'</div></div>'
   +'<p class="ofr-know"><b>חשוב לדעת:</b> '+SH+' לא מחליף את 100, 101 ו־102, ובחירום מחייגים אליהם קודם. אירוע מופיע כשהלוח פתוח, בקירוב של כקילומטר. שומרים מקבלים התראה כש־'+SH+' פתוחה אצלם בטלפון. בהתחלה יהיו מעט אירועים. הלוח בגרסת בטא.</p>'
@@ -2893,7 +2895,7 @@ function openAccount(){
  ov._k=function(e){
   if(e.key==='Escape'){ e.stopPropagation(); closeAccount(); return; }
   if(e.key!=='Tab')return;
-  var f=[].filter.call(ov.querySelectorAll('button,a[href],[tabindex="0"]'),function(x){return x.getClientRects().length;}), a=document.activeElement;
+  var f=[].filter.call(ov.querySelectorAll('button,a[href],[tabindex="0"]'),function(x){return x.getClientRects().length&&getComputedStyle(x).visibility!=='hidden';}), a=document.activeElement;
   if(!f.length)return;
   if(e.shiftKey&&(a===f[0]||!ov.contains(a)||a===ov.firstChild)){ e.preventDefault(); f[f.length-1].focus(); }
   else if(!e.shiftKey&&(a===f[f.length-1]||!ov.contains(a))){ e.preventDefault(); f[0].focus(); }
