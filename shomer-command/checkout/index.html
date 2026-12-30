@@ -373,7 +373,7 @@
     var council=(n==='q');
     $('stepper').hidden=council;
     $('h1').innerHTML=council?'הצעת מחיר · <span class="sh">SH<i>✡</i>MER Command</span>':(plan==='pilot'?'הצעה לפיילוט ב־':'בקשה ל־')+'<span class="sh">SH<i>✡</i>MER Command</span>';
-    $('sub').textContent=council?'דקה אחת, והצעה מסודרת להדפסה בידיים שלכם.':plan==='pilot'?'קריאה לעזרה לא צריכה ללכת לאיבוד בוואטסאפ. ארבעה פרטים, והצעה מסודרת מגיעה במייל בתוך יום עסקים.':'שלוש דקות. מקבלים הצעת מחיר במייל, ורק אז מחליטים.';
+    $('sub').textContent=council?'דקה אחת, והצעה מסודרת להדפסה בידיים שלכם.':plan==='pilot'?'ארבעה פרטים, והצעה כתובה מגיעה אליכם במייל בתוך יום עסקים. אפשר להעביר אותה לוועד כמו שהיא.':'שלוש דקות. מקבלים הצעת מחיר במייל, ורק אז מחליטים.';
     if(council){ plan='council'; $('sq').hidden=false; summary(); SC.track('checkout_step',{n:'quote'}); return; }
     step=n; $('s'+n).hidden=false; stepper(n); $('credit-row').hidden=(plan==='pilot');
     /* a pilot offer needs only who and where: payer, tax id and residents are asked for a licence */
