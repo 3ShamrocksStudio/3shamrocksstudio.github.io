@@ -441,7 +441,7 @@ body.emg .c-map{animation:emgIn .22s cubic-bezier(.2,.8,.3,1)}
 .ofr-vs .pic{position:relative;height:312px;overflow:hidden;border-radius:3px}
 .ofr-vs figcaption{margin-top:8px;font-size:16px;line-height:1.4;color:#cfd9ee}
 .ofr-vs figcaption b{color:#fff;font-weight:800}
-.ofr-vs figcaption i{font-style:normal;font-size:13px;color:#a9b8d4}
+.ofr-vs figcaption i{font-style:normal;font-size:14px;color:#c3cfe6}
 .ofr-chat{background:#c3cad6;padding:32px 10px 0}
 .ofr-chat em{position:absolute;top:0;right:0;left:0;height:25px;padding:0 10px;background:#4b5a6e;color:#fff;font:700 13px/25px var(--font)}
 .ofr-chat p{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px!important;padding:8px 9px!important;border-radius:2px 9px 9px 9px;background:#e4e8ee;color:#4d5767;font-size:14px;line-height:1.35}
@@ -450,6 +450,7 @@ body.emg .c-map{animation:emgIn .22s cubic-bezier(.2,.8,.3,1)}
 .ofr-chat p.late{background:#fff;color:#141d30;font-weight:800}
 .ofr-scene .ph{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:62% 20%}
 .ofr-scene .bd{position:absolute;left:10px;bottom:10px;width:64%;height:auto;border-radius:3px;border:2px solid #fff}
+.ofr-scene .km{position:absolute;left:calc(10px + 32% - 46px);bottom:22px;width:92px;height:92px;border:2px dashed #ff8a92;border-radius:50%;background:rgba(239,72,83,.22)}
 .ofr-scene .ap{position:absolute;left:18px;bottom:18px;padding:3px 8px;border-radius:2px;background:var(--navy-0);color:#fff;font-size:13px;font-weight:700;line-height:1.3}
 /* 90 days on one line */
 
@@ -2855,30 +2856,30 @@ function openAccount(){
   +'<button type="button" class="ofr-x" aria-label="סגירה" onclick="closeAccount()">✕</button>'
   +'<div class="ofr-in" role="region" aria-label="הצעת הפיילוט" tabindex="0"><div class="ofr-top">'
   +'<h2 id="ofr-t">תושב לוחץ SOS, ואתם יודעים שצריך אתכם</h2>'
-  +'<p class="ofr-lede">השומרים שבחר מקבלים את המיקום החי שלו. בלוח שפתוח אצלכם מופיעים סוג, שעה ואזור מקורב, בלי שמות.</p>'
+  +'<p class="ofr-lede">במקום לגלות אחר כך, רואים את זה בלוח שפתוח אצלכם: סוג, שעה ואזור, בלי שמות. השומרים שהתושב בחר מקבלים את המיקום החי שלו.</p>'
   +'<div class="ofr-vs">'
   +'<figure><div class="pic ofr-chat" aria-hidden="true"><em>קבוצת היישוב</em><p class="cry"><span>אבא נפל, צריך עזרה</span><time>21:14</time></p><p><span>מי מביא עוגה לשישי?</span><time>21:15</time></p><p><span>אני! להביא גם שתייה?</span><time>21:17</time></p><p><span>מישהו ראה חתול אפור?</span><time>21:22</time></p><p class="x"><span>הוא אצלי, אפשר לקחת</span><time>21:26</time></p><p class="late"><span>רק עכשיו ראיתי. הכול בסדר?</span><time>21:31</time></p></div>'
   +'<figcaption><b>היום</b> קריאה לעזרה עלולה להיבלע בקבוצת הוואטסאפ. <i>שיחה לדוגמה</i></figcaption></figure>'
-  +'<figure><div class="pic ofr-scene"><img class="ph" src="../assets/shots/offer-photo.webp" width="960" height="594" alt="שני אחראי ביטחון ביישוב מסתכלים יחד על טאבלט בלילה, ליד הרכב"><img class="bd" src="../assets/shots/offer-board.webp" width="462" height="276" alt="מתוך הלוח במצב הדגמה: מצב חירום, קריאת SOS פתוחה, ונקודה אדומה על המפה"><span class="ap">מיקום מקורב</span></div>'
+  +'<figure><div class="pic ofr-scene"><img class="ph" src="../assets/shots/offer-photo.webp" width="960" height="594" alt="שני אחראי ביטחון ביישוב מסתכלים יחד על טאבלט בלילה, ליד הרכב"><img class="bd" src="../assets/shots/offer-board.webp" width="462" height="276" alt="מתוך הלוח במצב הדגמה: מצב חירום, קריאת SOS פתוחה, ונקודה אדומה על המפה"><i class="km"></i><span class="ap">בדיוק של כקילומטר</span></div>'
   +'<figcaption><b>עם <bdi>SH✡MER Command</bdi></b> קריאת SOS עולה אצלכם על המפה, ומטפלים בה עד שמסמנים "טופל". <i>הלוח במצב הדגמה. תמונה להמחשה, נוצרה ב־AI</i></figcaption></figure>'
   +'</div></div>'
   +'<div class="ofr-tk">'
   +'<h3 class="nm">פיילוט "קהילה שומרת"</h3>'
   +'<p class="ofr-pr"><b><bdi>₪2,500</bdi></b><span>+ מע"מ</span></p>'
-  +'<p class="once">תשלום אחד ל־90 יום, וכל התושבים מצטרפים בחינם. <bdi>₪2,950</bdi> כולל מע"מ, פחות מ־<bdi>₪33</bdi> ליום.</p>'
-  +'<p class="back">ממשיכים? כל ה־<bdi>₪2,500</bdi> מקוזזים ממחיר הרישיון<small>ברישיון חודשי או שנתי, עד 60 יום מסיום הפיילוט</small></p>'
+  +'<p class="once">תשלום אחד ל־90 יום, וכל התושבים מצטרפים בחינם. <bdi>₪2,950</bdi> כולל מע"מ.</p>'
+  +'<p class="back">ממשיכים? כל ה־<bdi>₪2,500</bdi> מקוזזים ממחיר הרישיון<small>אם ממשיכים לרישיון חודשי או שנתי בתוך 60 יום מסיום הפיילוט</small></p>'
   +'<h4 class="ofr-get">מה מקבלים</h4>'
-  +'<ul class="ofr-ok"><li>רואים קריאות SOS על מפה אחת</li><li>יודעים מה פתוח ומה כבר טופל</li><li>הדרכה ותרגיל SOS עם השומרים הראשונים</li><li>הודעה לתושבים, פוסטר ומדריך קצר</li><li>דוח כל שבועיים, ופגישת סיכום</li><li>תמיכה ישירה במייל מדייב מרקוביץ׳</li></ul>'
+  +'<ul class="ofr-ok"><li><b>רואים קריאות SOS על מפה אחת</b></li><li><b>יודעים מה פתוח ומה כבר טופל</b></li><li>הדרכה ותרגיל SOS עם השומרים הראשונים</li><li>הודעה לתושבים, פוסטר ומדריך קצר</li><li>דוח כל שבועיים, ופגישת סיכום</li><li>תמיכה במייל מדייב מרקוביץ׳, שבנה את המערכת</li></ul>'
   +'<a class="ofr-go" href="'+base+'checkout/?plan=pilot" target="_top">לבקשת פיילוט</a>'
   +'<p class="calm"><b>הבקשה לא מחייבת, ובלי תשלום.</b> הצעה מסודרת עם כל התנאים מגיעה במייל בתוך יום עסקים, ורק אז מחליטים.</p>'
   +'<p class="calm"><b>לא ממשיכים?</b> הפיילוט מסתיים מעצמו, בלי התחייבות.</p>'
   +'<div class="ofr-next"><h3>ואחרי הפיילוט, לפני מע"מ</h3>'
   +'<p><b>יישוב:</b> מ־<bdi>₪890</bdi> לחודש, לפי מספר התושבים</p>'
-  +'<p><b>מועצה:</b> <bdi>₪2</bdi> לתושב לשנה, מינימום <bdi>₪40,000</bdi></p></div>'
+  +'<p><b>מועצה אזורית או רשות:</b> מחיר נפרד, בעמוד התוכניות</p></div>'
   +'<p class="all"><a class="ln" href="'+base+'#plans" target="_top">לכל התוכניות והמחירים</a></p>'
   +'</div>'
   +'<div class="ofr-more">'
-  +'<h3 class="ofr-h3">מתארגנים עכשיו, לפני שמישהו צריך עזרה</h3>'
+  +'<h3 class="ofr-h3">מתארגנים עכשיו, לפני שמישהו יצטרך עזרה</h3>'
   +'<ol class="ofr-way">'
   +stop('<path d="M11 24v-3a6 6 0 0 1 12 0v3"/><circle cx="17" cy="12" r="3" fill="#0c1b39"/>','מצרפים שומרים','10 עד 20 תושבים מהיישוב, להתחלה.')
   +stop('<circle cx="17" cy="17" r="3" fill="#0c1b39"/><path d="M11 11a8.5 8.5 0 0 0 0 12M23 11a8.5 8.5 0 0 1 0 12"/>','מתרגלים SOS','רואים איך קריאה מופיעה בלוח שלכם.')
