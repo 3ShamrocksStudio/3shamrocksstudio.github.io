@@ -62,7 +62,7 @@ function disc(c,x,y,r){c.beginPath();c.arc(x,y,Math.max(0,r),0,TAU);c.fill()}
 function heart(c,x,y,r){c.beginPath();c.moveTo(x,y+r);c.bezierCurveTo(x-r*1.7,y-r*.15,x-r*.95,y-r*1.25,x,y-r*.42);c.bezierCurveTo(x+r*.95,y-r*1.25,x+r*1.7,y-r*.15,x,y+r);c.fill()}
 var HUE=['#F5C84B','#6FE3F0','#CDB2FF','#BDF5CF'];
 var M={
- studio:{bg:'#2E2373',ink:'#F6F4FF',sub:'#D9D3FF',btn:'#8BE36A',on:'#0E1328',go:'/#contact',top:'fixed',
+ studio:{bg:'#2E2373',ink:'#F6F4FF',sub:'#D9D3FF',btn:'#8BE36A',on:'#0E1328',go:'/#talk',top:'fixed',
   loose:1,river:1,
   dot:function(c,x,y,p,k,i,t,h){if(k<=0)return;var f=HUE[Math.min(3,Math.floor(h*4))],w=.86+.14*Math.sin(t/420+i*1.7);c.fillStyle=f;c.globalAlpha=.2*k;disc(c,x,y,p*.8*w);c.globalAlpha=1;disc(c,x,y,p*.51*k*w);c.fillStyle='#fff';c.globalAlpha=.85*k;disc(c,x-p*.09,y-p*.1,p*.1*k);c.globalAlpha=1}},
  credits:{bg:'#F5C84B',ink:'#2E2373',sub:'#2E2373',btn:'#2E2373',on:'#FFFFFF',edge:'ticket',under:'#2E2373',cards:1,w:1144,skip:'#main',
@@ -141,8 +141,9 @@ new MutationObserver(function(){words();size()}).observe(document.documentElemen
 /* action: put the visitor in the page's own form; the page keeps its own buttons and rules */
 A.href=m.go||'#';
 A.addEventListener('click',function(e){try{window.s3hit&&window.s3hit('cta_click')}catch(x){}
-  if(m.go&&!(location.pathname==='/'&&document.getElementById('contact')))return;e.preventDefault();
-  if(m.go){var C=document.getElementById('contact'),ch=C.querySelector('h2')||C;C.scrollIntoView({behavior:still?'auto':'smooth'});ch.tabIndex=-1;ch.focus({preventScroll:true});return}
+  /* on a page with contact options, stay there and land on the contact options, not the artwork above them */
+  var C=m.go&&(document.getElementById('talk')||document.getElementById('contact'));if(m.go&&!C)return;e.preventDefault();
+  if(m.go){var ch=C.querySelector('h2')||C;C.scrollIntoView({behavior:still?'auto':'smooth'});ch.tabIndex=-1;ch.focus({preventScroll:true});return}
   var f=[].filter.call(document.querySelectorAll('input[type=url],input[type=text]'),function(i){return i.offsetParent&&!i.disabled})[0];
   if(f){f.scrollIntoView({block:'center',behavior:still?'auto':'smooth'});f.focus({preventScroll:true})}});
 X.addEventListener('click',function(){try{localStorage.setItem(KEY,'1')}catch(e){}var nx=[].filter.call(document.querySelectorAll('a[href],button,input'),function(n){return n.offsetParent&&(host.compareDocumentPosition(n)&4)})[0];host.remove();cancelAnimationFrame(raf);if(nx)nx.focus({preventScroll:true})});
