@@ -87,6 +87,15 @@
 .seg{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:rgba(14,29,58,.06)}
 .seg button{min-height:44px;border-radius:10px;font-size:14.5px;white-space:nowrap;font-weight:600;color:var(--ink2);line-height:1.2;padding:4px}
 .seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(14,29,58,.14);font-weight:800}
+.vs{width:100%;margin:0 0 44px;border-collapse:collapse;font-size:18px;line-height:1.4;text-align:start}
+.vs th{padding:0 0 12px;font-size:16px;font-weight:700;color:var(--ink3);text-align:start}
+.vs th+th{font-size:22px;font-weight:800;color:var(--ink)}
+.vs td{padding:13px 0;border-top:1px solid var(--hair2);vertical-align:top;color:var(--ink3)}
+.vs th:first-child,.vs td:first-child{width:36%;padding-inline-end:24px}
+.vs td+td{color:var(--ink);font-weight:700}
+.vs td div{display:flex;gap:11px}
+.vs svg{flex:none;width:22px;height:22px;margin-top:2px}
+@media(max-width:700px){.vs thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.vs tr,.vs td{display:block;width:auto!important}.vs tr{padding:14px 0;border-top:1px solid var(--hair2)}.vs td{padding:0!important;border:0}.vs td:first-child::before{content:"היום: "}.vs td+td{margin-top:5px}}
 .incl{margin-top:24px;display:grid;align-content:start;gap:11px;font-size:16px;color:var(--ink2);flex:1}
 .plan.feat .incl{color:var(--tx1)}
 .incl li{display:grid;grid-template-columns:20px 1fr;gap:10px}
@@ -380,28 +389,39 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <h2 class="h2" id="plans-t">90 יום לבדוק אצלכם, ואז מחליטים לפי מה שראיתם</h2>
+        <h2 class="h2" id="plans-t">קורה משהו ביישוב, וכולם מתקשרים אליכם. מכירים?</h2>
       </div>
-      <p class="muted">קריאה לעזרה לא צריכה ללכת לאיבוד בוואטסאפ. בפיילוט רואים אם זה עובד אצלכם. האפליקציה חינם לכל תושב.</p>
+      <p class="muted">90 יום לבדוק אצלכם, ואז מחליטים לפי מה שראיתם. כל המחירים כאן.</p>
     </div>
+
+    <!-- "Today" lines: what villages told in public sources, command-sales/how-villages-call-1230.md. Never about a competitor. -->
+    <table class="vs">
+      <thead><tr><th scope="col">היום</th><th scope="col">עם <span class="sh">SH<i>✡</i>MER</span></th></tr></thead>
+      <tbody>
+        <tr><td>מתקשרים, ומסבירים איפה זה</td><td><div><svg aria-hidden="true"><use href="#tick-g"/></svg><span>מי שהתושב בחר, למשל הרבש״ץ, מקבל מיקום חי</span></div></td></tr>
+        <tr><td>הרבש״ץ מתאם בטלפון ובקשר</td><td><div><svg aria-hidden="true"><use href="#tick-g"/></svg><span>בלוח: אזור של כקילומטר, וצעדים עד הסגירה</span></div></td></tr>
+        <tr><td>אחר כך מנסים לשחזר מה היה</td><td><div><svg aria-hidden="true"><use href="#tick-g"/></svg><span>יומן עם שעות, ודוח מוכן לוועד</span></div></td></tr>
+        <tr><td>לא כולם ברשימות ובקבוצות</td><td><div><svg aria-hidden="true"><use href="#tick-g"/></svg><span>כל תושב יכול להצטרף לבד, בחינם</span></div></td></tr>
+      </tbody>
+    </table>
 
     <!-- Same offer, words and prices as the box in app/dashboard.html (openAccount): change them together. -->
     <div class="plans">
       <article class="plan feat" aria-labelledby="p-pilot">
         <span class="tag">הכי מתאים להתחלה</span>
         <h3 id="p-pilot">פיילוט "קהילה שומרת"</h3>
-        <p class="for">90 יום, במחיר אחד לכל היישוב.</p>
+        <p class="for">90 יום. מתחילים עם 10 עד 20 תושבים.</p>
         <div class="price"><b><bdi>₪2,500</bdi></b><span>+ מע"מ, תשלום אחד</span></div>
         <p class="price-sub"><bdi>₪2,950</bdi> כולל מע"מ. ממשיכים לרישיון בתוך 60 יום מהסיום? כל ה־<bdi>₪2,500</bdi> מקוזזים ממחירו.</p>
         <ul class="incl">
-          <li><svg aria-hidden="true"><use href="#tick-g"/></svg><span>לוח בקרה לצוות הביטחון, לכל 90 הימים</span></li>
-          <li><svg aria-hidden="true"><use href="#tick-g"/></svg><span>הדרכה ותרגיל SOS אצלכם ביישוב</span></li>
-          <li><svg aria-hidden="true"><use href="#tick-g"/></svg><span>הודעה ופוסטר לתושבים, והאפליקציה חינם לכולם</span></li>
-          <li><svg aria-hidden="true"><use href="#tick-g"/></svg><span>דוח כל שבועיים ופגישת סיכום</span></li>
-          <li><svg aria-hidden="true"><use href="#tick-g"/></svg><span>תמיכה במייל מדייב מרקוביץ׳, שבנה את המערכת</span></li>
+          <li><svg aria-hidden="true"><use href="#tick-g"/></svg><span><b>נפתח בדפדפן.</b> בלי ציוד, בלי התקנה אצלכם</span></li>
+          <li><svg aria-hidden="true"><use href="#tick-g"/></svg><span><b>הדרכה ותרגיל SOS</b> אצלכם ביישוב</span></li>
+          <li><svg aria-hidden="true"><use href="#tick-g"/></svg><span><b>האפליקציה חינם.</b> הודעה ופוסטר מוכנים</span></li>
+          <li><svg aria-hidden="true"><use href="#tick-g"/></svg><span><b>דוח כל שבועיים</b> ופגישת סיכום בסוף</span></li>
+          <li><svg aria-hidden="true"><use href="#tick-g"/></svg><span><b>תמיכה ישירה</b> מדייב מרקוביץ׳, שבנה את המערכת</span></li>
         </ul>
         <a class="btn" href="checkout/?plan=pilot" data-track="select_plan" data-track-x="pilot">שלחו לי הצעה לפיילוט</a>
-        <p class="fine">בלי התחייבות ובלי תשלום בשלב הזה. לא ממשיכים? הפיילוט מסתיים מעצמו.</p>
+        <p class="fine">הצעה כתובה שאפשר להעביר לוועד, בתוך יום עסקים. בלי תשלום ובלי התחייבות. לא ממשיכים? הפיילוט מסתיים מעצמו.</p>
       </article>
 
       <article class="plan" aria-labelledby="p-lic">
