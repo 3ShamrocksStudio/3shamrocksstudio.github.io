@@ -9,7 +9,7 @@
 <meta name="description" content="הצעת שפת מותג למרכז לריפוי טבעי, ד״ר יצחק אלדרי.">
 <meta name="theme-color" content="#F3F7EE">
 <title>הצעת עיצוב למרכז לריפוי טבעי, שפת המותג | 3Shamrocks Studio</title>
-<meta name="claude:search" content="Clickable Hebrew phone-first design proposal of an online shop for a natural medicine center: five supplement bottles on an apothecary shelf, order with delivery or pickup, and a refill reminder. A second page shows the brand language. All forms are switched off.">
+<meta name="claude:search" content="Hebrew shop design proposal">
 <link rel="preload" href="kit/fonts/google-sans-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="kit/kit.css">
 <style>
@@ -117,10 +117,38 @@ section{padding:60px var(--pad)}
  .pal{grid-template-columns:repeat(5,1fr)}.pal li{height:220px;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:20px;gap:4px}.pal b{font-size:25px}
  .end .in{display:flex;justify-content:space-between;align-items:center;gap:40px}.end .act{margin:0;min-height:76px;font-size:28px;padding-inline:54px}
 }
+
+/* colour version 1 */
+:root{--ink:#07303B;--air:#EEF9F7;--sprout:#DDF3B6;--leaf:#2C8445;--line:#BFDDD9;--gold:#F3CB78;--act:#BE1030;--actt:#fff;--sel:#07707E;--bd:#5F8E93;--hc:#07303B;--lt:#FFF7E8;}
+[data-p=memo]{--c:#C1112F;--hi:#EC4152;--lo:#980A28;--t:#FFF7E8;--b:#FFD27A;--bt:#3B0710}
+[data-p=mag]{--c:#7FCFE2;--hi:#C9F0F6;--lo:#4FB2CC;--t:#07303B;--b:#07303B;--bt:#fff}
+[data-p=gaba]{--c:#F2BD3C;--hi:#FFE08A;--lo:#E0A01F;--t:#2E1D02;--b:#3A2403;--bt:#fff}
+[data-p=mega]{--c:#C1147A;--hi:#EA4FA6;--lo:#960C61;--t:#FFF3F9;--b:#FFE3A8;--bt:#3D0427}
+[data-p=phyto]{--c:#27804A;--hi:#5DBB5A;--lo:#17663F;--t:#F8FFF2;--b:#FFE08A;--bt:#0D3A24}
+.hero{color:var(--hc);background:radial-gradient(60% 46% at 88% 4%,#F6FCD6 0,rgba(214,242,150,.85) 38%,transparent 100%),radial-gradient(70% 60% at 8% 12%,#5BD6DB 0,rgba(91,214,219,.6) 45%,transparent 100%),linear-gradient(180deg,#B9EDEE,#E6F8EF 62%)}.buy,.go{color:var(--lt)}
+.stage::before{content:"";position:absolute;z-index:-1;left:50%;top:46%;width:215%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.42) 38%,transparent);pointer-events:none}
+#bg{filter:drop-shadow(0 12px 14px rgba(50,0,12,.42))}
+.scene,.tl,.again,.bub .t,.pick .r button{background:radial-gradient(70% 90% at 50% 60%,var(--hi),transparent),linear-gradient(180deg,var(--c),var(--lo))}
+.tl,.again,.bub .t{background:radial-gradient(48% 90% at 88% 40%,var(--hi),transparent 90%),linear-gradient(260deg,var(--c),var(--lo))}
+.order,.bar,.form{--b:var(--act);--bt:var(--actt)}
+.act:not(.o){background:linear-gradient(180deg,color-mix(in srgb,var(--b) 88%,#fff),var(--b) 55%);box-shadow:0 10px 22px -10px color-mix(in srgb,var(--b) 70%,#300)}
+.old b,.act.k{background:var(--act);color:var(--actt)}
+.opt{background:#fff;box-shadow:inset 0 0 0 2px var(--bd)}.opt[aria-checked=true]{background:var(--sel);box-shadow:inset 0 0 0 2px var(--sel)}
+label.f input,label.f select,.date input{border-color:var(--bd)}.lead2 dl div{border-color:var(--line)}
+.check{background:radial-gradient(70% 90% at 92% 0,#E4FBD0 0,transparent 100%),linear-gradient(200deg,#9BE7E6,#3FC6CE);color:#07303B}.tobr{background:linear-gradient(90deg,#BE1030,#8E0726)}.needs,.order{background:#fff}.clinic,.sf{background:#EEF9F7}.old{background:#D9F2A6}
+.top{background:linear-gradient(180deg,rgba(230,248,239,0) 8%,#E6F8EF 26%),radial-gradient(52% 58% at 92% 0,#F6FCD6 0,rgba(214,242,150,.85) 38%,transparent 100%),radial-gradient(58% 62% at 4% 0,#5BD6DB 0,rgba(91,214,219,.6) 45%,transparent 100%),linear-gradient(180deg,#B9EDEE,#E6F8EF 46%)}
+.shelf svg path:first-child{fill:#E6F8EF}.shelf li{background:radial-gradient(90% 56% at 50% 62%,var(--hi),transparent),linear-gradient(180deg,var(--c),var(--lo))}
+.ba figure{background:#EAF7F5}.ba .new{background:radial-gradient(80% 60% at 50% 46%,var(--hi),transparent),linear-gradient(180deg,var(--c),var(--lo))}
+.meet{background:radial-gradient(70% 90% at 92% 0,#E4FBD0 0,transparent 100%),linear-gradient(200deg,#9BE7E6,#3FC6CE);color:var(--ink)}
+.st.a{background:linear-gradient(180deg,#F1FBD8,#BDEFF0)}.st.a .cta{background:var(--act)}.pks button{background:radial-gradient(70% 90% at 50% 60%,var(--hi),transparent),var(--c)}.pks [aria-checked=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.box{background:linear-gradient(180deg,#EAF9CB,#CDEFEA)}.duo{background:#DDF5F1}.parts{background:#fff}.duo.a{background:#F4FBFA}
+.pal li{background:radial-gradient(90% 90% at 80% 0,var(--hi),transparent 90%),var(--c)}.pal li,.base li{min-width:0}.base{grid-template-columns:1fr 1fr}
+.end{background:linear-gradient(100deg,#8E0726,#D4163A 55%,#A80B2B)}.end .act{--b:#FFD27A;--bt:#3B0710}
+@media (min-width:1000px){.base{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body data-p="memo">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#C99A4A"/><stop offset=".45" stop-color="#F0D190"/><stop offset="1" stop-color="#D2A655"/></linearGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#C98F2E"/><stop offset=".45" stop-color="#FFE7A6"/><stop offset="1" stop-color="#E2B04A"/></linearGradient></defs></svg>
 <header class="top" id="top"><div class="in"><img class="lg" src="img/logo-clean.png" width="441" height="407" alt="הלוגו של המרכז לריפוי טבעי"><h1><span>מהסטורי הראשון</span> <span>ועד ההזמנה הבאה</span></h1></div>
 <div class="shelf" id="shelf"><ul><li data-p="memo"><img src="img/memo.webp" width="560" height="1279" alt="בקבוק ממו-V-פלוס"></li><li data-p="mag"><img src="img/mag.webp" width="560" height="1279" alt="בקבוק מגנזיום-P-3"></li><li data-p="phyto"><img src="img/phyto.webp" width="560" height="1279" alt="בקבוק פיטו-פרוביוטיק+"></li><li data-p="gaba"><img src="img/gaba.webp" width="560" height="1279" alt="בקבוק גאבא-קומפרסט"></li><li data-p="mega"><img src="img/mega.webp" width="560" height="1279" alt="בקבוק מגפלקס"></li></ul><svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--air)" d="M0 0H1000V52C700 20 380 150 0 124Z"/><path fill="url(#fg)" d="M0 124C380 150 700 20 1000 52V76C700 46 380 174 0 150Z"/></svg></div></header>
 <main>
@@ -138,7 +166,7 @@ section{padding:60px var(--pad)}
 
 <section class="parts" id="parts" aria-labelledby="h5"><div class="in"><h2 id="h5">שווה לבחור לוגו אחד לבקבוקים</h2><p class="p1">על ממו-V-פלוס ועל מגפלקס מודפסים היום שני לוגואים שונים. השארתי את שניהם בדיוק כמו שהם. ככה נראה מגפלקס עם אותו לוגו כמו האחרים.</p>
 <div class="lgs" id="lgs"><div class="duo a" data-p="mega"><div><img src="img/memo.webp" width="560" height="1279" alt="ממו-V-פלוס"><img src="img/mega.webp" width="560" height="1279" alt="מגפלקס עם הלוגו שמודפס היום"></div><b>היום, שני לוגואים</b></div><div class="duo" data-p="memo"><div><img src="img/memo.webp" width="560" height="1279" alt="ממו-V-פלוס"><img src="img/mega-one.webp" width="560" height="1279" alt="הצעה: מגפלקס עם הלוגו של ממו-V-פלוס"></div><b>הצעה, לוגו אחד</b></div></div>
-<ul class="pal" id="pal"><li data-p="memo"><b>ממו-V-פלוס</b><bdi dir="ltr">#A71530</bdi></li><li data-p="mag"><b>מגנזיום-P-3</b><bdi dir="ltr">#9CC2CD</bdi></li><li data-p="phyto"><b>פיטו-פרוביוטיק+</b><bdi dir="ltr">#2F6B45</bdi></li><li data-p="gaba"><b>גאבא-קומפרסט</b><bdi dir="ltr">#DDB548</bdi></li><li data-p="mega"><b>מגפלקס</b><bdi dir="ltr">#B2156B</bdi></li></ul><ul class="base"><li style="background:#1F6B3B;color:#fff">ירוק הלוגו<bdi dir="ltr">#1F6B3B</bdi></li><li style="background:#10211F;color:#fff">ראש התווית<bdi dir="ltr">#10211F</bdi></li><li style="background:#E3BE72;color:#10211F">פס הזהב<bdi dir="ltr">#E3BE72</bdi></li></ul>
+<ul class="pal" id="pal"><li data-p="memo"><b>ממו-V-פלוס</b><bdi dir="ltr">#C1112F</bdi></li><li data-p="mag"><b>מגנזיום-P-3</b><bdi dir="ltr">#7FCFE2</bdi></li><li data-p="phyto"><b>פיטו-פרוביוטיק+</b><bdi dir="ltr">#27804A</bdi></li><li data-p="gaba"><b>גאבא-קומפרסט</b><bdi dir="ltr">#F2BD3C</bdi></li><li data-p="mega"><b>מגפלקס</b><bdi dir="ltr">#C1147A</bdi></li></ul><ul class="base"><li style="background:#3FC6CE;color:#07303B">הטורקיז שבלוגו<bdi dir="ltr">#3FC6CE</bdi></li><li style="background:#D9F2A6;color:#07303B">הירוק הצעיר שבלוגו<bdi dir="ltr">#D9F2A6</bdi></li><li style="background:#F3CB78;color:#3B0710">פס הזהב<bdi dir="ltr">#F3CB78</bdi></li><li style="background:#07303B;color:#fff">הטקסט<bdi dir="ltr">#07303B</bdi></li></ul>
 <div class="ty"><b class="x"><span>בריאות</span> <span>באטמוספירה</span> <span>חדשה</span></b><p>Google Sans, אות עברית מודרנית ועבה. היא נקראת מיד גם בטלפון קטן, ויושבת טוב ליד השמות באנגלית שעל הבקבוקים.</p></div></div></section>
 <section class="end"><div class="in"><h2>וככה זה נראה בחנות</h2><a class="act" href="index.html">לחנות</a></div></section>
 </main>

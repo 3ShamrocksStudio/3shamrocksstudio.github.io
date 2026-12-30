@@ -7,9 +7,9 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="copyright" content="© 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.">
 <meta name="description" content="הצעת עיצוב לחנות של המרכז לריפוי טבעי, ד״ר יצחק אלדרי, מודיעין.">
-<meta name="theme-color" content="#F3F7EE">
+<meta name="theme-color" content="#BFEEF0">
 <title>הצעת עיצוב למרכז לריפוי טבעי, חנות ומסלול הזמנה | 3Shamrocks Studio</title>
-<meta name="claude:search" content="Clickable Hebrew phone-first design proposal of an online shop for a natural medicine center: five supplement bottles on an apothecary shelf, order with delivery or pickup, and a refill reminder. A second page shows the brand language. All forms are switched off.">
+<meta name="claude:search" content="Hebrew shop design proposal">
 <link rel="preload" href="kit/fonts/google-sans-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="kit/kit.css">
 <style>
@@ -72,33 +72,37 @@ h2{font-size:clamp(40px,10.8vw,76px)}
 .old{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;border:0;background:var(--sprout);color:var(--ink);padding:12px var(--pad);min-height:72px;text-align:start;font-size:18px;font-weight:500}
 .old b{flex:none;background:var(--leaf);color:#fff;border-radius:12px;padding:12px 18px;font-size:18px;line-height:1.1}.old:hover b{filter:brightness(1.1)}
 
-/* choose by need */
-.needs{padding:58px 0 0;background:var(--white)}
-.needs .h{padding:0 var(--pad) 22px}.needs .h p{font-size:19px;margin-top:12px;max-width:36ch}
-.rows{display:block}
-.cv{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}.rw[aria-expanded=true] .cv{transform:rotate(180deg)}
-.rw{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;width:100%;border:0;background:var(--c);color:var(--t);text-align:start;padding:0 var(--pad);height:150px;position:relative;border-radius:0}
-.rw .x{font-size:30px;display:block}.rw span span{display:block;font-size:17px;margin-top:5px;font-weight:500}
-.rw img{height:136px;width:auto;align-self:end;margin-bottom:6px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));transition:transform .35s var(--ease);transform-origin:50% 100%}
-.rw:hover img{transform:scale(1.05)}
-.rw:focus-visible{outline-offset:-6px;outline-color:var(--t)}
-.det{background:var(--c);color:var(--t);padding:0 var(--pad) 34px;display:grid;gap:22px}
-.det .say{font-size:20px;line-height:1.42;font-weight:500;text-wrap:pretty}
-.fx{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:10px;border-block:2px solid currentColor;padding:14px 0 12px}
-.fx b{display:block;font-size:34px;line-height:1;letter-spacing:-.02em;-webkit-text-stroke:.018em currentColor}.fx span{font-size:16px;line-height:1.25;display:block;margin-top:5px}
-.how{font-size:20px;font-weight:700;line-height:1.3}
-.ing li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid color-mix(in srgb,currentColor 32%,transparent);font-size:18px;line-height:1.3}
-.ing b{white-space:nowrap}.det h3{font-size:24px;margin-bottom:4px}
+/* choose by need: the bottles stand on one shelf, the chosen one steps forward */
+.needs{padding:52px var(--pad) 46px;background:var(--white)}
+.needs .h p{font-size:18px;line-height:1.4;margin-top:10px;max-width:34ch}
+.rows{display:grid;grid-template-columns:repeat(5,1fr);gap:0 4px;margin-top:20px;position:relative}
+.rows::before{content:"";position:absolute;inset-inline:-6px;top:142px;height:6px;border-radius:3px;background:linear-gradient(90deg,#C99A4A,#F0D190 45%,#D2A655);box-shadow:0 8px 12px -4px rgba(60,40,0,.28)}
+.rw{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;border:0;background:none;color:var(--ink);padding:0;text-align:center;position:relative;min-width:0}
+.rw img{height:134px;width:auto;margin:8px auto 0;transform-origin:50% 100%;transition:transform .35s var(--ease);filter:drop-shadow(0 5px 5px rgba(0,0,0,.28))}
+.rw:hover img{transform:scale(1.04)}.rw[aria-pressed=true] img{transform:scale(1.08)}
+.rw span{display:block;margin-top:14px;padding-bottom:9px;font-size:15px;line-height:1.16;font-weight:600;letter-spacing:-.01em;min-height:61px;box-sizing:border-box}
+.rw[aria-pressed=true] span{font-weight:700}
+.rw::after{content:"";display:block;height:6px}.rw[aria-pressed=true]::after{height:6px;border-radius:3px;background:var(--c);width:78%}
+.det{margin-top:18px;border-radius:26px;background:color-mix(in srgb,var(--c) 11%,#fff);color:var(--ink);padding:18px 18px 20px;display:grid;grid-template-columns:1fr auto;gap:0 14px;align-items:center}
+.det .bts{--b:var(--c);--bt:var(--t)}.det .bigb{height:292px;width:auto;grid-column:2;grid-row:1;filter:drop-shadow(0 16px 13px rgba(0,0,0,.32));animation:pop .45s var(--ease)}
+.det .c1{grid-column:1;grid-row:1}.det h3{font-size:30px}.det .pn{font-size:18px;font-weight:500;margin-top:5px}
+.det .pr{font-size:50px;margin-top:14px}.det .fx{font-size:17px;line-height:1.4;font-weight:500;margin-top:8px}
+.det .c2{grid-column:1/-1;margin-top:14px}.det .say{font-size:18px;line-height:1.42}
+.how{font-size:18px;font-weight:700;line-height:1.35;margin-top:8px}
+.bts{display:grid;gap:10px}.det .bts{margin-top:14px}.det .act{min-height:58px}.det .act.o{min-height:52px;font-size:18px}
+.det .note{font-size:15px;line-height:1.45;margin-top:13px}
 .note{font-size:16px;line-height:1.5}
-.bts{display:grid;gap:10px}
-.det .bigb{display:none}.det .c1{display:grid;gap:20px}
+.ing li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent);font-size:17px;line-height:1.3}.ing b{white-space:nowrap}
+.det details{border:0;margin-top:4px}.det summary{min-height:48px;font-size:17px;padding:4px 0}
 
 /* the first step for whoever isn't ready to buy */
-.check{background:var(--leaf);color:#fff;padding:64px var(--pad) 60px;scroll-margin-top:0}
+.check{background:var(--leaf);color:#fff;scroll-margin-top:0}.ckb{padding:40px var(--pad) 54px}
 .check .p1{font-size:20px;line-height:1.45;margin-top:16px;max-width:34ch;font-weight:500}
-.who{display:flex;gap:16px;align-items:center;margin-top:26px}
-.who img{width:112px;height:124px;object-fit:cover;object-position:50% 20%;border-radius:18px}
-.who b{display:block;font-size:22px;line-height:1.15}.who span{font-size:16px;line-height:1.4;display:block;margin-top:5px}
+.doc{position:relative;margin:0;background:#0C1B3F;overflow:hidden}
+.doc img{width:100%;height:590px;object-fit:cover;object-position:50% 0}
+.doc figcaption{position:absolute;inset:auto 0 0;padding:74px var(--pad) 22px;background:linear-gradient(180deg,rgba(9,20,52,0),rgba(9,20,52,.8) 34%,#091434);color:#fff}
+.doc .nm2{display:block;font-size:min(10.2vw,46px);line-height:1;white-space:nowrap}.doc .nm2 small{font-size:.52em;letter-spacing:0}.doc p{font-size:18px;line-height:1.38;font-weight:500;margin-top:10px;max-width:36ch}
+.doc ul{display:grid;grid-template-columns:auto auto;justify-content:start;gap:7px 26px;margin-top:14px;padding-top:13px;border-top:3px solid var(--gold)}.doc li{font-size:16px;line-height:1.3;font-weight:600}
 .form{background:#fff;color:var(--ink);border-radius:22px;padding:22px 18px 20px;margin-top:26px;--b:var(--leaf);--bt:#fff}
 .form h3{font-size:26px}
 label.f{display:block;font-weight:600;margin-top:14px;font-size:17px}
@@ -180,6 +184,7 @@ details p{padding:0 0 18px;font-size:18px}
 @media (max-width:380px){.again .pics img:nth-last-child(2),.again .pics img:nth-child(2){height:120px}.again{padding-inline:14px}.again .pr{font-size:46px}}
 @media (max-width:759px) and (max-height:700px){.hero{--w:122px}.brand img{width:52px}.brand b{font-size:16px}.brand span span{font-size:14px}.hero h1{font-size:min(12vw,46px);margin-top:4px}.stage{margin-top:-46px}.pr{font-size:38px;margin-top:4px}.buy p{font-size:15px;margin-top:2px}.go{margin-top:8px;gap:6px}.go .act{min-height:50px;font-size:20px}.go .act.o{min-height:44px;font-size:17px}.hero .in{padding-bottom:12px}}
 @media (min-width:760px){.hero{--w:250px}.hero h1{font-size:88px}.stage{margin-top:-86px}}
+@media (min-width:600px) and (max-width:999px){.doc img{height:900px}.doc .nm2{font-size:60px}.rows::before{top:216px}.rw img{height:208px}.rw span{font-size:18px}.det .bigb{height:380px}.det .bts{grid-template-columns:1fr 1fr}.det{padding:28px 30px}}
 @media (min-width:1000px){
  .hero{--w:min(326px,calc((100vh - 200px)*.438))}
  .hero .in{max-width:1360px;grid-template-columns:minmax(0,1fr) var(--w) 236px;column-gap:44px;min-height:min(860px,calc(100vh - 62px));grid-template-rows:auto auto 1fr auto;padding:16px var(--pad) 32px}
@@ -190,17 +195,17 @@ details p{padding:0 0 18px;font-size:18px}
  .stage{grid-column:2;grid-row:2/5;margin:0;align-self:end}
  .buy{grid-column:3;grid-row:3/5;padding-bottom:6px}.buy .x{font-size:32px}.buy p{font-size:16px;margin-top:2px}.pr{font-size:62px;margin-top:4px}.old{padding-inline:max(var(--pad),calc((100vw - 1240px)/2));justify-content:flex-start;gap:24px;font-size:21px}
  .go{grid-column:1;grid-row:4;align-self:end;max-width:430px}.go .act{min-height:72px;font-size:27px}.go .act.o{min-height:58px;font-size:19px}
- .needs{padding-top:72px}.needs .h p{max-width:70ch}.needs .h{max-width:1408px;margin-inline:auto;padding-bottom:34px}
- .rows{display:flex;height:470px;max-width:none}
- .cv{display:none}.rw{flex:1;height:100%;grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:26px 22px 0;align-items:start;transition:flex .45s var(--ease)}
- .rw[aria-expanded=true]{flex:1.35}
- .rw .x{font-size:min(2.6vw,34px)}.rw img{height:296px;margin:0 auto 18px;align-self:end}
- .det{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:26px 64px;padding:44px max(var(--pad),calc((100vw - 1240px)/2)) 60px;align-items:start}
- .det .bigb{display:block;height:470px;width:auto;grid-row:1/3;filter:drop-shadow(0 24px 18px rgba(0,0,0,.4))}
- .det .say{font-size:25px}.fx b{font-size:46px}.fx{justify-content:start;gap:44px}
-.det .bts{grid-template-columns:auto auto;justify-content:start}
- .check{padding-block:92px}.check .in{display:grid;grid-template-columns:1.1fr 1fr;gap:0 84px;align-items:center}
- .check .p1{font-size:24px}.who img{width:210px;height:236px}.who b{font-size:30px}.who span{font-size:19px}.form{margin:0;padding:34px 32px}.form h3{font-size:32px}
+ .needs{padding-block:64px 64px}.needs .in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 56px;align-items:start}
+ .needs h2{font-size:min(5vw,70px)}.needs .h p{font-size:21px;margin-top:14px;max-width:38ch}
+ .rows{margin-top:34px;align-self:end;gap:0 10px}.rows::before{top:284px;height:8px}.rw img{height:272px;margin-top:12px}.rw span{font-size:19px;margin-top:22px;padding-bottom:12px;min-height:0}
+ #slot{grid-column:2;grid-row:1/3;align-self:stretch}.det{margin:0;height:100%;padding:30px 34px 26px;gap:0 26px;border-radius:32px;align-content:center}
+ .det .bigb{height:400px}.det h3{font-size:44px}.det .pn{font-size:22px}.det .pr{font-size:76px;margin-top:22px}.det .fx{font-size:20px;margin-top:12px}
+ .det .c2{margin-top:18px}.det .say{font-size:19px}.det .bts{grid-template-columns:1.25fr 1fr}.det .act{font-size:20px;padding-inline:12px}.det .act.o{font-size:17px}
+ .check{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr)}.doc img{height:100%;position:absolute;inset:0;object-position:50% 0}.doc{min-height:820px}
+ .doc figcaption{padding:110px 0 44px;padding-inline:max(var(--pad),calc((100vw - 1240px)/2)) 48px}.doc .nm2{font-size:min(4.3vw,68px)}.doc p{font-size:21px;margin-top:14px}.doc ul{margin-top:20px;padding-top:18px;gap:9px 44px}.doc li{font-size:19px}
+ .ckb{padding:64px max(var(--pad),calc((100vw - 1240px)/2)) 60px 64px;padding-inline:64px max(var(--pad),calc((100vw - 1240px)/2));align-self:center}
+ .check h2{font-size:min(4.3vw,62px)}.check .p1{font-size:21px;max-width:44ch}.form{padding:28px 30px 24px;margin-top:28px}.form h3{font-size:28px}
+ .fg{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.fg .f:first-child{grid-column:1/-1}.form .bts{grid-template-columns:1.35fr 1fr}.form .act{font-size:20px;padding-inline:14px}
  .order{padding-block:88px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:start;margin-top:26px}
  .ord{display:grid;grid-template-rows:auto 1fr}.ord .scene{grid-column:1;grid-row:1}.ord .sm{grid-column:1;grid-row:2}.ord .ch{grid-column:2;grid-row:1/3}.scene{height:380px;margin-top:0}.scene img{height:336px}.cols .q:first-child{margin-top:0}.opt{min-height:124px;padding:20px}.opt b{font-size:27px}.opt span{font-size:18px}
  .pick .r img{height:112px}.tl{margin-top:0}.tl .top img{height:240px}.tl .top b{font-size:68px}.yes{margin-top:0}
@@ -210,12 +215,31 @@ details p{padding:0 0 18px;font-size:18px}
  .tobr{padding-inline:max(var(--pad),calc((100vw - 1240px)/2));min-height:150px}.tobr .x{font-size:44px}
  .sf .in{grid-template-columns:auto 1fr 1.5fr;gap:48px;align-items:center}.bar{display:none}
 }
-@media (min-width:1000px) and (max-height:830px){.buy .x{font-size:25px}.buy p{font-size:15px;line-height:1.25}.pr{font-size:42px;margin-top:2px}.dl{margin-top:2px}.go .act{min-height:60px;font-size:23px}.go .act.o{min-height:50px}.go .l2{font-size:20px}.rows{height:420px}.rw img{height:250px}}
+@media (min-width:1000px) and (max-height:830px){.buy .x{font-size:25px}.buy p{font-size:15px;line-height:1.25}.pr{font-size:42px;margin-top:2px}.dl{margin-top:2px}.go .act{min-height:60px;font-size:23px}.go .act.o{min-height:50px}.go .l2{font-size:20px}.rw img{height:210px}.rows::before{top:222px}.det .bigb{height:340px}}
+
+/* colour version 1 */
+:root{--ink:#07303B;--air:#EEF9F7;--sprout:#DDF3B6;--leaf:#2C8445;--line:#BFDDD9;--gold:#F3CB78;--act:#BE1030;--actt:#fff;--sel:#07707E;--bd:#5F8E93;--hc:#07303B;--lt:#FFF7E8;}
+[data-p=memo]{--c:#C1112F;--hi:#EC4152;--lo:#980A28;--t:#FFF7E8;--b:#FFD27A;--bt:#3B0710}
+[data-p=mag]{--c:#7FCFE2;--hi:#C9F0F6;--lo:#4FB2CC;--t:#07303B;--b:#07303B;--bt:#fff}
+[data-p=gaba]{--c:#F2BD3C;--hi:#FFE08A;--lo:#E0A01F;--t:#2E1D02;--b:#3A2403;--bt:#fff}
+[data-p=mega]{--c:#C1147A;--hi:#EA4FA6;--lo:#960C61;--t:#FFF3F9;--b:#FFE3A8;--bt:#3D0427}
+[data-p=phyto]{--c:#27804A;--hi:#5DBB5A;--lo:#17663F;--t:#F8FFF2;--b:#FFE08A;--bt:#0D3A24}
+.hero{color:var(--hc);background:radial-gradient(60% 46% at 88% 4%,#F6FCD6 0,rgba(214,242,150,.85) 38%,transparent 100%),radial-gradient(70% 60% at 8% 12%,#5BD6DB 0,rgba(91,214,219,.6) 45%,transparent 100%),linear-gradient(180deg,#B9EDEE,#E6F8EF 62%)}.buy,.go{color:var(--lt)}
+.stage::before{content:"";position:absolute;z-index:-1;left:50%;top:46%;width:215%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.42) 38%,transparent);pointer-events:none}
+#bg{filter:drop-shadow(0 12px 14px rgba(50,0,12,.42))}
+.scene,.tl,.again,.bub .t,.pick .r button{background:radial-gradient(70% 90% at 50% 60%,var(--hi),transparent),linear-gradient(180deg,var(--c),var(--lo))}
+.tl,.again,.bub .t{background:radial-gradient(48% 90% at 88% 40%,var(--hi),transparent 90%),linear-gradient(260deg,var(--c),var(--lo))}
+.order,.bar,.form{--b:var(--act);--bt:var(--actt)}
+.act:not(.o){background:linear-gradient(180deg,color-mix(in srgb,var(--b) 88%,#fff),var(--b) 55%);box-shadow:0 10px 22px -10px color-mix(in srgb,var(--b) 70%,#300)}
+.old b,.act.k{background:var(--act);color:var(--actt)}
+.opt{background:#fff;box-shadow:inset 0 0 0 2px var(--bd)}.opt[aria-checked=true]{background:var(--sel);box-shadow:inset 0 0 0 2px var(--sel)}
+label.f input,label.f select,.date input{border-color:var(--bd)}.lead2 dl div{border-color:var(--line)}
+.check{background:radial-gradient(70% 90% at 92% 0,#E4FBD0 0,transparent 100%),linear-gradient(200deg,#9BE7E6,#3FC6CE);color:#07303B}.tobr{background:linear-gradient(90deg,#BE1030,#8E0726)}.needs,.order{background:#fff}.clinic,.sf{background:#EEF9F7}.old{background:#D9F2A6}
 </style>
 </head>
 <body data-p="memo">
 <header class="hero" id="hero">
- <svg aria-hidden="true"><defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#C99A4A"/><stop offset=".45" stop-color="#F0D190"/><stop offset="1" stop-color="#D2A655"/></linearGradient></defs><path id="bf" fill="#A71530"/><path id="bg" fill="url(#fg)"/></svg>
+ <svg aria-hidden="true"><defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#C98F2E"/><stop offset=".45" stop-color="#FFE7A6"/><stop offset="1" stop-color="#E2B04A"/></linearGradient><linearGradient id="ff" x1="0" x2="1" y1="0" y2=".6"><stop offset="0" stop-color="#8E0726"/><stop offset=".5" stop-color="#D4163A"/><stop offset="1" stop-color="#A80B2B"/></linearGradient></defs><path id="bf" fill="url(#ff)"/><path id="bg" fill="url(#fg)"/></svg>
  <div class="in">
   <div class="brand"><a href="#hero"><img src="img/logo-clean.png" width="441" height="407" alt="הלוגו של המרכז לריפוי טבעי, בריאות באטמוספירה חדשה"><span><b>המרכז לריפוי טבעי</b><span>ד״ר יצחק אלדרי N.D, מודיעין</span></span></a>
   <nav aria-label="ראשי"><a href="#needs">הפורמולות</a><a href="#check">בדיקה ראשונית</a><a href="#order">הזמנה</a><a href="#clinic">המרכז</a></nav></div>
@@ -230,23 +254,23 @@ details p{padding:0 0 18px;font-size:18px}
 <main>
 <button type="button" class="old" id="old"><span>כבר הזמנתם פעם?</span><b>להזמין שוב</b></button>
 <section class="needs" id="needs" aria-labelledby="hn">
- <div class="h"><h2 id="hn">מה חשוב לכם עכשיו?</h2><p>בוחרים, ורואים מה יש בפנים, איך לוקחים ולכמה זמן זה מספיק.</p></div>
- <div class="rows" id="rows"></div><div id="slot"></div>
+ <div class="in"><div class="h"><h2 id="hn">מה חשוב לכם עכשיו?</h2><p>בוחרים, ורואים מה יש בפנים, איך לוקחים ולכמה זמן זה מספיק.</p></div>
+ <div class="rows" id="rows" role="group" aria-labelledby="hn"></div><div id="slot" aria-live="polite"></div></div>
 </section>
 
-<section class="check" id="check" aria-labelledby="hk"><div class="in">
- <div><h2 id="hk">לא בטוחים מה מתאים? קודם בודקים</h2>
+<section class="check" id="check" aria-labelledby="hk">
+ <figure class="doc"><img src="img/doctor.webp" width="800" height="880" alt="ד״ר יצחק אלדרי, מחייך, בחליפה כחולה" loading="lazy"><figcaption><b class="x nm2">ד״ר יצחק אלדרי <small>N.D</small></b><p>שיטת האבחון שפיתח משלבת קריאת לשון, ועל בסיסה הוא רוקח פורמולות צמחים בהתאמה אישית.</p><ul><li>מעל 20 שנות ניסיון קליני</li><li>נטורופת מוסמך N.D</li><li>אבחון לשון קליני</li><li>דיקור סיני</li></ul></figcaption></figure>
+ <div class="ckb"><h2 id="hk">לא בטוחים מה מתאים? קודם בודקים</h2>
  <p class="p1">שולחים צילום של הלשון, וד״ר אלדרי חוזר עם כיוון ראשוני והמלצה להמשך. ללא עלות וללא התחייבות.</p>
- <div class="who"><img src="img/doctor.webp" width="800" height="880" alt="ד״ר יצחק אלדרי" loading="lazy"><div><b>ד״ר יצחק אלדרי N.D</b><span>נטורופת, עם למעלה מ-20 שנות ניסיון קליני</span></div></div></div>
  <div class="form" id="form"><form autocomplete="off"><h3>לבדיקה ראשונית, חינם</h3>
-  <label class="f">מה חשוב לכם?<select id="lq"></select></label>
+  <div class="fg"><label class="f">מה חשוב לכם?<select id="lq"></select></label>
   <label class="f">שם<input id="ln" type="text"></label>
-  <label class="f">טלפון<input id="lp" type="tel" inputmode="tel" dir="ltr" style="text-align:right"></label>
+  <label class="f">טלפון<input id="lp" type="tel" inputmode="tel" dir="ltr" style="text-align:right"></label></div>
   <div class="bts"><button type="button" class="act" id="lw">להמשיך לצילום בוואטסאפ</button><button type="button" class="act o" id="lc">שיחזרו אליי</button></div>
   <p class="note">כיוון ראשוני אינו אבחון רפואי ואינו מחליף רופא.</p></form>
   <div class="lead2" id="lead2" hidden aria-live="polite"><h3>ככה הפנייה מגיעה לד״ר אלדרי</h3><dl><div><dt>שם</dt><dd id="d1"></dd></div><div><dt>טלפון</dt><dd id="d5" dir="ltr"></dd></div><div><dt>מחפשים</dt><dd id="d2"></dd></div><div><dt>הבקבוק שראו</dt><dd id="d3"></dd></div><div><dt>רוצים</dt><dd id="d4"></dd></div></dl><p class="note" style="margin-top:10px">זו הצעה למסך חדש. בהדמיה שום פרט לא נשמר ולא נשלח.</p></div>
- </div>
-</div></section>
+ </div></div>
+</section>
 
 <section class="order" id="order" aria-labelledby="ho"><div class="in">
  <div class="scr" id="sA"><h2 id="ho" tabindex="-1">ההזמנה שלכם</h2>
@@ -304,15 +328,13 @@ function band(){var H=$("hero").getBoundingClientRect(),r=$("hb").getBoundingCli
 band();addEventListener("resize",band);addEventListener("load",band);if(d.fonts)d.fonts.ready.then(band);
 
 /* choose by need: the answer opens right under the row that was tapped */
-$("rows").innerHTML=K.map(function(k){return'<button type="button" class="rw" data-p="'+k+'" aria-expanded="false" aria-controls="det"><span><b class="x">'+P[k].n+'</b><span>'+nm(k)+", 150 ₪</span></span><svg class=\"cv\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 9l7 7 7-7\"/></svg>"+im(k)+"</button>"}).join("");
-var det=d.createElement("div");det.className="det";det.id="det";
-function view(k,quiet){S.view=k;if(!quiet&&S.on&&k!=S.first)S.on=0;all(".rw").forEach(function(b){b.setAttribute("aria-expanded",b.dataset.p==k)});var p=P[k];det.dataset.p=k;
- det.innerHTML=im(k,"bigb")+'<div class="c1"><p class="say">'+p.s+'</p><div class="fx"><div><b>150 ₪</b><span>לבקבוק</span></div><div><b>'+p.c+"</b><span>"+p.k+"</span></div><div><b>"+p.D+"</b><span>ימים בבקבוק</span></div></div><p class=\"how\">"+p.u+'</p><p class="note" style="margin-top:-12px">משלוח 55 ₪ או איסוף חינם מהמרכז</p><div class="bts"><button type="button" class="act" id="detGo"><span>להזמין '+nm(k)+'</span></button><button type="button" class="act o" id="detAsk">לבדוק קודם אם מתאים</button></div></div><div><h3>מה יש בפנים</h3><ul class="ing">'+p.i.map(function(x){return"<li><span>"+x[0]+"</span>"+(x[1]?"<b>"+x[1]+"</b>":"")+"</li>"}).join("")+'</ul><p class="note" style="margin-top:14px">'+(p.w?"<b>חשוב לדעת:</b> "+p.w+" ":"")+"בהיריון, בהנקה או בנטילת תרופות מתייעצים קודם עם רופא.</p></div>";
- var row=d.querySelector('.rw[data-p="'+k+'"]');if(wide.matches)$("slot").appendChild(det);else row.after(det);
- $("detGo").onclick=function(){order(k)};$("detAsk").onclick=function(){$("lq").value=k;$("check").scrollIntoView()};if(!quiet){$("lq").value=k;S.seen=k}watch();
- if(!quiet&&!wide.matches){var y=row.getBoundingClientRect().top+scrollY;scrollTo({top:y,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}}
-function shut(){det.remove();all(".rw").forEach(function(b){b.setAttribute("aria-expanded",false)});watch()}
-all(".rw").forEach(function(b){b.onclick=function(){if(!wide.matches&&b.getAttribute("aria-expanded")=="true")shut();else view(b.dataset.p)}});
+$("rows").innerHTML=K.map(function(k){return'<button type="button" class="rw" data-p="'+k+'" aria-pressed="false">'+im(k)+"<span>"+P[k].n+"</span></button>"}).join("");
+var det=d.createElement("div");det.className="det";det.id="det";$("slot").appendChild(det);
+function view(k,quiet){S.view=k;if(!quiet&&S.on&&k!=S.first)S.on=0;all(".rw").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.p==k)});var p=P[k];det.dataset.p=k;
+ det.innerHTML='<div class="c1"><h3>'+p.n+'</h3><p class="pn">'+nm(k)+'</p><b class="pr">150<small>₪</small></b><p class="fx">'+p.c+" "+p.k+", ל-"+p.D+' ימים.<br>משלוח 55 ₪ או איסוף חינם</p></div>'+im(k,"bigb")+'<div class="c2"><p class="say">'+p.s+'</p><p class="how">'+p.u+'</p><div class="bts"><button type="button" class="act" id="detGo"><span>להזמין '+nm(k)+'</span></button><button type="button" class="act o" id="detAsk">לבדוק קודם אם מתאים</button></div><p class="note">'+(p.w?"<b>חשוב לדעת:</b> "+p.w+" ":"")+'בהיריון, בהנקה או בנטילת תרופות מתייעצים קודם עם רופא.</p><details><summary>מה יש בפנים</summary><ul class="ing">'+p.i.map(function(x){return"<li><span>"+x[0]+"</span>"+(x[1]?"<b>"+x[1]+"</b>":"")+"</li>"}).join("")+"</ul></details></div>";
+ $("detGo").onclick=function(){order(k)};$("detAsk").onclick=function(){$("lq").value=k;$("form").scrollIntoView({block:"center"})};if(!quiet){$("lq").value=k;S.seen=k}watch();
+ if(!quiet&&!wide.matches){var y=$("rows").getBoundingClientRect().top;if(y>90||y<-20)scrollTo({top:scrollY+y-14,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}}
+all(".rw").forEach(function(b){b.onclick=function(){view(b.dataset.p)}});
 
 /* the lead */
 $("lq").innerHTML=K.map(function(k){return'<option value="'+k+'">'+P[k].n+"</option>"}).join("");$("lq").innerHTML='<option value="">עוד לא יודעים</option>'+$("lq").innerHTML;$("lq").value="";
@@ -361,12 +383,12 @@ function bar(){var o=on($("sA"));$("bt").textContent=(o||S.on?total():150)+" ₪
 var seen={},io;function watch(){if(!("IntersectionObserver"in window))return;if(io)io.disconnect();seen={};io=new IntersectionObserver(function(e){e.forEach(function(x){seen[x.target.id]=x.isIntersecting});upd()},{rootMargin:"-12px 0px -70px"});["hero","detGo","check","toB","sB","sC","sR","tobr"].forEach(function(i){if($(i))io.observe($(i))})}
 function upd(){var h=false;for(var i in seen)h=h||seen[i];bar();$("bar").classList.toggle("on",!h)}addEventListener("scroll",function(){if($("bar").classList.contains("on"))bar()},{passive:true});
 if(location.hash=="#again")setTimeout(function(){go("sR")},60);
-if(wide.matches)view("memo",1);else shut();wide.addEventListener("change",function(){view(S.view,1)});draw();
-window.ELD={S:S,go:go,draw:draw,view:view,shut:function(){if(wide.matches)view("memo",1);else shut()},refill:refill,lead:lead,set:function(o){for(var k in o)S[k]=o[k];S.start=null;draw()},opt:function(v){$("opt").checked=v;refill()}};
+view("memo",1);draw();
+window.ELD={S:S,go:go,draw:draw,view:view,shut:function(){view("memo",1)},refill:refill,lead:lead,set:function(o){for(var k in o)S[k]=o[k];S.start=null;draw()},opt:function(v){$("opt").checked=v;refill()}};
 })();
 window.K3={who:"המרכז לריפוי טבעי",tour:[
 {sel:"#heroBuy",h:"מי אתה, מה זה וכמה זה עולה",p:"המחיר נקי ובמקום אחד. היום בטלפון, כפתור הוואטסאפ צף מעל שם המוצר והמחיר. את התמונה בניתי מחדש מתוך הבקבוק והתווית שלך."},
-{sel:"#rows",h:"הלקוח בוחר לפי מה שחשוב לו",p:"לא כולם מכירים את שמות המוצרים. כאן בוחרים צורך, ומיד רואים מה יש בפנים, איך לוקחים ולכמה ימים זה מספיק.",before:function(){ELD.shut()}},
+{sel:"#needs .in",h:"הלקוח בוחר לפי מה שחשוב לו",p:"לא כולם מכירים את שמות המוצרים. כאן בוחרים צורך, ומיד רואים מה יש בפנים, איך לוקחים ולכמה ימים זה מספיק.",before:function(){ELD.shut()}},
 {sel:"#form",h:"מי שלא מוכן לקנות משאיר לך פרטים",p:"הבדיקה הראשונית החינמית שלך כבר קיימת באתר. כאן היא הופכת לצעד הראשון, ואתה מקבל שם, טלפון ומה הם מחפשים."},
 {sel:"#way",h:"בלי הפתעות בסוף",p:"היום מחיר המשלוח מופיע רק בסל, והאיסוף החינמי לא מופיע בחנות. כאן שניהם מופיעים לפני שממשיכים.",before:function(){ELD.go("sA",1);ELD.set({first:"memo",second:"gaba",q:2,w:"self"})}},
 {sel:"#refill",h:"והם חוזרים בזמן",p:"כל בקבוק יודע לכמה ימים הוא מספיק. התזכורת יוצאת מספיק מוקדם כדי שגם המשלוח יגיע בזמן, ובלחיצה אחת אותה הזמנה מוכנה שוב. זה מסך חדש שאני מציע לך.",before:function(){ELD.set({first:"memo",second:"memo",q:1,w:"ship"});ELD.go("sC",1);ELD.opt(true)}}
