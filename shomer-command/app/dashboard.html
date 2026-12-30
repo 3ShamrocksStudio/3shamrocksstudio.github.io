@@ -435,11 +435,12 @@ body.emg .c-map{animation:emgIn .22s cubic-bezier(.2,.8,.3,1)}
 /* before and after: the group chat today, the board tomorrow */
 .ofr-vs{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;margin-top:18px}
 .ofr-vs figure{display:flex;flex-direction:column}
-.ofr-vs .pic{position:relative;height:132px;overflow:hidden;border-radius:3px}
+.ofr-vs .pic{position:relative;height:150px;overflow:hidden;border-radius:3px}
 .ofr-vs figcaption{margin-top:8px;font-size:15px;line-height:1.4;color:#cfd9ee}
 .ofr-vs figcaption b{color:#fff;font-weight:800}
 .ofr-chat{background:#cfd4dd;padding:9px 10px;display:flex;flex-direction:column;gap:5px;justify-content:flex-end}
 .ofr-chat span{align-self:flex-start;max-width:92%;background:#eef0f4;color:#5a6373;border-radius:2px 9px 9px 9px;padding:3px 9px;font-size:13.5px;line-height:1.35}
+.ofr-chat em{position:absolute;top:0;inset-inline:0;height:24px;padding:0 10px;background:#5b6a7d;color:#fff;font:700 13px/24px var(--font)}
 .ofr-chat span.cry{color:#1c2433;background:#fff;font-weight:700}
 .ofr-map{background:#24385f url(../assets/shots/dash-sos.webp) no-repeat;background-size:1080px auto;background-position:-652px -318px}
 .ofr-map i{position:absolute;inset-inline:10px;top:10px;height:46px;border-radius:3px;border:1px solid rgba(239,72,83,.8);background:url(../assets/shots/dash-sos.webp) no-repeat;background-size:1500px auto;background-position:right -640px top -272px}
@@ -499,7 +500,7 @@ body.emg .c-map{animation:emgIn .22s cubic-bezier(.2,.8,.3,1)}
  .ofr-bar b{display:block;font-size:19px;font-weight:900;color:#fff}
  .ofr-bar .ofr-go{flex:1;margin:0;min-height:52px;font-size:18px}
 }
-@media(max-width:520px){.ofr-vs{grid-template-columns:1fr;gap:16px}.ofr-vs .pic{height:140px}}
+@media(max-width:520px){.ofr-vs{grid-template-columns:1fr;gap:16px}.ofr-vs .pic{height:152px}}
 @media(prefers-reduced-motion:reduce){.ofr-go{transition:none}}
 </style>
 <style id="acct-css">
@@ -2848,9 +2849,9 @@ function openAccount(){
   +'<button type="button" class="ofr-x" aria-label="סגירה" onclick="closeAccount()">✕</button>'
   +'<div class="ofr-in"><div class="ofr-main">'
   +'<h2 id="ofr-t">כשתושב לוחץ SOS, גם אתם יודעים</h2>'
-  +'<p class="ofr-lede">השומרים שבחר מקבלים את המיקום החי שלו, ואצלכם האירוע מופיע על המפה: סוג, שעה ואזור.</p>'
+  +'<p class="ofr-lede">השומרים שבחר מקבלים את המיקום החי שלו, ואצלכם האירוע עולה על המפה.</p>'
   +'<div class="ofr-vs">'
-  +'<figure><div class="pic ofr-chat" aria-hidden="true"><span>מישהו מכיר אינסטלטור?</span><span class="cry">אבא נפל, צריך עזרה</span><span>האסיפה מחר ב־20:00</span><span class="ofr-tag">דוגמה</span></div>'
+  +'<figure><div class="pic ofr-chat" aria-hidden="true"><em>קבוצת היישוב</em><span>מי לוקח מחר לחוג?</span><span>מישהו מכיר אינסטלטור?</span><span class="cry">אבא נפל, צריך עזרה</span><span>האסיפה מחר ב־20:00</span><span class="ofr-tag">דוגמה</span></div>'
   +'<figcaption><b>היום</b> הקריאה נבלעת בקבוצת הוואטסאפ, ולרבש"צ אין תמונה אחת ברורה.</figcaption></figure>'
   +'<figure><div class="pic ofr-map" role="img" aria-label="מתוך הלוח במצב הדגמה: קריאת SOS ברשימת האירועים ונקודה אדומה על המפה"><i></i><span class="ofr-tag">הדגמה</span></div>'
   +'<figcaption><b>עם הלוח</b> רואים אותה על מפה אחת, ומטפלים בה עד שמסמנים "טופל".</figcaption></figure>'
