@@ -446,8 +446,8 @@ body.emg .c-map{animation:emgIn .22s cubic-bezier(.2,.8,.3,1)}
 .ofr-chat span.cry{color:#1c2433;background:#fff;font-weight:700}
 .ofr-map{background:#1d3a6d}
 .ofr-map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.ofr-map span.ev{position:absolute;inset-inline:10px;top:10px;display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:3px;background:var(--navy-0);border-inline-start:4px solid var(--bad);color:#fff;font-size:15px;font-weight:800;line-height:1.2}
-.ofr-map .ev small{font-size:13px;font-weight:500;color:#cfd9ee}
+.ofr-map span.ev{position:absolute;left:10px;right:10px;top:10px;box-sizing:border-box;padding:8px 11px;border-radius:3px;background:var(--navy-0);border-inline-start:4px solid var(--bad);color:#fff;font-size:15px;font-weight:800;line-height:1.2}
+.ofr-map .ev small{margin-inline-start:7px;font-size:13px;font-weight:500;color:#cfd9ee}
 .ofr-tag{position:absolute;bottom:8px;inset-inline-end:8px;background:#B01220;color:#fff;font-size:13px;font-weight:800;line-height:1;padding:5px 8px;border-radius:2px}
 .ofr-chat span.ofr-tag{align-self:auto;max-width:none;background:#3c4759;color:#fff;border-radius:2px;padding:5px 8px;font-size:13px;line-height:1}
 .ofr-fit{display:grid;grid-template-columns:1fr 1.25fr;gap:0 18px;margin-top:16px!important}
@@ -2856,7 +2856,7 @@ function openAccount(){
   +'<button type="button" class="ofr-x" aria-label="סגירה" onclick="closeAccount()">✕</button>'
   +'<div class="ofr-in" role="region" aria-label="הצעת הפיילוט" tabindex="0"><div class="ofr-main">'
   +'<h2 id="ofr-t">תושב לוחץ SOS, ואצלכם זה עולה על המפה</h2>'
-  +'<p class="ofr-lede">'+SH+' Command הוא לוח הבקרה של היישוב: סוג האירוע, שעה ואזור, בלי שמות. השומרים שהתושב בחר מקבלים את המיקום החי שלו.</p>'
+  +'<p class="ofr-lede"><bdi>SH✡MER Command</bdi> הוא לוח הבקרה של היישוב: סוג האירוע, שעה ואזור, בלי שמות. השומרים שהתושב בחר מקבלים את המיקום החי שלו.</p>'
   +'<div class="ofr-vs">'
   +'<figure><div class="pic ofr-chat" aria-hidden="true"><em>קבוצת היישוב</em><span>מי לוקח מחר לחוג?</span><span>מישהו מכיר אינסטלטור?</span><span class="cry">אבא נפל, צריך עזרה</span><span>האסיפה מחר ב־20:00</span><span class="ofr-tag">דוגמה</span></div>'
   +'<figcaption><b>היום</b> קריאה לעזרה עלולה להיבלע בקבוצת הוואטסאפ, ולרבש"צ אין תמונה אחת ברורה.</figcaption></figure>'
