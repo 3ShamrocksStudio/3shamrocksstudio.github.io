@@ -201,9 +201,9 @@
         <form id="f2" novalidate>
           <div class="grid2">
             <div class="field"><label for="org">שם הקהילה / היישוב <span class="req">*</span></label><input class="input" id="org" name="org" required autocomplete="organization"></div>
-            <div class="field"><label for="payer">הגוף המשלם (על שמו החשבונית) <span class="req">*</span></label><input class="input" id="payer" name="payer" required placeholder="למשל: ועד מקומי ..."></div>
-            <div class="field"><label for="taxid">ח.פ. / ע.מ. <small>(לא חובה)</small></label><input class="input ltr" id="taxid" name="taxid" inputmode="numeric" maxlength="12"></div>
-            <div class="field"><label for="residents">מספר תושבים, בערך <span class="req">*</span></label><input class="input ltr" id="residents" name="residents" inputmode="numeric" required maxlength="7"></div>
+            <div class="field" data-lic><label for="payer">הגוף המשלם (על שמו החשבונית) <span class="req">*</span></label><input class="input" id="payer" name="payer" required placeholder="למשל: ועד מקומי ..."></div>
+            <div class="field" data-lic><label for="taxid">ח.פ. / ע.מ. <small>(לא חובה)</small></label><input class="input ltr" id="taxid" name="taxid" inputmode="numeric" maxlength="12"></div>
+            <div class="field" data-lic><label for="residents">מספר תושבים, בערך <span class="req">*</span></label><input class="input ltr" id="residents" name="residents" inputmode="numeric" required maxlength="7"></div>
             <div class="full" id="tierhint" hidden></div>
             <label class="check full" id="credit-row" hidden><input type="checkbox" id="c-credit"><span>כבר עשינו פיילוט "קהילה שומרת". לקזז <bdi>₪2,500</bdi> מהחיובים הראשונים. <small>(נאמת מול ההזמנה הקודמת)</small></span></label>
             <div class="field"><label for="name">שם איש הקשר <span class="req">*</span></label><input class="input" id="name" name="name" required autocomplete="name"></div>
@@ -301,9 +301,9 @@
   var $=function(id){return document.getElementById(id);};
   var P=SC.PLANS, ils=SC.ils;
   var INCL={
-    pilot:['הטמעה: הדרכה לרבש"צ ולשומרים הראשונים','לוח בקרה לכל 90 הימים','הודעה לקבוצת היישוב, פוסטר ומדריך','תרגיל SOS מתואם, דוח כל שבועיים, סיכום ביום ה־90','האפליקציה חינם לכל התושבים'],
-    lic:['לוח בקרה: מפת SOS, בלי שמות','האפליקציה חינם לכל התושבים','חומרי הטמעה ותרגיל SOS מתואם אחד בשנה','תמיכה ישירה מדייב'],
-    council:['לוח בקרה לכל יישוב, ולוח נוסף למועצה','האפליקציה חינם לכל התושבים','הטמעה וחומרים לכל היישובים','תשלום מול הזמנת רכש וחשבונית מס']
+    pilot:['לוח בקרה לצוות הביטחון, לכל 90 הימים','הדרכה ותרגיל SOS אצלכם ביישוב','הודעה ופוסטר לתושבים, והאפליקציה חינם לכולם','דוח כל שבועיים ופגישת סיכום'],
+    lic:['לוח בקרה: מפת SOS, בלי שמות','האפליקציה חינם לכל התושבים','חומרי הטמעה ותרגיל SOS מתואם אחד בשנה','תמיכה ישירה מדייב מרקוביץ׳'],
+    council:['לוח בקרה לכל יישוב, ולוח למועצה שמציג קריאות עד 18 ק״מ ממרכז שטח המועצה','האפליקציה חינם לכל התושבים','הטמעה וחומרים לכל היישובים','תשלום מול הזמנת רכש וחשבונית מס']
   };
   var MAXRES={s:1000,m:5000,l:10000};
   function mo(k){ return 'לחודש · או '+ils(P[k].price)+' לשנה'; }
@@ -372,10 +372,12 @@
     hideAll();
     var council=(n==='q');
     $('stepper').hidden=council;
-    $('h1').innerHTML=council?'הצעת מחיר · <span class="sh">SH<i>✡</i>MER Command</span>':'בקשה ל־<span class="sh">SH<i>✡</i>MER Command</span>';
-    $('sub').textContent=council?'דקה אחת, והצעה מסודרת להדפסה בידיים שלכם.':'שלוש דקות. מקבלים הצעת מחיר במייל, ורק אז מחליטים.';
+    $('h1').innerHTML=council?'הצעת מחיר · <span class="sh">SH<i>✡</i>MER Command</span>':(plan==='pilot'?'הצעה לפיילוט ב־':'בקשה ל־')+'<span class="sh">SH<i>✡</i>MER Command</span>';
+    $('sub').textContent=council?'דקה אחת, והצעה מסודרת להדפסה בידיים שלכם.':plan==='pilot'?'קריאה לעזרה לא צריכה ללכת לאיבוד בוואטסאפ. ארבעה פרטים, והצעה מסודרת מגיעה במייל בתוך יום עסקים.':'שלוש דקות. מקבלים הצעת מחיר במייל, ורק אז מחליטים.';
     if(council){ plan='council'; $('sq').hidden=false; summary(); SC.track('checkout_step',{n:'quote'}); return; }
-    step=n; $('s'+n).hidden=false; stepper(n); $('credit-row').hidden=(plan==='pilot'); summary();
+    step=n; $('s'+n).hidden=false; stepper(n); $('credit-row').hidden=(plan==='pilot');
+    /* a pilot offer needs only who and where: payer, tax id and residents are asked for a licence */
+    document.querySelectorAll('[data-lic]').forEach(function(x){ x.hidden=(plan==='pilot'); }); summary();
     if(n===3) $('s3-sub').textContent=pname()+' · '+$('org').value.trim();
     SC.track('checkout_step',{n:n,plan:plan});
     if(window.scrollY>200) window.scrollTo({top:0,behavior:'smooth'});
@@ -404,24 +406,24 @@
     }
   }
   $('residents').addEventListener('input',tierHint);
-  $('f2').addEventListener('submit',function(e){ e.preventDefault(); if(val('f2',['org','payer','residents','name','email','phone'],'e2')) go(3); });
+  $('f2').addEventListener('submit',function(e){ e.preventDefault(); if(val('f2',plan==='pilot'?['org','name','email','phone']:['org','payer','residents','name','email','phone'],'e2')) go(3); });
 
   function credit(){ return (plan!=='pilot'&&plan!=='council'&&$('c-credit').checked)?SC.PILOT_CREDIT:0; }
   $('c-credit').addEventListener('change',summary);
   function order(){
     var cr=credit(), monthly=lic()&&period==='month', list=monthly?P[plan].month:P[plan].price, v=SC.withVat(monthly?list:list-cr);
-    return {plan:plan, period:lic()?period:'once', plan_name:pname(), org:$('org').value.trim(), payer:$('payer').value.trim(), tax_id:$('taxid').value.trim(),
+    return {plan:plan, period:lic()?period:'once', plan_name:pname(), org:$('org').value.trim(), payer:$('payer').value.trim()||$('org').value.trim(), tax_id:$('taxid').value.trim(),
       residents:+$('residents').value.replace(/\D/g,''), contact:$('name').value.trim(), role:$('role').value, email:$('email').value.trim(), phone:$('phone').value.trim(),
       list_price:list, credit:cr, amount_net:v.net, vat:v.vat, total:v.total, currency:'ILS'};
   }
   /* short on purpose: some mail apps on Windows cut a mail link at about 2,000 characters, and each Hebrew letter takes 6 */
   function orderMail(o){
-    return P[o.plan].short+(o.period==='month'?', חודשי':o.period==='year'?', שנתי':'')+(o.credit?', אחרי פיילוט':'')+': '+ils(o.amount_net)+' + מע"מ\nקהילה: '+o.org+'\nמשלם: '+o.payer+(o.tax_id?' ('+o.tax_id+')':'')+'\nתושבים: '+o.residents+'\nשם: '+o.contact+', '+o.role+'\n'+o.email+'\n'+o.phone+'\n';
+    return P[o.plan].short+(o.period==='month'?', חודשי':o.period==='year'?', שנתי':'')+(o.credit?', אחרי פיילוט':'')+': '+ils(o.amount_net)+' + מע"מ\nקהילה: '+o.org+'\nמשלם: '+o.payer+(o.tax_id?' ('+o.tax_id+')':'')+(o.residents?'\nתושבים: '+o.residents:'')+'\nשם: '+o.contact+', '+o.role+'\n'+o.email+'\n'+o.phone+'\n';
   }
   function orderText(o){
     var m=o.period==='month';
     return 'בקשה להצעת מחיר · SH✡MER Command\n\nתוכנית: '+o.plan_name+(m?'\nחיוב: חודשי בהוראת קבע, ביטול בכל עת':o.period==='year'?'\nחיוב: שנתי מראש':'')+(o.credit?'\nקיזוז פיילוט: '+ils(-o.credit)+(m?' מהחיובים הראשונים':''):'')+'\nמחיר לפני מע"מ'+(m?' לחודש':'')+': '+ils(o.amount_net)+'\nמע"מ 18%: '+ils(o.vat)+'\nסה"כ'+(m?' לחודש':'')+': '+ils(o.total)
-      +'\n\nקהילה: '+o.org+'\nגוף משלם: '+o.payer+(o.tax_id?' ('+o.tax_id+')':'')+'\nמספר תושבים: '+o.residents.toLocaleString('en-US')
+      +'\n\nקהילה: '+o.org+'\nגוף משלם: '+o.payer+(o.tax_id?' ('+o.tax_id+')':'')+(o.residents?'\nמספר תושבים: '+o.residents.toLocaleString('en-US'):'')
       +'\nאיש קשר: '+o.contact+' · '+o.role+'\nאימייל: '+o.email+'\nטלפון: '+o.phone+'\n';
   }
   $('pay').addEventListener('click',function(){
@@ -432,7 +434,7 @@
     SC.startPayment(o).then(function(r){
       if(r!=='placeholder'){ free(); return; }
       return SC.sendRequest({kind:o.plan==='pilot'?'pilot':'licence',name:o.contact,org:o.org,role:o.role,email:o.email,phone:o.phone,
-        notes:o.plan_name+' · '+ils(o.total)+' כולל מע"מ · משלם: '+o.payer+' · תושבים: '+o.residents+(o.credit?' · קיזוז פיילוט '+ils(o.credit):'')}).then(function(saved){ free();
+        notes:o.plan_name+' · '+ils(o.total)+' כולל מע"מ · משלם: '+o.payer+(o.residents?' · תושבים: '+o.residents:'')+(o.credit?' · קיזוז פיילוט '+ils(o.credit):'')}).then(function(saved){ free();
       if(saved){ $('soon-h').textContent='הבקשה התקבלה'; $('soon-p').textContent='דייב מרקוביץ׳ יחזור אליכם בתוך יום עסקים עם הצעת מחיר מסודרת והתנאים הסופיים. לא נאסף שום פרט תשלום, והבקשה לא מחייבת אתכם.'; $('soon-mail').hidden=true; $('soon-help').hidden=true; }
       SC.track('order_request',{plan:o.plan,saved:saved});
       hideAll(); $('soon').hidden=false; stepper(3);
@@ -504,7 +506,7 @@
 
   /* boot */
   pers();
-  if(plan==='council') go('q'); else go(1);
+  if(plan==='council') go('q'); else go(q.get('plan')==='pilot'?2:1); /* they already chose the pilot */
 })();
 </script>
 </body>
