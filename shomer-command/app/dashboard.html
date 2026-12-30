@@ -420,97 +420,73 @@ body.emg .c-map{animation:emgIn .22s cubic-bezier(.2,.8,.3,1)}
 <style id="ofr-css">
 /* © 2026 3Shamrocks Studio (Dave Markovich). All rights reserved.
    Offer box. Goal: a village committee or security coordinator asks for a pilot (₪2,500 + VAT).
-   Source object: a work order ticket laid on the watch post board. Words and prices: shomer-command/index.html and terms. */
-.ofr-ov{position:fixed;inset:0;z-index:99993;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(4,9,20,.86);font-family:var(--font);color:var(--tx)}
-.ofr{position:relative;display:flex;flex-direction:column;width:100%;max-width:1120px;max-height:calc(100vh - 28px);background:var(--navy);border:1px solid var(--blue-2);border-top:4px solid var(--gold);border-radius:4px;outline:0;overflow:hidden}
-.ofr-in{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);grid-template-rows:auto 1fr;overflow:auto;overscroll-behavior:contain}
-.ofr h2,.ofr h3,.ofr h4,.ofr p,.ofr ul,.ofr ol,.ofr figure{margin:0;padding:0}
+   SH✡MER brand only (BRAND.md): this board's own pop-up card, colours and gold button; the badge as it is; the ring icons,
+   gold ticks and picture frame of shomer-command/index.html. No new shapes, colours or icons here. */
+#acct-ov{padding:14px 18px}
+.acct-card.ofr{position:relative;max-width:1060px;max-height:calc(100vh - 28px);padding:0;outline:0;overflow:hidden;display:flex;flex-direction:column}
+.ofr h2,.ofr h3,.ofr p,.ofr ul,.ofr ol{margin:0;padding:0}
 .ofr ul,.ofr ol{list-style:none}
 .ofr bdi{direction:ltr;unicode-bidi:isolate}
-.ofr-top{grid-area:1/1;padding:22px 30px 0 26px}
-.ofr-more{grid-area:2/1;padding:0 30px 16px 26px}
-.ofr-tk{grid-area:1/2/3/3}
-.ofr-top h2{font-size:clamp(28px,2.4vw,32px);line-height:1.08;font-weight:900;letter-spacing:-.02em;color:#fff;text-wrap:balance;}
-.ofr-lede{margin-top:10px!important;font-size:16.5px;line-height:1.5;color:#cfd9ee;max-width:37em}
-.ofr-x{position:absolute;top:10px;inset-inline-end:12px;z-index:5;width:44px;height:44px;border:0;border-radius:3px;background:var(--navy);color:#fff;font:400 22px/1 var(--font);cursor:pointer}
-.ofr-x:focus-visible,.ofr-in:focus-visible,.ofr a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.ofr-in:focus-visible{outline-offset:-3px}
-.ofr-tk a:focus-visible{outline-color:var(--navy)}
-/* before and after: the group chat today, the board tomorrow */
-.ofr-vs{display:grid;grid-template-columns:1fr 1.42fr;gap:14px;margin-top:14px}
-.ofr-vs .pic{position:relative;height:312px;overflow:hidden;border-radius:3px}
-.ofr-vs figcaption{margin-top:8px;font-size:16px;line-height:1.4;color:#cfd9ee}
-.ofr-vs figcaption b{color:#fff;font-weight:800}
-.ofr-vs figcaption i{font-style:normal;font-size:14px;color:#c3cfe6}
-.ofr-chat{background:#c3cad6;padding:32px 10px 0}
-.ofr-chat em{position:absolute;top:0;right:0;left:0;height:25px;padding:0 10px;background:#4b5a6e;color:#fff;font:700 13px/25px var(--font)}
-.ofr-chat p{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px!important;padding:8px 9px!important;border-radius:2px 9px 9px 9px;background:#e4e8ee;color:#4d5767;font-size:14px;line-height:1.35}
-.ofr-chat time{font-size:13px;color:#5a6474}
-.ofr-chat p.cry{background:#fff;color:#a30f1f;font-weight:800}
-.ofr-chat p.late{background:#fff;color:#141d30;font-weight:800}
-.ofr-scene .ph{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:62% 20%}
-.ofr-scene .bd{position:absolute;left:10px;bottom:10px;width:64%;height:auto;border-radius:3px;border:2px solid #fff}
-.ofr-scene .km{position:absolute;left:calc(10px + 32% - 46px);bottom:22px;width:92px;height:92px;border:2px dashed #ff8a92;border-radius:50%;background:rgba(239,72,83,.22)}
-.ofr-scene .ap{position:absolute;left:18px;bottom:18px;padding:3px 8px;border-radius:2px;background:var(--navy-0);color:#fff;font-size:13px;font-weight:700;line-height:1.3}
-/* 90 days on one line */
-
-.ofr-h3{margin-top:20px!important;font-size:21px;font-weight:900;color:#fff;line-height:1.25}
-.ofr-way{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0 16px;margin-top:12px!important}
-.ofr-way::before{content:"";position:absolute;top:15px;inset-inline:0;height:3px;background:var(--gold)}
-.ofr-way li{position:relative;padding-top:42px;font-size:15.5px;line-height:1.42;color:#cfd9ee}
-.ofr-way svg{position:absolute;top:0;inset-inline-start:0;width:34px;height:34px;background:var(--navy);padding-inline-end:4px;box-sizing:content-box}
-.ofr-way b{display:block;font-size:17px;font-weight:800;color:#fff;margin-bottom:2px;line-height:1.25}
-/* the ticket */
-.ofr-tk{position:relative;background:var(--ivory);color:#141d30;padding:22px 24px 16px;display:flex;flex-direction:column}
-.ofr-tk::before{content:"";position:absolute;inset-block:0;inset-inline-start:-7px;width:14px;background:radial-gradient(circle at 7px 11px,var(--navy) 6px,transparent 6.5px) 0 0/14px 22px repeat-y}
-.ofr-tk .nm{font-size:20px;font-weight:900;line-height:1.2;padding-inline-end:40px}
-.ofr-pr{display:flex;align-items:baseline;gap:8px;margin-top:10px!important;font-size:16px;font-weight:700}
-.ofr-pr b{font-size:56px;line-height:.95;font-weight:900;letter-spacing:-.035em}
-.ofr-tk .once{margin-top:6px!important;font-size:15px;line-height:1.45;color:#3b465c}
-.ofr-tk .back{margin-top:9px!important;padding:8px 11px!important;border-inline-start:4px solid #0b7a45;background:#e3e9d8;font-size:15.5px;font-weight:800;line-height:1.35}
-.ofr-tk .back small{display:block;font-size:13px;font-weight:500;color:#3b465c}
-.ofr-get{margin-top:12px!important;font-size:16px;font-weight:900}
-.ofr-ok{margin-top:7px!important;display:grid;gap:6px}
-.ofr-ok li{position:relative;padding-inline-start:25px;font-size:16px;line-height:1.35}
-.ofr-ok li::before{content:"";position:absolute;inset-inline-start:3px;top:4px;width:6px;height:11px;border:solid #0b7a45;border-width:0 3px 3px 0;transform:rotate(42deg)}
-.ofr-go{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:13px;border-radius:3px;background:var(--gold);color:#111a2e;font-size:19px;font-weight:900;text-decoration:none;transition:background .2s}
-.ofr-go:hover{background:#F5C840}
-.ofr-tk .calm{margin-top:8px!important;font-size:15px;line-height:1.45;color:#3b465c}
-.ofr-next{margin-top:13px;padding-top:11px;border-top:2px dashed #b9b09a}
-.ofr-next h3{font-size:17px;font-weight:900}
-.ofr-next p{margin-top:5px!important;font-size:16px;line-height:1.4;color:#3b465c}
-.ofr-next p b{color:#141d30}
-.ofr-tk a.ln{color:#141d30;font-weight:800;text-decoration:underline;text-decoration-color:#b67f0c;text-decoration-thickness:2px;text-underline-offset:4px}
-.ofr-tk p.all{margin-top:auto!important;padding-top:8px;font-size:16px}
-.ofr .ofr-know{flex:none;padding:11px 26px 13px;background:var(--navy-0);border-top:1px solid var(--line-2);font-size:14px;line-height:1.5;color:#b9c6de}
+.ofr-in{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(330px,1fr);gap:26px;padding:22px 26px 18px;overflow:auto;overscroll-behavior:contain}
+.ofr-logo{display:flex;align-items:center;gap:14px}
+.ofr-logo img{width:78px;height:78px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.ofr-logo .wordmark{direction:ltr;font-size:30px;line-height:1;letter-spacing:.04em;color:#fff}
+.ofr-logo .wordmark i{font-style:normal;color:var(--gold)}
+.ofr-logo small{direction:ltr;font-size:14px;font-weight:700;letter-spacing:.14em;color:var(--tx2);padding-inline-start:14px;border-inline-start:1px solid var(--line-2)}
+.ofr h2{margin-top:12px;font:900 clamp(30px,2.7vw,36px)/1.1 'Frank Ruhl Libre',serif;color:#fff;text-wrap:balance}
+.ofr-lede{margin-top:8px!important;font-size:16.5px;line-height:1.5;color:var(--tx)}
+.ofr-frame{position:relative;margin-top:22px;border-radius:16px;border:1px solid var(--line-2);background:var(--navy-0);box-shadow:0 24px 60px -24px rgba(0,0,0,.7)}
+.ofr-frame img{display:block;width:100%;height:236px;object-fit:cover;object-position:50% 0;border-radius:15px}
+.ofr-tag{position:absolute;top:-14px;inset-inline-end:18px;display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:999px;background:#B01220;color:#fff;font-size:13px;font-weight:800}
+.ofr-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.ofr-way{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin-top:18px!important}
+.ofr-way li{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:center;font-size:14.5px;line-height:1.4;color:var(--tx2)}
+.ofr-way svg{width:46px;height:46px;fill:none;stroke:#F5C840;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;--duo:rgba(245,200,64,.28);--hexs:rgba(245,200,64,.4)}
+.ofr-way b{display:block;font-size:16.5px;font-weight:800;color:#fff;line-height:1.25}
+.ofr-plan{display:flex;flex-direction:column;padding:20px 22px 18px;border-radius:16px;background:var(--navy-0);border:1.5px solid var(--gold)}
+.ofr-plan h3{font-size:20px;font-weight:800;color:#fff;line-height:1.25;padding-inline-end:36px}
+.ofr-pr{display:flex;align-items:baseline;gap:10px;margin-top:8px!important;font-size:16px;color:var(--tx)}
+.ofr-pr b{font-size:54px;line-height:1;font-weight:900;letter-spacing:-.03em;color:var(--gold)}
+.ofr-sub{margin-top:4px!important;font-size:15px;line-height:1.45;color:var(--tx2)}
+.ofr-back{margin-top:10px!important;padding:9px 13px!important;border-radius:12px;background:var(--gold-s);border:1px solid var(--gold-l);font-size:15px;font-weight:700;line-height:1.4;color:#fff}
+.ofr-back small{display:block;font-size:13px;font-weight:400;color:var(--tx2)}
+.ofr-ok{display:grid;gap:7px;margin-top:13px!important;font-size:15.5px;line-height:1.35;color:var(--tx)}
+.ofr-ok li{display:grid;grid-template-columns:20px 1fr;gap:10px}
+.ofr-ok svg{width:20px;height:20px}
+.ofr a.btn{display:flex;align-items:center;justify-content:center;height:52px;margin-top:14px;font-size:18px;font-weight:800;text-decoration:none}
+.ofr a.btn:hover{background:#F5C840}
+.ofr-calm{margin-top:9px!important;font-size:14px;line-height:1.45;color:var(--tx2)}
+.ofr-calm b{color:#fff}
+.ofr-next{margin-top:auto;padding-top:12px}
+.ofr-next p{padding-top:9px!important;border-top:1px solid var(--line-2);font-size:15px;line-height:1.5;color:var(--tx2)}
+.ofr-next b{color:#fff}
+.ofr-next a{display:inline-block;color:var(--gold);font-weight:700;text-underline-offset:4px}
+.ofr .ofr-know{flex:none;padding:10px 26px 12px;border-top:1px solid var(--line-2);font-size:13.5px;line-height:1.5;color:var(--tx2)}
 .ofr-know b{color:#fff}
+.ofr .acct-x{position:absolute;top:26px;inset-inline-end:32px;z-index:5;width:44px;height:44px;border-radius:10px;background:var(--navy-0);color:#fff;font-size:20px}
+.ofr :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:10px}
+.ofr-in:focus-visible{outline-offset:-3px}
 .ofr-bar{display:none}
 @media(max-width:860px){
- .ofr-ov{padding:0;align-items:stretch}
- .ofr{display:block;max-width:none;max-height:none;height:100%;border:0;border-top:4px solid var(--gold);border-radius:0;overflow:auto;overscroll-behavior:contain}
- .ofr-in{display:block;overflow:visible}
- .ofr-x{position:fixed;top:12px;inset-inline-end:8px}
- .ofr-top{padding:20px 18px 22px}
- .ofr-more{padding:4px 18px 24px}
- .ofr-top h2{font-size:30px;padding-inline-end:44px}
- 
- .ofr-way{grid-template-columns:1fr;gap:14px}
- .ofr-way::before{top:6px;bottom:20px;height:auto;inset-inline:15px auto;width:3px}
- .ofr-way li{padding:3px 0 0;padding-inline-start:48px;font-size:15.5px;min-height:36px}
- .ofr-way svg{padding:3px 0}
- .ofr-tk{padding:30px 18px 24px}
- .ofr-tk::before{inset:-7px 0 auto;width:auto;height:14px;background:radial-gradient(circle at 11px 7px,var(--navy) 6px,transparent 6.5px) 0 0/22px 14px repeat-x}
- .ofr-tk .nm{padding:0}
- .ofr .ofr-know{padding:16px 18px 20px}
- .ofr-bar{position:sticky;bottom:0;z-index:4;display:flex;align-items:center;gap:14px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--navy-0);border-top:1px solid var(--blue-2);font-size:13px;line-height:1.3;color:#cfd9ee}
+ #acct-ov{padding:0;align-items:stretch}
+ .acct-card.ofr{display:block;max-width:none;max-height:none;height:100%;border:0;border-radius:0;overflow:auto;overscroll-behavior:contain}
+ .ofr-in{display:block;overflow:visible;padding:16px 16px 6px}
+ .ofr-logo img{width:64px;height:64px}
+ .ofr-logo .wordmark{font-size:25px}
+ .ofr-logo small{font-size:12px}
+ .ofr .acct-x{position:fixed;top:12px;inset-inline-end:10px}
+ .ofr h2{font-size:31px}
+ .ofr-frame img{height:auto}
+ .ofr-way{margin-block:20px 24px!important}
+ .ofr-plan h3{padding:0}
+ .ofr .ofr-know{padding:14px 18px 18px;border:0}
+ .ofr-bar{position:sticky;bottom:0;z-index:4;display:flex;align-items:center;gap:14px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--navy-0);border-top:1px solid var(--line-2);font-size:13px;line-height:1.3;color:var(--tx2)}
  .ofr-bar.off{visibility:hidden}
- .ofr-bar b{display:block;font-size:19px;font-weight:900;color:#fff}
- .ofr-bar .ofr-go{flex:1;margin:0;min-height:52px;font-size:18px}
+ .ofr-bar b{display:block;font-size:19px;font-weight:900;color:var(--gold)}
+ .ofr-bar a.btn{flex:1;margin:0}
 }
-@media(max-width:520px){.ofr-vs{grid-template-columns:1fr;gap:16px}.ofr-vs .pic{height:272px}.ofr-vs .ofr-chat{height:auto;padding-bottom:1px}.ofr-chat p.x{display:none}.ofr-chat p{margin-bottom:7px!important}}
-/* a laptop window: the whole offer fits without scrolling */
-@media(min-width:861px) and (max-height:830px){.ofr-ov{padding:8px 18px}.ofr{max-height:calc(100vh - 16px)}.ofr-top{padding-top:18px}.ofr-more{padding-bottom:12px}.ofr-vs .pic{height:282px}.ofr-chat p{margin-bottom:7px!important}.ofr-h3{margin-top:16px!important}.ofr-tk{padding:16px 24px 12px}.ofr-pr{margin-top:6px!important}.ofr-get{margin-top:9px!important}.ofr-ok{margin-top:5px!important;gap:3px}.ofr-go{margin-top:9px}.ofr-tk .calm{margin-top:6px!important}.ofr-next{margin-top:9px;padding-top:8px}.ofr-next p{margin-top:3px!important}.ofr-tk p.all{padding-top:5px}.ofr .ofr-know{padding:8px 26px 9px}}
-@media(prefers-reduced-motion:reduce){.ofr-go{transition:none}}
+@media(max-width:520px){.ofr-way{grid-template-columns:1fr}}
+@media(min-width:861px) and (max-height:830px){#acct-ov{padding:8px 18px}.acct-card.ofr{max-height:calc(100vh - 16px)}.ofr-in{padding:16px 26px 12px}.ofr-frame{margin-top:20px}.ofr-frame img{height:200px}.ofr-way{gap:8px 20px;margin-top:14px!important}.ofr-plan{padding:15px 22px 13px}.ofr-ok{gap:5px;margin-top:10px!important}.ofr a.btn{margin-top:11px}.ofr .ofr-know{padding:8px 26px 9px}}
 </style>
 <style id="acct-css">
 .plan-badge{font-size:10px;font-weight:800;letter-spacing:.04em;background:rgba(224,168,40,.16);color:#F5C840;border:1px solid rgba(224,168,40,.4);border-radius:20px;padding:3px 9px;white-space:nowrap}
@@ -2851,47 +2827,25 @@ function closeAccount(){ var o=document.getElementById('acct-ov'); if(!o)return;
 function openAccount(){
  if(document.getElementById('acct-ov'))return;
  var base='https://3shamrocks.com/shomer-command/', SH='<bdi>SH✡MER</bdi>';
- var ic=function(d){ return '<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#E0A828"/><g fill="none" stroke="#0c1b39" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter">'+d+'</g></svg>'; };
- var stop=function(d,t,x){ return '<li>'+ic(d)+'<b>'+t+'</b>'+x+'</li>'; };
- var ov=document.createElement('div'); ov.id='acct-ov'; ov.className='ofr-ov';
- ov.innerHTML='<div class="ofr" role="dialog" aria-modal="true" aria-labelledby="ofr-t" tabindex="-1">'
-  +'<button type="button" class="ofr-x" aria-label="סגירה" onclick="closeAccount()">✕</button>'
-  +'<div class="ofr-in" role="region" aria-label="הצעת הפיילוט" tabindex="0"><div class="ofr-top">'
+ var ov=document.createElement('div'); ov.id='acct-ov'; ov.className='acct-ov';
+ ov.innerHTML='<div class="acct-card ofr" role="dialog" aria-modal="true" aria-labelledby="ofr-t" tabindex="-1">'
+  +'<button type="button" class="acct-x" aria-label="סגירה" onclick="closeAccount()">✕</button>'
+  +'<div class="ofr-in" role="region" aria-label="הצעת הפיילוט" tabindex="0"><div>'
+  +'<div class="ofr-logo"><img src="../../assets/shomer-pilot/brand-badge.webp" width="360" height="360" alt=""><span class="wordmark" aria-label="SHOMER">SH<i>✡</i>MER</span><small>COMMAND</small></div>'
   +'<h2 id="ofr-t">תושב לוחץ SOS, ואתם יודעים שצריך אתכם</h2>'
-  +'<p class="ofr-lede">במקום לגלות אחר כך, רואים את זה בלוח שפתוח אצלכם: סוג, שעה ואזור, בלי שמות. השומרים שהתושב בחר מקבלים את המיקום החי שלו.</p>'
-  +'<div class="ofr-vs">'
-  +'<figure><div class="pic ofr-chat" aria-hidden="true"><em>קבוצת היישוב</em><p class="cry"><span>אבא נפל, צריך עזרה</span><time>21:14</time></p><p><span>מי מביא עוגה לשישי?</span><time>21:15</time></p><p><span>אני! להביא גם שתייה?</span><time>21:17</time></p><p><span>מישהו ראה חתול אפור?</span><time>21:22</time></p><p class="x"><span>הוא אצלי, אפשר לקחת</span><time>21:26</time></p><p class="late"><span>רק עכשיו ראיתי. הכול בסדר?</span><time>21:31</time></p></div>'
-  +'<figcaption><b>היום</b> קריאה לעזרה עלולה להיבלע בקבוצת הוואטסאפ. <i>שיחה לדוגמה</i></figcaption></figure>'
-  +'<figure><div class="pic ofr-scene"><img class="ph" src="../assets/shots/offer-photo.webp" width="960" height="594" alt="שני אחראי ביטחון ביישוב מסתכלים יחד על טאבלט בלילה, ליד הרכב"><img class="bd" src="../assets/shots/offer-board.webp" width="462" height="276" alt="מתוך הלוח במצב הדגמה: מצב חירום, קריאת SOS פתוחה, ונקודה אדומה על המפה"><i class="km"></i><span class="ap">בדיוק של כקילומטר</span></div>'
-  +'<figcaption><b>עם <bdi>SH✡MER Command</bdi></b> קריאת SOS עולה אצלכם על המפה, ומטפלים בה עד שמסמנים "טופל". <i>הלוח במצב הדגמה. תמונה להמחשה, נוצרה ב־AI</i></figcaption></figure>'
-  +'</div></div>'
-  +'<div class="ofr-tk">'
-  +'<h3 class="nm">פיילוט "קהילה שומרת"</h3>'
+  +'<p class="ofr-lede">היום קריאה לעזרה עלולה להיבלע בקבוצת הוואטסאפ. כאן היא עולה בלוח שפתוח אצלכם: סוג, שעה ואזור, בלי שמות. השומרים שהתושב בחר מקבלים את המיקום החי שלו.</p>'
+  +'<div class="ofr-frame"><span class="ofr-tag">הדגמה, נתונים לדוגמה</span><img src="../assets/shots/offer-board.webp" width="462" height="276" alt="מתוך הלוח במצב הדגמה: מצב חירום, קריאת SOS פתוחה, ונקודה אדומה על המפה"></div>'
+  +'<ol class="ofr-way"><li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24.6" style="fill:none;stroke:var(--hexs);stroke-width:1.4"/><svg x="10" y="10" width="32" height="32" viewBox="0 0 32 32"><circle style="fill:var(--duo);stroke:none" cx="12" cy="16" r="8" opacity=".55"/><circle cx="12" cy="16" r="8"/><circle cx="20" cy="16" r="8"/></svg></svg><span><b>מצרפים שומרים</b>10 עד 20 תושבים מהיישוב, להתחלה.</span></li><li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24.6" style="fill:none;stroke:var(--hexs);stroke-width:1.4"/><svg x="10" y="10" width="32" height="32" viewBox="0 0 32 32"><circle style="fill:var(--duo);stroke:none" cx="16" cy="16" r="5.6"/><circle cx="16" cy="16" r="5.6"/><path d="M9.2 10.2a9 9 0 0 0 0 11.6M22.8 10.2a9 9 0 0 1 0 11.6M5.6 6.8a13.6 13.6 0 0 0 0 18.4M26.4 6.8a13.6 13.6 0 0 1 0 18.4"/></svg></svg><span><b>מתרגלים SOS</b>רואים איך קריאה מופיעה בלוח שלכם.</span></li><li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24.6" style="fill:none;stroke:var(--hexs);stroke-width:1.4"/><svg x="10" y="10" width="32" height="32" viewBox="0 0 32 32"><rect x="3.5" y="5.5" width="25" height="17" rx="2.6"/><path d="M11.5 27h9M16 22.5V27"/><circle cx="16" cy="14" r="5" stroke-dasharray="1.8 2.4"/><circle style="fill:var(--duo);stroke:none" cx="16" cy="14" r="2.3"/><circle style="fill:var(--duo);stroke:none" cx="9" cy="10" r="1.2"/><circle style="fill:var(--duo);stroke:none" cx="23.5" cy="17.5" r="1.2"/></svg></svg><span><b>עובדים עם הלוח</b>מטפלים באירועים, מתעדים ומפיקים דוח.</span></li><li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24.6" style="fill:none;stroke:var(--hexs);stroke-width:1.4"/><svg x="10" y="10" width="32" height="32" viewBox="0 0 32 32"><circle cx="13" cy="11" r="4"/><path d="M5 26a8 8 0 0 1 13.4-5.9"/><circle style="fill:var(--duo);stroke:none" cx="23" cy="21.5" r="5.6"/><path d="m20.4 21.6 1.8 1.8 3.3-3.4"/></svg></svg><span><b>מחליטים ביום ה־90</b>ממשיכים רק אם ראיתם שזה עובד אצלכם.</span></li></ol></div>'
+  +'<div class="ofr-plan"><h3>פיילוט "קהילה שומרת"</h3>'
   +'<p class="ofr-pr"><b><bdi>₪2,500</bdi></b><span>+ מע"מ</span></p>'
-  +'<p class="once">תשלום אחד ל־90 יום, וכל התושבים מצטרפים בחינם. <bdi>₪2,950</bdi> כולל מע"מ.</p>'
-  +'<p class="back">ממשיכים? כל ה־<bdi>₪2,500</bdi> מקוזזים ממחיר הרישיון<small>אם ממשיכים לרישיון חודשי או שנתי בתוך 60 יום מסיום הפיילוט</small></p>'
-  +'<h4 class="ofr-get">מה מקבלים</h4>'
-  +'<ul class="ofr-ok"><li><b>רואים קריאות SOS על מפה אחת</b></li><li><b>יודעים מה פתוח ומה כבר טופל</b></li><li>הדרכה ותרגיל SOS עם השומרים הראשונים</li><li>הודעה לתושבים, פוסטר ומדריך קצר</li><li>דוח כל שבועיים, ופגישת סיכום</li><li>תמיכה במייל מדייב מרקוביץ׳, שבנה את המערכת</li></ul>'
-  +'<a class="ofr-go" href="'+base+'checkout/?plan=pilot" target="_top">לבקשת פיילוט</a>'
-  +'<p class="calm"><b>הבקשה לא מחייבת, ובלי תשלום.</b> הצעה מסודרת עם כל התנאים מגיעה במייל בתוך יום עסקים, ורק אז מחליטים.</p>'
-  +'<p class="calm"><b>לא ממשיכים?</b> הפיילוט מסתיים מעצמו, בלי התחייבות.</p>'
-  +'<div class="ofr-next"><h3>ואחרי הפיילוט, לפני מע"מ</h3>'
-  +'<p><b>יישוב:</b> מ־<bdi>₪890</bdi> לחודש, לפי מספר התושבים</p>'
-  +'<p><b>מועצה אזורית או רשות:</b> מחיר נפרד, בעמוד התוכניות</p></div>'
-  +'<p class="all"><a class="ln" href="'+base+'#plans" target="_top">לכל התוכניות והמחירים</a></p>'
-  +'</div>'
-  +'<div class="ofr-more">'
-  +'<h3 class="ofr-h3">מתארגנים עכשיו, לפני שמישהו יצטרך עזרה</h3>'
-  +'<ol class="ofr-way">'
-  +stop('<path d="M11 24v-3a6 6 0 0 1 12 0v3"/><circle cx="17" cy="12" r="3" fill="#0c1b39"/>','מצרפים שומרים','10 עד 20 תושבים מהיישוב, להתחלה.')
-  +stop('<circle cx="17" cy="17" r="3" fill="#0c1b39"/><path d="M11 11a8.5 8.5 0 0 0 0 12M23 11a8.5 8.5 0 0 1 0 12"/>','מתרגלים SOS','רואים איך קריאה מופיעה בלוח שלכם.')
-  +stop('<path d="M9 10h16v11H9zM17 21v4M13 25h8"/><path d="M15 13h4v4h-4z" fill="#0c1b39" stroke="none"/>','עובדים עם הלוח','מטפלים באירועים, מתעדים ומפיקים דוח.')
-  +stop('<path d="M10 11h14v14H10zM10 15h14M14 8v4M20 8v4"/><path d="M15 18h4v4h-4z" fill="#0c1b39" stroke="none"/>','מחליטים ביום ה־90','ממשיכים רק אם ראיתם שזה עובד אצלכם.')
-  +'</ol></div>'
-  +'</div>'
+  +'<p class="ofr-sub">תשלום אחד ל־90 יום, וכל התושבים מצטרפים בחינם. <bdi>₪2,950</bdi> כולל מע"מ.</p>'
+  +'<p class="ofr-back">ממשיכים? כל ה־<bdi>₪2,500</bdi> מקוזזים ממחיר הרישיון<small>אם ממשיכים לרישיון חודשי או שנתי בתוך 60 יום מסיום הפיילוט</small></p>'
+  +'<ul class="ofr-ok"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#E0A828"/><path d="m6.2 10.2 2.5 2.5 5-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>רואים קריאות SOS על מפה אחת</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#E0A828"/><path d="m6.2 10.2 2.5 2.5 5-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>יודעים מה פתוח ומה כבר טופל</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#E0A828"/><path d="m6.2 10.2 2.5 2.5 5-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>הדרכה ותרגיל SOS עם השומרים הראשונים</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#E0A828"/><path d="m6.2 10.2 2.5 2.5 5-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>הודעה לתושבים, פוסטר ומדריך קצר</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#E0A828"/><path d="m6.2 10.2 2.5 2.5 5-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>דוח כל שבועיים, ופגישת סיכום</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#E0A828"/><path d="m6.2 10.2 2.5 2.5 5-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>תמיכה במייל מדייב מרקוביץ׳, שבנה את המערכת</span></li></ul>'
+  +'<a class="btn" href="'+base+'checkout/?plan=pilot" target="_top">לבקשת פיילוט</a>'
+  +'<p class="ofr-calm"><b>הבקשה לא מחייבת, ובלי תשלום.</b> הצעה מסודרת עם כל התנאים מגיעה במייל בתוך יום עסקים. לא ממשיכים? הפיילוט מסתיים מעצמו.</p>'
+  +'<div class="ofr-next"><p><b>אחרי הפיילוט:</b> ליישוב, מ־<bdi>₪890</bdi> לחודש לפני מע"מ, לפי מספר התושבים. למועצה אזורית או רשות, מחיר נפרד. <a href="'+base+'#plans" target="_top">לכל התוכניות והמחירים</a></p></div></div></div>'
   +'<p class="ofr-know"><b>חשוב לדעת:</b> '+SH+' לא מחליף את 100, 101 ו־102, ובחירום מחייגים אליהם קודם. אירוע מופיע כשהלוח פתוח, והמיקום בו מקורב, בדיוק של כקילומטר. שומרים מקבלים התראה כש־'+SH+' פתוחה אצלם בטלפון. בתחילת הדרך צפויים מעט אירועים. הלוח בגרסת בטא.</p>'
-  +'<div class="ofr-bar"><span><b><bdi>₪2,500</bdi> + מע"מ</b>לכל 90 הימים</span><a class="ofr-go" href="'+base+'checkout/?plan=pilot" target="_top">לבקשת פיילוט</a></div>'
-  +'</div>';
+  +'<div class="ofr-bar"><span><b><bdi>₪2,500</bdi> + מע"מ</b>לכל 90 הימים</span><a class="btn" href="'+base+'checkout/?plan=pilot" target="_top">לבקשת פיילוט</a></div></div>';
  ov._f=document.activeElement;
  ov.addEventListener('click',function(e){ if(e.target===ov)closeAccount(); });
  ov._k=function(e){
@@ -2906,8 +2860,8 @@ function openAccount(){
  document.body.appendChild(ov); ov.firstChild.focus({preventScroll:true});
  /* the demo page around this board has its own floating button: hide it while the box is open */
  try{ parent.document.documentElement.classList.add('offer-open'); }catch(e){}
- /* on a phone the price bar steps aside while the ticket's own button is on screen */
- try{ new IntersectionObserver(function(en){ ov.querySelector('.ofr-bar').classList.toggle('off',en[0].isIntersecting); }).observe(ov.querySelector('.ofr-tk .ofr-go')); }catch(e){}
+ /* on a phone the price bar steps aside while the card's own button is on screen */
+ try{ new IntersectionObserver(function(en){ ov.querySelector('.ofr-bar').classList.toggle('off',en[0].isIntersecting); }).observe(ov.querySelector('.ofr-plan a.btn')); }catch(e){}
 }
 try{ document.addEventListener('DOMContentLoaded',function(){ var ab=document.getElementById('acct-btn'); if(ab)ab.onclick=openAccount; }); var _ab=document.getElementById('acct-btn'); if(_ab)_ab.onclick=openAccount; }catch(e){}
 function initMap(){

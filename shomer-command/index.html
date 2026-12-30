@@ -68,65 +68,32 @@
 .flist h3{font-size:19px;font-weight:700;line-height:1.3;padding-top:4px}
 .flist p{margin-top:4px;font-size:16px;color:var(--ink2)}
 
-/* ══ PLANS ══ (the pilot is a work order ticket: what happens in 90 days, and the stub with the price) */
-.offer{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);background:var(--n1);color:#fff;border-top:5px solid var(--g3);border-radius:4px;overflow:hidden}
-.offer-way{padding:40px 40px 38px;display:flex;flex-direction:column}
-.offer-way h3{font-size:clamp(24px,2.3vw,30px);line-height:1.2;font-weight:900;text-wrap:balance;max-width:20em}
-.offer-way ol{position:relative;flex:1 1 auto;display:grid;gap:22px;align-content:space-between;margin-top:28px}
-.offer-way ol::before{content:"";position:absolute;inset-block:10px 40px;inset-inline-start:20px;width:3px;background:var(--g3)}
-.offer-way li{position:relative;padding-inline-start:64px;min-height:44px}
-.offer-way svg{position:absolute;top:0;inset-inline-start:0;width:43px;height:49px;padding:3px 0;background:var(--n1)}
-.offer-way b{display:block;font-size:20px;font-weight:800;line-height:1.3}
-.offer-way span{display:block;margin-top:2px;font-size:17px;line-height:1.5;color:var(--tx1);max-width:34em}
-.offer-tk{position:relative;background:#F4F1EA;color:var(--ink);padding:38px 34px 32px}
-.offer-tk::before{content:"";position:absolute;inset-block:0;inset-inline-start:-8px;width:16px;background:radial-gradient(circle at 8px 12px,var(--n1) 7px,transparent 7.5px) 0 0/16px 24px repeat-y}
-.offer-tk h3{font-size:24px;font-weight:900;line-height:1.25}
-.offer-pr{display:flex;align-items:baseline;gap:10px;margin-top:14px;font-size:18px;font-weight:700}
-.offer-pr b{font-size:72px;line-height:.95;font-weight:900;letter-spacing:-.035em}
-.offer-sub{margin-top:10px;font-size:16.5px;color:var(--ink2)}
-.offer-back{margin-top:14px;padding:10px 14px;border-inline-start:4px solid var(--grn);background:#e3e9d8;font-size:17px;font-weight:800;line-height:1.35}
-.offer-back small{display:block;font-size:14px;font-weight:500;color:var(--ink2)}
-.offer-tk h4{margin-top:18px;font-size:18px;font-weight:900}
-.offer-tk ul{margin-top:8px;display:grid;gap:7px;font-size:17px}
-.offer-tk li{position:relative;padding-inline-start:30px;line-height:1.45}
-.offer-tk li::before{content:"";position:absolute;inset-inline-start:4px;top:5px;width:7px;height:13px;border:solid var(--grn);border-width:0 3px 3px 0;transform:rotate(42deg)}
-.offer-tk .btn{width:100%;margin-top:24px;min-height:58px;font-size:19px;font-weight:900}
-.offer-calm{margin-top:12px;font-size:15px;line-height:1.5;color:var(--ink2)}
-.offer-know{grid-column:1/-1;padding:16px 40px 18px;background:var(--n0);font-size:15.5px;line-height:1.55;color:var(--tx1)}
-.offer-know b{color:#fff}
-.offer-know .sh i{color:var(--g4)}
-.after-h{margin:52px 0 20px;font-size:clamp(24px,2.3vw,30px);font-weight:900;line-height:1.2}
-#plans .plan,#plans .partner{border-radius:4px;box-shadow:none}
-#plans .plan{border:1px solid var(--hair2);border-top:5px solid var(--n4)}
-#plans .partner{background:transparent;border:2px solid var(--g3)}
-#plans .btn,#plans .btn-ghost{border-radius:4px}
-#plans .seg,#plans .seg button,#plans .credit{border-radius:4px}
-#plans .btn{box-shadow:none}
-@media(max-width:900px){
-  .offer{grid-template-columns:1fr}
-  .offer-know{padding:16px 22px 20px}
-  .offer-way{padding:30px 22px 34px}
-  .offer-tk{padding:36px 22px 28px}
-  .offer-tk::before{inset:-8px 0 auto;width:auto;height:16px;background:radial-gradient(circle at 12px 8px,var(--n1) 7px,transparent 7.5px) 0 0/24px 16px repeat-x}
-}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+/* ══ PLANS ══ */
+.plans{display:grid;grid-template-columns:1.06fr 1fr 1fr;gap:22px;align-items:stretch}
 .plan{display:flex;flex-direction:column;padding:34px 30px 30px;border-radius:24px;background:#fff;border:1px solid var(--hair);box-shadow:var(--sh-card)}
+.plan.feat{background:var(--n1);color:#fff;border:1.5px solid rgba(245,200,64,.6);box-shadow:0 40px 70px -40px rgba(10,22,40,.8)}
 .plan .tag{align-self:flex-start;font-size:13px;font-weight:800;padding:5px 12px;border-radius:999px;background:var(--grad-gold);color:var(--n1);margin-bottom:18px}
 .plan .tag.mute{background:rgba(14,29,58,.06);color:var(--ink2)}
 .plan h3{font-size:23px;font-weight:800;line-height:1.25}
 .plan .for{margin-top:6px;font-size:15.5px;color:var(--ink3)}
+.plan.feat .for{color:var(--tx2)}
 .price{margin-top:26px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-height:64px}
 .price b{font-size:52px;line-height:1;font-weight:900;letter-spacing:-.03em}
+.plan.feat .price b{background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
 .price span{font-size:16px;color:var(--ink3)}
+.plan.feat .price span{color:var(--tx1)}
 .price-sub{font-size:14.5px;color:var(--ink3);min-height:22px}
+.plan.feat .price-sub{color:var(--tx2)}
 .seg{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:rgba(14,29,58,.06)}
 .seg button{min-height:44px;border-radius:10px;font-size:14.5px;white-space:nowrap;font-weight:600;color:var(--ink2);line-height:1.2;padding:4px}
 .seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(14,29,58,.14);font-weight:800}
 .incl{margin-top:24px;display:grid;gap:11px;font-size:16px;color:var(--ink2);flex:1}
+.plan.feat .incl{color:var(--tx1)}
 .incl li{display:grid;grid-template-columns:20px 1fr;gap:10px}
 .incl svg{width:20px;height:20px;margin-top:3px}
 .plan .btn,.plan .btn-ghost{margin-top:28px;width:100%}
 .plan .fine{margin-top:12px;font-size:13.5px;color:var(--ink3);text-align:center}
+.plan.feat .fine{color:var(--tx2)}
 .partner{margin-top:22px;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;padding:24px 28px;border-radius:20px;background:var(--g3);color:var(--n1)}
 .partner p{font-size:17px}
 .partner strong{font-weight:800}
@@ -178,6 +145,8 @@
 
 /* ══ RESPONSIVE ══ */
 @media screen and (max-width:1100px){
+  .plans{grid-template-columns:1fr 1fr}
+  .plan.feat{grid-column:1/-1}
   .tlist{grid-template-columns:1fr 1fr;row-gap:28px}
   .tlist li:nth-child(3){border-inline-start:0;padding-inline-start:0}
   .flist{grid-template-columns:1fr 1fr}
@@ -417,56 +386,44 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
     </div>
 
     <!-- Same offer, words and prices as the box in app/dashboard.html (openAccount): change them together. -->
-    <article class="offer" aria-labelledby="p-pilot">
-      <div class="offer-way">
-        <h3>מתארגנים עכשיו, לפני שמישהו יצטרך עזרה</h3>
-        <ol>
-          <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#E0A828"/><g fill="none" stroke="#0C1B3A" stroke-width="2.4" stroke-linecap="square"><path d="M11 24v-3a6 6 0 0 1 12 0v3"/><circle cx="17" cy="12" r="3" fill="#0C1B3A"/></g></svg><b>מצרפים שומרים</b><span>10 עד 20 תושבים מהיישוב, להתחלה. הם מקבלים הדרכה קצרה יחד עם הרבש"צ.</span></li>
-          <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#E0A828"/><g fill="none" stroke="#0C1B3A" stroke-width="2.4" stroke-linecap="square"><circle cx="17" cy="17" r="3" fill="#0C1B3A"/><path d="M11 11a8.5 8.5 0 0 0 0 12M23 11a8.5 8.5 0 0 1 0 12"/></g></svg><b>מתרגלים SOS</b><span>רואים אירוע מגיע ללוח שלכם, ולא רק בהדגמה.</span></li>
-          <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#E0A828"/><g fill="none" stroke="#0C1B3A" stroke-width="2.4" stroke-linecap="square"><path d="M9 10h16v11H9zM17 21v4M13 25h8"/><path d="M15 13h4v4h-4z" fill="#0C1B3A" stroke="none"/></g></svg><b>עובדים עם הלוח</b><span>מטפלים באירועים, מתעדים ביומן התגובה ומפיקים דוח להנהלה.</span></li>
-          <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#E0A828"/><g fill="none" stroke="#0C1B3A" stroke-width="2.4" stroke-linecap="square"><path d="M10 11h14v14H10zM10 15h14M14 8v4M20 8v4"/><path d="M15 18h4v4h-4z" fill="#0C1B3A" stroke="none"/></g></svg><b>מחליטים ביום ה־90</b><span>יושבים לפגישת סיכום, וממשיכים רק אם ראיתם שזה עובד אצלכם.</span></li>
-        </ol>
-      </div>
-      <div class="offer-tk">
+    <div class="plans">
+      <article class="plan feat" aria-labelledby="p-pilot">
+        <span class="tag">הכי מתאים להתחלה</span>
         <h3 id="p-pilot">פיילוט "קהילה שומרת"</h3>
-        <p class="offer-pr"><b><bdi>₪2,500</bdi></b><span>+ מע"מ</span></p>
-        <p class="offer-sub">תשלום אחד ל־90 יום, לכל היישוב. <bdi>₪2,950</bdi> כולל מע"מ.</p>
-        <p class="offer-back">ממשיכים? כל ה־<bdi>₪2,500</bdi> מקוזזים ממחיר הרישיון<small>אם ממשיכים לרישיון חודשי או שנתי בתוך 60 יום מסיום הפיילוט</small></p>
-        <h4>מה מקבלים</h4>
-        <ul>
-          <li>לוח בקרה לרבש"צ או לקב"ט, לכל התקופה</li>
-          <li>הדרכה לרבש"צ ולשומרים הראשונים</li>
-          <li>הודעה לתושבים, פוסטר ומדריך קצר</li>
-          <li>תרגיל SOS מתואם</li>
-          <li>דוח כל שבועיים, ופגישת סיכום</li>
-          <li>תמיכה במייל מדייב מרקוביץ׳, שבנה את המערכת</li>
+        <p class="for">מתארגנים עכשיו, לפני שמישהו יצטרך עזרה.</p>
+        <div class="price"><b><bdi>₪2,500</bdi></b><span>+ מע"מ, תשלום אחד ל־90 יום</span></div>
+        <p class="price-sub"><bdi>₪2,950</bdi> כולל מע"מ. ממשיכים לרישיון בתוך 60 יום מהסיום? כל ה־<bdi>₪2,500</bdi> מקוזזים ממחירו.</p>
+        <ul class="incl">
+          <li><svg aria-hidden="true"><use href="#tick-g"/></svg><span>לוח בקרה לרבש"צ או לקב"ט, לכל התקופה</span></li>
+          <li><svg aria-hidden="true"><use href="#tick-g"/></svg><span>הדרכה לרבש"צ ול־10 עד 20 השומרים הראשונים</span></li>
+          <li><svg aria-hidden="true"><use href="#tick-g"/></svg><span>הודעה לתושבים, פוסטר ומדריך קצר</span></li>
+          <li><svg aria-hidden="true"><use href="#tick-g"/></svg><span>תרגיל SOS מתואם: רואים אירוע מגיע ללוח שלכם</span></li>
+          <li><svg aria-hidden="true"><use href="#tick-g"/></svg><span>דוח כל שבועיים, ופגישת סיכום לפני שמחליטים</span></li>
+          <li><svg aria-hidden="true"><use href="#tick-g"/></svg><span>תמיכה במייל מדייב מרקוביץ׳, שבנה את המערכת</span></li>
         </ul>
         <a class="btn" href="checkout/?plan=pilot" data-track="select_plan" data-track-x="pilot">לבקשת פיילוט</a>
-        <p class="offer-calm"><b>הבקשה לא מחייבת, ובלי תשלום.</b> הצעה מסודרת עם כל התנאים מגיעה במייל בתוך יום עסקים, ורק אז מחליטים.</p>
-        <p class="offer-calm"><b>לא ממשיכים?</b> הפיילוט מסתיים מעצמו, בלי התחייבות.</p>
-      </div>
-      <p class="offer-know"><b>חשוב לדעת:</b> <span class="sh">SH<i>✡</i>MER</span> לא מחליף את 100, 101 ו־102, ובחירום מחייגים אליהם קודם. אירוע מופיע כשהלוח פתוח, והמיקום בו מקורב, בדיוק של כקילומטר. שומרים מקבלים התראה כשהאפליקציה פתוחה אצלם בטלפון.</p>
-    </article>
+        <p class="fine">הבקשה לא מחייבת, ובלי תשלום. לא ממשיכים? הפיילוט מסתיים מעצמו.</p>
+      </article>
 
-    <h3 class="after-h">ואחרי הפיילוט</h3>
-    <div class="plans">
       <article class="plan" aria-labelledby="p-lic">
+        <span class="tag mute">לפי גודל הקהילה</span>
         <h3 id="p-lic">רישיון חודשי</h3>
         <p class="for">יישוב, קיבוץ, מושב, שכונה או מועצה מקומית.</p>
         <div class="seg" role="group" aria-label="תדירות חיוב" id="per" style="grid-template-columns:repeat(2,1fr)">
           <button type="button" data-per="month" aria-pressed="true">חודשי</button>
-          <button type="button" data-per="year" aria-pressed="false" id="per-y">שנתי, חוסכים <bdi>₪780</bdi></button>
+          <button type="button" data-per="year" aria-pressed="false" id="per-y">שנתי · חוסכים <bdi>₪780</bdi></button>
         </div>
         <div class="price"><b id="lic-price"><bdi>₪890</bdi></b><span id="lic-per">לחודש</span></div>
-        <p class="price-sub" id="lic-sub">חיוב חודשי בהוראת קבע, ביטול בכל עת</p>
+        <p class="price-sub" id="lic-sub">חיוב חודשי בהוראת קבע · ביטול בכל עת</p>
         <div class="seg" role="group" aria-label="גודל הקהילה" id="seg">
           <button type="button" data-tier="s" aria-pressed="true">עד <bdi>1,000</bdi></button>
           <button type="button" data-tier="m" aria-pressed="false">עד <bdi>5,000</bdi></button>
           <button type="button" data-tier="l" aria-pressed="false">עד <bdi>10,000</bdi></button>
         </div>
         <ul class="incl">
+          <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>האפליקציה חינם לכל התושבים</span></li>
           <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>לוח הבקרה נשאר פתוח לרבש"צ או לקב"ט: מפת SOS בלי שמות, יומן תגובה ודוח להנהלה</span></li>
-          <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>תרגיל SOS מתואם אחד בשנה וחומרי הטמעה</span></li>
+          <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>חומרי הטמעה ותרגיל SOS מתואם אחד בשנה</span></li>
           <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>תמיכה ישירה מדייב</span></li>
         </ul>
         <p class="credit" id="lic-credit">אחרי פיילוט: ה־<b><bdi>₪2,500</bdi></b> מקוזזים מהחיובים הראשונים</p>
@@ -475,12 +432,13 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
       </article>
 
       <article class="plan" aria-labelledby="p-council">
+        <span class="tag mute">מועצות אזוריות ורשויות</span>
         <h3 id="p-council">רישיון מועצה</h3>
-        <p class="for">מועצות אזוריות ורשויות. כל היישובים בעסקה אחת.</p>
+        <p class="for">כל היישובים בעסקה אחת, בהצעת מחיר מסודרת.</p>
         <div class="price"><b><bdi>₪2</bdi></b><span>לתושב לשנה</span></div>
         <p class="price-sub">מינימום <bdi>₪40,000</bdi> לשנה</p>
         <ul class="incl">
-          <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>לכל יישוב לוח משלו, ולמועצה לוח נוסף</span></li>
+          <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>לוח בקרה לכל יישוב, ולוח נוסף למועצה</span></li>
           <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>תשלום מול הזמנת רכש וחשבונית מס</span></li>
           <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>סיכום מחיר להדפסה תוך דקה</span></li>
           <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>אפשר להתחיל בפיילוט ביישוב אחד</span></li>
@@ -515,7 +473,8 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
         <li>תמיכה ישירה מדייב</li>
       </ul>
     </div>
-    <p class="vatline">כל המחירים לפני מע"מ (18%).</p>
+    <p class="vatline">כל המחירים לפני מע"מ (18%), אם לא כתוב אחרת.</p>
+    <p class="vatline"><b>חשוב לדעת:</b> <span class="sh">SH<i>✡</i>MER</span> לא מחליף את 100, 101 ו־102, ובחירום מחייגים אליהם קודם. אירוע מופיע כשהלוח פתוח, והמיקום בו מקורב, בדיוק של כקילומטר. שומרים מקבלים התראה כשהאפליקציה פתוחה אצלם בטלפון.</p>
   </div>
 </section>
 
@@ -634,14 +593,14 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
   SC.track('view_landing');
   var seg=document.getElementById('seg'), price=document.getElementById('lic-price'), sub=document.getElementById('lic-sub'), cta=document.getElementById('lic-cta');
   var credit=document.getElementById('lic-credit'), per=document.getElementById('per'), tier='s', period='month';
-  function sub_(t){ var p=SC.PLANS[t]; return period==='month'?'חיוב חודשי בהוראת קבע, ביטול בכל עת':'תשלום שנתי מראש, חוסכים <bdi>'+SC.ils(SC.saving(t))+'</bdi> בשנה לעומת חודשי'; }
+  function sub_(t){ var p=SC.PLANS[t]; return period==='month'?'חיוב חודשי בהוראת קבע · ביטול בכל עת':'תשלום שנתי מראש · חוסכים <bdi>'+SC.ils(SC.saving(t))+'</bdi> בשנה לעומת חודשי'; }
   /* monthly-first: the card shows the monthly price; annual prepay is the discount option */
   function render(){
     var p=SC.PLANS[tier], m=period==='month';
     document.getElementById('p-lic').textContent=m?'רישיון חודשי':'רישיון שנתי';
     price.innerHTML='<bdi>'+SC.ils(m?p.month:p.price)+'</bdi>'; document.getElementById('lic-per').textContent=m?'לחודש':'לשנה';
     sub.innerHTML=sub_(tier); cta.href='checkout/?plan='+tier+'&period='+period;
-    document.getElementById('per-y').innerHTML='שנתי, חוסכים <bdi>'+SC.ils(SC.saving(tier))+'</bdi>';
+    document.getElementById('per-y').innerHTML='שנתי · חוסכים <bdi>'+SC.ils(SC.saving(tier))+'</bdi>';
     credit.innerHTML=m?'אחרי פיילוט: ה־<b><bdi>'+SC.ils(SC.PILOT_CREDIT)+'</bdi></b> מקוזזים מהחיובים הראשונים':'אחרי פיילוט: <b><bdi>'+SC.ils(p.price-SC.PILOT_CREDIT)+'</bdi></b> בשנה הראשונה';
   }
   seg.addEventListener('click',function(e){
