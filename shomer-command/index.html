@@ -70,9 +70,9 @@
 
 /* ══ PLANS ══ (the pilot is a work order ticket: what happens in 90 days, and the stub with the price) */
 .offer{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);background:var(--n1);color:#fff;border-top:5px solid var(--g3);border-radius:4px;overflow:hidden}
-.offer-way{padding:40px 40px 38px}
+.offer-way{padding:40px 40px 38px;display:flex;flex-direction:column}
 .offer-way h3{font-size:clamp(24px,2.3vw,30px);line-height:1.2;font-weight:900;text-wrap:balance;max-width:20em}
-.offer-way ol{position:relative;display:grid;gap:22px;margin-top:28px}
+.offer-way ol{position:relative;flex:1;display:grid;gap:22px;align-content:space-between;margin-top:28px}
 .offer-way ol::before{content:"";position:absolute;inset-block:10px 40px;inset-inline-start:20px;width:3px;background:var(--g3)}
 .offer-way li{position:relative;padding-inline-start:64px;min-height:44px}
 .offer-way svg{position:absolute;top:0;inset-inline-start:0;width:43px;height:49px;padding:3px 0;background:var(--n1)}
@@ -84,12 +84,19 @@
 .offer-pr{display:flex;align-items:baseline;gap:10px;margin-top:14px;font-size:18px;font-weight:700}
 .offer-pr b{font-size:72px;line-height:.95;font-weight:900;letter-spacing:-.035em}
 .offer-sub{margin-top:10px;font-size:16.5px;color:var(--ink2)}
-.offer-tk ul{margin-top:20px;display:grid;gap:10px;font-size:17.5px}
+.offer-tk h4{margin-top:18px;font-size:18px;font-weight:900}
+.offer-tk ul{margin-top:8px;display:grid;gap:7px;font-size:17px}
 .offer-tk li{position:relative;padding-inline-start:30px;line-height:1.45}
 .offer-tk li::before{content:"";position:absolute;inset-inline-start:4px;top:5px;width:7px;height:13px;border:solid var(--grn);border-width:0 3px 3px 0;transform:rotate(42deg)}
 .offer-tk .btn{width:100%;margin-top:24px;min-height:58px;font-size:19px;font-weight:900}
 .offer-calm{margin-top:12px;font-size:15px;line-height:1.5;color:var(--ink2)}
 .after-h{margin:52px 0 20px;font-size:clamp(24px,2.3vw,30px);font-weight:900;line-height:1.2}
+#plans .plan,#plans .partner{border-radius:4px;box-shadow:none}
+#plans .plan{border:1px solid var(--hair2);border-top:5px solid var(--n4)}
+#plans .partner{background:transparent;border:2px solid var(--g3)}
+#plans .btn,#plans .btn-ghost{border-radius:4px}
+#plans .seg,#plans .seg button,#plans .credit{border-radius:4px}
+#plans .btn{box-shadow:none}
 @media(max-width:900px){
   .offer{grid-template-columns:1fr}
   .offer-way{padding:30px 22px 34px}
@@ -406,25 +413,29 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
     <!-- Same offer, words and prices as the box in app/dashboard.html (openAccount): change them together. -->
     <article class="offer" aria-labelledby="p-pilot">
       <div class="offer-way">
-        <h3>ברגע הקשה אין זמן להתחיל, לכן מתכוננים עכשיו</h3>
+        <h3>עדיף להתארגן עכשיו, לפני שמישהו צריך עזרה</h3>
         <ol>
-          <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#E0A828"/><g fill="none" stroke="#0C1B3A" stroke-width="2.4" stroke-linecap="square"><path d="M11 24v-3a6 6 0 0 1 12 0v3"/><circle cx="17" cy="12" r="3" fill="#0C1B3A"/></g></svg><b>מתחילים</b><span>הדרכה קצרה לרבש"צ ול־10 עד 20 השומרים הראשונים. לתושבים: הודעה לקבוצת היישוב, פוסטר ומדריך קצר.</span></li>
-          <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#E0A828"/><g fill="none" stroke="#0C1B3A" stroke-width="2.4" stroke-linecap="square"><circle cx="17" cy="17" r="3" fill="#0C1B3A"/><path d="M11 11a8.5 8.5 0 0 0 0 12M23 11a8.5 8.5 0 0 1 0 12"/></g></svg><b>עושים תרגיל SOS</b><span>רואים אירוע מגיע ללוח שלכם, לפני שצריך אותו באמת.</span></li>
-          <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#E0A828"/><g fill="none" stroke="#0C1B3A" stroke-width="2.4" stroke-linecap="square"><path d="M9 10h16v11H9zM17 21v4M13 25h8"/><path d="M15 13h4v4h-4z" fill="#0C1B3A" stroke="none"/></g></svg><b>עובדים עם הלוח</b><span>מפת SOS בלי שמות, יומן תגובה ודוח להנהלה. כל שבועיים מקבלים דוח.</span></li>
+          <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#E0A828"/><g fill="none" stroke="#0C1B3A" stroke-width="2.4" stroke-linecap="square"><path d="M11 24v-3a6 6 0 0 1 12 0v3"/><circle cx="17" cy="12" r="3" fill="#0C1B3A"/></g></svg><b>מצרפים שומרים</b><span>10 עד 20 תושבים מהיישוב, להתחלה. הם מקבלים הדרכה קצרה יחד עם הרבש"צ.</span></li>
+          <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#E0A828"/><g fill="none" stroke="#0C1B3A" stroke-width="2.4" stroke-linecap="square"><circle cx="17" cy="17" r="3" fill="#0C1B3A"/><path d="M11 11a8.5 8.5 0 0 0 0 12M23 11a8.5 8.5 0 0 1 0 12"/></g></svg><b>מתרגלים SOS</b><span>רואים אירוע מגיע ללוח שלכם, ולא רק בהדגמה.</span></li>
+          <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#E0A828"/><g fill="none" stroke="#0C1B3A" stroke-width="2.4" stroke-linecap="square"><path d="M9 10h16v11H9zM17 21v4M13 25h8"/><path d="M15 13h4v4h-4z" fill="#0C1B3A" stroke="none"/></g></svg><b>עובדים עם הלוח</b><span>מטפלים באירועים, מתעדים ביומן התגובה ומפיקים דוח להנהלה.</span></li>
           <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#E0A828"/><g fill="none" stroke="#0C1B3A" stroke-width="2.4" stroke-linecap="square"><path d="M10 11h14v14H10zM10 15h14M14 8v4M20 8v4"/><path d="M15 18h4v4h-4z" fill="#0C1B3A" stroke="none"/></g></svg><b>מחליטים ביום ה־90</b><span>יושבים לפגישת סיכום, וממשיכים רק אם ראיתם שזה עובד אצלכם.</span></li>
         </ol>
       </div>
       <div class="offer-tk">
         <h3 id="p-pilot">פיילוט "קהילה שומרת"</h3>
         <p class="offer-pr"><b><bdi>₪2,500</bdi></b><span>+ מע"מ</span></p>
-        <p class="offer-sub">תשלום אחד לכל הקהילה, ל־90 יום. <bdi>₪2,950</bdi> כולל מע"מ.</p>
+        <p class="offer-sub">תשלום אחד ל־90 יום, לכל היישוב. <bdi>₪2,950</bdi> כולל מע"מ, פחות מ־<bdi>₪33</bdi> ליום.</p>
+        <h4>מה מקבלים</h4>
         <ul>
-          <li>האפליקציה חינם לכל תושב, תמיד</li>
-          <li>ממשיכים? ה־<bdi>₪2,500</bdi> מקוזזים מהרישיון</li>
-          <li>לא ממשיכים? אין התחייבות</li>
+          <li>לוח בקרה לרבש"צ או לקב"ט, לכל התקופה</li>
+          <li>הדרכה לרבש"צ ולשומרים הראשונים</li>
+          <li>הודעה לתושבים, פוסטר ומדריך קצר</li>
+          <li>תרגיל SOS מתואם</li>
+          <li>דוח כל שבועיים, ופגישת סיכום</li>
+          <li>תמיכה ישירה מדייב</li>
         </ul>
         <a class="btn" href="checkout/?plan=pilot" data-track="select_plan" data-track-x="pilot">לבקשת פיילוט</a>
-        <p class="offer-calm">הבקשה לא מחייבת, ובלי תשלום. הצעת מחיר מגיעה במייל בתוך יום עסקים, ורק אז מחליטים.</p>
+        <p class="offer-calm"><b>הבקשה לא מחייבת, ובלי תשלום.</b> הצעת מחיר מגיעה במייל בתוך יום עסקים, ורק אז מחליטים. ממשיכים לרישיון חודשי או שנתי תוך 60 יום? ה־<bdi>₪2,500</bdi> מקוזזים.</p>
       </div>
     </article>
 
@@ -445,7 +456,6 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
           <button type="button" data-tier="l" aria-pressed="false">עד <bdi>10,000</bdi></button>
         </div>
         <ul class="incl">
-          <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>האפליקציה חינם לכל התושבים</span></li>
           <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>לוח הבקרה נשאר פתוח לרבש"צ או לקב"ט: מפת SOS בלי שמות, יומן תגובה ודוח להנהלה</span></li>
           <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>תרגיל SOS מתואם אחד בשנה וחומרי הטמעה</span></li>
           <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>תמיכה ישירה מדייב</span></li>
@@ -463,7 +473,7 @@ html.ye27 .ye-note svg{flex:0 0 22px;width:22px;height:22px;margin-top:2px}
         <ul class="incl">
           <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>לכל יישוב לוח משלו, ולמועצה לוח נוסף</span></li>
           <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>תשלום מול הזמנת רכש וחשבונית מס</span></li>
-          <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>הצעת מחיר להדפסה תוך דקה</span></li>
+          <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>סיכום מחיר להדפסה תוך דקה</span></li>
           <li><svg aria-hidden="true"><use href="#tick-n"/></svg><span>אפשר להתחיל בפיילוט ביישוב אחד</span></li>
         </ul>
         <a class="btn-ghost" href="checkout/?plan=council" data-track="select_plan" data-track-x="council">לבקשת הצעת מחיר</a>
