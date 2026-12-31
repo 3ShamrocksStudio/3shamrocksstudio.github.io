@@ -768,7 +768,7 @@ function render(j){
   h+='<div class="panel report" id="report">'+reportHtml(LAST.checks)+'</div><section class="unlock rm" id="rm"></section>';
 
   var c=j.counts||{};
-  $("done-msg").textContent="התוצאה מוכנה: "+v[1]+". ציון "+j.score+" מתוך 100. "+(c.must||0)+" דברים לתקן קודם, "+(c.should||0)+" כדאי לתקן, "+(c.pass||0)+" עברו.";
+  var nm=c.must||0,ns=c.should||0,np=c.pass||0;$("done-msg").textContent="התוצאה מוכנה: "+v[1]+". ציון "+j.score+" מתוך 100. "+(nm===1?"דבר אחד":nm+" דברים")+" לתקן קודם, "+(ns===1?"דבר אחד":ns)+" כדאי לתקן, "+(np===1?"אחד עבר":np+" עברו")+".";
   $("check").classList.add("has-result");
   var box=$("result");box.innerHTML=h;box.hidden=false;
   box.classList.remove("fresh");void box.offsetWidth;box.classList.add("fresh");
